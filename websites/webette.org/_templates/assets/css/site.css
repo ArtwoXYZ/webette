@@ -283,11 +283,11 @@ a:hover {
 }
 
 .hero-copy h1 + p {
-  max-width: 40rem;
-  margin-top: 1.5rem;
-  color: var(--paper);
-  font-size: clamp(1.1875rem, 1.6vw, 1.375rem);
-  line-height: 1.45;
+  max-width: 38rem;
+  margin-top: 1.25rem;
+  color: var(--muted);
+  font-size: 1.1875rem;
+  line-height: 1.5;
 }
 
 /* The desk: green like the tutorial's hero, with two windows on it. */
@@ -307,18 +307,21 @@ a:hover {
 
 .stage-desk {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(6.5rem, 12vw, 9.5rem) minmax(0, 1.12fr);
-  align-items: end;
+  grid-template-columns: minmax(0, 1fr) clamp(7rem, 13vw, 10.5rem) minmax(0, 1.12fr);
+  column-gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  align-items: stretch;
   padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1rem, 3vw, 2.5rem) clamp(1.75rem, 3.5vw, 2.75rem);
 }
 
+/* Both windows start on the same line and end on the same line. */
 .stage-col {
   position: relative;
-  align-self: start;
+  display: flex;
+  flex-direction: column;
 }
 
-.stage-col--folder {
-  margin-top: clamp(1rem, 5vw, 3.75rem);
+.stage-col .win {
+  flex: 1;
 }
 
 .stage-label {
@@ -515,6 +518,7 @@ a:hover {
 .files-main {
   display: grid;
   grid-template-rows: auto 1fr;
+  min-height: 100%;
   background: var(--window);
 }
 
@@ -734,11 +738,15 @@ a:hover {
 /* Bebette between the windows, drawn over them so her wand is never
    hidden. */
 
+/* Bebette stands in the gap between the windows, sized from the gap's
+   width so her wand and its stars never reach a window. */
 .stage-bebette {
   position: relative;
-  z-index: 2;
   align-self: end;
-  height: clamp(4.5rem, 8vw, 6.75rem);
+  width: 88%;
+  justify-self: center;
+  aspect-ratio: 164 / 112;
+  margin-bottom: 0.5rem;
 }
 
 /* Each pose box takes the drawing's own proportions, so the stars below
@@ -905,9 +913,7 @@ img.bebette-pose {
   }
 
   .stage-bebette {
-    justify-self: center;
     width: 8rem;
-    height: 6rem;
     margin: 0.75rem 0 0.25rem;
   }
 
@@ -1277,9 +1283,9 @@ img.bebette-pose {
   }
 }
 
-/* The computer: a screen with its wallpaper, menu bar, desktop folder,
-   the app and a dock, on a stand. Everything inside scales with the
-   screen's font size. */
+/* The desktop: a wallpaper, a menu bar, a site folder, the app and a
+   dock. Everything but the app is dimmed, so the eye goes to it, and
+   everything scales with the screen's font size. */
 
 .desktop {
   width: 100%;
@@ -1293,11 +1299,12 @@ img.bebette-pose {
   overflow: hidden;
   aspect-ratio: 16 / 10;
   border-radius: 12px;
-  background: #0d1220 url("../images/wallpaper-airport.webp") center 60% / cover;
-  box-shadow:
-    0 0 0 clamp(6px, 1vw, 12px) #0b0b0b,
-    0 0 0 calc(clamp(6px, 1vw, 12px) + 1px) rgb(255 255 255 / 0.12),
-    0 50px 90px -40px rgb(0 0 0 / 0.95);
+  background:
+    linear-gradient(rgb(8 8 12 / 0.42), rgb(8 8 12 / 0.42)),
+    #0d1220 url("../images/wallpaper-airport.webp") center 60% / cover;
+  outline: 1px solid rgb(255 255 255 / 0.1);
+  outline-offset: -1px;
+  box-shadow: 0 50px 90px -40px rgb(0 0 0 / 0.95);
   font-family: var(--font-text);
   font-size: clamp(0.5rem, 1.25vw, 0.95rem);
 }
@@ -1310,9 +1317,9 @@ img.bebette-pose {
   gap: 1em;
   height: 2.1em;
   padding: 0 1.1em;
-  background: rgb(15 15 18 / 0.5);
-  backdrop-filter: blur(16px) saturate(1.4);
-  color: #f2f0eb;
+  background: rgb(10 10 12 / 0.6);
+  backdrop-filter: blur(16px) saturate(1.2);
+  color: #d9d6cf;
   font-size: 0.95em;
   font-weight: 500;
 }
@@ -1335,10 +1342,11 @@ img.bebette-pose {
   display: grid;
   justify-items: center;
   gap: 0.35em;
-  color: #fff;
+  color: #d9d6cf;
   font-size: 0.95em;
   font-weight: 500;
   text-shadow: 0 1px 3px rgb(0 0 0 / 0.9);
+  opacity: 0.85;
 }
 
 .desktop-icon svg {
@@ -1350,9 +1358,9 @@ img.bebette-pose {
 
 .desktop-app {
   position: absolute;
-  top: 47%;
-  left: 47%;
-  width: 70%;
+  top: 46%;
+  left: 50%;
+  width: 60%;
   height: auto;
   translate: -50% -50%;
   border-radius: 1em;
@@ -1363,14 +1371,14 @@ img.bebette-pose {
 
 .desktop-dock {
   position: absolute;
-  bottom: 0.9em;
+  bottom: 0.8em;
   left: 50%;
   translate: -50% 0;
   display: flex;
-  gap: 0.6em;
-  padding: 0.55em;
-  border-radius: 1.4em;
-  background: rgb(30 30 34 / 0.45);
+  gap: 0.45em;
+  padding: 0.4em;
+  border-radius: 1.05em;
+  background: rgb(20 20 24 / 0.55);
   backdrop-filter: blur(16px) saturate(1.4);
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16);
 }
@@ -1379,9 +1387,10 @@ img.bebette-pose {
   position: relative;
   display: grid;
   place-items: center;
-  width: 3.4em;
-  height: 3.4em;
-  border-radius: 0.85em;
+  width: 2.5em;
+  height: 2.5em;
+  border-radius: 0.65em;
+  opacity: 0.85;
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
 }
 
@@ -1406,7 +1415,7 @@ img.bebette-pose {
   color: var(--green);
   font-family: var(--font-mono);
   font-weight: 700;
-  font-size: 1.1em;
+  font-size: 0.85em;
 }
 
 .dock-app--webette {
@@ -1425,33 +1434,18 @@ img.bebette-pose {
 .dock-app.is-open::after {
   content: "";
   position: absolute;
-  bottom: -0.45em;
-  width: 0.3em;
-  height: 0.3em;
+  bottom: -0.35em;
+  width: 0.25em;
+  height: 0.25em;
   border-radius: 50%;
   background: #fff;
 }
 
-/* Small screens: the app gets room above the dock, the desktop folder
-   steps aside. */
+/* Small screens: the desktop folder steps aside. */
 @media (max-width: 40rem) {
-  .desktop-app {
-    top: 45%;
-    left: 50%;
-    width: 64%;
-  }
-
   .desktop-icon {
     display: none;
   }
-}
-
-.desktop-stand {
-  width: 22%;
-  height: clamp(1.5rem, 3.5vw, 3rem);
-  margin: clamp(6px, 1vw, 12px) auto 0;
-  background: linear-gradient(#2b2b2b, #161616);
-  clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%);
 }
 
 /* Terminal: still the app's band; the terminal leads, the text answers. */
