@@ -325,11 +325,22 @@ a:hover {
 }
 
 .stage-label {
-  margin: 0 0 0.6rem 0.25rem;
+  display: flex;
+  align-items: end;
+  gap: 0.35rem;
+  margin: 0 0 0.35rem 0.25rem;
   color: var(--ink);
   font-family: var(--font-mono);
   font-weight: 700;
   font-size: 1rem;
+}
+
+/* A hand-drawn arrow from each label down to its window. */
+.stage-label svg {
+  width: 2.1rem;
+  height: auto;
+  aspect-ratio: 40 / 28;
+  translate: 0 0.55rem;
 }
 
 .stage-pause {
@@ -1210,8 +1221,43 @@ img.bebette-pose {
 }
 
 .band--buttons {
+  position: relative;
   margin-top: var(--section);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+}
+
+/* Bands meet on a row of pixel crenels, like the edges of the pixel
+   Bebette: a solid row, then every other block one row higher, drawn in
+   the band's own color. */
+.band--buttons::before,
+.band--terminal::after,
+.band--get::before,
+.band--get::after {
+  --px: 8px;
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: calc(var(--px) * 2);
+  background:
+    linear-gradient(var(--edge) 0 0) 0 100% / 100% var(--px) no-repeat,
+    linear-gradient(90deg, var(--edge) 50%, transparent 0) 0 100% / calc(var(--px) * 4) calc(var(--px) * 2) repeat-x;
+  pointer-events: none;
+}
+
+.band--buttons::before,
+.band--get::before {
+  bottom: 100%;
+}
+
+.band--terminal::after,
+.band--get::after {
+  top: 100%;
+  rotate: 180deg;
+}
+
+.band--buttons::before,
+.band--terminal::after {
+  --edge: var(--night-deep);
 }
 
 .band--buttons .band-inner {
@@ -1252,6 +1298,19 @@ img.bebette-pose {
   max-width: 20rem;
   margin-top: 0.5rem;
   text-align: center;
+}
+
+.band--buttons p em {
+  display: block;
+  width: fit-content;
+  margin: 0.75rem auto 0;
+  padding: 0.1rem 0.7rem;
+  border-radius: 99px;
+  box-shadow: inset 0 0 0 1px rgb(233 178 90 / 0.5);
+  color: #e9b25a;
+  font-style: normal;
+  font-size: 0.875rem;
+  font-weight: 500;
 }
 
 .band--buttons h3:nth-of-type(1),
@@ -1300,7 +1359,7 @@ img.bebette-pose {
   aspect-ratio: 16 / 10;
   border-radius: 12px;
   background:
-    linear-gradient(rgb(8 8 12 / 0.42), rgb(8 8 12 / 0.42)),
+    radial-gradient(ellipse 62% 66% at 50% 46%, rgb(8 8 12 / 0.15), rgb(8 8 12 / 0.55) 55%, rgb(8 8 12 / 0.9)),
     #0d1220 url("../images/wallpaper-airport.webp") center 60% / cover;
   outline: 1px solid rgb(255 255 255 / 0.1);
   outline-offset: -1px;
@@ -1403,16 +1462,23 @@ img.bebette-pose {
   height: auto;
 }
 
-.dock-app--browser {
-  background:
-    radial-gradient(circle at 50% 50%, transparent 0 34%, #fff 35% 39%, transparent 40%),
-    linear-gradient(90deg, transparent 48%, #fff 48% 52%, transparent 52%),
-    linear-gradient(160deg, #5aa7f2, #2f5fc9);
+.dock-app--tape {
+  background: linear-gradient(#3a3330, #231f1d);
 }
 
+.dock-app--tape svg {
+  width: 86%;
+  height: auto;
+}
+
+/* The prompt sits in its own span so its smaller type does not shrink
+   the icon, which is sized in em. */
 .dock-app--terminal {
   background: #141414;
   color: var(--green);
+}
+
+.dock-app--terminal span {
   font-family: var(--font-mono);
   font-weight: 700;
   font-size: 0.85em;
@@ -1451,6 +1517,7 @@ img.bebette-pose {
 /* Terminal: still the app's band; the terminal leads, the text answers. */
 
 .band--terminal {
+  position: relative;
   padding-bottom: var(--section);
 }
 
@@ -1551,6 +1618,13 @@ img.bebette-pose {
   background: #d7d5cf;
 }
 
+/* A few blinks, then the caret stays lit: under five seconds of motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .t-caret {
+    animation: blink 1.05s steps(1) 4;
+  }
+}
+
 @media (max-width: 52rem) {
   .band--terminal .band-inner {
     grid-template-columns: 1fr;
@@ -1603,6 +1677,8 @@ img.bebette-pose {
    red key. */
 
 .band--get {
+  --edge: var(--green);
+  position: relative;
   margin-top: var(--section);
   padding-bottom: var(--section);
   background:
@@ -1617,12 +1693,48 @@ img.bebette-pose {
   justify-items: center;
 }
 
+.get-hello {
+  display: flex;
+  align-items: start;
+  gap: 0.25rem;
+  margin: 0 0 1.75rem 7rem;
+}
+
 .get-bebette {
-  width: 6rem;
+  width: 6.5rem;
   height: auto;
-  margin-bottom: 1.5rem;
   image-rendering: pixelated;
   filter: brightness(0.35) saturate(0.6);
+}
+
+/* A pixel speech bubble: square corners, a stepped tail. */
+.get-bubble {
+  position: relative;
+  padding: 0.35rem 0.7rem;
+  background: var(--paper);
+  box-shadow:
+    0 0 0 3px var(--ink),
+    4px 4px 0 3px rgb(0 0 0 / 0.25);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  rotate: -3deg;
+}
+
+.get-bubble::before {
+  content: "";
+  position: absolute;
+  top: 70%;
+  left: -15px;
+  width: 15px;
+  height: 9px;
+  background:
+    linear-gradient(var(--ink) 0 0) 0 0 / 15px 3px no-repeat,
+    linear-gradient(var(--paper) 0 0) 6px 3px / 9px 3px no-repeat,
+    linear-gradient(var(--ink) 0 0) 3px 3px / 3px 3px no-repeat,
+    linear-gradient(var(--ink) 0 0) 6px 6px / 9px 3px no-repeat;
 }
 
 .band--get .prose {
@@ -1788,6 +1900,12 @@ a.webt-md.button:hover::before {
   height: auto;
   margin-bottom: 1rem;
   image-rendering: pixelated;
+  transition: translate 150ms steps(2);
+}
+
+/* A two-frame hop, like a sprite. */
+.footer-bebette:hover {
+  translate: 0 -6px;
 }
 
 .footer-credits {

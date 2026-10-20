@@ -16,7 +16,12 @@
       {{else}}
         <section class="band band--{{slug}}" id="{{slug}}">
           <div class="band-inner">
-            {{#if (eq slug "get")}}<img class="get-bebette" src="{{asset 'images/bebette-pixel.png'}}" alt="" width="96" height="96" />{{/if}}
+            {{#if (eq slug "get")}}
+              <div class="get-hello" aria-hidden="true">
+                <img class="get-bebette" src="{{asset 'images/bebette-pixel.png'}}" alt="" width="96" height="96" />
+                <span class="get-bubble">Almost ready!</span>
+              </div>
+            {{/if}}
             <div class="prose">
               {{{safe content.html}}}
             </div>

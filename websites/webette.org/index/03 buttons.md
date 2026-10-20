@@ -12,4 +12,4 @@ Get the finished website in a `_public` folder, ready for any web host.
 
 ### Host
 
-Put your site online in one press. Coming soon.
+Put your site online in one press. *Coming soon*
