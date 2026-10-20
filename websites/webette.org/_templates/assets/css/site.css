@@ -1018,8 +1018,10 @@ img.bebette-pose {
   margin: clamp(3.5rem, 7vw, 5rem) 0 0;
 }
 
+/* The arrow keeps some air on both sides, so it never touches a window. */
 .how-arrow {
-  width: 100%;
+  justify-self: center;
+  width: 68%;
   color: var(--green);
 }
 
@@ -1803,7 +1805,7 @@ img.bebette-pose {
   display: inline-block;
   width: 0.9em;
   height: 0.9em;
-  margin-right: 0.3em;
+  margin-inline: 0.2em 0.15em;
   vertical-align: -0.12em;
   background: currentColor;
   mask: url("../images/logo-tangled.svg") center / contain no-repeat;
