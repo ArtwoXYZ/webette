@@ -1801,10 +1801,10 @@ img.bebette-pose {
 .band--get a[href^="https://tangled.org"]::before {
   content: "";
   display: inline-block;
-  width: 1.15em;
-  height: 1.15em;
+  width: 0.9em;
+  height: 0.9em;
   margin-right: 0.3em;
-  vertical-align: -0.22em;
+  vertical-align: -0.12em;
   background: currentColor;
   mask: url("../images/logo-tangled.svg") center / contain no-repeat;
 }
@@ -1903,12 +1903,12 @@ a.button.webt-md::after {
 /* The Bluesky key carries the butterfly, painted as the top layer of the
    squircle so it sits under the label like the rest of the key. */
 a.webt-md.button[href*="bsky.app"] {
-  padding-left: 3.5rem;
+  padding-left: 3.1rem;
 }
 
 a.button.webt-md[href*="bsky.app"]::before {
   background:
-    url("../images/logo-bluesky.svg") 1.05rem 50% / 1.4rem auto no-repeat,
+    url("../images/logo-bluesky.svg") 1.05rem 50% / 1.05rem auto no-repeat,
     radial-gradient(30% 60% at 36% 50%, var(--accent), hsla(0, 0%, 0%, 0)),
     radial-gradient(183% 130% at 130% 50%, hsla(0, 0%, 0%, 0.38), hsla(0, 0%, 0%, 0)),
     radial-gradient(80% 72% at -30% 50%, var(--gradient01), var(--gradient02), hsla(0, 0%, 0%, 0)),
