@@ -1,6 +1,7 @@
 {{!--
   The home page. Each Markdown block of the entry is one section, in file
-  order; the first one opens the page next to the console.
+  order. Some sections come with a drawing, picked by the block's slug:
+  rename a block, and update its line here.
 --}}
 <main id="main">
   {{#each blocks}}
@@ -10,12 +11,17 @@
           <div class="hero-copy prose">
             {{{safe content.html}}}
           </div>
-          {{> console}}
+          {{> stage}}
         </section>
       {{else}}
         <section class="band band--{{slug}}" id="{{slug}}">
-          <div class="band-inner prose">
-            {{{safe content.html}}}
+          <div class="band-inner">
+            <div class="prose">
+              {{{safe content.html}}}
+            </div>
+            {{#if (eq slug "folders")}}{{> folders-art}}{{/if}}
+            {{#if (eq slug "buttons")}}{{> console-photo}}{{/if}}
+            {{#if (eq slug "terminal")}}{{> terminal}}{{/if}}
           </div>
         </section>
       {{/if}}

@@ -15,8 +15,8 @@ export default {
     },
     icons: {
       source: '_templates/assets/images/bebette-pixel.png',
-      themeColor: '#eeeeee',
-      colorScheme: 'light',
+      themeColor: '#1f1f1f',
+      colorScheme: 'dark',
     },
   },
 

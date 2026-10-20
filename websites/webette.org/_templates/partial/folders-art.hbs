@@ -1,0 +1,42 @@
+{{!--
+  One drawing per tip of the "folders" section, in the same order as its
+  ### headings: what you do in the folder, then what the site shows.
+  The icons come from the symbols of the hero (partial/stage.hbs).
+--}}
+<figure class="how how--order" aria-hidden="true">
+  <div class="how-before mini">
+    <p class="mini-row"><svg><use href="#icon-folder" /></svg>01 About</p>
+    <p class="mini-row"><svg><use href="#icon-folder" /></svg>02 Notes</p>
+  </div>
+  {{> how-arrow}}
+  <div class="how-after mini mini--site">
+    <p class="mini-nav"><strong>My site</strong><span>About</span><span>Notes</span></p>
+  </div>
+</figure>
+
+<figure class="how how--rename" aria-hidden="true">
+  <div class="how-before mini">
+    <p class="mini-row mini-row--big"><svg><use href="#icon-folder" /></svg><span class="mini-edit">02 Moon walk</span></p>
+  </div>
+  {{> how-arrow}}
+  <div class="how-after mini mini--site">
+    <p class="mini-address">my-site.example/notes/moon-walk/</p>
+    <p class="mini-title">Moon walk</p>
+  </div>
+</figure>
+
+<figure class="how how--draft" aria-hidden="true">
+  <div class="how-before mini">
+    <p class="mini-row"><svg><use href="#icon-text" /></svg>text.md</p>
+    <p class="mini-row"><svg><use href="#icon-photo" /></svg>photo.jpg</p>
+    <p class="mini-row mini-row--mark"><svg><use href="#icon-webt" /></svg>draft.webt</p>
+  </div>
+  {{> how-arrow}}
+  <div class="how-after mini mini--site">
+    <div class="mini-card mini-card--draft">
+      <span class="card-pic card-pic--night"></span>
+      <strong>Moon walk</strong>
+      <em>Draft</em>
+    </div>
+  </div>
+</figure>

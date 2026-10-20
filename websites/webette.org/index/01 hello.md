@@ -1,3 +1,3 @@
 # Your folders already know what your website wants to be.
 
-webette turns a folder on your computer into a website. Each folder becomes a page, each file inside it becomes part of that page. Change a file, and the page changes with it.
+webette makes a website out of a folder on your computer. Each folder becomes a page, and every text, photo or sound you put inside shows up on it. No account, no admin panel, no code to write.
