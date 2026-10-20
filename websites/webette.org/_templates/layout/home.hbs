@@ -16,11 +16,12 @@
       {{else}}
         <section class="band band--{{slug}}" id="{{slug}}">
           <div class="band-inner">
+            {{#if (eq slug "get")}}<img class="get-bebette" src="{{asset 'images/bebette-pixel.png'}}" alt="" width="96" height="96" />{{/if}}
             <div class="prose">
               {{{safe content.html}}}
             </div>
             {{#if (eq slug "folders")}}{{> folders-art}}{{/if}}
-            {{#if (eq slug "buttons")}}{{> console-photo}}{{/if}}
+            {{#if (eq slug "buttons")}}{{> desktop}}{{/if}}
             {{#if (eq slug "terminal")}}{{> terminal}}{{/if}}
           </div>
         </section>

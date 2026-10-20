@@ -1,6 +1,7 @@
 /* webette.org. A dark page in the colors of the tutorial site: charcoal,
    the LCD green, one signal red. The green desk of the hero is the loud
-   thing; the rest stays calm and lets the drawings speak. */
+   thing; the sections after it change alignment and background to keep a
+   rhythm, and the page closes on the same green. */
 
 :root {
   --night: hsl(0 0% 12%);
@@ -16,19 +17,19 @@
 
   /* The fake computer, in dark mode: its windows, and the little site
      shown in them. */
-  --window: #252526;
-  --window-bar: #2f2f30;
-  --window-bar-top: #373738;
-  --window-side: #2a2a2b;
-  --window-field: #1c1c1d;
+  --window: #232324;
+  --window-bar: #2c2c2e;
+  --window-chrome: #1b1b1c;
+  --window-field: #19191a;
   --window-text: #ebe9e4;
   --window-line: rgb(255 255 255 / 0.08);
   --window-muted: #a3a09a;
   --select: #3d6fd6;
+  --sidebar-icon: #6f9bf0;
   --dot-red: #e0594e;
   --dot-yellow: #f0c04f;
   --dot-green: #6cbf63;
-  --site-paper: #191817;
+  --site-paper: #171615;
   --site-ink: #f3efe8;
   --site-muted: #a59e93;
   --site-accent: #e9b25a;
@@ -42,6 +43,7 @@
   --measure: 36rem;
   --page: 74rem;
   --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section: clamp(5rem, 11vw, 8.5rem);
   --ease: cubic-bezier(0.2, 0, 0, 1);
 }
 
@@ -234,8 +236,7 @@ a:hover {
   text-wrap: pretty;
 }
 
-.prose h2 + p,
-.prose .lede {
+.prose h2 + p {
   max-width: 38rem;
   margin-top: 1.25rem;
   color: var(--paper);
@@ -294,19 +295,19 @@ a:hover {
 .stage {
   position: relative;
   margin: 0;
-  border-radius: 1.5rem;
+  border-radius: 0.75rem;
   background:
     radial-gradient(120% 90% at 20% 0%, rgb(255 255 255 / 0.16), transparent 60%),
     var(--green);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.25),
-    inset 0 -0.6rem 0 rgb(0 0 0 / 0.1),
+    inset 0 -0.5rem 0 rgb(0 0 0 / 0.1),
     0 30px 60px -30px rgb(0 0 0 / 0.8);
 }
 
 .stage-desk {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(6.5rem, 12vw, 9.5rem) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1fr) clamp(6.5rem, 12vw, 9.5rem) minmax(0, 1.12fr);
   align-items: end;
   padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1rem, 3vw, 2.5rem) clamp(1.75rem, 3.5vw, 2.75rem);
 }
@@ -382,8 +383,8 @@ a:hover {
   scale: 0.96;
 }
 
-/* Windows: neutral, close to any computer's. Radii are concentric: the
-   window's 12px is its 8px content radius plus the 4px inset. */
+/* Windows: dark, current, close to any computer's. Radii are concentric:
+   the window's 12px is the 6px inset plus the drop area's 6px. */
 
 .win {
   overflow: hidden;
@@ -392,36 +393,26 @@ a:hover {
   color: var(--window-text);
   box-shadow:
     0 0 0 1px rgb(0 0 0 / 0.55),
-    inset 0 0 0 1px rgb(255 255 255 / 0.09),
+    inset 0 0 0 1px rgb(255 255 255 / 0.1),
     0 2px 4px rgb(0 0 0 / 0.2),
-    0 28px 48px -20px rgb(0 0 0 / 0.75);
+    0 30px 50px -20px rgb(0 0 0 / 0.7);
   font-family: var(--font-text);
   font-size: clamp(0.78rem, 1.05vw, 0.95rem);
   line-height: 1.3;
 }
 
-.win-bar {
-  display: flex;
-  align-items: center;
-  gap: 0.75em;
-  height: 2.6em;
-  padding: 0 0.85em;
-  background: linear-gradient(var(--window-bar-top), var(--window-bar));
-  box-shadow: inset 0 -1px 0 var(--window-line);
-}
-
 .win-dots {
   display: flex;
   flex: none;
-  gap: 0.4em;
+  gap: 0.42em;
 }
 
 .win-dots i {
-  width: 0.75em;
-  height: 0.75em;
+  width: 0.78em;
+  height: 0.78em;
   border-radius: 50%;
   background: var(--dot-red);
-  box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.18);
+  box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.3);
 }
 
 .win-dots i:nth-child(2) {
@@ -439,120 +430,114 @@ a:hover {
   color: var(--window-muted);
 }
 
-.win-title {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4em;
-  margin-right: 4.5em;
-  font-weight: 600;
-}
-
-.win-title svg {
-  width: 1.2em;
-  height: 1em;
+.win-tool {
+  flex: none;
+  width: 1.05em;
+  height: 1.05em;
+  color: var(--window-muted);
 }
 
 .win-address {
+  display: flex;
   flex: 1;
+  align-items: center;
+  gap: 0.45em;
   min-width: 0;
   overflow: hidden;
-  padding: 0.25em 0.9em;
+  padding: 0.3em 0.9em;
   border-radius: 99px;
   background: var(--window-field);
   box-shadow: inset 0 0 0 1px var(--window-line);
   color: var(--window-muted);
   font-size: 0.92em;
   white-space: nowrap;
-  text-overflow: ellipsis;
 }
 
-/* Browser: one tab, then the toolbar. */
-.win-bar--tabs {
-  align-items: end;
-  height: 2.6em;
-  padding-bottom: 0;
-  box-shadow: none;
+.win-address svg {
+  flex: none;
+  width: 0.8em;
+  height: 0.8em;
 }
 
-.win-bar--tabs .win-dots {
-  align-self: center;
-}
+/* Folder window: a sidebar that lets the desk show through, the way
+   current systems tint their sidebars, and the folder's contents. */
 
-.win-tab {
-  display: flex;
-  align-items: center;
-  gap: 0.45em;
-  height: 2em;
-  padding: 0 1.1em 0 0.75em;
-  border-radius: 8px 8px 0 0;
-  background: var(--window);
-  font-size: 0.9em;
-  font-weight: 500;
-}
-
-.win-tab img {
-  width: 1.15em;
-  image-rendering: pixelated;
-}
-
-.win-toolbar {
-  display: flex;
-  align-items: center;
-  gap: 0.75em;
-  padding: 0.45em 0.85em;
-  box-shadow: inset 0 -1px 0 var(--window-line);
-}
-
-/* Folder window */
-
-.files {
+.win--files {
   display: grid;
-  grid-template-columns: minmax(6.5rem, 33%) 1fr;
+  grid-template-columns: minmax(7rem, 34%) 1fr;
+  background: transparent;
 }
 
 .files-side {
+  padding: 0.95em 0.6em 0.8em;
+  background: rgb(40 42 40 / 0.62);
+  backdrop-filter: blur(18px) saturate(1.5);
+  box-shadow: inset -1px 0 0 rgb(0 0 0 / 0.35);
+}
+
+.files-side .win-dots {
+  margin: 0 0 1.1em 0.35em;
+}
+
+.files-side-root {
+  margin: 0 0 0.3em 0.5em;
+  color: var(--window-muted);
+  font-size: 0.8em;
+  font-weight: 600;
+}
+
+.files-side ul {
   margin: 0;
-  padding: 0.75em 0.5em;
+  padding: 0;
   list-style: none;
-  background: var(--window-side);
-  box-shadow: inset -1px 0 0 var(--window-line);
 }
 
 .files-side li {
   display: flex;
   align-items: center;
   gap: 0.45em;
-  padding: 0.28em 0.5em;
+  padding: 0.3em 0.5em;
   border-radius: 6px;
 }
 
-.files-side svg {
-  width: 1.25em;
-  height: 1em;
+.files-side li svg {
+  width: 1.15em;
+  height: 1.15em;
   flex: none;
-}
-
-.files-side .files-side-root {
-  margin-bottom: 0.15em;
-  color: var(--window-muted);
-  font-size: 0.82em;
-  font-weight: 600;
+  color: var(--sidebar-icon);
 }
 
 .files-side .is-selected {
-  background: rgb(255 255 255 / 0.1);
+  background: rgb(255 255 255 / 0.12);
   font-weight: 500;
 }
 
 .files-main {
-  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: var(--window);
+}
+
+.files-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  height: 2.9em;
+  padding: 0 0.9em;
+  box-shadow: inset 0 -1px 0 var(--window-line);
+}
+
+.files-toolbar strong {
+  flex: 1;
+  font-weight: 600;
+}
+
+.files-drop {
   display: grid;
   grid-template-rows: 1fr auto;
-  margin: 4px;
-  padding: 1em 1em 0;
-  border-radius: 8px;
+  margin: 6px;
+  padding: 0.9em 0.9em 0;
+  border-radius: 6px;
   transition-property: background-color, box-shadow;
   transition-duration: 200ms;
   transition-timing-function: var(--ease);
@@ -560,9 +545,9 @@ a:hover {
 
 .files-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 6.5rem));
+  grid-template-columns: repeat(2, minmax(0, 7rem));
   align-content: start;
-  gap: 1em 1.25em;
+  gap: 1em 1em;
   min-height: clamp(7rem, 12vw, 9rem);
 }
 
@@ -592,7 +577,7 @@ a:hover {
   margin: 0;
   padding: 0.6em 0 0.7em;
   color: var(--window-muted);
-  font-size: 0.82em;
+  font-size: 0.8em;
   text-align: center;
 }
 
@@ -603,6 +588,47 @@ a:hover {
   width: 1.1rem;
   height: auto;
   filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.4));
+}
+
+/* Browser window: a tab strip, then the toolbar. */
+
+.win-tabs {
+  display: flex;
+  align-items: end;
+  gap: 1em;
+  height: 2.75em;
+  padding: 0 0.9em;
+  background: var(--window-chrome);
+}
+
+.win-tabs .win-dots {
+  align-self: center;
+}
+
+.win-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  height: 2.1em;
+  padding: 0 1.4em 0 0.8em;
+  border-radius: 9px 9px 0 0;
+  background: var(--window-bar);
+  font-size: 0.9em;
+  font-weight: 500;
+}
+
+.win-tab img {
+  width: 1.15em;
+  image-rendering: pixelated;
+}
+
+.win-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  padding: 0.5em 0.9em;
+  background: var(--window-bar);
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.4);
 }
 
 /* The little site, in its own bookish voice */
@@ -616,9 +642,19 @@ a:hover {
 
 .site-head {
   display: flex;
-  align-items: baseline;
-  gap: 1em;
+  align-items: center;
+  gap: 0.9em;
   font-size: 0.95em;
+}
+
+.site-avatar {
+  flex: none;
+  width: 1.6em;
+  height: 1.6em;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, #ffd89a, transparent 55%),
+    linear-gradient(135deg, var(--site-accent), #c4573d);
 }
 
 .site-head strong {
@@ -627,27 +663,27 @@ a:hover {
   font-size: 1.1em;
 }
 
-.site-head span {
+.site-head span:not(.site-avatar) {
   color: var(--site-muted);
 }
 
 .site-head .is-current {
-  color: var(--site-ink);
+  color: var(--site-ink) !important;
   text-decoration: underline;
   text-decoration-color: var(--site-accent);
   text-decoration-thickness: 2px;
-  text-underline-offset: 0.3em;
+  text-underline-offset: 0.35em;
 }
 
 .site-title {
-  margin: 1em 0 0;
-  font-size: 2.2em;
+  margin: 1.1em 0 0;
+  font-size: 2.3em;
   line-height: 1;
   letter-spacing: -0.01em;
 }
 
 .site-lede {
-  margin: 0.35em 0 1em;
+  margin: 0.4em 0 1.1em;
   color: var(--site-muted);
   font-style: italic;
 }
@@ -655,61 +691,52 @@ a:hover {
 .site-cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1em;
+  gap: 0.9em;
 }
 
+/* Cards: the photo, with its date and title laid over a shade. The 1px
+   outline gives every picture the same edge. */
 .card {
-  display: grid;
-  gap: 0.15em;
-  margin: -0.4em;
-  padding: 0.4em;
-  border-radius: 12px;
-}
-
-.card small {
-  margin-top: 0.4em;
-  color: var(--site-muted);
-  font-family: var(--font-text);
-  font-size: 0.8em;
-}
-
-.card strong {
-  font-size: 1.1em;
-  font-weight: 600;
-}
-
-/* Two little photos, painted rather than loaded. The 1px outline gives
-   every picture the same edge on light and dark. */
-.card-pic {
-  display: block;
+  position: relative;
+  overflow: hidden;
   aspect-ratio: 4 / 3;
-  border-radius: 8px;
+  border-radius: 10px;
   outline: 1px solid rgb(255 255 255 / 0.1);
   outline-offset: -1px;
 }
 
-.card-pic--day {
-  background:
-    radial-gradient(circle at 72% 30%, #f6cf55 0 10%, transparent 11%),
-    radial-gradient(120% 60% at 20% 100%, #7d9a5d 0 50%, transparent 51%),
-    radial-gradient(110% 55% at 85% 105%, #94ae6f 0 50%, transparent 51%),
-    linear-gradient(#a9d3e8, #e6f1f0);
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.card-pic--night {
-  background:
-    radial-gradient(circle at 70% 32%, #f3e6b8 0 9%, transparent 10%),
-    radial-gradient(circle at 22% 22%, #fff 0 1.2%, transparent 2%),
-    radial-gradient(circle at 40% 40%, #fff 0 1%, transparent 1.8%),
-    radial-gradient(circle at 86% 62%, #fff 0 1%, transparent 1.8%),
-    radial-gradient(120% 55% at 30% 105%, #141b33 0 50%, transparent 51%),
-    linear-gradient(#253159, #3d4b7c);
+.card-text {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  padding: 2.2em 0.85em 0.7em;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.78));
+  color: #fff;
 }
 
-/* Bebette between the windows */
+.card-text small {
+  color: rgb(255 255 255 / 0.75);
+  font-family: var(--font-text);
+  font-size: 0.78em;
+}
+
+.card-text strong {
+  font-size: 1.1em;
+  font-weight: 600;
+}
+
+/* Bebette between the windows, drawn over them so her wand is never
+   hidden. */
 
 .stage-bebette {
   position: relative;
+  z-index: 2;
   align-self: end;
   height: clamp(4.5rem, 8vw, 6.75rem);
 }
@@ -750,7 +777,8 @@ img.bebette-pose {
   background: url("../images/bebette-magic-fx.svg") right bottom / contain no-repeat;
 }
 
-/* Scenes. The markup alone shows "done": the new folder and its page. */
+/* Scenes: rest, drag, drop, magic, done, then fade before rest again.
+   The markup alone shows "done": the new folder and its page. */
 
 .file--new,
 .card--new,
@@ -760,8 +788,7 @@ img.bebette-pose {
   transition-timing-function: ease, cubic-bezier(0.45, 0, 0.25, 1);
 }
 
-.cursor,
-.count-one {
+.cursor {
   opacity: 0;
 }
 
@@ -772,22 +799,18 @@ img.bebette-pose {
 .files-status .count-two,
 .stage:is([data-scene="rest"], [data-scene="drag"]) .count-one {
   display: inline;
-  opacity: 1;
 }
 
 .stage:is([data-scene="rest"], [data-scene="drag"]) .count-two {
   display: none;
 }
 
-.bebette-pose--read {
-  visibility: hidden;
-}
-
-.stage[data-scene="rest"] .file--new,
-.stage[data-scene="rest"] .card--new {
+/* Fade: what the loop added leaves in place, before anything moves back. */
+.stage:is([data-scene="fade"], [data-scene="rest"]) :is(.file--new, .card--new) {
   opacity: 0;
 }
 
+/* Rest: invisible, the new folder jumps back to where the drag starts. */
 .stage[data-scene="rest"] .file--new {
   transform: translate(-4.5rem, 9rem) rotate(-8deg);
   transition-property: opacity;
@@ -797,8 +820,8 @@ img.bebette-pose {
   transform: scale(0.92);
 }
 
-/* Dragging: the folder window lights up as a drop target. */
-.stage[data-scene="drag"] .files-main {
+/* Dragging: the folder area lights up as a drop target. */
+.stage[data-scene="drag"] .files-drop {
   background: rgb(61 111 214 / 0.16);
   box-shadow: inset 0 0 0 2px var(--select);
 }
@@ -822,8 +845,31 @@ img.bebette-pose {
   transform: scale(0.92);
 }
 
-.stage[data-scene="drop"] .file--new {
-  animation: drop 0.4s ease-out;
+.bebette-pose--read {
+  visibility: hidden;
+}
+
+.stage:is([data-scene="rest"], [data-scene="drag"], [data-scene="drop"], [data-scene="fade"]) .bebette-pose--read {
+  visibility: visible;
+}
+
+.stage:is([data-scene="rest"], [data-scene="drag"], [data-scene="drop"], [data-scene="fade"]) .bebette-pose--magic {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage[data-scene="drop"] .file--new {
+    animation: drop 0.4s ease-out;
+  }
+
+  /* The stars blink like in the app: on and off, no fade. */
+  .stage[data-scene="magic"] .bebette-pose--magic::after {
+    animation: blink 0.35s steps(1) infinite;
+  }
+
+  .stage[data-scene="done"] .card--new {
+    animation: arrive 1.6s ease-out;
+  }
 }
 
 @keyframes drop {
@@ -832,38 +878,19 @@ img.bebette-pose {
   }
 }
 
-.stage:is([data-scene="rest"], [data-scene="drag"], [data-scene="drop"]) .bebette-pose--read {
-  visibility: visible;
-}
-
-.stage:is([data-scene="rest"], [data-scene="drag"], [data-scene="drop"]) .bebette-pose--magic {
-  visibility: hidden;
-}
-
-/* The stars blink like in the app: on and off, no fade. */
-.stage[data-scene="magic"] .bebette-pose--magic::after {
-  animation: blink 0.35s steps(1) infinite;
-}
-
 @keyframes blink {
   50% {
     opacity: 0;
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .stage[data-scene="done"] .card--new {
-    animation: arrive 1.6s ease-out;
-  }
-}
-
 @keyframes arrive {
   0% {
-    box-shadow: 0 0 0 0 rgb(214 66 52 / 0.55);
+    box-shadow: 0 0 0 0 rgb(233 178 90 / 0.7);
   }
 
   100% {
-    box-shadow: 0 0 0 0.9em rgb(214 66 52 / 0);
+    box-shadow: 0 0 0 0.9em rgb(233 178 90 / 0);
   }
 }
 
@@ -889,10 +916,12 @@ img.bebette-pose {
   }
 }
 
-/* Sections after the hero */
+/* Sections after the hero. Each one has its own composition: centered
+   with a zigzag, a dark full-width band for the app, a statement, and a
+   green closing band. */
 
 .band {
-  padding: clamp(5rem, 11vw, 8.5rem) var(--gutter) 0;
+  padding: var(--section) var(--gutter) 0;
 }
 
 .band-inner {
@@ -900,12 +929,13 @@ img.bebette-pose {
   margin: 0 auto;
 }
 
-/* "Your file explorer is the editor": each tip next to its drawing. */
+/* "Your file explorer is the editor": a centered opening, then the tips
+   zigzag between the text and the drawing. */
 
 .band--folders .band-inner {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  column-gap: clamp(2rem, 6vw, 5rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(2rem, 7vw, 6rem);
 }
 
 .band--folders .prose {
@@ -915,10 +945,12 @@ img.bebette-pose {
 .band--folders h2,
 .band--folders h2 + p {
   grid-column: 1 / -1;
+  justify-self: center;
+  text-align: center;
 }
 
 .band--folders h3 {
-  margin-top: clamp(3rem, 6vw, 4.5rem);
+  margin-top: clamp(3.5rem, 7vw, 5rem);
   align-self: end;
 }
 
@@ -927,23 +959,34 @@ img.bebette-pose {
   align-self: start;
 }
 
+.band--folders h3:nth-of-type(1),
+.band--folders h3:nth-of-type(1) + p,
+.band--folders h3:nth-of-type(3),
+.band--folders h3:nth-of-type(3) + p {
+  grid-column: 1;
+}
+
+.band--folders h3:nth-of-type(2),
+.band--folders h3:nth-of-type(2) + p {
+  grid-column: 2;
+}
+
 .band--folders h3:nth-of-type(1) { grid-row: 3; }
 .band--folders h3:nth-of-type(1) + p { grid-row: 4; }
 .band--folders h3:nth-of-type(2) { grid-row: 5; }
 .band--folders h3:nth-of-type(2) + p { grid-row: 6; }
 .band--folders h3:nth-of-type(3) { grid-row: 7; }
 .band--folders h3:nth-of-type(3) + p { grid-row: 8; }
-.band--folders .how--order { grid-row: 3 / 5; }
-.band--folders .how--rename { grid-row: 5 / 7; }
-.band--folders .how--draft { grid-row: 7 / 9; }
+.band--folders .how--order { grid-row: 3 / 5; grid-column: 2; }
+.band--folders .how--rename { grid-row: 5 / 7; grid-column: 1; }
+.band--folders .how--draft { grid-row: 7 / 9; grid-column: 2; }
 
 .how {
-  grid-column: 2;
   align-self: center;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 3rem minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) 2.75rem minmax(0, 1fr);
   align-items: center;
-  margin: clamp(3rem, 6vw, 4.5rem) 0 0;
+  margin: clamp(3.5rem, 7vw, 5rem) 0 0;
 }
 
 .how-arrow {
@@ -977,33 +1020,33 @@ img.bebette-pose {
   display: flex;
   align-items: center;
   gap: 0.6em;
-  height: 2.2em;
+  height: 2.3em;
   padding: 0 0.7em;
-  background: linear-gradient(var(--window-bar-top), var(--window-bar));
-  box-shadow: inset 0 -1px 0 var(--window-line);
+  background: var(--window-bar);
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.4);
   font-weight: 600;
   font-size: 0.85em;
   white-space: nowrap;
 }
 
 .mini-bar .win-dots i {
-  width: 0.6rem;
-  height: 0.6rem;
+  width: 0.62rem;
+  height: 0.62rem;
 }
 
 .mini-bar .win-address {
-  padding-block: 0.1em;
+  padding-block: 0.15em;
   font-weight: 400;
   font-size: 0.95em;
 }
 
 .mini-body {
-  padding: 0.6rem 0.7rem 0.75rem;
+  padding: 0.65rem 0.75rem 0.8rem;
 }
 
 .mini--site .mini-body {
-  font-family: var(--font-site);
   color: var(--site-ink);
+  font-family: var(--font-site);
 }
 
 .mini-row {
@@ -1050,9 +1093,9 @@ img.bebette-pose {
 
 .mini-nav {
   display: flex;
-  align-items: baseline;
-  gap: 0.8rem;
-  padding: 0.2rem 0;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.15rem 0;
 }
 
 .mini-nav strong {
@@ -1061,36 +1104,43 @@ img.bebette-pose {
   font-size: 1.05rem;
 }
 
-.mini-nav span {
+.mini-nav span:not(.site-avatar) {
   color: var(--site-muted);
+}
+
+.mini-nav .site-avatar {
+  width: 1.4rem;
+  height: 1.4rem;
 }
 
 .mini-title {
   padding: 0.15rem 0 0.1rem;
-  font-size: 1.6rem;
+  font-size: 1.7rem;
   line-height: 1.1;
 }
 
 .mini-card {
   display: grid;
-  grid-template-columns: 4.5rem 1fr;
+  grid-template-columns: 4.75rem 1fr;
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.75rem;
   padding: 0.4rem;
-  border-radius: 8px;
+  border-radius: 10px;
   outline: 2px dashed rgb(255 255 255 / 0.25);
   outline-offset: -2px;
 }
 
-.mini-card .card-pic {
-  border-radius: 4px;
+.mini-card img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
   opacity: 0.55;
 }
 
 .mini-card-text {
   display: grid;
   justify-items: start;
-  gap: 0.25rem;
+  gap: 0.3rem;
 }
 
 .mini-card em {
@@ -1109,6 +1159,11 @@ img.bebette-pose {
     grid-template-columns: 1fr;
   }
 
+  .band--folders .band-inner > *,
+  .band--folders .prose > * {
+    grid-column: 1 !important;
+  }
+
   .band--folders h3:nth-of-type(1) { grid-row: 3; }
   .band--folders h3:nth-of-type(1) + p { grid-row: 4; }
   .band--folders .how--order { grid-row: 5; }
@@ -1120,7 +1175,6 @@ img.bebette-pose {
   .band--folders .how--draft { grid-row: 11; }
 
   .how {
-    grid-column: 1;
     margin-top: 1.5rem;
   }
 }
@@ -1142,7 +1196,17 @@ img.bebette-pose {
   }
 }
 
-/* Test, Build, Host: the real app, then one column per button. */
+/* The app and the terminal share one dark full-width band. */
+
+.band--buttons,
+.band--terminal {
+  background: var(--night-deep);
+}
+
+.band--buttons {
+  margin-top: var(--section);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+}
 
 .band--buttons .band-inner {
   display: grid;
@@ -1156,34 +1220,32 @@ img.bebette-pose {
 
 .band--buttons h2,
 .band--buttons h2 + p,
-.console-photo {
+.desktop {
   grid-column: 1 / -1;
 }
 
-.console-photo {
-  grid-row: 3;
-  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+.band--buttons h2,
+.band--buttons h2 + p {
+  justify-self: center;
+  text-align: center;
 }
 
-.console-photo img {
-  width: 100%;
-  height: auto;
-  border-radius: 1rem;
-  outline: 1px solid rgb(255 255 255 / 0.1);
-  outline-offset: -1px;
-  box-shadow: 0 40px 70px -35px rgb(0 0 0 / 0.9);
+.desktop {
+  grid-row: 3;
 }
 
 .band--buttons h3 {
   grid-row: 4;
-  margin-top: clamp(2.5rem, 5vw, 3.5rem);
-  padding-top: 1rem;
-  border-top: 1px dashed var(--rule);
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  text-align: center;
 }
 
 .band--buttons h3 + p {
   grid-row: 5;
+  justify-self: center;
+  max-width: 20rem;
   margin-top: 0.5rem;
+  text-align: center;
 }
 
 .band--buttons h3:nth-of-type(1),
@@ -1198,7 +1260,8 @@ img.bebette-pose {
     grid-template-columns: 1fr;
   }
 
-  .band--buttons .band-inner * {
+  .band--buttons .band-inner > *,
+  .band--buttons .prose > * {
     grid-column: 1 !important;
   }
 
@@ -1208,19 +1271,204 @@ img.bebette-pose {
   .band--buttons h3:nth-of-type(2) + p { grid-row: 7; }
   .band--buttons h3:nth-of-type(3) { grid-row: 8; }
   .band--buttons h3:nth-of-type(3) + p { grid-row: 9; }
+
+  .band--buttons h3 {
+    margin-top: 2rem;
+  }
 }
 
-/* Terminal: a footnote to the app section, so it sits close under it. */
+/* The computer: a screen with its wallpaper, menu bar, desktop folder,
+   the app and a dock, on a stand. Everything inside scales with the
+   screen's font size. */
+
+.desktop {
+  width: 100%;
+  max-width: 62rem;
+  justify-self: center;
+  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+}
+
+.desktop-screen {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  background: #0d1220 url("../images/wallpaper-airport.webp") center 60% / cover;
+  box-shadow:
+    0 0 0 clamp(6px, 1vw, 12px) #0b0b0b,
+    0 0 0 calc(clamp(6px, 1vw, 12px) + 1px) rgb(255 255 255 / 0.12),
+    0 50px 90px -40px rgb(0 0 0 / 0.95);
+  font-family: var(--font-text);
+  font-size: clamp(0.5rem, 1.25vw, 0.95rem);
+}
+
+.desktop-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  height: 2.1em;
+  padding: 0 1.1em;
+  background: rgb(15 15 18 / 0.5);
+  backdrop-filter: blur(16px) saturate(1.4);
+  color: #f2f0eb;
+  font-size: 0.95em;
+  font-weight: 500;
+}
+
+.desktop-mark {
+  width: 1.5em;
+  aspect-ratio: 1959 / 1444;
+  background: currentColor;
+  mask: url("../images/bebette.svg") center / contain no-repeat;
+}
+
+.desktop-clock {
+  margin-left: auto;
+}
+
+.desktop-icon {
+  position: absolute;
+  top: 3.6em;
+  right: 1.6em;
+  display: grid;
+  justify-items: center;
+  gap: 0.35em;
+  color: #fff;
+  font-size: 0.95em;
+  font-weight: 500;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.9);
+}
+
+.desktop-icon svg {
+  width: 4em;
+  height: auto;
+  aspect-ratio: 64 / 52;
+  filter: drop-shadow(0 3px 5px rgb(0 0 0 / 0.5));
+}
+
+.desktop-app {
+  position: absolute;
+  top: 47%;
+  left: 47%;
+  width: 70%;
+  height: auto;
+  translate: -50% -50%;
+  border-radius: 1em;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.45),
+    0 2.5em 4em -1em rgb(0 0 0 / 0.75);
+}
+
+.desktop-dock {
+  position: absolute;
+  bottom: 0.9em;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  gap: 0.6em;
+  padding: 0.55em;
+  border-radius: 1.4em;
+  background: rgb(30 30 34 / 0.45);
+  backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16);
+}
+
+.dock-app {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 3.4em;
+  height: 3.4em;
+  border-radius: 0.85em;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+}
+
+.dock-app--files {
+  background: linear-gradient(#f3f1ec, #d9d6ce);
+}
+
+.dock-app--files svg {
+  width: 72%;
+  height: auto;
+}
+
+.dock-app--browser {
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 34%, #fff 35% 39%, transparent 40%),
+    linear-gradient(90deg, transparent 48%, #fff 48% 52%, transparent 52%),
+    linear-gradient(160deg, #5aa7f2, #2f5fc9);
+}
+
+.dock-app--terminal {
+  background: #141414;
+  color: var(--green);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.1em;
+}
+
+.dock-app--webette {
+  background: var(--red);
+}
+
+.dock-app--webette::before {
+  content: "";
+  width: 72%;
+  aspect-ratio: 1959 / 1444;
+  background: #fff;
+  mask: url("../images/bebette.svg") center / contain no-repeat;
+}
+
+/* The dot under an open app. */
+.dock-app.is-open::after {
+  content: "";
+  position: absolute;
+  bottom: -0.45em;
+  width: 0.3em;
+  height: 0.3em;
+  border-radius: 50%;
+  background: #fff;
+}
+
+/* Small screens: the app gets room above the dock, the desktop folder
+   steps aside. */
+@media (max-width: 40rem) {
+  .desktop-app {
+    top: 45%;
+    left: 50%;
+    width: 64%;
+  }
+
+  .desktop-icon {
+    display: none;
+  }
+}
+
+.desktop-stand {
+  width: 22%;
+  height: clamp(1.5rem, 3.5vw, 3rem);
+  margin: clamp(6px, 1vw, 12px) auto 0;
+  background: linear-gradient(#2b2b2b, #161616);
+  clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%);
+}
+
+/* Terminal: still the app's band; the terminal leads, the text answers. */
 
 .band--terminal {
-  padding-top: clamp(3rem, 6vw, 4.5rem);
+  padding-bottom: var(--section);
 }
 
 .band--terminal .band-inner {
   display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
   gap: 2rem clamp(2rem, 6vw, 5rem);
   align-items: center;
+}
+
+.band--terminal .prose {
+  order: 2;
 }
 
 .band--terminal .prose p {
@@ -1314,25 +1562,33 @@ img.bebette-pose {
     grid-template-columns: 1fr;
   }
 
+  .band--terminal .prose {
+    order: 0;
+  }
+
   .terminal-screen {
     font-size: clamp(0.62rem, 2.6vw, 0.8rem);
   }
 }
 
-/* Your site stays yours */
+/* Your site stays yours: a statement, the title large on the left and
+   the reasons on the right. */
 
 .band--yours .prose {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   column-gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
 }
 
 .band--yours h2 {
   grid-row: 1 / span 2;
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  line-height: 1.02;
 }
 
 .band--yours h2 + p {
-  margin-top: 0;
+  margin-top: 0.5rem;
 }
 
 .band--yours p {
@@ -1349,15 +1605,52 @@ img.bebette-pose {
   }
 }
 
-/* Coming soon: one red key, the one of the tutorial site. */
+/* Coming soon: the page closes on the hero's green, centered, with one
+   red key. */
 
 .band--get {
-  padding-bottom: clamp(5rem, 11vw, 8rem);
+  margin-top: var(--section);
+  padding-bottom: var(--section);
+  background:
+    radial-gradient(90% 120% at 50% 0%, rgb(255 255 255 / 0.14), transparent 60%),
+    var(--green);
+  color: var(--ink);
+  text-align: center;
+}
+
+.band--get .band-inner {
+  display: grid;
+  justify-items: center;
+}
+
+.get-bebette {
+  width: 6rem;
+  height: auto;
+  margin-bottom: 1.5rem;
+  image-rendering: pixelated;
+  filter: brightness(0.35) saturate(0.6);
 }
 
 .band--get .prose {
   display: grid;
-  justify-items: start;
+  justify-items: center;
+}
+
+.band--get .prose h2,
+.band--get .prose p {
+  color: var(--ink);
+}
+
+.band--get .prose h2 + p {
+  max-width: 34rem;
+}
+
+.band--get a:hover {
+  color: var(--night-deep);
+}
+
+.band--get :focus-visible {
+  outline-color: var(--ink);
 }
 
 /* Main frame and text */
@@ -1366,7 +1659,7 @@ a.webt-md.button {
   display: block;
   width: fit-content;
   max-width: 100%;
-  margin: 2.75rem 0 1.25rem 0.3rem;
+  margin: 2.75rem auto 1.25rem;
   background:
     radial-gradient(83% 60% at 50% -40%, var(--accent), hsla(0, 0%, 0%, 0)),
     radial-gradient(83% 60% at 50% 140%, var(--accent), hsla(0, 0%, 0%, 0)),
@@ -1478,7 +1771,6 @@ a.webt-md.button:hover::before {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 2rem 4rem;
   padding: clamp(2.5rem, 6vw, 4rem) max(var(--gutter), (100% - var(--page)) / 2 + var(--gutter));
-  border-top: 1px dashed var(--rule);
   background: var(--night-deep);
   color: var(--muted);
   font-size: 1rem;
@@ -1502,6 +1794,10 @@ a.webt-md.button:hover::before {
   height: auto;
   margin-bottom: 1rem;
   image-rendering: pixelated;
+}
+
+.footer-credits {
+  font-size: 0.875rem;
 }
 
 @media (max-width: 46rem) {

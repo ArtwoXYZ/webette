@@ -3,7 +3,8 @@
   is dropped into Notes, Bebette waves her wand, the page shows up on the
   site. `data-scene` on the stage drives it (assets/js/stage.js); the
   markup starts on the last scene, so without JavaScript the story is
-  already told. The symbols below are reused by partial/folders-art.hbs.
+  already told. The symbols below are reused by the other drawings of the
+  page (partial/folders-art.hbs, partial/desktop.hbs).
 --}}
 <figure class="stage" data-scene="done" aria-labelledby="stage-story">
   <svg class="symbols" aria-hidden="true">
@@ -21,6 +22,9 @@
       <path d="M4 9a5 5 0 0 1 5-5h14.5a4 4 0 0 1 2.9 1.2L31 10h24a5 5 0 0 1 5 5v4H4z" fill="url(#folder-back)" />
       <rect x="2" y="15" width="60" height="35" rx="5" fill="url(#folder-front)" />
       <path d="M7 18.5h50" stroke="#fbe7b8" stroke-width="1.5" stroke-linecap="round" />
+    </symbol>
+    <symbol id="icon-folder-line" viewBox="0 0 24 24">
+      <path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
     </symbol>
     <symbol id="icon-text" viewBox="0 0 44 56">
       <path d="M5 2h24l13 13v36a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z" fill="#fff" stroke="#b5b1a7" stroke-width="2" />
@@ -40,7 +44,21 @@
       <text x="22" y="38.2" text-anchor="middle" font-family="Fira Sans Condensed, sans-serif" font-weight="600" font-size="9" fill="#fff">webt</text>
     </symbol>
     <symbol id="icon-chevrons" viewBox="0 0 28 12">
-      <path d="M7 2 3 6l4 4M21 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M7 2 3 6l4 4M21 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="icon-grid" viewBox="0 0 16 16">
+      <path d="M2.5 2.5h4v4h-4zM9.5 2.5h4v4h-4zM2.5 9.5h4v4h-4zM9.5 9.5h4v4h-4z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 16 16">
+      <circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.4" />
+      <path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+    </symbol>
+    <symbol id="icon-reload" viewBox="0 0 16 16">
+      <path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v3h-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="icon-lock" viewBox="0 0 16 16">
+      <rect x="3.5" y="7" width="9" height="6.5" rx="1.5" fill="currentColor" />
+      <path d="M5.5 7V5.5a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" stroke-width="1.4" />
     </symbol>
   </svg>
 
@@ -48,27 +66,31 @@
     <div class="stage-col stage-col--folder">
       <p class="stage-label">Your folder</p>
       <div class="win win--files">
-        <div class="win-bar">
+        <div class="files-side">
           <span class="win-dots"><i></i><i></i><i></i></span>
-          <svg class="win-arrows"><use href="#icon-chevrons" /></svg>
-          <span class="win-title"><svg><use href="#icon-folder" /></svg>Notes</span>
-        </div>
-        <div class="files">
-          <ul class="files-side">
-            <li class="files-side-root">my-site</li>
-            <li><svg><use href="#icon-folder" /></svg>About</li>
-            <li class="is-selected"><svg><use href="#icon-folder" /></svg>Notes</li>
-            <li><svg><use href="#icon-folder" /></svg>_templates</li>
+          <p class="files-side-root">my-site</p>
+          <ul>
+            <li><svg><use href="#icon-folder-line" /></svg>About</li>
+            <li class="is-selected"><svg><use href="#icon-folder-line" /></svg>Notes</li>
+            <li><svg><use href="#icon-folder-line" /></svg>_templates</li>
           </ul>
-          <div class="files-main">
+        </div>
+        <div class="files-main">
+          <div class="files-toolbar">
+            <svg class="win-arrows"><use href="#icon-chevrons" /></svg>
+            <strong>Notes</strong>
+            <svg class="win-tool"><use href="#icon-grid" /></svg>
+            <svg class="win-tool"><use href="#icon-search" /></svg>
+          </div>
+          <div class="files-drop">
             <div class="files-grid">
               <div class="file">
                 <svg><use href="#icon-folder" /></svg>
-                <span>01 First day</span>
+                <span>01 Hotel lobby</span>
               </div>
               <div class="file file--new">
                 <svg><use href="#icon-folder" /></svg>
-                <span>02 Night walk</span>
+                <span>02 Reception room</span>
                 <svg class="cursor" viewBox="0 0 16 24">
                   <path d="M1 1v19l5-5 4 8 3-1.5-4-8h7z" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round" />
                 </svg>
@@ -90,32 +112,32 @@
     <div class="stage-col stage-col--site">
       <p class="stage-label">Your website</p>
       <div class="win win--browser">
-        <div class="win-bar win-bar--tabs">
+        <div class="win-tabs">
           <span class="win-dots"><i></i><i></i><i></i></span>
           <span class="win-tab"><img src="{{asset 'images/bebette-pixel.png'}}" alt="" />Notes – My site</span>
         </div>
         <div class="win-toolbar">
           <svg class="win-arrows"><use href="#icon-chevrons" /></svg>
-          <span class="win-address">my-site.example/notes</span>
+          <svg class="win-tool"><use href="#icon-reload" /></svg>
+          <span class="win-address"><svg><use href="#icon-lock" /></svg>my-site.example/notes</span>
         </div>
         <div class="site">
           <div class="site-head">
+            <span class="site-avatar"></span>
             <strong>My site</strong>
             <span>About</span>
             <span class="is-current">Notes</span>
           </div>
           <p class="site-title">Notes</p>
-          <p class="site-lede">Little things, written down.</p>
+          <p class="site-lede">Places I have been, written down.</p>
           <div class="site-cards">
             <div class="card">
-              <span class="card-pic card-pic--day"></span>
-              <small>Oct 3</small>
-              <strong>First day</strong>
+              <img src="{{asset 'images/photo-lobby.webp'}}" alt="" />
+              <span class="card-text"><small>Oct 3</small><strong>Hotel lobby</strong></span>
             </div>
             <div class="card card--new">
-              <span class="card-pic card-pic--night"></span>
-              <small>Oct 21</small>
-              <strong>Night walk</strong>
+              <img src="{{asset 'images/photo-reception.webp'}}" alt="" />
+              <span class="card-text"><small>Oct 21</small><strong>Reception room</strong></span>
             </div>
           </div>
         </div>
@@ -128,8 +150,8 @@
   </button>
 
   <figcaption id="stage-story" class="visually-hidden">
-    A folder window and a browser window. A folder named 02 Night walk is
-    dropped into the Notes folder, and a Night walk page appears on the
-    website, next to First day.
+    A folder window and a browser window. A folder named 02 Reception room
+    is dropped into the Notes folder, and a Reception room page appears on
+    the website, next to Hotel lobby.
   </figcaption>
 </figure>

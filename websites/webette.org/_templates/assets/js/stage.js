@@ -1,5 +1,6 @@
 // Plays the hero scene in a loop: a folder is dragged into Notes, Bebette
-// waves her wand, the page appears on the site. Each scene is a value of
+// waves her wand, the page appears on the site, then everything new fades
+// out before the loop starts again. Each scene is a value of
 // `data-scene` on the stage; site.css draws what each one looks like.
 (() => {
   const stage = document.querySelector(".stage");
@@ -12,6 +13,7 @@
     ["drop", 700],
     ["magic", 1100],
     ["done", 3600],
+    ["fade", 600],
   ];
   const pause = stage.querySelector(".stage-pause");
   let index = 0;
