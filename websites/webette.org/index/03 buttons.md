@@ -4,11 +4,11 @@ The webette app is a small console. Choose your site folder, then press a button
 
 ### Test
 
-See your site in your browser as you work. Each time you save, the page refreshes.
+Watch your site in your browser. It refreshes each time you save.
 
 ### Build
 
-Get the finished website in a `_public` folder, ready for any web host.
+Get the finished site in a `_public` folder, ready for any web host.
 
 ### Host
 
