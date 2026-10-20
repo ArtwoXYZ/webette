@@ -1,0 +1,950 @@
+/* webette.org. The page borrows the desktop app's materials: grey plastic,
+   a signal red, an LCD screen with black figures. The console in the hero
+   is the one loud thing; everything after it stays calm. */
+
+:root {
+  --plastic: #eeeeee;
+  --plastic-shade: #dcdcda;
+  --plastic-deep: #c4c4c1;
+  --red: hsl(3 64% 51%);
+  --red-dark: hsl(3 62% 40%);
+  --lcd: #a9aca6;
+  --ink: #000;
+  --ghost: rgb(0 0 0 / 0.075);
+  --text: #1f1f1f;
+  --text-soft: hsl(31.6 9.3% 34%);
+  --key: #d4d4d2;
+
+  --font-mono: "Drafting Mono", ui-monospace, monospace;
+  --font-text: "Fira Sans Condensed", "Arial Narrow", sans-serif;
+
+  --measure: 36rem;
+  --page: 72rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --radius: 0.75rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--plastic);
+  color: var(--text);
+  font-family: var(--font-text);
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--red-dark);
+}
+
+:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.5rem 1rem;
+  background: var(--ink);
+  color: var(--plastic);
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Header */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  flex-wrap: wrap;
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 1.25rem var(--gutter);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--red);
+}
+
+.brand-mark {
+  width: 3rem;
+  aspect-ratio: 1959 / 1444;
+  background: currentColor;
+  mask: url("../images/bebette.svg") center / contain no-repeat;
+}
+
+.brand-name {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
+}
+
+.site-nav {
+  display: flex;
+  gap: 0.25rem 1.5rem;
+  flex-wrap: wrap;
+  font-weight: 500;
+}
+
+.site-nav a {
+  text-decoration: none;
+  padding-block: 0.25rem;
+}
+
+.site-nav a:hover {
+  text-decoration: underline;
+}
+
+/* Prose shared by every section */
+
+.prose > * {
+  margin-block: 0;
+}
+
+.prose > * + * {
+  margin-top: 1rem;
+}
+
+.prose h1,
+.prose h2 {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.prose h2 {
+  font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  max-width: 22ch;
+}
+
+.prose h2 + p {
+  margin-top: 1.25rem;
+}
+
+.prose p {
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+/* Hero */
+
+.hero {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vw, 3.5rem) var(--gutter) 0;
+}
+
+.hero-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: 1.5rem 3rem;
+  align-items: end;
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.hero-copy h1 {
+  font-size: clamp(2.25rem, 5.2vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  max-width: 17ch;
+}
+
+.hero-copy p {
+  margin: 0;
+  font-size: 1.3125rem;
+  line-height: 1.45;
+  color: var(--text-soft);
+}
+
+@media (max-width: 52rem) {
+  .hero-copy {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The console: plastic shell, sides, screen bezel. Shapes and shadows
+   follow the desktop app (packages/app/src/web/style.css). */
+
+.console {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(7rem, 1fr) minmax(0, 5.6fr) minmax(7rem, 1fr);
+  grid-template-areas: "left main right";
+  gap: clamp(0.75rem, 1.6vw, 1.5rem);
+  padding: clamp(0.75rem, 1.6vw, 1.5rem);
+  background: var(--plastic);
+  border-radius: 1.4rem;
+  box-shadow:
+    inset 0 2px 0 #fff,
+    inset 0 -6px 10px rgb(0 0 0 / 0.08),
+    0 1px 0 1px var(--plastic-deep),
+    0 24px 40px -18px rgb(0 0 0 / 0.45),
+    0 6px 14px -6px rgb(0 0 0 / 0.25);
+}
+
+.console-side {
+  border-radius: var(--radius);
+  background: var(--plastic);
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.08),
+    0 2px 10px -2px rgb(0 0 0 / 0.35);
+  padding: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+
+.console-side--left {
+  grid-area: left;
+}
+
+.console-side--right {
+  grid-area: right;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding-top: clamp(1rem, 2vw, 1.75rem);
+}
+
+.speaker {
+  width: 100%;
+  stroke: color-mix(in srgb, var(--ink) 40%, var(--plastic));
+  filter: drop-shadow(0 2px 0 rgb(255 255 255 / 0.7)) drop-shadow(0 -1px 0 rgb(0 0 0 / 0.35));
+}
+
+.console-main {
+  grid-area: main;
+  min-width: 0;
+}
+
+.screen-bezel {
+  background: var(--ink);
+  border-radius: var(--radius);
+  padding: clamp(0.45rem, 1vw, 0.75rem);
+  box-shadow:
+    0 0 0 clamp(0.4rem, 0.9vw, 0.7rem) var(--plastic),
+    0 0 0 calc(clamp(0.4rem, 0.9vw, 0.7rem) + 1px) rgb(0 0 0 / 0.25),
+    inset 0 0 2px #000;
+}
+
+/* Pill keys: the MUTE and SETTINGS keys of the app. */
+
+.pill {
+  display: grid;
+  justify-items: center;
+  gap: 0.45rem;
+}
+
+.pill-key {
+  width: 4.25rem;
+  height: 2.1rem;
+  padding: 0;
+  border: 1px solid rgb(0 0 0 / 0.75);
+  border-radius: 99px;
+  background: hsl(30 6% 36%);
+  cursor: pointer;
+  box-shadow:
+    inset 0 -4px 1px rgb(0 0 0 / 0.35),
+    inset 0 3px 4px rgb(255 245 213 / 0.25),
+    0 0 0 4px var(--plastic),
+    0 0 0 5px rgb(0 0 0 / 0.45),
+    0 3px 6px 4px rgb(0 0 0 / 0.25);
+  transition: transform 60ms steps(1), box-shadow 60ms steps(1);
+}
+
+.pill-key:hover {
+  background: hsl(30 6% 32%);
+}
+
+.pill-key:active,
+.pill-key[aria-pressed="true"] {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 -1px 1px rgb(0 0 0 / 0.35),
+    inset 0 2px 6px rgb(0 0 0 / 0.5),
+    0 0 0 4px var(--plastic),
+    0 0 0 5px rgb(0 0 0 / 0.45),
+    0 1px 3px 3px rgb(0 0 0 / 0.2);
+}
+
+.pill-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+/* The LCD. Every figure is drawn; unlit ones stay as faint ghosts. */
+
+.lcd {
+  --lcd-text: clamp(0.62rem, 1.15vw, 0.95rem);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "progress progress"
+    "caption caption"
+    "folder site"
+    "floor floor";
+  column-gap: clamp(1rem, 3vw, 2.5rem);
+  overflow: hidden;
+  background:
+    linear-gradient(170deg, rgb(255 255 255 / 0.18), transparent 45%),
+    var(--lcd);
+  border-radius: calc(var(--radius) - 0.35rem);
+  box-shadow: inset 0 3px 2px rgb(0 0 0 / 0.3);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--lcd-text);
+  line-height: 1.45;
+  user-select: none;
+}
+
+.lcd [data-on] {
+  color: var(--ghost);
+}
+
+.lcd [data-on].on {
+  color: var(--ink);
+}
+
+.lcd-progress {
+  grid-area: progress;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 0.3rem;
+  padding: 0.5rem;
+  background: linear-gradient(90deg,
+      hsl(3 45% 62% / 0.55) 0 37.5%,
+      hsl(45 70% 70% / 0.6) 37.5% 75%,
+      hsl(120 45% 62% / 0.55) 75%);
+}
+
+.lcd-progress span {
+  height: clamp(0.6rem, 1.4vw, 1.1rem);
+  background: var(--ghost);
+}
+
+.lcd-progress span.on {
+  background: rgb(0 0 0 / 0.8);
+}
+
+.lcd-caption {
+  grid-area: caption;
+  display: grid;
+  margin: 0;
+  padding: clamp(0.6rem, 1.4vw, 1.1rem) clamp(0.75rem, 2vw, 1.5rem) 0;
+  font-weight: 700;
+  font-size: calc(var(--lcd-text) * 1.3);
+}
+
+/* Captions replace each other instead of ghosting: overlapping sentences
+   would be unreadable. */
+.lcd-caption span {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.lcd-caption span.on {
+  visibility: visible;
+}
+
+.lcd-folder {
+  grid-area: folder;
+  margin: 0;
+  font: inherit;
+  padding: clamp(0.6rem, 1.6vw, 1.25rem) 0 0 clamp(0.75rem, 2vw, 1.5rem);
+}
+
+/* Only the lines keep their spaces: the template's own indentation must
+   not reach the screen. */
+.lcd-folder > span {
+  display: block;
+  white-space: pre;
+}
+
+.lcd-swap {
+  display: inline-grid;
+}
+
+.lcd-swap > span {
+  grid-area: 1 / 1;
+}
+
+.lcd-site {
+  grid-area: site;
+  align-self: start;
+  margin: clamp(0.6rem, 1.6vw, 1.25rem) clamp(0.75rem, 2vw, 1.5rem) 0 0;
+  padding: 0 0 0.8em;
+  border: 2px solid var(--ink);
+  border-radius: 0.4rem;
+  font-family: var(--font-text);
+  font-size: calc(var(--lcd-text) * 1.2);
+}
+
+.lcd-site-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75em;
+  padding: 0.35em 0.7em;
+  border-bottom: 2px solid var(--ink);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.85em;
+}
+
+.lcd-site-menu {
+  display: flex;
+  gap: 0.8em;
+  font-weight: 400;
+}
+
+.lcd-site-title {
+  display: block;
+  padding: 0.6em 0.7em 0.2em;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.3em;
+}
+
+.lcd-site-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.3em 0.7em;
+}
+
+.lcd-site-item i {
+  width: 2.4em;
+  aspect-ratio: 4 / 3;
+  border: 2px solid currentColor;
+  border-radius: 2px;
+  background:
+    linear-gradient(135deg, transparent 55%, currentColor 55% 62%, transparent 62%),
+    linear-gradient(45deg, transparent 60%, currentColor 60% 68%, transparent 68%);
+}
+
+.lcd-floor {
+  grid-area: floor;
+  position: relative;
+  height: clamp(5.5rem, 13vw, 9.5rem);
+  margin-top: clamp(0.25rem, 1vw, 0.75rem);
+  border-bottom: clamp(0.6rem, 1.3vw, 1.1rem) solid rgb(0 0 0 / 0.12);
+}
+
+.bebette,
+.bebette-stars {
+  position: absolute;
+  bottom: -0.2rem;
+  height: 86%;
+  width: auto;
+  opacity: 0.075;
+}
+
+.bebette.on,
+.bebette-stars.on {
+  opacity: 1;
+}
+
+.bebette--work {
+  left: 7%;
+}
+
+.bebette--read {
+  left: 38%;
+}
+
+.bebette--magic {
+  left: 66%;
+}
+
+.bebette-stars {
+  left: calc(66% + 13.5%);
+  bottom: 38%;
+  height: 40%;
+}
+
+/* Narrow screens: the console loses its sides, the keys sit under the
+   screen, and the folder stacks above the site. */
+@media (max-width: 46rem) {
+  .console {
+    grid-template-columns: 1fr;
+    grid-template-areas: "main" "right";
+    border-radius: 1rem;
+  }
+
+  .console-side--left {
+    display: none;
+  }
+
+  .console-side--right {
+    flex-direction: row;
+    justify-content: center;
+    gap: 2.5rem;
+    padding: 0.9rem 0 0.6rem;
+    box-shadow: none;
+  }
+
+  .lcd {
+    --lcd-text: clamp(0.72rem, 3.2vw, 0.9rem);
+    grid-template-columns: 1fr;
+    grid-template-areas: "progress" "caption" "folder" "site" "floor";
+  }
+
+  .lcd-site {
+    margin-left: clamp(0.75rem, 2vw, 1.5rem);
+  }
+
+  .lcd-floor {
+    height: 6rem;
+  }
+}
+
+/* Sections after the hero */
+
+.band {
+  padding: clamp(4rem, 9vw, 7rem) var(--gutter) 0;
+}
+
+.band-inner {
+  max-width: var(--page);
+  margin: 0 auto;
+}
+
+/* The words: the tree on one side, what each word means on the other. */
+
+.band--words .band-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  column-gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+
+.band--words .band-inner > * {
+  grid-column: 1;
+}
+
+.band--words .band-inner > ul {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.band--words pre {
+  margin-top: 2rem;
+  padding: 1.25rem 1.5rem;
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow:
+    inset 0 2px 3px rgb(0 0 0 / 0.12),
+    0 1px 0 #fff,
+    0 0 0 1px var(--plastic-shade);
+  overflow-x: auto;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.band--words pre code {
+  font-size: inherit;
+}
+
+/* Term and folder on the first line; the definition, an anonymous text
+   run, wraps under them at full width. */
+.band--words li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+  padding: 1.1rem 0;
+  border-top: 1px dashed var(--plastic-deep);
+}
+
+.band--words li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.band--words li strong {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+
+.band--words li code {
+  color: var(--red-dark);
+}
+
+@media (max-width: 52rem) {
+  .band--words .band-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .band--words .band-inner > ul {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 2.5rem;
+  }
+}
+
+/* Test, Build, Host: the red side panel of the console, with its keys. */
+
+.band--buttons {
+  margin-top: clamp(4rem, 9vw, 7rem);
+  padding: clamp(1rem, 2.5vw, 2rem);
+  background: var(--red);
+  color: #fff;
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.5),
+    inset 0 -6px 0 rgb(0 0 0 / 0.18);
+}
+
+.band--buttons .band-inner {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(1.5rem, 4vw, 3.5rem);
+  padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.25rem, 4vw, 3.5rem);
+  border: 3px solid var(--plastic);
+  border-radius: 1rem;
+}
+
+.band--buttons .band-inner > h2,
+.band--buttons .band-inner > p {
+  grid-column: 1 / -1;
+}
+
+.band--buttons h2,
+.band--buttons a:hover {
+  color: #fff;
+}
+
+.band--buttons h3 {
+  grid-row: 3;
+  display: grid;
+  justify-items: start;
+  gap: 0.85rem;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* The key above each label: the BUILD and HOST keys of the app. */
+.band--buttons h3::before {
+  content: "";
+  width: 6.5rem;
+  height: 3.4rem;
+  margin: 0.6rem 0 0.4rem 0.6rem;
+  border-radius: 0.35rem;
+  background: var(--key);
+  box-shadow:
+    inset 0 -0.55rem 1px rgb(0 0 0 / 0.22),
+    inset 0 0.3rem 0 #fff,
+    0 0 0 2px var(--ink),
+    0 0 0 0.6rem var(--plastic),
+    0 0 0 calc(0.6rem + 1px) rgb(0 0 0 / 0.6),
+    0 0.6rem 0.9rem 0.6rem rgb(0 0 0 / 0.3);
+}
+
+.band--buttons h3:nth-of-type(1) {
+  grid-column: 1;
+}
+
+.band--buttons h3:nth-of-type(2) {
+  grid-column: 2;
+}
+
+.band--buttons h3:nth-of-type(3) {
+  grid-column: 3;
+}
+
+.band--buttons h3 + p {
+  grid-row: 4;
+  margin-top: 0.75rem;
+}
+
+.band--buttons h3:nth-of-type(1) + p {
+  grid-column: 1;
+}
+
+.band--buttons h3:nth-of-type(2) + p {
+  grid-column: 2;
+}
+
+.band--buttons h3:nth-of-type(3) + p {
+  grid-column: 3;
+}
+
+/* Host is not there yet: its key looks unplugged. */
+.band--buttons h3:nth-of-type(3)::before {
+  background: color-mix(in srgb, var(--key) 70%, var(--red));
+}
+
+.band--buttons p:last-child {
+  grid-row: 5;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  padding-top: 1.25rem;
+  border-top: 1px dashed rgb(255 255 255 / 0.55);
+  max-width: none;
+}
+
+.band--buttons code {
+  padding: 0.05em 0.35em;
+  border-radius: 0.25rem;
+  background: rgb(0 0 0 / 0.2);
+}
+
+@media (max-width: 52rem) {
+  .band--buttons .band-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .band--buttons .band-inner > * {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+  }
+}
+
+/* Small files: a file name, then what it does. */
+
+.band--small-files ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 2.5rem;
+  max-width: 54rem;
+}
+
+.band--small-files li {
+  display: grid;
+  grid-template-columns: 13rem 1fr;
+  gap: 0.5rem 1.5rem;
+  align-items: baseline;
+  padding: 1rem 0;
+  border-top: 1px dashed var(--plastic-deep);
+}
+
+.band--small-files li:last-child {
+  border-bottom: 1px dashed var(--plastic-deep);
+}
+
+.band--small-files li code {
+  justify-self: start;
+  padding: 0.1em 0.65em;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  white-space: pre;
+}
+
+@media (max-width: 40rem) {
+  .band--small-files li {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Get webette. The links use the red squircle keys of the tutorial site. */
+
+.band--get {
+  padding-bottom: clamp(4rem, 9vw, 7rem);
+}
+
+.band--get ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem 2.25rem;
+}
+
+.band--get li a {
+  --accent: var(--red);
+  --squircle: 3rem;
+  display: block;
+  position: relative;
+  z-index: 0;
+  padding: 1.05rem 1.6rem 1rem;
+  border-radius: 0.2rem;
+  color: rgb(255 255 255 / 0.92);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 1.05rem;
+  text-decoration: none;
+  text-shadow: 1px -1px 1px rgb(0 0 0 / 0.2);
+  background:
+    radial-gradient(83% 60% at 50% -40%, var(--accent), transparent),
+    radial-gradient(83% 60% at 50% 140%, var(--accent), transparent),
+    radial-gradient(13% 58% at 0 100%, rgb(0 0 0 / 0.68), transparent),
+    radial-gradient(23% 108% at 0% 0%, rgb(0 0 0 / 0.68), transparent),
+    radial-gradient(13% 38% at 98% 10%, rgb(255 255 255 / 0.21), transparent),
+    radial-gradient(13% 38% at 98% 90%, rgb(255 255 255 / 0.2), transparent),
+    var(--accent);
+  box-shadow:
+    0 0 0 0.2rem rgb(0 0 0 / 0.68),
+    0 0.1em 0.1rem 0.3rem rgb(255 255 255 / 0.6),
+    0 -0.1rem 0.1rem 0.3rem rgb(0 0 0 / 0.25),
+    inset -1px 0 1px rgb(0 0 0 / 0.45);
+  filter: saturate(1.2) brightness(1.1);
+}
+
+.band--get li a::before,
+.band--get li a::after {
+  content: "";
+  position: absolute;
+  clip-path: shape(from 0 var(--squircle),
+      curve to var(--squircle) 0 with 0 0 / 0 0,
+      hline to calc(100% - var(--squircle)),
+      curve to 100% var(--squircle) with 100% 0 / 100% 0,
+      vline to calc(100% - var(--squircle)),
+      curve to calc(100% - var(--squircle)) 100% with 100% 100% / 100% 100%,
+      hline to var(--squircle),
+      curve to 0 calc(100% - var(--squircle)) with 0 100% / 0 100%, close);
+}
+
+.band--get li a::before {
+  inset: 0.3rem;
+  z-index: -1;
+  background:
+    radial-gradient(30% 60% at 36% 50%, var(--accent), transparent),
+    radial-gradient(183% 130% at 130% 50%, rgb(0 0 0 / 0.38), transparent),
+    radial-gradient(80% 72% at -30% 50%, rgb(255 255 255 / 0.35), rgb(255 255 255 / 0.2), transparent),
+    var(--accent);
+}
+
+.band--get li a::after {
+  inset: 0.2rem;
+  z-index: -2;
+  background: linear-gradient(0.25turn, rgb(0 0 0 / 0.15), rgb(255 255 255 / 0.3));
+}
+
+.band--get li a:hover {
+  color: #fff;
+  filter: saturate(1.2) brightness(1.03);
+}
+
+.band--get li a:active {
+  transform: translateY(1px);
+}
+
+/* Footer */
+
+.site-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem 4rem;
+  padding: clamp(2.5rem, 6vw, 4rem) max(var(--gutter), (100% - var(--page)) / 2 + var(--gutter));
+  background: var(--plastic-shade);
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.08);
+  font-size: 1rem;
+  color: var(--text-soft);
+}
+
+.site-footer p {
+  margin: 0 0 0.75rem;
+}
+
+.site-footer pre {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text);
+  overflow-x: auto;
+}
+
+.footer-bebette {
+  width: 4rem;
+  height: auto;
+  margin-bottom: 1rem;
+  image-rendering: pixelated;
+}
+
+@media (max-width: 46rem) {
+  .site-footer {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Not found */
+
+.lost {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 4rem var(--gutter) 6rem;
+}
+
+.lost-bebette {
+  width: 9rem;
+  margin-bottom: 2rem;
+}
+
+.lost h1 {
+  font-family: var(--font-mono);
+  font-size: 2.2rem;
+  line-height: 1.1;
+  color: var(--ink);
+}

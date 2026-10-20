@@ -1,0 +1,19 @@
+{{!--
+  The footer lists the real files of this page, read from the build: when a
+  block is added or renamed in `index/`, this list follows.
+--}}
+<footer class="site-footer">
+  <div class="footer-folder">
+    <p>This page is a webette folder:</p>
+    <pre><code>webette.org/
+├─ webette.config.ts
+├─ {{entry.rawName}}/
+{{#each blocks}}│  {{#if @last}}└─{{else}}├─{{/if}} {{rawName}}
+{{/each}}└─ _templates/</code></pre>
+  </div>
+  <div class="footer-notes">
+    <img class="footer-bebette" src="{{asset 'images/bebette-pixel.png'}}" alt="" width="64" height="64" />
+    <p>webette is made by <a href="https://bsky.app/profile/artwo.xyz">Artwo</a>. Bebette too.</p>
+    <p>The code is under the Apache 2.0 license, the drawings and texts under CC BY 4.0.</p>
+  </div>
+</footer>
