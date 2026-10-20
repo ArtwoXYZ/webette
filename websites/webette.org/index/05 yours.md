@@ -1,5 +1,5 @@
 ## Your site stays yours
 
-Your website is a folder on your computer, not an account somewhere. Copy it, back it up, open it again in ten years: there is no database to export and no subscription to keep. The pages webette builds work on any web host, including free ones like Neocities.
+A webette site is a folder on your computer, not an account on someone else's server. Copy it, back it up, open it again in ten years.
 
-Its look lives in the same folder too: a few templates and a stylesheet in `_templates`, ready to open and change.
+The pages it builds are plain HTML files that any web host can serve, free ones like Neocities included. And the look lives in the same folder, in `_templates`, ready to open and change.

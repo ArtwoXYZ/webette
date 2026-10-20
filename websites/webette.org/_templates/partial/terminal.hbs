@@ -1,39 +1,19 @@
 {{!--
   A terminal session, as webette prints it. The banner is the one of
-  `webette` without arguments (MASCOT in packages/engine/src/cli.ts); the
-  log lines come from packages/engine/locales/en/logs.json.
+  `webette` without arguments: MASCOT in packages/engine/src/cli.ts, drawn
+  here as an SVG so each ▀ keeps a terminal cell's proportions (two
+  characters wide, half a line high). Regenerate it if MASCOT changes.
+  The log lines come from packages/engine/locales/en/logs.json.
 --}}
 <figure class="terminal">
   <div class="terminal-bar" aria-hidden="true"><span class="win-dots"><i></i><i></i><i></i></span><span>Terminal</span></div>
-  <pre class="terminal-screen" aria-label="A terminal: webette prints its Bebette banner, then serves a site folder and rebuilds it when a folder is added."><span class="t-prompt">~ $</span> webette
-<span class="t-mascot" aria-hidden="true">                                    ▀▀▀▀▀▀
-                              ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-                          ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-                        ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-                      ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-            ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-          ▀▀          ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-        ▀▀          ▀▀  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-▀▀▀▀▀▀▀▀▀▀          ▀▀  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-        ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-      ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-      ▀▀    ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-    ▀▀▀▀▀▀  ▀▀▀▀▀▀▀▀    ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-    ▀▀▀▀    ▀▀▀▀▀▀▀▀▀▀  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-    ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀    ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-    ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-    ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-      ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-        ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-          ▀▀▀▀  ▀▀▀▀      ▀▀▀▀  ▀▀▀▀  ▀▀▀▀  ▀▀▀▀▀▀
-          ▀▀▀▀  ▀▀▀▀      ▀▀▀▀  ▀▀▀▀  ▀▀▀▀  ▀▀▀▀
-          ▀▀    ▀▀        ▀▀    ▀▀      ▀▀    ▀▀</span>
-                         <span class="t-name">webette</span>  <span class="t-dim">v2026.10.0</span>
-
+  <pre class="terminal-screen"><span class="t-prompt">~ $</span> webette
+<span class="t-banner"><svg class="t-mascot" viewBox="0 0 60 43" aria-hidden="true"><rect x="36" y="0" width="6" height="1" /><rect x="30" y="2" width="18" height="1" /><rect x="26" y="4" width="28" height="1" /><rect x="24" y="6" width="32" height="1" /><rect x="22" y="8" width="34" height="1" /><rect x="12" y="10" width="46" height="1" /><rect x="10" y="12" width="2" height="1" /><rect x="22" y="12" width="36" height="1" /><rect x="8" y="14" width="2" height="1" /><rect x="20" y="14" width="2" height="1" /><rect x="24" y="14" width="36" height="1" /><rect x="0" y="16" width="10" height="1" /><rect x="20" y="16" width="2" height="1" /><rect x="24" y="16" width="36" height="1" /><rect x="8" y="18" width="52" height="1" /><rect x="6" y="20" width="54" height="1" /><rect x="6" y="22" width="2" height="1" /><rect x="12" y="22" width="48" height="1" /><rect x="4" y="24" width="6" height="1" /><rect x="12" y="24" width="8" height="1" /><rect x="24" y="24" width="36" height="1" /><rect x="4" y="26" width="4" height="1" /><rect x="12" y="26" width="10" height="1" /><rect x="24" y="26" width="34" height="1" /><rect x="4" y="28" width="16" height="1" /><rect x="24" y="28" width="34" height="1" /><rect x="4" y="30" width="52" height="1" /><rect x="4" y="32" width="50" height="1" /><rect x="6" y="34" width="46" height="1" /><rect x="8" y="36" width="42" height="1" /><rect x="10" y="38" width="4" height="1" /><rect x="16" y="38" width="4" height="1" /><rect x="26" y="38" width="4" height="1" /><rect x="32" y="38" width="4" height="1" /><rect x="38" y="38" width="4" height="1" /><rect x="44" y="38" width="6" height="1" /><rect x="10" y="40" width="4" height="1" /><rect x="16" y="40" width="4" height="1" /><rect x="26" y="40" width="4" height="1" /><rect x="32" y="40" width="4" height="1" /><rect x="38" y="40" width="4" height="1" /><rect x="44" y="40" width="4" height="1" /><rect x="10" y="42" width="2" height="1" /><rect x="16" y="42" width="2" height="1" /><rect x="26" y="42" width="2" height="1" /><rect x="32" y="42" width="2" height="1" /><rect x="40" y="42" width="2" height="1" /><rect x="46" y="42" width="2" height="1" /></svg><span class="t-name">webette</span>  <span class="t-dim">v2026.10.0</span></span>
 <span class="t-prompt">~ $</span> webette serve my-site
 <span class="t-info">ℹ</span> Running initial build in my-site…
 <span class="t-info">ℹ</span> 🌐 Server listening on http://localhost:4173
 <span class="t-info">ℹ</span> Press Ctrl+C to stop the server.
 <span class="t-info">ℹ</span> File change detected (rename): Notes/02 Night walk
 <span class="t-info">ℹ</span> Rebuild completed (new version: 1792540800000).<span class="t-caret" aria-hidden="true"></span></pre>
+  <figcaption class="visually-hidden">A terminal: webette prints its Bebette banner, then tests a site folder and rebuilds it when a folder is added.</figcaption>
 </figure>

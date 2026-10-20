@@ -1,15 +1,15 @@
-## Three buttons: Test, Build, Host
+## Three buttons, from first page to online
 
 The webette app is a small console. Choose your site folder, then press a button.
 
 ### Test
 
-Shows your site in your browser while you work. Save a file, and the page refreshes by itself.
+See your site in your browser as you work. Each time you save, the page refreshes.
 
 ### Build
 
-Writes the finished site into a `_public` folder: plain web pages that any web host can serve.
+Get the finished website in a `_public` folder, ready for any web host.
 
 ### Host
 
-Will put your site online in one press. It is coming soon.
+Put your site online in one press. Coming soon.

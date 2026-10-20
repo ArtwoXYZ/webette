@@ -1,15 +1,15 @@
-## If you can make a folder, you can make a website
+## Your file explorer is the editor
 
-webette works with what you already have and what you already know: folders, texts, photos, sounds, videos. You arrange them in your file explorer, and your site follows.
+There is nothing new to learn. What you do to your folders, your website does too.
 
-### Put numbers in front of names to choose the order
+### Number folders to set the order
 
-`01 About` comes before `02 Notes`. The numbers stay out of your site.
+`01 About` comes before `02 Notes` in the menu. The numbers stay out of sight.
 
-### Rename a folder, and the page follows
+### Rename a folder to rename its page
 
-Its title, its address and its place in the menu change with it.
+The title, the web address and the menu link follow the new name.
 
-### Keep a page to yourself until it is ready
+### Add `draft.webt` to hold a page back
 
-Put a `draft.webt` file in its folder. Remove it, and the page goes live.
+You still see the page while you test. It stays out of the finished site until you delete the file.

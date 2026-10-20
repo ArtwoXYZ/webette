@@ -3,30 +3,44 @@
   is dropped into Notes, Bebette waves her wand, the page shows up on the
   site. `data-scene` on the stage drives it (assets/js/stage.js); the
   markup starts on the last scene, so without JavaScript the story is
-  already told.
+  already told. The symbols below are reused by partial/folders-art.hbs.
 --}}
 <figure class="stage" data-scene="done" aria-labelledby="stage-story">
   <svg class="symbols" aria-hidden="true">
+    <defs>
+      <linearGradient id="folder-back" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#d9a94f" />
+        <stop offset="1" stop-color="#c38f35" />
+      </linearGradient>
+      <linearGradient id="folder-front" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f6d58c" />
+        <stop offset="1" stop-color="#e9bb5f" />
+      </linearGradient>
+    </defs>
     <symbol id="icon-folder" viewBox="0 0 64 52">
-      <path d="M3 8a4 4 0 0 1 4-4h16l6 6h28a4 4 0 0 1 4 4v4H3z" fill="#c49b52" />
-      <path d="M3 16a4 4 0 0 1 4-4h50a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#e2bd72" />
-      <path d="M3 18h58" stroke="#f0d394" stroke-width="2" />
+      <path d="M4 9a5 5 0 0 1 5-5h14.5a4 4 0 0 1 2.9 1.2L31 10h24a5 5 0 0 1 5 5v4H4z" fill="url(#folder-back)" />
+      <rect x="2" y="15" width="60" height="35" rx="5" fill="url(#folder-front)" />
+      <path d="M7 18.5h50" stroke="#fbe7b8" stroke-width="1.5" stroke-linecap="round" />
     </symbol>
     <symbol id="icon-text" viewBox="0 0 44 56">
-      <path d="M4 2h26l12 12v38a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#9a978f" stroke-width="2" />
-      <path d="M30 2v12h12" fill="none" stroke="#9a978f" stroke-width="2" />
-      <path d="M10 24h24M10 31h24M10 38h17" stroke="#b9b5ab" stroke-width="3" stroke-linecap="round" />
+      <path d="M5 2h24l13 13v36a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z" fill="#fff" stroke="#b5b1a7" stroke-width="2" />
+      <path d="M29 2v10a3 3 0 0 0 3 3h10" fill="#ecebe6" stroke="#b5b1a7" stroke-width="2" />
+      <path d="M10 26h24M10 33h24M10 40h16" stroke="#c4c0b6" stroke-width="3" stroke-linecap="round" />
     </symbol>
     <symbol id="icon-photo" viewBox="0 0 44 56">
-      <path d="M4 2h26l12 12v38a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#9a978f" stroke-width="2" />
-      <rect x="8" y="22" width="28" height="22" rx="2" fill="#30406b" />
+      <path d="M5 2h24l13 13v36a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z" fill="#fff" stroke="#b5b1a7" stroke-width="2" />
+      <rect x="8" y="22" width="28" height="22" rx="3" fill="#2f3d68" />
       <circle cx="28" cy="29" r="4" fill="#f3e6b8" />
-      <path d="M8 44l10-11 8 8 4-4 6 7z" fill="#1d2747" />
+      <path d="M8 41l9-8 7 6 5-4 7 6v1a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z" fill="#1b2445" />
     </symbol>
     <symbol id="icon-webt" viewBox="0 0 44 56">
-      <path d="M4 2h26l12 12v38a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#9a978f" stroke-width="2" />
-      <path d="M30 2v12h12" fill="none" stroke="#9a978f" stroke-width="2" />
-      <text x="22" y="38" text-anchor="middle" font-family="Drafting Mono, monospace" font-weight="700" font-size="11" fill="#c0392b">webt</text>
+      <path d="M5 2h24l13 13v36a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z" fill="#fff" stroke="#b5b1a7" stroke-width="2" />
+      <path d="M29 2v10a3 3 0 0 0 3 3h10" fill="#ecebe6" stroke="#b5b1a7" stroke-width="2" />
+      <rect x="7" y="29" width="30" height="12" rx="3" fill="#d6463a" />
+      <text x="22" y="38.2" text-anchor="middle" font-family="Fira Sans Condensed, sans-serif" font-weight="600" font-size="9" fill="#fff">webt</text>
+    </symbol>
+    <symbol id="icon-chevrons" viewBox="0 0 28 12">
+      <path d="M7 2 3 6l4 4M21 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
     </symbol>
   </svg>
 
@@ -36,7 +50,8 @@
       <div class="win win--files">
         <div class="win-bar">
           <span class="win-dots"><i></i><i></i><i></i></span>
-          <span class="win-title">Notes</span>
+          <svg class="win-arrows"><use href="#icon-chevrons" /></svg>
+          <span class="win-title"><svg><use href="#icon-folder" /></svg>Notes</span>
         </div>
         <div class="files">
           <ul class="files-side">
@@ -46,7 +61,6 @@
             <li><svg><use href="#icon-folder" /></svg>_templates</li>
           </ul>
           <div class="files-main">
-            <p class="files-path">my-site › Notes</p>
             <div class="files-grid">
               <div class="file">
                 <svg><use href="#icon-folder" /></svg>
@@ -60,6 +74,7 @@
                 </svg>
               </div>
             </div>
+            <p class="files-status"><span class="count-one">1 item</span><span class="count-two">2 items</span></p>
           </div>
         </div>
       </div>
@@ -75,9 +90,13 @@
     <div class="stage-col stage-col--site">
       <p class="stage-label">Your website</p>
       <div class="win win--browser">
-        <div class="win-bar">
+        <div class="win-bar win-bar--tabs">
           <span class="win-dots"><i></i><i></i><i></i></span>
-          <span class="win-address">my-site.example/notes/</span>
+          <span class="win-tab"><img src="{{asset 'images/bebette-pixel.png'}}" alt="" />Notes – My site</span>
+        </div>
+        <div class="win-toolbar">
+          <svg class="win-arrows"><use href="#icon-chevrons" /></svg>
+          <span class="win-address">my-site.example/notes</span>
         </div>
         <div class="site">
           <div class="site-head">
@@ -86,16 +105,17 @@
             <span class="is-current">Notes</span>
           </div>
           <p class="site-title">Notes</p>
+          <p class="site-lede">Little things, written down.</p>
           <div class="site-cards">
             <div class="card">
               <span class="card-pic card-pic--day"></span>
+              <small>Oct 3</small>
               <strong>First day</strong>
-              <span>A new folder, a new start.</span>
             </div>
             <div class="card card--new">
               <span class="card-pic card-pic--night"></span>
+              <small>Oct 21</small>
               <strong>Night walk</strong>
-              <span>The moon was out.</span>
             </div>
           </div>
         </div>

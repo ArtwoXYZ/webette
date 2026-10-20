@@ -1,3 +1,1 @@
-## Rather use a terminal?
-
-Every button has its command. `webette serve` tests your site, `webette build` builds it, and Bebette says hello on the way.
+Prefer the terminal? Each button has its command: `webette serve` tests, `webette build` builds. Bebette, the little spider in a cap, says hello either way.
