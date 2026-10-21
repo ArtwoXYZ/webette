@@ -1,0 +1,59 @@
+{{!--
+  One drawing per group of the features page, picked by the group's block
+  slug (`group`). Same mini windows as the home page.
+--}}
+{{#if (eq group "your-folders")}}
+  <figure class="page-art" aria-hidden="true">
+    <div class="mini">
+      <p class="mini-bar"><span class="win-dots"><i></i><i></i><i></i></span>01 Hotel lobby</p>
+      <div class="mini-body">
+        <p class="mini-row"><svg><use href="#icon-text" /></svg>text.md</p>
+        <p class="mini-row"><svg><use href="#icon-photo" /></svg>lobby.jpg</p>
+        <p class="mini-row mini-row--webt"><svg><use href="#icon-webt" /></svg>name.webt</p>
+        <p class="mini-row mini-row--webt"><svg><use href="#icon-webt" /></svg>tag.webt</p>
+        <p class="mini-row mini-row--webt"><svg><use href="#icon-webt" /></svg>draft.webt</p>
+      </div>
+    </div>
+  </figure>
+{{/if}}
+{{#if (eq group "your-content")}}
+  <figure class="page-art" aria-hidden="true">
+    <div class="mini mini--site">
+      <p class="mini-bar"><span class="win-address"><svg><use href="#icon-lock" /></svg>my-site.example/notes/hotel-lobby</span></p>
+      <div class="mini-body mini-page">
+        <p class="mini-title">Hotel lobby</p>
+        <p class="mini-text">Marble pillars, a green carpet, and the doors open onto the street.</p>
+        <img src="{{asset 'images/photo-lobby.webp'}}" alt="" />
+        <p class="mini-audio"><span class="mini-play"><svg><use href="#icon-play" /></svg></span><span class="mini-wave"></span>1:24</p>
+      </div>
+    </div>
+  </figure>
+{{/if}}
+{{#if (eq group "your-site")}}
+  <figure class="page-art" aria-hidden="true">
+    <div class="mini">
+      <p class="mini-bar"><span class="win-dots"><i></i><i></i><i></i></span>_public</p>
+      <div class="mini-body">
+        <p class="mini-row"><svg><use href="#icon-folder" /></svg>notes</p>
+        <p class="mini-row"><svg><use href="#icon-file" /></svg>index.html</p>
+        <p class="mini-row"><svg><use href="#icon-file" /></svg>sitemap.xml</p>
+        <p class="mini-row"><svg><use href="#icon-gear" /></svg>.htaccess</p>
+        <p class="mini-row"><svg><use href="#icon-gear" /></svg>nginx.conf</p>
+      </div>
+    </div>
+    <div class="mini mini--share">
+      <img src="{{asset 'images/photo-lobby.webp'}}" alt="" />
+      <p><small>my-site.example</small><strong>Hotel lobby</strong>Marble pillars, a green carpet…</p>
+    </div>
+  </figure>
+{{/if}}
+{{#if (eq group "your-tools")}}
+  <figure class="page-art" aria-hidden="true">
+    <div class="mini mini--terminal">
+      <p class="mini-bar"><span class="win-dots"><i></i><i></i><i></i></span>Terminal</p>
+      <pre class="mini-body"><span class="t-prompt">~ $</span> webette serve my-site --share
+<span class="t-info">ℹ</span> 🌐 Server listening on http://localhost:4173
+<span class="t-info">ℹ</span> 📡 Shared on your local network: other devices can open http://192.168.1.12:4173</pre>
+    </div>
+  </figure>
+{{/if}}

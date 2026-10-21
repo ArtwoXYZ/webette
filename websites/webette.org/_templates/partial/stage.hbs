@@ -3,79 +3,9 @@
   is dropped into Notes, Bebette waves her wand, the page shows up on the
   site. `data-scene` on the stage drives it (assets/js/stage.js); the
   markup starts on the last scene, so without JavaScript the story is
-  already told. The symbols below are reused by the other drawings of the
-  page (partial/folders-art.hbs, partial/desktop.hbs).
+  already told. Its icons come from partial/symbols.hbs.
 --}}
 <figure class="stage" data-scene="done" aria-labelledby="stage-story">
-  <svg class="symbols" aria-hidden="true">
-    <defs>
-      <linearGradient id="folder-back" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#d9a94f" />
-        <stop offset="1" stop-color="#c38f35" />
-      </linearGradient>
-      <linearGradient id="folder-front" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#f6d58c" />
-        <stop offset="1" stop-color="#e9bb5f" />
-      </linearGradient>
-    </defs>
-    <symbol id="icon-folder" viewBox="0 0 64 52">
-      <path d="M4 9a5 5 0 0 1 5-5h14.5a4 4 0 0 1 2.9 1.2L31 10h24a5 5 0 0 1 5 5v4H4z" fill="url(#folder-back)" />
-      <rect x="2" y="15" width="60" height="35" rx="5" fill="url(#folder-front)" />
-      <path d="M7 18.5h50" stroke="#fbe7b8" stroke-width="1.5" stroke-linecap="round" />
-    </symbol>
-    <symbol id="icon-folder-line" viewBox="0 0 24 24">
-      <path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
-    </symbol>
-    <symbol id="icon-text" viewBox="0 0 44 56">
-      <path d="M5 2h24l13 13v36a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z" fill="#fff" stroke="#b5b1a7" stroke-width="2" />
-      <path d="M29 2v10a3 3 0 0 0 3 3h10" fill="#ecebe6" stroke="#b5b1a7" stroke-width="2" />
-      <path d="M10 26h24M10 33h24M10 40h16" stroke="#c4c0b6" stroke-width="3" stroke-linecap="round" />
-    </symbol>
-    <symbol id="icon-photo" viewBox="0 0 44 56">
-      <path d="M5 2h24l13 13v36a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z" fill="#fff" stroke="#b5b1a7" stroke-width="2" />
-      <rect x="8" y="22" width="28" height="22" rx="3" fill="#2f3d68" />
-      <circle cx="28" cy="29" r="4" fill="#f3e6b8" />
-      <path d="M8 41l9-8 7 6 5-4 7 6v1a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z" fill="#1b2445" />
-    </symbol>
-    <symbol id="icon-webt" viewBox="0 0 44 56">
-      <path d="M5 2h24l13 13v36a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z" fill="#fff" stroke="#b5b1a7" stroke-width="2" />
-      <path d="M29 2v10a3 3 0 0 0 3 3h10" fill="#ecebe6" stroke="#b5b1a7" stroke-width="2" />
-      <rect x="7" y="29" width="30" height="12" rx="3" fill="#d6463a" />
-      <text x="22" y="38.2" text-anchor="middle" font-family="Fira Sans Condensed, sans-serif" font-weight="600" font-size="9" fill="#fff">webt</text>
-    </symbol>
-    <symbol id="icon-doodle-arrow" viewBox="0 0 40 28">
-      <path d="M3 5C15 -1 29 5 27 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
-      <path d="M31.6 18.7 27 24 23.6 17.9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-    </symbol>
-    <symbol id="icon-cassette" viewBox="0 0 40 40">
-      <rect x="3" y="8" width="34" height="24" rx="3" fill="#efe3c6" />
-      <rect x="7" y="11" width="26" height="9" rx="1.5" fill="#d6463a" />
-      <rect x="9" y="13" width="22" height="2" rx="1" fill="#f6d0c6" />
-      <circle cx="13.5" cy="24.5" r="3.4" fill="#2a2622" />
-      <circle cx="26.5" cy="24.5" r="3.4" fill="#2a2622" />
-      <circle cx="13.5" cy="24.5" r="1.3" fill="#efe3c6" />
-      <circle cx="26.5" cy="24.5" r="1.3" fill="#efe3c6" />
-      <path d="M11 32l2-4h14l2 4" fill="#d9caa6" />
-    </symbol>
-    <symbol id="icon-chevrons" viewBox="0 0 28 12">
-      <path d="M7 2 3 6l4 4M21 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-    </symbol>
-    <symbol id="icon-grid" viewBox="0 0 16 16">
-      <path d="M2.5 2.5h4v4h-4zM9.5 2.5h4v4h-4zM2.5 9.5h4v4h-4zM9.5 9.5h4v4h-4z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
-    </symbol>
-    <symbol id="icon-search" viewBox="0 0 16 16">
-      <circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.4" />
-      <path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
-    </symbol>
-    <symbol id="icon-reload" viewBox="0 0 16 16">
-      <path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v3h-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-    </symbol>
-    <symbol id="icon-lock" viewBox="0 0 16 16">
-      <rect x="3.5" y="7" width="9" height="6.5" rx="1.5" fill="currentColor" />
-      <path d="M5.5 7V5.5a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" stroke-width="1.4" />
-    </symbol>
-  </svg>
-
   <div class="stage-desk" aria-hidden="true">
     <div class="stage-col stage-col--folder">
       <p class="stage-label">Your folder<svg><use href="#icon-doodle-arrow" /></svg></p>

@@ -2064,11 +2064,23 @@ a.webt-md.button:hover::before {
 
 .page-group > h2 {
   grid-column: 1;
-  grid-row: 1 / span 40;
+  grid-row: 1;
+  align-self: start;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+/* The group's drawing sits under its title and stays in view while the
+   items scroll by. */
+.page-group > .page-art {
+  grid-column: 1;
+  grid-row: 2 / span 40;
   align-self: start;
   position: sticky;
   top: 2rem;
-  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  display: grid;
+  gap: 1rem;
+  max-width: 21rem;
+  margin: 2rem 0 0;
 }
 
 .page-group > h3 {
@@ -2107,6 +2119,121 @@ a.webt-md.button:hover::before {
   color: var(--muted);
 }
 
+/* Features drawings */
+
+/* Drawings sit inside the prose of their group but keep their own text
+   colors and sizes. */
+.page-art p {
+  max-width: none;
+  margin: 0;
+  color: inherit;
+}
+
+.page-art .mini-text,
+.mini--share p {
+  color: var(--site-muted);
+}
+
+.mini-row--webt {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.mini-page {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.mini-page img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 6px;
+  outline: 1px solid rgb(255 255 255 / 0.1);
+  outline-offset: -1px;
+}
+
+.mini-text {
+  color: var(--site-muted);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+/* A small audio player: play button, waveform, length. */
+.mini-audio {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0.6rem 0.35rem 0.35rem;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.06);
+  color: var(--site-muted);
+  font-family: var(--font-text);
+  font-size: 0.8rem;
+}
+
+.mini-play {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--site-accent);
+  color: var(--site-paper);
+}
+
+.mini-play svg {
+  width: 0.8rem;
+  height: 0.8rem;
+  translate: 1px 0;
+}
+
+.mini-wave {
+  flex: 1;
+  height: 1rem;
+  background: repeating-linear-gradient(90deg, var(--site-muted) 0 2px, transparent 2px 5px);
+  mask: linear-gradient(transparent 0 0), radial-gradient(ellipse 60% 100% at 30% 50%, #000 40%, transparent 41%), radial-gradient(ellipse 40% 70% at 75% 50%, #000 45%, transparent 46%);
+  opacity: 0.8;
+}
+
+/* A link preview, as a chat app shows a shared page. */
+.mini--share {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  margin-left: 2rem;
+  background: var(--window-bar);
+}
+
+.mini--share img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.mini--share p {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.6rem 0.75rem;
+  color: var(--window-muted);
+  font-size: 0.8rem;
+}
+
+.mini--share strong {
+  color: var(--window-text);
+  font-size: 0.9rem;
+}
+
+.mini--terminal {
+  background: hsl(0 0% 7%);
+}
+
+.mini--terminal pre {
+  margin: 0;
+  color: #d7d5cf;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
 @media (max-width: 46rem) {
   .page-group {
     display: block;
@@ -2115,6 +2242,11 @@ a.webt-md.button:hover::before {
   .page-group > h2 {
     position: static;
     margin-bottom: 1.5rem;
+  }
+
+  .page-group > .page-art {
+    position: static;
+    margin: 0 0 2rem;
   }
 
   .page-group > * + * {

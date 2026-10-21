@@ -13,6 +13,7 @@
       {{else}}
         <section class="page-group prose" id="{{slug}}">
           {{{safe content.html}}}
+          {{#if (eq @root.entry.slug "features")}}{{> features-art group=slug}}{{/if}}
         </section>
       {{/if}}
     {{/if}}
