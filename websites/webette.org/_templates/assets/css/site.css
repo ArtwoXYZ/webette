@@ -2052,6 +2052,44 @@ a.webt-md.button:hover::before {
   font-size: 1.1875rem;
 }
 
+/* A part of the page ("For everyone", "For tinkerers"): a large centered
+   title under a row of pixel crenels. */
+.page-part {
+  position: relative;
+  margin-top: var(--section);
+  padding-top: clamp(3rem, 6vw, 4.5rem);
+  text-align: center;
+}
+
+.page-part::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 16px;
+  background:
+    linear-gradient(var(--rule) 0 0) 0 100% / 100% 8px no-repeat,
+    linear-gradient(90deg, var(--rule) 50%, transparent 0) 0 100% / 32px 16px repeat-x;
+  opacity: 0.6;
+}
+
+.page-part h2 {
+  max-width: none;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.page-part h2 + p {
+  margin-inline: auto;
+  color: var(--muted);
+  font-size: 1.1875rem;
+  text-wrap: balance;
+}
+
+.page-part + .page-group {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
 .page-group {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
@@ -2251,6 +2289,32 @@ a.webt-md.button:hover::before {
 .mini--share strong {
   color: var(--window-text);
   font-size: 0.9rem;
+}
+
+/* Code windows, with a few colors for keys, strings and calls. */
+.mini--code {
+  background: hsl(0 0% 7%);
+}
+
+.mini--code pre {
+  margin: 0;
+  overflow-x: auto;
+  color: #d7d5cf;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.6;
+}
+
+.c-key {
+  color: #e9b25a;
+}
+
+.c-str {
+  color: var(--green);
+}
+
+.c-fn {
+  color: #7fa8d8;
 }
 
 .mini--terminal {

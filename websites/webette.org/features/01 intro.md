@@ -1,3 +1,3 @@
 # Reasons to try webette
 
-webette is young, but it already does a lot. Here is what it can do for you, and how.
+Nothing to learn to get started, and plenty to explore when you want more. Here is what webette already does, first for everyone, then for tinkerers.

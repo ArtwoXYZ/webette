@@ -1,13 +1,18 @@
 {{!--
   A page other than the home page. Its first Markdown block opens it (the
-  title and a sentence); each block after it is one group, with its title
-  on the left and its items on the right.
+  title and a sentence). A block whose name starts with "for" (like
+  "08 for tinkerers.md") opens a part of the page; every other block is one
+  group, with its title on the left and its items on the right.
 --}}
 <main id="main" class="page">
   {{#each blocks}}
     {{#if (eq type "markdown")}}
       {{#if @first}}
         <header class="page-head prose">
+          {{{safe content.html}}}
+        </header>
+      {{else if (match slug "^for-")}}
+        <header class="page-part prose" id="{{slug}}">
           {{{safe content.html}}}
         </header>
       {{else}}
