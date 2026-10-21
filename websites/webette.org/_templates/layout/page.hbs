@@ -1,0 +1,24 @@
+{{!--
+  A page other than the home page. Its first Markdown block opens it (the
+  title and a sentence); each block after it is one group, with its title
+  on the left and its items on the right.
+--}}
+<main id="main" class="page">
+  {{#each blocks}}
+    {{#if (eq type "markdown")}}
+      {{#if @first}}
+        <header class="page-head prose">
+          {{{safe content.html}}}
+        </header>
+      {{else}}
+        <section class="page-group prose" id="{{slug}}">
+          {{{safe content.html}}}
+        </section>
+      {{/if}}
+    {{/if}}
+  {{/each}}
+
+  <p class="page-back"><a href="/">Back to the home page</a></p>
+</main>
+
+{{> footer}}

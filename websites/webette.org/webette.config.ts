@@ -28,7 +28,7 @@ export default {
     },
     default: {
       wrapper: 'wrapper/wrapper.hbs',
-      layout: 'layout/home.hbs',
+      layout: 'layout/page.hbs',
       index: 'layout/home.hbs',
       notFound: 'layout/not-found.hbs',
       accessForbidden: 'layout/not-found.hbs',

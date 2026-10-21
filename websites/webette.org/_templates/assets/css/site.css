@@ -1007,6 +1007,36 @@ img.bebette-pose {
 .band--folders h3:nth-of-type(3) { grid-row: 7; }
 .band--folders h3:nth-of-type(3) + p { grid-row: 8; }
 .band--folders .how--order { grid-row: 3 / 5; grid-column: 2; }
+
+/* The way to the features page closes the section, centered. */
+.band--folders .prose > p:last-child {
+  grid-row: 9;
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin-top: clamp(3.5rem, 7vw, 5rem);
+}
+
+a.webt-md.more {
+  display: inline-block;
+  padding: 0.65rem 1.4rem;
+  border-radius: 99px;
+  box-shadow: inset 0 0 0 1.5px var(--green);
+  color: var(--paper);
+  font-weight: 500;
+  text-decoration: none;
+  transition-property: background-color, color, scale;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease);
+}
+
+a.webt-md.more:hover {
+  background: var(--green);
+  color: var(--ink);
+}
+
+a.webt-md.more:active {
+  scale: 0.96;
+}
 .band--folders .how--rename { grid-row: 5 / 7; grid-column: 1; }
 .band--folders .how--draft { grid-row: 7 / 9; grid-column: 2; }
 
@@ -1204,6 +1234,7 @@ img.bebette-pose {
   .band--folders h3:nth-of-type(3) { grid-row: 9; }
   .band--folders h3:nth-of-type(3) + p { grid-row: 10; }
   .band--folders .how--draft { grid-row: 11; }
+  .band--folders .prose > p:last-child { grid-row: 12; }
 
   .how {
     margin-top: 1.5rem;
@@ -1975,6 +2006,16 @@ a.webt-md.button:hover::before {
   translate: 0 -6px;
 }
 
+.footer-links {
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-links li + li {
+  margin-top: 0.25rem;
+}
+
 .footer-credits {
   font-size: 0.875rem;
 }
@@ -1982,6 +2023,102 @@ a.webt-md.button:hover::before {
 @media (max-width: 46rem) {
   .site-footer {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Pages other than the home page: a large title, then groups with
+   their name on the left, kept in view while their items scroll by. */
+
+.page {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4.5rem) var(--gutter) var(--section);
+}
+
+.page-head h1 {
+  max-width: 20ch;
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+.page-head h1 + p {
+  max-width: 38rem;
+  margin-top: 1.25rem;
+  color: var(--muted);
+  font-size: 1.1875rem;
+}
+
+.page-group {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  column-gap: clamp(2rem, 6vw, 5rem);
+  margin-top: clamp(4rem, 9vw, 6.5rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px dashed var(--rule);
+}
+
+.page-group > * {
+  grid-column: 2;
+}
+
+.page-group > h2 {
+  grid-column: 1;
+  grid-row: 1 / span 40;
+  align-self: start;
+  position: sticky;
+  top: 2rem;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+.page-group > h3 {
+  margin-top: 2.25rem;
+}
+
+.page-group > h3:first-of-type {
+  margin-top: 0;
+}
+
+.page-group > h3 + * {
+  margin-top: 0.5rem;
+}
+
+.page-group ul {
+  max-width: var(--measure);
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+}
+
+.page-group li {
+  padding: 0.45rem 0;
+}
+
+.page-group li + li {
+  border-top: 1px dashed rgb(255 255 255 / 0.08);
+}
+
+.page-back {
+  margin: clamp(4rem, 9vw, 6.5rem) 0 0;
+}
+
+.page-back a {
+  color: var(--muted);
+}
+
+@media (max-width: 46rem) {
+  .page-group {
+    display: block;
+  }
+
+  .page-group > h2 {
+    position: static;
+    margin-bottom: 1.5rem;
+  }
+
+  .page-group > * + * {
+    margin-top: 1rem;
   }
 }
 

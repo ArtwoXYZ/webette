@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>webette: {{site.description}}</title>
+    <title>{{#if (eq entry.slug "index")}}webette: {{site.description}}{{else}}{{displayName entry}} | webette{{/if}}</title>
     <meta name="description" content="{{site.description}}" />
     <link rel="preload" href="{{asset 'fonts/DraftingMono/woff2/DraftingMono-Bold.woff2'}}" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="{{asset 'css/fonts.css'}}" />
@@ -21,9 +21,10 @@
         <span class="brand-name">webette</span>
       </a>
       <nav class="site-nav" aria-label="Site">
-        <a href="#folders">How it works</a>
-        <a href="#buttons">The app</a>
-        <a href="#get">Get webette</a>
+        <a href="/#folders">How it works</a>
+        <a href="/features/">Features</a>
+        <a href="/#buttons">The app</a>
+        <a href="/#get">Get webette</a>
       </nav>
     </header>
 
