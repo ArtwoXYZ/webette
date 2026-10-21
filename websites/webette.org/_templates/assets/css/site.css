@@ -2021,8 +2021,9 @@ a.webt-md.button:hover::before {
 }
 
 @media (max-width: 46rem) {
+  /* minmax(0, …): the file tree scrolls instead of widening the page. */
   .site-footer {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -2062,9 +2063,11 @@ a.webt-md.button:hover::before {
   grid-column: 2;
 }
 
+/* The title spans the first item's two rows, so a two-line title never
+   pushes that item's text down. */
 .page-group > h2 {
   grid-column: 1;
-  grid-row: 1;
+  grid-row: 1 / span 2;
   align-self: start;
   font-size: clamp(1.75rem, 3vw, 2.25rem);
 }
@@ -2073,14 +2076,14 @@ a.webt-md.button:hover::before {
    items scroll by. */
 .page-group > .page-art {
   grid-column: 1;
-  grid-row: 2 / span 40;
+  grid-row: 3 / span 40;
   align-self: start;
   position: sticky;
   top: 2rem;
   display: grid;
   gap: 1rem;
   max-width: 21rem;
-  margin: 2rem 0 0;
+  margin: 1.5rem 0 0;
 }
 
 .page-group > h3 {
@@ -2195,11 +2198,37 @@ a.webt-md.button:hover::before {
   opacity: 0.8;
 }
 
+/* Files inside a folder, one step in. */
+.mini-row--sub {
+  margin-left: 1.6rem;
+}
+
+/* The same icon at three sizes: tab, home screen, and larger. */
+.mini-icons {
+  display: flex;
+  align-items: end;
+  gap: 1rem;
+  padding-left: 2rem;
+}
+
+.mini-icons img {
+  padding: 0.3rem;
+  border-radius: 22%;
+  background: var(--window-bar);
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.6),
+    inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  image-rendering: pixelated;
+}
+
+.mini-icons img:nth-child(1) { width: 2rem; }
+.mini-icons img:nth-child(2) { width: 3rem; }
+.mini-icons img:nth-child(3) { width: 4.25rem; }
+
 /* A link preview, as a chat app shows a shared page. */
 .mini--share {
   display: grid;
   grid-template-columns: 5.5rem 1fr;
-  margin-left: 2rem;
   background: var(--window-bar);
 }
 
@@ -2235,8 +2264,18 @@ a.webt-md.button:hover::before {
 }
 
 @media (max-width: 46rem) {
+  /* One column: the title, then its drawing, then the items. */
   .page-group {
-    display: block;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .page-group > h2 {
+    order: -2;
+  }
+
+  .page-group > .page-art {
+    order: -1;
   }
 
   .page-group > h2 {

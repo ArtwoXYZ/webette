@@ -1,3 +1,3 @@
-# Everything webette does today
+# Reasons to try webette
 
-webette is in alpha. Here is what already works, from the folder on your computer to the files you put online.
+webette is young, but it already does a lot. Here is what it can do for you, and how.

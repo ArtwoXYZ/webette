@@ -1,8 +1,9 @@
 {{!--
-  One drawing per group of the features page, picked by the group's block
-  slug (`group`). Same mini windows as the home page.
+  One drawing per reason on the features page, picked by the group's block
+  slug (`group`). Same mini windows as the home page; the icons come from
+  partial/symbols.hbs.
 --}}
-{{#if (eq group "your-folders")}}
+{{#if (eq group "use-what-you-already-know")}}
   <figure class="page-art" aria-hidden="true">
     <div class="mini">
       <p class="mini-bar"><span class="win-dots"><i></i><i></i><i></i></span>01 Hotel lobby</p>
@@ -11,12 +12,21 @@
         <p class="mini-row"><svg><use href="#icon-photo" /></svg>lobby.jpg</p>
         <p class="mini-row mini-row--webt"><svg><use href="#icon-webt" /></svg>name.webt</p>
         <p class="mini-row mini-row--webt"><svg><use href="#icon-webt" /></svg>tag.webt</p>
-        <p class="mini-row mini-row--webt"><svg><use href="#icon-webt" /></svg>draft.webt</p>
       </div>
     </div>
   </figure>
 {{/if}}
-{{#if (eq group "your-content")}}
+{{#if (eq group "work-at-your-own-pace")}}
+  <figure class="page-art" aria-hidden="true">
+    <div class="mini mini--terminal">
+      <p class="mini-bar"><span class="win-dots"><i></i><i></i><i></i></span>Terminal</p>
+      <pre class="mini-body"><span class="t-prompt">~ $</span> webette serve my-site --share
+<span class="t-info">ℹ</span> 🌐 Server listening on http://localhost:4173
+<span class="t-info">ℹ</span> 📡 Shared on your local network: other devices can open http://192.168.1.12:4173</pre>
+    </div>
+  </figure>
+{{/if}}
+{{#if (eq group "show-your-work-at-its-best")}}
   <figure class="page-art" aria-hidden="true">
     <div class="mini mini--site">
       <p class="mini-bar"><span class="win-address"><svg><use href="#icon-lock" /></svg>my-site.example/notes/hotel-lobby</span></p>
@@ -29,7 +39,20 @@
     </div>
   </figure>
 {{/if}}
-{{#if (eq group "your-site")}}
+{{#if (eq group "get-found-get-shared")}}
+  <figure class="page-art" aria-hidden="true">
+    <div class="mini mini--share">
+      <img src="{{asset 'images/photo-lobby.webp'}}" alt="" />
+      <p><small>my-site.example</small><strong>Hotel lobby</strong>Marble pillars, a green carpet…</p>
+    </div>
+    <div class="mini-icons">
+      <img src="{{asset 'images/bebette-pixel.png'}}" alt="" />
+      <img src="{{asset 'images/bebette-pixel.png'}}" alt="" />
+      <img src="{{asset 'images/bebette-pixel.png'}}" alt="" />
+    </div>
+  </figure>
+{{/if}}
+{{#if (eq group "host-it-anywhere-keep-it-forever")}}
   <figure class="page-art" aria-hidden="true">
     <div class="mini">
       <p class="mini-bar"><span class="win-dots"><i></i><i></i><i></i></span>_public</p>
@@ -41,19 +64,19 @@
         <p class="mini-row"><svg><use href="#icon-gear" /></svg>nginx.conf</p>
       </div>
     </div>
-    <div class="mini mini--share">
-      <img src="{{asset 'images/photo-lobby.webp'}}" alt="" />
-      <p><small>my-site.example</small><strong>Hotel lobby</strong>Marble pillars, a green carpet…</p>
-    </div>
   </figure>
 {{/if}}
-{{#if (eq group "your-tools")}}
+{{#if (eq group "make-it-your-own")}}
   <figure class="page-art" aria-hidden="true">
-    <div class="mini mini--terminal">
-      <p class="mini-bar"><span class="win-dots"><i></i><i></i><i></i></span>Terminal</p>
-      <pre class="mini-body"><span class="t-prompt">~ $</span> webette serve my-site --share
-<span class="t-info">ℹ</span> 🌐 Server listening on http://localhost:4173
-<span class="t-info">ℹ</span> 📡 Shared on your local network: other devices can open http://192.168.1.12:4173</pre>
+    <div class="mini">
+      <p class="mini-bar"><span class="win-dots"><i></i><i></i><i></i></span>my-site</p>
+      <div class="mini-body">
+        <p class="mini-row"><svg><use href="#icon-folder" /></svg>_templates</p>
+        <p class="mini-row mini-row--sub"><svg><use href="#icon-file" /></svg>wrapper.hbs</p>
+        <p class="mini-row mini-row--sub"><svg><use href="#icon-file" /></svg>page.hbs</p>
+        <p class="mini-row mini-row--sub"><svg><use href="#icon-text" /></svg>style.css</p>
+        <p class="mini-row"><svg><use href="#icon-folder" /></svg>_plugins</p>
+      </div>
     </div>
   </figure>
 {{/if}}

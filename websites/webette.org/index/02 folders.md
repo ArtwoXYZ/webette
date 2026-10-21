@@ -14,4 +14,4 @@ The title, the web address and the menu link follow the new name.
 
 You still see the page while you test. It stays out of the finished site until you delete the file.
 
-[See everything webette does](entry: features, class: more)
+[See all the reasons to try webette](entry: features, class: more)
