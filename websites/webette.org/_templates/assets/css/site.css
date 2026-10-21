@@ -639,8 +639,10 @@ a:hover {
   font-weight: 500;
 }
 
+/* Pixel Bebette is drawn on 32 pixels: every size below is a whole
+   multiple or fraction of it, so each of her pixels stays square. */
 .win-tab img {
-  width: 1.15em;
+  width: 16px;
   image-rendering: pixelated;
 }
 
@@ -1771,7 +1773,7 @@ a.webt-md.more:active {
 }
 
 .get-bebette {
-  width: 6.5rem;
+  width: 96px;
   height: auto;
   image-rendering: pixelated;
   filter: brightness(0.35) saturate(0.6);
@@ -1994,7 +1996,7 @@ a.webt-md.button:hover::before {
 }
 
 .footer-bebette {
-  width: 4rem;
+  width: 64px;
   height: auto;
   margin-bottom: 1rem;
   image-rendering: pixelated;
@@ -2212,7 +2214,8 @@ a.webt-md.button:hover::before {
 }
 
 .mini-icons img {
-  padding: 0.3rem;
+  box-sizing: content-box;
+  padding: 6px;
   border-radius: 22%;
   background: var(--window-bar);
   box-shadow:
@@ -2221,9 +2224,9 @@ a.webt-md.button:hover::before {
   image-rendering: pixelated;
 }
 
-.mini-icons img:nth-child(1) { width: 2rem; }
-.mini-icons img:nth-child(2) { width: 3rem; }
-.mini-icons img:nth-child(3) { width: 4.25rem; }
+.mini-icons img:nth-child(1) { width: 16px; }
+.mini-icons img:nth-child(2) { width: 32px; }
+.mini-icons img:nth-child(3) { width: 64px; }
 
 /* A link preview, as a chat app shows a shared page. */
 .mini--share {

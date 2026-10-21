@@ -14,7 +14,7 @@ export default {
         'webette turns a folder on your computer into a website. Folders become pages, files become their content.',
     },
     icons: {
-      source: '_templates/assets/images/bebette-pixel.png',
+      source: '_templates/assets/images/bebette-pixel-1024.png',
       themeColor: '#1f1f1f',
       colorScheme: 'dark',
     },
