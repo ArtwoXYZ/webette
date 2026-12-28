@@ -21,10 +21,12 @@ export type HostRequests = {
     response: {
       tutorialDir: string | null;
       events: string;
+      selfCheck?: boolean;
       recentFolders: string[];
       locale: Locale;
     };
   };
+  reportCheck: { params: { ok: boolean; error?: string }; response: boolean };
   pickFolder: { params: undefined; response: string | null };
   rememberRecentFolder: { params: { path: string }; response: string[] };
   setLocale: { params: { locale: Locale }; response: Locale };

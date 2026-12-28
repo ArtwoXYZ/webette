@@ -138,9 +138,12 @@ Each release carries one installer per system:
 
 - `bun run package:app` builds the installer of the current system into
   `packages/app/artifacts/`, then `bun run check:app` installs it as a person
-  would, starts it and has it build its tutorial site. The workflow runs both
-  on each system. `check:app` installs into the current user's folders: it is
-  meant for build machines.
+  would. With a temporary profile, the installed console opens its tutorial,
+  sets a free port, starts a preview, reads the activity log, stops and builds.
+  The check fetches the page requested by Website and checks the path passed
+  by Folder. It leaves the external browser and file manager closed.
+  The workflow runs both commands on each system. Use a build machine,
+  as the installer itself writes into the current user's folders.
 - The Linux app needs WebKitGTK and the AppIndicator library from the system
   (`libwebkit2gtk-4.1-0` and `libayatana-appindicator3-1` on Debian and
   Ubuntu); the release notes should say so.

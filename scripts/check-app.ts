@@ -1,7 +1,7 @@
 /**
  * Installs the desktop app just packaged by `bun run package:app`, the way
  * a person would, then starts it and checks that it works: the window
- * loads the interface, and the app builds its tutorial site.
+ * loads the console, previews a fresh tutorial and builds it.
  *
  *   bun run check:app
  *
@@ -185,12 +185,20 @@ try {
   }
   const result = JSON.parse(resultText) as {
     uiLoaded?: boolean;
+    console?: { ok: boolean; error?: string };
+    previewOpened?: boolean;
+    folderOpened?: boolean;
+    previewStopped?: boolean;
     homePageBuilt?: boolean;
   };
   console.log(JSON.stringify(result, null, 2));
   if (!result.uiLoaded) throw new Error("The window did not load the interface.");
+  if (!result.console?.ok) throw new Error(result.console?.error ?? "The console did not respond.");
+  if (!result.previewOpened) throw new Error("Website did not open the preview.");
+  if (!result.folderOpened) throw new Error("Folder did not request the active site folder.");
+  if (!result.previewStopped) throw new Error("Stop left a running preview.");
   if (!result.homePageBuilt) throw new Error("The app did not build its tutorial site.");
-  console.log("\nThe app installs, starts and builds its tutorial site.");
+  console.log("\nThe app installs, starts, previews and builds its tutorial site.");
 } catch (error) {
   console.error(error instanceof Error ? error.message : String(error));
   process.exit(1);

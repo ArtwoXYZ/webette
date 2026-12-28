@@ -29,6 +29,11 @@ const api: ApiHandle = await startApiServer({ port: 0 }, logger);
 const apiBase = `http://127.0.0.1:${api.port}`;
 
 const bridge = engineBridge(apiBase);
+const selfCheckFile = process.env.WEBETTE_APP_SELF_CHECK;
+const userData = selfCheckFile ? path.join(path.dirname(selfCheckFile), "profile") : Utils.paths.userData;
+let checkResult: HostRequests["reportCheck"]["params"] | undefined;
+let previewOpened = false;
+let folderOpened = false;
 
 // ── UI static server ────────────────────────────────────────────
 // Workaround for an electrobun bug on Windows: the views:// scheme
@@ -108,10 +113,10 @@ async function findOrUnpackTutorial(): Promise<string | null> {
     return repoCandidates.find(isSite) ?? null;
   }
 
-  const copy = path.join(Utils.paths.userData, "tutorial");
+  const copy = path.join(userData, "tutorial");
   if (!fs.existsSync(copy)) {
-    fs.mkdirSync(Utils.paths.userData, { recursive: true });
-    const temp = fs.mkdtempSync(path.join(Utils.paths.userData, ".tutorial-"));
+    fs.mkdirSync(userData, { recursive: true });
+    const temp = fs.mkdtempSync(path.join(userData, ".tutorial-"));
     try {
       await fs.promises.cp(bundled, temp, { recursive: true });
       fs.renameSync(temp, copy);
@@ -125,7 +130,7 @@ async function findOrUnpackTutorial(): Promise<string | null> {
 // ── Persistent app state ────────────────────────────────────────
 
 const MAX_RECENT_FOLDERS = 5;
-const appStatePath = path.join(Utils.paths.userData, "app-state.json");
+const appStatePath = path.join(userData, "app-state.json");
 
 interface AppState {
   recentFolders: string[];
@@ -239,9 +244,14 @@ const rpc = defineElectrobunRPC<AppRPC>("bun", {
         return bridge.apiFetch(params);
       },
       getBootstrap: async () => {
-        windowRequests.push("getBootstrap");
+        if (selfCheckFile) windowRequests.push("getBootstrap");
         const state = loadAppState();
-        return { tutorialDir: await resolveTutorialDir(), events: bridge.events, ...state };
+        return { tutorialDir: await resolveTutorialDir(), events: bridge.events, selfCheck: !!selfCheckFile, ...state };
+      },
+      reportCheck: (params: unknown) => {
+        if (!selfCheckFile) return false;
+        checkResult = params as HostRequests["reportCheck"]["params"];
+        return true;
       },
       pickFolder: async () => {
         const picked = await Utils.openFileDialog({
@@ -257,10 +267,23 @@ const rpc = defineElectrobunRPC<AppRPC>("bun", {
         updateAppState({
           locale: normalizeLocale((params as { locale: string }).locale),
         }).locale,
-      openExternal: (params: unknown) =>
-        openWebPage((params as { url: string }).url),
-      openPath: (params: unknown) =>
-        openFolder((params as { path: string }).path),
+      openExternal: async (params: unknown) => {
+        const { url } = params as { url: string };
+        if (!selfCheckFile) return openWebPage(url);
+        // Follow the same URL on the build machine without opening another app.
+        const status = await apiStatus();
+        const port = status.serve?.port;
+        if (!port || url !== `http://localhost:${port}`) return false;
+        const page = await fetch(`http://127.0.0.1:${port}/`, { redirect: "error" });
+        previewOpened = page.ok && (await page.text()).includes("<html");
+        return previewOpened;
+      },
+      openPath: async (params: unknown) => {
+        const folder = (params as { path: string }).path;
+        if (!selfCheckFile) return openFolder(folder);
+        folderOpened = folder === await resolveTutorialDir() && !!(await apiStatus()).serve;
+        return folderOpened;
+      },
       closeWindow: () => {
         setTimeout(closeWindow, 0);
         return true;
@@ -302,39 +325,35 @@ win.on("close", () => {
 });
 
 // ── Self-check ──────────────────────────────────────────────────
-// Set by `scripts/check-app.ts` on a freshly packaged app: once the
-// window shows the interface, build the tutorial through the engine
-// API, write what happened to the given file, and quit once the check
-// has taken its screenshot and removed that file (or after a minute).
+// The installed webview drives the buttons. This process independently checks
+// what the engine served and wrote before the installer test takes a screenshot.
 
-const selfCheckFile = process.env.WEBETTE_APP_SELF_CHECK;
-if (selfCheckFile) {
-  void runSelfCheck(selfCheckFile);
+async function apiStatus() {
+  const response = await fetch(`${apiBase}/status`);
+  const result = await response.json() as { data: {
+    serve: { port: number } | null;
+    lastBuild: { ok: boolean; outputDir: string } | null;
+  } };
+  return result.data;
 }
 
-async function runSelfCheck(resultFile: string): Promise<void> {
-  const result: Record<string, unknown> = { uiLoaded: false };
-  try {
-    const deadline = Date.now() + 60_000;
-    while (!uiRequested && Date.now() < deadline) await Bun.sleep(250);
-    result.uiLoaded = uiRequested;
+if (selfCheckFile) void runSelfCheck(selfCheckFile);
 
-    const tutorialDir = await resolveTutorialDir();
-    result.tutorialDir = tutorialDir;
-    if (tutorialDir) {
-      const response = await fetch(`${apiBase}/build`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ rootDir: tutorialDir }),
-      });
-      const build = (await response.json()) as {
-        data?: { ok: boolean; outputDir: string };
-      };
-      result.build = build;
-      result.homePageBuilt =
-        build.data?.ok === true &&
-        fs.existsSync(path.join(build.data.outputDir, "index.html"));
-    }
+async function runSelfCheck(resultFile: string): Promise<void> {
+  const result: Record<string, unknown> = {};
+  try {
+    const deadline = Date.now() + 260_000;
+    while (!checkResult && Date.now() < deadline) await Bun.sleep(200);
+    result.uiLoaded = uiRequested;
+    result.tutorialDir = await resolveTutorialDir();
+    result.console = checkResult ?? { ok: false, error: "No response from the console" };
+    result.previewOpened = previewOpened;
+    result.folderOpened = folderOpened;
+    const { serve, lastBuild } = await apiStatus();
+    result.previewStopped = !serve;
+    result.build = lastBuild;
+    result.homePageBuilt = lastBuild?.ok === true &&
+      fs.existsSync(path.join(lastBuild.outputDir, "index.html"));
   } catch (error) {
     result.error = error instanceof Error ? error.message : String(error);
   }

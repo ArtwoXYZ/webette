@@ -1,3 +1,4 @@
+import { checkConsole } from "./check";
 import { openSiteSettings } from "./site-settings";
 import { host } from "./host";
 import { journal, type Reaction } from "./journal";
@@ -593,6 +594,7 @@ async function prepareApp(): Promise<void> {
     document.fonts.ready,
   ]);
 
+  if (bootstrap.selfCheck) void appReady.then(() => checkConsole(isFrameless));
   activity.connect(bootstrap.events);
   state.tutorialDir = bootstrap.tutorialDir;
   state.recentFolders = bootstrap.recentFolders;

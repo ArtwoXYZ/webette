@@ -31,6 +31,7 @@ export const host: Host = {
   rememberRecentFolder: (params) => ask("rememberRecentFolder", params),
   setLocale: (params) => ask("setLocale", params),
 
+  reportCheck: async () => false,
   pickFolder: async () => {
     const typed = window.prompt(
       "Preview mode: path of the site folder on the machine running webette"

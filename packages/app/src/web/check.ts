@@ -1,0 +1,63 @@
+/** Exercise the installed console on a disposable copy of the tutorial. */
+import { host } from "./host";
+import { t, type MessageKey } from "./i18n";
+
+export async function checkConsole(frameless: boolean) {
+  function element(selector: string) {
+    return document.querySelector<HTMLElement>(selector);
+  }
+
+  async function waitFor<T>(name: string, find: () => T | null | undefined) {
+    const deadline = Date.now() + 90_000;
+    while (Date.now() < deadline) {
+      const match = find();
+      if (match) return match;
+      await new Promise(resolve => setTimeout(resolve, 100));
+    }
+    const message = element("#screen-popup:not([hidden]) .popup-message")?.textContent;
+    throw new Error(`Waiting for ${name}. ${message ?? ""}`);
+  }
+
+  const click = async (selector: string) => {
+    const control = await waitFor(selector, () => element(selector));
+    if (!control.getClientRects().length || control.closest("[inert], [hidden], [aria-disabled=true]")) {
+      throw new Error(`Unavailable control: ${selector}`);
+    }
+    control.click();
+  };
+  const action = async (key: MessageKey) => {
+    const button = await waitFor(key, () =>
+      [...document.querySelectorAll<HTMLButtonElement>("#screen-popup:not([hidden]) button")]
+        .find(item => item.textContent === t(key)));
+    button.click();
+  };
+
+  try {
+    if (frameless) await click("#power");
+    await click("#open-folder.next-action");
+    await action("folder.tutorial");
+    await waitFor("mounted site", () => element("#dev.next-action"));
+    await click("#settings");
+    await action("settings.site");
+    await action("edit.serve");
+    const port = await waitFor("port", () => document.querySelector<HTMLInputElement>("#site-settings [name=port]"));
+    port.value = "0";
+    await action("edit.save");
+    await action("common.close");
+
+    await click("#dev.next-action");
+    await click("#open-website.next-action");
+    await click("#open-folder");
+    await click("#settings");
+    await action("settings.logs");
+    await waitFor("live activity", () => element(".journal ol li"));
+    await action("common.close");
+    await click("#dev");
+    await waitFor("stopped preview", () => element("#dev.next-action"));
+    await click("#build");
+    await action("common.ok");
+    await host.reportCheck({ ok: true });
+  } catch (error) {
+    await host.reportCheck({ ok: false, error: String(error) });
+  }
+}
