@@ -19,6 +19,9 @@ The format and the release steps are described in
 
 ### Improved
 
+- The desktop app uses Electrobun 2 and Bebette’s pixel icon. Installed
+  copies keep their tutorial edits, language and recent folders.
+
 - A broken template leaves the last successful site in place. Dates survive
   full rebuilds. A model or structure export leaves your pages and assets alone.
 

@@ -18,4 +18,4 @@ icon_256x256.png      icon_256x256@2x.png    (256, 512 px)
 icon_512x512.png      icon_512x512@2x.png    (512, 1024 px)
 ```
 
-Until these files exist, the app is packaged with the system's default icon.
+The source is Artwo’s pixel Bebette from `websites/webette.org/_templates/assets/images/bebette-pixel-1024.png`. The app uses that PNG unchanged on Windows and Linux. The iconset uses nearest-neighbour scaling to keep the pixel grid.

@@ -1,8 +1,8 @@
 /**
  * Desktop app builds: how the files people download are named.
  *
- * Electrobun names its outputs after its own channels
- * (`stable-linux-x64-Webette-Setup.tar.gz`). People get one file per
+ * Electrobun names its outputs after each platform
+ * (`linux-x64-Webette-Setup.tar.gz`). People get one file per
  * system, named after webette and its version
  * (`webette-v2026.10.0-linux-x64.tar.gz`).
  */
@@ -35,7 +35,7 @@ export function distributableFor(version: string, platform: string, arch: string
     throw new Error(`webette has no desktop build for "${platform}".`);
   }
   return {
-    built: `stable-${system.electrobun}-${arch}-${system.file}`,
+    built: `${system.electrobun}-${arch}-${system.file}`,
     published: `webette-${tagForVersion(version)}-${system.name}-${arch}.${system.ext}`,
   };
 }

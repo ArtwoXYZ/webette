@@ -146,6 +146,7 @@ Each release carries one installer per system:
   Ubuntu); the release notes should say so.
 - The builds are not signed. macOS and Windows warn before the first launch
   of each downloaded version; the release notes should say how to get past it.
+- To test all three installers without creating a draft, start the workflow on a branch with the `checks_only` input set to true.
 - To try the builds without releasing, start the workflow by hand on a branch
   pushed to the mirror (`gh workflow run release.yml --ref <branch> --repo
   ArtwoXYZ/webette`): it publishes a draft release named `test-<run>`, only

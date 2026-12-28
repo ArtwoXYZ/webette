@@ -104,12 +104,11 @@ webette/
 - `electrobun.config.ts` must not call Bun's resolver (`Bun.resolveSync`): the Electrobun CLI then fails to resolve `webette` when bundling.
 - Electrobun's build tools are ordinary Linux programs that expect the system loader in `/lib64`: `package:app` does not run in a Nixery image (Tangled pipelines) without linking it first.
 - The desktop app runs with `packages/app` as working directory, so it does not read the repository's root `webette.tool.ts` (engine defaults apply: port 4174, no `.htaccess`).
-- The packaged app builds a copy of the tutorial in its user data folder, unpacked once from `tutorial.tar` and not refreshed by later versions of the app.
-- Electrobun 1.x hashes the bundle with its own Bun (1.3), whose archive writer refuses accented file names: nothing with such names may be copied into the bundle as files (the tutorial goes in as `tutorial.tar`).
-- Electrobun's Linux installer refuses archive entries whose path exceeds 100 characters: keep deep folders out of the bundle (sharp's `linuxmusl` binaries are skipped for that reason, and are useless with the app's glibc Bun anyway).
+- Electrobun 2 uses Bun for the main process. `bun run typecheck` prepares the pinned SDK at `packages/app/.hutch/devkit` before checking the app. The first run downloads it.
+- `scripts/package-app.ts` copies the tracked tutorial sources into the installer. The app copies them to user data on first launch. Reinstalling keeps local changes. Development builds use the repository copy.
+- Check the installer names in `scripts/app-artifacts.ts` on framework upgrades. They differ from the files used for automatic updates.
 - Electrobun leaves the macOS wrapper app with a broken signature when it does not sign it; `packages/app/scripts/post-wrap.ts` signs it ad hoc, and `check:app` verifies the signature of the app taken from the disk image.
 - On a virtual screen without GPU (Xvfb in CI), WebKitGTK keeps showing its first frame unless rendering is forced to software (`WEBKIT_DISABLE_DMABUF_RENDERER=1`, `LIBGL_ALWAYS_SOFTWARE=1`): a dark console in a CI screenshot is not an app bug.
-- `Bun.Archive` writes `Bun.file()` entries as empty files: read them into memory first (`scripts/package-app.ts`).
 
 ## Fast answers
 - "Where do I change the build pipeline?" -> `packages/engine/src/core/build.ts`

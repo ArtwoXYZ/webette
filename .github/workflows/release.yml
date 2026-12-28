@@ -15,6 +15,11 @@ on:
   push:
     tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      checks_only:
+        description: Check installers without creating a draft release
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -65,6 +70,7 @@ jobs:
           if-no-files-found: error
 
   publish:
+    if: github.event_name != 'workflow_dispatch' || !inputs.checks_only
     needs: package
     runs-on: ubuntu-latest
     env:

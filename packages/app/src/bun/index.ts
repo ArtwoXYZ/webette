@@ -4,7 +4,7 @@ import {
   Utils,
   defineElectrobunRPC,
   type ElectrobunRPCSchema,
-} from "electrobun/bun";
+} from "electrobun/main";
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { startApiServer, Logger, type ApiHandle } from "webette";
@@ -68,13 +68,8 @@ const uiServer = Bun.serve({
 });
 
 // ── Tutorial site resolution ────────────────────────────────────
-// `electrobun dev` runs the bundle from build/…/Resources/app/bun,
-// but cwd stays at the project root (packages/app): the repository's
-// tutorial is used as it is. A packaged app carries it as an archive
-// (see electrobun.config.ts). Building writes next to the site and the
-// app folder may be read-only, so the archive is unpacked once to the
-// app's user data folder: the tutorial then keeps whatever the person
-// changes in it.
+// A packaged app may live in a read-only folder. Copy the example on
+// first use and preserve all edits across restarts and upgrades.
 
 function isSite(dir: string): boolean {
   return fs.existsSync(path.join(dir, "webette.config.ts"));
@@ -90,21 +85,27 @@ function resolveTutorialDir(): Promise<string | null> {
 }
 
 async function findOrUnpackTutorial(): Promise<string | null> {
-  const repoCandidates = [
-    path.resolve(process.cwd(), "tutorial"),
-    path.resolve(import.meta.dir, "../../../../../../tutorial"),
-  ];
-  const fromRepo = repoCandidates.find(isSite);
-  if (fromRepo) return fromRepo;
-
-  const archive = path.resolve(import.meta.dir, "../tutorial.tar");
-  if (!fs.existsSync(archive)) return null;
-  const copy = path.join(Utils.paths.userData, "tutorial");
-  if (!isSite(copy)) {
-    await new Bun.Archive(await Bun.file(archive).bytes()).extract(copy);
-    logger.info(`Tutorial unpacked to ${copy}`);
+  const bundled = path.resolve(import.meta.dir, "../tutorial");
+  if (!isSite(bundled)) {
+    const repoCandidates = [
+      path.resolve(process.cwd(), "tutorial"),
+      path.resolve(import.meta.dir, "../../../../../../tutorial"),
+    ];
+    return repoCandidates.find(isSite) ?? null;
   }
-  return copy;
+
+  const copy = path.join(Utils.paths.userData, "tutorial");
+  if (!fs.existsSync(copy)) {
+    fs.mkdirSync(Utils.paths.userData, { recursive: true });
+    const temp = fs.mkdtempSync(path.join(Utils.paths.userData, ".tutorial-"));
+    try {
+      await fs.promises.cp(bundled, temp, { recursive: true });
+      fs.renameSync(temp, copy);
+    } finally {
+      fs.rmSync(temp, { recursive: true, force: true });
+    }
+  }
+  return isSite(copy) ? copy : null;
 }
 
 // ── Persistent app state ────────────────────────────────────────
