@@ -13,6 +13,7 @@ changing them. Keep this file in sync when the structure moves.
 - Reference build: `bun run build:tutorial` (builds `packages/app/tutorial`)
 - Reference check: `bun run check:tutorial` (rebuilds the tutorial and compares `_public/` with `scripts/tutorial-reference.txt`; `--accept` records an intended change)
 - Desktop app: `bun run dev:app` (native window), `bun run preview:app` (UI in a browser)
+- Home site: `bun run packages/engine/src/cli.ts serve websites/webette.org` (copy in `index/`, look in `_templates/`)
 - Convenience scripts (root): `bun run serve:tutorial`, `bun run release:notes`
 
 ## Entry points
@@ -39,7 +40,8 @@ webette/
 │       ├── src/web/     (webview: console design + UI logic)
 │       └── tutorial/    (reference site)
 ├── websites/
-│   └── documentation/   (webette doc site, built by engine)
+│   ├── webette.org/     (home site, built by engine)
+│   └── documentation/   (webette doc site, built by engine; future doc.webette.org)
 ├── scripts/             (repository tooling: release notes, tutorial reference check)
 ├── .tangled/workflows/  (CI and release pipelines)
 ├── docs/                (internal dev docs, migration to websites/doc pending)
@@ -83,6 +85,8 @@ webette/
 - Visibility controls: `draft.webt` / `unlisted.webt` affect build output, not access control
 
 ## Known pitfalls
+- `serve --port 0` picks a free port, otherwise the CLI or tool config selects it.
+- Rendered HTML is reflowed: spaces outside `<pre>` are collapsed, so text art in templates belongs in a `<pre>`.
 - Image variants require `sharp`; if missing, variants alias to default and re-encode is skipped.
 - Audio metadata requires `music-metadata`; if missing, only base metadata is emitted.
 - `overwrite=replace-all` deletes the entire output dir; `replace-files` prunes unexpected files.
