@@ -87,6 +87,7 @@
   "config.tool.invalidValue": "Config outil : valeur invalide pour '{field}' : '{value}'. Attendu : {expected}. Valeur par défaut : '{default}'.",
   "config.site.loadFailed": "Impossible de lire les réglages du site dans {path}. {error}",
   "config.site.pluginsInvalidFormat": "Config site : le champ 'plugins' a un format non reconnu (reçu : {type}). Attendu : string[] ou {{ dir: string }}. Ignoré.",
+  "plugin.hookError": "L’extension {pluginId} a échoué pendant {hook}. {error}",
   "build.pluginImportFailed": "Impossible d'importer le plugin depuis {path} : {error}",
   "build.pluginImportInvalidExport": "Le plugin à {path} n'exporte pas un objet plugin valide. Ignoré.",
   "build.pluginReadmeParseError": "Impossible de lire le README du plugin à {path} : {error}",

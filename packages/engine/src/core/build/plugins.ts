@@ -4,6 +4,9 @@
  * Loads plugins, stores metadata in site model, creates plugin context, runs onInit.
  */
 
+import * as path from 'node:path'
+import { mkdir, writeFile } from 'node:fs/promises'
+import { checkOutputName } from '../../utils/path'
 import { loadPlugins, resolvePluginSources } from '../../plugins/loader'
 import { runOnInit } from '../../plugins/runner'
 import type { PluginContext } from '../../plugins/types'
@@ -52,6 +55,16 @@ export async function loadAndInitPlugins(config: BuildConfig): Promise<PluginRes
     logger: scoped,
     readContent,
     exportDir,
+    preview: !!config.options.liveReload,
+    modelOnly: exportModel.only,
+    async writeOutput(name, content) {
+      if (exportModel.only) throw new Error("A model export cannot write web pages")
+      checkOutputName(name)
+      const target = path.join(config.outputDir, name)
+      await mkdir(path.dirname(target), { recursive: true })
+      await writeFile(target, content, { flag: 'wx' })
+      pluginExpected.addExpectedOutput(name)
+    },
     pluginId: '',
     addExpectedOutput: pluginExpected.addExpectedOutput,
     addExpectedDir: pluginExpected.addExpectedDir,

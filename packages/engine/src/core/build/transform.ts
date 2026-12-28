@@ -80,7 +80,7 @@ export async function resolveAndTransform(
   let resolvedSiteWithPlugins = resolvedSite
   if (plugins.length) {
     resolvedSiteWithPlugins = await runOnResolved(plugins, resolvedSite, pluginContextBase)
-    if (resolvedSiteWithPlugins.collections || resolvedSiteWithPlugins.rootEntries) {
+    if (resolvedSiteWithPlugins.collections || resolvedSiteWithPlugins.rootEntries || resolvedSiteWithPlugins.indexes) {
       const updatedCollections = [] as NonNullable<typeof resolvedSiteWithPlugins.collections>
       const rootCollectionForTransforms: Collection = {
         id: '__root__',
@@ -122,6 +122,12 @@ export async function resolveAndTransform(
         : undefined
 
       let nextIndexes = resolvedSiteWithPlugins.indexes
+      if (nextIndexes?.root) {
+        nextIndexes = {
+          ...nextIndexes,
+          root: await transformEntryWithPlugins(rootCollectionForTransforms, nextIndexes.root),
+        }
+      }
       if (nextIndexes?.collections && updatedCollections.length) {
         const collectionByKey = new Map(
           updatedCollections.map((collection) => [collection.slug || collection.id, collection]),

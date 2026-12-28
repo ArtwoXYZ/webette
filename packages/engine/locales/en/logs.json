@@ -87,6 +87,7 @@
   "config.tool.invalidValue": "Tool config: invalid value for '{field}': '{value}'. Expected: {expected}. Using default: '{default}'.",
   "config.site.loadFailed": "Could not read the site settings in {path}. {error}",
   "config.site.pluginsInvalidFormat": "Site config: 'plugins' has an unrecognized format (got: {type}). Expected: string[] or {{ dir: string }}. Ignored.",
+  "plugin.hookError": "Plugin {pluginId} failed during {hook}. {error}",
   "build.pluginImportFailed": "Failed to import plugin at {path}: {error}",
   "build.pluginImportInvalidExport": "Plugin at {path} does not export a valid plugin object. Skipped.",
   "build.pluginReadmeParseError": "Failed to parse plugin README at {path}: {error}",

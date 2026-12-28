@@ -4,6 +4,7 @@
  */
 
 import * as path from 'node:path'
+import { existsSync } from 'node:fs'
 import { checkOutputName, normalizeRouteSlashes } from '../../../utils/path'
 import { renderToFile, DEFAULT_PAGE_FILENAME, type TemplateRenderer } from './render-to-file'
 import type { RenderPage } from '../../../plugins/types'
@@ -27,8 +28,9 @@ export function createRenderPage(opts: {
       ...(context ?? {}),
       layoutName,
     }
+    const indexPath = path.join(targetDir, DEFAULT_PAGE_FILENAME)
+    if (existsSync(indexPath)) throw new Error(`A page already exists at ${route}`)
     if (opts.addExpectedOutput) {
-      const indexPath = path.join(targetDir, DEFAULT_PAGE_FILENAME)
       opts.addExpectedOutput(path.relative(opts.outputDir, indexPath))
     }
     return renderToFile({

@@ -36,7 +36,15 @@ const sourceLocations: Bun.BunPlugin = {
 // Retain the last bundle per file. A size or timestamp alone misses edits to imports.
 const cache = new Map<string, { source: string; value: unknown }>();
 
+type Module = Record<string, unknown>;
+
 export async function loadDefaultExportFresh<T = unknown>(filePath: string): Promise<T> {
+  const mod = await loadModuleFresh(filePath);
+  if (!("default" in mod)) throw new Error(`Failed to load ${filePath}: Missing default export`);
+  return mod.default as T;
+}
+
+export async function loadModuleFresh(filePath: string): Promise<Module> {
   const absolute = path.resolve(filePath);
   if (!(await stat(absolute)).isFile()) throw new Error(`Expected a module file: ${absolute}`);
   const result = await Bun.build({
@@ -58,7 +66,7 @@ export async function loadDefaultExportFresh<T = unknown>(filePath: string): Pro
 
   const source = await entry.text();
   const cached = cache.get(absolute);
-  if (cached?.source === source) return cached.value as T;
+  if (cached?.source === source) return cached.value as Module;
 
   // A unique path avoids Bun's module cache and data URL size limits.
   const directory = await mkdtemp(path.join(tmpdir(), "webette-"));
@@ -66,10 +74,8 @@ export async function loadDefaultExportFresh<T = unknown>(filePath: string): Pro
     const output = path.join(directory, "module.mjs");
     await writeFile(output, source);
     const mod = await import(pathToFileURL(output).href);
-    if (!("default" in mod)) throw new Error("Missing default export");
-    const value = mod.default;
-    cache.set(absolute, { source, value });
-    return value as T;
+    cache.set(absolute, { source, value: mod });
+    return mod;
   } catch (error) {
     throw new Error(`Failed to load ${absolute}: ${error}`, { cause: error });
   } finally {
