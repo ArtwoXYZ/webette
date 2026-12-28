@@ -305,3 +305,23 @@ test("entry changes are reported once per successful render, not on failure", as
   ]);
   expect(logs.at(-1)?.messageKey).toBe("build.failed");
 });
+
+test("switching between preview and publication never reports drafts as added or removed", async () => {
+  using fixture = testSite({
+    "Posts/One/start.md": "Hello",
+    "Posts/Two/start.md": "Soon",
+    "Posts/Two/draft.webt": "",
+    "Hidden/start.md": "Later",
+    "Hidden/draft.webt": "",
+  });
+  await command("build", fixture.root);
+  await command("serve", fixture.root, { port: 0 });
+  await command("stop", fixture.root);
+  await command("build", fixture.root);
+  const logs = (await pollLogs()).entries as { messageKey: string; params: object }[];
+  expect(logs.filter(log => log.messageKey === "build.success").map(log => log.params)).toMatchObject([
+    { first: true, added: 1, removed: 0, entries: 1 },
+    { first: false, added: 0, removed: 0, entries: 1 },
+    { first: false, added: 0, removed: 0, entries: 1 },
+  ]);
+}, 15000);
