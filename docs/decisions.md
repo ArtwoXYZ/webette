@@ -74,6 +74,43 @@ choice would otherwise be re-debated; remove one when it stops being true.
   `--share`, and the control API refuses requests coming from web pages.
   Reason: webette runs on personal machines, often on shared networks, and the
   API can build any folder. Details in `docs/privacy.md`.
+- **The app ships as Electrobun's own installers** (a disk image on macOS, a
+  setup program on Windows, a self-extracting installer on Linux), not as
+  hand-made portable archives. Reason: they exist, they add the shortcuts
+  people expect, and webette has no packaging code to maintain.
+- **The desktop builds come from a GitHub mirror, not from Tangled.**
+  Electrobun builds for the system it runs on, and Tangled pipelines run on
+  Linux only; a Tangled release artifact is also capped at 50 MiB, which the
+  app already nearly fills. The project stays on Tangled (code, issues, pull
+  requests, checks); the mirror only runs `.github/workflows/release.yml` on
+  version tags and holds the downloads in its releases.
+- **The builds are not signed.** Reason: signing needs paid certificates on
+  macOS and Windows, and tooling Electrobun only has for macOS. macOS and
+  Windows therefore warn before the first launch of each downloaded version.
+  The macOS app still gets an ad-hoc signature (`packages/app/scripts/post-wrap.ts`):
+  without one, macOS calls the download "damaged" and offers no way to open it.
+- **The console has no system title bar on Windows and macOS**: a power
+  button closes it and its edges resize it, so it reads as an object rather
+  than a window. Linux keeps its window manager's frame, which the console
+  cannot replace reliably across desktops.
+- **The background music is rendered once and played on repeat** by the
+  audio engine. Reason: a timer feeding notes ahead stuttered on macOS, which
+  slows timers down in background windows.
+- **The packaged app carries the tutorial as an archive** (`tutorial.tar`,
+  the files Git tracks) and unpacks it to its user data folder the first
+  time, then builds that copy. Reason: building writes next to the site, and
+  an installed app folder may be read-only; the copy also keeps what the
+  person changes in it. An archive rather than a folder because Electrobun
+  1.x fails to hash a bundle holding accented file names.
+- **Each build is started before it is published**: the app has a self-check
+  mode (`WEBETTE_APP_SELF_CHECK`) that loads the window, builds the tutorial,
+  writes the result to a file and quits. Reason: a package can build fine and
+  still fail to start (a missing native binary, a path that only exists in
+  the repository).
+- **In-app update is not wired yet.** Electrobun has an updater, but it reads
+  its files from one fixed web address under its own file names, and nothing
+  in the app asks for updates yet. Until then people download each version
+  from the release page, and `package:app` keeps only the installer.
 
 ## Workflow
 

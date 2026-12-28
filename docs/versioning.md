@@ -101,5 +101,53 @@ following the conventions in [CONTRIBUTING.md](../CONTRIBUTING.md).
    left under `Unreleased`, or an empty section.
 7. The tag starts the release pipeline (`.tangled/workflows/release.yml`),
    which runs the checks again on the tagged commit.
+8. Push `main` and the tag to the GitHub mirror, which builds the desktop app
+   for the three systems and publishes them as a GitHub release, with the
+   notes of the version:
+
+   ```
+   git push github main v2026.10.0
+   ```
+
+   Before publishing, each build is installed on its system, started, and
+   builds its tutorial site (`bun run check:app`): a release only appears if
+   all three pass.
 
 Never move a tag or reuse a version that was published.
+
+---
+
+## **6. Desktop App Builds**
+
+webette lives on Tangled, whose pipelines only run on Linux, and Electrobun
+only builds for the system it runs on. A mirror on GitHub
+(`github.com/ArtwoXYZ/webette`) lends the missing machines: its only job is
+`.github/workflows/release.yml`, and its releases hold the downloads.
+
+```
+git remote add github https://github.com/ArtwoXYZ/webette.git
+```
+
+Each release carries one installer per system:
+
+| System | File | What it is |
+| --- | --- | --- |
+| Linux | `webette-v2026.10.0-linux-x64.tar.gz` | An installer to unpack and run |
+| macOS | `webette-v2026.10.0-macos-arm64.dmg` | A disk image |
+| Windows | `webette-v2026.10.0-windows-x64.zip` | A zip holding the setup program |
+
+- `bun run package:app` builds the installer of the current system into
+  `packages/app/artifacts/`, then `bun run check:app` installs it as a person
+  would, starts it and has it build its tutorial site. The workflow runs both
+  on each system. `check:app` installs into the current user's folders: it is
+  meant for build machines.
+- The Linux app needs WebKitGTK and the AppIndicator library from the system
+  (`libwebkit2gtk-4.1-0` and `libayatana-appindicator3-1` on Debian and
+  Ubuntu); the release notes should say so.
+- The builds are not signed. macOS and Windows warn before the first launch
+  of each downloaded version; the release notes should say how to get past it.
+- To try the builds without releasing, start the workflow by hand on a branch
+  pushed to the mirror (`gh workflow run release.yml --ref <branch> --repo
+  ArtwoXYZ/webette`): it publishes a draft release named `test-<run>`, only
+  visible to the owner. Delete it once tried
+  (`gh release delete test-<run> --repo ArtwoXYZ/webette`).
