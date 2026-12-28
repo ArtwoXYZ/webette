@@ -1,0 +1,58 @@
+{{!--
+  One drawing per tip of the "folders" section, in the same order as its
+  ### headings: the folder on one side, the site on the other. Same
+  windows as the hero, smaller; the icons come from partial/symbols.hbs.
+--}}
+<figure class="how how--order" aria-hidden="true">
+  <div class="mini">
+    <p class="mini-bar"><span class="win-dots"><i></i><i></i><i></i></span>my-site</p>
+    <div class="mini-body">
+      <p class="mini-row"><svg><use href="#icon-folder" /></svg>01 About</p>
+      <p class="mini-row"><svg><use href="#icon-folder" /></svg>02 Notes</p>
+    </div>
+  </div>
+  {{> how-arrow}}
+  <div class="mini mini--site">
+    <p class="mini-bar"><span class="win-address"><svg><use href="#icon-lock" /></svg>my-site.example</span></p>
+    <div class="mini-body">
+      <p class="mini-nav"><span class="site-avatar"></span><strong>My site</strong><span>About</span><span>Notes</span></p>
+    </div>
+  </div>
+</figure>
+
+<figure class="how how--rename" aria-hidden="true">
+  <div class="mini">
+    <p class="mini-bar"><span class="win-dots"><i></i><i></i><i></i></span>Notes</p>
+    <div class="mini-body">
+      <p class="mini-row mini-row--big"><svg><use href="#icon-folder" /></svg><span class="mini-edit">02 Tea room</span></p>
+    </div>
+  </div>
+  {{> how-arrow}}
+  <div class="mini mini--site">
+    <p class="mini-bar"><span class="win-address"><svg><use href="#icon-lock" /></svg>my-site.example/notes/tea-room</span></p>
+    <div class="mini-body">
+      <p class="mini-title">Tea room</p>
+    </div>
+  </div>
+</figure>
+
+<figure class="how how--draft" aria-hidden="true">
+  <div class="mini">
+    <p class="mini-bar"><span class="win-dots"><i></i><i></i><i></i></span>03 Night flight</p>
+    <div class="mini-body">
+      <p class="mini-row"><svg><use href="#icon-text" /></svg>text.md</p>
+      <p class="mini-row"><svg><use href="#icon-photo" /></svg>photo.jpg</p>
+      <p class="mini-row mini-row--mark"><svg><use href="#icon-webt" /></svg>draft.webt</p>
+    </div>
+  </div>
+  {{> how-arrow}}
+  <div class="mini mini--site">
+    <p class="mini-bar"><span class="win-address"><svg><use href="#icon-lock" /></svg>my-site.example/notes</span></p>
+    <div class="mini-body">
+      <div class="mini-card">
+        <img src="{{asset 'images/photo-airport.webp'}}" alt="" />
+        <span class="mini-card-text"><strong>Night flight</strong><em>Draft</em></span>
+      </div>
+    </div>
+  </div>
+</figure>

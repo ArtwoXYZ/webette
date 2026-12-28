@@ -11,6 +11,28 @@ Webette reads a **site** folder, applies **plugins** and **templates**, then gen
 
 ---
 
+## Words for people
+
+What webette says to the people who use it, on webette.org, in the app and
+in the documentation home page. Each word names something they can see.
+
+- **Site folder**: the folder that holds a whole site. Say it instead of
+  "site root" in anything a user reads.
+- **Collection**, **entry**, **block**, **template**: as defined below; a
+  collection becomes a section, an entry becomes a page, a block is part of
+  that page.
+- **Test**: open the site in a browser while working on it, with automatic
+  refresh. The app's button; the CLI command is `serve`.
+- **Build**: write the finished site into `_public/`. The app's button and
+  the CLI command `build`.
+- **Host**: put the site online from the app (coming soon).
+- **Starter**: a ready-made site folder to begin from.
+
+The tagline, word for word: "Your folders already know what your website
+wants to be."
+
+---
+
 ## Site root
 
 The root folder of a Webette site.

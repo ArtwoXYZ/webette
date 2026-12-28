@@ -1,0 +1,26 @@
+{{!--
+  The app on a desktop: a wallpaper, a menu bar, a site folder, the
+  webette console open in the middle and a dock. Only the console is a real capture (of the app's browser preview,
+  `?frameless=1`); everything around it is drawn here.
+--}}
+<figure class="desktop">
+  <div class="desktop-screen">
+    <div class="desktop-bar" aria-hidden="true">
+      <span class="desktop-mark"></span>
+      <strong>webette</strong>
+      <span class="desktop-clock">Tue 21:04</span>
+    </div>
+    <div class="desktop-icon" aria-hidden="true">
+      <svg><use href="#icon-folder" /></svg>
+      <span>my-site</span>
+    </div>
+    <img class="desktop-app" src="{{asset 'images/app-console.webp'}}" width="1400" height="941" loading="lazy"
+      alt="The webette app open on a computer: a console with a screen in the middle, where Bebette sits, a Test key on the left and Build and Host keys on the right." />
+    <div class="desktop-dock" aria-hidden="true">
+      <span class="dock-app dock-app--files"><svg><use href="#icon-folder" /></svg></span>
+      <span class="dock-app dock-app--tape"><svg><use href="#icon-cassette" /></svg></span>
+      <span class="dock-app dock-app--terminal"><span>&gt;_</span></span>
+      <span class="dock-app dock-app--webette is-open"></span>
+    </div>
+  </div>
+</figure>
