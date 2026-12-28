@@ -15,6 +15,7 @@ changing them. Keep this file in sync when the structure moves.
 - Desktop app: `bun run dev:app` (native window), `bun run preview:app` (UI in a browser)
 - Home site: `bun run packages/engine/src/cli.ts serve websites/webette.org` (copy in `index/`, look in `_templates/`)
 - Convenience scripts (root): `bun run serve:tutorial`, `bun run release:notes`
+- Desktop app build: `bun run package:app` (installer for the current system, in `packages/app/artifacts/`), `bun run check:app` (installs it, starts it, builds its tutorial); the three systems are built on the GitHub mirror (see `docs/versioning.md`)
 
 ## Entry points
 - Backend: `packages/engine/src/cli.ts` (dispatches `build` / `serve` / `api`); public programmatic entrypoint: `packages/engine/src/index.ts`
@@ -42,8 +43,9 @@ webette/
 ├── websites/
 │   ├── webette.org/     (home site, built by engine)
 │   └── documentation/   (webette doc site, built by engine; future doc.webette.org)
-├── scripts/             (repository tooling: release notes, tutorial reference check)
+├── scripts/             (repository tooling: release notes, tutorial reference check, desktop app packaging)
 ├── .tangled/workflows/  (CI and release pipelines)
+├── .github/workflows/   (desktop app builds, on the GitHub mirror)
 ├── docs/                (internal dev docs, migration to websites/doc pending)
 └── package.json         (workspaces: ["packages/*"])
 ```
@@ -100,7 +102,13 @@ webette/
 - `bun run check:tutorial` empties the tutorial's `_public/` before building, and needs `sharp`: the reference is recorded with image variants.
 - `sharp`'s JavaScript is bundled into the app's main process but its native binaries are not: `packages/app/electrobun.config.ts` copies the installed `@img/sharp-*` packages to `Resources/app/node_modules/@img`. The app must therefore be built on the platform it targets.
 - `electrobun.config.ts` must not call Bun's resolver (`Bun.resolveSync`): the Electrobun CLI then fails to resolve `webette` when bundling.
+- Electrobun's build tools are ordinary Linux programs that expect the system loader in `/lib64`: `package:app` does not run in a Nixery image (Tangled pipelines) without linking it first.
 - The desktop app runs with `packages/app` as working directory, so it does not read the repository's root `webette.tool.ts` (engine defaults apply: port 4174, no `.htaccess`).
+- The packaged app builds a copy of the tutorial in its user data folder, unpacked once from `tutorial.tar` and not refreshed by later versions of the app.
+- Electrobun 1.x hashes the bundle with its own Bun (1.3), whose archive writer refuses accented file names: nothing with such names may be copied into the bundle as files (the tutorial goes in as `tutorial.tar`).
+- Electrobun's Linux installer refuses archive entries whose path exceeds 100 characters: keep deep folders out of the bundle (sharp's `linuxmusl` binaries are skipped for that reason, and are useless with the app's glibc Bun anyway).
+- Electrobun leaves the macOS wrapper app with a broken signature when it does not sign it; `packages/app/scripts/post-wrap.ts` signs it ad hoc, and `check:app` verifies the signature of the app taken from the disk image.
+- `Bun.Archive` writes `Bun.file()` entries as empty files: read them into memory first (`scripts/package-app.ts`).
 
 ## Fast answers
 - "Where do I change the build pipeline?" -> `packages/engine/src/core/build.ts`

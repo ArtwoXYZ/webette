@@ -1,6 +1,7 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
 import type { ElectrobunConfig } from "electrobun/bun";
+import packageJson from "./package.json";
 
 // sharp's JavaScript is bundled into the main process, but its native
 // binaries cannot be: at runtime sharp requires `@img/sharp-<platform>`
@@ -35,19 +36,41 @@ function sharpNativePackages(): Record<string, string> {
   const copies: Record<string, string> = {};
   for (const name of fs.readdirSync(scopeDir)) {
     if (!name.startsWith("sharp-")) continue;
+    // The app's Bun is a glibc build: the musl binaries would never load,
+    // and one of their paths is too long for the Linux installer.
+    if (name.includes("linuxmusl")) continue;
     const source = path.relative(import.meta.dir, path.join(scopeDir, name));
     copies[source] = `node_modules/@img/${name}`;
   }
   return copies;
 }
 
+// The tutorial site travels inside a packaged app as one archive, made by
+// `scripts/package-app.ts`; the app unpacks it to its user data folder (see
+// resolveTutorialDir). Copied as a folder, its accented file names make
+// Electrobun 1.x fail when it hashes the bundle. `electrobun dev` reads the
+// repository's tutorial instead.
+function tutorialArchive(): Record<string, string> {
+  const packaging = process.argv.some((arg) => arg === "--env=stable" || arg === "--env=canary");
+  const archive = "build/tutorial.tar";
+  return packaging && fs.existsSync(path.join(import.meta.dir, archive))
+    ? { [archive]: "tutorial.tar" }
+    : {};
+}
+
 export default {
   app: {
     name: "Webette",
     identifier: "org.webette.desktop",
-    version: "0.1.0",
+    // The app and the engine are released together, under one version.
+    version: packageJson.version,
   },
   build: {
+    // One source image per system, in `icons/`. A missing icon does not
+    // stop the build: the app then shows the system's default one.
+    mac: { icons: "icons/icon.iconset" },
+    win: { icon: "icons/icon.png" },
+    linux: { icon: "icons/icon.png" },
     bun: {
       entrypoint: "./src/bun/index.ts",
     },
@@ -63,7 +86,11 @@ export default {
       "./src/web/app.css": "views/main/app.css",
       "./src/web/fonts": "views/main/fonts",
       "./src/web/assets": "views/main/assets",
+      ...tutorialArchive(),
       ...sharpNativePackages(),
     },
+  },
+  scripts: {
+    postWrap: "./scripts/post-wrap.ts",
   },
 } satisfies ElectrobunConfig;
