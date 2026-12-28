@@ -27,7 +27,7 @@
   },
   "optionalDependencies": {
     "rehype-external-links": "^3.0.0",
-    "sharp": "^0.35.3",
+    "sharp": "^0.35.6",
     "music-metadata": "^11.16.1"
   },
   "devDependencies": {
