@@ -1,4 +1,6 @@
 {
+  "build.failed": "Build failed. {error}",
+  "api.logReadFailed": "Cannot read the site log. {error}",
   "build.start": "Starting build in {rootDir}…",
   "build.siteLoaded": "Loaded site configuration (title: {title}).",
   "build.mkdirFailed": "Failed to create output directory {outputDir}: {error}",

@@ -4,11 +4,12 @@
  */
 
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { appendFileSync, mkdtempSync, rmSync } from "node:fs";
+import { appendFileSync, mkdtempSync, rmSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import * as path from "node:path";
 
 import { getEnv } from "../config/env";
+import { testSite } from "./test-site";
 import { Logger } from "../logging/logger";
 import { isLocalCaller, startApiServer, type ApiHandle } from "./api";
 
@@ -227,4 +228,80 @@ describe("local API caller check", () => {
     expect(isLocalCaller(request({ host: "example.org:4177" }))).toBe(false);
     expect(isLocalCaller(request({}))).toBe(false);
   });
+});
+
+const command = (name: string, rootDir: string, options?: unknown) =>
+  fetch(`${base}/${name}`, { method: "POST", body: JSON.stringify({ rootDir, options }) });
+
+describe("one output writer at a time", () => {
+  test("a simultaneous start only creates one server and stop frees its port", async () => {
+    using fixture = testSite({ "Notes/First/text.md": "Hello" });
+    const requests = await Promise.all([0, 1, 2].map(() => command("serve", fixture.root, { port: 0 })));
+    expect(requests.map(r => r.status).sort()).toEqual([200, 409, 409]);
+    const data = (await requests.find(r => r.ok)!.json() as { data: { port: number } }).data;
+    const url = `http://127.0.0.1:${data.port}/notes/first/`;
+    expect(await (await fetch(url)).text()).toContain("Hello");
+    expect((await command("build", fixture.root)).status).toBe(409);
+    expect((await command("build", site)).status).toBe(409);
+    expect((await command("stop", fixture.root)).status).toBe(200);
+    await expect(fetch(url)).rejects.toThrow();
+    expect((await command("build", fixture.root)).ok).toBeTrue();
+  });
+
+  test("switching sites clears the previous summary even when serve fails", async () => {
+    using fixture = testSite();
+    await command("build", fixture.root);
+    expect((await command("serve", site, { port: 0 })).status).toBe(500);
+    const result = await (await fetch(`${base}/status`)).json() as { data: object };
+    expect(result.data).toMatchObject({ activeSite: site, serve: null, lastBuild: null });
+    await buildSite();
+  });
+
+  test("only explicit options can share or serve drafts", async () => {
+    for (const options of [null, [], { share: "false" }, { port: "0" }, { port: 65536 }, { liveReload: true }, { now: 0 }]) {
+      expect((await command("serve", site, options)).status).toBe(400);
+    }
+    for (const options of [{ liveReload: true, includeDrafts: true }, { exportModel: {} }, { readContent: 0 }, { port: 0 }]) {
+      expect((await command("build", site, options)).status).toBe(400);
+    }
+    expect((await fetch(`${base}/logs`)).status).toBe(409);
+  });
+});
+
+test("byte offsets are whole, safe and unambiguous in both log endpoints", async () => {
+  await buildSite();
+  for (const value of ["", "2x", "2.5", "-1", "1e2", "9007199254740992"]) {
+    for (const endpoint of ["logs", "logs/stream"]) {
+      expect((await fetch(`${base}/${endpoint}?since=${value}`)).status).toBe(400);
+    }
+  }
+});
+
+test("a missing or invalid journal resets the cursor and reports an interrupted stream", async () => {
+  await buildSite();
+  const { cursor } = await pollLogs();
+  rmSync(logPath);
+  expect(await pollLogs(cursor)).toEqual({ cursor: 0, entries: [], reset: true });
+  const reader = await openStream();
+  symlinkSync(site, logPath, "junction");
+  expect((await fetch(`${base}/logs`)).status).toBe(500);
+  expect((await reader.next(1))[0]?.event).toBe("unavailable");
+});
+
+test("entry changes are reported once per successful render, not on failure", async () => {
+  using fixture = testSite({ "Notes/First/text.md": "One" });
+  await command("build", fixture.root);
+  fixture.write("Notes/Second/text.md", "Two");
+  await command("build", fixture.root);
+  rmSync(path.join(fixture.root, "Notes/First"), { recursive: true });
+  await command("build", fixture.root);
+  fixture.write("_templates/layout/post.hbs", "{{#if}}");
+  await command("build", fixture.root);
+  const logs = (await pollLogs()).entries as { messageKey: string; params: object }[];
+  expect(logs.filter(log => log.messageKey === "build.success").map(log => log.params)).toMatchObject([
+    { first: true, added: 1, removed: 0, entries: 1 },
+    { first: false, added: 1, removed: 0, entries: 2 },
+    { first: false, added: 0, removed: 1, entries: 1 },
+  ]);
+  expect(logs.at(-1)?.messageKey).toBe("build.failed");
 });

@@ -1,4 +1,6 @@
 {
+  "build.failed": "La construction a échoué. {error}",
+  "api.logReadFailed": "Impossible de lire le journal du site. {error}",
   "build.start": "Démarrage du build dans {rootDir}",
   "build.siteLoaded": "Configuration du site chargée (titre : {title}).",
   "build.mkdirFailed": "Impossible de créer le dossier de sortie {outputDir} : {error}",

@@ -82,3 +82,21 @@ curl -N http://127.0.0.1:4177/logs/stream
 The engine looks at the log file four times a second, so an entry shows up a
 fraction of a second after it is written. During the heavy steps of a build
 the entries can arrive in groups.
+
+## Options and build results
+
+The two commands accept boolean flags for `verbose`, `prettyPrint`, `generateIndex`,
+`protectAssets`, `writeHtaccess` and `writeNginxSample`. Build also takes
+`readContent` and `exportModel: { only: true }`. Serve takes `share` (off by
+default), `includeDrafts` and a port from 0 to 65535. Port 0 picks a free port.
+Unknown options and wrong types return `invalid_options` (400). A second write
+while another command is in progress returns 409. Stop the preview before building.
+
+Check `data.ok` on a build response. A completed request can report a failed
+build, with details in `data.errors`. The last build belongs to the active site.
+Switching sites clears it. On a successful render, the `build.success` log entry
+carries `first`, `entries`, `added`, `removed` and `pages`. Changes compare entry
+paths with the previous model. Generated pages and index folders do not count as
+new entries. `build.failed` or `serve.rebuildError` reports a failed render.
+An unreadable log sends an `unavailable` event before closing the stream. A
+client can reconnect with its last cursor.
