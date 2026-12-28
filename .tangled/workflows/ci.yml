@@ -15,8 +15,15 @@ steps:
   - name: install
     command: bun install --frozen-lockfile
 
+  # Hutch's Linux engine expects the system loader at its usual path.
+  # Nixery keeps it under /nix/store in this disposable build container.
   - name: typecheck
-    command: bun run typecheck
+    command: |
+      if [ ! -e /lib64/ld-linux-x86-64.so.2 ]; then
+        mkdir -p /lib64
+        ln -s "$(ls /nix/store/*/lib/ld-linux-x86-64.so.2 | head -n 1)" /lib64/ld-linux-x86-64.so.2
+      fi
+      bun run typecheck
 
   - name: test
     command: bun test
