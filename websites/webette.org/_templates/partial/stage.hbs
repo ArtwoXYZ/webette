@@ -1,0 +1,101 @@
+{{!--
+  The hero scene: a folder window and a browser window on a desk. A folder
+  is dropped into Notes, Bebette waves her wand, the page shows up on the
+  site. `data-scene` on the stage drives it (assets/js/stage.js); the
+  markup starts on the last scene, so without JavaScript the story is
+  already told. Its icons come from partial/symbols.hbs.
+--}}
+<figure class="stage" data-scene="done" aria-labelledby="stage-story">
+  <div class="stage-desk" aria-hidden="true">
+    <div class="stage-col stage-col--folder">
+      <p class="stage-label">Your folder<svg><use href="#icon-doodle-arrow" /></svg></p>
+      <div class="win win--files">
+        <div class="files-side">
+          <span class="win-dots"><i></i><i></i><i></i></span>
+          <p class="files-side-root">my-site</p>
+          <ul>
+            <li><svg><use href="#icon-folder-line" /></svg>About</li>
+            <li class="is-selected"><svg><use href="#icon-folder-line" /></svg>Notes</li>
+            <li><svg><use href="#icon-folder-line" /></svg>_templates</li>
+          </ul>
+        </div>
+        <div class="files-main">
+          <div class="files-toolbar">
+            <svg class="win-arrows"><use href="#icon-chevrons" /></svg>
+            <strong>Notes</strong>
+            <svg class="win-tool"><use href="#icon-grid" /></svg>
+            <svg class="win-tool"><use href="#icon-search" /></svg>
+          </div>
+          <div class="files-drop">
+            <div class="files-grid">
+              <div class="file">
+                <svg><use href="#icon-folder" /></svg>
+                <span>01 Hotel lobby</span>
+              </div>
+              <div class="file file--new">
+                <svg><use href="#icon-folder" /></svg>
+                <span>02 Reception room</span>
+                <svg class="cursor" viewBox="0 0 16 24">
+                  <path d="M1 1v19l5-5 4 8 3-1.5-4-8h7z" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </div>
+            <p class="files-status"><span class="count-one">1 item</span><span class="count-two">2 items</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage-bebette">
+      <img class="bebette-pose bebette-pose--read" src="{{asset 'images/bebette-read.svg'}}" alt="" />
+      <span class="bebette-pose bebette-pose--magic">
+        <img src="{{asset 'images/bebette-magic.svg'}}" alt="" />
+      </span>
+    </div>
+
+    <div class="stage-col stage-col--site">
+      <p class="stage-label">Your website<svg><use href="#icon-doodle-arrow" /></svg></p>
+      <div class="win win--browser">
+        <div class="win-tabs">
+          <span class="win-dots"><i></i><i></i><i></i></span>
+          <span class="win-tab"><img src="{{asset 'images/bebette-pixel.png'}}" alt="" />Notes – My site</span>
+        </div>
+        <div class="win-toolbar">
+          <svg class="win-arrows"><use href="#icon-chevrons" /></svg>
+          <svg class="win-tool"><use href="#icon-reload" /></svg>
+          <span class="win-address"><svg><use href="#icon-lock" /></svg>my-site.example/notes</span>
+        </div>
+        <div class="site">
+          <div class="site-head">
+            <span class="site-avatar"></span>
+            <strong>My site</strong>
+            <span>About</span>
+            <span class="is-current">Notes</span>
+          </div>
+          <p class="site-title">Notes</p>
+          <p class="site-lede">Places I have been, written down.</p>
+          <div class="site-cards">
+            <div class="card">
+              <img src="{{asset 'images/photo-lobby.webp'}}" alt="" />
+              <span class="card-text"><small>Oct 3</small><strong>Hotel lobby</strong></span>
+            </div>
+            <div class="card card--new">
+              <img src="{{asset 'images/photo-reception.webp'}}" alt="" />
+              <span class="card-text"><small>Oct 21</small><strong>Reception room</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="stage-pause" type="button" aria-pressed="false" hidden>
+    <span class="visually-hidden">Pause the animation</span>
+  </button>
+
+  <figcaption id="stage-story" class="visually-hidden">
+    A folder window and a browser window. A folder named 02 Reception room
+    is dropped into the Notes folder, and a Reception room page appears on
+    the website, next to Hotel lobby.
+  </figcaption>
+</figure>

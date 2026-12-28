@@ -1,0 +1,53 @@
+/* Drafting Mono for titles and file names, Fira Sans Condensed for text:
+   the two faces of the webette app. Both under the SIL Open Font License,
+   see fonts/<family>/OFL.txt. */
+
+@font-face {
+  font-family: "Drafting Mono";
+  src: url("../fonts/DraftingMono/woff2/DraftingMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Drafting Mono";
+  src: url("../fonts/DraftingMono/woff2/DraftingMono-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Drafting Mono";
+  src: url("../fonts/DraftingMono/woff2/DraftingMono-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fira Sans Condensed";
+  src: url("../fonts/FiraSansCondensed/FiraSansCondensed-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fira Sans Condensed";
+  src: url("../fonts/FiraSansCondensed/FiraSansCondensed-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fira Sans Condensed";
+  src: url("../fonts/FiraSansCondensed/FiraSansCondensed-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fira Sans Condensed";
+  src: url("../fonts/FiraSansCondensed/FiraSansCondensed-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
