@@ -80,7 +80,16 @@ function isSite(dir: string): boolean {
   return fs.existsSync(path.join(dir, "webette.config.ts"));
 }
 
-async function resolveTutorialDir(): Promise<string | null> {
+// Asked by the window and by the self-check, possibly at the same time:
+// unpack once, and let every caller wait for that same unpacking.
+let tutorialLookup: Promise<string | null> | null = null;
+
+function resolveTutorialDir(): Promise<string | null> {
+  tutorialLookup ??= findOrUnpackTutorial();
+  return tutorialLookup;
+}
+
+async function findOrUnpackTutorial(): Promise<string | null> {
   const repoCandidates = [
     path.resolve(process.cwd(), "tutorial"),
     path.resolve(import.meta.dir, "../../../../../../tutorial"),
@@ -229,6 +238,10 @@ let setWindowFrame = (_frame: {
   height: number;
 }): void => {};
 
+// What the window asked for, reported by the self-check: tells a window
+// that never started its interface from one that just did not repaint.
+const windowRequests: string[] = [];
+
 const rpc = defineElectrobunRPC<AppRPC>("bun", {
   handlers: {
     requests: {
@@ -238,6 +251,7 @@ const rpc = defineElectrobunRPC<AppRPC>("bun", {
           method?: string;
           body?: string;
         };
+        windowRequests.push(`api ${method ?? "GET"} ${apiPath}`);
         const response = await fetch(`${apiBase}${apiPath}`, {
           method: method ?? "GET",
           headers: body ? { "Content-Type": "application/json" } : undefined,
@@ -246,6 +260,7 @@ const rpc = defineElectrobunRPC<AppRPC>("bun", {
         return { status: response.status, body: await response.text() };
       },
       getBootstrap: async () => {
+        windowRequests.push("getBootstrap");
         const state = loadAppState();
         return { tutorialDir: await resolveTutorialDir(), ...state };
       },
@@ -282,7 +297,10 @@ const rpc = defineElectrobunRPC<AppRPC>("bun", {
   },
 });
 
-const isFrameless = process.platform === "win32";
+// Windows and macOS show the console as an object of its own: no system
+// title bar, a power button to close it, edges to resize it. Linux keeps
+// its window manager's frame, which the console cannot replace reliably.
+const isFrameless = process.platform === "win32" || process.platform === "darwin";
 const win = new BrowserWindow({
   title: "Webette",
   frame: { x: 100, y: 100, width: 1100, height: 750 },
@@ -307,7 +325,8 @@ win.on("close", () => {
 // ── Self-check ──────────────────────────────────────────────────
 // Set by `scripts/check-app.ts` on a freshly packaged app: once the
 // window shows the interface, build the tutorial through the engine
-// API, write what happened to the given file and quit.
+// API, write what happened to the given file, and quit once the check
+// has taken its screenshot and removed that file (or after a minute).
 
 const selfCheckFile = process.env.WEBETTE_APP_SELF_CHECK;
 if (selfCheckFile) {
@@ -340,6 +359,9 @@ async function runSelfCheck(resultFile: string): Promise<void> {
   } catch (error) {
     result.error = error instanceof Error ? error.message : String(error);
   }
+  result.windowRequests = windowRequests;
   fs.writeFileSync(resultFile, JSON.stringify(result, null, 2));
+  const deadline = Date.now() + 60_000;
+  while (fs.existsSync(resultFile) && Date.now() < deadline) await Bun.sleep(250);
   Utils.quit();
 }
