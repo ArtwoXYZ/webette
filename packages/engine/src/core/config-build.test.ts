@@ -1,6 +1,6 @@
 /** A typo must never turn a config error into a successful, empty build. */
 import { expect, test } from "bun:test";
-import { existsSync } from "node:fs";
+import { existsSync, realpathSync } from "node:fs";
 import { join } from "node:path";
 import { cli, testSite } from "./test-site";
 
@@ -72,5 +72,5 @@ test("import.meta identifies the source folder, including in an imported helper"
     "webette.config.ts": 'import { title } from "./_settings/label"; export default { site: { title }, templates: { root: "_templates" } };',
   });
   await site.build();
-  expect(site.read("index.html")).toContain(join(site.root, "_settings"));
+  expect(site.read("index.html")).toContain(realpathSync(join(site.root, "_settings")));
 });
