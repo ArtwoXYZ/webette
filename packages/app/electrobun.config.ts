@@ -53,7 +53,7 @@ export default {
   build: {
     mainProcess: "bun",
     mac: { icons: "icons/icon.iconset" },
-    win: { icon: "icons/icon.png" },
+    win: { icon: "icons/icon.iconset/icon_256x256.png" },
     linux: { icon: "icons/icon.png" },
     bun: {
       entrypoint: "./src/bun/index.ts",
