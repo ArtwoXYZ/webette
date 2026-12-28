@@ -15,7 +15,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "handlebars": "^4.7.9",
+    "handlebars": "^4.7.10",
     "image-size": "^2.0.2",
     "rehype-format": "^5.0.1",
     "rehype-parse": "^9.0.0",
