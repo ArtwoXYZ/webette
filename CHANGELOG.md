@@ -8,6 +8,12 @@ The format and the release steps are described in
 
 ### Improved
 
+- **Choose a preview port** with `webette serve --port 8080`. Use `--port 0`
+  to pick a free port. Check options with `--help` or the version with `--version`.
+- **Local files stay out of previews**. The preview skips the model export,
+  dotfiles, symbolic links and the sample server configuration.
+- Updated the dependencies used to read media, render pages and build the app.
+
 - **Previews stay on your computer**: `webette serve` and the app's Test button
   now only answer your own machine. Add `--share` to `webette serve` to let
   other devices on your network open the site; webette then shows the
@@ -19,6 +25,12 @@ The format and the release steps are described in
   no longer be set outside the site folder.
 
 ### Fixed
+
+- A broken settings file now stops the build before cleanup. Editing a file
+  imported by the settings also updates the preview.
+- Missing folders and incorrect command options are reported before webette
+  creates any files. Previews open filenames with spaces or accents and
+  recover after a failed save.
 
 - **Stable page dates**: root entries and index folders no longer get a new
   date on every build. `sitemap.xml` and the dates shown on pages now only

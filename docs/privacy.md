@@ -21,9 +21,13 @@ webette serve my-site/ --share
 ```
 
 With `--share`, other devices on the same network (a phone, another computer)
-can open the site. webette logs the addresses to use and a warning: everything
-in the output folder becomes readable by anyone on that network, drafts
-included, until you stop the server. Only use it on a network you trust.
+can open the site. webette logs the addresses to use and a warning. Anyone on the network can then read the
+preview, including drafts unless you also use `--no-include-drafts`. Only
+use it on a network you trust.
+
+The preview does not serve the exported model (`_model/`), dotfiles,
+`nginx.conf` or symbolic links. These files can still exist in `_public/`.
+When publishing, exclude local build data from the upload.
 
 The desktop app never shares a preview. Programs driving the control API can
 ask for it with `options.share` in `POST /serve`.

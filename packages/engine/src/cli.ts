@@ -4,6 +4,9 @@
  * Webette CLI entrypoint (`build` / `serve`).
  */
 
+import { parseArgs as parseOptions } from "node:util";
+import { stat } from "node:fs/promises";
+import { resolve } from "node:path";
 import { build } from "./core/build";
 import { serve } from "./core/serve";
 import { startApiServer } from "./core/api";
@@ -44,88 +47,54 @@ const MASCOT = `
             ▀▀▀▀  ▀▀▀▀      ▀▀▀▀  ▀▀▀▀  ▀▀▀▀  ▀▀▀▀
             ▀▀    ▀▀        ▀▀    ▀▀      ▀▀    ▀▀`;
 
-type CliOptions = {
-  verbose: boolean;
-  exportModel?: {
-    only?: boolean;
-  };
-  readContent?: boolean;
-  includeDrafts?: boolean;
-  share?: boolean;
-  port?: number;
-};
+function parseArgs(args: string[], locale: Locale) {
+  const { values, positionals } = parseOptions({
+    args,
+    allowPositionals: true,
+    options: {
+      verbose: { type: "boolean", short: "v" },
+      help: { type: "boolean", short: "h" },
+      version: { type: "boolean" },
+      port: { type: "string" },
+      share: { type: "boolean" },
+      "export-model-only": { type: "boolean" },
+      "skip-content": { type: "boolean" },
+      "include-drafts": { type: "boolean" },
+      "no-include-drafts": { type: "boolean" },
+    },
+  });
+  const [command, sitePath] = positionals;
+  if (values.version) return { command: "version" } as const;
+  if (values.help || !command || command === "help") return { command: "help" } as const;
 
-function parseArgs(argv: string[]) {
-  const rawArgs = argv.slice(2);
-
-  let verbose = false;
-  const exportModel: CliOptions["exportModel"] = {};
-  let readContent: boolean | undefined = undefined;
-  let includeDrafts: boolean | undefined = undefined;
-  let share: boolean | undefined = undefined;
-  let port: number | undefined = undefined;
-
-  const filtered: string[] = [];
-
-  for (let i = 0; i < rawArgs.length; i++) {
-    const arg = rawArgs[i];
-    if (arg === undefined) continue;
-
-    if (arg === "--verbose" || arg === "-v") {
-      verbose = true;
-      continue;
-    }
-
-    if (arg === "--port") {
-      const value = Number.parseInt(rawArgs[i + 1] ?? "", 10);
-      if (!Number.isNaN(value)) {
-        port = value;
-        i++;
-      }
-      continue;
-    }
-
-    if (arg === "--export-model-only") {
-      exportModel.only = true;
-      continue;
-    }
-
-    if (arg === "--skip-content") {
-      readContent = false;
-      continue;
-    }
-
-    if (arg === "--include-drafts") {
-      includeDrafts = true;
-      continue;
-    }
-
-    if (arg === "--no-include-drafts") {
-      includeDrafts = false;
-      continue;
-    }
-
-    if (arg === "--share") {
-      share = true;
-      continue;
-    }
-
-    filtered.push(arg);
+  if (command !== "build" && command !== "serve" && command !== "api") {
+    throw new Error(t(locale, "cli.unknownCommand", { command }));
   }
-
-  const command = filtered[0];
-  const sitePath = filtered[1];
-
-  const options: CliOptions = {
-    verbose,
-    exportModel: Object.keys(exportModel).length ? exportModel : undefined,
-    readContent,
-    includeDrafts,
-    share,
+  if (positionals.length > (command === "api" ? 1 : 2)) {
+    throw new Error(t(locale, "cli.extraArgument", { name: positionals.at(-1) }));
+  }
+  const port = values.port === undefined ? undefined : Number(values.port);
+  if (values.port !== undefined && (!/^\d+$/.test(values.port) || Number(values.port) > 65535)) {
+    throw new Error(t(locale, "cli.invalidPort"));
+  }
+  const invalidOptions = command === "serve" ? ["export-model-only"]
+    : ["share", "include-drafts", "no-include-drafts",
+      ...(command === "build" ? ["port"] : ["skip-content", "export-model-only"])];
+  for (const name of invalidOptions) {
+    if (name in values) throw new Error(t(locale, "cli.invalidOption", { name, command }));
+  }
+  if (values["include-drafts"] && values["no-include-drafts"]) {
+    throw new Error(t(locale, "cli.conflictingDrafts"));
+  }
+  const options = {
+    verbose: values.verbose ?? false,
+    exportModel: values["export-model-only"] ? { only: true } : undefined,
+    readContent: values["skip-content"] ? false : undefined,
+    includeDrafts: values["no-include-drafts"] ? false : values["include-drafts"],
+    share: values.share,
     port,
   };
-
-  return { command, sitePath, options };
+  return { command, sitePath, options } as const;
 }
 
 function printHelp(locale: Locale, version: string): void {
@@ -153,22 +122,25 @@ function printHelp(locale: Locale, version: string): void {
   console.log(clr("33", t(locale, "cli.help.includeDrafts")));
   console.log(clr("33", t(locale, "cli.help.noIncludeDrafts")));
   console.log(clr("33", t(locale, "cli.help.share")));
+  console.log(clr("33", t(locale, "cli.help.port")));
+  console.log(clr("33", t(locale, "cli.help.version")));
   console.log();
 }
 
 async function main() {
-  const { command, sitePath, options } = parseArgs(Bun.argv);
-
   // Resolve locale before any output so all user-visible strings are in the right language.
   const { env: toolEnv, warnings: envWarnings } = await getEnv();
   const locale = resolveLocale(toolEnv);
 
-  if (!command || command === "help") {
+  const { command, sitePath, options } = parseArgs(Bun.argv.slice(2), locale);
+  if (command === "version") {
+    console.log(`webette v${loadVersion()}`);
+    return;
+  }
+  if (command === "help") {
     printHelp(locale, loadVersion());
     return;
   }
-
-  const rootDir = sitePath ?? process.cwd();
 
   if (command === "api") {
     // Console-only logger: the API has no site of its own; each piloted
@@ -197,6 +169,10 @@ async function main() {
     return;
   }
 
+  const rootDir = resolve(sitePath ?? process.cwd());
+  const directory = await stat(rootDir).catch(() => undefined);
+  if (!directory?.isDirectory()) throw new Error(t(locale, "cli.missingFolder", { rootDir }));
+
   const logger = await createProjectLogger(
     rootDir,
     `webette.cli.${command}`,
@@ -220,11 +196,6 @@ async function main() {
         await new Promise<void>(() => { });
         break;
 
-      default:
-        logger.error("cli.unknownCommand", { command });
-        printHelp(locale, loadVersion());
-        process.exitCode = 1;
-        break;
     }
   } catch (error) {
     if (!(error instanceof WebetteError)) {
@@ -234,4 +205,9 @@ async function main() {
   }
 }
 
-await main();
+try {
+  await main();
+} catch (error) {
+  console.error(error instanceof Error ? error.message : String(error));
+  process.exitCode = 1;
+}
