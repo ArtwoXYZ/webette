@@ -101,7 +101,7 @@
   "cli.help.options": "Options:",
   "cli.help.verbose": "  -v, --verbose             Show debug logs",
   "cli.help.exportModelOnly": "  --export-model-only       Export model, skip HTML generation",
-  "cli.help.skipContent": "  --skip-content            Skip block content reading",
+  "cli.help.skipContent": "  --skip-content            Export only the structure, keeping existing pages",
   "cli.help.includeDrafts": "  --include-drafts          Show drafts during serve",
   "cli.help.noIncludeDrafts": "  --no-include-drafts       Exclude drafts even in serve",
   "cli.help.share": "  --share                   Let other devices on your network open the served site",

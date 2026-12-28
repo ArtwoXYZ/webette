@@ -2,6 +2,7 @@
  * Structured logger (console + JSONL file), with i18n support.
  */
 
+import { checkLocalPath } from "../utils/fs";
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { getEnv, resolveLocale, type WebetteEnv } from "../config/env";
@@ -176,6 +177,7 @@ export async function createProjectLogger(
   const resolvedEnv = precomputedEnv ?? (await getEnv()).env;
   const locale = resolveLocale(resolvedEnv);
   const logsDir = path.join(rootDir, resolvedEnv.logging.dirName);
+  await checkLocalPath(rootDir, path.join(resolvedEnv.logging.dirName, "logs.jsonl"));
   ensureDirExists(logsDir);
   const logFilePath = path.join(logsDir, "logs.jsonl");
 

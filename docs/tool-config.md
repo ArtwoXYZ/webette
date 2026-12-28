@@ -60,8 +60,10 @@ export default {
 - `serve.watcherDebounceMs`: debounce for file watcher rebuilds
 - `build.outputDirName`: output folder name (default `_public`); a name inside the site folder, never an absolute path or `..`
 - `build.overwrite`: `none` | `replace-all` | `replace-files`  
-  - `replace-all`: purge the output dir before build.  
-  - other modes keep the folder but prune orphaned outputs (pages/assets/model) that no longer exist in the current model, so deleted blocks/entries/collections disappear even sans clean. If plugins write custom files outside the model, they should register or manage those files to avoid deletion.
+  - `none` refuses an existing output folder.
+  - `replace-all` renders beside the output and switches folders once the build succeeds.
+  - `replace-files` renders first, then updates files in place and prunes old pages and assets. Serve uses this mode.
+  - All modes read the previous model before rendering to preserve dates. Reserve the top-level output and log folders for webette. Keep templates separate. Only use relative paths inside the site for generated files.
 - `build.readContent`: whether to read/resolve block contents during build/serve (default `true`; set to `false` to only scan structure)
 - `build.prettyPrint`: pretty-format generated HTML via rehype (default `true`)
 - `build.generateIndex`: generate **Automatic Index Pages** (root + collection) (default `true`)

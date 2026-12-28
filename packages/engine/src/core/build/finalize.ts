@@ -15,7 +15,7 @@ import { buildIcons } from './utils/icons'
 import { renderSite } from './utils/render'
 import { renderTagPages } from './utils/tag-pages'
 import { createRenderPage } from './utils/render-synthetic-page'
-import { collectProtectedDirs, pruneOrphans } from './utils/prune'
+import { collectProtectedDirs } from './utils/prune'
 import { protectAssetDirs } from './utils/protect-assets'
 import { writeNginxSampleFile, writeRootHtaccessFile } from './utils/server-files'
 import type { BuildConfig, PluginResult, TransformResult } from './types'
@@ -24,7 +24,7 @@ export async function renderAndFinalize(
   config: BuildConfig,
   pluginResult: PluginResult,
   transformResult: TransformResult,
-): Promise<void> {
+): Promise<number> {
   const {
     rootDir,
     scoped,
@@ -53,15 +53,11 @@ export async function renderAndFinalize(
   const { plugins, pluginContextBase } = pluginResult
   const { finalSite, liveReloadScript } = transformResult
   const exportDir = exportModel.dir
-  const logLevel = options.quiet ? scoped.debug.bind(scoped) : scoped.info.bind(scoped)
 
   scoped.debug('build.exportModel.start', { path: exportDir })
   await writeModelExport({ exportDir, site: finalSite, logger: scoped })
 
-  if (exportModel.only) {
-    logLevel('build.exportOnly.success', { path: exportDir })
-    return
-  }
+  if (exportModel.only) return 0
 
   const iconsResult = await buildIcons({
     rootDir,
@@ -166,19 +162,6 @@ export async function renderAndFinalize(
     site: finalSite,
     includeDrafts,
   })
-  await pruneOrphans({
-    outputDir,
-    exportDir,
-    site: finalSite,
-    includeDrafts,
-    overwrite: config.overwrite,
-    generateIndex,
-    writeHtaccess,
-    writeNginxSample: shouldWriteNginxSample,
-    protectedDirs,
-    pluginExpected,
-    logger: scoped,
-  })
   await writeRootHtaccessFile({ outputDir, writeHtaccess, writeIfChanged })
   await writeNginxSampleFile({
     outputDir,
@@ -198,5 +181,5 @@ export async function renderAndFinalize(
     writeIfChanged,
   })
 
-  logLevel('build.success', { path: outputDir, pages: renderedPages })
+  return renderedPages
 }

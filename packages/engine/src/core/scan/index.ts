@@ -3,6 +3,7 @@
  * The recursive structure (`site.structure`) is the source of truth; flat views are derived.
  */
 
+import * as path from "node:path";
 import { getEnv } from "../../config/env";
 import { resolveRoutes } from "../routes";
 import type {
@@ -33,11 +34,16 @@ export async function scanSite(site: Site, logger?: Logger): Promise<Site> {
     (site.site as Record<string, unknown> | undefined)?.indexFolderName
   );
 
+  // Reserve the entire top-level directory when an output or log folder is nested.
+  const outputDirName = toolEnv.build.outputDirName.split(/[\\/]/)[0]!;
+  const loggingDirName = toolEnv.logging.dirName.split(/[\\/]/)[0]!;
+  const templatePath = path.relative(site.rootDir, path.resolve(site.rootDir, resolvedSiteTemplatesRoot));
+  const templateRoot = templatePath.split(path.sep)[0]!;
   const rootIndexRaw = await listRootIndexRaw(
     site.rootDir,
-    resolvedSiteTemplatesRoot,
-    toolEnv.build.outputDirName,
-    toolEnv.logging.dirName,
+    templateRoot,
+    outputDirName,
+    loggingDirName,
     indexFolderName,
     { treatTxtAsMarkdown },
     logger
@@ -45,9 +51,9 @@ export async function scanSite(site: Site, logger?: Logger): Promise<Site> {
 
   const structureRootRaw = await listStructureRootRaw({
     rootDir: site.rootDir,
-    siteTemplatesRoot: resolvedSiteTemplatesRoot,
-    outputDirName: toolEnv.build.outputDirName,
-    loggingDirName: toolEnv.logging.dirName,
+    siteTemplatesRoot: templateRoot,
+    outputDirName,
+    loggingDirName,
     indexFolderName,
     treatTxtAsMarkdown,
     logger,

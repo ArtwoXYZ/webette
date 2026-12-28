@@ -128,9 +128,6 @@ export async function initializeBuild(
 
   const assetsBase = templatesAssets ? normalizeAssetsBase(templatesAssets.publicBase) : undefined
   const assetsBaseRelative = assetsBase ? assetsBase.replace(/^\/+/, '') : undefined
-  if (assetsBaseRelative) {
-    pluginExpected.addExpectedDir(assetsBaseRelative)
-  }
 
   const readContent =
     typeof options.readContent === 'boolean' ? options.readContent : toolEnv.build.readContent
@@ -143,7 +140,7 @@ export async function initializeBuild(
 
   const exportModel = {
     dir: path.join(outputDir, '_model'),
-    only: options.exportModel?.only ?? toolEnv.build.exportModel.only,
+    only: !readContent || (options.exportModel?.only ?? toolEnv.build.exportModel.only),
   }
 
   return {

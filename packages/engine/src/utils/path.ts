@@ -5,6 +5,15 @@ import * as path from "node:path";
 
 export const normalizePosixPath = (value: string): string => value.replace(/\\/g, "/");
 
+/** A path stored in a site must work inside the output on every supported OS. */
+export function checkOutputName(value: unknown): asserts value is string {
+  if (typeof value !== "string" || value.split("/").some(part =>
+    !part || part.startsWith(".") || /[\\:\0]|[. ]$/.test(part) || part.toLowerCase() === "_model"
+  )) {
+    throw new Error(`Expected a relative folder inside the output: ${String(value)}`);
+  }
+}
+
 /** Normalize a media output dir: resolve relative paths under rootDir/outputDirName. */
 export function normalizeAssetOutputDir(
   rootDir: string,
@@ -13,9 +22,8 @@ export function normalizeAssetOutputDir(
   fallback: string
 ): string {
   const candidate = typeof raw === "string" && raw.trim() ? raw.trim() : fallback;
-  if (path.isAbsolute(candidate)) return candidate;
-  const clean = candidate.replace(/^[/\\]+/, "");
-  return path.join(rootDir, outputDirName, clean);
+  checkOutputName(candidate);
+  return path.join(rootDir, outputDirName, candidate);
 }
 
 /** Ensure a route starts with a leading slash. */

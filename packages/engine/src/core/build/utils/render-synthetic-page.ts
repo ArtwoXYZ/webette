@@ -4,7 +4,7 @@
  */
 
 import * as path from 'node:path'
-import { normalizeRouteSlashes } from '../../../utils/path'
+import { checkOutputName, normalizeRouteSlashes } from '../../../utils/path'
 import { renderToFile, DEFAULT_PAGE_FILENAME, type TemplateRenderer } from './render-to-file'
 import type { RenderPage } from '../../../plugins/types'
 
@@ -19,7 +19,9 @@ export function createRenderPage(opts: {
   addExpectedOutput?: (relativePath: string) => void
 }): RenderPage {
   return async ({ route, layoutName, context }) => {
-    const targetDir = path.join(opts.outputDir, normalizeRouteSlashes(route))
+    const relative = normalizeRouteSlashes(route)
+    if (relative) checkOutputName(relative)
+    const targetDir = path.join(opts.outputDir, relative)
     const mergedContext: Record<string, unknown> = {
       ...opts.renderBaseContext,
       ...(context ?? {}),

@@ -91,7 +91,7 @@ webette/
 - Rendered HTML is reflowed: spaces outside `<pre>` are collapsed, so text art in templates belongs in a `<pre>`.
 - Image variants require `sharp`; if missing, variants alias to default and re-encode is skipped.
 - Audio metadata requires `music-metadata`; if missing, only base metadata is emitted.
-- `overwrite=replace-all` deletes the entire output dir; `replace-files` prunes unexpected files.
+- Both modes render next to the output first. `replace-all` swaps folders. `replace-files` updates the existing folder and prunes unexpected files.
 - `webette.config.ts` / `webette.tool.ts` are loaded via Bun build; Node-only environments won't load them.
 - `serve` includes drafts by default; `build` excludes drafts and unlisted affects indexes/sitemap.
 - `bun --cwd` requires an absolute path; use `bun run packages/engine/src/cli.ts` from root instead.

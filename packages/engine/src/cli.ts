@@ -77,7 +77,7 @@ function parseArgs(args: string[], locale: Locale) {
   if (values.port !== undefined && (!/^\d+$/.test(values.port) || Number(values.port) > 65535)) {
     throw new Error(t(locale, "cli.invalidPort"));
   }
-  const invalidOptions = command === "serve" ? ["export-model-only"]
+  const invalidOptions = command === "serve" ? ["export-model-only", "skip-content"]
     : ["share", "include-drafts", "no-include-drafts",
       ...(command === "build" ? ["port"] : ["skip-content", "export-model-only"])];
   for (const name of invalidOptions) {

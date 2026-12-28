@@ -100,8 +100,8 @@ export async function serve(
   if (!Number.isInteger(requestedPort) || requestedPort < 0 || requestedPort > 65535) {
     throw new Error("Invalid preview port");
   }
-  if (options.exportModel?.only ?? toolEnv.build.exportModel.only) {
-    throw new Error("A preview needs HTML. Turn off build.exportModel.only to serve this site.");
+  if ((options.exportModel?.only ?? toolEnv.build.exportModel.only) || !(options.readContent ?? toolEnv.build.readContent)) {
+    throw new Error("A preview needs HTML. Enable content reading and turn off model-only export.");
   }
   let buildVersion = Date.now().toString();
   const outputDir = path.join(rootDir, toolEnv.build.outputDirName);
@@ -189,6 +189,7 @@ export async function serve(
       for (const watchPath of watchPaths) {
         const watcher = watch(watchPath, { recursive: true }, (eventType, filename) => {
           const full = path.resolve(watchPath, filename?.toString() ?? "");
+          if (path.relative(path.dirname(outputDir), full).startsWith(".webette-build-")) return;
           if (ignored.some((dir) => full === dir || full.startsWith(dir + path.sep))) return;
           watchLogger.debug("serve.watchEvent", { eventType, filename, base: watchPath });
           scheduleRebuild();

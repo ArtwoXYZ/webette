@@ -7,7 +7,7 @@ import * as path from 'node:path'
 import type { Site } from '../../model'
 import type { Logger } from '../../../logging/logger'
 import { writeIfChanged } from '../../../utils/fs'
-import { normalizePosixPath, normalizeRouteSlashes } from '../../../utils/path'
+import { checkOutputName, normalizePosixPath, normalizeRouteSlashes } from '../../../utils/path'
 import { parseString } from '../../../utils/parse'
 import { buildIconsHead } from '../../templates/icons-head'
 import { loadSharp, type SharpModule } from '../../block-types/image/sharp-loader'
@@ -109,6 +109,7 @@ function normalizeIconsConfig(site: Site, logger?: Logger): IconsConfig | null {
   const rawOutput = parseString(icons.outputDir) ?? DEFAULT_OUTPUT_DIR
   const cleaned = normalizeRouteSlashes(normalizePosixPath(rawOutput))
   const outputRel = cleaned || DEFAULT_OUTPUT_DIR
+  checkOutputName(outputRel)
   const publicBase = `/${outputRel}`
 
   const injectHead = typeof icons.injectHead === 'boolean' ? icons.injectHead : true

@@ -101,7 +101,7 @@
   "cli.help.options": "Options :",
   "cli.help.verbose": "  -v, --verbose             Afficher les logs de débogage",
   "cli.help.exportModelOnly": "  --export-model-only       Exporter le modèle sans générer le HTML",
-  "cli.help.skipContent": "  --skip-content            Ne pas lire le contenu des blocs",
+  "cli.help.skipContent": "  --skip-content            Exporter la structure seule et garder les pages",
   "cli.help.includeDrafts": "  --include-drafts          Afficher les brouillons avec serve",
   "cli.help.noIncludeDrafts": "  --no-include-drafts       Masquer les brouillons même en serve",
   "cli.help.share": "  --share                   Laisser les autres appareils du réseau ouvrir le site servi",

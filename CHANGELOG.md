@@ -19,6 +19,9 @@ The format and the release steps are described in
 
 ### Improved
 
+- A broken template leaves the last successful site in place. Dates survive
+  full rebuilds. A model or structure export leaves your pages and assets alone.
+
 - **Choose a preview port** with `webette serve --port 8080`. Use `--port 0`
   to pick a free port. Check options with `--help` or the version with `--version`.
 - **Local files stay out of previews**. The preview skips the model export,

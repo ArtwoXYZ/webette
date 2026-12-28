@@ -444,3 +444,16 @@ export async function applyHistory(
 }
 
 export const initialState: PreviousState = emptyState;
+
+/** Content changes for the console, excluding generated pages and index folders. */
+export function entryChanges(previous: PreviousState, site: Site) {
+  const before = new Set(Object.keys(previous.entries).filter(key => !key.startsWith("__index__")));
+  const current = new Set<string>();
+  for (const collection of site.collections ?? []) {
+    for (const entry of collection.entries) current.add(entryKey(collectionKey(collection), entry));
+  }
+  for (const entry of site.rootEntries ?? []) current.add(entryKey(ROOT_ENTRIES_KEY, entry));
+  let added = 0;
+  for (const key of current) if (!before.delete(key)) added++;
+  return { first: !previous.site, entries: current.size, added, removed: before.size };
+}
