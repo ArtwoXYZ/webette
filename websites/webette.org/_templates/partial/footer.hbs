@@ -1,0 +1,27 @@
+{{!--
+  The footer lists the real files of this page, read from the build: when a
+  block is added or renamed in `index/`, this list follows.
+--}}
+<footer class="site-footer">
+  <div class="footer-folder">
+    <p>This page is a webette folder.</p>
+    <pre><code>webette.org/
+├─ webette.config.ts
+├─ {{entry.rawName}}/
+{{#each blocks}}│  {{#if @last}}└─{{else}}├─{{/if}} {{rawName}}
+{{/each}}└─ _templates/</code></pre>
+  </div>
+  <div class="footer-notes">
+    <img class="footer-bebette" src="{{asset 'images/bebette-pixel.png'}}" alt="" width="64" height="64" />
+    <p>Made by <a href="https://bsky.app/profile/artwo.xyz">Artwo</a>. Bebette too.</p>
+    <ul class="footer-links">
+      <li><a href="/features/">Reasons to try webette</a></li>
+      <li><a href="/how-webette-is-made/">How webette is made</a></li>
+    </ul>
+    <p>The code is under the Apache 2.0 license, the drawings and texts under CC BY 4.0.</p>
+    <p class="footer-credits">Photos from Wikimedia Commons:
+      <a href="https://commons.wikimedia.org/wiki/File:1960%27s_Japanese_Postcard_(52783101112).jpg">1960's Japanese Postcard</a> (CC BY-SA 2.0),
+      <a href="https://commons.wikimedia.org/wiki/File:Imperial_Hotel_Interior_Lobby.jpg">Imperial Hotel Interior Lobby</a> (CC BY-SA 4.0, recolored by Artwo),
+      <a href="https://commons.wikimedia.org/wiki/File:Rissh%C5%8D_K%C5%8Dsei_Kai_Temple_-_Reception_Room.jpg">Risshō Kōsei Kai Temple, Reception Room</a> (public domain).</p>
+  </div>
+</footer>

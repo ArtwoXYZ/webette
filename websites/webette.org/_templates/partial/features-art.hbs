@@ -1,0 +1,115 @@
+{{!--
+  One drawing per group of the features page, picked by the group's block
+  slug (`group`). Same mini windows as the home page; the icons come from
+  partial/symbols.hbs. The code shown is real: a working plugin, and the
+  shape of an entry in `_public/_model`.
+--}}
+{{#if (eq group "write-the-way-you-like")}}
+  <figure class="page-art" aria-hidden="true">
+    <div class="mini mini--site">
+      <p class="mini-bar"><span class="win-address"><svg><use href="#icon-lock" /></svg>my-site.example/notes/hotel-lobby</span></p>
+      <div class="mini-body mini-page">
+        <p class="mini-title">Hotel lobby</p>
+        <p class="mini-text">Marble pillars, a green carpet, and the doors open onto the street.</p>
+        <img src="{{asset 'images/photo-lobby.webp'}}" alt="" />
+        <p class="mini-audio"><span class="mini-play"><svg><use href="#icon-play" /></svg></span><span class="mini-wave"></span>1:24</p>
+      </div>
+    </div>
+  </figure>
+{{/if}}
+{{#if (eq group "organize-as-your-site-grows")}}
+  <figure class="page-art" aria-hidden="true">
+    <div class="mini">
+      <p class="mini-bar"><span class="win-dots"><i></i><i></i><i></i></span>Notes</p>
+      <div class="mini-body">
+        <p class="mini-row"><svg><use href="#icon-folder" /></svg>index</p>
+        <p class="mini-row"><svg><use href="#icon-folder" /></svg>01 Hotel lobby</p>
+        <p class="mini-row"><svg><use href="#icon-folder" /></svg>02 Reception room</p>
+        <p class="mini-row mini-row--webt"><svg><use href="#icon-webt" /></svg>navigation.webt</p>
+        <p class="mini-row mini-row--webt"><svg><use href="#icon-webt" /></svg>tag.webt</p>
+      </div>
+    </div>
+  </figure>
+{{/if}}
+{{#if (eq group "get-found-get-shared")}}
+  <figure class="page-art" aria-hidden="true">
+    <div class="mini mini--share">
+      <img src="{{asset 'images/photo-lobby.webp'}}" alt="" />
+      <p><small>my-site.example</small><strong>Hotel lobby</strong>Marble pillars, a green carpet…</p>
+    </div>
+    <div class="mini-icons">
+      <img src="{{asset 'images/bebette-pixel.png'}}" alt="" />
+      <img src="{{asset 'images/bebette-pixel.png'}}" alt="" />
+      <img src="{{asset 'images/bebette-pixel.png'}}" alt="" />
+    </div>
+  </figure>
+{{/if}}
+{{#if (eq group "put-it-online-your-way")}}
+  <figure class="page-art" aria-hidden="true">
+    <div class="mini">
+      <p class="mini-bar"><span class="win-dots"><i></i><i></i><i></i></span>_public</p>
+      <div class="mini-body">
+        <p class="mini-row"><svg><use href="#icon-folder" /></svg>notes</p>
+        <p class="mini-row"><svg><use href="#icon-file" /></svg>index.html</p>
+        <p class="mini-row"><svg><use href="#icon-file" /></svg>404.html</p>
+        <p class="mini-row"><svg><use href="#icon-file" /></svg>sitemap.xml</p>
+        <p class="mini-row"><svg><use href="#icon-gear" /></svg>.htaccess</p>
+        <p class="mini-row"><svg><use href="#icon-gear" /></svg>nginx.conf</p>
+      </div>
+    </div>
+  </figure>
+{{/if}}
+{{#if (eq group "private-by-default")}}
+  <figure class="page-art" aria-hidden="true">
+    <div class="mini mini--terminal">
+      <p class="mini-bar"><span class="win-dots"><i></i><i></i><i></i></span>Terminal</p>
+      <pre class="mini-body"><span class="t-prompt">~ $</span> webette serve my-site
+<span class="t-info">ℹ</span> 🌐 Server listening on http://localhost:4173
+<span class="t-info">ℹ</span> Press Ctrl+C to stop the server.</pre>
+    </div>
+  </figure>
+{{/if}}
+{{#if (eq group "make-your-own-themes")}}
+  <figure class="page-art" aria-hidden="true">
+    <div class="mini">
+      <p class="mini-bar"><span class="win-dots"><i></i><i></i><i></i></span>_templates</p>
+      <div class="mini-body">
+        <p class="mini-row"><svg><use href="#icon-folder" /></svg>wrapper</p>
+        <p class="mini-row mini-row--sub"><svg><use href="#icon-file" /></svg>wrapper.hbs</p>
+        <p class="mini-row"><svg><use href="#icon-folder" /></svg>layout</p>
+        <p class="mini-row mini-row--sub"><svg><use href="#icon-file" /></svg>page.hbs</p>
+        <p class="mini-row"><svg><use href="#icon-folder" /></svg>partial</p>
+        <p class="mini-row mini-row--sub"><svg><use href="#icon-file" /></svg>footer.hbs</p>
+        <p class="mini-row"><svg><use href="#icon-folder" /></svg>assets</p>
+      </div>
+    </div>
+  </figure>
+{{/if}}
+{{#if (eq group "write-plugins")}}
+  <figure class="page-art" aria-hidden="true">
+    <div class="mini mini--code">
+      <p class="mini-bar"><span class="win-dots"><i></i><i></i><i></i></span>_plugins/shout/shout.js</p>
+      <pre class="mini-body"><span class="c-key">export default</span> {
+  pluginId: <span class="c-str">"shout"</span>,
+  <span class="c-fn">extendTemplates</span>(handlebars) {
+    handlebars.<span class="c-fn">registerHelper</span>(<span class="c-str">"shout"</span>,
+      (text) =&gt; <span class="c-fn">String</span>(text).<span class="c-fn">toUpperCase</span>());
+  },
+};</pre>
+    </div>
+  </figure>
+{{/if}}
+{{#if (eq group "use-the-data")}}
+  <figure class="page-art" aria-hidden="true">
+    <div class="mini mini--code">
+      <p class="mini-bar"><span class="win-dots"><i></i><i></i><i></i></span>_model/entries/notes/hotel-lobby.json</p>
+      <pre class="mini-body">{
+  <span class="c-key">"name"</span>: <span class="c-str">"Hotel lobby"</span>,
+  <span class="c-key">"slug"</span>: <span class="c-str">"hotel-lobby"</span>,
+  <span class="c-key">"route"</span>: <span class="c-str">"/notes/hotel-lobby/"</span>,
+  <span class="c-key">"createdAt"</span>: <span class="c-str">"2026-10-03T09:12:00.000Z"</span>,
+  <span class="c-key">"blocks"</span>: [ … ]
+}</pre>
+    </div>
+  </figure>
+{{/if}}

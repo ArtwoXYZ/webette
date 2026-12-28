@@ -1,0 +1,2387 @@
+/* webette.org. A dark page in the colors of the tutorial site: charcoal,
+   the LCD green, one signal red. The green desk of the hero is the loud
+   thing; the sections after it change alignment and background to keep a
+   rhythm, and the page closes on the same green. */
+
+:root {
+  --night: hsl(0 0% 12%);
+  --night-deep: hsl(0 0% 9%);
+  --night-raised: hsl(0 0% 16%);
+  --rule: hsl(0 0% 28%);
+  --paper: #ecebe6;
+  --muted: #a8a59d;
+  --green: hsl(107.6 16.4% 57.3%);
+  --green-deep: hsl(107.6 16% 50%);
+  --red: hsl(3 64.3% 50.6%);
+  --ink: #1d1d1b;
+
+  /* The fake computer, in dark mode: its windows, and the little site
+     shown in them. */
+  --window: #232324;
+  --window-bar: #2c2c2e;
+  --window-chrome: #1b1b1c;
+  --window-field: #19191a;
+  --window-text: #ebe9e4;
+  --window-line: rgb(255 255 255 / 0.08);
+  --window-muted: #a3a09a;
+  --select: #3d6fd6;
+  --sidebar-icon: #6f9bf0;
+  --dot-red: #e0594e;
+  --dot-yellow: #f0c04f;
+  --dot-green: #6cbf63;
+  --site-paper: #171615;
+  --site-ink: #f3efe8;
+  --site-muted: #a59e93;
+  --site-accent: #e9b25a;
+
+  --font-mono: "Drafting Mono", ui-monospace, monospace;
+  --font-text: "Fira Sans Condensed", "Arial Narrow", sans-serif;
+  /* The made-up site has its own voice: a bookish serif, so it reads as
+     someone's site rather than as webette. */
+  --font-site: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+
+  --measure: 36rem;
+  --page: 74rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section: clamp(5rem, 11vw, 8.5rem);
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--paper);
+  font-family: var(--font-text);
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* The grain of the tutorial site. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.5;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.2'/%3E%3C/svg%3E");
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+  transition-property: color;
+  transition-duration: 150ms;
+}
+
+a:hover {
+  color: var(--green);
+}
+
+:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.symbols {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.5rem 1rem;
+  background: var(--paper);
+  color: var(--ink);
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Header */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  flex-wrap: wrap;
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 1.25rem var(--gutter);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--red);
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: var(--red);
+}
+
+.brand-mark {
+  width: 3rem;
+  aspect-ratio: 1959 / 1444;
+  background: currentColor;
+  mask: url("../images/bebette.svg") center / contain no-repeat;
+}
+
+.brand-name {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  font-weight: 500;
+}
+
+.site-nav a {
+  padding-block: 0.25rem;
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  text-decoration: underline;
+}
+
+/* Prose shared by every section. Four levels, each with its own look:
+   titles in Drafting Mono bold; subtitles in Fira semibold, paper white;
+   the lede under a title in paper white, larger; body text in grey. */
+
+.prose > * {
+  margin-block: 0;
+}
+
+.prose > * + * {
+  margin-top: 1rem;
+}
+
+.prose h1,
+.prose h2 {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--paper);
+  text-wrap: balance;
+}
+
+.prose h2 {
+  font-size: clamp(1.875rem, 3.4vw, 2.625rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  max-width: 22ch;
+}
+
+.prose h3 {
+  font-family: var(--font-text);
+  font-weight: 600;
+  font-size: 1.375rem;
+  line-height: 1.25;
+  letter-spacing: 0.005em;
+  color: var(--paper);
+  text-wrap: balance;
+}
+
+.prose p {
+  max-width: var(--measure);
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.prose h2 + p {
+  max-width: 38rem;
+  margin-top: 1.25rem;
+  color: var(--paper);
+  font-size: clamp(1.1875rem, 1.6vw, 1.3125rem);
+  line-height: 1.45;
+}
+
+.prose code {
+  padding: 0.1em 0.4em;
+  border-radius: 0.3rem;
+  background: rgb(255 255 255 / 0.07);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+
+.prose h3 code {
+  padding: 0;
+  background: none;
+  font-size: 0.92em;
+  font-weight: 700;
+}
+
+/* Hero: the tagline on two lines, the sentence that explains it, then
+   the desk. */
+
+.hero {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4.5rem) var(--gutter) 0;
+}
+
+.hero-copy {
+  margin-bottom: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.hero-copy h1 {
+  max-width: 31ch;
+  font-size: clamp(2rem, 4.3vw, 3.45rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.hero-copy h1 + p {
+  max-width: 38rem;
+  margin-top: 1.25rem;
+  color: var(--muted);
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
+
+/* The desk: green like the tutorial's hero, with two windows on it. */
+
+.stage {
+  position: relative;
+  margin: 0;
+  border-radius: 0.75rem;
+  background:
+    radial-gradient(120% 90% at 20% 0%, rgb(255 255 255 / 0.16), transparent 60%),
+    var(--green);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    inset 0 -0.5rem 0 rgb(0 0 0 / 0.1),
+    0 30px 60px -30px rgb(0 0 0 / 0.8);
+}
+
+.stage-desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(7rem, 13vw, 10.5rem) minmax(0, 1.12fr);
+  column-gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  align-items: stretch;
+  padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1rem, 3vw, 2.5rem) clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+/* Both windows start on the same line and end on the same line. */
+.stage-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.stage-col .win {
+  flex: 1;
+}
+
+.stage-label {
+  display: flex;
+  align-items: end;
+  gap: 0.35rem;
+  width: fit-content;
+  margin: 0 0 1.1rem 0.25rem;
+  rotate: -2deg;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.stage-col--site .stage-label {
+  rotate: 1.5deg;
+}
+
+/* A hand-drawn arrow from each label down to its window, stopping just
+   above it. */
+.stage-label svg {
+  width: 2.1rem;
+  height: auto;
+  aspect-ratio: 40 / 28;
+  translate: 0 0.4rem;
+}
+
+.stage-pause {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.14);
+  cursor: pointer;
+  transition-property: background-color, scale;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease);
+}
+
+/* Bigger hit area than the dot it draws. */
+.stage-pause::after {
+  content: "";
+  position: absolute;
+  inset: -0.5rem;
+}
+
+.stage-pause::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 0.7rem;
+  height: 0.8rem;
+  border-inline: 0.22rem solid var(--ink);
+}
+
+/* The play triangle sits a hair right of center to look centered. */
+.stage-pause[aria-pressed="true"]::before {
+  width: 0;
+  height: 0;
+  border: 0.42rem solid transparent;
+  border-left: 0.7rem solid var(--ink);
+  border-right: 0;
+  translate: 0.12rem 0;
+}
+
+.stage-pause:focus-visible {
+  outline-color: var(--ink);
+}
+
+.stage-pause:hover {
+  background: rgb(0 0 0 / 0.22);
+}
+
+.stage-pause:active {
+  scale: 0.96;
+}
+
+/* Windows: dark, current, close to any computer's. Radii are concentric:
+   the window's 12px is the 6px inset plus the drop area's 6px. */
+
+.win {
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--window);
+  color: var(--window-text);
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.55),
+    inset 0 0 0 1px rgb(255 255 255 / 0.1),
+    0 2px 4px rgb(0 0 0 / 0.2),
+    0 30px 50px -20px rgb(0 0 0 / 0.7);
+  font-family: var(--font-text);
+  font-size: clamp(0.78rem, 1.05vw, 0.95rem);
+  line-height: 1.3;
+}
+
+.win-dots {
+  display: flex;
+  flex: none;
+  gap: 0.42em;
+}
+
+.win-dots i {
+  width: 0.78em;
+  height: 0.78em;
+  border-radius: 50%;
+  background: var(--dot-red);
+  box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.3);
+}
+
+.win-dots i:nth-child(2) {
+  background: var(--dot-yellow);
+}
+
+.win-dots i:nth-child(3) {
+  background: var(--dot-green);
+}
+
+.win-arrows {
+  flex: none;
+  width: 2.2em;
+  height: 1em;
+  color: var(--window-muted);
+}
+
+.win-tool {
+  flex: none;
+  width: 1.05em;
+  height: 1.05em;
+  color: var(--window-muted);
+}
+
+.win-address {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.45em;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0.3em 0.9em;
+  border-radius: 99px;
+  background: var(--window-field);
+  box-shadow: inset 0 0 0 1px var(--window-line);
+  color: var(--window-muted);
+  font-size: 0.92em;
+  white-space: nowrap;
+}
+
+.win-address svg {
+  flex: none;
+  width: 0.8em;
+  height: 0.8em;
+}
+
+/* Folder window: a sidebar that lets the desk show through, the way
+   current systems tint their sidebars, and the folder's contents. */
+
+.win--files {
+  display: grid;
+  grid-template-columns: minmax(7rem, 34%) 1fr;
+  background: transparent;
+}
+
+.files-side {
+  padding: 0.95em 0.6em 0.8em;
+  background: rgb(40 42 40 / 0.62);
+  backdrop-filter: blur(18px) saturate(1.5);
+  box-shadow: inset -1px 0 0 rgb(0 0 0 / 0.35);
+}
+
+.files-side .win-dots {
+  margin: 0 0 1.1em 0.35em;
+}
+
+.files-side-root {
+  margin: 0 0 0.3em 0.5em;
+  color: var(--window-muted);
+  font-size: 0.8em;
+  font-weight: 600;
+}
+
+.files-side ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.files-side li {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.3em 0.5em;
+  border-radius: 6px;
+}
+
+.files-side li svg {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+  color: var(--sidebar-icon);
+}
+
+.files-side .is-selected {
+  background: rgb(255 255 255 / 0.12);
+  font-weight: 500;
+}
+
+.files-main {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100%;
+  background: var(--window);
+}
+
+.files-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  height: 2.9em;
+  padding: 0 0.9em;
+  box-shadow: inset 0 -1px 0 var(--window-line);
+}
+
+.files-toolbar strong {
+  flex: 1;
+  font-weight: 600;
+}
+
+.files-drop {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  margin: 6px;
+  padding: 0.9em 0.9em 0;
+  border-radius: 6px;
+  transition-property: background-color, box-shadow;
+  transition-duration: 200ms;
+  transition-timing-function: var(--ease);
+}
+
+.files-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 7rem));
+  align-content: start;
+  gap: 1em 1em;
+  min-height: clamp(7rem, 12vw, 9rem);
+}
+
+.file {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.4em;
+  text-align: center;
+}
+
+.file > svg:first-child {
+  width: clamp(2.8rem, 5.2vw, 4.2rem);
+  height: auto;
+  aspect-ratio: 64 / 52;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.35));
+}
+
+.file span {
+  padding: 0.05em 0.4em;
+  border-radius: 4px;
+  transition-property: background-color, color;
+  transition-duration: 200ms;
+}
+
+.files-status {
+  margin: 0;
+  padding: 0.6em 0 0.7em;
+  color: var(--window-muted);
+  font-size: 0.8em;
+  text-align: center;
+}
+
+.cursor {
+  position: absolute;
+  left: 58%;
+  top: 38%;
+  width: 1.1rem;
+  height: auto;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.4));
+}
+
+/* Browser window: a tab strip, then the toolbar. */
+
+.win-tabs {
+  display: flex;
+  align-items: end;
+  gap: 1em;
+  height: 2.75em;
+  padding: 0 0.9em;
+  background: var(--window-chrome);
+}
+
+.win-tabs .win-dots {
+  align-self: center;
+}
+
+.win-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  height: 2.1em;
+  padding: 0 1.4em 0 0.8em;
+  border-radius: 9px 9px 0 0;
+  background: var(--window-bar);
+  font-size: 0.9em;
+  font-weight: 500;
+}
+
+/* Pixel Bebette is drawn on 32 pixels: every size below is a whole
+   multiple or fraction of it, so each of her pixels stays square. */
+.win-tab img {
+  width: 16px;
+  image-rendering: pixelated;
+}
+
+.win-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  padding: 0.5em 0.9em;
+  background: var(--window-bar);
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.4);
+}
+
+/* The little site, in its own bookish voice */
+
+.site {
+  padding: 1.1em 1.3em 1.4em;
+  background: var(--site-paper);
+  color: var(--site-ink);
+  font-family: var(--font-site);
+}
+
+.site-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  font-size: 0.95em;
+}
+
+.site-avatar {
+  flex: none;
+  width: 1.6em;
+  height: 1.6em;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, #ffd89a, transparent 55%),
+    linear-gradient(135deg, var(--site-accent), #c4573d);
+}
+
+.site-head strong {
+  flex: 1;
+  font-style: italic;
+  font-size: 1.1em;
+}
+
+.site-head span:not(.site-avatar) {
+  color: var(--site-muted);
+}
+
+.site-head .is-current {
+  color: var(--site-ink) !important;
+  text-decoration: underline;
+  text-decoration-color: var(--site-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+.site-title {
+  margin: 1.1em 0 0;
+  font-size: 2.3em;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.site-lede {
+  margin: 0.4em 0 1.1em;
+  color: var(--site-muted);
+  font-style: italic;
+}
+
+.site-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9em;
+}
+
+/* Cards: the photo, with its date and title laid over a shade. The 1px
+   outline gives every picture the same edge. */
+.card {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  outline: 1px solid rgb(255 255 255 / 0.1);
+  outline-offset: -1px;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-text {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  padding: 2.2em 0.85em 0.7em;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.78));
+  color: #fff;
+}
+
+.card-text small {
+  color: rgb(255 255 255 / 0.75);
+  font-family: var(--font-text);
+  font-size: 0.78em;
+}
+
+.card-text strong {
+  font-size: 1.1em;
+  font-weight: 600;
+}
+
+/* Bebette between the windows, drawn over them so her wand is never
+   hidden. */
+
+/* Bebette stands in the gap between the windows, sized from the gap's
+   width so her wand and its stars never reach a window. */
+.stage-bebette {
+  position: relative;
+  align-self: end;
+  width: 88%;
+  justify-self: center;
+  aspect-ratio: 164 / 112;
+  margin-bottom: 0.5rem;
+}
+
+/* Each pose box takes the drawing's own proportions, so the stars below
+   land on the wand and not on her face. */
+.bebette-pose {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  translate: -50% 0;
+  display: block;
+  height: 100%;
+}
+
+.bebette-pose--read {
+  aspect-ratio: 138 / 113;
+}
+
+.bebette-pose--magic {
+  aspect-ratio: 164 / 112;
+}
+
+/* Bebette is not pure black: a little of the desk shows through, and a
+   hard offset shadow sits under her, like the figures of an LCD game. */
+.bebette-pose img,
+img.bebette-pose {
+  width: 100%;
+  height: 100%;
+  opacity: 0.86;
+  filter: drop-shadow(5px 6px 0 rgb(0 0 0 / 0.16));
+}
+
+/* Her wand's stars, placed as in the app (packages/app/src/web/style.css). */
+.bebette-pose--magic::after {
+  content: "";
+  position: absolute;
+  top: -6%;
+  right: -4%;
+  width: 8.2%;
+  height: 60%;
+  background: url("../images/bebette-magic-fx.svg") right bottom / contain no-repeat;
+}
+
+/* Scenes: rest, drag, drop, magic, done, then fade before rest again.
+   The markup alone shows "done": the new folder and its page. */
+
+.file--new,
+.card--new,
+.cursor {
+  transition-property: opacity, transform;
+  transition-duration: 350ms, 1100ms;
+  transition-timing-function: ease, cubic-bezier(0.45, 0, 0.25, 1);
+}
+
+.cursor {
+  opacity: 0;
+}
+
+.files-status span {
+  display: none;
+}
+
+.files-status .count-two,
+.stage:is([data-scene="rest"], [data-scene="drag"]) .count-one {
+  display: inline;
+}
+
+.stage:is([data-scene="rest"], [data-scene="drag"]) .count-two {
+  display: none;
+}
+
+/* Fade: what the loop added leaves in place, before anything moves back. */
+.stage:is([data-scene="fade"], [data-scene="rest"]) :is(.file--new, .card--new) {
+  opacity: 0;
+}
+
+/* Rest: invisible, the new folder jumps back to where the drag starts. */
+.stage[data-scene="rest"] .file--new {
+  transform: translate(-4.5rem, 9rem) rotate(-8deg);
+  transition-property: opacity;
+}
+
+.stage[data-scene="rest"] .card--new {
+  transform: scale(0.92);
+}
+
+/* Dragging: the folder area lights up as a drop target. */
+.stage[data-scene="drag"] .files-drop {
+  background: rgb(61 111 214 / 0.16);
+  box-shadow: inset 0 0 0 2px var(--select);
+}
+
+.stage[data-scene="drag"] .file--new {
+  opacity: 0.85;
+}
+
+.stage[data-scene="drag"] .cursor {
+  opacity: 1;
+}
+
+/* Dropped: the new folder stays selected, like after a real drop. */
+.stage:not([data-scene="rest"], [data-scene="drag"]) .file--new span {
+  background: var(--select);
+  color: #fff;
+}
+
+.stage:is([data-scene="drag"], [data-scene="drop"], [data-scene="magic"]) .card--new {
+  opacity: 0;
+  transform: scale(0.92);
+}
+
+.bebette-pose--read {
+  visibility: hidden;
+}
+
+.stage:is([data-scene="rest"], [data-scene="drag"], [data-scene="drop"], [data-scene="fade"]) .bebette-pose--read {
+  visibility: visible;
+}
+
+.stage:is([data-scene="rest"], [data-scene="drag"], [data-scene="drop"], [data-scene="fade"]) .bebette-pose--magic {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage[data-scene="drop"] .file--new {
+    animation: drop 0.4s ease-out;
+  }
+
+  /* The stars blink like in the app: on and off, no fade. */
+  .stage[data-scene="magic"] .bebette-pose--magic::after {
+    animation: blink 0.35s steps(1) infinite;
+  }
+
+  .stage[data-scene="done"] .card--new {
+    animation: arrive 1.6s ease-out;
+  }
+}
+
+@keyframes drop {
+  40% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes arrive {
+  0% {
+    box-shadow: 0 0 0 0 rgb(233 178 90 / 0.7);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0.9em rgb(233 178 90 / 0);
+  }
+}
+
+@media (max-width: 52rem) {
+  .stage-desk {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .stage-col--folder {
+    margin-top: 1.5rem;
+  }
+
+  .stage-bebette {
+    width: 8rem;
+    margin: 0.75rem 0 0.25rem;
+  }
+
+  .win {
+    font-size: clamp(0.78rem, 3.3vw, 0.92rem);
+  }
+}
+
+/* Sections after the hero. Each one has its own composition: centered
+   with a zigzag, a dark full-width band for the app, a statement, and a
+   green closing band. */
+
+.band {
+  padding: var(--section) var(--gutter) 0;
+}
+
+.band-inner {
+  max-width: var(--page);
+  margin: 0 auto;
+}
+
+/* "Your file explorer is the editor": a centered opening, then the tips
+   zigzag between the text and the drawing. */
+
+.band--folders .band-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(2rem, 7vw, 6rem);
+}
+
+.band--folders .prose {
+  display: contents;
+}
+
+.band--folders h2,
+.band--folders h2 + p {
+  grid-column: 1 / -1;
+  justify-self: center;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.band--folders h3 {
+  margin-top: clamp(3.5rem, 7vw, 5rem);
+  align-self: end;
+}
+
+.band--folders h3 + p {
+  margin-top: 0.6rem;
+  align-self: start;
+}
+
+.band--folders h3:nth-of-type(1),
+.band--folders h3:nth-of-type(1) + p,
+.band--folders h3:nth-of-type(3),
+.band--folders h3:nth-of-type(3) + p {
+  grid-column: 1;
+}
+
+.band--folders h3:nth-of-type(2),
+.band--folders h3:nth-of-type(2) + p {
+  grid-column: 2;
+}
+
+.band--folders h3:nth-of-type(1) { grid-row: 3; }
+.band--folders h3:nth-of-type(1) + p { grid-row: 4; }
+.band--folders h3:nth-of-type(2) { grid-row: 5; }
+.band--folders h3:nth-of-type(2) + p { grid-row: 6; }
+.band--folders h3:nth-of-type(3) { grid-row: 7; }
+.band--folders h3:nth-of-type(3) + p { grid-row: 8; }
+.band--folders .how--order { grid-row: 3 / 5; grid-column: 2; }
+
+/* The way to the features page closes the section, centered. */
+.band--folders .prose > p:last-child {
+  grid-row: 9;
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin-top: clamp(3.5rem, 7vw, 5rem);
+}
+
+a.webt-md.more {
+  display: inline-block;
+  padding: 0.65rem 1.4rem;
+  border-radius: 99px;
+  box-shadow: inset 0 0 0 1.5px var(--green);
+  color: var(--paper);
+  font-weight: 500;
+  text-decoration: none;
+  transition-property: background-color, color, scale;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease);
+}
+
+a.webt-md.more:hover {
+  background: var(--green);
+  color: var(--ink);
+}
+
+a.webt-md.more:active {
+  scale: 0.96;
+}
+.band--folders .how--rename { grid-row: 5 / 7; grid-column: 1; }
+.band--folders .how--draft { grid-row: 7 / 9; grid-column: 2; }
+
+.how {
+  align-self: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2.75rem minmax(0, 1fr);
+  align-items: center;
+  margin: clamp(3.5rem, 7vw, 5rem) 0 0;
+}
+
+/* The arrow keeps some air on both sides, so it never touches a window. */
+.how-arrow {
+  justify-self: center;
+  width: 68%;
+  color: var(--green);
+}
+
+/* Mini windows: the hero's windows at a smaller scale. */
+.mini {
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--window);
+  color: var(--window-text);
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.6),
+    inset 0 0 0 1px rgb(255 255 255 / 0.1),
+    0 18px 30px -16px rgb(0 0 0 / 0.9);
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
+.mini--site {
+  background: var(--site-paper);
+}
+
+.mini p {
+  margin: 0;
+}
+
+.mini-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  height: 2.3em;
+  padding: 0 0.7em;
+  background: var(--window-bar);
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.4);
+  font-weight: 600;
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+
+.mini-bar .win-dots i {
+  width: 0.62rem;
+  height: 0.62rem;
+}
+
+.mini-bar .win-address {
+  padding-block: 0.15em;
+  font-weight: 400;
+  font-size: 0.95em;
+}
+
+.mini-body {
+  padding: 0.65rem 0.75rem 0.8rem;
+}
+
+.mini--site .mini-body {
+  color: var(--site-ink);
+  font-family: var(--font-site);
+}
+
+.mini-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.22rem 0.35rem;
+  border-radius: 5px;
+}
+
+.mini-row svg {
+  width: 1.4rem;
+  height: 1.25rem;
+  flex: none;
+}
+
+.mini-row--big svg {
+  width: 2.4rem;
+  height: 2rem;
+}
+
+.mini-row--mark {
+  background: rgb(214 70 58 / 0.28);
+  font-weight: 600;
+}
+
+/* A file name being renamed, as in a file explorer. */
+.mini-edit {
+  padding: 0.05rem 0.3rem;
+  border-radius: 4px;
+  background: var(--window-field);
+  box-shadow: 0 0 0 2px var(--select);
+}
+
+.mini-edit::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 1px;
+  vertical-align: -0.12em;
+  background: var(--window-text);
+}
+
+.mini-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.15rem 0;
+}
+
+.mini-nav strong {
+  flex: 1;
+  font-style: italic;
+  font-size: 1.05rem;
+}
+
+.mini-nav span:not(.site-avatar) {
+  color: var(--site-muted);
+}
+
+.mini-nav .site-avatar {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.mini-title {
+  padding: 0.15rem 0 0.1rem;
+  font-size: 1.7rem;
+  line-height: 1.1;
+}
+
+.mini-card {
+  display: grid;
+  grid-template-columns: 4.75rem 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.4rem;
+  border-radius: 10px;
+  outline: 2px dashed rgb(255 255 255 / 0.25);
+  outline-offset: -2px;
+}
+
+.mini-card img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+  opacity: 0.55;
+}
+
+.mini-card-text {
+  display: grid;
+  justify-items: start;
+  gap: 0.3rem;
+}
+
+.mini-card em {
+  padding: 0 0.5rem;
+  border-radius: 99px;
+  background: var(--red);
+  color: #fff;
+  font-family: var(--font-text);
+  font-style: normal;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+@media (max-width: 52rem) {
+  .band--folders .band-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .band--folders .band-inner > *,
+  .band--folders .prose > * {
+    grid-column: 1 !important;
+  }
+
+  .band--folders h3:nth-of-type(1) { grid-row: 3; }
+  .band--folders h3:nth-of-type(1) + p { grid-row: 4; }
+  .band--folders .how--order { grid-row: 5; }
+  .band--folders h3:nth-of-type(2) { grid-row: 6; }
+  .band--folders h3:nth-of-type(2) + p { grid-row: 7; }
+  .band--folders .how--rename { grid-row: 8; }
+  .band--folders h3:nth-of-type(3) { grid-row: 9; }
+  .band--folders h3:nth-of-type(3) + p { grid-row: 10; }
+  .band--folders .how--draft { grid-row: 11; }
+  .band--folders .prose > p:last-child { grid-row: 12; }
+
+  .how {
+    margin-top: 1.5rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  .how {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .how > .mini {
+    width: 100%;
+  }
+
+  .how-arrow {
+    width: 3rem;
+    rotate: 90deg;
+    margin: 0.25rem 0;
+  }
+}
+
+/* The app and the terminal share one dark full-width band. */
+
+.band--buttons,
+.band--terminal {
+  background: var(--night-deep);
+}
+
+.band--buttons {
+  position: relative;
+  margin-top: var(--section);
+}
+
+/* Bands meet on a row of pixel crenels, like the edges of the pixel
+   Bebette: a solid row, then every other block one row higher, drawn in
+   the band's own color. */
+.band--buttons::before,
+.band--terminal::after,
+.band--get::before,
+.band--get::after {
+  --px: 8px;
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: calc(var(--px) * 2);
+  background:
+    linear-gradient(var(--edge) 0 0) 0 100% / 100% var(--px) no-repeat,
+    linear-gradient(90deg, var(--edge) 50%, transparent 0) 0 100% / calc(var(--px) * 4) calc(var(--px) * 2) repeat-x;
+  pointer-events: none;
+}
+
+.band--buttons::before,
+.band--get::before {
+  bottom: 100%;
+}
+
+.band--terminal::after,
+.band--get::after {
+  top: 100%;
+  rotate: 180deg;
+}
+
+.band--buttons::before,
+.band--terminal::after {
+  --edge: var(--night-deep);
+}
+
+.band--buttons .band-inner {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.band--buttons .prose {
+  display: contents;
+}
+
+.band--buttons h2,
+.band--buttons h2 + p,
+.desktop {
+  grid-column: 1 / -1;
+}
+
+.band--buttons h2,
+.band--buttons h2 + p {
+  justify-self: center;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.desktop {
+  grid-row: 3;
+}
+
+/* Each button's name is drawn as one of the app's grey keys, sitting in
+   its dark bezel. */
+.band--buttons h3 {
+  grid-row: 4;
+  justify-self: center;
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  padding: 0.5rem 1.6rem 0.8rem;
+  border-radius: 8px;
+  background: linear-gradient(#ededeb, #cbcbc8);
+  box-shadow:
+    inset 0 -0.35rem 0 rgb(0 0 0 / 0.22),
+    inset 0 2px 0 rgb(255 255 255 / 0.9),
+    0 0 0 2px #0b0b0b,
+    0 0 0 7px #2c2c2c,
+    0 0 0 8px rgb(255 255 255 / 0.08),
+    0 10px 18px 4px rgb(0 0 0 / 0.55);
+  color: #2b2b2a;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.band--buttons h3 + p {
+  grid-row: 5;
+  justify-self: center;
+  max-width: 18rem;
+  margin-top: 1.4rem;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Host is not there yet: its key looks a little faded. */
+.band--buttons h3:nth-of-type(3) {
+  background: linear-gradient(#bdbdba, #a3a3a0);
+  color: #4a4a48;
+}
+
+.band--buttons p em {
+  display: block;
+  width: fit-content;
+  margin: 0.75rem auto 0;
+  padding: 0.1rem 0.7rem;
+  border-radius: 99px;
+  box-shadow: inset 0 0 0 1px rgb(233 178 90 / 0.5);
+  color: #e9b25a;
+  font-style: normal;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.band--buttons h3:nth-of-type(1),
+.band--buttons h3:nth-of-type(1) + p { grid-column: 1; }
+.band--buttons h3:nth-of-type(2),
+.band--buttons h3:nth-of-type(2) + p { grid-column: 2; }
+.band--buttons h3:nth-of-type(3),
+.band--buttons h3:nth-of-type(3) + p { grid-column: 3; }
+
+@media (max-width: 46rem) {
+  .band--buttons .band-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .band--buttons .band-inner > *,
+  .band--buttons .prose > * {
+    grid-column: 1 !important;
+  }
+
+  .band--buttons h3:nth-of-type(1) { grid-row: 4; }
+  .band--buttons h3:nth-of-type(1) + p { grid-row: 5; }
+  .band--buttons h3:nth-of-type(2) { grid-row: 6; }
+  .band--buttons h3:nth-of-type(2) + p { grid-row: 7; }
+  .band--buttons h3:nth-of-type(3) { grid-row: 8; }
+  .band--buttons h3:nth-of-type(3) + p { grid-row: 9; }
+
+  .band--buttons h3 {
+    margin-top: 2rem;
+  }
+}
+
+/* The desktop: a wallpaper, a menu bar, a site folder, the app and a
+   dock. Everything but the app is dimmed, so the eye goes to it, and
+   everything scales with the screen's font size. */
+
+.desktop {
+  width: 100%;
+  max-width: 62rem;
+  justify-self: center;
+  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+}
+
+.desktop-screen {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse 62% 66% at 50% 46%, rgb(8 8 12 / 0.15), rgb(8 8 12 / 0.55) 55%, rgb(8 8 12 / 0.9)),
+    #0d1220 url("../images/wallpaper-airport.webp") center 60% / cover;
+  outline: 1px solid rgb(255 255 255 / 0.1);
+  outline-offset: -1px;
+  box-shadow: 0 50px 90px -40px rgb(0 0 0 / 0.95);
+  font-family: var(--font-text);
+  font-size: clamp(0.5rem, 1.25vw, 0.95rem);
+}
+
+.desktop-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  height: 2.1em;
+  padding: 0 1.1em;
+  background: rgb(10 10 12 / 0.6);
+  backdrop-filter: blur(16px) saturate(1.2);
+  color: #d9d6cf;
+  font-size: 0.95em;
+  font-weight: 500;
+}
+
+.desktop-mark {
+  width: 1.5em;
+  aspect-ratio: 1959 / 1444;
+  background: currentColor;
+  mask: url("../images/bebette.svg") center / contain no-repeat;
+}
+
+.desktop-clock {
+  margin-left: auto;
+}
+
+.desktop-icon {
+  position: absolute;
+  top: 3.6em;
+  right: 1.6em;
+  display: grid;
+  justify-items: center;
+  gap: 0.35em;
+  color: #d9d6cf;
+  font-size: 0.95em;
+  font-weight: 500;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.9);
+  opacity: 0.85;
+}
+
+.desktop-icon svg {
+  width: 4em;
+  height: auto;
+  aspect-ratio: 64 / 52;
+  filter: drop-shadow(0 3px 5px rgb(0 0 0 / 0.5));
+}
+
+.desktop-app {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: 60%;
+  height: auto;
+  translate: -50% -50%;
+  border-radius: 1em;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.45),
+    0 2.5em 4em -1em rgb(0 0 0 / 0.75);
+}
+
+.desktop-dock {
+  position: absolute;
+  bottom: 0.8em;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  gap: 0.45em;
+  padding: 0.4em;
+  border-radius: 1.05em;
+  background: rgb(20 20 24 / 0.55);
+  backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16);
+}
+
+.dock-app {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.5em;
+  height: 2.5em;
+  border-radius: 0.65em;
+  opacity: 0.85;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+}
+
+.dock-app--files {
+  background: linear-gradient(#f3f1ec, #d9d6ce);
+}
+
+.dock-app--files svg {
+  width: 72%;
+  height: auto;
+}
+
+.dock-app--tape {
+  background: linear-gradient(#3a3330, #231f1d);
+}
+
+.dock-app--tape svg {
+  width: 86%;
+  height: auto;
+}
+
+/* The prompt sits in its own span so its smaller type does not shrink
+   the icon, which is sized in em. */
+.dock-app--terminal {
+  background: #141414;
+  color: var(--green);
+}
+
+.dock-app--terminal span {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.85em;
+}
+
+.dock-app--webette {
+  background: var(--red);
+}
+
+.dock-app--webette::before {
+  content: "";
+  width: 72%;
+  aspect-ratio: 1959 / 1444;
+  background: #fff;
+  mask: url("../images/bebette.svg") center / contain no-repeat;
+}
+
+/* The dot under an open app. */
+.dock-app.is-open::after {
+  content: "";
+  position: absolute;
+  bottom: -0.35em;
+  width: 0.25em;
+  height: 0.25em;
+  border-radius: 50%;
+  background: #fff;
+}
+
+/* Small screens: the desktop folder steps aside. */
+@media (max-width: 40rem) {
+  .desktop-icon {
+    display: none;
+  }
+}
+
+/* Terminal: still the app's band; the terminal leads, the text answers. */
+
+.band--terminal {
+  position: relative;
+  padding-bottom: var(--section);
+}
+
+.band--terminal .band-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: 2rem clamp(2rem, 6vw, 5rem);
+  align-items: center;
+}
+
+.band--terminal .prose {
+  order: 2;
+}
+
+.band--terminal .prose p {
+  color: var(--paper);
+  font-size: clamp(1.1875rem, 1.6vw, 1.3125rem);
+  line-height: 1.5;
+}
+
+.terminal {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: hsl(0 0% 7%);
+  box-shadow:
+    0 0 0 1px hsl(0 0% 22%),
+    0 40px 70px -35px rgb(0 0 0 / 0.9);
+}
+
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  background: hsl(0 0% 16%);
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.04);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.terminal-bar .win-dots i {
+  width: 0.7rem;
+  height: 0.7rem;
+}
+
+.terminal-screen {
+  margin: 0;
+  padding: 1.25rem 1.5rem 1.5rem;
+  overflow-x: auto;
+  color: #d7d5cf;
+  font-family: var(--font-mono);
+  font-size: clamp(0.7rem, 1.1vw, 0.86rem);
+  line-height: 1.65;
+}
+
+.t-prompt {
+  color: var(--green);
+}
+
+/* The banner: Bebette, then her name centered under her, as wide as she
+   is. */
+.t-banner {
+  display: block;
+  width: min(100%, 27em);
+  margin: 1.1em 0 1.3em;
+  text-align: center;
+}
+
+.t-mascot {
+  width: 100%;
+  height: auto;
+  margin-bottom: 0.9em;
+  fill: var(--green-deep);
+}
+
+.t-name {
+  color: hsl(3 85% 62%);
+  font-weight: 700;
+}
+
+.t-dim {
+  color: #8b8983;
+}
+
+/* Drafting Mono has no ℹ: borrow it from the system symbol fonts. */
+.t-info {
+  color: #7fa8d8;
+  font-family: "Segoe UI Symbol", "Apple Symbols", "DejaVu Sans", sans-serif;
+}
+
+.t-caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.15em;
+  margin-left: 0.3em;
+  vertical-align: -0.2em;
+  background: #d7d5cf;
+}
+
+/* A few blinks, then the caret stays lit: under five seconds of motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .t-caret {
+    animation: blink 1.05s steps(1) 4;
+  }
+}
+
+@media (max-width: 52rem) {
+  .band--terminal .band-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .band--terminal .prose {
+    order: 0;
+  }
+
+  .terminal-screen {
+    font-size: clamp(0.62rem, 2.6vw, 0.8rem);
+  }
+}
+
+/* Your site stays yours: a statement, the title large on the left and
+   the reasons on the right. */
+
+.band--yours .prose {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  column-gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+
+.band--yours h2 {
+  grid-row: 1 / span 2;
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  line-height: 1.02;
+}
+
+.band--yours h2 + p {
+  margin-top: 0.5rem;
+}
+
+.band--yours p {
+  grid-column: 2;
+}
+
+@media (max-width: 52rem) {
+  .band--yours .prose {
+    display: block;
+  }
+
+  .band--yours .prose > * + * {
+    margin-top: 1rem;
+  }
+}
+
+/* Coming soon: the page closes on the hero's green, centered, with one
+   red key. */
+
+.band--get {
+  --edge: var(--green);
+  position: relative;
+  margin-top: var(--section);
+  padding-bottom: var(--section);
+  background:
+    radial-gradient(90% 120% at 50% 0%, rgb(255 255 255 / 0.14), transparent 60%),
+    var(--green);
+  color: var(--ink);
+  text-align: center;
+}
+
+.band--get .band-inner {
+  display: grid;
+  justify-items: center;
+}
+
+.get-hello {
+  display: flex;
+  align-items: start;
+  gap: 0.25rem;
+  margin: 0 0 1.75rem 7rem;
+}
+
+.get-bebette {
+  width: 96px;
+  height: auto;
+  image-rendering: pixelated;
+  filter: brightness(0.35) saturate(0.6);
+}
+
+/* A pixel speech bubble: square corners, a stepped tail. */
+.get-bubble {
+  position: relative;
+  padding: 0.35rem 0.7rem;
+  background: var(--paper);
+  box-shadow:
+    0 0 0 3px var(--ink),
+    4px 4px 0 3px rgb(0 0 0 / 0.25);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  rotate: -3deg;
+}
+
+.get-bubble::before {
+  content: "";
+  position: absolute;
+  top: 70%;
+  left: -15px;
+  width: 15px;
+  height: 9px;
+  background:
+    linear-gradient(var(--ink) 0 0) 0 0 / 15px 3px no-repeat,
+    linear-gradient(var(--paper) 0 0) 6px 3px / 9px 3px no-repeat,
+    linear-gradient(var(--ink) 0 0) 3px 3px / 3px 3px no-repeat,
+    linear-gradient(var(--ink) 0 0) 6px 6px / 9px 3px no-repeat;
+}
+
+.band--get .prose {
+  display: grid;
+  justify-items: center;
+}
+
+.band--get .prose h2,
+.band--get .prose p {
+  color: var(--ink);
+}
+
+.band--get .prose h2 + p {
+  max-width: 34rem;
+  text-wrap: balance;
+}
+
+.band--get a:hover {
+  color: var(--night-deep);
+}
+
+.band--get :focus-visible {
+  outline-color: var(--ink);
+}
+
+/* Tangled's logo before the link to the code. */
+.band--get a[href^="https://tangled.org"]::before {
+  content: "";
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-inline: 0.2em 0.15em;
+  vertical-align: -0.12em;
+  background: currentColor;
+  mask: url("../images/logo-tangled.svg") center / contain no-repeat;
+}
+
+/* Main frame and text */
+a.webt-md.button {
+  --accent: var(--red);
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 2.75rem auto 1.25rem;
+  background:
+    radial-gradient(83% 60% at 50% -40%, var(--accent), hsla(0, 0%, 0%, 0)),
+    radial-gradient(83% 60% at 50% 140%, var(--accent), hsla(0, 0%, 0%, 0)),
+    radial-gradient(13% 58% at 0 100%, hsla(0, 0%, 0%, 0.68), hsla(0, 0%, 0%, 0)),
+    radial-gradient(23% 108% at 0% 0%, hsla(0, 0%, 0%, 0.68), hsla(0, 0%, 0%, 0)),
+    radial-gradient(13% 38% at 98% 10%, hsla(0, 0%, 100%, 0.21), hsla(0, 0%, 0%, 0)),
+    radial-gradient(13% 38% at 98% 90%, hsla(0, 0%, 100%, 0.2), hsla(0, 0%, 0%, 0)),
+    linear-gradient(var(--accent));
+  color: hsla(0, 0%, 100%, 0.65);
+  text-decoration: none;
+  font-weight: 300;
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  position: relative;
+  padding: 1.2rem 1.7rem 1.15rem;
+  border-radius: 0.2rem;
+  z-index: 3;
+  box-shadow:
+    0 0 0 0.2rem hsla(0, 0%, 0%, 0.68),
+    0 0.1em 0.1rem 0.3rem color-mix(in hsl shorter hue, var(--accent) 8.3%, hsla(50, 0%, 100%, 0.12) 5%),
+    0 -0.1rem 0.1rem 0.3rem hsla(0, 0%, 0%, 0.35),
+    inset -1px 0px 1px 0px hsla(0, 0%, 0%, 0.45);
+  text-shadow: 1px -1px 1px #00000030;
+  filter: saturate(1.3) brightness(1.2) contrast(0.9);
+  transition:
+    box-shadow 0.1s ease-out,
+    color 0.1s ease-out,
+    filter 0.1s ease-out,
+    scale 0.1s ease-out;
+}
+
+/* Squircle */
+a.button.webt-md::before {
+  content: " ";
+  position: absolute;
+  --gradient01: color-mix(in hsl shorter hue, var(--accent) 10%, hsla(0, 0%, 100%, 0.35) 80%);
+  --gradient02: color-mix(in hsl shorter hue, var(--accent) 15%, hsla(0, 0%, 100%, 0.25) 60%);
+  background:
+    radial-gradient(30% 60% at 36% 50%, var(--accent), hsla(0, 0%, 0%, 0)),
+    radial-gradient(183% 130% at 130% 50%, hsla(0, 0%, 0%, 0.38), hsla(0, 0%, 0%, 0)),
+    radial-gradient(80% 72% at -30% 50%, var(--gradient01), var(--gradient02), hsla(0, 0%, 0%, 0)),
+    linear-gradient(var(--accent));
+  clip-path:
+    shape(from 0 var(--squircle-displacement),
+      curve to var(--squircle-displacement) 0 with 0 0 / 0 0,
+      hline to calc(100% - var(--squircle-displacement)),
+      curve to 100% var(--squircle-displacement) with 100% 0 / 100% 0,
+      vline to calc(100% - var(--squircle-displacement)),
+      curve to calc(100% - var(--squircle-displacement)) 100% with 100% 100% / 100% 100%,
+      hline to var(--squircle-displacement),
+      curve to 0 calc(100% - var(--squircle-displacement)) with 0 100% / 0 100%, close);
+  --squircle-displacement: 3rem;
+  top: 0;
+  left: 0;
+  margin: 0.3rem;
+  width: calc(100% - 0.6rem);
+  height: calc(100% - 0.6rem);
+  z-index: -1;
+}
+
+/* Squircle borders */
+a.button.webt-md::after {
+  content: " ";
+  position: absolute;
+  --gradient03: color-mix(in hsl shorter hue, var(--accent) 10%, hsla(0, 0%, 100%, 0.6) 15%);
+  background: linear-gradient(0.25turn, hsla(0, 0%, 0%, 0.15), var(--gradient03));
+  clip-path:
+    shape(from 0 var(--squircle-displacement),
+      curve to var(--squircle-displacement) 0 with 0 0 / 0 0,
+      hline to calc(100% - var(--squircle-displacement)),
+      curve to 100% var(--squircle-displacement) with 100% 0 / 100% 0,
+      vline to calc(100% - var(--squircle-displacement)),
+      curve to calc(100% - var(--squircle-displacement)) 100% with 100% 100% / 100% 100%,
+      hline to var(--squircle-displacement),
+      curve to 0 calc(100% - var(--squircle-displacement)) with 0 100% / 0 100%, close);
+  --squircle-displacement: 3rem;
+  top: 0;
+  left: 0;
+  margin: 0.2rem;
+  width: calc(100% - 0.4rem);
+  height: calc(100% - 0.4rem);
+  z-index: -2;
+}
+
+/* The Bluesky key carries the butterfly, painted as the top layer of the
+   squircle so it sits under the label like the rest of the key. */
+a.webt-md.button[href*="bsky.app"] {
+  padding-left: 3.1rem;
+}
+
+a.button.webt-md[href*="bsky.app"]::before {
+  background:
+    url("../images/logo-bluesky.svg") 1.05rem 50% / 1.05rem auto no-repeat,
+    radial-gradient(30% 60% at 36% 50%, var(--accent), hsla(0, 0%, 0%, 0)),
+    radial-gradient(183% 130% at 130% 50%, hsla(0, 0%, 0%, 0.38), hsla(0, 0%, 0%, 0)),
+    radial-gradient(80% 72% at -30% 50%, var(--gradient01), var(--gradient02), hsla(0, 0%, 0%, 0)),
+    linear-gradient(var(--accent));
+}
+
+a.webt-md.button:hover {
+  box-shadow:
+    0 0 0 0.2rem hsla(0, 0%, 0%, 0.68),
+    inset 0 0 1px hsla(0, 0%, 0%, 1),
+    0 0.1em 0.1rem 0.3rem color-mix(in hsl shorter hue, var(--accent) 1%, hsla(50, 0%, 100%, 0.12) 30%),
+    0 -0.1rem 0.1rem 0.3rem hsla(0, 0%, 0%, 0.35),
+    inset -2px 0px 1px 1px hsla(0, 0%, 0%, 0.65);
+  color: hsla(0, 0%, 100%, 0.55);
+  filter: saturate(1.3) brightness(1.15) contrast(0.9);
+}
+
+a.webt-md.button:active {
+  scale: 0.96;
+}
+
+a.webt-md.button:hover::before {
+  --gradient01: color-mix(in hsl shorter hue, var(--accent) 10%, hsla(0, 0%, 100%, 0.2) 80%);
+  --gradient02: color-mix(in hsl shorter hue, var(--accent) 15%, hsla(0, 0%, 100%, 0.2) 60%);
+}
+
+/* Footer */
+
+.site-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem 4rem;
+  padding: clamp(2.5rem, 6vw, 4rem) max(var(--gutter), (100% - var(--page)) / 2 + var(--gutter));
+  background: var(--night-deep);
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.site-footer p {
+  margin: 0 0 0.75rem;
+}
+
+.site-footer pre {
+  margin: 0;
+  overflow-x: auto;
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.footer-bebette {
+  width: 64px;
+  height: auto;
+  margin-bottom: 1rem;
+  image-rendering: pixelated;
+  transition: translate 150ms steps(2);
+}
+
+/* A two-frame hop, like a sprite. */
+.footer-bebette:hover {
+  translate: 0 -6px;
+}
+
+.footer-links {
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-links li + li {
+  margin-top: 0.25rem;
+}
+
+.footer-credits {
+  font-size: 0.875rem;
+}
+
+@media (max-width: 46rem) {
+  /* minmax(0, …): the file tree scrolls instead of widening the page. */
+  .site-footer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Pages other than the home page: a large title, then groups with
+   their name on the left, kept in view while their items scroll by. */
+
+.page {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4.5rem) var(--gutter) var(--section);
+}
+
+.page-head h1 {
+  max-width: 20ch;
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+.page-head h1 + p {
+  max-width: 38rem;
+  margin-top: 1.25rem;
+  color: var(--muted);
+  font-size: 1.1875rem;
+}
+
+/* A part of the page ("For everyone", "For tinkerers"): a large centered
+   title under a row of pixel crenels. */
+.page-part {
+  position: relative;
+  margin-top: var(--section);
+  padding-top: clamp(3rem, 6vw, 4.5rem);
+  text-align: center;
+}
+
+.page-part::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 16px;
+  background:
+    linear-gradient(var(--rule) 0 0) 0 100% / 100% 8px no-repeat,
+    linear-gradient(90deg, var(--rule) 50%, transparent 0) 0 100% / 32px 16px repeat-x;
+  opacity: 0.6;
+}
+
+.page-part h2 {
+  max-width: none;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.page-part h2 + p {
+  margin-inline: auto;
+  color: var(--muted);
+  font-size: 1.1875rem;
+  text-wrap: balance;
+}
+
+.page-part + .page-group {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.page-group {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  column-gap: clamp(2rem, 6vw, 5rem);
+  margin-top: clamp(4rem, 9vw, 6.5rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px dashed var(--rule);
+}
+
+.page-group > * {
+  grid-column: 2;
+}
+
+/* The title spans the first item's two rows, so a two-line title never
+   pushes that item's text down. */
+.page-group > h2 {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-self: start;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+/* The group's drawing sits under its title and stays in view while the
+   items scroll by. */
+.page-group > .page-art {
+  grid-column: 1;
+  grid-row: 3 / span 40;
+  align-self: start;
+  position: sticky;
+  top: 2rem;
+  display: grid;
+  gap: 1rem;
+  max-width: 21rem;
+  margin: 1.5rem 0 0;
+}
+
+.page-group > h3 {
+  margin-top: 2.25rem;
+}
+
+.page-group > h3:first-of-type {
+  margin-top: 0;
+}
+
+.page-group > h3 + * {
+  margin-top: 0.5rem;
+}
+
+.page-group ul {
+  max-width: var(--measure);
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+}
+
+.page-group li {
+  padding: 0.45rem 0;
+}
+
+.page-group li + li {
+  border-top: 1px dashed rgb(255 255 255 / 0.08);
+}
+
+.page-back {
+  margin: clamp(4rem, 9vw, 6.5rem) 0 0;
+}
+
+.page-back a {
+  color: var(--muted);
+}
+
+/* Features drawings */
+
+/* Drawings sit inside the prose of their group but keep their own text
+   colors and sizes. */
+.page-art p {
+  max-width: none;
+  margin: 0;
+  color: inherit;
+}
+
+.page-art .mini-text,
+.mini--share p {
+  color: var(--site-muted);
+}
+
+.mini-row--webt {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.mini-page {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.mini-page img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 6px;
+  outline: 1px solid rgb(255 255 255 / 0.1);
+  outline-offset: -1px;
+}
+
+.mini-text {
+  color: var(--site-muted);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+/* A small audio player: play button, waveform, length. */
+.mini-audio {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0.6rem 0.35rem 0.35rem;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.06);
+  color: var(--site-muted);
+  font-family: var(--font-text);
+  font-size: 0.8rem;
+}
+
+.mini-play {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--site-accent);
+  color: var(--site-paper);
+}
+
+.mini-play svg {
+  width: 0.8rem;
+  height: 0.8rem;
+  translate: 1px 0;
+}
+
+.mini-wave {
+  flex: 1;
+  height: 1rem;
+  background: repeating-linear-gradient(90deg, var(--site-muted) 0 2px, transparent 2px 5px);
+  mask: linear-gradient(transparent 0 0), radial-gradient(ellipse 60% 100% at 30% 50%, #000 40%, transparent 41%), radial-gradient(ellipse 40% 70% at 75% 50%, #000 45%, transparent 46%);
+  opacity: 0.8;
+}
+
+/* Files inside a folder, one step in. */
+.mini-row--sub {
+  margin-left: 1.6rem;
+}
+
+/* The same icon at three sizes: tab, home screen, and larger. */
+.mini-icons {
+  display: flex;
+  align-items: end;
+  gap: 1rem;
+  padding-left: 2rem;
+}
+
+.mini-icons img {
+  box-sizing: content-box;
+  padding: 6px;
+  border-radius: 22%;
+  background: var(--window-bar);
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.6),
+    inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  image-rendering: pixelated;
+}
+
+.mini-icons img:nth-child(1) { width: 16px; }
+.mini-icons img:nth-child(2) { width: 32px; }
+.mini-icons img:nth-child(3) { width: 64px; }
+
+/* A link preview, as a chat app shows a shared page. */
+.mini--share {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  background: var(--window-bar);
+}
+
+.mini--share img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.mini--share p {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.6rem 0.75rem;
+  color: var(--window-muted);
+  font-size: 0.8rem;
+}
+
+.mini--share strong {
+  color: var(--window-text);
+  font-size: 0.9rem;
+}
+
+/* Code windows, with a few colors for keys, strings and calls. */
+.mini--code {
+  background: hsl(0 0% 7%);
+}
+
+.mini--code pre {
+  margin: 0;
+  overflow-x: auto;
+  color: #d7d5cf;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.6;
+}
+
+.c-key {
+  color: #e9b25a;
+}
+
+.c-str {
+  color: var(--green);
+}
+
+.c-fn {
+  color: #7fa8d8;
+}
+
+.mini--terminal {
+  background: hsl(0 0% 7%);
+}
+
+.mini--terminal pre {
+  margin: 0;
+  color: #d7d5cf;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 46rem) {
+  /* One column: the title, then its drawing, then the items. */
+  .page-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .page-group > h2 {
+    order: -2;
+  }
+
+  .page-group > .page-art {
+    order: -1;
+  }
+
+  .page-group > h2 {
+    position: static;
+    margin-bottom: 1.5rem;
+  }
+
+  .page-group > .page-art {
+    position: static;
+    margin: 0 0 2rem;
+  }
+
+  .page-group > * + * {
+    margin-top: 1rem;
+  }
+}
+
+/* Not found */
+
+.lost {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 4rem var(--gutter) 6rem;
+}
+
+.lost-bebette {
+  width: 9rem;
+  margin-bottom: 2rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  background: var(--green);
+}
+
+.lost h1 {
+  font-family: var(--font-mono);
+  font-size: 2.2rem;
+  line-height: 1.1;
+}
+
+.lost p {
+  color: var(--muted);
+}

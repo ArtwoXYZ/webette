@@ -1,0 +1,38 @@
+{{!--
+  The home page. Each Markdown block of the entry is one section, in file
+  order. Some sections come with a drawing, picked by the block's slug:
+  rename a block, and update its line here.
+--}}
+<main id="main">
+  {{#each blocks}}
+    {{#if (eq type "markdown")}}
+      {{#if @first}}
+        <section class="hero" id="{{slug}}">
+          <div class="hero-copy prose">
+            {{{safe content.html}}}
+          </div>
+          {{> stage}}
+        </section>
+      {{else}}
+        <section class="band band--{{slug}}" id="{{slug}}">
+          <div class="band-inner">
+            {{#if (eq slug "get")}}
+              <div class="get-hello" aria-hidden="true">
+                <img class="get-bebette" src="{{asset 'images/bebette-pixel.png'}}" alt="" width="96" height="96" />
+                <span class="get-bubble">Almost ready!</span>
+              </div>
+            {{/if}}
+            <div class="prose">
+              {{{safe content.html}}}
+            </div>
+            {{#if (eq slug "folders")}}{{> folders-art}}{{/if}}
+            {{#if (eq slug "buttons")}}{{> desktop}}{{/if}}
+            {{#if (eq slug "terminal")}}{{> terminal}}{{/if}}
+          </div>
+        </section>
+      {{/if}}
+    {{/if}}
+  {{/each}}
+</main>
+
+{{> footer}}
