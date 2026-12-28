@@ -11,6 +11,8 @@ import * as path from "node:path";
 import { existsSync, statSync } from "node:fs";
 import { checkLocalPath } from "../utils/fs";
 
+import { editSettings, SettingsChanged } from "../config/settings";
+import { loadConfigFile } from "../config/site";
 import { getEnv } from "../config/env";
 import { build, type BuildOptions } from "./build";
 import { serve, type ServeHandle, type ServeOptions } from "./serve";
@@ -54,6 +56,8 @@ interface ApiState {
  */
 export type ApiErrorCode =
   | "invalid_options"
+  | "invalid_settings"
+  | "settings_changed"
   | "invalid_json_body"
   | "missing_root_dir"
   | "invalid_root_dir"
@@ -98,6 +102,7 @@ export function isLocalCaller(req: Request): boolean {
 // ── Request body parsing ────────────────────────────────────────
 
 interface SiteRequestBody {
+  edit?: unknown;
   rootDir: string;
   options?: Partial<BuildOptions & ServeOptions>;
 }
@@ -141,7 +146,7 @@ async function readSiteBody(
   if (!validOptions(options, new URL(req.url).pathname === "/serve")) {
     return { error: fail("invalid_options", "Check the option names and values for this command.", 400) };
   }
-  return { body: { rootDir: resolved, options } };
+  return { body: { rootDir: resolved, options, edit: (raw as SiteRequestBody).edit } };
 }
 
 // ── Log reading (incremental, byte-offset cursor) ───────────────
@@ -261,6 +266,23 @@ export async function startApiServer(
       serve: state.serve ? { port: state.serve.port } : null,
       lastBuild: state.lastBuild,
     });
+  }
+
+  async function handleSettings(req: Request) {
+    const parsed = await readSiteBody(req);
+    if ("error" in parsed) return parsed.error;
+    const { rootDir, edit } = parsed.body;
+    if (state.serve && state.activeSite !== rootDir) {
+      return fail("other_site_active", "Stop the other preview first.", 409);
+    }
+    try {
+      const config = await loadConfigFile(rootDir, scoped);
+      return ok(await editSettings(rootDir, config, toolEnv, edit));
+    } catch (error) {
+      const reason = error instanceof Error ? error.message : String(error);
+      if (error instanceof SettingsChanged) return fail("settings_changed", reason, 409);
+      return fail("invalid_settings", reason, 400);
+    }
   }
 
   async function handleBuild(req: Request): Promise<Response> {
@@ -482,6 +504,9 @@ export async function startApiServer(
         switch (route) {
           case "GET /status":
             response = await handleStatus();
+            break;
+          case "POST /settings":
+            response = await write(route, () => handleSettings(req));
             break;
           case "POST /build":
             response = await write(route, () => handleBuild(req));

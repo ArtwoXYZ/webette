@@ -571,3 +571,59 @@ body:not(.booting) .next-action {
     #console-panel #screen-infos .screen-btn > button { font-size: 10px; }
     #screen-infos .ready { white-space: nowrap; }
 }
+
+/* The console's embossed labels are for physical buttons, not the LCD. */
+#screen-popup :is(.popup-message, .popup-actions) { flex-shrink: 0; }
+
+#site-settings {
+    display: grid;
+    gap: 0.6em;
+    padding: 4px;
+    text-align: left;
+}
+
+#site-settings label {
+    all: unset;
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: 0.6em;
+    min-width: 0;
+    cursor: pointer;
+}
+
+#site-settings label:has([type="checkbox"]) {
+    grid-template-columns: 1fr auto;
+    min-height: 1.8em;
+}
+
+#site-settings :is(input, select) {
+    width: 100%;
+    min-width: 0;
+    min-height: 2em;
+    border: 0.1em solid;
+    border-radius: 0.24em;
+    padding: 0.2em 0.36em;
+    font: inherit;
+    line-height: 1.2;
+    color: var(--black);
+    background-color: var(--color-bg-screen);
+    -webkit-user-select: text;
+    user-select: text;
+    appearance: auto;
+}
+
+#site-settings input[type="checkbox"] {
+    width: 1.35em;
+    height: 1.35em;
+    min-height: 0;
+    cursor: pointer;
+    accent-color: var(--black);
+}
+
+#site-settings :is(input, select):focus-visible {
+    outline: 2px solid var(--black);
+    outline-offset: 1px;
+}
+
+#site-settings [role="alert"] { font-weight: bold; }

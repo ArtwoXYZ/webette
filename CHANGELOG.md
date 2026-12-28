@@ -8,6 +8,10 @@ The format and the release steps are described in
 
 ### Added
 
+- Change site details, layouts, build, preview, Markdown and image settings
+  from the console. Use the original values again or undo the last change
+  without editing your TypeScript.
+
 - The console points to Folder, Test and Website in turn. Bebette reacts
   when a site first builds, a page changes or a build fails. Open Settings
   for the live activity log, language and information about webette.

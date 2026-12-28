@@ -4,7 +4,7 @@
  * 127.0.0.1:<api port>).
  */
 
-import type { ApiErrorCode } from "webette";
+import type { ApiErrorCode, SettingsSnapshot, SettingsEdit } from "webette";
 
 export type ApiResult<T> =
   | { ok: true; data: T }
@@ -73,6 +73,10 @@ export class WebetteApi {
 
   status(): Promise<ApiResult<StatusData>> {
     return this.call("/status");
+  }
+
+  settings(rootDir: string, edit?: SettingsEdit): Promise<ApiResult<SettingsSnapshot>> {
+    return this.call("/settings", "POST", { rootDir, edit });
   }
 
   build(rootDir: string): Promise<ApiResult<BuildSummary>> {

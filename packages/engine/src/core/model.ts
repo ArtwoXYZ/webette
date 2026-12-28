@@ -100,6 +100,9 @@ export interface Site {
   rootDir: string;                  // absolute path to the site root
   site: Record<string, unknown>;    // "site" section from webette.config.ts
   config?: {
+    build?: Partial<Pick<import("../config/env").WebetteEnv["build"],
+      "generateIndex" | "prettyPrint" | "protectAssets" | "writeHtaccess" | "writeNginxSample">>;
+    serve?: { port?: number; includeDrafts?: boolean };
     collections?: Record<string, unknown>; // raw collections config from webette.config.ts
     plugins?: string[] | { dir: string };  // plugin paths or directory from webette.config.ts
     templates?: Record<string, unknown>; // raw templates config from webette.config.ts

@@ -53,6 +53,11 @@ choice would otherwise be re-debated; remove one when it stops being true.
 
 ## Desktop app
 
+- **The console saves overrides in `webette.settings.json`** at the root of
+  the site. This keeps imports, comments and computed values in
+  `webette.config.ts` intact. Only fields the user changes are stored.
+  They take precedence over the site and tool defaults. Explicit command
+  options take precedence over them. A single local copy lets the user undo.
 - **The engine API runs inside the app's main process**
   (`startApiServer({ port: 0 })`), not as a spawned `webette api`. Reason: no
   child process to supervise, no orphan, and no port clash with a CLI-launched

@@ -21,6 +21,7 @@ Every endpoint except the log stream answers in JSON:
 | Endpoint | What it does |
 | --- | --- |
 | `GET /status` | Engine version, active site, running serve, last build summary. |
+| `POST /settings` | Read site settings, save changes or undo the last save. |
 | `POST /build` | Builds a site and answers once the build is over. Body: `{ "rootDir": "...", "options": { ... } }`. |
 | `POST /serve` | Starts the dev server on a site. Same body as `/build`. |
 | `POST /stop` | Stops the running serve. |
@@ -30,6 +31,41 @@ Every endpoint except the log stream answers in JSON:
 The active site is the last one given to `/build` or `/serve`. Both log
 endpoints read its log file, `<site>/<logging.dirName>/logs.jsonl`
 (see [logging.md](logging.md)).
+
+## Site settings
+
+Send `{ "rootDir": "/path/to/site" }` to `POST /settings` to read the
+editable `values`, saved `overrides`, available `layouts`, a `revision` and
+`canUndo`. The console uses the same endpoint to save. For example, with
+the revision returned by the first call,
+
+```json
+{
+  "rootDir": "/path/to/site",
+  "edit": {
+    "revision": "41bc",
+    "changes": { "site": { "title": "Field notes" }, "serve": { "port": 0 } }
+  }
+}
+```
+
+A successful save returns the new settings and revision. To inherit a field
+again, send `null` for it. To revert the last save, send
+`"edit": { "revision": "…", "undo": true }`. A changed revision returns
+`409 settings_changed`. Read again before editing. Invalid settings return
+`400 invalid_settings`.
+
+| Section | Editable fields |
+| --- | --- |
+| site | title, author, lang, url (HTTP or HTTPS) |
+| templates | layout and index from the site's layout folder |
+| build | generateIndex, prettyPrint, protectAssets, writeHtaccess, writeNginxSample |
+| serve | port (0 selects a free port), includeDrafts |
+| markdown | treatTxtAsMarkdown, headingShift (−5 to 5) |
+| images | format (webp, png, avif, jpeg), quality (1–100), reencodeDefault |
+
+The next build or preview reads these settings. Restart an open preview
+to change ports. A build for publication always excludes drafts.
 
 ## Logs: polling
 

@@ -8,7 +8,9 @@ import type { Site, SortingConfig } from "../core/model";
 import { loadDefaultExportFresh } from "../utils/load-module";
 import type { Logger } from "../logging/logger";
 
-interface WebetteConfigFile {
+import { applySiteSettings } from "./settings";
+
+export interface WebetteConfigFile {
   site?: Record<string, unknown>;
   collections?: Record<string, unknown>;
   templates?: Record<string, unknown>;
@@ -22,7 +24,7 @@ interface WebetteConfigFile {
   tags?: Record<string, unknown>;
 }
 
-async function loadConfigFile(rootDir: string, logger: Logger): Promise<WebetteConfigFile> {
+export async function loadConfigFile(rootDir: string, logger: Logger): Promise<WebetteConfigFile> {
   const configPath = path.join(rootDir, "webette.config.ts");
 
   try {
@@ -119,6 +121,7 @@ async function loadConfigFile(rootDir: string, logger: Logger): Promise<WebetteC
 
 export async function createSite(rootDir: string, logger: Logger): Promise<Site> {
   const config = await loadConfigFile(rootDir, logger);
+  const settings = await applySiteSettings(rootDir, config);
 
   const siteSection: Record<string, unknown> =
     config.site && typeof config.site === "object" ? { ...config.site } : {};
@@ -158,6 +161,7 @@ export async function createSite(rootDir: string, logger: Logger): Promise<Site>
     rootDir,
     site: siteSection,
     config: {
+      ...settings,
       collections: collectionsConfig,
       ...(plugins ? { plugins } : {}),
       ...(templatesConfig ? { templates: templatesConfig } : {}),

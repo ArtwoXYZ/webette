@@ -1,3 +1,4 @@
+import { openSiteSettings } from "./site-settings";
 import { host } from "./host";
 import { journal, type Reaction } from "./journal";
 import { showPopup, hidePopup, popupActions, isPopupOpen, type PopupAction } from "./popup";
@@ -515,6 +516,8 @@ els.settings.addEventListener("click", () => {
     { label: t("settings.about"), onClick: () => showPopup("webette " + els.version.textContent, undefined, textPanel(t("tagline"))) },
     { label: t("common.close") },
   ];
+  const root = state.siteDir;
+  if (root) actions.unshift({ label: t("settings.site"), onClick: () => openSiteSettings(api, root) });
   showPopup(t("label.settings"), actions);
 });
 

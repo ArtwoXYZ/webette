@@ -15,6 +15,7 @@ import { build } from "./build";
 import type { BuildOptions } from "./build";
 import type { Logger } from "../logging/logger";
 import { resolveTemplatesRoots } from "./templates/engine";
+import { siteEnvironment } from "../config/settings";
 import { createSite } from "../config/site";
 import { resolveTemplatesConfig } from "./templates/config";
 
@@ -90,8 +91,9 @@ export async function serve(
   logger: Logger
 ): Promise<ServeHandle> {
   const scoped = logger.child("serve");
-  const { env: toolEnv } = await getEnv();
+  const { env } = await getEnv();
   const site = await createSite(rootDir, scoped);
+  const toolEnv = siteEnvironment(env, site);
   const { siteTemplatesRoot } = resolveTemplatesConfig(
     toolEnv.templates,
     site.config?.templates

@@ -20,7 +20,7 @@ export function engineBridge(apiBase: string, share = false) {
   const apiFetch: ApiFetch = async ({ path, method = "GET", body }) => {
     const allowed = method === "GET"
       ? /^\/(?:status|logs(?:\?since=\d+)?)$/.test(path)
-      : method === "POST" && /^\/(?:build|serve|stop)$/.test(path);
+      : method === "POST" && /^\/(?:build|serve|stop|settings)$/.test(path);
     if (!allowed) {
       return { status: 403, body: JSON.stringify({ ok: false, code: "forbidden_caller", error: "Unknown engine command" }) };
     }
