@@ -28,7 +28,7 @@ export function t(
   params: Record<string, unknown> = {}
 ): string {
   const messages = catalogs[locale] ?? catalogs.en;
-  const template = messages[key] ?? key;
+  const template = Object.hasOwn(messages, key) ? messages[key] ?? key : key;
 
   return template.replace(/\{([^}]+)\}/g, (_, name: string) => {
     const value = params[name];

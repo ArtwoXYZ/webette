@@ -7,7 +7,8 @@
     "webette": "./src/cli.ts"
   },
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./messages": "./src/logging/i18n.ts"
   },
   "scripts": {
     "build": "bun run src/cli.ts build",

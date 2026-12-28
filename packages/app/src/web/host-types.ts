@@ -20,6 +20,7 @@ export type HostRequests = {
     params: undefined;
     response: {
       tutorialDir: string | null;
+      events: string;
       recentFolders: string[];
       locale: Locale;
     };

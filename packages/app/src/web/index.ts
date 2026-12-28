@@ -1,4 +1,6 @@
 import { host } from "./host";
+import { journal, type Reaction } from "./journal";
+import { showPopup, hidePopup, popupActions, isPopupOpen, type PopupAction } from "./popup";
 import { WebetteApi, type BuildSummary } from "./api";
 import type { ApiErrorCode } from "webette";
 import { getLocale, setLocale, t, type Locale } from "./i18n";
@@ -8,6 +10,7 @@ import {
   type WindowFrame,
 } from "./window-resize";
 import {
+  EFFECT_CYCLE_MS,
   ensureAudioReady,
   isMuted,
   playBoot,
@@ -24,6 +27,7 @@ document
     element.classList.add("electrobun-webkit-app-region-no-drag")
   );
 
+document.documentElement.style.setProperty("--two-beats", `${EFFECT_CYCLE_MS}ms`);
 const api = new WebetteApi((params) => host.apiFetch(params));
 
 // ── DOM handles ─────────────────────────────────────────────────
@@ -67,9 +71,9 @@ const els = {
     document.querySelectorAll<HTMLSpanElement>("#loading > span.lcd-item")
   ),
   version: $<HTMLSpanElement>("#version span"),
-  popup: $<HTMLDivElement>("#screen-popup"),
-  popupMessage: $<HTMLParagraphElement>("#screen-popup .popup-message"),
-  popupActions: $<HTMLDivElement>("#screen-popup .popup-actions"),
+  panel: $<HTMLDivElement>("#console-panel"),
+  siteName: $<HTMLSpanElement>("#site-name"),
+  reaction: $<HTMLSpanElement>("#reaction"),
   bebetteImages: {
     magic: $<HTMLImageElement>("#bebette-magic img"),
     work: $<HTMLImageElement>("#bebette-work img"),
@@ -85,6 +89,7 @@ type UiState =
   | "mounted" // site mounted, nothing running
   | "building"
   | "starting" // serve requested, waiting for the server
+  | "stopping"
   | "serving";
 
 interface AppState {
@@ -107,10 +112,41 @@ const state: AppState = {
 
 type BebetteName = keyof typeof els.bebettes;
 
+const poses: Record<Reaction, BebetteName> = {
+  first: "magic", new: "work", removed: "read", failure: "read", warning: "read", large: "magic",
+};
+const activity = journal(react);
+window.addEventListener("pagehide", activity.close);
+let reactionTimer: ReturnType<typeof setTimeout> | undefined;
+let reaction: Reaction | null = null;
+function react(event: Reaction) {
+  clearTimeout(reactionTimer);
+  reaction = event;
+  els.reaction.textContent = t(`reaction.${event}`);
+  els.reaction.dataset.state = event;
+  setBebette(poses[event], event !== "failure");
+  reactionTimer = setTimeout(clearReaction, 2600);
+}
+
+function clearReaction() {
+  clearTimeout(reactionTimer);
+  reaction = null;
+  els.reaction.textContent = "";
+  delete els.reaction.dataset.state;
+  render();
+}
+
+function showJournal() {
+  showPopup(t("settings.logs"), [{ label: t("common.close") }], activity.open());
+}
+
+const logAction = (): PopupAction => ({ label: t("settings.logs"), onClick: showJournal });
+
 function setBebette(active: BebetteName | null, blink = true): void {
   for (const [name, el] of Object.entries(els.bebettes)) {
     const on = name === active;
     el.classList.toggle("lcd-active", on);
+    el.setAttribute("aria-hidden", String(!on));
     el.classList.toggle("fx-blink", on && blink);
     el.classList.toggle("fx-off", !on);
   }
@@ -122,6 +158,7 @@ function setLcd(el: HTMLElement, on: boolean): void {
 
 function setEnabled(button: HTMLButtonElement, enabled: boolean): void {
   button.classList.toggle("btn-disabled", !enabled);
+  button.setAttribute("aria-disabled", String(!enabled));
 }
 
 /** Re-renders every stateful element from `state`. */
@@ -133,7 +170,7 @@ function render(): void {
   setEnabled(els.test, ui === "mounted" || ui === "serving");
   setEnabled(els.build, ui === "mounted");
   setEnabled(els.host, false); // no host provider in this alpha
-  setEnabled(els.settings, ui !== "building" && ui !== "starting");
+  setEnabled(els.settings, true);
   setEnabled(els.mute, true);
   setEnabled(els.muteCompact, true);
 
@@ -155,10 +192,24 @@ function render(): void {
 
   // Test button label + glow.
   els.testLabel.textContent = ` ${t(ui === "serving" ? "label.stop" : "label.test")} `;
-  els.test.classList.toggle("btn-glow", ui === "serving");
+  els.test.classList.toggle("btn-glow", ui === "mounted");
+  const next = ui === "idle" ? els.folder : ui === "mounted" ? els.test : ui === "serving" ? els.website : null;
+  for (const button of [els.folder, els.test, els.website]) {
+    button.classList.toggle("next-action", button === next);
+  }
+  els.siteName.hidden = ui !== "mounted" || !state.siteDir;
+  els.siteName.textContent = state.siteDir ? folderName(state.siteDir) : "";
+  els.siteName.title = state.siteDir ?? "";
+  els.ready.hidden = !els.siteName.hidden;
+  els.ready.setAttribute("aria-hidden", String(ui !== "serving"));
+  for (const item of [els.statusTest, els.statusBuild, els.statusHost]) {
+    item.setAttribute("aria-hidden", String(!item.classList.contains("lcd-active")));
+  }
+  for (const item of [els.mute, els.muteCompact]) item.setAttribute("aria-pressed", String(isMuted()));
 
   // Bebette of the moment (starting alternates via its own timer).
-  if (ui === "idle" || ui === "mounted") setBebette(state.idleBebette);
+  if (reaction) setBebette(poses[reaction], reaction !== "failure");
+  else if (ui === "idle" || ui === "mounted") setBebette(state.idleBebette);
   else if (ui === "building") setBebette("work");
   else if (ui === "serving") setBebette("magic");
 }
@@ -198,35 +249,6 @@ function delay(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-// ── Diegetic LCD popup ──────────────────────────────────────────
-
-interface PopupAction {
-  label: string;
-  onClick?: () => void | Promise<void>;
-}
-
-function showPopup(message: string, actions?: PopupAction[]): void {
-  els.popupMessage.textContent = message;
-  els.popupActions.replaceChildren(
-    ...(actions ?? [{ label: t("common.ok") }]).map((action) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.textContent = action.label;
-      button.addEventListener("click", () => {
-        playClick();
-        hidePopup();
-        void action.onClick?.();
-      });
-      return button;
-    })
-  );
-  els.popup.hidden = false;
-}
-
-function hidePopup(): void {
-  els.popup.hidden = true;
-}
-
 // ── Actions ─────────────────────────────────────────────────────
 
 function rejectAction(message: string): void {
@@ -240,6 +262,7 @@ async function mountSite(dir: string, remember = false): Promise<void> {
       path: dir,
     });
   }
+  if (state.siteDir !== dir) { activity.clear(); clearReaction(); }
   state.siteDir = dir;
   state.ui = "mounted";
   playSuccess();
@@ -308,7 +331,8 @@ function prependRecentFoldersMenu(): void {
     hidePopup();
     void mountSite(select.value, true);
   });
-  els.popupActions.prepend(select);
+  popupActions.prepend(select);
+  select.focus();
 }
 
 function openFolderPopup(): void {
@@ -341,13 +365,16 @@ function openFolderPopup(): void {
 
 function openFolder(path: string | null): void {
   if (path) {
-    void host.openPath({ path });
+    void host.openPath({ path }).then(ok => {
+      if (!ok) showPopup(t("folder.preview"), undefined, textPanel(path));
+    }).catch(() => rejectAction(t("folder.unavailable")));
   }
 }
 
 async function runBuild(): Promise<void> {
   if (!state.siteDir) return;
   playClick();
+  clearReaction();
   state.ui = "building";
   render();
   startProgress();
@@ -358,12 +385,14 @@ async function runBuild(): Promise<void> {
   render();
 
   if (!result.ok) {
+    react("failure");
     rejectAction(t("build.requestFailed", { reason: apiError(result.code) }));
     return;
   }
   const summary: BuildSummary = result.data;
   if (summary.ok) {
     playSuccess();
+    if (isPopupOpen()) return;
     showPopup(
       t("build.completed", {
         duration: (summary.durationMs / 1000).toFixed(1),
@@ -378,7 +407,9 @@ async function runBuild(): Promise<void> {
     );
   } else {
     playError();
-    showPopup(t("build.failed", { count: summary.errors.length }));
+    react("failure");
+    if (!isPopupOpen()) showPopup(t("build.failed", { count: summary.errors.length }),
+      [logAction(), { label: t("common.close") }], textPanel(summary.errors.join("\n")));
   }
 }
 
@@ -401,6 +432,7 @@ function stopAlternation(): void {
 async function startServe(): Promise<void> {
   if (!state.siteDir) return;
   playClick();
+  clearReaction();
   state.ui = "starting";
   render();
   startProgress();
@@ -414,7 +446,10 @@ async function startServe(): Promise<void> {
     paintProgress(0);
     state.ui = "mounted";
     render();
-    rejectAction(t("serve.startFailed", { reason: apiError(result.code) }));
+    playError();
+    react("failure");
+    if (!isPopupOpen()) showPopup(t("serve.startFailed", { reason: apiError(result.code) }),
+      [logAction(), { label: t("common.close") }], textPanel(result.error));
     return;
   }
 
@@ -427,13 +462,18 @@ async function startServe(): Promise<void> {
 
 async function stopServe(): Promise<void> {
   playClick();
+  state.ui = "stopping";
+  render();
   const result = await api.stop();
+  if (!result.ok && result.code !== "no_serve_running") {
+    state.ui = "serving";
+    render();
+    rejectAction(t("serve.stopFailed", { reason: apiError(result.code) }));
+    return;
+  }
   state.servePort = null;
   state.ui = "mounted";
   render();
-  if (!result.ok && result.code !== "no_serve_running") {
-    rejectAction(t("serve.stopFailed", { reason: apiError(result.code) }));
-  }
 }
 
 // ── Button wiring ───────────────────────────────────────────────
@@ -442,7 +482,7 @@ els.test.addEventListener("click", () => {
   if (state.ui === "serving") return void stopServe();
   if (state.ui === "mounted") return void startServe();
   if (state.ui === "building") return rejectAction(t("action.buildRunning"));
-  if (state.ui === "starting") return;
+  if (state.ui === "starting" || state.ui === "stopping") return;
   rejectAction(t("action.chooseFolder"));
 });
 
@@ -459,11 +499,26 @@ els.host.addEventListener("click", () => {
   rejectAction(t("action.configureHost"));
 });
 
+function textPanel(text: string) {
+  const panel = document.createElement("p");
+  panel.className = "text-panel";
+  panel.textContent = text;
+  return panel;
+}
+
 els.settings.addEventListener("click", () => {
-  if (state.ui === "building" || state.ui === "starting") {
-    return rejectAction(t("action.operationRunning"));
-  }
   playClick();
+  if (["building", "starting", "stopping"].includes(state.ui)) return showJournal();
+  const actions: PopupAction[] = [
+    { label: t("settings.language"), onClick: openLanguage },
+    logAction(),
+    { label: t("settings.about"), onClick: () => showPopup("webette " + els.version.textContent, undefined, textPanel(t("tagline"))) },
+    { label: t("common.close") },
+  ];
+  showPopup(t("label.settings"), actions);
+});
+
+function openLanguage() {
   showPopup(t("settings.language"), [
     {
       label: t("settings.french"),
@@ -475,7 +530,7 @@ els.settings.addEventListener("click", () => {
     },
     { label: t("common.cancel") },
   ]);
-});
+}
 
 async function changeLocale(locale: Locale): Promise<void> {
   const persisted = await host.setLocale({ locale });
@@ -488,6 +543,7 @@ function toggleMute(): void {
   setMuted(!isMuted());
   for (const button of [els.mute, els.muteCompact]) {
     button.classList.toggle("btn-glow", isMuted());
+    button.setAttribute("aria-pressed", String(isMuted()));
   }
   playClick();
 }
@@ -500,19 +556,19 @@ els.website.addEventListener("click", () => {
     playClick();
     void host.openExternal({
       url: `http://localhost:${state.servePort}`,
-    });
+    }).then(ok => { if (!ok) rejectAction(t("website.unavailable")); });
     return;
   }
   rejectAction(t("action.noWebsite"));
 });
 
 els.folder.addEventListener("click", () => {
-  if (state.ui === "building" || state.ui === "starting") {
+  if (state.ui === "building" || state.ui === "starting" || state.ui === "stopping") {
     return rejectAction(t("action.operationRunning"));
   }
   if (state.ui === "serving") {
     playClick();
-    if (state.siteDir) void host.openPath({ path: state.siteDir });
+    openFolder(state.siteDir);
     return;
   }
   playClick();
@@ -534,12 +590,17 @@ async function prepareApp(): Promise<void> {
     document.fonts.ready,
   ]);
 
+  activity.connect(bootstrap.events);
   state.tutorialDir = bootstrap.tutorialDir;
   state.recentFolders = bootstrap.recentFolders;
   setLocale(bootstrap.locale);
   applyTranslations();
   if (status.ok) {
     els.version.textContent = `v${status.data.version}`;
+    if (status.data.serve && status.data.activeSite) {
+      state.siteDir = status.data.activeSite;
+      state.servePort = status.data.serve.port;
+    }
   }
 
   const names: BebetteName[] = ["magic", "work", "read"];
@@ -569,7 +630,8 @@ async function powerOn(): Promise<void> {
   startMusic(1.2);
   document.body.classList.remove("powered-off", "booting", "powering-on");
   paintProgress(0);
-  state.ui = "idle";
+  els.panel.inert = false;
+  state.ui = state.servePort ? "serving" : "idle";
   powerState = "on";
   applyTranslations();
 }
@@ -581,10 +643,17 @@ async function powerOff(): Promise<void> {
   hidePopup();
   stopProgress();
   stopAlternation();
+  activity.close();
+  els.panel.inert = true;
   document.body.classList.add("booting", "powered-off", "shutting-down");
   els.power.ariaLabel = t("a11y.powerOn");
   await delay(450);
-  await host.closeWindow();
+  if (state.servePort) await api.stop();
+  const closed = await host.closeWindow();
+  if (!closed) {
+    // The browser preview cannot close a user-owned tab.
+    window.location.reload();
+  }
 }
 
 els.power.addEventListener("click", () => {
@@ -629,8 +698,9 @@ for (const handle of document.querySelectorAll<HTMLElement>(
     const pointerId = event.pointerId;
     const startX = event.screenX;
     const startY = event.screenY;
-    const startFrame = await host.getWindowFrame();
     handle.setPointerCapture(pointerId);
+    const startFrame = await host.getWindowFrame();
+    if (!handle.hasPointerCapture(pointerId)) return;
     document.body.classList.add("resizing-window");
 
     const move = (moveEvent: PointerEvent): void => {
@@ -676,13 +746,13 @@ for (const handle of document.querySelectorAll<HTMLElement>(
 setInterval(async () => {
   if (state.ui !== "serving" && state.ui !== "mounted") return;
   const result = await api.status();
-  if (!result.ok) return;
+  if (!result.ok || powerState !== "on") return;
   const serve = result.data.serve;
   if (state.ui === "serving" && !serve) {
     state.servePort = null;
     state.ui = "mounted";
     render();
-  } else if (state.ui === "mounted" && serve) {
+  } else if (state.ui === "mounted" && serve && state.siteDir === result.data.activeSite) {
     state.servePort = serve.port;
     state.ui = "serving";
     render();

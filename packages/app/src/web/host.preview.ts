@@ -56,7 +56,7 @@ export const host: Host = {
 
   closeWindow: async () => {
     console.info("[preview] the desktop app would close its window");
-    return true;
+    return false;
   },
 
   getWindowFrame: async () => ({

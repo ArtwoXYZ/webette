@@ -154,7 +154,10 @@ interface LogChunk {
 }
 
 async function readLogsSince(rootDir: string, logFile: string, cursor: number): Promise<LogChunk> {
-  const info = await checkLocalPath(rootDir, logFile);
+  const info = await checkLocalPath(rootDir, logFile).catch((error: NodeJS.ErrnoException) => {
+    if (error.code !== "ENOENT") throw error;
+    return undefined;
+  });
   if (!info) return { lines: [], cursor: 0, reset: cursor !== 0 };
   if (!info.isFile()) throw new Error("The project log is not a file.");
   const size = info.size;

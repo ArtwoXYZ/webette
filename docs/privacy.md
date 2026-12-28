@@ -53,20 +53,20 @@ previews it starts. Keep it for networks you trust.
 
 ## What webette writes
 
-- The engine writes in two folders, both inside the site folder: the output
-  (`_public/`) and the logs (`.webette/`). Their names can be changed in
-  `webette.tool.ts`, but only to a name inside the site folder: an absolute
-  path or a `..` is refused with a warning and the default is used.
-- `overwrite: "replace-all"` empties the output folder before a build. The
-  rule above is what keeps that from ever reaching another folder.
+- The engine writes the output (`_public/`) and journal (`.webette/`) inside
+  the site folder. A hidden `.webette-build-…` folder next to the output holds
+  the next render. It is cleaned up when the command finishes.
+- The previous site is preserved until the next render succeeds. Full builds
+  switch folders. Previews update the files inside the output. Use a separate
+  output folder and keep your own files elsewhere.
 - The desktop app keeps its own state (recent folders, language) in the
   system's user data folder for `org.webette.desktop`.
 
 `webette.config.ts`, `webette.tool.ts` and plugins are programs: they run with
 your rights and can do anything you can. Read them before building a site or a
-starter you did not write. In the same spirit, the image, audio and video
-output folders of `webette.config.ts` accept an absolute path, which is then
-used as given.
+starter you did not write. The media folders and template assets use
+relative destinations inside the output. The live journal passes through a
+local, per-launch URL. The console keeps the latest 200 entries in memory.
 
 ## What the desktop app opens outside its window
 

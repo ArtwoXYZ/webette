@@ -9,10 +9,15 @@ let ctx: AudioContext | null = null;
 let muted = false;
 
 function audioContext(): AudioContext | null {
-  if (typeof AudioContext === "undefined") return null;
-  if (!ctx) ctx = new AudioContext();
-  if (ctx.state === "suspended") void ctx.resume();
-  return ctx;
+  try {
+    if (typeof AudioContext === "undefined") return null;
+    ctx ??= new AudioContext();
+    if (ctx.state === "suspended") void ctx.resume().catch(() => undefined);
+    return ctx;
+  } catch {
+    // A disconnected or missing audio device should never prevent a click.
+    return null;
+  }
 }
 
 export function setMuted(value: boolean): void {
@@ -29,16 +34,14 @@ export function setMuted(value: boolean): void {
  * context is already running when the first sound plays.
  */
 export async function ensureAudioReady(): Promise<boolean> {
-  if (typeof AudioContext === "undefined") return false;
-  if (!ctx) ctx = new AudioContext();
-  if (ctx.state === "suspended") {
-    try {
-      await ctx.resume();
-    } catch {
-      return false;
-    }
+  try {
+    if (typeof AudioContext === "undefined") return false;
+    ctx ??= new AudioContext();
+    if (ctx.state === "suspended") await ctx.resume();
+    return ctx.state === "running";
+  } catch {
+    return false;
   }
-  return ctx.state === "running";
 }
 
 export function isMuted(): boolean {
@@ -119,6 +122,7 @@ export function playClick(): void {
 // mutes.
 
 const MUSIC_BPM = 134;
+export const EFFECT_CYCLE_MS = 120_000 / MUSIC_BPM;
 const TICKS_PER_QUARTER = 96;
 const SECONDS_PER_TICK = 60 / MUSIC_BPM / TICKS_PER_QUARTER;
 /** Loop length: last note ends at 9408, padded to a round 25 bars. */

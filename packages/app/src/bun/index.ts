@@ -1,4 +1,6 @@
 import "./env";
+import { engineBridge } from "../shared/engine-bridge";
+import type { HostRequests } from "../web/host-types";
 import {
   BrowserWindow,
   Utils,
@@ -26,6 +28,8 @@ const logger = new Logger({
 const api: ApiHandle = await startApiServer({ port: 0 }, logger);
 const apiBase = `http://127.0.0.1:${api.port}`;
 
+const bridge = engineBridge(apiBase);
+
 // ── UI static server ────────────────────────────────────────────
 // Workaround for an electrobun bug on Windows: the views:// scheme
 // handler only knows js/css/png MIME types and serves everything
@@ -52,8 +56,18 @@ let uiRequested = false;
 const uiServer = Bun.serve({
   hostname: "127.0.0.1",
   port: 0,
-  async fetch(req) {
-    const pathname = decodeURIComponent(new URL(req.url).pathname);
+  async fetch(req, server) {
+    const url = new URL(req.url);
+    if (url.pathname === bridge.events) {
+      server.timeout(req, 0);
+      return bridge.stream(req);
+    }
+    let pathname: string;
+    try {
+      pathname = decodeURIComponent(url.pathname);
+    } catch {
+      return new Response("Invalid path", { status: 400 });
+    }
     if (pathname === "/main/index.html") uiRequested = true;
     const target = path.normalize(path.join(viewsDir, pathname));
     if (!target.startsWith(path.normalize(viewsDir) + path.sep)) {
@@ -194,34 +208,7 @@ function openFolder(folder: string): boolean {
 
 type AppRPC = ElectrobunRPCSchema & {
   bun: {
-    requests: {
-      apiFetch: {
-        params: { path: string; method?: string; body?: string };
-        response: { status: number; body: string };
-      };
-      getBootstrap: {
-        params: undefined;
-        response: {
-          tutorialDir: string | null;
-          recentFolders: string[];
-          locale: Locale;
-        };
-      };
-      pickFolder: { params: undefined; response: string | null };
-      rememberRecentFolder: { params: { path: string }; response: string[] };
-      setLocale: { params: { locale: Locale }; response: Locale };
-      openExternal: { params: { url: string }; response: boolean };
-      openPath: { params: { path: string }; response: boolean };
-      closeWindow: { params: undefined; response: boolean };
-      getWindowFrame: {
-        params: undefined;
-        response: { x: number; y: number; width: number; height: number };
-      };
-      setWindowFrame: {
-        params: { x: number; y: number; width: number; height: number };
-        response: boolean;
-      };
-    };
+    requests: HostRequests;
     messages: Record<never, never>;
   };
   webview: {
@@ -246,24 +233,15 @@ const windowRequests: string[] = [];
 const rpc = defineElectrobunRPC<AppRPC>("bun", {
   handlers: {
     requests: {
-      apiFetch: async (params: unknown) => {
-        const { path: apiPath, method, body } = params as {
-          path: string;
-          method?: string;
-          body?: string;
-        };
-        windowRequests.push(`api ${method ?? "GET"} ${apiPath}`);
-        const response = await fetch(`${apiBase}${apiPath}`, {
-          method: method ?? "GET",
-          headers: body ? { "Content-Type": "application/json" } : undefined,
-          body,
-        });
-        return { status: response.status, body: await response.text() };
+      apiFetch: async (request: unknown) => {
+        const params = request as HostRequests["apiFetch"]["params"];
+        if (selfCheckFile) windowRequests.push(`api ${params.method ?? "GET"} ${params.path}`);
+        return bridge.apiFetch(params);
       },
       getBootstrap: async () => {
         windowRequests.push("getBootstrap");
         const state = loadAppState();
-        return { tutorialDir: await resolveTutorialDir(), ...state };
+        return { tutorialDir: await resolveTutorialDir(), events: bridge.events, ...state };
       },
       pickFolder: async () => {
         const picked = await Utils.openFileDialog({

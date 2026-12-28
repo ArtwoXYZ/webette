@@ -8,6 +8,10 @@ The format and the release steps are described in
 
 ### Added
 
+- The console points to Folder, Test and Website in turn. Bebette reacts
+  when a site first builds, a page changes or a build fails. Open Settings
+  for the live activity log, language and information about webette.
+
 - **Desktop app downloads**: each release now comes with the desktop app for
   Linux, macOS and Windows, so webette can be used without installing Bun.
   The builds are not signed yet: macOS and Windows ask for a confirmation the
