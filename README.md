@@ -14,10 +14,13 @@ live together on your computer. Copy the folder and you have the whole project.
 
 ## Take it for a spin
 
-The desktop app is in alpha. Public downloads for Linux, macOS and Windows
-will come with the beta. For now you can try the current version from
-[`dev` on Tangled](https://tangled.org/artwo.xyz/webette/tree/dev)
-with [Bun](https://bun.sh/).
+The desktop app is in alpha. [Download Webette Nightly](https://github.com/ArtwoXYZ/webette/releases/tag/nightly)
+for Mac (Apple Silicon), Windows (x64) or Linux (x64). Open **Folder → Tutorial**
+to try it out. Use a copy when trying your own site. In **Settings → Updates**,
+you can check for a new edition, download it and restart when you’re ready.
+
+To try the tutorial from [`dev` on Tangled](https://tangled.org/artwo.xyz/webette/tree/dev)
+with [Bun](https://bun.sh/), run these commands.
 
 ```sh
 git clone --branch dev https://tangled.org/artwo.xyz/webette

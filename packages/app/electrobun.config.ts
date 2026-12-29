@@ -5,6 +5,8 @@ import packageJson from "./package.json";
 import { NIGHTLY, desktopVersion } from "./src/shared/nightly";
 
 const nightly = process.env.WEBETTE_NIGHTLY;
+const checkUpdate = process.env.WEBETTE_CHECK_UPDATE === "1";
+if (checkUpdate && nightly !== "2000.01.01.1") throw new Error("Update checks need a disposable build.");
 
 // sharp's JavaScript is bundled into the main process, but its native
 // binaries cannot be: at runtime sharp requires `@img/sharp-<platform>`
@@ -60,7 +62,7 @@ export default {
     win: { icon: "icons/icon.iconset/icon_256x256.png" },
     linux: { icon: "icons/icon.png" },
     bun: {
-      entrypoint: "./src/bun/index.ts",
+      entrypoint: checkUpdate ? "./scripts/check-update.ts" : "./src/bun/index.ts",
     },
     views: {
       main: {

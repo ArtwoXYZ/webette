@@ -178,6 +178,17 @@ For a local test, set `WEBETTE_NIGHTLY` to the same date and edition for
 disposable account. It checks the build number and opens the update panel
 offline. The browser preview has no update menu.
 
+After publishing, check the public feed on the same three systems.
+
+```sh
+gh workflow run release.yml --repo ArtwoXYZ/webette --ref <branch> -f check_update=true
+```
+
+This installs a test-only Nightly dated 1 January 2000 on each runner.
+It checks for the public edition, downloads it and restarts. The new app
+must acknowledge the expected version and hash. The workflow discards
+the test installers and skips publication.
+
 Nightly has its own identifier, `org.webette.desktop.nightly`, and uses
 Electrobun’s default channel under that identifier. The names beginning
 with `stable-` are internal to its [update protocol](https://docs.electrobun.dev/electrobun/guides/updates/).

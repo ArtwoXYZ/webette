@@ -144,6 +144,32 @@ async function install(installer: string, workDir: string): Promise<string> {
   return launcher;
 }
 
+/** Only the relaunched app can acknowledge the completed transaction. */
+async function checkUpdate(resultFile: string) {
+  const deadline = Date.now() + TIMEOUT_MS;
+  const target = Bun.file(resultFile + ".update");
+  while (Date.now() < deadline) {
+    await Bun.sleep(1000);
+    if (fs.existsSync(resultFile)) {
+      const { error, status } = await Bun.file(resultFile).json();
+      if (error) throw new Error([error, status].filter(Boolean).join(" "));
+    }
+    if (!(await target.exists())) continue;
+    const { folder, hash, version } = await target.json();
+    const observed = Bun.file(path.join(folder, ".electrobun-observed-update-result.json"));
+    if (!(await observed.exists())) continue;
+    const { transaction_id } = await observed.json();
+    const outcome = await Bun.file(path.join(folder, `.electrobun-update-${transaction_id}.result.json`)).json();
+    if (!outcome.success || outcome.identifier !== NIGHTLY.identifier ||
+        outcome.version !== version || outcome.hash !== hash) {
+      throw new Error(`Unexpected update result: ${JSON.stringify(outcome)}`);
+    }
+    console.log(`Webette Nightly restarted on ${version} (${hash}).`);
+    return;
+  }
+  throw new Error("The new Nightly did not confirm the update in time.");
+}
+
 try {
   const { version } = (await Bun.file(path.join(root, "packages", "app", "package.json")).json()) as {
     version: string;
@@ -168,6 +194,11 @@ try {
     env: { ...process.env, WEBETTE_APP_SELF_CHECK: resultFile },
     stdio: ["ignore", "inherit", "inherit"],
   });
+
+  if (process.env.WEBETTE_CHECK_UPDATE === "1") {
+    await checkUpdate(resultFile);
+    process.exit(0);
+  }
 
   // On its first launch the macOS app unpacks itself and starts again as a
   // new process, leaving with code 0: only a failure ends the wait early.
