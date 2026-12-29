@@ -2,7 +2,8 @@
  * Favicons/icons generation + head tag injection.
  */
 
-import { mkdir, writeFile } from 'node:fs/promises'
+import type { PreviewPass } from '../preview-cache'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import * as path from 'node:path'
 import type { Site } from '../../model'
 import type { Logger } from '../../../logging/logger'
@@ -180,25 +181,28 @@ async function generatePng(
   inputPath: string,
   size: number,
   targetPath: string,
+  preview?: PreviewPass,
 ): Promise<void> {
   // Contain keeps aspect ratio and centers in a transparent square.
-  await sharpModule(inputPath)
+  const prepare = (input: string | Buffer) => sharpModule(input)
     .resize(size, size, {
       fit: 'contain',
       background: { r: 0, g: 0, b: 0, alpha: 0 },
     })
     .png()
-    .toFile(targetPath)
+  if (preview) await preview.writeImage(inputPath, targetPath, `icon:${size}`, prepare)
+  else await prepare(inputPath).toFile(targetPath)
 }
 
 async function generateIco(
   sharpModule: SharpModule,
   inputPath: string,
   targetPath: string,
+  existing?: string,
 ): Promise<void> {
   // sharp cannot output .ico directly; wrap a 32x32 PNG in an ICO container
   // (PNG-in-ICO is valid and supported by all modern browsers).
-  const png = await sharpModule(inputPath)
+  const png = existing ? await readFile(existing) : await sharpModule(inputPath)
     .resize(32, 32, {
       fit: 'contain',
       background: { r: 0, g: 0, b: 0, alpha: 0 },
@@ -225,6 +229,7 @@ async function generateIco(
 }
 
 export async function buildIcons(options: {
+  preview?: PreviewPass
   rootDir: string
   outputDir: string
   site: Site
@@ -267,7 +272,7 @@ export async function buildIcons(options: {
       const fileName = `${prefix}-${size}x${size}${suffix}.png`
       const target = path.join(outputAbs, fileName)
       try {
-        await generatePng(sharpModule, inputPath, size, target)
+        await generatePng(sharpModule, inputPath, size, target, options.preview)
         emitFile(fileName)
         generated.push(size)
       } catch (err) {
@@ -292,7 +297,7 @@ export async function buildIcons(options: {
     const baseSize = 180
     for (const name of ['apple-icon.png', 'apple-icon-precomposed.png']) {
       try {
-        await generatePng(sharpModule, inputPath, baseSize, path.join(outputAbs, name))
+        await generatePng(sharpModule, inputPath, baseSize, path.join(outputAbs, name), options.preview)
         emitFile(name)
       } catch (err) {
         logger.warn('build.icons.generateFailed', {
@@ -336,7 +341,8 @@ export async function buildIcons(options: {
   if (faviconSource) {
     try {
       const icoPath = path.join(outputAbs, 'favicon.ico')
-      await generateIco(sharpModule, resolveInputPath(rootDir, faviconSource), icoPath)
+      const png = faviconGeneratedSizes.includes(32) ? path.join(outputAbs, 'favicon-32x32.png') : undefined
+      await generateIco(sharpModule, resolveInputPath(rootDir, faviconSource), icoPath, png)
       emitFile('favicon.ico')
     } catch (err) {
       logger.warn('build.icons.icoFailed', { error: String(err) })

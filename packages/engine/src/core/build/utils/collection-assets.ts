@@ -2,6 +2,7 @@
  * Resolves collection-level assets (outside entries) using block resolvers.
  */
 
+import type { PreviewPass } from "../preview-cache";
 import type { WebetteEnv } from "../../../config/env";
 import type { Logger } from "../../../logging/logger";
 import { resolveAudioConfig } from "../../block-types/audio/config";
@@ -11,6 +12,7 @@ import type { Site } from "../../model";
 import { findResolver } from "../../resolve/registry";
 
 export async function resolveCollectionAssets(options: {
+  preview?: PreviewPass;
   rootDir: string;
   site: Site;
   toolEnv: WebetteEnv;
@@ -42,6 +44,7 @@ export async function resolveCollectionAssets(options: {
               const routeHint = `${routeSegments.join("/")}${asset.ext ?? ""}`;
 
               const resolved = await resolver(asset, {
+                preview: options.preview,
                 rootDir,
                 site,
                 toolEnv,

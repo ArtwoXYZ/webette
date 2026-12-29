@@ -5,6 +5,7 @@
  * The unified processor is created once and reused across all pages.
  */
 
+import type { RecentResults } from "../preview-cache";
 import type { Root } from "hast";
 import { unified, type Plugin, type Processor } from "unified";
 import rehypeFormat from "rehype-format";
@@ -37,14 +38,17 @@ function getProcessor(): Processor {
 export async function formatHtml(
   rawHtml: string,
   targetPath: string,
-  options: { prettyPrint: boolean; logger: Logger }
+  options: { prettyPrint: boolean; logger: Logger; cache?: RecentResults<string> }
 ): Promise<string> {
-  const { prettyPrint, logger } = options;
+  const { prettyPrint, logger, cache } = options;
   if (!prettyPrint) return rawHtml;
 
+  const previous = cache?.get(rawHtml);
+  if (previous !== undefined) return previous;
   try {
-    const formatted = await getProcessor().process(rawHtml);
-    return String(formatted);
+    const formatted = String(await getProcessor().process(rawHtml));
+    cache?.set(rawHtml, formatted, formatted.length * 2);
+    return formatted;
   } catch (err) {
     logger.warn("build.prettyPrintFailed", { path: targetPath, error: String(err) });
     return rawHtml;

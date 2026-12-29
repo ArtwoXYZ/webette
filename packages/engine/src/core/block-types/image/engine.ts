@@ -5,6 +5,7 @@
 import { copyFile, mkdir, stat } from "node:fs/promises";
 import * as path from "node:path";
 import type { Stats } from "node:fs";
+import type { PreviewPass } from "../../build/preview-cache";
 import type { Block, ImageVariant } from "../../model";
 import type { Logger } from "../../../logging/logger";
 import {
@@ -45,7 +46,8 @@ function buildVariantsStamp(stats: Stats, config: ImagePipelineConfig): string {
   ].join("|");
 }
 
-export async function generateImageVariants(options: {
+interface VariantOptions {
+  preview?: PreviewPass;
   block: Block;
   filePath: string;
   dimensions: { width?: number; height?: number };
@@ -54,7 +56,9 @@ export async function generateImageVariants(options: {
   logger?: Logger;
   routeHint?: string;
   routeSegments?: string[];
-}): Promise<ImageVariant[]> {
+}
+
+export async function generateImageVariants(options: VariantOptions): Promise<ImageVariant[]> {
   const { block, stats, config, routeHint, routeSegments } = options;
   const { baseDir, slug } = resolveOutputPaths({
     block,
@@ -69,16 +73,7 @@ export async function generateImageVariants(options: {
   return variantsCache.run(cacheKey, stamp, () => generateImageVariantsUncached(options));
 }
 
-async function generateImageVariantsUncached(options: {
-  block: Block;
-  filePath: string;
-  dimensions: { width?: number; height?: number };
-  stats: Stats;
-  config: ImagePipelineConfig;
-  logger?: Logger;
-  routeHint?: string;
-  routeSegments?: string[];
-}): Promise<ImageVariant[]> {
+async function generateImageVariantsUncached(options: VariantOptions): Promise<ImageVariant[]> {
   const { block, filePath, dimensions, stats, config, logger, routeHint, routeSegments } =
     options;
 
@@ -106,9 +101,12 @@ async function generateImageVariantsUncached(options: {
 
   try {
     if (config.reencodeDefault && sharpModule) {
-      const info = await sharpModule(filePath)
-        .toFormat(config.format, { quality: config.quality })
-        .toFile(defaultOutputPath);
+      const prepare = (input: string | Buffer) =>
+        sharpModule(input).toFormat(config.format, { quality: config.quality });
+      const recipe = `original:${config.format}:${config.quality}`;
+      const info = options.preview
+        ? await options.preview.writeImage(filePath, defaultOutputPath, recipe, prepare)
+        : await prepare(filePath).toFile(defaultOutputPath);
 
       variants.push({
         name: "default",
@@ -199,12 +197,15 @@ async function generateImageVariantsUncached(options: {
     }
 
     try {
-      const info = await sharpModule(filePath)
+      const prepare = (input: string | Buffer) => sharpModule(input)
         .resize(target.width, target.height, { fit: config.fit })
-        .toFormat(config.format, { quality: config.quality })
-        .toFile(outputPath);
+        .toFormat(config.format, { quality: config.quality });
+      const recipe = JSON.stringify([target.width, target.height, config.fit, config.format, config.quality]);
+      const info = options.preview
+        ? await options.preview.writeImage(filePath, outputPath, recipe, prepare)
+        : await prepare(filePath).toFile(outputPath);
 
-    variants.push({
+      variants.push({
         name,
         route: normalizeLeadingSlash(route),
         width: info.width ?? target.width ?? defaultVariant.width,

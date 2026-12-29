@@ -47,6 +47,14 @@ choice would otherwise be re-debated; remove one when it stops being true.
   cleared on every `resolveBlocks` pass. Reason: block resolution is parallel
   and cross-entry references re-resolve their target, which caused concurrent
   writes of the same file and randomly empty images.
+- **A running preview can reuse image conversions and formatted HTML.**
+  Each save still scans the folder, runs the plugins and writes a fresh
+  result. Reuse an image only for identical source bytes and settings,
+  and formatted HTML only for identical input. A preview keeps up to
+  24 MiB of converted images and 8 MiB of HTML in memory. Up to 32 MiB
+  of original images can be held during a single build. Beyond that,
+  the converter reads the file directly. Stopping the preview clears the
+  cache. Build and Host always work directly from the site folder.
 - **`favicon.ico` is built by hand**: a 32×32 PNG wrapped in an ICO container.
   Reason: sharp cannot write the ico format.
 - **TypeScript 7 (native).** Each `tsconfig.json` must declare

@@ -11,7 +11,7 @@ import { lstat } from "node:fs/promises";
 import { watch, type FSWatcher } from "node:fs";
 
 import { getEnv } from "../config/env";
-import { build } from "./build";
+import { createPreviewBuilder } from "./build";
 import type { BuildOptions } from "./build";
 import { ReportedError, type Logger } from "../logging/logger";
 import { resolveTemplatesRoots, templateLocation } from "./templates/engine";
@@ -117,11 +117,8 @@ export async function serve(
 
   scoped.info("serve.initialBuild", { rootDir });
 
-  await build(
-    rootDir,
-    { ...options, liveReload: true, quiet: true },
-    logger
-  );
+  const preview = createPreviewBuilder(rootDir, options, logger);
+  await preview.render();
 
   buildVersion = Date.now().toString();
   scoped.debug("serve.initialBuildDone", { version: buildVersion });
@@ -162,7 +159,7 @@ export async function serve(
       do {
         pending = false;
         try {
-          await build(rootDir, { ...options, liveReload: true, quiet: true }, logger);
+          await preview.render();
           buildVersion = String(Math.max(Date.now(), Number(buildVersion) + 1));
           watchLogger.info("serve.rebuildSuccess", { version: buildVersion });
         } catch (error) {
@@ -220,6 +217,7 @@ export async function serve(
         clearTimeout(rebuildTimer);
         for (const watcher of watchers) watcher.close();
         closing = Promise.all([server.stop(true), running]).then(() => {
+          preview.clear();
           scoped.info("serve.stopped", { port });
         });
         return closing;

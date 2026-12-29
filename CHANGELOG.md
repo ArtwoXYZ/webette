@@ -67,6 +67,10 @@ The format and the release steps are described in
 
 ### Improved
 
+- Saving text in **Test** no longer makes webette resize the same photos
+  and icons on every pass. The preview keeps recent conversions in memory
+  and checks the contents of the files again when you save.
+
 - A missing templates folder, a busy port or a mistake in a template
   now comes with a suggestion and a direct way to reach the folder
   menu, the site settings or the relevant log.

@@ -9,6 +9,7 @@ import { withBuildOutput } from './output'
 import { checkDestination, copyPublicFiles } from './public'
 import { resolveAndTransform } from './transform'
 import { renderAndFinalize } from './finalize'
+import { PreviewCache, PreviewPass } from './preview-cache'
 import type { BuildConfig, BuildOptions } from './types'
 
 export type { BuildOptions } from './types'
@@ -38,10 +39,24 @@ export async function buildPublic(rootDir: string, destination: string, logger: 
   }, { temporary: true })
 }
 
-export async function build(rootDir: string, options: BuildOptions, logger: Logger): Promise<void> {
+export function createPreviewBuilder(rootDir: string, options: BuildOptions, logger: Logger) {
+  const cache = new PreviewCache()
+  const live = { ...options, liveReload: true, quiet: true }
+  return {
+    render: () => buildLocal(rootDir, live, logger, new PreviewPass(cache)),
+    clear: () => cache.clear(),
+  }
+}
+
+export function build(rootDir: string, options: BuildOptions, logger: Logger) {
+  return buildLocal(rootDir, options, logger)
+}
+
+async function buildLocal(rootDir: string, options: BuildOptions, logger: Logger, preview?: PreviewPass): Promise<void> {
   const start = performance.now()
   if (!options.quiet) logger.info('build.started', { rootDir })
   const config = await initializeBuild(rootDir, options, logger)
+  config.preview = preview
   const { scoped, outputDir, exportModel } = config
   const result = await withBuildOutput(config, working => renderVersion(working, exportModel.dir))
   // Only a completed local publication may trigger an external service.
