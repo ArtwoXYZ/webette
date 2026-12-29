@@ -48,7 +48,8 @@ export interface Collection {
   rawName: string;     // raw folder name
   name: string;        // cleaned name
   displayName?: string; // optional title from name.webt (collection-level)
-  slug: string;        // slug used for routing
+  slug: string;        // unique key across all collections
+  routeSlug?: string;  // local segment when a different branch has the same name
   path: string;        // path relative to the site root
   route?: string;      // route relative to site root (trailing slash)
   entries: Entry[];    // entries inside the collection

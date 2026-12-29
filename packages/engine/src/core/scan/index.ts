@@ -14,7 +14,7 @@ import type { Logger } from "../../logging/logger";
 
 import { resolveTemplatesConfig } from "../templates/config";
 import { buildStructureRoot, buildFlatRawViews } from "./derived-views";
-import { buildConfigIndex, enrichCollections, enrichEntries } from "./enrich";
+import { buildConfigIndex, enrichFolders, enrichEntries } from "./enrich";
 import { listRootIndexRaw, listStructureRootRaw } from "./raw-scan";
 import { isIndexFolderName, normalizeIndexFolderName } from "./utils";
 
@@ -72,14 +72,15 @@ export async function scanSite(site: Site, logger?: Logger): Promise<Site> {
     });
 
   const configIndex = buildConfigIndex(site);
-  const collections = enrichCollections(rawCollections, configIndex).map((collection) => {
+  const folders = enrichFolders(rawCollections, rawRootEntries, configIndex);
+  const collections = folders.collections.map((collection) => {
     const entries = collection.entries.map((entry) => ({
       ...entry,
       ...(isIndexFolderName(entry.rawName, indexFolderName) ? { isIndex: true } : {}),
     }));
     return { ...collection, entries };
   });
-  const rootEntries = enrichEntries(rawRootEntries).map((entry) => ({
+  const rootEntries = folders.rootEntries.map((entry) => ({
     ...entry,
     ...(isIndexFolderName(entry.rawName, indexFolderName) ? { isIndex: true } : {}),
   }));

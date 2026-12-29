@@ -27,8 +27,14 @@ const emptyState: PreviousState = {
   blocks: {},
 };
 
-function collectionKey(collection: { slug?: string; id?: string }): string {
-  return collection.slug || collection.id || "";
+// The model uses a flat folder per collection. Its suffix can change
+// when another branch gains a namesake, even if this address never moves.
+function collectionKey(collection: Collection): string {
+  return collection.route || collection.slug || collection.id;
+}
+
+function historyKeys(collections: Collection[] = []) {
+  return new Map(collections.map(col => [col.slug || col.id, collectionKey(col)]));
 }
 
 function entryKey(collectionId: string, entry: { slug?: string; id?: string }): string {
@@ -152,6 +158,7 @@ export async function loadPreviousState(exportDir: string): Promise<PreviousStat
     blocks: {},
   };
 
+  let keys = new Map<string, string>();
   try {
     const sitePath = path.join(exportDir, "site.json");
     const siteRaw = await readFile(sitePath, "utf8");
@@ -161,6 +168,7 @@ export async function loadPreviousState(exportDir: string): Promise<PreviousStat
       createdAt: (siteData as any).createdAt,
       updatedAt: (siteData as any).updatedAt,
     };
+    keys = historyKeys(siteData.collections);
     for (const col of siteData.collections ?? []) {
       const key = collectionKey(col);
       if (!key) continue;
@@ -186,7 +194,7 @@ export async function loadPreviousState(exportDir: string): Promise<PreviousStat
   for (const colDirName of collections) {
     const colDir = path.join(entriesRoot, colDirName);
     for (const file of await listJsonFiles(colDir)) {
-      await loadEntryState(path.join(colDir, file), colDirName, state);
+      await loadEntryState(path.join(colDir, file), keys.get(colDirName) ?? colDirName, state);
     }
   }
 
@@ -199,9 +207,10 @@ export async function loadPreviousState(exportDir: string): Promise<PreviousStat
   await loadEntryState(path.join(indexesDir, "root.json"), ROOT_INDEX_KEY, state);
   const collectionIndexesDir = path.join(indexesDir, "collections");
   for (const file of await listJsonFiles(collectionIndexesDir)) {
+    const slug = path.parse(file).name;
     await loadEntryState(
       path.join(collectionIndexesDir, file),
-      collectionIndexKey(path.parse(file).name),
+      collectionIndexKey(keys.get(slug) ?? slug),
       state
     );
   }
@@ -329,7 +338,7 @@ async function computeCollectionHistory(
   );
 
   const fingerprint = hashObject({
-    slug: collection.slug,
+    slug: collection.routeSlug ?? collection.slug,
     route: collection.route,
     path: collection.path,
     isUnlisted: collection.isUnlisted,
@@ -389,12 +398,13 @@ export async function applyHistory(
     })
     : undefined;
 
+  const keys = historyKeys(site.collections);
   const collectionIndexes = site.indexes?.collections
     ? Object.fromEntries(
       await Promise.all(
         Object.entries(site.indexes.collections).map(async ([key, entry]) => [
           key,
-          await computeEntryHistory(collectionIndexKey(key), entry, {
+          await computeEntryHistory(collectionIndexKey(keys.get(key) ?? key), entry, {
             previous: options.previous,
             nowIso,
             rootDir: options.rootDir,

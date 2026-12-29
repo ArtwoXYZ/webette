@@ -14,7 +14,10 @@ export type LogLevel = "debug" | "info" | "warn" | "error";
 export class ReportedError extends Error {
   constructor(
     message: string,
-    readonly problem: { kind: "missingTemplates"; path: string } | { kind: "busyPort"; port: number },
+    readonly problem:
+      | { kind: "missingTemplates"; path: string }
+      | { kind: "duplicateRoute"; route: string; source: string }
+      | { kind: "busyPort"; port: number },
     options?: ErrorOptions
   ) {
     super(message, options);

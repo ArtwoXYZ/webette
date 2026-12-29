@@ -164,41 +164,41 @@ export function parseInternalReference(rawUrl: string): ParsedInternal | null {
   return { target, options, ...(anchor ? { anchor } : {}) };
 }
 
+// A folder can contain a dot or a numeric ordering prefix. Prefer its
+// exact name before trying the name without the number, its slug or ID.
+function matchFolder<T extends Collection | Entry>(folders: T[], name: string): T | undefined {
+  const target = name.trim().toLowerCase();
+  if (!target) return undefined;
+  const plain = normalizeName(target);
+  return folders.find(item => item.rawName.toLowerCase() === target)
+    ?? folders.find(item => item.name.toLowerCase() === plain)
+    ?? folders.find(item => item.slug === target || item.id === target);
+}
+
 export function matchCollection(site: Site, name: string): Collection | undefined {
-  const target = normalizeTargetName(name);
-  return site.collections?.find((col) => {
-    const names = [col.slug, col.id, col.name, col.rawName]
-      .filter(Boolean)
-      .map((n) => normalizeTargetName(String(n)));
-    return names.includes(target);
-  });
+  const folders = site.collections ?? [];
+  const target = name.trim().replace(/^\/+|\/+$/g, "").toLowerCase();
+  if (!target.includes("/")) return matchFolder(folders, target);
+  // Match the whole path. Taking just the leaf could silently borrow the
+  // text or picture from another branch with the same folder name.
+  const plainPath = (value: string) => value.split("/").map(normalizeName).join("/");
+  const plain = plainPath(target);
+  return folders.find(folder => folder.path.toLowerCase() === target)
+    ?? folders.find(folder => folder.route?.toLowerCase() === `/${target}/`)
+    ?? folders.find(folder => plainPath(folder.path.toLowerCase()) === plain);
 }
 
 // Reserved keyword to explicitly target root entries (entries without collection).
 export function isRootCollectionName(name: string): boolean {
-  return normalizeTargetName(name) === "root";
+  return name.trim().toLowerCase() === "root";
 }
 
 export function matchEntry(collection: Collection, name: string): Entry | undefined {
-  const target = normalizeTargetName(name);
-  return collection.entries.find((entry) => {
-    if (entry.isIndex) return false;
-    const names = [entry.slug, entry.id, entry.name, entry.rawName]
-      .filter(Boolean)
-      .map((n) => normalizeTargetName(String(n)));
-    return names.includes(target);
-  });
+  return matchFolder(collection.entries.filter(entry => !entry.isIndex), name);
 }
 
 export function matchRootEntry(site: Site, name: string): Entry | undefined {
-  const target = name.trim().toLowerCase();
-  if (!target) return undefined;
-  return (site.rootEntries ?? []).find((entry) => {
-    const names = [entry.slug, entry.id, entry.name, entry.rawName]
-      .filter(Boolean)
-      .map((v) => String(v).trim().toLowerCase());
-    return names.includes(target);
-  });
+  return matchFolder(site.rootEntries ?? [], name);
 }
 
 export function matchBlock(entry: Entry, name: string): Block | undefined {

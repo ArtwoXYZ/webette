@@ -30,6 +30,10 @@ export function explain(problem: SiteProblem) {
     case "missingTemplates": return {
       title: t("problem.missingTemplates", { path: problem.path }), hint: t("problem.chooseFolder"),
     };
+    case "duplicateRoute": return {
+      title: t("problem.duplicateRoute", { route: problem.route }),
+      hint: t("problem.chooseRoute", { source: problem.source }),
+    };
     case "busyPort": return {
       title: t("problem.busyPort", { port: problem.port }), hint: t("problem.changePort"),
     };

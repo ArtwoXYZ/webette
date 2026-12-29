@@ -134,7 +134,7 @@ export function resolveRoutes(site: Site): Site {
       configIndex.get(normalizePath(collection.rawName) ?? "");
     const collectionConfig = matchConfig as CollectionConfig | undefined;
     const configuredRoute = normalizeRouteSegment(collectionConfig?.route);
-    const localSegment = configuredRoute ?? collection.slug;
+    const localSegment = configuredRoute ?? collection.routeSlug ?? collection.slug;
 
     const parentPathRaw = normalizePath(collection.path)
       ?.split("/")

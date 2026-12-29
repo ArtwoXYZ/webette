@@ -233,6 +233,16 @@ describe("local API caller check", () => {
 const command = (name: string, rootDir: string, options?: unknown) =>
   fetch(`${base}/${name}`, { method: "POST", body: JSON.stringify({ rootDir, options }) });
 
+test("a conflicting route names the address and the source on the console", async () => {
+  using fixture = testSite({ "A/First/Text.md": "First", "B/Last/Text.md": "Last" });
+  fixture.configure({ collections: { A: { route: "lake" }, B: { route: "lake" } } });
+  const problem = { kind: "duplicateRoute", route: "/lake/", source: "B" };
+  expect(await (await command("build", fixture.root)).json()).toMatchObject({ data: { ok: false, problem } });
+  expect(await (await command("serve", fixture.root, { port: 0 })).json()).toMatchObject({
+    code: "serve_start_failed", problem,
+  });
+});
+
 test("the first preview and a build report the same actionable template problem", async () => {
   const missing = { kind: "missingTemplates", path: "templates" };
   expect(await (await command("serve", site)).json()).toMatchObject({ ok: false, problem: missing });

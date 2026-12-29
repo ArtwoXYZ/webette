@@ -5,14 +5,16 @@
  */
 
 import * as path from "node:path";
-import type { Logger } from "../../../logging/logger";
-import type { WebetteEnv } from "../../../config/env";
+import { existsSync } from "node:fs";
+import { ReportedError, type Logger } from "../../../logging/logger";
+import { t } from "../../../logging/i18n";
+import { resolveLocale, type WebetteEnv } from "../../../config/env";
 import type { Collection, Entry, Site, Block } from "../../model";
 import { parseTemplateName } from "../types";
 import { resolveTemplatesRoots } from "../../templates/engine";
 import { createTemplateFileResolver } from "../../templates/resolve-file";
 import { findPrevNextEntry } from "./prev-next";
-import { renderToFile, type TemplateRenderer } from "./render-to-file";
+import { DEFAULT_PAGE_FILENAME, renderToFile, type TemplateRenderer } from "./render-to-file";
 import { normalizeRouteSlashes } from "../../../utils/path";
 
 export async function renderSite(options: {
@@ -63,11 +65,26 @@ export async function renderSite(options: {
 
   let renderedPages = 0;
 
+  // Every build starts in an empty staging directory. A second page here
+  // would replace an earlier page or asset, e.g. after a custom route.
   const writeRenderedPage = (
     context: Record<string, unknown>,
     targetDir: string,
-    fileName?: string,
-  ) => renderToFile({ templateRenderer, context, targetDir, fileName, formatHtml, writeIfChanged });
+    fileName = DEFAULT_PAGE_FILENAME,
+  ) => {
+    if (existsSync(path.join(targetDir, fileName))) {
+      const relative = path.relative(outputDir, targetDir).split(path.sep).join("/");
+      const route = relative ? `/${relative}/` : "/";
+      const source = (context.entry as Entry | undefined)?.path ??
+        (context.collection as Collection | undefined)?.path ?? "index";
+      const params = { route, source };
+      logger.error("build.duplicateRoute", params);
+      throw new ReportedError(t(resolveLocale(env), "build.duplicateRoute", params), {
+        kind: "duplicateRoute", ...params,
+      });
+    }
+    return renderToFile({ templateRenderer, context, targetDir, fileName, formatHtml, writeIfChanged });
+  };
 
   const layoutNameFor = parseTemplateName;
 
