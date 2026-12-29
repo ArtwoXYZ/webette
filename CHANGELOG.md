@@ -8,6 +8,10 @@ The format and the release steps are described in
 
 ### Added
 
+- Two optional publishing plugins prepare Standard.site documents and
+  Wayback Machine capture requests. Check the local plans before choosing
+  to send anything.
+
 - The optional Video plugin uses FFmpeg to make a poster, read duration,
   dimensions and codec, and optionally create an MP4 copy. Unchanged
   videos reuse the local cache.

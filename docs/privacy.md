@@ -72,6 +72,17 @@ starter you did not write. The media folders and template assets use
 relative destinations inside the output. The live journal passes through a
 local, per-launch URL. The console keeps the latest 200 entries in memory.
 
+## Optional publishing plugins
+
+The Wayback and Standard.site plugins create local plans and receipts in
+`.webette/plugins` (or your chosen journal folder). They can include entry
+text and public links. Keep those files with your site, outside the web root.
+The Internet Archive and AT Protocol requests require explicit environment
+settings described in the [plugin instructions](plugins.md). Use these
+variables for one command at a time and only with sites you trust. Code
+loaded by the build can read environment variables. Neither plugin makes
+network requests during a preview or a model export.
+
 ## What the desktop app opens outside its window
 
 Two buttons leave the app, and say so when hovered:
