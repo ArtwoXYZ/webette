@@ -8,6 +8,9 @@ The format and the release steps are described in
 
 ### Added
 
+- Open **Folder → Tutorial** in English or French. The Playground follows
+  the console language and keeps your edits in a separate folder for each.
+
 - Open the travel journal from webette.org as a starter. It includes
   two postcards, a draft and instructions in French. Try changing
   the menu order or renaming a page in the illustrations on the site,

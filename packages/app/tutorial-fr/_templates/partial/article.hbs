@@ -1,0 +1,49 @@
+<main id="main"{{#if (eq collection.slug "playground")}} class="lesson"{{/if}}>
+  <article>
+    <section class="prose introduction">
+      {{#if entry.isDraft}}<p class="draft-badge">Brouillon · visible dans Test</p>{{/if}}
+      {{#if stamp}}<p class="draft-badge">{{stamp}}</p>{{/if}}
+      <h1>{{displayName entry}}</h1>
+      {{#if entry.wordCount includeZero=true}}<p class="word-count">{{entry.wordCount}} {{#if (eq entry.wordCount 1)}}mot{{else}}mots{{/if}}</p>{{/if}}
+      {{#with (first blocks)}}
+        {{#if (eq type "markdown")}}{{{content.html}}}{{/if}}
+      {{/with}}
+      {{#if entry.tags}}
+        <div class="entry-tags">
+          {{#each entry.tags}}
+            {{#if ../tagPagesEnabled}}
+              <a class="tag" href="{{tagRoute this}}">{{this}}</a>
+            {{else}}
+              <span class="tag">{{this}}</span>
+            {{/if}}
+          {{/each}}
+        </div>
+      {{/if}}
+      {{#if entry.hasToc}}{{> toc}}{{/if}}
+    </section>
+    {{#each blocks}}
+      {{#if @first}}
+        {{#unless (eq type "markdown")}}{{> block}}{{/unless}}
+      {{else}}
+        {{> block}}
+      {{/if}}
+    {{/each}}
+    {{> prev-next}}
+  </article>
+  {{#if (eq collection.slug "playground")}}
+    <nav class="lesson-folders" aria-label="Dossiers des exercices">
+      <a class="lesson-folder" href="{{collection.route}}">{{collection.rawName}}</a>
+      <ul>
+        {{#each collection.entries}}
+          {{#unless isUnlisted}}
+            <li>
+              <a href="{{route}}"{{#if (eq route @root.entry.route)}} aria-current="page"{{/if}}>
+                {{rawName}}{{#if isDraft}} <span class="draft-pill">Brouillon</span>{{/if}}
+              </a>
+            </li>
+          {{/unless}}
+        {{/each}}
+      </ul>
+    </nav>
+  {{/if}}
+</main>

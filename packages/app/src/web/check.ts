@@ -1,7 +1,7 @@
 /** Exercise the installed console on a disposable copy of the tutorial. */
 import { loadRecording, LOOP_SECONDS, renderMusicLoop } from "./music";
 import { host } from "./host";
-import { t, type MessageKey } from "./i18n";
+import { getLocale, t, type MessageKey } from "./i18n";
 
 export async function checkConsole(frameless: boolean) {
   function element(selector: string) {
@@ -62,7 +62,19 @@ export async function checkConsole(frameless: boolean) {
       throw new Error("Opening the menu changed the LCD position or left the console active");
     }
     await action("folder.tutorial");
-    await waitFor("mounted site", () => element("#dev.next-action"));
+    const mounted = () => element("#site-name:not([hidden])")?.textContent ===
+      (getLocale() === "fr" ? "tutorial-fr" : "tutorial") && element("#dev.next-action");
+    await waitFor("mounted site", mounted);
+    const original = getLocale();
+    await click("#settings");
+    await action("settings.language");
+    await action(original === "fr" ? "settings.english" : "settings.french");
+    await waitFor("language change", () => getLocale() !== original);
+    await action("common.close");
+    if (mounted()) throw new Error("Changing the console language replaced the open site");
+    await click("#open-folder");
+    await action("folder.tutorial");
+    await waitFor("translated site", mounted);
     await click("#settings");
     await action("settings.music");
     await action("music.lofi");

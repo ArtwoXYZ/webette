@@ -71,7 +71,10 @@ export default {
       "./src/web/menus.css": "views/main/menus.css",
       "./src/web/fonts": "views/main/fonts",
       "./src/web/assets": "views/main/assets",
-      ...(process.env.WEBETTE_PACKAGE_TUTORIAL === "1" ? { "build/tutorial": "tutorial" } : {}),
+      ...(process.env.WEBETTE_PACKAGE_TUTORIAL === "1" ? {
+        "build/tutorial": "tutorial",
+        "build/tutorial-fr": "tutorial-fr",
+      } : {}),
       ...sharpNativePackages(),
     },
   },

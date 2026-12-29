@@ -1,0 +1,10 @@
+<main id="main">
+  <article>
+    <section class="prose">
+      <h1>{{#if collection}}Thèmes de la collection « {{displayName collection}} »{{else}}Tous les thèmes{{/if}}</h1>
+      <div class="entry-tags">
+        {{#each tags}}<a class="tag" href="{{tagRoute this ../collection}}">{{this}}</a>{{/each}}
+      </div>
+    </section>
+  </article>
+</main>

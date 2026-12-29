@@ -1,4 +1,5 @@
 import "./env";
+import { hasTutorial, openTutorial } from "../shared/tutorial";
 import { audioSettings, type AudioSettings } from "../shared/audio-settings";
 import { publisher } from "./publication";
 import { saveCopy } from "../shared/site-copy";
@@ -92,45 +93,13 @@ const uiServer = Bun.serve({
 });
 
 // ── Tutorial site resolution ────────────────────────────────────
-// A packaged app may live in a read-only folder. Copy the example on
-// first use and preserve all edits across restarts and upgrades.
-
-function isSite(dir: string): boolean {
-  return fs.existsSync(path.join(dir, "webette.config.ts"));
-}
-
-// Asked by the window and by the self-check, possibly at the same time:
-// unpack once, and let every caller wait for that same unpacking.
-let tutorialLookup: Promise<string | null> | null = null;
-
-function resolveTutorialDir(): Promise<string | null> {
-  tutorialLookup ??= findOrUnpackTutorial();
-  return tutorialLookup;
-}
-
-async function findOrUnpackTutorial(): Promise<string | null> {
-  const bundled = path.resolve(import.meta.dir, "../tutorial");
-  if (!isSite(bundled)) {
-    const repoCandidates = [
-      path.resolve(process.cwd(), "tutorial"),
-      path.resolve(import.meta.dir, "../../../../../../tutorial"),
-    ];
-    return repoCandidates.find(isSite) ?? null;
-  }
-
-  const copy = path.join(userData, "tutorial");
-  if (!fs.existsSync(copy)) {
-    fs.mkdirSync(userData, { recursive: true });
-    const temp = fs.mkdtempSync(path.join(userData, ".tutorial-"));
-    try {
-      await fs.promises.cp(bundled, temp, { recursive: true });
-      fs.renameSync(temp, copy);
-    } finally {
-      fs.rmSync(temp, { recursive: true, force: true });
-    }
-  }
-  return isSite(copy) ? copy : null;
-}
+const bundled = path.resolve(import.meta.dir, "..");
+const installed = hasTutorial(bundled);
+const tutorialRoot = installed ? bundled : [
+  process.cwd(),
+  path.resolve(import.meta.dir, "../../../../../.."),
+].find(hasTutorial);
+let checkedTutorial: string | undefined;
 
 // ── Persistent app state ────────────────────────────────────────
 
@@ -256,10 +225,21 @@ const rpc = defineElectrobunRPC<AppRPC>("bun", {
         if (selfCheckFile) windowRequests.push(`api ${params.method ?? "GET"} ${params.path}`);
         return bridge.apiFetch(params);
       },
-      getBootstrap: async () => {
+      getBootstrap: () => {
         if (selfCheckFile) windowRequests.push("getBootstrap");
         const state = loadAppState();
-        return { tutorialDir: await resolveTutorialDir(), events: bridge.events, hosting: "desktop", selfCheck: !!selfCheckFile, ...state };
+        return { hasTutorial: !!tutorialRoot, events: bridge.events, hosting: "desktop", selfCheck: !!selfCheckFile, ...state };
+      },
+      openTutorial: async (params: unknown) => {
+        if (!tutorialRoot) return null;
+        const locale = normalizeLocale((params as HostRequests["openTutorial"]["params"]).locale);
+        const dir = await openTutorial(tutorialRoot, locale, installed ? userData : undefined);
+        if (selfCheckFile) {
+          if (!installed) throw new Error("Missing packaged tutorial");
+          checkedTutorial = dir;
+          windowRequests.push(`openTutorial ${locale}`);
+        }
+        return dir;
       },
       reportCheck: (params: unknown) => {
         if (!selfCheckFile) return false;
@@ -324,13 +304,14 @@ const rpc = defineElectrobunRPC<AppRPC>("bun", {
         const port = status.serve?.port;
         if (!port || url !== `http://localhost:${port}`) return false;
         const page = await fetch(`http://127.0.0.1:${port}/`, { redirect: "error" });
-        previewOpened = page.ok && (await page.text()).includes("<html");
+        const lang = checkedTutorial?.endsWith("tutorial-fr") ? "fr" : "en";
+        previewOpened = page.ok && (await page.text()).includes(`<html lang="${lang}">`);
         return previewOpened;
       },
       openPath: async (params: unknown) => {
         const folder = (params as { path: string }).path;
         if (!selfCheckFile) return openFolder(folder);
-        folderOpened = folder === await resolveTutorialDir() && !!(await apiStatus()).serve;
+        folderOpened = folder === checkedTutorial && !!(await apiStatus()).serve;
         return folderOpened;
       },
       closeWindow: () => {
@@ -395,7 +376,7 @@ async function runSelfCheck(resultFile: string): Promise<void> {
     const deadline = Date.now() + 260_000;
     while (!checkResult && Date.now() < deadline) await Bun.sleep(200);
     result.uiLoaded = uiRequested;
-    result.tutorialDir = await resolveTutorialDir();
+    result.tutorialDir = checkedTutorial;
     result.console = checkResult ?? { ok: false, error: "No response from the console" };
     result.previewOpened = previewOpened;
     result.folderOpened = folderOpened;

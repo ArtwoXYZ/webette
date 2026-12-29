@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="{{site.lang}}">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+    <title>{{#unless (eq entry.route "/")}}{{displayName entry}} · {{/unless}}Tutoriel {{site.title}}</title>
+    {{#if entry.hasToc}}{{{tocStyle}}}{{/if}}
+    <!-- Polices -->
+    <link rel="stylesheet" href="{{asset 'fonts/DraftingMono/DraftingMono.css'}}" />
+    <link rel="stylesheet" href="{{asset 'fonts/FiraSansCondensed/FiraSansCondensed.css'}}" />
+    <link rel="stylesheet" href="{{asset 'css/init.css'}}" />
+    <link rel="stylesheet" href="{{asset 'css/style.css'}}" />
+    {{{iconsHead}}}
+    {{#if (eq layoutName "not-found")}}
+      <meta name="robots" content="noindex">
+    {{else if (eq layoutName "access-forbidden")}}
+      <meta name="robots" content="noindex">
+    {{else if entry.isUnlisted}}
+      <meta name="robots" content="noindex">
+    {{else}}
+      {{{renderSocialHead this}}}
+    {{/if}}
+  </head>
+  <body>
+    <a class="skip" href="#main">Aller au contenu</a>
+    <nav class="site-rail" aria-label="Accueil">
+      <a class="home-link" href="/" aria-label="Accueil de webette">
+        <span class="corner-slot">{{#unless (eq entry.route "/")}}<span class="corner-logo-icon"></span>{{/unless}}</span>
+        <span class="side-wordmark">webette</span>
+      </a>
+    </nav>
+
+    <div class="site-page">
+      <header class="site-frame">
+        <nav class="top-menu" aria-label="Tutoriel">
+          {{#menu}}
+            {{#each items}}
+              {{#if (eq kind "collection")}}
+                <details name="sections">
+                  <summary class="top-menu-tab{{#if isActive}} is-current{{/if}}">{{displayName collection}}</summary>
+                  <div class="top-menu-panel navigation">
+                    <a class="top-menu-overview" href="{{route}}"{{#if (eq route @root.entry.route)}} aria-current="page"{{/if}}>Voir {{displayName collection}}</a>
+                    {{> navigation-items items=children}}
+                  </div>
+                </details>
+              {{else}}
+                <a class="top-menu-tab" href="{{route}}"{{#if isActive}} aria-current="page"{{/if}}>{{displayName entry}}</a>
+              {{/if}}
+            {{/each}}
+          {{/menu}}
+        </nav>
+      </header>
+      <div class="container">
+        {{> (lookup . "layoutName")}}
+      </div>
+      {{> footer}}
+    </div>
+    <script src="{{asset 'menu.js'}}" defer></script>
+    {{{liveReloadScript}}}
+  </body>
+</html>

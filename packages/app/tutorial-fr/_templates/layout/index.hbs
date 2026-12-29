@@ -1,0 +1,35 @@
+<main id="main">
+  <article>
+    <section class="prose">
+      <h1>{{#if collection}}{{displayName collection}}{{else}}{{site.title}}{{/if}}</h1>
+      {{#if collection.description}}<p>{{collection.description}}</p>{{/if}}
+      {{#each blocks}}
+        {{#if (eq type "markdown")}}{{{content.html}}}{{else}}{{> block}}{{/if}}
+      {{/each}}
+    </section>
+    <section class="navigation">
+      {{#menu}}
+        {{#if collection}}
+          <h2 class="navigation-title">Dans ce dossier</h2>
+          {{#if currentCollectionItem.children}}
+            {{> navigation-items items=currentCollectionItem.children}}
+          {{else}}
+            <p>Cette collection n’a encore aucune page à afficher dans la liste.</p>
+          {{/if}}
+        {{else}}
+          <h2 class="navigation-title">Dans ce site</h2>
+          {{> navigation-items items=items}}
+        {{/if}}
+      {{/menu}}
+    </section>
+  </article>
+  {{#if collection}}
+    {{#if tagPagesEnabled}}
+      {{#with (getCollectionTags collection)}}
+        <aside class="entry-tags" aria-label="Thèmes de ce dossier">
+          {{#each this}}<a class="tag" href="{{tagRoute this @root.collection}}">{{this}}</a>{{/each}}
+        </aside>
+      {{/with}}
+    {{/if}}
+  {{/if}}
+</main>

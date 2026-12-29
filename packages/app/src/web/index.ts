@@ -106,7 +106,7 @@ interface AppState {
   ui: UiState;
   hosting: "desktop" | "copy" | "off";
   siteDir: string | null;
-  tutorialDir: string | null;
+  hasTutorial: boolean;
   recentFolders: string[];
   servePort: number | null;
   idleBebette: keyof typeof els.bebettes;
@@ -116,7 +116,7 @@ const state: AppState = {
   ui: "booting",
   hosting: "off",
   siteDir: null,
-  tutorialDir: null,
+  hasTutorial: false,
   recentFolders: [],
   servePort: null,
   idleBebette: "magic",
@@ -344,7 +344,7 @@ function openRecentFolders() {
 }
 
 function openFolderPopup(focus?: string): void {
-  const { tutorialDir, recentFolders } = state;
+  const { hasTutorial, recentFolders } = state;
   const items: PopupAction[] = [{
     label: t("folder.choose"),
     onClick: async () => {
@@ -354,7 +354,14 @@ function openFolderPopup(focus?: string): void {
     },
   }];
   if (recentFolders.length) items.push({ label: t("folder.recent"), onClick: openRecentFolders });
-  if (tutorialDir) items.push({ label: t("folder.tutorial"), onClick: () => mountSite(tutorialDir) });
+  if (hasTutorial) items.push({
+    label: t("folder.tutorial"),
+    onClick: async () => {
+      const dir = await host.openTutorial({ locale: getLocale() }).catch(() => null);
+      if (dir) await mountSite(dir);
+      else rejectAction(t("folder.tutorialFailed"));
+    },
+  });
   items.push({
     label: t("starter.insert"),
     onClick: () => insertStarter(dir => mountSite(dir, true), openFolderPopup),
@@ -684,7 +691,7 @@ async function prepareApp(): Promise<void> {
   if (bootstrap.selfCheck) void appReady.then(() => checkConsole(isFrameless));
   activity.connect(bootstrap.events);
   state.hosting = bootstrap.hosting;
-  state.tutorialDir = bootstrap.tutorialDir;
+  state.hasTutorial = bootstrap.hasTutorial;
   state.recentFolders = bootstrap.recentFolders;
   setLocale(bootstrap.locale ?? normalizeLocale(navigator.language));
   configureAudio(audioSettings(bootstrap.audio));

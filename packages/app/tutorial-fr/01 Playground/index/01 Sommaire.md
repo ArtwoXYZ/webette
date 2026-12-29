@@ -1,0 +1,1 @@
+Commencez par l’**Introduction** pour écrire sur une page, ou choisissez un geste à essayer dans la liste. Gardez **Test** en marche et le dossier du site ouvert. Vous pouvez revenir à chaque exercice quand vous voulez.

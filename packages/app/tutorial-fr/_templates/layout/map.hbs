@@ -1,0 +1,13 @@
+<main id="main">
+  <article>
+    <section class="prose">
+      <h1>{{entry.name}}</h1>
+      <p>Chaque entrée a son propre dossier. Suivez un lien pour ouvrir la page correspondante. Quand webette génère le site, l’extension <code>map</code> ajoute ce plan et la <a href="/map/checklist/">liste des vérifications avant publication</a>.</p>
+      {{#if tagPagesEnabled}}<p><a href="/tag/">Parcourir les thèmes</a></p>{{/if}}
+    </section>
+    <section class="navigation">
+      <h2 class="navigation-title">Le dossier du site</h2>
+      {{#menu}}{{> navigation-items items=items}}{{/menu}}
+    </section>
+  </article>
+</main>
