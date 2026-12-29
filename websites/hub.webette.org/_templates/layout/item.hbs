@@ -1,0 +1,22 @@
+<article class="item">
+  <header>
+    <a href="{{collection.route}}">← {{displayName collection}}</a>
+    <h1>{{displayName entry}}</h1>
+    <p>{{entry.description}}</p>
+    {{#if (eq collection.slug "starters")}}
+      <a class="download" href="{{asset 'downloads'}}/starter-{{entry.slug}}.zip" download>Download ZIP ↓</a>
+      <p class="install">Choose Folder → Insert a cartridge in webette. Use version 2026.10.0 or later.</p>
+    {{else}}
+      <a class="download" href="{{asset 'downloads'}}/plugin-{{entry.slug}}.zip" download>Download ZIP ↓</a>
+      <p class="install">Extract into <code>_plugins</code> and follow the README. Check the code before running it.</p>
+    {{/if}}
+  </header>
+  <div class="detail">
+    {{#if (eq collection.slug "starters")}}
+      <a href="{{asset 'previews'}}/{{entry.slug}}.png"><img width="880" height="580" src="{{asset 'previews'}}/{{entry.slug}}.png" alt="Open a larger preview of {{displayName entry}}"></a>
+    {{else}}
+      {{#with (firstBlockOfType blocks "text")}}<pre>{{content.raw}}</pre>{{/with}}
+    {{/if}}
+    {{> prose}}
+  </div>
+</article>

@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { copyFile, mkdir, mkdtemp, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { cartridgeSlot } from "../packages/app/src/shared/cartridge";
 import { build, Logger } from "../packages/engine/src/index";
 import { assets, buildDownloads, plugins, starters } from "./package-hub";
@@ -42,7 +42,8 @@ export async function checkPages(output: string, host = "local.test") {
   for (const file of files) {
     if (file.endsWith(".css")) {
       const css = await Bun.file(join(output, file)).text();
-      for (const [, url] of css.matchAll(/url\(\s*["']?([^\s"')]+)["']?\s*\)/gi)) {
+      for (const [, double, single, plain] of css.matchAll(/url\(\s*(?:"([^"]+)"|'([^']+)'|([^\s"')]+))\s*\)/gi)) {
+        const url = double ?? single ?? plain;
         if (url && !url.startsWith("#")) links.push({ from: file, url });
       }
     }
@@ -136,10 +137,31 @@ async function downloads(temp: string) {
   }
 }
 
+export async function checkWebsite(temp: string, folder: string, host: string) {
+  const root = join(temp, host);
+  await mkdir(root, { recursive: true });
+  await copySite(resolve(import.meta.dir, "../websites", folder), root);
+  const output = await buildClean(root);
+  const { pages, links } = await checkPages(output, host);
+  console.log(`${host}: ${pages} pages, ${links} references`);
+  if (host === "hub.webette.org") {
+    const home = await Bun.file(join(output, "index.html")).text();
+    const downloads = [...home.matchAll(/href="\/assets\/downloads\/([^"]+\.zip)"/g)].map(match => match[1]!);
+    const expected = [...starters.map(id => "starter-" + id + ".zip"), ...plugins.map(id => "plugin-" + id + ".zip")];
+    assert.deepEqual(downloads.sort(), expected.sort(), "Missing or duplicate download on the hub");
+    for (const file of expected) {
+      const built = await Bun.file(join(output, "assets/downloads", file)).bytes();
+      const zip = await Bun.file(join(assets, "downloads", file)).bytes();
+      assert(Buffer.from(built).equals(zip), `Broken ZIP on the hub: ${file}`);
+    }
+  }
+}
+
 if (import.meta.main) {
   const temp = await mkdtemp(join(tmpdir(), "webette-sites-"));
   try {
     await downloads(temp);
+    await checkWebsite(temp, "hub.webette.org", "hub.webette.org");
   } finally {
     await rm(temp, { recursive: true, force: true });
   }

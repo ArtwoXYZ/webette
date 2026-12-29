@@ -1,0 +1,27 @@
+{{#if (eq kind "starters")}}
+  <ul class="starters">
+    {{#each entries}}
+      <li>
+        <a class="label" href="{{route}}">
+          <img width="880" height="580" src="{{asset 'previews'}}/{{slug}}.png" alt="">
+          <strong>{{displayName}}</strong>
+        </a>
+        <p>{{description}}</p>
+        <a class="download" href="{{asset 'downloads'}}/starter-{{slug}}.zip" download>Download ZIP<span class="sr-only"> for {{displayName}}</span> <span aria-hidden="true">↓</span></a>
+      </li>
+    {{/each}}
+  </ul>
+{{else}}
+  <ul class="plugins">
+    {{#each entries}}
+      <li>
+        <div>
+          <a class="name" href="{{route}}">{{displayName}}</a>
+          <p>{{description}}</p>
+        </div>
+        {{#with (firstBlockOfType blocks "text")}}<pre>{{content.raw}}</pre>{{/with}}
+        <a class="download" href="{{asset 'downloads'}}/plugin-{{slug}}.zip" download>Download ZIP<span class="sr-only"> for {{displayName}}</span> <span aria-hidden="true">↓</span></a>
+      </li>
+    {{/each}}
+  </ul>
+{{/if}}

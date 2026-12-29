@@ -8,6 +8,9 @@ The format and the release steps are described in
 
 ### Added
 
+- Browse starter previews and plugin examples in the hub. Each page
+  explains what to try and links to the ZIP for that item.
+
 - Five starter sites are available as separate ZIPs. Start a blog,
   show a portfolio, pin images, write a handbook or play a text adventure.
   Each site includes a first edit to try.
@@ -73,6 +76,9 @@ The format and the release steps are described in
   no longer be set outside the site folder.
 
 ### Fixed
+
+- Code examples and plain text keep the spaces you wrote, even when the
+  page layout and its partials are indented.
 
 - A broken settings file now stops the build before cleanup. Editing a file
   imported by the settings also updates the preview.

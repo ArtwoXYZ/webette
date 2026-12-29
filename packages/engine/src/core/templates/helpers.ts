@@ -451,7 +451,7 @@ export function registerDefaultHelpers(hb: typeof Handlebars, options?: { defaul
     const templateFn =
       typeof partial === 'function'
         ? (partial as Handlebars.TemplateDelegate)
-        : hb.compile(partial as string)
+        : hb.compile(partial as string, { preventIndent: true })
 
     return new hb.SafeString(templateFn(context))
   })

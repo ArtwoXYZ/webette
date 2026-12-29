@@ -186,7 +186,8 @@ export async function createTemplateRenderer(options: {
   });
 
   const templateSource = await readFile(templatePath, "utf8");
-  const compiled = hb.compile(templateSource);
+  // Handlebars otherwise prefixes every line of a nested <pre> with the partial’s indent.
+  const compiled = hb.compile(templateSource, { preventIndent: true });
 
   return {
     templatePath,
