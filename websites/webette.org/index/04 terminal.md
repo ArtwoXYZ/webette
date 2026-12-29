@@ -1,1 +1,1 @@
-Prefer the terminal? Each button has its command: `webette serve` tests, `webette build` builds. Bebette, the little spider in a cap, says hello either way.
+Prefer the terminal? Run `webette serve` to test and `webette build` to build. Bebette, the little spider in a cap, says hello either way.

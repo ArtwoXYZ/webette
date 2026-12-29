@@ -2,12 +2,12 @@
 
 ### Any host will do
 
-Upload `_public` by FTP, drop it on Neocities, or copy it to your own server. There is nothing to install there.
+Copy the public pages and assets from `_public` to your host. Leave `_model` and server settings on your computer. There is nothing to install on the server.
 
 ### Server settings included
 
-webette writes a ready-made `.htaccess` and a sample `nginx.conf`. They hide folder listings and keep webette's own data files private.
+If you manage the server, webette includes a sample `nginx.conf` and an Apache `.htaccess`. They turn off directory listings and protect local build data.
 
-### Drafts never leak
+### Keep a draft
 
-Pages with `draft.webt` are left out of every build. Only you see them, while you test.
+Add `draft.webt` to a page. You can see it while testing, including in a shared preview. Build leaves it out.

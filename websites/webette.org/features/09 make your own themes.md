@@ -2,7 +2,7 @@
 
 ### Templates in plain HTML
 
-A theme is a few Handlebars templates in `_templates`: one wrapper around every page, a layout per kind of page, and partials for the parts they share.
+Keep your Handlebars templates in `_templates`. A wrapper surrounds every page, a layout arranges it and partials hold the pieces that pages share.
 
 ### Helpers for the hard parts
 

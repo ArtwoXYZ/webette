@@ -8,14 +8,14 @@
     <div class="desktop-bar" aria-hidden="true">
       <span class="desktop-mark"></span>
       <strong>webette</strong>
-      <span class="desktop-clock">Tue 21:04</span>
+      <span class="desktop-clock">{{say "Tue 21:04" "Mar. 21 h 04"}}</span>
     </div>
     <div class="desktop-icon" aria-hidden="true">
       <svg><use href="#icon-folder" /></svg>
-      <span>my-site</span>
+      <span>{{say "my-site" "mon-site"}}</span>
     </div>
-    <img class="desktop-app" src="{{asset 'images/app-console.webp'}}" width="1400" height="941" loading="lazy"
-      alt="The webette app open on a computer: a console with a screen in the middle, where Bebette sits, a Test key on the left and Build and Host keys on the right." />
+    <img class="desktop-app" src="{{asset (say 'images/app-console.png' 'images/app-console-fr.png')}}" width="1394" height="935" loading="lazy"
+      alt="{{say 'The webette console with Bebette on the screen, Test on the left and Build and Host on the right.' 'La console webette avec Bebette à l’écran, Test à gauche et les boutons de génération et de publication à droite.'}}" />
     <div class="desktop-dock" aria-hidden="true">
       <span class="dock-app dock-app--files"><svg><use href="#icon-folder" /></svg></span>
       <span class="dock-app dock-app--tape"><svg><use href="#icon-cassette" /></svg></span>

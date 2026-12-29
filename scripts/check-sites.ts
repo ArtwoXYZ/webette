@@ -155,6 +155,37 @@ async function downloads(temp: string) {
   }
 }
 
+/** Each translation is a real page, even when scripts or motion are disabled. */
+async function checkLanguages(output: string, host: string) {
+  const origin = "https://" + host;
+  const routes = new Set<string>();
+  for (const [en, fr] of [
+    ["/", "/fr/"], ["/features/", "/fr/fonctionnalites/"], ["/how-webette-is-made/", "/fr/fabrication/"],
+  ] as const) {
+    for (const [lang, route, other] of [["en", en, fr], ["fr", fr, en]] as const) {
+      const file = join(output, route, "index.html");
+      const html = await Bun.file(file).text();
+      assert(html.includes(`<html lang="${lang}">`), file);
+      assert(html.includes(`rel="canonical" href="${origin}${route}"`), file);
+      assert(html.includes(`hreflang="en" href="${origin}${en}"`), file);
+      assert(html.includes(`hreflang="fr" href="${origin}${fr}"`), file);
+      assert.equal(html.match(/<meta name="description"/g)?.length, 1, file);
+      assert.equal(html.match(/class="language"[^>]+href="([^"]+)"/)?.[1], other, file);
+      routes.add(origin + route);
+      if (en === "/") {
+        assert.match(html, /class="stage" data-scene="done"/);
+        assert.match(html, /class="stage-pause"[^>]+hidden/);
+        assert.match(html, /<script src="\/assets\/js\/stage.js" defer>/);
+        assert(html.includes(lang === "fr" ? "app-console-fr.png" : "app-console.png"), file);
+        assert(!/<audio|<video/.test(html), "The home page must work silently");
+      }
+    }
+  }
+  const sitemap = await Bun.file(join(output, "sitemap.xml")).text();
+  const listed = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url!);
+  assert.deepEqual(listed.sort(), [...routes].sort(), "The sitemap must include each translation once");
+}
+
 export async function checkWebsite(temp: string, folder: string, host: string) {
   const root = join(temp, host);
   await mkdir(root, { recursive: true });
@@ -162,6 +193,7 @@ export async function checkWebsite(temp: string, folder: string, host: string) {
   const output = await buildClean(root);
   const { pages, links } = await checkPages(output, host);
   console.log(`${host}: ${pages} pages, ${links} references`);
+  if (host === "webette.org") await checkLanguages(output, host);
   if (host === "hub.webette.org") {
     const home = await Bun.file(join(output, "index.html")).text();
     const downloads = [...home.matchAll(/href="\/assets\/downloads\/([^"]+\.zip)"/g)].map(match => match[1]!);
@@ -181,6 +213,7 @@ if (import.meta.main) {
     await downloads(temp);
     await checkWebsite(temp, "hub.webette.org", "hub.webette.org");
     await checkWebsite(temp, "documentation", "doc.webette.org");
+    await checkWebsite(temp, "webette.org", "webette.org");
   } finally {
     await rm(temp, { recursive: true, force: true });
   }

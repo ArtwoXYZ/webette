@@ -1,51 +1,81 @@
-// Plays the hero scene in a loop: a folder is dragged into Notes, Bebette
-// waves her wand, the page appears on the site, then everything new fades
-// out before the loop starts again. Each scene is a value of
-// `data-scene` on the stage; site.css draws what each one looks like.
+// The HTML shows the final desk on its own. Only run the loop while it is in view.
 (() => {
   const stage = document.querySelector(".stage");
-  if (!stage || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!stage || !window.IntersectionObserver || !stage.getAnimations) return;
 
-  // Scene name and how long it stays, in milliseconds.
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const button = stage.querySelector(".stage-pause");
+  const label = button.querySelector(".visually-hidden");
   const scenes = [
-    ["rest", 2000],
+    ["rest", 1500],
     ["drag", 1300],
     ["drop", 700],
     ["magic", 1100],
     ["done", 3600],
     ["fade", 600],
   ];
-  const pause = stage.querySelector(".stage-pause");
   let index = 0;
-  let timer = null;
-  let paused = false;
+  let remaining = scenes[0][1];
+  let deadline = 0;
+  let timer;
   let visible = false;
+  let paused = false;
 
-  function play() {
-    clearTimeout(timer);
-    if (paused || !visible) return;
-    timer = setTimeout(() => {
-      index = (index + 1) % scenes.length;
-      stage.dataset.scene = scenes[index][0];
-      play();
-    }, scenes[index][1]);
+  function advance() {
+    timer = undefined;
+    index = (index + 1) % scenes.length;
+    stage.dataset.scene = scenes[index][0];
+    remaining = scenes[index][1];
+    update();
   }
 
-  pause.hidden = false;
-  pause.addEventListener("click", () => {
+  function update() {
+    const running = visible && !document.hidden && !paused && !motion.matches;
+    if (running === (timer !== undefined)) return;
+
+    // Freeze the moving folder and the stars as well as the scene clock.
+    for (const animation of stage.getAnimations({ subtree: true })) {
+      if (running && animation.playState === "paused") animation.play();
+      if (!running && animation.playState === "running") animation.pause();
+    }
+    if (running) {
+      deadline = performance.now() + remaining;
+      timer = setTimeout(advance, remaining);
+    } else {
+      clearTimeout(timer);
+      timer = undefined;
+      remaining = Math.max(0, deadline - performance.now());
+    }
+  }
+
+  function showPreference() {
+    button.hidden = motion.matches;
+    paused = false;
+    button.dataset.paused = "false";
+    label.textContent = button.dataset.pause;
+    if (motion.matches) {
+      update();
+      stage.dataset.scene = "done";
+    } else {
+      index = 0;
+      remaining = scenes[0][1];
+      stage.dataset.scene = scenes[0][0];
+      update();
+    }
+  }
+
+  button.addEventListener("click", () => {
     paused = !paused;
-    pause.setAttribute("aria-pressed", String(paused));
-    pause.querySelector(".visually-hidden").textContent = paused
-      ? "Play the animation"
-      : "Pause the animation";
-    play();
+    button.dataset.paused = String(paused);
+    label.textContent = paused ? button.dataset.play : button.dataset.pause;
+    update();
   });
 
-  // No need to animate a scene nobody is looking at.
+  motion.addEventListener("change", showPreference);
+  document.addEventListener("visibilitychange", update);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    play();
+    update();
   }).observe(stage);
-
-  stage.dataset.scene = scenes[index][0];
+  showPreference();
 })();

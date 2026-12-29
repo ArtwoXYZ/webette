@@ -2,7 +2,7 @@
 
 ### Text as you type it
 
-Write in Markdown or in plain `.txt` files. Tables, checklists and links work, and every heading gets its own anchor.
+Write in plain `.txt` files or use Markdown for tables, checklists and links. Every Markdown heading gets its own anchor.
 
 ### Pictures inside your text
 
@@ -10,7 +10,7 @@ Drop a photo in the folder and it shows on the page. To place it in the middle o
 
 ### Photos that load fast
 
-Switch on image sizes, and webette makes smaller copies of each photo, in WebP: phones get light pages, large screens sharp pictures.
+Choose image sizes and a format such as WebP. Small screens can load a lighter copy while big screens keep the detail.
 
 ### Sound and video
 
