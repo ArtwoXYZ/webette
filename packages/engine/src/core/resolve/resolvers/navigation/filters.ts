@@ -95,7 +95,7 @@ export function applyVisibility(
 ): NavigationItem[] {
   const processItem = (item: NavigationItem): NavigationItem[] => {
     const children = item.children ? applyVisibility(item.children, ctx) : undefined;
-    const withChildren = children && children.length ? { ...item, children } : { ...item };
+    const withChildren = children ? { ...item, children } : item;
 
     if (withChildren.kind === "collection") {
       if (!ctx.shouldIncludeCollection(withChildren.collection)) return [];
@@ -114,6 +114,8 @@ export function applyVisibility(
     }
 
     if (withChildren.kind === "entry") {
+      // A hand-written link can select an entry without including its parent in the tree.
+      if (withChildren.collection.id !== "__root__" && !ctx.shouldIncludeCollection(withChildren.collection)) return [];
       if (!ctx.shouldIncludeEntry(withChildren.entry, withChildren.collection)) return [];
       if (ctx.options.hideEntries) return [];
       return [withChildren];
@@ -131,7 +133,7 @@ export function applyLinkFlags(
 ): NavigationItem[] {
   return items.map((item) => {
     const children = item.children ? applyLinkFlags(item.children, options) : undefined;
-    const withChildren = children && children.length ? { ...item, children } : { ...item };
+    const withChildren = children ? { ...item, children } : item;
 
     if (withChildren.kind === "collection" && options.collectionsLink === false) {
       return { ...withChildren, link: false };
@@ -147,7 +149,7 @@ export function applyLinkFlags(
 
 export type StateContext = {
   currentCollectionKey: string;
-  currentEntryId: string | undefined;
+  currentEntryRoute?: string;
 };
 
 export function applyState(
@@ -157,7 +159,7 @@ export function applyState(
 ): NavigationItem[] {
   return items.map((item) => {
     const children = item.children ? applyState(item.children, ctx, depth + 1) : undefined;
-    const withChildren = children && children.length ? { ...item, children } : { ...item };
+    const withChildren = children ? { ...item, children } : item;
 
     if (withChildren.kind === "collection") {
       const key = normalizeKey(
@@ -177,7 +179,7 @@ export function applyState(
     }
 
     if (withChildren.kind === "entry") {
-      const isActive = ctx.currentEntryId ? withChildren.entry.id === ctx.currentEntryId : false;
+      const isActive = !!ctx.currentEntryRoute && withChildren.route?.split("#")[0] === ctx.currentEntryRoute;
       return {
         ...withChildren,
         depth,

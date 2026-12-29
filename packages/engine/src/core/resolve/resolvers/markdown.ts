@@ -44,7 +44,7 @@ export const resolveMarkdown: Resolver = async (block, ctx) => {
         ? false
         : true;
     const ast = await parseMarkdownToAst(raw, combinedRemarkPlugins);
-    const html = await renderMarkdownToHtml(ast, combinedRemarkPlugins, {
+    const html = await renderMarkdownToHtml(ast, {
       enableExternalLinks,
     });
 

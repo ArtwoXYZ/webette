@@ -77,6 +77,17 @@ The format and the release steps are described in
 
 ### Fixed
 
+- A handwritten navigation list now keeps its own links and labels.
+  Menus leave out hidden entries even when the last child is hidden,
+  and highlight the right page when several sections share a title.
+
+- Two pages with the same folder name in different collections now
+  use their own layouts. A page at the site root keeps its default layout.
+
+- Headings and footnotes now have distinct links across the files of
+  one page. Markdown plugins run once per block and external links
+  respect your settings after webette resolves internal links.
+
 - Code examples and plain text keep the spaces you wrote, even when the
   page layout and its partials are indented.
 
@@ -91,6 +102,10 @@ The format and the release steps are described in
   change when the content does.
 
 ### Docs
+
+- The manual now walks through a first site, explains the file conventions
+  and includes working examples for a reading list, home page and RSS feed.
+  Find the command line, settings, templates and plugin reference there too.
 
 - **What webette exposes on your machine**: `docs/privacy.md` lists the local
   servers, what is written where, and what the app opens outside its window.

@@ -2,6 +2,7 @@
  * Markdown block resolver (AST + HTML rendering).
  */
 
+import type { Root as HtmlRoot, RootContent } from "hast";
 import { unified, type Processor, type Plugin } from "unified";
 import remarkParse from "remark-parse";
 import remarkGfm from "remark-gfm";
@@ -268,14 +269,22 @@ export async function parseMarkdownToAst(
   return processed as MarkdownAst;
 }
 
+interface RenderOptions {
+  enableExternalLinks?: boolean;
+  headingIds?: Set<string>;
+  footnotes?: number;
+}
+
 export async function renderMarkdownToHtml(
   ast: MarkdownAst,
-  remarkPlugins: unknown[] = [],
-  options?: { enableExternalLinks?: boolean }
+  options: RenderOptions = {}
 ): Promise<string> {
-  // Allow raw HTML nodes in markdown (used by internal image rendering).
-  const processor = createMarkdownProcessor(remarkPlugins).use(remarkRehype, {
+  // The AST has already passed through remark plugins. Running them on each
+  // render would duplicate any content they add.
+  const note = options.footnotes ?? 0;
+  const processor = unified().use(remarkRehype, {
     allowDangerousHtml: true,
+    ...(note > 1 ? { clobberPrefix: `user-content-${note}-` } : {}),
   });
 
   if (options?.enableExternalLinks !== false) {
@@ -296,7 +305,7 @@ export async function renderMarkdownToHtml(
   }
 
   processor
-    .use(addIdsToHeadings as any)
+    .use(addIdsToHeadings, options)
     .use(addClassToAllElements as any, { className: DEFAULT_MARKDOWN_CLASS })
     .use(rehypeStringify, { allowDangerousHtml: true });
 
@@ -304,46 +313,32 @@ export async function renderMarkdownToHtml(
   return processor.stringify(hast) as string;
 }
 
-function addIdsToHeadings() {
-  return (tree: any) => {
-    const counts = new Map<string, number>();
-
-    const extractText = (node: any): string => {
-      if (!node) return "";
-      if (node.type === "text" && typeof node.value === "string") {
-        return node.value;
-      }
-      if (Array.isArray(node.children)) {
-        return node.children.map(extractText).join("");
-      }
-      return "";
+function addIdsToHeadings(options: RenderOptions) {
+  return (tree: HtmlRoot) => {
+    const used = options.headingIds ?? new Set<string>();
+    const uniqueId = (base: string) => {
+      let id = base;
+      let next = 2;
+      while (used.has(id)) id = `${base}-${next++}`;
+      used.add(id);
+      return id;
     };
+    const label = options.footnotes ? uniqueId("footnote-label") : undefined;
+    const text = (node: RootContent): string =>
+      node.type === "text" ? node.value : node.type === "element" ? node.children.map(text).join("") : "";
 
-    const walk = (node: any) => {
-      if (!node) return;
-      if (node.type === "element") {
-        const tag = node.tagName;
-        if (typeof tag === "string" && /^h[1-6]$/.test(tag)) {
-          const props = node.properties ?? {};
-          const existingId = props.id;
-          if (!existingId) {
-            const text = extractText(node).trim();
-            const base = normalizeSlug(text || "section");
-            const seen = counts.get(base) ?? 0;
-            const next = seen + 1;
-            counts.set(base, next);
-            const id = next === 1 ? base : `${base}-${next}`;
-            props.id = id;
-            node.properties = props;
-          }
-        }
+    const walk = (node: RootContent) => {
+      if (node.type !== "element") return;
+      const props = node.properties;
+      if (label && props.dataFootnoteRef) props.ariaDescribedBy = [label];
+      if (/^h[1-6]$/.test(node.tagName)) {
+        if (label && props.id === "footnote-label") props.id = label;
+        else if (typeof props.id === "string" && props.id) used.add(props.id);
+        else props.id = uniqueId(normalizeSlug(text(node).trim() || "section"));
       }
-      if (Array.isArray(node.children)) {
-        node.children.forEach(walk);
-      }
+      node.children.forEach(walk);
     };
-
-    walk(tree);
+    tree.children.forEach(walk);
   };
 }
 

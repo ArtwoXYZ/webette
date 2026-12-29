@@ -60,6 +60,10 @@ function parseHeaderOptionLine(rawLine: string): { key: string; value: string } 
   const key = (match[1] ?? "").trim().toLowerCase();
   const value = (match[2] ?? "").trim();
   if (!key || !value) return null;
+  // A list can start with a title, an entry or a collection. Only the
+  // undashed "collection:" form can select the automatic collection view.
+  if (key === "title" || key === "entry" || key === "coll") return null;
+  if (key === "collection" && trimmed.startsWith("-")) return null;
 
   return { key, value };
 }

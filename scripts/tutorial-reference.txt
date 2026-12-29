@@ -7,7 +7,7 @@ _model/entries/credits/webette-tool-license.json  b2aa285d46375616
 _model/entries/credits/webette-trademark-policy.json  bdb1c65ffcf74f74
 _model/entries/example/you-can-unlist-me.json  557bbb21d1be0d44
 _model/entries/playground/add-a-link.json  974f9421ed00a52a
-_model/entries/playground/cross-entry-references.json  b3a3aa5821463b92
+_model/entries/playground/cross-entry-references.json  8026e9ec53505777
 _model/entries/playground/custom-layout-for-an-entry.json  7d22386995108aae
 _model/entries/playground/edit-your-text.json  71c66f582b230999
 _model/entries/playground/go-further.json  9be9567b40bb172e
@@ -26,7 +26,7 @@ _model/indexes/collections/playground.json  a5d0c51c2c16c076
 _model/indexes/root.json  10e3ad83858413b8
 _model/root-entries/entry-test.json  fe6af15fefbe6f38
 _model/root-entries/entry2.json  6495a0a3ea8ab453
-_model/site.json  b369baef7fb306d3
+_model/site.json  7683047bdae305d2
 assets/audio/index.html  9d3521d5410bd9a0
 assets/css/init.css  61260233a01f0c8e
 assets/css/style.css  652611c1ac8972bd
@@ -148,7 +148,7 @@ example/you-can-unlist-me/index.html  a6617c4e192ed604
 index.html  8ccbada09fe004cf
 nginx.conf  9b0bbc18f1e8be1d
 playground/add-a-link/index.html  d146e28ece5157b0
-playground/cross-entry-references/index.html  fdb6d0b03eb8dbda
+playground/cross-entry-references/index.html  d5b4cec3a053e927
 playground/custom-layout-for-an-entry/index.html  b4ed092ad07799e0
 playground/edit-your-text/index.html  a6157641b2fb7511
 playground/go-further/index.html  8b9bf18d4455e7d8

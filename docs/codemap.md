@@ -14,18 +14,17 @@ changing them. Keep this file in sync when the structure moves.
 - Reference check: `bun run check:tutorial` (rebuilds the tutorial and compares `_public/` with `scripts/tutorial-reference.txt`; `--accept` records an intended change)
 - Desktop app: `bun run dev:app` (native window), `bun run preview:app` (UI in a browser)
 - Home site: `bun run packages/engine/src/cli.ts serve websites/webette.org` (copy in `index/`, look in `_templates/`)
-- Update catalogue archives and labels with `bun run package:hub`. Check the packaged sites with `bun run check:sites`.
+- Update catalogue archives and labels with `bun run package:hub`. Check the packaged sites, hub and manual with `bun run check:sites`. Run `bun test scripts/documentation.test.ts` for examples copied from the manual.
 - Convenience scripts (root): `bun run serve:tutorial`, `bun run release:notes`
 - Desktop app build: `bun run package:app` (installer for the current system, in `packages/app/artifacts/`), `bun run check:app` (installs it, starts it, builds its tutorial); the three systems are built on the GitHub mirror (see `docs/versioning.md`)
 
 ## Entry points
 - Backend: `packages/engine/src/cli.ts` (dispatches `build` / `serve` / `api`); public programmatic entrypoint: `packages/engine/src/index.ts`
-- Frontend: N/A (static output in `_public/` of the target site)
-- Jobs/Workers: N/A
+- The console lives in `packages/app/src/web/`. See the manual in `websites/documentation/`, the home page in `websites/webette.org/` and the hub in `websites/hub.webette.org/`.
 
 ## High-level architecture
-- Filesystem-first pipeline: scan folders → resolve blocks → postprocess markdown → apply history/timestamps → render templates → export model → prune output.
-- `build` orchestrates the pipeline (`packages/engine/src/core/build.ts`) and `serve` wraps it with Bun's HTTP server + filesystem watch (`packages/engine/src/core/serve.ts`); `serve()` returns a `ServeHandle { port, stop() }`.
+- Filesystem-first pipeline: scan folders → resolve blocks → postprocess markdown → apply history/timestamps → export model → render templates → install the finished output → run post-build hooks.
+- `build` orchestrates the pipeline (`packages/engine/src/core/build/index.ts`) and `serve` wraps it with Bun's HTTP server + filesystem watch (`packages/engine/src/core/serve.ts`); `serve()` returns a `ServeHandle { port, stop() }`.
 - `api` (`packages/engine/src/core/api.ts`) exposes a local HTTP control API (single active site, stable error codes) so external UIs can drive build/serve without embedding engine logic.
 - Handlebars templates are resolved site-first with tool fallbacks; helpers live in `packages/engine/src/core/templates/helpers.ts`.
 
@@ -50,17 +49,17 @@ webette/
 ├── scripts/             (repository tooling: release notes, tutorial reference check, desktop app packaging)
 ├── .tangled/workflows/  (CI and release pipelines)
 ├── .github/workflows/   (desktop app builds, on the GitHub mirror)
-├── docs/                (internal dev docs, migration to websites/doc pending)
+├── docs/                (engineering notes and index of manual pages)
 └── package.json         (workspaces: ["packages/*"])
 ```
 
 ## Module / component map
-- CLI + config: `packages/engine/src/cli.ts`, `packages/engine/src/config/env.ts`, `packages/engine/src/core/config.ts`, `packages/engine/webette.tool.ts`
+- CLI + config: `packages/engine/src/cli.ts`, `packages/engine/src/config/env.ts`, `packages/engine/src/config/site.ts`, `packages/engine/webette.tool.ts`
 - Local API: `packages/engine/src/core/api.ts` (webette api server); public entrypoint: `packages/engine/src/index.ts`
 - Desktop app: `packages/app/src/bun/` (main process: in-process API, UI HTTP server, RPC bridge), `packages/app/src/web/` (console design, UI state machine, API client, 8-bit sounds)
 - Scan + routes: `packages/engine/src/core/scan/**`, `packages/engine/src/core/routes.ts`, `packages/engine/src/core/targets.ts`
 - Resolve + block types: `packages/engine/src/core/resolve/**`, `packages/engine/src/core/block-types/**`
-- Build + render: `packages/engine/src/core/build/**`, `packages/engine/src/core/template.ts`, `packages/engine/src/core/templates/**`
+- Build + render: `packages/engine/src/core/build/**`, `packages/engine/src/core/templates/engine.ts`, `packages/engine/src/core/templates/**`
 - Export + sitemap: `packages/engine/src/core/export/**`, `packages/engine/src/core/sitemap.ts`
 - Plugins: `packages/engine/src/plugins/**`
 - Logging + i18n: `packages/engine/src/logging/**`, `packages/engine/locales/**`
@@ -72,14 +71,14 @@ webette/
 - Migrations: N/A
 
 ## Integrations
-- External services: none
+- The engine builds locally. The Standard.site and Wayback plugins can contact external services after an explicit opt-in. See [privacy](privacy.md).
 - Optional deps: `sharp` (image variants), `music-metadata` (audio tags), `rehype-external-links` (external link attrs)
 - Webhooks/queues: none
 
 ## Configuration
 - Env vars: `WEBETTE_TOOL_CONFIG`, `WEBETTE_LANG`, `LANG`
-- Config files: `packages/engine/webette.tool.ts` (tool defaults), `webette.config.ts` in site folder (site overrides), `_templates/**` in site folder
-- Tool config resolution order: `WEBETTE_TOOL_CONFIG` env → `<cwd>/webette.tool.ts` → `<engine-src>/../../webette.tool.ts`
+- Config files: `packages/engine/webette.tool.ts` (tool defaults), `webette.config.ts` in the site folder (site defaults), `webette.settings.json` (console overrides), `_templates/**` in site folder
+- Tool config resolution order: `WEBETTE_TOOL_CONFIG` env → optional tool root → `<cwd>/webette.tool.ts` → `packages/engine/webette.tool.ts`
 
 ## Logging / Observability
 - Logs: `.webette/logs.jsonl` via `packages/engine/src/logging/logger.ts`; read back by the local API (polling and live stream)
@@ -115,9 +114,9 @@ webette/
 - On a virtual screen without GPU (Xvfb in CI), WebKitGTK keeps showing its first frame unless rendering is forced to software (`WEBKIT_DISABLE_DMABUF_RENDERER=1`, `LIBGL_ALWAYS_SOFTWARE=1`): a dark console in a CI screenshot is not an app bug.
 
 ## Fast answers
-- "Where do I change the build pipeline?" -> `packages/engine/src/core/build.ts`
-- "Where are templates resolved?" -> `packages/engine/src/core/template.ts`, `packages/engine/src/core/templates/resolve-file.ts`
+- "Where do I change the build pipeline?" -> `packages/engine/src/core/build/index.ts`
+- "Where are templates resolved?" -> `packages/engine/src/core/templates/engine.ts`, `packages/engine/src/core/templates/resolve-file.ts`
 - "Where are block types handled?" -> `packages/engine/src/core/resolve/registry.ts`, `packages/engine/src/core/block-types/**`
-- "Where is site config parsed?" -> `packages/engine/src/core/config.ts`
+- "Where is site config parsed?" -> `packages/engine/src/config/site.ts`
 - "Where is logging configured?" -> `packages/engine/src/logging/logger.ts`, `packages/engine/src/config/env.ts`
 - "Where do plugins hook in?" -> `packages/engine/src/plugins/types.ts`, `packages/engine/src/plugins/runner.ts`

@@ -10,8 +10,7 @@ import { stat } from 'node:fs/promises'
 import * as path from 'node:path'
 import { resolveBlocks } from '../resolve'
 import { SiteModelTransformer } from '../site-model-transformer'
-import { rewriteInternalLinks } from '../postprocess/markdown-links'
-import { rewriteInternalImages } from '../postprocess/markdown-images'
+import { finalizeMarkdown } from '../postprocess/markdown'
 import { applyHistory, type PreviousState } from '../export/history'
 import {
   runOnResolved,
@@ -178,18 +177,8 @@ export async function resolveAndTransform(
   </script>`
     : ''
 
-  const siteWithInternalLinks = await rewriteInternalLinks({
-    site: resolvedSiteWithPlugins,
-    remarkPlugins,
-    logger: scoped,
-  })
-  const siteWithInternalImages = await rewriteInternalImages({
-    site: siteWithInternalLinks,
-    remarkPlugins,
-    logger: scoped,
-  })
-
-  const resolvedSiteWithHistory = await applyHistory(siteWithInternalImages, {
+  const withReferences = await finalizeMarkdown(resolvedSiteWithPlugins, scoped)
+  const resolvedSiteWithHistory = await applyHistory(withReferences, {
     previous: previousState,
     rootDir,
     readContent,

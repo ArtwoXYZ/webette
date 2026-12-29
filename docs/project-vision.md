@@ -1,146 +1,51 @@
-# Webette – Vision and Development Principles
+# webette vision and development principles
 
-This document summarizes the core concepts that Webette follows and the rules that should guide any future development.
-It defines what Webette is, how it works, and what must remain true as the project evolves.
+Your folders already know what your website wants to be.
 
----
+## 1. General principle
 
-## 1. General Principle
+webette turns a folder into a static website. People can edit the site by arranging folders, writing text and moving files with the tools they already use. The desktop app and command line both work from those files. A site has no required hosted account or database.
 
-Webette is a simple, lightweight, filesystem-based tool.
-A Webette site is just a folder containing:
+## 2. A site folder
 
-- a configuration file (`webette.config.ts`)
-- one or more **collections** (directories)
-- **entries** inside those collections
-- a `_templates` directory with layouts and partials
-
-No generation step, no installer, and no complex setup are required.
-
----
-
-## 2. Structure of a Webette Project
-
-A typical Webette project looks like:
-
-```
-my-site/
+```text
+My journal/
   webette.config.ts
-  posts/
-    01-example/
-      index.md
-  pages/
-    index/
-    index.md
-  templates/
+  _templates/
     wrapper/
-      wrapper.hbs
     layout/
-      post.hbs
-      page.hbs
     partial/
-      header.hbs
-      footer.hbs
+  index/
+    01 Welcome.md
+  About/
+    01 Hello.txt
+  Posts/
+    01 First light/
+      01 Story.md
+      02 The pier.jpg
 ```
 
-Webette must work immediately:
+A starter supplies the configuration, templates and sample content. Open it in the console and choose **Test**. To try the blog starter from a checkout, run `bun run packages/engine/src/cli.ts serve starters/blog`.
 
-```
-bun run serve path/to/my-site
-# Target experience (once the binary exists):
-# webette serve path/to/my-site
-```
+## 3. Collections and entries
 
----
+A folder of content files is an entry. It can sit at the top level, like About, or in a collection, like First light. Collections can contain other collections. Folders inside entries become groups of blocks. Names such as Posts or About are up to the author.
 
-## 3. Collections and Entries
+By default, numeric prefixes order the items and disappear from the title. Authors can choose other sorting rules. See the [glossary](glossary.md) and [decisions](decisions.md) for precise terms.
 
-- **Every top-level directory** in the project is considered a **collection**, except `_templates` or special metadata files.
-- A **collection** contains a set of **entries** (directories or files).
-- Webette does **not** hardcode any special meaning for directories like `posts` or `pages`.
-  These are conventions, not reserved keywords.
-- Entry ordering is uniform across all collections:
+## 4. Configuration
 
-  1. numerical prefix (e.g., `01-...`)
-  2. alphabetical name
+The site configuration describes metadata, layout choices and plugins. The folders determine which pages exist. Keep settings visible in the site folder. The console stores overrides in `webette.settings.json` and preserves the author's `webette.config.ts`.
 
-These rules apply consistently everywhere.
-
----
-
-## 4. Configuration (`webette.config.ts`)
-
-The config file describes **how collections should be displayed**, not whether they exist.
-
-Example structure:
-
-```ts
-export default {
-  site: {
-    title: "...",
-    lang: "en",
-    theme: "...",
-  },
-
-  collections: {
-    posts: {
-      layout: "post.hbs",
-      listLayout: "blog-index.hbs",
-    },
-    pages: {
-      layout: "page.hbs",
-      routing: "root", // /pages/index -> /
-    },
-  },
-
-  templates: {
-    root: "_templates",
-  },
-
-  plugins: [
-    // Optional plugin references (JS/ESM), relative to the site root
-    // Example: "_plugins/my-plugin.js"
-  ],
-};
-```
-
-Configuration should remain simple, explicit, and free of implicit behavior.
-
----
+See [Site configuration](../websites/documentation/03%20Reference/04%20Site%20configuration/01%20Guide.md) and [Site settings](../websites/documentation/03%20Reference/03%20Site%20settings/01%20Guide.md).
 
 ## 5. Templates
 
-Templates live inside:
+Keep the hierarchy simple. A wrapper holds the document, layouts choose what appears on each type of page, and partials compose shared elements such as a header or footer. Each site can bring its own design in `_templates`.
 
-```
-_templates/
-  layouts/
-  partials/
-```
+## 6. Starters
 
-Rules:
-
-- Templates must not rely on a complex internal hierarchy.
-- Layouts are assigned through the configuration.
-- Partials are used for composition (header, footer, etc.).
-- Webette themes are **not** a theming system; a "theme" is simply a pre-built project.
-
----
-
-## 6. Webette Themes
-
-A Webette theme is a **complete project folder**, often distributed as a zip archive.
-It contains:
-
-- a set of collections
-- sample content
-- templates
-- a preconfigured `webette.config.ts`
-
-There is no “theme installation” mechanism in the core.
-Users simply extract the folder and run `bun run serve <path>` (the goal is to expose a global `webette serve` later).
-
----
+A starter is a complete project folder with a preconfigured site and sample content. A ZIP can be opened as a cartridge or extracted by hand. Keep distribution separate from the engine so that authors can share ordinary folders. See [Starters](starters.md).
 
 ## 7. Plugins
 
@@ -158,7 +63,7 @@ Users simply extract the folder and run `bun run serve <path>` (the goal is to e
 
 ## 8. Generic blocks and plugins
 
-Webette uses a single generic type, `unclassified`, for any file that is not recognized as a core content type (markdown, image, audio, video, folder).
+webette uses a single generic type, `unclassified`, for any file that is not recognized as a core content type (markdown, image, audio, video, folder).
 
 Plugins can:
 
@@ -176,33 +81,9 @@ This design keeps the core small and lets advanced behavior live in plugins.
 
 ---
 
-## 9. CLI Commands
+## 9. Command line
 
-The CLI should remain minimal and straightforward.
-
-Current commands (run via Bun scripts):
-
-```
-bun run serve <path>
-bun run build <path>
-```
-
-Target experience (once packaged globally):
-
-```
-webette serve <path>
-webette build <path>
-```
-
-Flags (current):
-
-- `-v` / `--verbose`
-- `--export-model-dir [path]`
-- `--export-model-only`
-
-No unnecessary verbosity or complex defaults.
-
----
+Keep the command line small. Run `bun run packages/engine/src/cli.ts help` from the repository root for current commands and options. See [Command line](../websites/documentation/03%20Reference/01%20Command%20line/01%20Guide.md).
 
 ## 10. Development Philosophy
 

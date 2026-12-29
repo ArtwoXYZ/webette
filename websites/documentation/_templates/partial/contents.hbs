@@ -1,0 +1,13 @@
+<nav class="tree" aria-label="All topics">
+  <a href="/"{{#if (eq entry.route "/")}} aria-current="page"{{/if}}>Get started</a>
+  {{#menu}}{{#each items}}
+    <details{{#if (eq collection.slug @root.collection.slug)}} open{{else if (eq collection.slug "concept")}}{{#unless @root.collection}} open{{/unless}}{{/if}}>
+      <summary>{{displayName collection}}</summary>
+      <ol>
+        {{#each children}}
+          <li><a href="{{route}}"{{#if (eq route @root.entry.route)}} aria-current="page"{{/if}}>{{displayName entry}}</a></li>
+        {{/each}}
+      </ol>
+    </details>
+  {{/each}}{{/menu}}
+</nav>

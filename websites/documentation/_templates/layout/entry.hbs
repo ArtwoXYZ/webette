@@ -1,53 +1,8 @@
-<main>
-  <article>
-    {{#if entry.isDraft}}
-      <p class="draft-badge">Draft (unpublished)</p>
-    {{/if}}
-
-    {{#each blocks}}
-      {{#if (eq type "markdown")}}
-        <section class="markdown prose">
-          {{{safe content.html}}}
-        </section>
-      {{else if (eq type "text")}}
-        <section class="text">
-          <pre>{{content.raw}}</pre>
-        </section>
-      {{else if (eq type "image")}}
-        {{#unless content.meta.renderedInline}}
-          <section class="image">
-            {{image this figure=true caption=name class="my-class"}}
-          </section>
-        {{/unless}}
-      {{else if (eq type "audio")}}
-        <section class="audio">
-          <audio controls src="{{route}}"></audio>
-        </section>
-      {{else if (eq type "video")}}
-        <section class="video">
-          <video controls src="{{route}}"></video>
-        </section>
-      {{else if (eq type "navigation")}}
-        {{#if content.data.items}}
-          <section class="navigation">
-            {{#if content.data.name}}
-              <h2 class="navigation-title">{{content.data.name}}</h2>
-            {{/if}}
-
-            {{> navigation-items items=content.data.items}}
-          </section>
-        {{/if}}
-      {{/if}}
-    {{/each}}
-
-    {{#if entry.pluginNote}}
-      <p>
-        Plugin: <em>{{entry.pluginNote}}</em>
-      </p>
-    {{/if}}
-
-    {{> prev-next}}
-  </article>
-</main>
-
-{{> footer}}
+<article class="prose">
+  <a class="folder" href="{{collection.route}}">← {{displayName collection}}</a>
+  {{> body}}
+</article>
+<nav class="steps" aria-label="Related topics">
+  {{#if prevEntry}}<a href="{{prevEntry.route}}">← {{displayName prevEntry}}</a>{{/if}}
+  {{#if nextEntry}}<a href="{{nextEntry.route}}">{{displayName nextEntry}} →</a>{{else}}<a href="{{collection.route}}">All in {{displayName collection}} ↑</a>{{/if}}
+</nav>
