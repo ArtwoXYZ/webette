@@ -113,19 +113,32 @@ async function prepare(block, ctx) {
 export default {
   pluginId: "video",
 
-  onInit(ctx) {
-    // A reference can reuse a video. Share its work only within the current render.
-    builds.set(ctx.tags, { files: new Map(), queue: Promise.resolve() });
+  onResolved(site, ctx) {
+    // A reference block retains its .webt path. Its route points to the
+    // resolved video, even if the referencing entry comes first.
+    const sources = new Map();
+    function visit(blocks) {
+      for (const block of blocks) {
+        if (block.type === "video" && block.ext !== ".webt" && block.route) sources.set(block.route, block);
+        if (block.subBlocks) visit(block.subBlocks);
+      }
+    }
+    for (const collection of site.collections ?? []) for (const entry of collection.entries) visit(entry.blocks);
+    for (const entry of site.rootEntries ?? []) visit(entry.blocks);
+    if (site.indexes?.root) visit(site.indexes.root.blocks);
+    for (const entry of Object.values(site.indexes?.collections ?? {})) visit(entry.blocks);
+    builds.set(ctx.tags, { sources, files: new Map(), queue: Promise.resolve() });
   },
 
   async transformBlock(block, ctx) {
     if (block.type !== "video" || !ctx.readContent || ctx.modelOnly) return;
     const build = builds.get(ctx.tags);
-    if (!build.files.has(block.path)) {
-      build.queue = build.queue.then(() => prepare(block, ctx));
-      build.files.set(block.path, build.queue);
+    const source = build.sources.get(block.route) ?? block;
+    if (!build.files.has(source.path)) {
+      build.queue = build.queue.then(() => prepare(source, ctx));
+      build.files.set(source.path, build.queue);
     }
-    const meta = await build.files.get(block.path);
+    const meta = await build.files.get(source.path);
     return { ...block, content: { ...block.content, meta: { ...block.content?.meta, ...meta } } };
   },
 };

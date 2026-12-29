@@ -18,6 +18,7 @@ test("video options are validated before encoding and a bad source cannot replac
 
 test.skipIf(!Bun.which("ffmpeg") || !Bun.which("ffprobe"))("poster, metadata and optional player survive rebuilds without rerunning FFmpeg", async () => {
   using blog = testSite({
+    "Clips/Before/video-reference.webt": "collection: clips, entry: day, block: first.mp4",
     "Clips/Day/first.mp4": "",
     "_templates/layout/post.hbs": "{{#each blocks}}{{content.meta.width}} × {{content.meta.height}} {{content.meta.codec}} {{content.meta.duration}} {{content.meta.poster}} {{content.meta.mp4}}{{/each}}",
   });
@@ -30,6 +31,7 @@ test.skipIf(!Bun.which("ffmpeg") || !Bun.which("ffprobe"))("poster, metadata and
   const page = blog.read("clips/day/index.html");
   expect(page).toContain("128 × 72 mpeg4 1");
   const poster = page.match(/assets\/webette-video\/\w+\.jpg/)![0];
+  expect(blog.read("clips/before/index.html")).toContain(poster);
   expect(readFileSync(join(blog.output, poster)).subarray(0, 2).toString("hex")).toBe("ffd8");
   if (transcode) {
     const mp4 = page.match(/assets\/webette-video\/\w+\.mp4/)![0];
