@@ -1,6 +1,8 @@
 import { openHosting } from "./publish";
 import { insertStarter } from "./cartridge";
 import { checkConsole } from "./check";
+import { audioSettings, musicChoices, type AudioSettings } from "../shared/audio-settings";
+import { EFFECT_CYCLE_MS } from "./music";
 import { openSiteSettings } from "./site-settings";
 import { host } from "./host";
 import { journal, type Reaction } from "./journal";
@@ -14,14 +16,16 @@ import {
   type WindowFrame,
 } from "./window-resize";
 import {
-  EFFECT_CYCLE_MS,
+  configureAudio,
+  endMusic,
+  getAudio,
+  musicLoaded,
   ensureAudioReady,
   isMuted,
   playBoot,
   playClick,
   playError,
   playSuccess,
-  setMuted,
   startMusic,
 } from "./sounds";
 
@@ -214,7 +218,7 @@ function render(): void {
   for (const item of [els.statusTest, els.statusBuild, els.statusHost]) {
     item.setAttribute("aria-hidden", String(!item.classList.contains("lcd-active")));
   }
-  for (const item of [els.mute, els.muteCompact]) item.setAttribute("aria-pressed", String(isMuted()));
+  renderMute();
 
   // Bebette of the moment (starting alternates via its own timer).
   if (reaction) setBebette(poses[reaction], reaction !== "failure");
@@ -520,9 +524,15 @@ els.settings.addEventListener("click", () => {
 
 function openSettings(focus?: string, status?: string) {
   const root = state.siteDir;
+  const audio = getAudio();
   showMenu(t("label.settings"), [
     ...(root ? [{ label: t("settings.site"), onClick: () => openSiteSettings(api, root, () => openSettings(t("settings.site"))) }] : []),
     { label: t("settings.language"), detail: t(getLocale() === "fr" ? "settings.french" : "settings.english"), onClick: openLanguage },
+    {
+      label: t("settings.music"),
+      detail: t(audio.muted ? "music.muted" : `music.${audio.music}`),
+      onClick: openMusic,
+    },
     { label: t("settings.logs"), onClick: () => showJournal(() => openSettings(t("settings.logs"))) },
     {
       label: t("settings.about"),
@@ -556,12 +566,60 @@ async function changeLocale(locale: Locale): Promise<void> {
   openSettings(t("settings.language"), t("settings.languageChanged"));
 }
 
-function toggleMute(): void {
-  setMuted(!isMuted());
+function openMusic() {
+  const audio = getAudio();
+  const level = document.createElement("label");
+  level.className = "music-volume";
+  const slider = document.createElement("input");
+  slider.type = "range";
+  slider.valueAsNumber = audio.volume;
+  slider.disabled = audio.music === "off" || audio.muted;
+  slider.oninput = () => configureAudio({ ...audio, volume: slider.valueAsNumber });
+  slider.onchange = () => changeAudio({ ...audio, volume: slider.valueAsNumber });
+  level.append(t("music.volume"), slider);
+  showMenu(t("settings.music"), musicChoices.map(music => ({
+    label: t(`music.${music}`),
+    current: audio.music === music,
+    onClick: () => {
+      changeAudio({ ...getAudio(), music });
+      openMusic();
+    },
+  })), {
+    pose: "magic",
+    below: level,
+    status: audio.muted ? t("music.muted") : undefined,
+    back: () => openSettings(t("settings.music")),
+  });
+  if (!audio.muted) void musicLoaded().then(ready => {
+    if (ready || !level.isConnected) return;
+    const message = document.createElement("span");
+    message.setAttribute("role", "status");
+    message.textContent = t("music.failed");
+    level.after(message);
+  });
+}
+
+function renderMute(): void {
   for (const button of [els.mute, els.muteCompact]) {
     button.classList.toggle("btn-glow", isMuted());
     button.setAttribute("aria-pressed", String(isMuted()));
   }
+}
+
+// Keep fast changes in order, even when writing the profile takes a while.
+let savingAudio = Promise.resolve();
+function changeAudio(next: AudioSettings) {
+  configureAudio(next);
+  renderMute();
+  savingAudio = savingAudio.then(async () => {
+    await host.setAudio(next);
+  }).catch(() => {
+    if (getAudio() === next) showPopup(t("music.notSaved"));
+  });
+}
+
+function toggleMute(): void {
+  changeAudio({ ...getAudio(), muted: !isMuted() });
   playClick();
 }
 
@@ -615,6 +673,7 @@ async function prepareApp(): Promise<void> {
   state.tutorialDir = bootstrap.tutorialDir;
   state.recentFolders = bootstrap.recentFolders;
   setLocale(bootstrap.locale);
+  configureAudio(audioSettings(bootstrap.audio));
   applyTranslations();
   if (status.ok) {
     els.version.textContent = `v${status.data.version}`;
@@ -668,7 +727,8 @@ async function powerOff(): Promise<void> {
   els.panel.inert = true;
   document.body.classList.add("booting", "powered-off", "shutting-down");
   els.power.ariaLabel = t("a11y.powerOn");
-  await delay(450);
+  endMusic();
+  await Promise.all([delay(450), savingAudio]);
   if (state.servePort) await api.stop();
   const closed = await host.closeWindow();
   if (!closed) {

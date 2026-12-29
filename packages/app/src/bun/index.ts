@@ -1,4 +1,5 @@
 import "./env";
+import { audioSettings, type AudioSettings } from "../shared/audio-settings";
 import { publisher } from "./publication";
 import { saveCopy } from "../shared/site-copy";
 import { MAX_RECENT_FOLDERS, rememberFolder } from "../shared/recent-folders";
@@ -138,6 +139,7 @@ const appStatePath = path.join(userData, "app-state.json");
 interface AppState {
   recentFolders: string[];
   locale: Locale;
+  audio: AudioSettings;
 }
 
 function loadStoredState(): Record<string, unknown> {
@@ -162,7 +164,7 @@ function loadAppState(): AppState {
     stored.locale === "en" || stored.locale === "fr"
       ? stored.locale
       : normalizeLocale(Intl.DateTimeFormat().resolvedOptions().locale);
-  return { recentFolders: folders, locale };
+  return { recentFolders: folders, locale, audio: audioSettings(stored.audio) };
 }
 
 function updateAppState(patch: Partial<AppState>): AppState {
@@ -301,6 +303,7 @@ const rpc = defineElectrobunRPC<AppRPC>("bun", {
       },
       rememberRecentFolder: (params: unknown) =>
         rememberRecentFolder((params as { path: string }).path),
+      setAudio: (params: unknown) => updateAppState({ audio: audioSettings(params) }).audio,
       setLocale: (params: unknown) =>
         updateAppState({
           locale: normalizeLocale((params as { locale: string }).locale),

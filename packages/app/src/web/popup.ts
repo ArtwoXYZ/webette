@@ -89,6 +89,7 @@ export function showMenu(message: string, items: MenuItem[], options: {
   status?: string;
   focus?: string;
   paths?: boolean;
+  below?: HTMLElement;
 } = {}) {
   const page = document.createElement("div");
   page.className = "console-menu";
@@ -132,6 +133,7 @@ export function showMenu(message: string, items: MenuItem[], options: {
     return button;
   });
   list.append(...buttons);
+  if (options.below) list.append(options.below);
   page.append(list);
   const close = { label: t(options.back ? "common.back" : "common.close"), onClick: options.back };
   showPopup(message, [close, ...options.footer ?? []], page, options.back);
@@ -186,7 +188,7 @@ export function hidePopup() {
 
 document.addEventListener("keydown", event => {
   if (popup.hidden || event.isComposing) return;
-  if (event.key === "Escape" || (event.key === "ArrowLeft" && content.querySelector(".menu-list"))) {
+  if (event.key === "Escape" || (event.key === "ArrowLeft" && content.querySelector(".menu-list") && !(event.target instanceof HTMLInputElement))) {
     event.preventDefault();
     if (content.querySelector('[aria-busy="true"]')) return;
     const back = dismiss;

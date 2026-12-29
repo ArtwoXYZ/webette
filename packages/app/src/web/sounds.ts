@@ -1,12 +1,18 @@
 /**
- * Programmatic 8bit sounds (Web Audio, no assets).
+ * Console transport and 8-bit sound effects (Web Audio).
  *
  * Webviews may block audio before the first user gesture: every
  * play is best-effort and the UI never depends on it.
  */
 
+import { audioSettings, type AudioSettings, type Music } from "../shared/audio-settings";
+import { loadRecording, LOOP_SECONDS, renderMusicLoop } from "./music";
+
 let ctx: AudioContext | null = null;
-let muted = false;
+let effects: GainNode | undefined;
+let settings = audioSettings();
+
+export const getAudio = (): Readonly<AudioSettings> => settings;
 
 function audioContext(): AudioContext | null {
   try {
@@ -17,15 +23,6 @@ function audioContext(): AudioContext | null {
   } catch {
     // A disconnected or missing audio device should never prevent a click.
     return null;
-  }
-}
-
-export function setMuted(value: boolean): void {
-  muted = value;
-  if (muted) {
-    suspendMusic();
-  } else if (musicWanted) {
-    resumeMusic();
   }
 }
 
@@ -45,7 +42,7 @@ export async function ensureAudioReady(): Promise<boolean> {
 }
 
 export function isMuted(): boolean {
-  return muted;
+  return settings.muted;
 }
 
 interface Note {
@@ -57,7 +54,7 @@ interface Note {
 }
 
 function playNotes(notes: Note[]): void {
-  if (muted) return;
+  if (settings.muted) return;
   const audio = audioContext();
   if (!audio) return;
   // Scheduling on a suspended context would queue the notes and fire
@@ -65,7 +62,11 @@ function playNotes(notes: Note[]): void {
   if (audio.state !== "running") return;
   // Autoplay may have blocked startMusic() during boot: catch up as
   // soon as a sound actually plays (first user gesture).
-  if (musicWanted && !musicSource) resumeMusic();
+  if (musicWanted && !playing && !pending && !failed) resumeMusic();
+  if (!effects) {
+    effects = audio.createGain();
+    effects.connect(audio.destination);
+  }
   const now = audio.currentTime;
   for (const note of notes) {
     const osc = audio.createOscillator();
@@ -78,7 +79,7 @@ function playNotes(notes: Note[]): void {
     gain.gain.setValueAtTime(volume, start);
     gain.gain.exponentialRampToValueAtTime(0.001, end);
     osc.connect(gain);
-    gain.connect(audio.destination);
+    gain.connect(effects);
     osc.start(start);
     osc.stop(end);
   }
@@ -116,139 +117,103 @@ export function playClick(): void {
 }
 
 // ── Background music ────────────────────────────────────────────
-// Chiptune loop converted from MIDI (webette-lead.mid, 134 BPM,
-// 96 ticks per quarter). Tracks are [startTick, midiNote, durTicks]
-// triplets; the loop plays forever until the app closes or the user
-// mutes.
-
-const MUSIC_BPM = 134;
-export const EFFECT_CYCLE_MS = 120_000 / MUSIC_BPM;
-const TICKS_PER_QUARTER = 96;
-const SECONDS_PER_TICK = 60 / MUSIC_BPM / TICKS_PER_QUARTER;
-/** Loop length: last note ends at 9408, padded to a round 25 bars. */
-const LOOP_TICKS = 9600;
-
-type TrackNote = [start: number, midi: number, duration: number];
-
-interface MusicTrack {
-  type: OscillatorType;
-  volume: number;
-  notes: TrackNote[];
-}
-
-// prettier-ignore
-const LEAD_NOTES: TrackNote[] = [
-  [0, 60, 24], [48, 55, 24], [96, 60, 24], [144, 60, 24], [168, 64, 24], [216, 64, 24], [240, 60, 24], [288, 55, 24],
-  [336, 60, 24], [384, 59, 24], [432, 52, 24], [480, 59, 24], [528, 59, 24], [552, 62, 24], [600, 62, 24], [624, 59, 24],
-  [672, 52, 24], [720, 59, 24], [768, 57, 24], [816, 53, 24], [864, 57, 24], [912, 57, 24], [936, 60, 24], [984, 60, 24],
-  [1008, 57, 24], [1056, 53, 24], [1104, 57, 24], [1152, 59, 24], [1200, 55, 24], [1248, 59, 24], [1296, 59, 24], [1320, 62, 24],
-  [1368, 62, 24], [1392, 59, 24], [1440, 55, 24], [1488, 59, 24], [1536, 60, 24], [1584, 55, 24], [1632, 60, 24], [1680, 60, 24],
-  [1704, 64, 24], [1752, 64, 24], [1776, 60, 24], [1824, 55, 24], [1872, 60, 24], [1920, 59, 24], [1968, 52, 24], [2016, 59, 24],
-  [2064, 59, 24], [2088, 62, 24], [2136, 62, 24], [2160, 59, 24], [2208, 52, 24], [2256, 59, 24], [2304, 57, 24], [2352, 53, 24],
-  [2400, 57, 24], [2448, 57, 24], [2472, 60, 24], [2520, 60, 24], [2544, 57, 24], [2592, 53, 24], [2640, 57, 24], [2688, 59, 24],
-  [2736, 55, 24], [2784, 59, 24], [2832, 59, 24], [2856, 62, 24], [2904, 62, 24], [2928, 59, 24], [3072, 60, 48], [3144, 60, 24],
-  [3168, 60, 24], [3216, 60, 24], [3240, 60, 24], [3288, 60, 24], [3312, 60, 24], [3360, 55, 36], [3408, 64, 48], [3456, 59, 48],
-  [3528, 59, 24], [3552, 59, 24], [3600, 59, 24], [3624, 59, 24], [3672, 59, 24], [3696, 59, 24], [3744, 52, 36], [3792, 62, 48],
-  [3840, 57, 48], [3912, 57, 24], [3936, 57, 24], [3984, 57, 24], [4008, 57, 24], [4056, 57, 24], [4080, 57, 24], [4128, 53, 36],
-  [4176, 60, 48], [4224, 59, 48], [4272, 62, 48], [4320, 55, 48], [4368, 62, 48], [4416, 59, 48], [4512, 55, 48], [4608, 60, 48],
-  [4680, 60, 24], [4704, 60, 24], [4752, 60, 24], [4776, 60, 24], [4824, 60, 24], [4848, 60, 24], [4896, 55, 36], [4944, 64, 48],
-  [4992, 59, 48], [5064, 59, 24], [5088, 59, 24], [5136, 59, 24], [5160, 59, 24], [5208, 59, 24], [5232, 59, 24], [5280, 52, 36],
-  [5328, 62, 48], [5376, 57, 48], [5448, 57, 24], [5472, 57, 24], [5520, 57, 24], [5544, 57, 24], [5592, 57, 24], [5616, 57, 24],
-  [5664, 53, 36], [5712, 60, 48], [5760, 59, 48], [5808, 62, 48], [5856, 55, 48], [5904, 62, 48], [5952, 59, 48], [6048, 55, 48],
-  [6096, 55, 48], [6144, 60, 48], [6240, 62, 72], [6336, 64, 96], [6432, 67, 96], [6528, 67, 36], [6576, 67, 36], [6624, 67, 36],
-  [6672, 60, 36], [6720, 67, 36], [6816, 64, 24], [6840, 62, 24], [6864, 60, 24], [6912, 67, 36], [6960, 67, 36], [7008, 67, 36],
-  [7056, 67, 36], [7104, 67, 36], [7200, 60, 36], [7248, 67, 36], [7296, 65, 36], [7344, 65, 36], [7392, 65, 36], [7440, 64, 36],
-  [7488, 64, 36], [7536, 60, 36], [7632, 64, 240], [8064, 67, 36], [8112, 67, 36], [8160, 67, 36], [8208, 60, 36], [8256, 67, 36],
-  [8352, 64, 24], [8376, 62, 24], [8400, 60, 24], [8448, 67, 36], [8496, 67, 36], [8544, 67, 36], [8592, 67, 36], [8640, 67, 36],
-  [8736, 60, 36], [8784, 67, 36], [8832, 67, 36], [8880, 67, 36], [8928, 67, 36], [8976, 64, 36], [9024, 64, 36], [9072, 60, 36],
-  [9168, 60, 240],
-];
-
-const MUSIC_TRACKS: MusicTrack[] = [
-  { type: "square", volume: 0.022, notes: LEAD_NOTES },
-];
-
-function midiToFreq(note: number): number {
-  return 440 * 2 ** ((note - 69) / 12);
-}
-
-// The loop is rendered once into an audio buffer, then played on repeat
-// by the audio engine itself. Feeding notes from a timer instead made
-// the music stutter on macOS: the system slows timers down as soon as
-// the window is in the background.
 
 let musicWanted = false;
-let musicLoop: Promise<AudioBuffer> | null = null;
-let musicSource: AudioBufferSourceNode | null = null;
-let musicStarting = false;
-let musicGain: GainNode | null = null;
+let pausedAt = 0;
+let cache: { music: Music; buffer: Promise<AudioBuffer> } | undefined;
+let playing: { source: AudioBufferSourceNode; gain: GainNode; start: number; offset: number } | undefined;
+let pending: { startAt: number } | undefined;
+let failed = false;
 
-function musicBus(audio: AudioContext): GainNode {
-  if (!musicGain) {
-    musicGain = audio.createGain();
-    musicGain.connect(audio.destination);
+/** Wait for the current choice so an unavailable codec can be reported in Settings. */
+export async function musicLoaded() {
+  try {
+    await cache?.buffer;
+    return !failed;
+  } catch {
+    return false;
   }
-  return musicGain;
 }
 
-function renderMusicLoop(sampleRate: number): Promise<AudioBuffer> {
-  const loopDuration = LOOP_TICKS * SECONDS_PER_TICK;
-  const offline = new OfflineAudioContext(1, Math.ceil(loopDuration * sampleRate), sampleRate);
-  for (const track of MUSIC_TRACKS) {
-    for (const [startTick, midi, durationTicks] of track.notes) {
-      const start = startTick * SECONDS_PER_TICK;
-      const end = start + durationTicks * SECONDS_PER_TICK;
-      const osc = offline.createOscillator();
-      const gain = offline.createGain();
-      osc.type = track.type;
-      osc.frequency.value = midiToFreq(midi);
-      gain.gain.setValueAtTime(track.volume, start);
-      gain.gain.setValueAtTime(track.volume, Math.max(start, end - 0.02));
-      gain.gain.linearRampToValueAtTime(0.0001, end);
-      osc.connect(gain);
-      gain.connect(offline.destination);
-      osc.start(start);
-      osc.stop(end + 0.01);
-    }
-  }
-  return offline.startRendering();
+function playhead() {
+  const elapsed = playing && ctx ? playing.offset + Math.max(0, ctx.currentTime - playing.start) : pausedAt;
+  return elapsed % LOOP_SECONDS;
 }
 
-function suspendMusic(): void {
-  musicSource?.stop();
-  musicSource = null;
+// The stereo recording is mastered louder than the mono chip voices.
+function level() {
+  return settings.volume / 60 * (settings.music === "lofi" ? 0.06 : 1);
 }
 
-function resumeMusic(delaySeconds = 0.1): void {
-  if (musicSource || musicStarting) return;
+function stopMusic() {
+  pending = undefined;
+  if (!playing || !ctx) return;
+  pausedAt = playhead();
+  playing.gain.gain.setTargetAtTime(0, ctx.currentTime, 0.004);
+  playing.source.stop(ctx.currentTime + 0.025);
+  playing = undefined;
+}
+
+function resumeMusic(delay = 0) {
+  if (!musicWanted || settings.music === "off" || settings.muted || playing || pending) return;
   const audio = audioContext();
   if (!audio || audio.state !== "running") return;
-  // Restart the loop from the top: resuming mid-bar sounds broken.
-  const startAt = audio.currentTime + delaySeconds;
-  musicStarting = true;
-  musicLoop ??= renderMusicLoop(audio.sampleRate);
-  void musicLoop
-    .then((buffer) => {
-      if (!musicWanted || muted || musicSource) return;
-      const source = audio.createBufferSource();
-      source.buffer = buffer;
-      source.loop = true;
-      source.connect(musicBus(audio));
-      source.start(Math.max(startAt, audio.currentTime));
-      musicSource = source;
-    })
-    .catch(() => {
-      // Music is a bonus: without it the app works the same.
-      musicLoop = null;
-    })
-    .finally(() => {
-      musicStarting = false;
-    });
+  const { music } = settings;
+  const startAt = audio.currentTime + delay;
+  if (cache?.music !== music) {
+    // Only keep the selected mix in memory. Load the MP3 on demand.
+    const buffer = music === "lofi" ? loadRecording(audio) : renderMusicLoop(audio.sampleRate);
+    cache = { music, buffer };
+  }
+  failed = false;
+  const request = { startAt };
+  pending = request;
+  void cache.buffer.then(buffer => {
+    // The listener may have muted or switched tracks while we decoded.
+    if (pending !== request) return;
+    const source = audio.createBufferSource();
+    source.buffer = buffer;
+    source.loop = true;
+    if (music === "lofi") {
+      source.loopStart = LOOP_SECONDS;
+      source.loopEnd = 3 * LOOP_SECONDS;
+    }
+    const gain = audio.createGain();
+    const start = Math.max(request.startAt, audio.currentTime);
+    gain.gain.value = 0;
+    gain.gain.setTargetAtTime(level(), start, 0.005);
+    source.connect(gain);
+    gain.connect(audio.destination);
+    source.start(start, pausedAt);
+    playing = { source, gain, start, offset: pausedAt };
+    pending = undefined;
+  }).catch(() => {
+    if (pending !== request) return;
+    failed = true;
+    pending = undefined;
+    cache = undefined;
+  });
 }
 
-/** Start the background music loop (after the boot jingle). */
-export function startMusic(delaySeconds = 0): void {
+export function configureAudio(next: AudioSettings) {
+  const changed = next.music !== settings.music;
+  if (changed || next.muted || next.music === "off") stopMusic();
+  settings = next;
+  if (effects && ctx) effects.gain.setTargetAtTime(next.muted ? 0 : 1, ctx.currentTime, 0.004);
+  if (playing && ctx) playing.gain.gain.setTargetAtTime(level(), ctx.currentTime, 0.01);
+  if (changed) {
+    cache = undefined;
+    failed = false;
+  }
+  resumeMusic();
+}
+
+export function startMusic(delaySeconds = 0) {
   musicWanted = true;
-  if (muted) return;
   resumeMusic(delaySeconds);
+}
+
+export function endMusic() {
+  musicWanted = false;
+  stopMusic();
 }

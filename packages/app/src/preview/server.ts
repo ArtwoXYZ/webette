@@ -20,6 +20,7 @@
  */
 
 import * as fs from "node:fs";
+import { audioSettings } from "../shared/audio-settings";
 import { saveCopy } from "../shared/site-copy";
 import { rememberFolder } from "../shared/recent-folders";
 import { cartridgeSlot } from "../shared/cartridge";
@@ -61,6 +62,7 @@ const apiBase = `http://127.0.0.1:${api.port}`;
 // the desktop app's saved state.
 
 let recentFolders: string[] = [];
+let audio = audioSettings();
 let locale: Locale = normalizeLocale(
   Intl.DateTimeFormat().resolvedOptions().locale
 );
@@ -81,6 +83,7 @@ const hostRequests: Record<string, (params: unknown) => unknown> = {
       ? tutorialDir
       : null,
     recentFolders,
+    audio,
     locale,
   }),
   // Only a local preview can substitute typed paths for native file dialogs.
@@ -102,6 +105,10 @@ const hostRequests: Record<string, (params: unknown) => unknown> = {
     const folder = (params as { path: string }).path;
     recentFolders = rememberFolder(recentFolders, folder);
     return recentFolders;
+  },
+  setAudio: (params) => {
+    audio = audioSettings(params);
+    return audio;
   },
   setLocale: (params) => {
     locale = normalizeLocale((params as { locale: string }).locale);

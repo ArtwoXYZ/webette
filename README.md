@@ -44,6 +44,10 @@ Escape goes back one screen. **Settings → Activity log** shows what
 changed while you worked. Filter the log to find a warning or the file
 and line to check when a template breaks.
 
+In **Settings → Music**, choose the console theme, Artwo’s lo-fi mix or
+no music. The volume slider changes the music. **Mute** turns off all
+sounds, including button clicks.
+
 ## Make something of your own
 
 Pick a starter. Each is a small working site with a first edit to try.

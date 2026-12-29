@@ -8,6 +8,10 @@ The format and the release steps are described in
 
 ### Added
 
+- Choose the four-part console theme, Artwo’s lo-fi recording or no music
+  in **Settings → Music**. Set the music volume separately from button
+  sounds. The console remembers your choices, including **Mute**.
+
 - **Host** prepares a new folder with just the files for visitors. In
   the desktop app you can also check changes, publish over SFTP and
   restore the previous version on a server set up for webette.
