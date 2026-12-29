@@ -16,6 +16,7 @@ export interface TemplateRoot {
   entry?: Entry
   templates?: { assetsBase?: string }
   logging?: { locale?: string }
+  tagSlugs?: Map<string, string>
   tagScopeByCollection?: boolean
   layoutName?: string
   buildTime?: unknown

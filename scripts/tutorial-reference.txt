@@ -26,7 +26,7 @@ _model/indexes/collections/playground.json  a5d0c51c2c16c076
 _model/indexes/root.json  10e3ad83858413b8
 _model/root-entries/entry-test.json  fe6af15fefbe6f38
 _model/root-entries/entry2.json  6495a0a3ea8ab453
-_model/site.json  7683047bdae305d2
+_model/site.json  b22572a769f58026
 assets/audio/index.html  9d3521d5410bd9a0
 assets/css/init.css  61260233a01f0c8e
 assets/css/style.css  652611c1ac8972bd

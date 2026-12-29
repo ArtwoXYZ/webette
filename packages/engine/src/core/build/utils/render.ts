@@ -149,6 +149,7 @@ export async function renderSite(options: {
       ...(collection ? { collection } : {}),
       entry,
       blocks: renderableBlocks,
+      ...(entry.isUnlisted ? { tagPagesEnabled: false } : {}),
       ...(prevEntry ? { prevEntry } : {}),
       ...(nextEntry ? { nextEntry } : {}),
     };

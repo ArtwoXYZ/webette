@@ -10,6 +10,8 @@ the river
 
 A template can read `entry.tags` and show those words as links. With tag pages enabled, readers can follow a tag across collections or inside one section. The tutorial includes working tag layouts in `_templates/layout`.
 
+Unlisted pages stay out of tag lists. Two tags with the same spelling in a URL, such as `C#` and `C++`, get distinct addresses. Use the `tagRoute` helper to link to the right one.
+
 ## Show tags in a layout
 
 ```hbs

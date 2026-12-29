@@ -77,6 +77,12 @@ The format and the release steps are described in
 
 ### Fixed
 
+- A draft home page now stays out of the public build. The exported
+  folder tree also leaves out drafts. Excluding them is normal and
+  appears in the activity log as information.
+- Unlisted pages stay out of automatic tag lists, including pages inside
+  nested unlisted sections. Tags such as C# and C++ keep distinct pages.
+
 - A handwritten navigation list now keeps its own links and labels.
   Menus leave out hidden entries even when the last child is hidden,
   and highlight the right page when several sections share a title.

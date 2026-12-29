@@ -15,12 +15,10 @@ import type { Logger } from '../../../logging/logger'
 import type { Site } from '../../model'
 import type { RenderPage } from '../../../plugins/types'
 import {
-  collectAllEntries,
-  collectAllTags,
+  collectListedEntries,
   collectCollectionTags,
   findEntriesByTags,
 } from '../../tag-filter'
-import { normalizeSlug } from '../../../utils/naming'
 import { normalizeRouteSlashes } from '../../../utils/path'
 
 const TAG_INDEX_LAYOUT = 'tag-index'
@@ -28,6 +26,7 @@ const TAG_PAGE_LAYOUT = 'tag-page'
 
 export async function renderTagPages(options: {
   site: Site
+  slugs: Map<string, string>
   tagsConfig: {
     siteIndex: boolean
     siteTag: boolean
@@ -37,12 +36,12 @@ export async function renderTagPages(options: {
   renderPage: RenderPage
   logger: Logger
 }): Promise<number> {
-  const { site, tagsConfig, renderPage, logger } = options
+  const { site, slugs, tagsConfig, renderPage, logger } = options
 
   let count = 0
 
-  const allEntries = collectAllEntries(site.collections ?? [], site.rootEntries)
-  const allTags = collectAllTags(allEntries)
+  const allEntries = collectListedEntries(site.collections ?? [], site.rootEntries)
+  const allTags = [...slugs.keys()]
 
   if (allTags.length === 0) return 0
 
@@ -62,9 +61,9 @@ export async function renderTagPages(options: {
   // /tag/{slug}/ — site-level tag pages (one per tag)
   if (tagsConfig.siteTag) {
     for (const tag of allTags) {
-      const slug = normalizeSlug(tag)
+      const slug = slugs.get(tag)
       if (!slug) continue
-      const entries = findEntriesByTags(allEntries, { tags: tag, mode: 'or' })
+      const entries = findEntriesByTags(allEntries, { tags: [tag], mode: 'or' })
       const wrote = await renderPage({
         route: `/tag/${slug}/`,
         layoutName: TAG_PAGE_LAYOUT,
@@ -83,6 +82,7 @@ export async function renderTagPages(options: {
     const collectionTags = collectCollectionTags(collection)
     if (!collectionTags.length) continue
 
+    const listed = collection.entries.filter(entry => !entry.isUnlisted)
     const routeRelative = collection.route
       ? normalizeRouteSlashes(collection.route)
       : collection.slug || collection.id
@@ -107,9 +107,9 @@ export async function renderTagPages(options: {
     // /{collection}/tag/{slug}/ — collection tag pages
     if (tagsConfig.collectionTag) {
       for (const tag of collectionTags) {
-        const slug = normalizeSlug(tag)
+        const slug = slugs.get(tag)
         if (!slug) continue
-        const entries = findEntriesByTags(collection.entries, { tags: tag, mode: 'or' })
+        const entries = findEntriesByTags(listed, { tags: [tag], mode: 'or' })
         const wrote = await renderPage({
           route: `/${routeRelative}/tag/${slug}/`,
           layoutName: TAG_PAGE_LAYOUT,

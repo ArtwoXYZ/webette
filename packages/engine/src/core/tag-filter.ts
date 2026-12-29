@@ -7,6 +7,7 @@
  */
 
 import type { Collection, Entry } from "./model";
+import { normalizeSlug } from "../utils/naming";
 
 export type TagFilterMode = "and" | "or";
 
@@ -58,9 +59,29 @@ export function collectAllTags(entries: Entry[]): string[] {
 }
 
 export function collectCollectionTags(collection: Collection): string[] {
-  return collectAllTags(collection.entries ?? []);
+  return collection.isUnlisted ? [] : collectAllTags((collection.entries ?? []).filter(entry => !entry.isUnlisted));
 }
 
 export function collectSiteTags(collections: Collection[], rootEntries?: Entry[]): string[] {
-  return collectAllTags(collectAllEntries(collections, rootEntries));
+  return collectAllTags(collectListedEntries(collections, rootEntries));
+}
+
+export function collectListedEntries(collections: Collection[], rootEntries?: Entry[]): Entry[] {
+  return collectAllEntries(collections.filter(collection => !collection.isUnlisted), rootEntries)
+    .filter(entry => !entry.isUnlisted);
+}
+
+/** The same tag must lead to the same slug in a template and in each generated index. */
+export function tagSlugs(tags: string[]): Map<string, string> {
+  const slugs = new Map<string, string>();
+  const used = new Set<string>();
+  for (const tag of tags) {
+    const base = normalizeSlug(tag);
+    let slug = base;
+    let suffix = 2;
+    while (used.has(slug)) slug = base + "-" + suffix++;
+    used.add(slug);
+    slugs.set(tag, slug);
+  }
+  return slugs;
 }

@@ -38,7 +38,7 @@ export function collectIndexFolders(
         });
       }
       if (!includeDrafts && indexEntries.length && !chosenIndex) {
-        logger?.warn("index.folder.draftCollectionSkipped", {
+        logger?.info("index.folder.draftCollectionSkipped", {
           collection: collectionKey,
           candidates: indexEntries.map((entry) => entry.rawName).join(", "),
         });
@@ -57,7 +57,7 @@ export function collectIndexFolders(
       ? site.indexes.root
       : undefined;
   if (!includeDrafts && site.indexes?.root?.isDraft) {
-    logger?.warn("index.folder.draftRootSkipped", {
+    logger?.info("index.folder.draftRootSkipped", {
       entry: site.indexes.root.rawName,
     });
   }
@@ -75,6 +75,6 @@ export function collectIndexFolders(
   return {
     ...site,
     ...(collections ? { collections } : {}),
-    ...(nextIndexes ? { indexes: nextIndexes } : {}),
+    indexes: nextIndexes,
   };
 }

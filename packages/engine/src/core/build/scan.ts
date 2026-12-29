@@ -4,6 +4,7 @@
  * Scans site structure, filters drafts, extracts index folders, logs stats.
  */
 
+import { posix } from 'node:path'
 import { scanSite } from '../scan'
 import { runOnScan } from '../../plugins/runner'
 import { countDraftEntries, filterDraftEntries, listDraftEntries } from './utils/drafts'
@@ -23,11 +24,10 @@ export async function scanAndValidate(
   const draftCount = countDraftEntries(scannedSiteRaw)
   if (draftCount > 0) {
     const logKey = includeDrafts ? 'build.drafts.included' : 'build.drafts.excluded'
-    const logFn = includeDrafts ? scoped.info.bind(scoped) : scoped.warn.bind(scoped)
-    logFn(logKey, { count: draftCount })
+    scoped.info(logKey, { count: draftCount })
     if (!includeDrafts) {
       for (const draft of listDraftEntries(scannedSiteRaw)) {
-        scoped.warn('build.draft.entrySkipped', draft)
+        scoped.info('build.draft.entrySkipped', draft)
       }
     }
   }
@@ -75,8 +75,10 @@ export async function scanAndValidate(
       }
     }
   }
+  const parents = new Set(collectionsList.map(collection => posix.dirname(collection.path)))
   for (const collection of collectionsList) {
-    if (!collection.entries.length) {
+    const index = siteWithIndexFolders.indexes?.collections?.[collection.slug || collection.id]
+    if (!collection.entries.length && !index && !parents.has(collection.path)) {
       scoped.warn('scan.collectionEmpty', {
         collection: collection.slug || collection.id,
         path: collection.path,
