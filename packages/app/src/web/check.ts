@@ -39,9 +39,9 @@ export async function checkConsole(frameless: boolean) {
       const handles = document.querySelectorAll<HTMLElement>(".window-resize-handle");
       if (handles.length !== 8) throw new Error("Missing window edges");
       for (const [width, height] of [[540, 388], [368, 568], [682, 678], [initial.width, initial.height]] as const) {
-        const previous = window.innerWidth;
         await host.setWindowFrame({ ...initial, width, height });
-        await waitFor("window resize", () => window.innerWidth !== previous);
+        await waitFor(`window resize to ${width} × ${height}`, () =>
+          Math.abs(innerWidth - width) <= 1 && Math.abs(innerHeight - height) <= 1);
         for (const control of [element("#power")!, ...handles]) {
           const box = control.getBoundingClientRect();
           const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);

@@ -5,10 +5,12 @@ import { publisher } from "./publication";
 import { saveCopy } from "../shared/site-copy";
 import { MAX_RECENT_FOLDERS, rememberFolder } from "../shared/recent-folders";
 import { cartridgeSlot } from "../shared/cartridge";
+import { fitsWorkArea, getInitialWindowFrame, getWorkArea, type WindowFrame } from "../shared/window-frame";
 import { engineBridge } from "../shared/engine-bridge";
 import type { HostRequests } from "../web/host-types";
 import {
   BrowserWindow,
+  Screen,
   Utils,
   defineElectrobunRPC,
   type ElectrobunRPCSchema,
@@ -190,13 +192,8 @@ type AppRPC = ElectrobunRPCSchema & {
 };
 
 let closeWindow = (): void => {};
-let getWindowFrame = () => ({ x: 0, y: 0, width: 1100, height: 750 });
-let setWindowFrame = (_frame: {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-}): void => {};
+let getWindowFrame: () => WindowFrame;
+let setWindowFrame: (frame: WindowFrame) => void;
 
 // What the window asked for, reported by the self-check: tells a window
 // that never started its interface from one that just did not repaint.
@@ -320,9 +317,7 @@ const rpc = defineElectrobunRPC<AppRPC>("bun", {
       },
       getWindowFrame: () => getWindowFrame(),
       setWindowFrame: (params: unknown) => {
-        setWindowFrame(
-          params as { x: number; y: number; width: number; height: number }
-        );
+        setWindowFrame(params as WindowFrame);
         return true;
       },
     },
@@ -333,9 +328,10 @@ const rpc = defineElectrobunRPC<AppRPC>("bun", {
 // title bar, a power button to close it, edges to resize it. Linux keeps
 // its window manager's frame, which the console cannot replace reliably.
 const isFrameless = process.platform === "win32" || process.platform === "darwin";
+const workArea = getWorkArea(Screen.getPrimaryDisplay());
 const win = new BrowserWindow({
   title: "Webette",
-  frame: { x: 100, y: 100, width: 1100, height: 750 },
+  frame: workArea ? getInitialWindowFrame(workArea, isFrameless) : { width: 800, height: 546 },
   url: `http://127.0.0.1:${uiServer.port}/main/index.html${isFrameless ? "?frameless=1" : ""}`,
   titleBarStyle: isFrameless ? "hidden" : "default",
   transparent: isFrameless,
@@ -376,6 +372,10 @@ async function runSelfCheck(resultFile: string): Promise<void> {
     const deadline = Date.now() + 260_000;
     while (!checkResult && Date.now() < deadline) await Bun.sleep(200);
     result.uiLoaded = uiRequested;
+    const frame = win.getFrame();
+    result.windowFrame = frame;
+    result.workArea = workArea;
+    result.fitsDisplay = !!workArea && fitsWorkArea(frame, workArea);
     result.tutorialDir = checkedTutorial;
     result.console = checkResult ?? { ok: false, error: "No response from the console" };
     result.previewOpened = previewOpened;
