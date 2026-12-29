@@ -52,7 +52,15 @@ export async function checkConsole(frameless: boolean) {
       }
       await click("#power");
     }
+    const screen = element("#screen")!;
+    await waitFor("folder cue", () => element("#open-folder.next-action"));
+    const before = screen.getBoundingClientRect();
     await click("#open-folder.next-action");
+    const behind = screen.getBoundingClientRect();
+    if (!element("#console-panel[inert]") ||
+        (["x", "y", "width", "height"] as const).some(key => Math.abs(before[key] - behind[key]) > 1)) {
+      throw new Error("Opening the menu changed the LCD position or left the console active");
+    }
     await action("folder.tutorial");
     await waitFor("mounted site", () => element("#dev.next-action"));
     await click("#settings");

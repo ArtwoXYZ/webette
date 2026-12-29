@@ -495,6 +495,7 @@ els.host.addEventListener("click", () => {
 });
 
 async function hostWork<T>(action: () => Promise<T>) {
+  hidePopup();
   clearReaction();
   state.ui = "hosting";
   render();
