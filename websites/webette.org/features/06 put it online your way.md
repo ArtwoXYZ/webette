@@ -1,13 +1,17 @@
-## Put it online your way
+## Putting it online
 
-### Any host will do
+### A copy for visitors
 
-Copy the public pages and assets from `_public` to your host. Leave `_model` and server settings on your computer. There is nothing to install on the server.
+Choose **Host**, then **Prepare a copy**. Upload the resulting folder to a static web host. Your working files stay on your computer.
 
-### Server settings included
+### Publish from the console
 
-If you manage the server, webette includes a sample `nginx.conf` and an Apache `.htaccess`. They turn off directory listings and protect local build data.
+On a server set up for webette, choose **Publish via SFTP**. Check the site name and the changes before you confirm the upload.
+
+### Go back a version
+
+Spotted a mistake? Choose **Previous version** to restore the previous copy on that server.
 
 ### Keep a draft
 
-Add `draft.webt` to a page. You can see it while testing, including in a shared preview. Build leaves it out.
+A page with `draft.webt` in its folder only appears in previews. Remove that file and build again when the page is ready.

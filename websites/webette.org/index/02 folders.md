@@ -1,17 +1,17 @@
-## Your file explorer is the editor
+## A travel journal, folder by folder
 
-Open your site folder. What you do to your folders, your website does too.
+We’ve just added the reception room to `Notes`. Try these three changes here, or [download the journal in French (ZIP)](https://tangled.org/artwo.xyz/webette/raw/dev/websites/hub.webette.org/_templates/assets/downloads/starter-carnet.zip) and try them in your own folders.
 
-### Number folders to set the order
+### Where should the journal start?
 
-`01 About` comes before `02 Notes` in the menu. The numbers stay out of sight.
+Call the folders `01 About` and `02 Notes` to put the introduction first. The menu follows that order and leaves the numbers out.
 
-### Rename a folder to rename its page
+### A tea room, as it turns out
 
-The title, the web address and the menu link follow the new name.
+Rename `02 Reception room` to `02 Tea room`. The page gets a new title and address. The menu link changes along with it.
 
-### Add `draft.webt` to hold a page back
+### The flight home can wait
 
-You still see the page while you test. It stays out of the finished site until you delete the file.
+Still working on the last page? Put an empty file called `draft.webt` in its folder. You can see the page in the preview. Remove the file when you’re ready to share it.
 
-[See all the reasons to try webette](entry: features, class: more)
+[What else can webette do?](url: /features/, class: more)

@@ -1,15 +1,15 @@
-## Trois boutons pour faire votre site
+## Les boutons de la console
 
-L’appli webette ressemble à une petite console. Choisissez le dossier de votre site, puis appuyez sur un bouton.
+Pour ouvrir le carnet, choisissez **Dossier**, puis **Insérer une cartouche** et sélectionnez le fichier ZIP. Pour faire un premier essai sans rien télécharger, choisissez **Tutoriel**.
 
-### Test
+### [Test](/assets/images/app-test-fr.jpg "La touche Test devient Stop. Choisissez « Site web » pour ouvrir le carnet dans votre navigateur.")
 
-Ouvrez l’aperçu dans votre navigateur. Il s’actualise chaque fois que vous enregistrez une modification.
+Appuyez sur **Test**, puis sur **Site web**. L’aperçu s’ouvre dans le navigateur et s’actualise chaque fois que vous enregistrez un fichier.
 
-### Générer
+### [Générer](/assets/images/app-build-fr.jpg "Cliquez sur « Ouvrir le dossier » pour voir les fichiers de votre site dans _public.")
 
-Retrouvez les pages, les styles et les images de votre site dans le dossier `_public`.
+Fermez l’aperçu avec **Stop**, puis appuyez sur **Générer**. webette rassemble les pages HTML, les images et les styles dans le dossier `_public`.
 
-### Publier
+### [Publier](/assets/images/app-host-fr.jpg "« Préparer une copie » enregistre le site sur votre ordinateur. Vous pourrez choisir un hébergeur plus tard.")
 
-Préparez un dossier à envoyer à votre hébergeur ou publiez le site par SFTP.
+Préparez une copie à envoyer à votre hébergeur. Si votre serveur est configuré pour webette, vous pouvez aussi publier directement par SFTP.

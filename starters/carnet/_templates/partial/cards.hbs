@@ -1,0 +1,11 @@
+<ul class="cards">
+  {{#each entries}}
+    <li><a href="{{route}}">
+      {{#with (firstBlockOfType blocks "image")}}{{image this alt=""}}{{/with}}
+      <span class="caption">
+        {{#if isDraft}}<small>Brouillon</small>{{else if description}}<small>{{description}}</small>{{/if}}
+        <strong>{{displayName}}</strong>
+      </span>
+    </a></li>
+  {{/each}}
+</ul>

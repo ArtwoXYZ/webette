@@ -1,3 +1,3 @@
-## Pour le plaisir de bricoler
+## Sous le capot
 
-Vous pouvez faire votre site sans écrire de code. Si vous aimez en écrire, il y a de quoi vous amuser.
+Le carnet a déjà sa mise en page. Si vous souhaitez en dessiner une autre ou ajouter une fonction à webette, voici les fichiers à ouvrir.

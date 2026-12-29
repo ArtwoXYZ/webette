@@ -1,3 +1,3 @@
-## For tinkerers
+## Under the hood
 
-You never have to open a code editor. But if you like to, webette is open all the way down.
+The journal already has a design. Here are the files to open if you want to make another one or teach webette a new trick.

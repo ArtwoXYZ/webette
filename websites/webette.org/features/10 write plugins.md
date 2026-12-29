@@ -1,13 +1,13 @@
-## Write plugins
+## Writing a plugin
 
-### A folder, a script, a README
+### Where does the code go?
 
-A plugin is a small folder in `_plugins` with a JavaScript file and a README giving its name, version, author and license. It can step in when webette reads the folder, processes the files or writes the pages.
+Make a folder in `_plugins` for your JavaScript file and a README with the plugin’s name, version, licence and author. Plugins run code on your computer, so only install ones you trust.
 
-### Change content, add pages
+### A contents list for longer stories
 
-Plugins can rework blocks and pages, add helpers to templates, like the table of contents of the tutorial site, or generate whole new pages.
+A plugin can read the headings on a page and turn them into a table of contents. The tutorial uses the plugin in `_plugins/toc`. Open that folder to see how it works.
 
-### Generate files
+### A feed for readers
 
-Use a plugin to write a feed for your blog or create a preview image for a film. webette knows which files to keep on the next build.
+Plugins can write extra files when you build. The RSS plugin does this so readers can follow the journal in a feed reader.

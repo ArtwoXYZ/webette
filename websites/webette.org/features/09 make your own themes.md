@@ -1,17 +1,17 @@
-## Make your own themes
+## Designing a theme
 
-### Templates in plain HTML
+### One header for the whole site
 
-Keep your Handlebars templates in `_templates`. A wrapper surrounds every page, a layout arranges it and partials hold the pieces that pages share.
+Templates are HTML files written with Handlebars in `_templates`. Put the title and menu in a shared partial. Edit it once and every page that uses it gets the change.
 
-### Helpers for the hard parts
+### A layout for photographs
 
-Ready-made helpers place images in the right size, write dates ("3 days ago"), list pages by tag, build menus and link to any page by name.
+Use a grid for albums and a single column for stories. The file `webette.config.ts` tells webette which layout to use for a page or collection.
 
-### A layout for any page
+### Helpers
 
-Give one page, a section's index or the 404 page a layout of its own, in `webette.config.ts`.
+Built-in template helpers can format a date, pick an image size or look up a page by name.
 
-### Share it as a folder
+### A cartridge to share
 
-A theme is just a site folder with its templates, styles and sample content. Zip it, and someone else can start from it.
+Put templates, styles and a few sample pages together in one site folder. A cartridge is a ZIP containing a starter site and its label. Open it with **Folder**, then **Insert a cartridge**.

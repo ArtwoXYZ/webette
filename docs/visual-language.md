@@ -1,0 +1,58 @@
+# The look of webette
+
+The console is an object. Leave its red keys, casing, printed legends and
+green LCD in place. When someone opens a menu, let the whole window belong
+to that task. The machine is still visible through the grain and the
+preview keeps running. See [the console artwork](console-art.md) for
+Bebette's poses.
+
+## Three stripes
+
+The stripes come from the console's progress bar. At the top of a pause
+menu they mark the change from the machine to its controls. On a site,
+put them by the name or the way back home. Once per view is usually
+enough. Keep a little space at either end for the slant.
+
+```css
+.stripes {
+  display: inline-block;
+  width: 2em;
+  height: 0.9em;
+  transform: skew(-23deg);
+  background: linear-gradient(90deg, #ff7560 0 27%, transparent 27% 36%,
+    #f4cb70 36% 63%, transparent 63% 73%, #bed6ae 73%);
+}
+```
+
+Keep the order tomato, gold, sage, from left to right. Use a dark field.
+The mark can be an empty pseudo-element. It needs no label or animation.
+Leave the artwork and the settings of sites made with webette to their
+authors.
+
+## Type and colour
+
+- Set short headings and key names in bold Drafting Mono. Use Fira Sans
+  Condensed for the console's instructions and values. Keep a comfortable
+  reading face and measure for articles and lessons. Ship fonts locally.
+- In the pause menus, warm paper (`#f5f2e8`) sits on charcoal (`#1c1d19`).
+  Keep texture behind the letters. The small grain repeats every 427 px.
+  Use the green desk, serrated edges and changes of scale on webette.org.
+  Give the Playground room for its illustrations.
+- Pair a sage selection with a dark triangular cursor. The cursor follows
+  focus. A check mark shows a saved choice even while the cursor moves.
+  Keep a visible focus outline on links. Give errors a short explanation
+  and a way back.
+- Keep the original Bebette drawings. Shrink or hide decoration before
+  shrinking the words. A long path must still identify the right folder.
+
+## Before shipping
+
+Try a portrait window, a short landscape window, a phone and a wide desk.
+Check both languages, zoom, keyboard navigation and a long folder name.
+Leave the return action in reach when a list scrolls. A paused or reduced
+motion scene must still show the folder and the page it creates. Keep the
+first example usable without sound and understandable without JavaScript.
+
+The two reference styles are the [pause menus](../packages/app/src/web/menus.css)
+and [webette.org](../websites/webette.org/_templates/assets/css/site.css).
+Each site can be built from its own folder, so keep its CSS there.

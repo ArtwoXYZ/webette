@@ -1,9 +1,9 @@
-## Chez vous par défaut
+## Montrer un essai
 
 ### Sur votre ordinateur
 
-Vous pouvez partager l’aperçu sur votre réseau pour le tester sur votre téléphone. Toute personne connectée à ce réseau peut alors le voir, brouillons compris.
+Avec **Test**, l’aperçu est accessible uniquement depuis votre ordinateur. Vous pouvez travailler hors ligne et vous n’avez pas besoin de créer de compte.
 
-### Sans compte ni suivi
+### Sur le téléphone
 
-webette fonctionne hors ligne. Vous choisissez les liens, images et extensions que vous ajoutez. Une extension exécute du code sur votre ordinateur. Choisissez des sources de confiance.
+Si vous partagez l’aperçu sur votre réseau local, utilisez l’adresse indiquée par webette. Les autres personnes sur ce réseau pourront elles aussi voir le carnet, brouillons compris.

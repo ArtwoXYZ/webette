@@ -1,17 +1,5 @@
-## Ce que je garde en main
+## Et l’IA dans tout ça ?
 
-### Chaque décision
+J’ai repris le développement avec un assistant de programmation. Il m’aide à écrire du code, à tester l’appli et à rédiger la documentation.
 
-Ce qu’est webette, ce que l’appli sait faire et son apparence relèvent de mes choix. L’assistant s’appuie dessus.
-
-### Chaque version
-
-Je dirige le travail et je vérifie le résultat. Rien ne sort sans mon accord.
-
-### Chaque dessin
-
-Bebette, ses poses et ses pixels, c’est moi qui les dessine.
-
-### Tout se voit
-
-Le code et tout son historique sont publics sur [Tangled](https://tangled.org/artwo.xyz/webette/tree/dev). Chacun peut voir comment webette évolue.
+Je décide de ce que fait webette, de son apparence et du moment où une version peut sortir. Je dessine aussi Bebette, de la casquette au bout des huit pattes.

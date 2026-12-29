@@ -1,17 +1,17 @@
-## Write the way you like
+## A night at the hotel
 
-### Text as you type it
+### Start with a few lines
 
-Write in plain `.txt` files or use Markdown for tables, checklists and links. Every Markdown heading gets its own anchor.
+Write about your arrival in `01 Arrival.txt`. For headings, links or a list of places to eat, try a Markdown file like `01 Arrival.md`.
 
-### Pictures inside your text
+### Put the photo where it belongs
 
-Drop a photo in the folder and it shows on the page. To place it in the middle of a paragraph instead, name it in your text.
+Add `02 Lobby.jpg` to put it after the text. If you’d like it in the middle of the story, write `![The lobby](block: 02 Lobby.jpg)` where you want it in the Markdown file.
 
-### Photos that load fast
+### A smaller photo for a smaller screen
 
-Choose image sizes and a format such as WebP. Small screens can load a lighter copy while big screens keep the detail.
+Keep the original photo. webette can make copies in a range of sizes and formats, including WebP. The browser picks a size that fits the reader’s screen.
 
-### Sound and video
+### The sound of the street
 
-Audio and video files go on the page as they are. Audio keeps its details, like its length.
+Put a recording or a film in the same folder. A template that supports audio or video will show a player on the page.

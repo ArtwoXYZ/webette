@@ -4,6 +4,7 @@
   if (!stage || !window.IntersectionObserver || !stage.getAnimations) return;
 
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const desk = stage.querySelector(".stage-desk");
   const button = stage.querySelector(".stage-pause");
   const label = button.querySelector(".visually-hidden");
   const scenes = [
@@ -34,9 +35,14 @@
     if (running === (timer !== undefined)) return;
 
     // Freeze the moving folder and the stars as well as the scene clock.
-    for (const animation of stage.getAnimations({ subtree: true })) {
+    for (const animation of desk.getAnimations({ subtree: true })) {
       if (running && animation.playState === "paused") animation.play();
-      if (!running && animation.playState === "running") animation.pause();
+      if (!running && animation.playState === "running") {
+        // A pending pause can jump to a different frame on WebKit's next paint.
+        const frame = animation.currentTime;
+        animation.pause();
+        if (frame !== null) animation.currentTime = frame;
+      }
     }
     if (running) {
       deadline = performance.now() + remaining;

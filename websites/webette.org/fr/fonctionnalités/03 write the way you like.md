@@ -1,17 +1,17 @@
-## Écrivez comme vous aimez
+## Raconter une étape
 
-### Du texte tout simple
+### Quelques lignes sur le hall de l’hôtel
 
-Écrivez dans un fichier `.txt`. Si vous aimez le Markdown, profitez aussi des tableaux, des listes à cocher et des liens. Chaque titre reçoit sa propre ancre.
+Écrivez votre récit dans `01 Arrivée.txt`. Si vous voulez des titres, des liens ou une liste de bonnes adresses, utilisez un fichier Markdown comme `01 Arrivée.md`.
 
-### Une image dans un paragraphe
+### La photo au bon endroit
 
-Déposez une photo dans le dossier pour la voir sur la page. Pour choisir sa place dans le texte, écrivez son nom à cet endroit.
+Placez `02 Hall.jpg` après le texte. Pour insérer la photo au milieu du récit, écrivez `![Le hall](block: 02 Hall.jpg)` à l’endroit voulu dans le fichier Markdown.
 
-### Des photos légères
+### Une image à la taille de l’écran
 
-Choisissez les tailles d’image et un format comme WebP. Les téléphones peuvent charger une petite copie et les grands écrans garder tous les détails.
+Gardez la photo originale. webette peut en faire plusieurs copies, par exemple en WebP. Le navigateur choisit celle qui convient à l’écran du visiteur.
 
-### Du son et de la vidéo
+### Le bruit de la rue
 
-Ajoutez vos fichiers audio et vidéo tels quels. webette lit aussi des informations comme la durée d’un extrait sonore.
+Ajoutez un enregistrement ou un film dans le même dossier. Un modèle qui prend en charge ce type de fichier affiche le lecteur sur la page.

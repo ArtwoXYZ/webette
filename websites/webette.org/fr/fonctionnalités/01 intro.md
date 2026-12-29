@@ -1,3 +1,3 @@
-# Pourquoi essayer webette ?
+# Que peut-on faire avec webette ?
 
-Pour commencer, il suffit de savoir ranger vos fichiers. Voici ce que vous pouvez faire avec webette, jusque dans les moindres détails si vous aimez bricoler.
+Reprenons le carnet de voyage. Comment glisser une photo entre deux paragraphes, retrouver tous les hôtels du voyage ou montrer une page à quelqu’un avant de la publier ?

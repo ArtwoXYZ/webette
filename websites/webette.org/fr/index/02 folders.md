@@ -1,17 +1,17 @@
-## Vous savez déjà vous en servir
+## Un carnet de voyage dans vos dossiers
 
-Ouvrez votre dossier comme d’habitude. Votre site suit les changements.
+Le salon de réception vient de rejoindre le hall de l’hôtel dans `Notes`. Essayez ces trois gestes ici ou [téléchargez le carnet (ZIP)](https://tangled.org/artwo.xyz/webette/raw/dev/websites/hub.webette.org/_templates/assets/downloads/starter-carnet.zip) pour les refaire sur votre ordinateur.
 
-### Numérotez les dossiers pour choisir leur ordre
+### Dans quel ordre lire le carnet ?
 
-`01 À propos` précède `02 Notes` dans le menu. Les numéros restent invisibles sur le site.
+Avec `01 À propos` et `02 Notes`, la présentation vient en premier. Inversez les numéros pour commencer par les récits. Le menu garde les noms sans les numéros.
 
-### Renommez un dossier pour renommer sa page
+### Du salon de réception au salon de thé
 
-Le titre, l’adresse de la page et le lien du menu suivent le nouveau nom.
+Renommez le dossier `02 Salon de réception` en `02 Salon de thé`. La page change de titre et d’adresse. Les liens du carnet suivent.
 
-### Ajoutez `draft.webt` pour garder un brouillon
+### Le vol de nuit attendra
 
-La page reste visible dans l’aperçu. Retirez ce fichier quand vous voudrez inclure la page dans votre site.
+Le fichier vide `draft.webt` fait de la dernière carte un brouillon. Vous pouvez la relire dans l’aperçu. Retirez ce fichier pour inclure la carte dans le site.
 
-[Découvrir toutes les fonctionnalités](url: /fr/fonctionnalites/, class: more)
+[Voir les autres fonctionnalités](url: /fr/fonctionnalites/, class: more)

@@ -1,13 +1,13 @@
-## Écrivez une extension
+## Écrire une extension
 
-### Un dossier, un script et un README
+### Où mettre le code ?
 
-Dans `_plugins`, créez un dossier avec un fichier JavaScript et un README qui présente le nom de l’extension, sa version, sa licence et son auteur. L’extension peut intervenir dès la lecture du dossier et jusqu’à la création des pages.
+Créez un dossier dans `_plugins`. Placez-y votre script JavaScript et un README avec le nom de l’extension, sa version, sa licence et son auteur. Les extensions exécutent du code sur votre ordinateur. Installez uniquement celles qui viennent de sources de confiance.
 
-### Du contenu à transformer
+### Un sommaire pour les longs récits
 
-Une extension peut modifier des blocs ou des entrées, ajouter des fonctions aux modèles ou produire de nouvelles pages. Le sommaire du tutoriel en est un exemple.
+Une extension peut lire les titres d’une page et en faire un sommaire. Le tutoriel utilise celle du dossier `_plugins/toc`. Vous pouvez y lire son code.
 
-### Des fichiers à générer
+### Un flux pour les lecteurs
 
-Créez un flux pour votre blog ou une affiche pour un film. webette sait quels fichiers conserver à la génération suivante.
+À chaque génération, une extension peut créer des fichiers en plus des pages. L’extension RSS le fait pour que vos lecteurs puissent suivre les nouvelles étapes du voyage.

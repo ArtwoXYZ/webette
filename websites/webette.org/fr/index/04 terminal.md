@@ -1,1 +1,1 @@
-Vous préférez le terminal ? Lancez `webette serve` pour tester et `webette build` pour générer le site. Dans les deux cas, Bebette, la petite araignée à casquette, vous salue.
+Vous préférez le terminal ? Dans le dossier du site, tapez `webette serve` pour lancer l’aperçu ou `webette build` pour générer les pages. Même ici, vous croiserez Bebette, notre araignée à casquette.

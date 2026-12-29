@@ -8,7 +8,9 @@ current site alone.
 
 Prefer a file manager? Extract the ZIP into a new empty folder. Open
 that folder in webette. The console uses the same files either way.
-Each starter has a README with a first edit to try.
+Each starter has a README with a first edit to try. For the travel journal
+on webette.org, download [Carnet de voyage](../websites/hub.webette.org/_templates/assets/downloads/starter-carnet.zip).
+Its [instructions](../starters/carnet/README.md) and postcards are in French.
 
 ## Distribution
 
@@ -33,7 +35,7 @@ the ZIP is the root of a single site, with no enclosing directory.
 | File | Purpose |
 | --- | --- |
 | `_starter/manifest.json` | UTF-8 metadata, up to 4 KiB |
-| `_starter/label.png` | Actual preview of the home page. Up to 1600 × 1200 pixels and 1 MiB. The hub and LCD share this file. |
+| `_starter/label.png` | Actual preview of the home page. Up to 1600 × 1200 pixels and 1 MiB. The hub and console share this file. |
 | `README.md` | Instructions for the first edit and credits |
 | `webette.config.ts` | Literal settings for the title, language, templates and assets |
 | `_templates/wrapper/wrapper.hbs` | Page wrapper |

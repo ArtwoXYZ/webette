@@ -1,0 +1,101 @@
+/* The travel journal in the little browser on webette.org. */
+:root {
+  color-scheme: dark;
+  --paper: #171615;
+  --ink: #f3efe8;
+  --muted: #c4bcb0;
+  --accent: #e9b25a;
+  font: 1.125rem/1.5 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+* { box-sizing: border-box; }
+body { margin: auto; width: min(90%, 54rem); overflow-wrap: anywhere; }
+a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 0.22em; }
+a:hover { color: var(--accent); }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.skip { position: absolute; top: -10rem; padding: 0.5rem; background: var(--paper); }
+.skip:focus { top: 0.5rem; z-index: 1; }
+
+.mast, nav, footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6em 1.2em;
+}
+.mast, footer { justify-content: space-between; padding-block: 1.5rem; }
+.mast a { text-decoration: none; }
+.mark { display: flex; align-items: center; gap: 0.7em; font-weight: bold; font-style: italic; }
+.mark::before {
+  content: "";
+  flex: none;
+  width: 1.55em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffd89a, transparent 55%),
+    linear-gradient(135deg, var(--accent), #c4573d);
+}
+nav { color: var(--muted); }
+nav [aria-current] {
+  color: var(--ink);
+  text-decoration: underline 2px var(--accent);
+  text-underline-offset: 0.35em;
+}
+footer { margin-top: 2rem; border-top: 1px solid #49433e; font-size: 0.9rem; color: var(--muted); }
+
+h1, h2 { margin: 0.5em 0 0; font-weight: normal; line-height: 1.1; text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); letter-spacing: -0.02em; }
+h2 { font-size: 1.7rem; }
+.subtitle { margin: 0.45em 0 0; color: var(--muted); font-style: italic; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.15rem;
+  padding: 0;
+  margin: 1.45rem 0 0;
+  list-style: none;
+}
+.cards a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  border-radius: 0.8rem;
+  background: #422f26;
+  color: white;
+  text-decoration: none;
+}
+.cards img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.caption {
+  position: relative;
+  display: grid;
+  gap: 0.3rem;
+  padding: 3rem 1.2rem 1.05rem;
+  background: linear-gradient(transparent, rgb(0 0 0 / 72%) 47%, rgb(0 0 0 / 90%));
+}
+.caption small { font: 0.82rem/1.3 system-ui, sans-serif; }
+.caption strong { font-size: clamp(1.2rem, 2.8vw, 1.65rem); line-height: 1.2; }
+.cards a:is(:hover, :focus-visible) strong { text-decoration: underline var(--accent); }
+
+.page { margin: 1.5rem auto; max-width: 35rem; font-size: 1.12rem; }
+.page :is(img, video) { max-width: 100%; height: auto; }
+.page audio { max-width: 100%; }
+figure { margin: 1.5rem 0; }
+figure img { display: block; width: 100%; border-radius: 0.45rem; }
+figcaption { margin-top: 0.4em; font-size: 0.85rem; color: var(--muted); font-style: italic; }
+article p { margin: 1em 0; }
+article li + li { margin-top: 0.6em; }
+article h2 { margin-top: 1.5em; }
+article pre { overflow: auto; }
+.text { white-space: pre-wrap; }
+.next { display: block; width: fit-content; margin: 2em 0 0 auto; }
+
+@media (max-width: 36rem) {
+  .mast { padding-bottom: 0.65rem; }
+  .cards { gap: 1rem; }
+  .page { font-size: 1rem; }
+}

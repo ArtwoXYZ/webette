@@ -1,3 +1,3 @@
 # Your folders already know what your website wants to be.
 
-webette turns a folder on your computer into a website. Drop a photo into a folder, edit a text file and watch the page change. All you need is a file explorer and a text editor.
+webette makes a website from your files. In this travel journal, each place gets a folder. Put in a photo and a few lines of text and you have a page.

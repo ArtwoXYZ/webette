@@ -1,9 +1,9 @@
-## Private by default
+## Showing a work in progress
 
-### It happens on your computer
+### On your computer
 
-Your preview is local. You can share it with devices on your network to check it on a phone. Anyone on that network can then see it, including drafts.
+Press **Test** to start a preview on your own machine. You can work offline, without setting up an account.
 
-### No account or tracking
+### On your phone
 
-webette works offline. You decide which links, images and plugins to add. A plugin runs code on your computer, so only use ones you trust.
+If you share the preview on your local network, open the address webette gives you. Anyone else on the network can see the journal too, including drafts.

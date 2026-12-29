@@ -20,7 +20,7 @@ Unlisted pages stay out of tag lists. Two tags with the same spelling in a URL, 
 {{/each}}
 ```
 
-The five starter sites turn off tag page generation. Add the tag layouts and choose your settings before linking to those pages. Plain labels work without tag pages.
+The starter sites turn off tag page generation. Add the tag layouts and choose your settings before linking to those pages. Plain labels work without tag pages.
 
 ## Keep the date of an old post
 

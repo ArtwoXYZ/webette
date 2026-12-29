@@ -1,13 +1,13 @@
-## Use the data
+## Using the journal elsewhere
 
-### Your whole site as data
+### In another program
 
-Inspect your sections, pages, files and their dates as JSON in `_public/_model`. Use that local data to make a search index or a feed.
+After a build, `_public/_model` contains a description of the site in JSON. You can use it to build a search index. Keep these files off the public site.
 
-### A local API
+### In your own interface
 
-`webette api` starts a small API on your computer to build, test and follow the logs from another program. The desktop app is built on it.
+Run `webette api` to start the local API that powers the console. Ask it to build a site, start a preview or stop one.
 
-### Readable logs
+### In a script
 
-Read messages in English or French. A script can follow the same events in `.webette/logs.jsonl`, one record per line.
+Read the activity log in English or French in the console. A script can follow the same events in `.webette/logs.jsonl`, one per line.

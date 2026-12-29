@@ -1,5 +1,5 @@
-## Your site stays yours
+## The whole journal fits in one folder
 
-Look inside the site folder. **Notes** is a collection. **Hotel lobby** is an entry, the page you saw above. Its photo is one block and the story underneath is another. A template in `_templates` decides where they go.
+**Notes** is a *collection*. Each place in it is an *entry*. Open **Hotel lobby** and you’ll find the two *blocks* on that page, a photograph and a story.
 
-Copy the folder, back it up, open it again in ten years. Your pages are plain HTML that any web host can serve.
+A *template* in `_templates` puts the blocks on the page in file order. Copy the site folder and you take the design with you, along with all the original photos and text.

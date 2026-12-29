@@ -3,56 +3,72 @@
   ### headings: the folder on one side, the site on the other. Same
   windows as the hero, smaller; the icons come from partial/symbols.hbs.
 --}}
-<figure class="how how--order" aria-hidden="true">
-  <div class="mini">
+<figure class="how how--order">
+  <div class="mini" aria-hidden="true">
     <p class="mini-bar"><span class="win-dots"><i></i><i></i><i></i></span>{{say "my-site" "mon-site"}}</p>
     <div class="mini-body">
-      <p class="mini-row"><svg><use href="#icon-folder" /></svg>01 {{say "About" "À propos"}}</p>
-      <p class="mini-row"><svg><use href="#icon-folder" /></svg>02 Notes</p>
+      <p class="mini-row"><svg><use href="#icon-folder" /></svg>01 <span>{{say "About" "À propos"}}</span></p>
+      <p class="mini-row"><svg><use href="#icon-folder" /></svg>02 <span>Notes</span></p>
     </div>
   </div>
   {{> how-arrow}}
-  <div class="mini mini--site">
+  <div class="mini mini--site" aria-live="polite" aria-atomic="true">
     <p class="mini-bar"><span class="win-address"><svg><use href="#icon-lock" /></svg>{{say "my-site" "mon-site"}}.example</span></p>
     <div class="mini-body">
       <p class="mini-nav"><span class="site-avatar"></span><strong>{{say "My site" "Mon site"}}</strong><span>{{say "About" "À propos"}}</span><span>Notes</span></p>
     </div>
   </div>
+  <figcaption hidden>
+    <button type="button" data-alt="{{say 'Put About first' 'Commencer par À propos'}}">{{say "Put Notes first" "Commencer par Notes"}}</button>
+  </figcaption>
 </figure>
 
-<figure class="how how--rename" aria-hidden="true">
+<figure class="how how--rename">
   <div class="mini">
     <p class="mini-bar"><span class="win-dots"><i></i><i></i><i></i></span>Notes</p>
     <div class="mini-body">
-      <p class="mini-row mini-row--big"><svg><use href="#icon-folder" /></svg><span class="mini-edit">02 {{say "Tea room" "Salon de thé"}}</span></p>
+      <div class="mini-row mini-row--big">
+        <svg aria-hidden="true"><use href="#icon-folder" /></svg>
+        <span class="mini-edit">02 {{say "Tea room" "Salon de thé"}}</span>
+        <label class="mini-field" hidden>02
+          <input id="place" type="text" aria-label="{{say 'Place name' 'Nom du lieu'}}" value="{{say 'Tea room' 'Salon de thé'}}"
+            maxlength="36" autocomplete="off" spellcheck="false" />
+        </label>
+      </div>
     </div>
   </div>
   {{> how-arrow}}
-  <div class="mini mini--site">
-    <p class="mini-bar"><span class="win-address"><svg><use href="#icon-lock" /></svg><span><span class="example-host">{{say "my-site" "mon-site"}}.example</span>/notes/{{say "tea-room" "salon-de-the"}}</span></span></p>
+  <div class="mini mini--site" aria-live="polite" aria-atomic="true">
+    <p class="mini-bar"><span class="win-address"><svg><use href="#icon-lock" /></svg><span><span class="example-host">{{say "my-site" "mon-site"}}.example</span>/notes/<span class="place-slug">{{say "tea-room" "salon-de-the"}}</span>/</span></span></p>
     <div class="mini-body">
       <p class="mini-title">{{say "Tea room" "Salon de thé"}}</p>
     </div>
   </div>
+  <figcaption hidden>
+    <label for="place">{{say "Try another name" "Essayez un autre nom"}}</label>
+  </figcaption>
 </figure>
 
-<figure class="how how--draft" aria-hidden="true">
-  <div class="mini">
+<figure class="how how--draft">
+  <div class="mini" aria-hidden="true">
     <p class="mini-bar"><span class="win-dots"><i></i><i></i><i></i></span>03 {{say "Night flight" "Vol de nuit"}}</p>
     <div class="mini-body">
-      <p class="mini-row"><svg><use href="#icon-text" /></svg>{{say "text.md" "texte.md"}}</p>
-      <p class="mini-row"><svg><use href="#icon-photo" /></svg>photo.jpg</p>
+      <p class="mini-row"><svg><use href="#icon-photo" /></svg>01 {{say "Planes" "Avions"}}.webp</p>
+      <p class="mini-row"><svg><use href="#icon-text" /></svg>{{say "02 Letter.md" "02 Carte.md"}}</p>
       <p class="mini-row mini-row--mark"><svg><use href="#icon-webt" /></svg>draft.webt</p>
     </div>
   </div>
   {{> how-arrow}}
-  <div class="mini mini--site">
+  <div class="mini mini--site" aria-live="polite" aria-atomic="true">
     <p class="mini-bar"><span class="win-address"><svg><use href="#icon-lock" /></svg><span><span class="example-host">{{say "my-site" "mon-site"}}.example</span>/notes</span></span></p>
     <div class="mini-body">
       <div class="mini-card">
         <img src="{{asset 'images/photo-airport.webp'}}" alt="" />
-        <span class="mini-card-text"><strong>{{say "Night flight" "Vol de nuit"}}</strong><em>{{say "Draft" "Brouillon"}}</em></span>
+        <span class="mini-card-text"><strong>{{say "Night flight" "Vol de nuit"}}</strong><em data-alt="{{say 'Ready' 'À publier'}}">{{say "Draft" "Brouillon"}}</em></span>
       </div>
     </div>
   </div>
+  <figcaption hidden>
+    <button type="button" data-alt="{{say 'Add draft.webt' 'Ajouter draft.webt'}}">{{say "Remove draft.webt" "Retirer draft.webt"}}</button>
+  </figcaption>
 </figure>

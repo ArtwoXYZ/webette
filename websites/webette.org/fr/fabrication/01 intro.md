@@ -1,3 +1,3 @@
 # Comment je fabrique webette
 
-webette est un projet personnel d’Artwo. Voici comment il prend forme et qui décide de quoi.
+Je m’appelle Artwo. Je développe webette et je dessine Bebette, la petite araignée à casquette qui vit dans la console.

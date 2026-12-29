@@ -1,0 +1,17 @@
+<main id="main">
+  {{#if collection}}
+    <h1>{{displayName collection}}</h1>
+    {{#if collection.description}}<p class="subtitle">{{collection.description}}</p>{{/if}}
+    {{> blocks}}
+    {{> cards entries=entries}}
+  {{else}}
+    {{> blocks}}
+    {{#each collections}}
+      {{#if @first}}<h1>{{displayName}}</h1>{{else}}<h2>{{displayName}}</h2>{{/if}}
+      {{#if description}}<p class="subtitle">{{description}}</p>{{/if}}
+      {{> cards entries=entries}}
+    {{else}}
+      <h1>{{site.title}}</h1>
+    {{/each}}
+  {{/if}}
+</main>
