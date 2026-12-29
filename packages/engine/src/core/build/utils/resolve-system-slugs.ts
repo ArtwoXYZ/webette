@@ -29,28 +29,44 @@ export function resolveSystemSlugCollisions(
   const builtIn = new Set(tagsEnabled ? SYSTEM_SLUGS : [])
   if (!builtIn.size && !extraReserved.length) return site
   const reserved = new Set([...builtIn, ...extraReserved])
-  const taken = new Set([
-    ...reserved,
-    ...(site.collections ?? []).map(collection => collection.slug || collection.id),
-    ...(site.rootEntries ?? []).map(entry => entry.slug || entry.id),
-  ])
+  const taken = new Set((site.collections ?? []).map(collection => collection.slug))
+  const namesByParent = new Map<string, Set<string>>()
+  const siblings = (path: string) => {
+    const names = namesByParent.get(path) ?? new Set<string>()
+    namesByParent.set(path, names)
+    return names
+  }
+  const parentOf = (path: string) => path.split("/").slice(0, -1).join("/")
+  for (const name of reserved) siblings("").add(name)
+  for (const entry of site.rootEntries ?? []) siblings("").add(entry.slug)
+  for (const collection of site.collections ?? []) {
+    siblings(parentOf(collection.path)).add(collection.routeSlug ?? collection.slug)
+    const names = siblings(collection.path)
+    for (const entry of collection.entries) names.add(entry.slug)
+  }
   let changed = false
   const indexes = site.indexes?.collections ? { ...site.indexes.collections } : undefined
   const collections = site.collections?.map(collection => {
     const original = collection.slug || collection.id
+    const parent = parentOf(collection.path)
+    const reservedHere = parent ? builtIn : reserved
     let slug = original
-    const segments = collection.path.includes("/") ? builtIn : reserved
-    if (segments.has(original)) {
-      slug = findUniqueSlug(original, taken)
+    let segment = collection.routeSlug ?? original
+    if (reservedHere.has(segment)) {
+      const names = siblings(parent)
+      const next = findUniqueSlug(segment, names)
+      names.add(next)
+      slug = taken.has(next) ? findUniqueSlug(next, taken) : next
       taken.add(slug)
-      logger.warn('build.tags.slugRenamed', { kind: 'collection', oldSlug: original, newSlug: slug })
+      logger.warn('build.tags.slugRenamed', { oldSlug: segment, newSlug: next })
+      segment = next
       if (indexes?.[original]) {
         indexes[slug] = indexes[original]
         delete indexes[original]
       }
       changed = true
     }
-    const names = new Set(collection.entries.map(entry => entry.slug || entry.id))
+    const names = siblings(collection.path)
     const entries = collection.entries.map(entry => {
       const oldSlug = entry.slug || entry.id
       if (!builtIn.has(oldSlug)) return entry
@@ -60,15 +76,15 @@ export function resolveSystemSlugCollisions(
       logger.warn('build.tags.slugRenamedInCollection', { oldSlug, newSlug, collection: slug })
       return { ...entry, slug: newSlug }
     })
-    return { ...collection, slug, entries }
+    return { ...collection, slug, routeSlug: segment === slug ? undefined : segment, entries }
   })
 
   const rootEntries = site.rootEntries?.map(entry => {
     const oldSlug = entry.slug || entry.id
     if (!reserved.has(oldSlug)) return entry
-    const newSlug = findUniqueSlug(oldSlug, taken)
-    taken.add(newSlug)
-    logger.warn('build.tags.slugRenamed', { kind: 'entry', oldSlug, newSlug })
+    const newSlug = findUniqueSlug(oldSlug, siblings(""))
+    siblings("").add(newSlug)
+    logger.warn('build.tags.slugRenamed', { oldSlug, newSlug })
     changed = true
     return { ...entry, slug: newSlug }
   })

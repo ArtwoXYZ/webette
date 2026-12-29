@@ -43,6 +43,12 @@ choice would otherwise be re-debated; remove one when it stops being true.
 
 ## Engine internals
 
+- **A public address belongs to its branch.** The model and the template
+  configuration keep a unique slug for each collection. The router uses
+  sibling names for the URL, with literal numbered names reserved before
+  it picks suffixes. History follows the route so two albums named Photos
+  cannot inherit each other's dates when one moves. A build stops before
+  overwriting a page in the staging folder.
 - **Asset writes go through a single-flight cache** (`utils/single-flight.ts`),
   cleared on every `resolveBlocks` pass. Reason: block resolution is parallel
   and cross-entry references re-resolve their target, which caused concurrent

@@ -18,7 +18,9 @@ For blocks, the file extension tells webette how to read the file. The title lea
 
 webette removes combining accents, lowercases the name and replaces runs of characters outside `a–z` and `0–9` with a dash. It drops dashes at the edges. If nothing remains it uses `untitled`. You can give a folder a short Latin name on disk and keep the original spelling or script in `name.webt`.
 
-Names such as `Café` and `Cafe` can lead to the same slug. webette adds a number to repeated slugs among siblings of the same kind. Prefer distinct names for permanent links. Check the [model](/reference/model-and-history/) after a move or rename.
+Names such as `Café` and `Cafe` can lead to the same address. webette adds a number within the same folder. If `Cafe-2` is also present, the second café gets `cafe-3`. A section keeps its address when a page beside it has the same name. Two explicit routes pointing to the same page stop the build.
+
+`Work/Photos` and `Personal/Photos` both end in `/photos/`. Use the full path to refer to the right album, for example `[A day off](collection: Personal/Photos, entry: Sunday)`. In templates, use `route` for links. The collection `slug` is unique across the site. Check the [model](/reference/model-and-history/) after a move or rename.
 
 ## Special folders
 

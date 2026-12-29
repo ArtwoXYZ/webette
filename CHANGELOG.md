@@ -125,6 +125,14 @@ The format and the release steps are described in
 
 ### Fixed
 
+- A page and a collection with the same name now get separate addresses.
+  An existing `cafe-2` keeps its name when `Cafe` and `Café` sit beside it.
+  Collections in different branches can use the same local address.
+  Use the full path to link to a particular album. Check any links that
+  relied on a suffix added by another branch.
+- If two custom routes would replace the same page, webette reports the
+  address and keeps the previous build.
+
 - A numbered page can now appear between collections in an automatic
   menu. Rename `01 About` and `02 Notes` to swap their positions, even
   if one is a single page and the other holds a set of pages.

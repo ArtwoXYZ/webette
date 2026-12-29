@@ -26,6 +26,10 @@ test("the console journal describes actions on the console", () => {
     expect(port).toContain("4174");
     expect(port).toContain(locale === "fr" ? "Aperçu" : "Preview");
     expect(port).not.toContain("--port");
+    const route = explain({ kind: "duplicateRoute", route: "/photos/", source: "02 Album" });
+    expect(route.title).toContain("/photos/");
+    expect(route.hint).toContain("02 Album");
+    expect(route.hint).toContain("webette.config.ts");
     const missing = explain({ kind: "missingTemplates", path: "_templates" });
     expect(missing.title).toContain("_templates");
     expect(missing.hint).toContain(locale === "fr" ? "Tutoriel" : "Tutorial");

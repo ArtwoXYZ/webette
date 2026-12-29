@@ -25,23 +25,52 @@ export function buildConfigIndex(site: Site): Map<string, CollectionConfig> {
   return map;
 }
 
+// Keep a literal "Cafe-2" available when both "Café" and "Cafe" occur.
+// A counter per base alone can give two different items the same result.
+function namePicker(bases: string[], occupied: Iterable<string> = [], separator = "-") {
+  const preferred = new Set(bases);
+  const taken = new Set(occupied);
+  const next = new Map<string, number>();
+  return (base: string) => {
+    let candidate = base;
+    let suffix = next.get(base) ?? 2;
+    if (taken.has(candidate)) {
+      do {
+        candidate = base + separator + suffix++;
+      } while (taken.has(candidate) || preferred.has(candidate));
+      next.set(base, suffix);
+    }
+    taken.add(candidate);
+    return candidate;
+  };
+}
+
+function idPicker(prefix: string) {
+  const pick = namePicker([], [], "_");
+  return (slug: string) => pick(prefix + normalizeSlugWords(slug).replace(/-/g, "_"));
+}
+
+function blockName(block: RawBlock) {
+  return normalizeName(block.ext ? path.parse(block.rawName).name : block.rawName);
+}
+
+function collectSlugs(blocks: RawBlock[], result: string[] = []) {
+  for (const block of blocks) {
+    result.push(normalizeSlug(blockName(block)));
+    if (block.subBlocks) collectSlugs(block.subBlocks, result);
+  }
+  return result;
+}
+
 export function enrichBlocks(rawBlocks: RawBlock[]): Block[] {
-  const blockSlugCounts = new Map<string, number>();
+  const pickSlug = namePicker(collectSlugs(rawBlocks));
+  const pickId = idPicker("blk__");
 
   const walk = (blocks: RawBlock[]): Block[] =>
     blocks.map((blk) => {
-      const baseName = blk.ext ? path.parse(blk.rawName).name : blk.rawName;
-      const name = normalizeName(baseName);
-      const baseSlug = normalizeSlug(name);
-      const count = blockSlugCounts.get(baseSlug) ?? 0;
-      const slug = count === 0 ? baseSlug : `${baseSlug}-${count + 1}`;
-      blockSlugCounts.set(baseSlug, count + 1);
-
-      const idBase = `blk__${normalizeSlugWords(slug).replace(/-/g, "_")}`;
-      const idCount = blockSlugCounts.get(idBase) ?? 0;
-      const id = idCount === 0 ? idBase : `${idBase}_${idCount + 1}`;
-      blockSlugCounts.set(idBase, idCount + 1);
-
+      const name = blockName(blk);
+      const slug = pickSlug(normalizeSlug(name));
+      const id = pickId(slug);
       const subBlocks = blk.subBlocks ? walk(blk.subBlocks) : undefined;
 
       return {
@@ -60,21 +89,13 @@ export function enrichBlocks(rawBlocks: RawBlock[]): Block[] {
   return walk(rawBlocks);
 }
 
-export function enrichEntries(rawEntries: RawEntry[]): Entry[] {
-  const entrySlugCounts = new Map<string, number>();
-
+export function enrichEntries(rawEntries: RawEntry[], childRoutes?: Set<string>): Entry[] {
+  const pickSlug = namePicker(rawEntries.map(entry => normalizeSlug(normalizeName(entry.rawName))), childRoutes);
+  const pickId = idPicker("ent__");
   return rawEntries.map((raw) => {
     const name = normalizeName(raw.rawName);
-    const baseSlug = normalizeSlug(name);
-    const count = entrySlugCounts.get(baseSlug) ?? 0;
-    const slug = count === 0 ? baseSlug : `${baseSlug}-${count + 1}`;
-    entrySlugCounts.set(baseSlug, count + 1);
-
-    const idBase = `ent__${normalizeSlugWords(slug).replace(/-/g, "_")}`;
-    const idCount = entrySlugCounts.get(idBase) ?? 0;
-    const id = idCount === 0 ? idBase : `${idBase}_${idCount + 1}`;
-    entrySlugCounts.set(idBase, idCount + 1);
-
+    const slug = pickSlug(normalizeSlug(name));
+    const id = pickId(slug);
     const blocks = enrichBlocks(raw.blocks);
 
     return {
@@ -93,14 +114,13 @@ export function enrichEntries(rawEntries: RawEntry[]): Entry[] {
   });
 }
 
-export function enrichCollections(
+export function enrichFolders(
   rawCollections: RawCollection[],
+  rawRootEntries: RawEntry[],
   configIndex: Map<string, CollectionConfig>
-): Collection[] {
-  const collectionSlugCounts = new Map<string, number>();
-  const collectionIdCounts = new Map<string, number>();
-
-  return rawCollections.map((raw) => {
+): { collections: Collection[]; rootEntries: Entry[] } {
+  const siblings = new Map<string, string[]>();
+  const folders = rawCollections.map(raw => {
     const matchConfig =
       configIndex.get(raw.path) ?? configIndex.get(normalizePosixPath(raw.rawName));
 
@@ -115,16 +135,32 @@ export function enrichCollections(
         ? normalizeSlug(matchConfig.slug)
         : undefined;
     const baseSlug = configuredSlug ?? normalizeSlug(name);
-    const slugCount = collectionSlugCounts.get(baseSlug) ?? 0;
-    const slug = slugCount === 0 ? baseSlug : `${baseSlug}-${slugCount + 1}`;
-    collectionSlugCounts.set(baseSlug, slugCount + 1);
+    const parent = raw.path.split("/").slice(0, -1).join("/");
+    const names = siblings.get(parent) ?? [];
+    names.push(baseSlug);
+    siblings.set(parent, names);
+    return { raw, parent, name, baseSlug, route: matchConfig?.route };
+  });
 
-    const idBase = `col__${normalizeSlugWords(slug).replace(/-/g, "_")}`;
-    const idCount = collectionIdCounts.get(idBase) ?? 0;
-    const id = idCount === 0 ? idBase : `${idBase}_${idCount + 1}`;
-    collectionIdCounts.set(idBase, idCount + 1);
+  // Collection keys are global (indexes, templates, history). An address
+  // only competes with the other folders under its own parent.
+  const key = namePicker(folders.map(folder => folder.baseSlug));
+  const pickId = idPicker("col__");
+  const segments = new Map([...siblings].map(([parent, names]) => [parent, namePicker(names)]));
+  const childRoutes = new Map<string, Set<string>>();
+  const named = folders.map(({ raw, name, baseSlug, parent, route }) => {
+    const slug = key(baseSlug);
+    const routeSlug = segments.get(parent)!(baseSlug);
+    const taken = childRoutes.get(parent) ?? new Set<string>();
+    const override = typeof route === "string" ? route.trim().replace(/^\/+|\/+$/g, "") : "";
+    taken.add(override || routeSlug);
+    childRoutes.set(parent, taken);
+    return { raw, name, slug, routeSlug };
+  });
 
-    const entries = enrichEntries(raw.entries);
+  const collections = named.map(({ raw, name, slug, routeSlug }) => {
+    const id = pickId(slug);
+    const entries = enrichEntries(raw.entries, childRoutes.get(raw.path));
     const isUnlisted = !!raw.isUnlisted;
     const entriesWithUnlisted = isUnlisted
       ? entries.map((entry) => ({ ...entry, isUnlisted: true }))
@@ -136,6 +172,7 @@ export function enrichCollections(
       rawName: raw.rawName,
       name,
       slug,
+      ...(slug !== routeSlug ? { routeSlug } : {}),
       path: raw.path,
       entries: entriesWithUnlisted,
       ...(assets ? { assets } : {}),
@@ -144,4 +181,5 @@ export function enrichCollections(
       ...(isUnlisted ? { isUnlisted: true } : {}),
     };
   });
+  return { collections, rootEntries: enrichEntries(rawRootEntries, childRoutes.get("")) };
 }

@@ -66,7 +66,8 @@ A collection’s behavior (sorting, templates, etc.) is defined in the **site co
 Each collection also carries:
 
 - an ID derived from its slug (short, prefixed `col__`, suffixed on collision);
-- a slug (dash-separated, deduplicated; can be overridden by site config);
+- a slug (a unique key across all collections, used for history files and template settings);
+- a route (the public address, unique among siblings). Two branches may each have a `photos` folder. When a collection’s local segment differs from its global slug, `routeSlug` holds that segment. Link with `route`, which includes any configured address;
 - a POSIX `path` relative to the site root.
 
 ---
