@@ -1,6 +1,6 @@
 /** A short, local view of the engine journal. Technical detail stays inside this menu. */
 import { t as engineMessage } from "webette/messages";
-import { getLocale, t } from "./i18n";
+import { buildTime, getLocale, t } from "./i18n";
 
 export type Reaction = "first" | "new" | "removed" | "failure" | "warning" | "large";
 
@@ -24,13 +24,34 @@ export function reactionFor(entry: Entry, warnings = false): Reaction | null {
   return null;
 }
 
-function describe(entry: Entry) {
+export function describe(entry: Entry) {
   if (!entry.messageKey) return String(entry.raw ?? "");
   const params = entry.params ?? {};
+  if (entry.level === "error" && typeof params.template === "string") {
+    return typeof params.line === "number"
+      ? t("logs.templateLine", { file: params.template, line: params.line })
+      : t("logs.template", { file: params.template });
+  }
   if (entry.messageKey === "build.success") return t("logs.pages", { count: Number(params.pages) });
   if (entry.messageKey === "build.exportModel.success") return t("logs.model");
   if (entry.messageKey === "build.sitemap") return t("logs.sitemap");
   if (entry.messageKey === "serve.rebuildSuccess") return t("logs.refreshed");
+  if (entry.messageKey === "serve.listening") return t("logs.preview", { url: String(params.url) });
+  if (entry.messageKey === "serve.stopHint") return t("logs.stop");
+  if (entry.messageKey === "serve.stopped") return t("logs.stopped");
+  if (entry.messageKey === "serve.initialBuild" || entry.messageKey === "build.started") {
+    return t("logs.preparing", { folder: String(params.rootDir).split(/[\\/]/).filter(Boolean).at(-1) ?? "" });
+  }
+  if (entry.messageKey === "serve.rebuildError") return t("logs.rebuild", { error: String(params.error) });
+  if (entry.messageKey === "build.done") {
+    const time = typeof params.durationMs === "number" ? buildTime(params.durationMs) : String(params.duration);
+    return t("logs.done", { time });
+  }
+  if (entry.messageKey === "scan.summary") return t("logs.scanned", {
+    collections: Number(params.collections), entries: Number(params.entries), blocks: Number(params.blocks),
+  });
+  if (entry.messageKey === "scan.blockIgnored") return t("logs.ignored", { name: String(params.block) });
+  if (entry.messageKey === "build.draft.entrySkipped") return t("logs.draft", { name: String(params.path) });
   const message = engineMessage(getLocale(), entry.messageKey, params);
   return message === entry.messageKey && entry.params
     ? message + " " + Object.values(entry.params).map(String).join(" · ")
@@ -44,20 +65,47 @@ export function journal(onReaction: (reaction: Reaction) => void) {
   let online = false;
   let list: HTMLElement | null = null;
   let status: HTMLElement | null = null;
+  let filter: HTMLButtonElement | null = null;
+  let alertsOnly = false;
+
+  function alert(entry: Entry) {
+    return entry.level === "warn" || entry.level === "error";
+  }
 
   function line(entry: Entry) {
     const row = document.createElement("li");
-    const level = entry.level === "warn" ? "!" : entry.level === "error" ? "×" : "·";
     row.className = "log-" + entry.level;
-    const time = entry.timestamp ? new Date(entry.timestamp).toLocaleTimeString(getLocale(), { hour12: false }) : "";
-    row.textContent = `${level} ${time} ${describe(entry)}`;
+    const time = document.createElement("time");
+    if (entry.timestamp) {
+      time.dateTime = entry.timestamp;
+      time.textContent = new Date(entry.timestamp).toLocaleTimeString(getLocale(), { hour12: false });
+    }
+    const label = document.createElement("span");
+    if (alert(entry)) {
+      const prefix = document.createElement("strong");
+      prefix.textContent = t(entry.level === "error" ? "logs.error" : "logs.warning") + " · ";
+      label.append(prefix);
+    }
+    label.append(describe(entry));
+    if (entry.params?.template && typeof entry.params.error === "string") {
+      const details = document.createElement("details");
+      const summary = document.createElement("summary");
+      summary.textContent = t("logs.details");
+      details.append(summary, entry.params.error);
+      label.append(details);
+    }
+    row.append(time, label);
     return row;
   }
 
   function refresh() {
-    if (!list?.isConnected || !status) return;
-    status.textContent = !online ? t("logs.retry") : !entries.length ? t("logs.empty") : "";
+    if (!list?.isConnected || !status || !filter) return;
+    const alerts = entries.filter(alert).length;
+    status.textContent = !online ? t("logs.retry") : !entries.length ? t("logs.empty")
+      : alertsOnly && !alerts ? t("logs.none") : "";
     status.hidden = !status.textContent;
+    filter.hidden = !alertsOnly && !alerts;
+    filter.textContent = alertsOnly ? t("logs.all") : t("logs.filter", { count: alerts });
   }
 
   function clear() {
@@ -75,11 +123,11 @@ export function journal(onReaction: (reaction: Reaction) => void) {
     if (reaction || entry.messageKey === "build.success") warnings = false;
 
     entries.push(entry);
-    if (entries.length > 200) entries.shift();
+    const dropped = entries.length > 200 ? entries.shift() : undefined;
     if (!list?.isConnected) return;
     const following = list.scrollHeight - list.scrollTop - list.clientHeight < 12;
-    list.append(line(entry));
-    if (list.childElementCount > entries.length) list.firstElementChild?.remove();
+    if (!alertsOnly || alert(entry)) list.append(line(entry));
+    if (dropped && (!alertsOnly || alert(dropped))) list.firstElementChild?.remove();
     refresh();
     if (following) list.scrollTop = list.scrollHeight;
   }
@@ -101,11 +149,21 @@ export function journal(onReaction: (reaction: Reaction) => void) {
     status = document.createElement("p");
     status.setAttribute("role", "status");
     list = document.createElement("ol");
-    list.setAttribute("role", "log");
+    list.setAttribute("aria-live", "polite");
     list.setAttribute("aria-label", t("settings.logs"));
     list.tabIndex = 0;
     list.append(...entries.map(line));
-    content.append(status, list);
+    alertsOnly = false;
+    filter = document.createElement("button");
+    filter.type = "button";
+    filter.hidden = true;
+    filter.addEventListener("click", () => {
+      alertsOnly = !alertsOnly;
+      list!.replaceChildren(...entries.filter(entry => !alertsOnly || alert(entry)).map(line));
+      list!.scrollTop = list!.scrollHeight;
+      refresh();
+    });
+    content.append(status, list, filter);
     requestAnimationFrame(() => {
       refresh();
       if (list) list.scrollTop = list.scrollHeight;

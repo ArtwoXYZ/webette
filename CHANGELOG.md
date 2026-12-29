@@ -57,6 +57,12 @@ The format and the release steps are described in
 
 ### Improved
 
+- Open menus over the whole console. Move with the arrow keys, press
+  Enter to choose and Escape to go back. Recent folders show their
+  full paths. Filter the activity log to see warnings and errors.
+  When a template breaks, the log points to the file and, when
+  available, the line to check.
+
 - `bun run package:sites` prepares separate archives for webette.org,
   the hub and the manual. Local models and server settings stay out.
 

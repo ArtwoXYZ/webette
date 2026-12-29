@@ -68,6 +68,7 @@ export default {
       "./src/web/init.css": "views/main/init.css",
       "./src/web/style.css": "views/main/style.css",
       "./src/web/app.css": "views/main/app.css",
+      "./src/web/menus.css": "views/main/menus.css",
       "./src/web/fonts": "views/main/fonts",
       "./src/web/assets": "views/main/assets",
       ...(process.env.WEBETTE_PACKAGE_TUTORIAL === "1" ? { "build/tutorial": "tutorial" } : {}),

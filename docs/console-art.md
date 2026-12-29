@@ -21,11 +21,24 @@ The poses share the lower third of the LCD. The current cue lasts 2.6
 seconds without waiting for input. A still frame must explain each reaction
 when motion is reduced. The two-beat blink follows the 134 BPM loop.
 
+## Pause menus
+
+The casing and LCD stay visible behind a dark, lightly grained surface.
+The three slashes in the heading pick up the progress bar. Use the wand
+for folders, the book for settings and the pen for completed work. The
+art disappears first when the window is too small to keep the controls
+legible. The title and return action stay in view while the list scrolls.
+
+The cursor follows the pointer or the arrow keys. Escape returns to the
+parent page and restores the selection. On the first page it returns
+focus to the console. Reduced motion keeps the cursor and the selected
+row still.
+
 ## Starter cartridges
 
 **Folder → Insert a cartridge…** opens the system file picker. An empty
 slot takes up no space when opening a site folder. The label appears
-inside the LCD, above Create a site and Eject. The current placeholder
+in the menu above Create a site and Eject. The current placeholder
 uses a plain border and a short vertical slide. All text is live and
 translatable. The picture comes from the chosen ZIP.
 
@@ -37,7 +50,7 @@ translatable. The picture comes from the chosen ZIP.
 | `insert.svg` | 320 × 132 | Three positions, 20, 10 and 0 pixels above the slot, over 180 ms. |
 | `eject.svg` | 320 × 132 | Lift by 8 then 20 pixels, over 140 ms. Finish at the folder menu. |
 
-Use transparent backgrounds and LCD ink. A template can resize with
+Use transparent backgrounds and the dark ink of the label. A template can resize with
 the screen. Keep the name, description, author and licence out of the
 drawing. The inserted and empty states must work as stills. With reduced
 motion the label changes immediately. These files are an art brief,

@@ -28,12 +28,29 @@ export async function checkConsole(frameless: boolean) {
   const action = async (key: MessageKey) => {
     const button = await waitFor(key, () =>
       [...document.querySelectorAll<HTMLButtonElement>("#screen-popup:not([hidden]) button")]
-        .find(item => item.textContent === t(key)));
+        .find(item => item.firstChild?.textContent === t(key)));
     button.click();
   };
 
   try {
-    if (frameless) await click("#power");
+    if (frameless) {
+      const initial = await host.getWindowFrame();
+      const handles = document.querySelectorAll<HTMLElement>(".window-resize-handle");
+      if (handles.length !== 8) throw new Error("Missing window edges");
+      for (const [width, height] of [[540, 388], [368, 568], [682, 678], [initial.width, initial.height]] as const) {
+        const previous = window.innerWidth;
+        await host.setWindowFrame({ ...initial, width, height });
+        await waitFor("window resize", () => window.innerWidth !== previous);
+        for (const control of [element("#power")!, ...handles]) {
+          const box = control.getBoundingClientRect();
+          const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+          if (!box.width || !box.height || !control.contains(hit)) {
+            throw new Error(`Unreachable ${control.id || control.dataset.edge} at ${innerWidth} × ${innerHeight}`);
+          }
+        }
+      }
+      await click("#power");
+    }
     await click("#open-folder.next-action");
     await action("folder.tutorial");
     await waitFor("mounted site", () => element("#dev.next-action"));
@@ -43,6 +60,7 @@ export async function checkConsole(frameless: boolean) {
     const port = await waitFor("port", () => document.querySelector<HTMLInputElement>("#site-settings [name=port]"));
     port.value = "0";
     await action("edit.save");
+    await action("common.back");
     await action("common.close");
 
     await click("#dev.next-action");
@@ -51,14 +69,15 @@ export async function checkConsole(frameless: boolean) {
     await click("#settings");
     await action("settings.logs");
     await waitFor("live activity", () => element(".journal ol li"));
+    await action("common.back");
     await action("common.close");
     await click("#dev");
     await waitFor("stopped preview", () => element("#dev.next-action"));
     await click("#build");
-    await action("common.ok");
+    await action("common.close");
     await click("#host");
     await action("host.copy");
-    await action("common.ok");
+    await action("common.close");
     await host.reportCheck({ ok: true });
   } catch (error) {
     await host.reportCheck({ ok: false, error: String(error) });

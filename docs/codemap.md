@@ -20,7 +20,7 @@ changing them. Keep this file in sync when the structure moves.
 
 ## Entry points
 - Backend: `packages/engine/src/cli.ts` (dispatches `build` / `serve` / `api`); public programmatic entrypoint: `packages/engine/src/index.ts`
-- The console lives in `packages/app/src/web/`. See the manual in `websites/documentation/`, the home page in `websites/webette.org/` and the hub in `websites/hub.webette.org/`.
+- The console lives in `packages/app/src/web/`. `popup.ts` and `menus.css` control the menus over the shell. `check.ts` exercises the installed app. See the manual in `websites/documentation/`, the home page in `websites/webette.org/` and the hub in `websites/hub.webette.org/`.
 
 ## High-level architecture
 - Filesystem-first pipeline: scan folders → resolve blocks → postprocess markdown → apply history/timestamps → export model → render templates → install the finished output → run post-build hooks.

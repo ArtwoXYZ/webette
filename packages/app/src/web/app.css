@@ -1,6 +1,6 @@
 /*
  * App behavior styles: everything driven by JS state lives here so
- * style.css stays the pristine mockup stylesheet.
+ * style.css describes the physical parts of the console.
  */
 
 /* ── Standards-mode sizing ─────────────────────────────────────── */
@@ -67,7 +67,7 @@ html.window-frameless #power {
     place-items: center;
     border: max(1px, 0.18cqmin) solid #7f171b;
     border-radius: 0 0 28% 28%;
-    color: #75181b;
+    color: #3c110e;
     background-color: var(--accent01);
     box-shadow:
         inset 0 calc(0px - var(--power-depth)) 0 #7c181d,
@@ -78,7 +78,10 @@ html.window-frameless #power {
     pointer-events: auto;
 }
 
+#power path { color: inherit; }
+
 #power svg {
+    color: inherit;
     width: 55%;
     height: 55%;
     overflow: visible;
@@ -91,7 +94,10 @@ html.window-frameless #power {
         drop-shadow(0 2px 1px rgba(53, 10, 12, 0.28));
 }
 
-html.window-frameless #power:hover,
+html.window-frameless #power:hover {
+    filter: brightness(1.09);
+}
+
 html.window-frameless #power:active {
     background-color: color-mix(in srgb, var(--accent01) 72%, #281f38);
     box-shadow:
@@ -99,18 +105,22 @@ html.window-frameless #power:active {
         inset 0 min(-1px, -0.15cqmin) 0 rgba(255, 255, 255, 0.14);
 }
 
-html.window-frameless #power:hover svg,
 html.window-frameless #power:active svg {
     transform: translateY(var(--power-depth));
 }
 
-#power:focus-visible {
-    outline: max(2px, 0.3cqmin) solid #fff4d8;
+#console-bezel #power:focus-visible {
+    outline: max(2px, 0.3cqmin) solid #161712;
     outline-offset: max(2px, 0.25cqmin);
 }
 
-body.powered-off #power {
-    color: #551013;
+html.window-frameless body.powered-off #power {
+    color: #fff5d5;
+    filter: drop-shadow(0 1px 5px #ffbd78a0);
+}
+
+body.powered-off #console-bezel #power:focus-visible {
+    outline-color: #fff5d5;
 }
 
 body.powering-on #power,
@@ -211,13 +221,17 @@ html.window-frameless .window-resize-handle {
     z-index: 20;
     inset: 0;
     pointer-events: none;
-    background: rgba(3, 4, 3, 0.67);
+    background: rgba(9, 10, 8, 0.58);
     opacity: 0;
     transition: opacity 0.65s ease;
 }
 
 body.powered-off #console-panel {
-    filter: brightness(0.42) saturate(0.48);
+    filter: brightness(0.78) saturate(0.54);
+}
+
+body.powered-off #screen {
+    filter: brightness(0.58);
 }
 
 body.powered-off #console-bezel::after {
@@ -304,6 +318,15 @@ body.booting .screen-btn>button::after {
     opacity: 0.04;
 }
 
+/* Only lit indicators carry information. Their places stay reserved on the LCD. */
+#screen-infos span.lcd-item:not(.lcd-active) { visibility: hidden; }
+
+.btn-container button:not(.btn-disabled):hover { filter: brightness(1.09); }
+.btn-container button:not(.btn-disabled):active { filter: brightness(0.94); }
+@media (prefers-reduced-motion: no-preference) {
+    .btn-container button { transition: filter 100ms ease-out, margin-bottom 90ms ease-out; }
+}
+
 /* ── Test button glow while the server runs ───────────────────── */
 
 .btn-container button.btn-glow {
@@ -312,46 +335,6 @@ body.booting .screen-btn>button::after {
         var(--shadow-btn-depth), var(--shadow-btn-depth-dark),
         var(--hlight-btn-in),
         0 0 6cqmin 1cqmin color-mix(in srgb, var(--color-btn-01) 70%, #FFF5D5);
-}
-
-/* ── Diegetic LCD popup ────────────────────────────────────────── */
-
-#screen-popup {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: var(--unit-spacing-large);
-    z-index: 10;
-}
-
-#screen-popup[hidden] {
-    display: none;
-}
-
-#screen-popup .popup-frame {
-    background-color: var(--color-bg-screen);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-}
-
-#screen-popup .popup-message,
-#screen-popup .popup-actions :is(select, button) {
-    font: bold var(--font-size-small)/1.15 var(--font-main);
-    color: var(--black);
-}
-
-#screen-popup .popup-message { text-transform: uppercase; }
-#screen-popup .popup-actions { display: flex; flex-wrap: wrap; justify-content: center; }
-#screen-popup .popup-actions :is(select, button) { border-radius: 100px; }
-#screen-popup .popup-actions button { background: var(--black); color: var(--color-bg-screen); }
-#screen-popup .popup-actions select {
-    flex-basis: 100%;
-    background: var(--color-bg-screen);
-    border: 2px solid;
 }
 
 /* Only the next action gets the console's two sparks or its backlight. */
@@ -404,113 +387,9 @@ body:not(.booting) .next-action {
 #reaction[data-state="new"] { left: 52%; }
 #screen-bebettes:has([data-state="first"]) > div.lcd-item { opacity: 0.86; }
 
-/* An opaque LCD menu. Preserve the two bands and use the screen's own ink. */
-#screen { position: relative; }
-#screen-popup {
-    min-height: 0;
-    min-width: 0;
-    padding: clamp(3px, 1.6cqmin, 16px);
-    border-radius: inherit;
-    background: color-mix(in srgb, var(--color-bg-screen) 79%, transparent);
-}
-
-#screen-popup .popup-frame {
-    width: fit-content;
-    min-width: 0;
-    max-width: 100%;
-    max-height: 100%;
-    border: max(2px, calc(var(--unit-base) * 0.25)) solid var(--black);
-    padding: clamp(4px, 1.6cqmin, 15px);
-    gap: clamp(4px, 1.5cqmin, 15px);
-    overflow: auto;
-    opacity: 1;
-    color: var(--black);
-    line-height: 1.24;
-    overscroll-behavior: contain;
-    scrollbar-width: thin;
-    scrollbar-color: var(--black) transparent;
-    -webkit-user-select: text;
-    user-select: text;
-}
-
-#screen-popup .popup-message {
-    overflow-wrap: anywhere;
-    line-height: 1.2;
-}
-
-#screen-popup .popup-actions {
-    align-items: center;
-    gap: clamp(5px, 1.15cqmin, 12px);
-    max-width: 100%;
-}
-
-#screen-popup .popup-actions :is(select, button) {
-    opacity: 1;
-    min-height: 1.85em;
-    min-width: 0;
-    max-width: 100%;
-    line-height: 1.15;
-    padding: 0.28em 0.74em;
-    overflow-wrap: anywhere;
-    cursor: pointer;
-}
-
-#screen-popup .popup-actions button:hover {
-    box-shadow: inset 0 0 0 0.12em var(--black);
-    background-color: var(--color-bg-screen);
-    color: var(--black);
-}
-
-#screen-popup .popup-content:not([hidden]) {
-    width: 100%;
-    max-width: 100%;
-    min-height: 0;
-    font: normal var(--font-size-small)/1.35 var(--font-main);
-    overflow: auto;
-    overflow-wrap: anywhere;
-    scrollbar-width: thin;
-}
-
-#screen-popup .text-panel { white-space: pre-wrap; }
-
-#screen-popup.has-content .popup-frame { width: 100%; }
-#screen-popup:has(.journal) .popup-frame { height: 100%; }
-#screen-popup:has(.journal) .popup-content { flex: 1; }
-.journal {
-    height: 100%;
-    display: flex;
-    flex-flow: column;
-    text-align: left;
-}
-
-.journal ol {
-    flex: 1;
-    overflow: auto;
-    scrollbar-width: thin;
-    scroll-padding-bottom: 0.25em;
-    list-style: none;
-    padding: 0.25em;
-}
-
-.journal li { margin: 0.12em 0; }
-.journal li.log-error { background: var(--black); color: var(--color-bg-screen); }
-.journal li.log-warn { font-weight: bold; }
-.journal p { text-align: center; }
-
 #console-bezel :focus-visible {
     outline: 2px solid var(--black);
     outline-offset: 3px;
-}
-
-#console-bezel .journal ol:focus-visible { outline-offset: -2px; }
-
-@media (max-height: 410px), (max-width: 420px) {
-    #screen-popup .popup-frame { padding: 5px; gap: 5px; }
-    #screen-popup { padding: 3px; }
-    #screen-popup .popup-actions :is(select, button) { padding: 0.2em 0.55em; }
-    #screen-popup .popup-actions { gap: 6px; }
-    #screen-popup .popup-message { text-transform: none; }
-    #screen-popup.has-content .popup-content { min-height: 2.4em; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -530,10 +409,6 @@ body:not(.booting) .next-action {
     outline: 2px solid var(--black);
     outline-offset: 4px;
 }
-
-#screen-popup.has-content .popup-actions { flex-shrink: 0; }
-#screen-popup.has-content .popup-message { flex-shrink: 0; }
-#screen-popup .popup-actions button { min-height: max(24px, 1.85em); }
 
 /* Compact landscape windows have a power switch just above Mute. */
 @media (aspect-ratio > 85/75) and (max-width: 640px),
@@ -555,7 +430,6 @@ body:not(.booting) .next-action {
     #screen-infos .screen-btn button { padding: 3px 4px; font-size: 10px; }
     #screen-bebettes { gap: var(--unit-spacing-small); }
     #reaction { font-size: 9px; }
-    #screen-popup .popup-actions button { padding: 0.18em 0.42em; }
 }
 
 @media (max-width: 460px) and (max-aspect-ratio: 85/75) {
@@ -570,108 +444,4 @@ body:not(.booting) .next-action {
     .console-side label { font-size: 9px; }
     #console-panel #screen-infos .screen-btn > button { font-size: 10px; }
     #screen-infos .ready { white-space: nowrap; }
-}
-
-/* The console's embossed labels are for physical buttons, not the LCD. */
-#screen-popup :is(.popup-message, .popup-actions) { flex-shrink: 0; }
-
-#site-settings {
-    display: grid;
-    gap: 0.6em;
-    padding: 4px;
-    text-align: left;
-}
-
-:is(#site-settings, .starter-details, .hosting) label {
-    all: unset;
-    display: grid;
-    align-items: center;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
-    gap: 0.6em;
-    min-width: 0;
-    cursor: pointer;
-}
-
-#site-settings label:has([type="checkbox"]) {
-    grid-template-columns: 1fr auto;
-    min-height: 1.8em;
-}
-
-:is(#site-settings, .starter-details, .hosting) :is(input, select) {
-    width: 100%;
-    min-width: 0;
-    min-height: 2em;
-    border: 0.1em solid;
-    border-radius: 0.24em;
-    padding: 0.2em 0.36em;
-    font: inherit;
-    line-height: 1.2;
-    color: var(--black);
-    background-color: var(--color-bg-screen);
-    -webkit-user-select: text;
-    user-select: text;
-    appearance: auto;
-}
-
-#site-settings input[type="checkbox"] {
-    width: 1.35em;
-    height: 1.35em;
-    min-height: 0;
-    cursor: pointer;
-    accent-color: var(--black);
-}
-
-:is(#site-settings, .starter-details, .hosting) :is(input, select):focus-visible {
-    outline: 2px solid var(--black);
-    outline-offset: 1px;
-}
-
-#site-settings [role="alert"] { font-weight: bold; }
-
-/* The slot stays inside the LCD. The starter supplies its own label. */
-.cartridge-slot, .starter-details, .hosting {
-    display: grid;
-    gap: 0.6em;
-    padding: 4px;
-    text-align: left;
-}
-
-.cartridge-slot p, .starter-details p, .hosting p { margin: 0; }
-.starter-details [role="alert"] { font-weight: bold; }
-
-.cartridge-label {
-    display: grid;
-    align-items: center;
-    grid-template-columns: minmax(0, 32%) minmax(0, 1fr);
-    gap: 0.35em 0.7em;
-    padding: 0.55em;
-    border: 0.15em solid;
-    border-bottom-width: 0.4em;
-    background: var(--color-bg-screen);
-}
-
-.cartridge-label img {
-    width: 100%;
-    filter: grayscale(1) contrast(1.25);
-    mix-blend-mode: multiply;
-}
-
-.cartridge-label small { grid-column: 1 / -1; font-size: 0.9em; }
-.cartridge-label strong { display: block; font-size: 1.2em; }
-
-@media (prefers-reduced-motion: no-preference) {
-    .cartridge-label { animation: insert-cartridge 180ms ease-out; }
-}
-
-@keyframes insert-cartridge {
-    from { transform: translateY(-18%); }
-    to { transform: translateY(0); }
-}
-
-
-#console-bezel .popup-content:focus-visible { outline-offset: -2px; }
-
-@media (max-height: 410px) {
-    .cartridge-slot { padding: 2px }
-    .cartridge-label { padding: 0.3em; line-height: 1.15; gap: 0.25em 0.5em }
 }
