@@ -15,7 +15,7 @@ import { checkLocalPath } from "../utils/fs";
 import { editSettings, SettingsChanged } from "../config/settings";
 import { loadConfigFile } from "../config/site";
 import { getEnv } from "../config/env";
-import { build, type BuildOptions } from "./build";
+import { build, type BuildOptions, type BuildReport } from "./build";
 import { serve, type ServeHandle, type ServeOptions } from "./serve";
 import { createProjectLogger, ReportedError, type Logger } from "../logging/logger";
 import { loadVersion } from "../version";
@@ -40,14 +40,12 @@ function siteProblem(error: unknown): SiteProblem | undefined {
   if (template) return { kind: "template", template, line };
 }
 
-interface LastBuild {
+export type BuildSummary = {
   at: string;
-  ok: boolean;
   durationMs: number;
   errors: string[];
-  problem?: SiteProblem;
   outputDir: string;
-}
+} & ({ ok: true; report: BuildReport } | { ok: false; problem?: SiteProblem });
 
 interface ApiState {
   activeSite: string | null;
@@ -55,7 +53,7 @@ interface ApiState {
   // streams opened earlier start there, so they skip the previous runs.
   logStart: number;
   serve: { handle: ServeHandle; port: number } | null;
-  lastBuild: LastBuild | null;
+  lastBuild: BuildSummary | null;
 }
 
 // ── JSON response helpers ───────────────────────────────────────
@@ -319,11 +317,12 @@ export async function startApiServer(
     const at = new Date().toISOString();
     const errors: string[] = [];
     let problem: SiteProblem | undefined;
+    let report: BuildReport | undefined;
 
     let logger: Logger | undefined;
     try {
       logger = await siteLogger(rootDir, "build");
-      await build(rootDir, { verbose, ...buildOptions }, logger);
+      report = await build(rootDir, { verbose, ...buildOptions }, logger);
     } catch (error) {
       errors.push(error instanceof Error ? error.message : String(error));
       problem = siteProblem(error);
@@ -332,12 +331,11 @@ export async function startApiServer(
       }
     }
 
-    const summary: LastBuild = {
+    const summary: BuildSummary = {
       at,
-      ok: errors.length === 0,
+      ...(report ? { ok: true, report } : { ok: false, problem }),
       durationMs: Math.round(performance.now() - startedAt),
       errors,
-      problem,
       outputDir: path.join(rootDir, toolEnv.build.outputDirName),
     };
     state.lastBuild = summary;

@@ -140,8 +140,12 @@ while another command is in progress returns 409. Stop the preview before buildi
 
 Check `data.ok` on a build response. A completed request can report a failed
 build, with details in `data.errors`. The last build belongs to the active site.
-Switching sites clears it. On a successful render, the `build.success` log entry
-carries `first`, `entries`, `added`, `removed` and `pages`. Changes compare entry
+Switching sites clears it. Successful builds return `data.report.pages` and
+`data.report.draftsSkipped`. The page count includes entries, the home page,
+collection indexes, tag pages and pages rendered by plugins. It excludes
+error pages, protected directories and indexes disabled in the settings.
+The `build.success` log entry carries both counts along with `first`,
+`entries`, `added` and `removed`. Changes compare entry
 paths with the previous model. Generated pages and index folders do not count as
 new entries. `build.failed` or `serve.rebuildError` reports a failed render.
 An unreadable log sends an `unavailable` event before closing the stream. A

@@ -129,10 +129,19 @@ export async function checkConsole(frameless: boolean) {
     await action("common.close");
     await click("#dev");
     await waitFor("stopped preview", () => element("#dev.next-action"));
+    async function checkOutput() {
+      const counts = await waitFor("page count", () => element(".output-counts"));
+      if (!Number.parseInt(counts.textContent ?? "")) throw new Error("Missing tutorial pages");
+      if (element(".output details[open]")) throw new Error("The full path is visible on arrival");
+      await click(".output summary");
+      if (!element(".output details[open] code")?.textContent) throw new Error("Missing folder location");
+      return counts.textContent;
+    }
     await click("#build");
-    await action("common.close");
-    await click("#host");
+    const built = await checkOutput();
+    await action("output.host");
     await action("host.copy");
+    if (await checkOutput() !== built) throw new Error("The copy and build have different page counts");
     await action("common.close");
     await host.reportCheck({ ok: true });
   } catch (error) {

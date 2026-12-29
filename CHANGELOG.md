@@ -29,6 +29,11 @@ The format and the release steps are described in
   the desktop app you can also check changes, publish over SFTP and
   restore the previous version on a server set up for webette.
 
+- After **Build**, see how many pages webette made and how many drafts
+  it left out. Open the folder, reveal its location or go straight to
+  the hosting choices. The report counts home pages, collection indexes,
+  tags and pages rendered by plugins.
+
 - Explore webette in English or French on the home page. Pause the
   folder demonstration at any point, or follow it as a still picture
   with reduced motion. Press a console key on the page to see the app

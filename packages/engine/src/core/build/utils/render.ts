@@ -246,7 +246,7 @@ export async function renderSite(options: {
         : {}),
       collections: visibleCollections,
     };
-    await writeRenderedPage(rootContext, outputDir);
+    if (await writeRenderedPage(rootContext, outputDir)) renderedPages += 1;
 
     for (const collection of site.collections ?? []) {
       if (collection.isUnlisted) {
@@ -297,7 +297,7 @@ export async function renderSite(options: {
         entries: visibleEntries,
         ...(indexEntry ? { blocks: filterRenderableBlocks(indexEntry.blocks) } : {}),
       };
-      await writeRenderedPage(ctx, collectionIndexDir);
+      if (await writeRenderedPage(ctx, collectionIndexDir)) renderedPages += 1;
     }
   }
 

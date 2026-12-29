@@ -14,6 +14,11 @@ import type { resolveTemplatesConfig } from '../templates/config'
 
 // ── Public API ──────────────────────────────────────────────────
 
+export interface BuildReport {
+  pages: number
+  draftsSkipped: number
+}
+
 export interface BuildOptions {
   verbose: boolean
   liveReload?: boolean
@@ -124,6 +129,7 @@ export interface PluginResult {
 
 export interface ScanResult {
   scannedSite: Site
+  draftsSkipped: number
 }
 
 export interface TransformResult {

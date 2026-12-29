@@ -2,7 +2,7 @@
 import type { ReviewRequest } from "../bun/publication";
 import { host } from "./host";
 import { t } from "./i18n";
-import { popupActions, showMenu, showOutput, showPopup, type MenuItem } from "./popup";
+import { folderName, popupActions, resultPanel, showMenu, showOutput, showPopup, type MenuItem } from "./popup";
 import { playError, playSuccess } from "./sounds";
 
 function info(text: string) {
@@ -36,7 +36,11 @@ export function openHosting(
       return showPopup(t("host.copyFailed"), [back, close]);
     }
     playSuccess();
-    showOutput(t("host.ready"), result.path, openFolder);
+    showOutput({
+      title: t("host.ready"), name: t("host.copyName", { name: folderName(root) }),
+      path: result.path, report: result.report,
+      hint: t("host.copyNext"), open: openFolder,
+    });
   }
 
   function destination(action: ReviewRequest["action"], alias = "", domain = "") {
@@ -89,8 +93,18 @@ export function openHosting(
         return showPopup(t(`host.${done.reason}`), [back, close]);
       }
       playSuccess();
-      const title = t(action === "publish" ? "host.published" : "host.restored", { domain });
-      showPopup(title, [close], done.data.unlocked ? undefined : info(t("host.lock")));
+      const title = t(action === "publish" ? "host.published" : "host.restored");
+      const message = done.data.unlocked ? t("host.summary", { added, changed, removed }) : t("host.lock");
+      showPopup(title, [
+        {
+          label: t("host.visit"),
+          onClick: async () => {
+            const opened = await host.openExternal({ url: "https://" + domain }).catch(() => false);
+            if (!opened) showPopup(t("host.visitFailed", { domain }), [close]);
+          },
+        },
+        close,
+      ], resultPanel("magic", domain, message));
     };
     const summary = [
       t("host.target", { domain, alias }),

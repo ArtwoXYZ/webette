@@ -7,8 +7,8 @@ import { EFFECT_CYCLE_MS } from "./music";
 import { openSiteSettings } from "./site-settings";
 import { host } from "./host";
 import { explain, journal, type Reaction } from "./journal";
-import { resultPanel, showMenu, showOutput, showPopup, hidePopup, isPopupOpen, type PopupAction } from "./popup";
-import { WebetteApi, type BuildSummary } from "./api";
+import { folderName, resultPanel, showMenu, showOutput, showPopup, hidePopup, isPopupOpen, type PopupAction } from "./popup";
+import { WebetteApi } from "./api";
 import type { ApiErrorCode, SiteProblem } from "webette";
 import { buildTime, getLocale, setLocale, t, type Locale } from "./i18n";
 import {
@@ -302,11 +302,6 @@ async function mountSite(dir: string, remember = false): Promise<void> {
   render();
 }
 
-function folderName(folder: string): string {
-  const trimmed = folder.replace(/[\\/]+$/, "");
-  return trimmed.split(/[\\/]/).pop() || folder;
-}
-
 function applyTranslations(): void {
   document.documentElement.lang = getLocale();
   els.statusTest.textContent = t("label.test");
@@ -383,14 +378,15 @@ async function openFolder(path: string | null): Promise<void> {
 }
 
 async function runBuild(): Promise<void> {
-  if (!state.siteDir) return;
+  const root = state.siteDir;
+  if (!root) return;
   playClick();
   clearReaction();
   state.ui = "building";
   render();
   startProgress();
 
-  const result = await api.build(state.siteDir);
+  const result = await api.build(root);
   await completeProgress();
   state.ui = "mounted";
   render();
@@ -401,11 +397,17 @@ async function runBuild(): Promise<void> {
     if (!isPopupOpen()) showPopup(t("build.requestFailed", { reason: apiError(result.code) }));
     return;
   }
-  const summary: BuildSummary = result.data;
+  const summary = result.data;
   if (summary.ok) {
     playSuccess();
     if (isPopupOpen()) return;
-    showOutput(t("build.completed", { duration: buildTime(summary.durationMs) }), summary.outputDir, openFolder);
+    showOutput({
+      title: t("build.completed", { duration: buildTime(summary.durationMs) }),
+      name: folderName(root), path: summary.outputDir, report: summary.report, open: openFolder,
+      hint: t(summary.report.pages ? "build.local" : "build.empty"),
+      host: state.hosting === "off" || !summary.report.pages ? undefined
+        : () => openHosting(root, state.hosting === "desktop", hostWork, openFolder),
+    });
   } else {
     playError();
     react("failure");
