@@ -73,10 +73,9 @@ function installedApp(): string {
   return path.join(appData, IDENTIFIER, "stable", "app");
 }
 
-// Windows Setup can leave a confirmation window open after reporting
-// success. The test machine has nobody to dismiss it. Wait for the
-// installer itself to confirm completion before closing that window.
-async function installOnWindows(setup: string) {
+// A confirmation window can keep the installer running on Windows and Mac.
+// Wait for the installer itself to report success before dismissing it.
+async function finishSetup(setup: string) {
   const child = Bun.spawn([setup], { cwd: path.dirname(setup), stdout: "pipe", stderr: "pipe" });
   let confirmed = false;
   async function forward(stream: ReadableStream<Uint8Array>) {
@@ -123,8 +122,7 @@ async function install(installer: string, workDir: string): Promise<string> {
     const launcher = path.join(app, "Contents", "MacOS", "launcher");
     // The first launch replaces the wrapper. Its completion dialog holds
     // the installation lock until someone clicks Close.
-    process.env.ELECTROBUN_INSTALLER_UI_AUTOCLOSE = "1";
-    if (process.env.WEBETTE_CHECK_UPDATE === "1") run([launcher], path.dirname(launcher));
+    if (process.env.WEBETTE_CHECK_UPDATE === "1") await finishSetup(launcher);
     return launcher;
   }
 
@@ -132,7 +130,7 @@ async function install(installer: string, workDir: string): Promise<string> {
   run(["tar", "-xf", installer, "-C", workDir], workDir);
   const setup = findFile(workDir, process.platform === "win32" ? `${appName}-Setup.exe` : "installer");
   if (!setup) throw new Error(`No setup program in ${path.basename(installer)}.`);
-  if (process.platform === "win32") await installOnWindows(setup);
+  if (process.platform === "win32") await finishSetup(setup);
   else run([setup], path.dirname(setup));
 
   const launcher = path.join(
