@@ -8,6 +8,10 @@ The format and the release steps are described in
 
 ### Added
 
+- The optional Video plugin uses FFmpeg to make a poster, read duration,
+  dimensions and codec, and optionally create an MP4 copy. Unchanged
+  videos reuse the local cache.
+
 - Two optional plugins for journals. Entry dates uses `created.webt` and
   `updated.webt` for the dates on your pages, their order and the sitemap.
   RSS writes `feed.xml` for the collections you choose.

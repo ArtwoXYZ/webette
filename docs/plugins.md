@@ -8,6 +8,8 @@ How to write and register a Webette plugin with the current API.
   revision dates from an entry. Dates supplied by `transformEntry` take
   precedence over history until the override is removed.
 - [RSS](../plugins/rss/README.md) builds a feed of selected public posts.
+- [Video](../plugins/video/README.md) creates a JPEG poster, reads metadata
+  and can prepare an MP4 copy with FFmpeg.
 
 ## Quick start
 
