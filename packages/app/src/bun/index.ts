@@ -239,6 +239,8 @@ let copyPath: string | undefined;
 
 async function pickFolder() {
   const picked = await Utils.openFileDialog({
+    // GTK treats the SDK's default "~/" literally and opens the app's bin folder.
+    startingFolder: Utils.paths.home,
     canChooseFiles: false,
     canChooseDirectory: true,
     allowsMultipleSelection: false,
@@ -281,11 +283,15 @@ const rpc = defineElectrobunRPC<AppRPC>("bun", {
         return true;
       },
       insertStarter: async () => {
+        const downloads = Utils.paths.downloads;
         const picked = await Utils.openFileDialog({
+          startingFolder: fs.statSync(downloads, { throwIfNoEntry: false })?.isDirectory() ? downloads : Utils.paths.home,
           canChooseFiles: true,
           canChooseDirectory: false,
           allowsMultipleSelection: false,
-          allowedFileTypes: "zip",
+          // Electrobun passes patterns straight to GTK. The Mac and
+          // Windows pickers take extensions and add the wildcard.
+          allowedFileTypes: process.platform === "linux" ? "*.zip,*.ZIP" : "zip",
         });
         return picked[0] ? slot.insert(picked[0]) : null;
       },

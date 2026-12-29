@@ -51,6 +51,11 @@ parent page and restores the selection. On the first page it returns
 focus to the console. Reduced motion keeps the cursor and the selected
 row still.
 
+The case is drawn at quarter size behind the menu and enlarged again
+after a one-pixel blur. Text and controls stay at the window's resolution.
+Keep the LCD in the same position when entering and leaving the menu.
+With reduced transparency the backdrop is solid.
+
 ## Starter cartridges
 
 **Folder → Insert a cartridge…** opens the system file picker. An empty

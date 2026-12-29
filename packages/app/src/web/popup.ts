@@ -23,19 +23,32 @@ const background = document.querySelectorAll<HTMLElement>("#console-panel, #powe
 
 export const isPopupOpen = () => !popup.hidden;
 
+// Keep the same menu behind a native picker. A slow reply must not race a
+// second click or return focus to the console between two pages.
+async function follow(run: PopupAction["onClick"]) {
+  const page = popupActions.firstElementChild;
+  if (!page || popup.inert) return;
+  if (!run) return hidePopup();
+  try {
+    const pending = run();
+    if (pending) {
+      if (page.isConnected) popup.inert = true;
+      await pending;
+    }
+    if (page.isConnected) hidePopup();
+  } catch (error) {
+    playError();
+    showPopup(error instanceof Error ? error.message : t("action.failed"));
+  }
+}
+
 function command(action: PopupAction) {
   const button = document.createElement("button");
   button.type = "button";
   button.textContent = action.label;
-  button.addEventListener("click", async () => {
+  button.addEventListener("click", () => {
     playClick();
-    hidePopup();
-    try {
-      await action.onClick?.();
-    } catch (error) {
-      playError();
-      showPopup(error instanceof Error ? error.message : t("action.failed"));
-    }
+    void follow(action.onClick);
   });
   return button;
 }
@@ -49,6 +62,7 @@ export function showPopup(message: string, actions?: PopupAction[], body?: HTMLE
     controls.find(action => action.label === t("common.ok"));
   dismiss = onDismiss ?? exit?.onClick;
   if (popup.hidden && document.activeElement instanceof HTMLElement) previousFocus = document.activeElement;
+  popup.inert = false;
   title.textContent = message;
   position.textContent = "";
   content.replaceChildren(...(body ? [body] : []));
@@ -171,7 +185,7 @@ export function showOutput(title: string, path: string, open: (path: string) => 
   details.append(folder, location);
   panel.append(picture, details);
   showPopup(title, [
-    { label: t("folder.open"), onClick: () => open(path) },
+    { label: t("folder.open"), onClick: () => { hidePopup(); open(path); } },
     { label: t("common.close") },
   ], panel);
 }
@@ -179,9 +193,11 @@ export function showOutput(title: string, path: string, open: (path: string) => 
 export function hidePopup() {
   if (popup.hidden) return;
   popup.hidden = true;
+  popup.inert = false;
   dismiss = undefined;
   for (const element of background) element.inert = false;
   content.replaceChildren();
+  popupActions.replaceChildren();
   previousFocus?.focus({ preventScroll: true });
   previousFocus = null;
 }
@@ -191,9 +207,7 @@ document.addEventListener("keydown", event => {
   if (event.key === "Escape" || (event.key === "ArrowLeft" && content.querySelector(".menu-list") && !(event.target instanceof HTMLInputElement))) {
     event.preventDefault();
     if (content.querySelector('[aria-busy="true"]')) return;
-    const back = dismiss;
-    hidePopup();
-    back?.();
+    void follow(dismiss);
     return;
   }
   if (event.key !== "Tab") return;

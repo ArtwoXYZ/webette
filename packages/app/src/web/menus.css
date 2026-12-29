@@ -18,12 +18,48 @@
     font: 400 var(--key)/1.3 var(--font-buttons);
     color: var(--paper);
     background-color: rgb(20 21 19 / 89%);
-    backdrop-filter: blur(4px);
     isolation: isolate;
 }
 
 #screen-popup[hidden] { display: none; }
-html.window-frameless #power[inert] { z-index: 30; }
+html.window-frameless #power[inert] {
+    z-index: 30;
+    filter: blur(4px);
+    clip-path: inset(0 -12px -12px);
+}
+
+/* Blur the casing at quarter size. The inverse scales keep the panel's
+   layout in window units and leave the menu at full resolution. */
+body:not(.powered-off) #console-surface:has(> [inert]) {
+    transform-origin: top left;
+    overflow: clip;
+    width: calc((100% - 2 * var(--panel-inset)) / 4);
+    height: calc((100% - 2 * var(--panel-inset)) / 4);
+    filter: blur(1px);
+    transform: scale(4);
+}
+
+body:not(.powered-off) #console-panel[inert] {
+    transform-origin: top left;
+    width: 400%;
+    height: 400%;
+    transform: scale(0.25);
+    box-shadow: none;
+}
+
+/* Keep the panel's own layer. Its children can share it while paused. */
+body:not(.powered-off) #console-panel[inert] * {
+    box-shadow: none;
+    filter: none;
+    animation: none;
+    transition: none;
+    will-change: auto;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    #screen-popup { background-color: var(--ink); }
+    body:not(.powered-off) #console-surface:has(> [inert]) { visibility: hidden; }
+}
 
 #screen-popup::after {
     content: "";

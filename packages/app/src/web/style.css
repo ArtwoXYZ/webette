@@ -82,6 +82,11 @@ body {
     opacity: 0.5;
 }
 
+#console-surface {
+    --panel-inset: 0px;
+    height: 100%;
+}
+
 #console-panel {
     /* Toutes les unités relatives au container #console-bezel */
     --unit-base: max(1px, 2cqmin);
@@ -1101,10 +1106,10 @@ header h1 {
         margin: auto;
     }
 
-    #console-panel {
+    #console-surface {
+        --panel-inset: 3cqmin;
         position: absolute;
-        inset: var(--unit-spacing-large);
-        width: auto;
+        inset: var(--panel-inset);
         height: auto;
     }
 }
