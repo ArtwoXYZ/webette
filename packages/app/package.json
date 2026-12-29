@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "electrobun": "2.0.8",
+    "fflate": "0.8.4",
     "webette": "workspace:*"
   },
   "devDependencies": {
