@@ -10,11 +10,10 @@ import { resolve } from "node:path";
 import { build } from "./core/build";
 import { serve } from "./core/serve";
 import { startApiServer } from "./core/api";
-import { createProjectLogger, Logger } from "./logging/logger";
+import { createProjectLogger, Logger, ReportedError } from "./logging/logger";
 import { getEnv, resolveLocale } from "./config/env";
 import { t, type Locale } from "./logging/i18n";
 import { loadVersion } from "./version";
-import { WebetteError } from "./core/templates/engine";
 
 const supportsCliColor =
   typeof process !== "undefined" && Boolean(process.stdout?.isTTY);
@@ -47,22 +46,37 @@ const MASCOT = `
             ▀▀▀▀  ▀▀▀▀      ▀▀▀▀  ▀▀▀▀  ▀▀▀▀  ▀▀▀▀
             ▀▀    ▀▀        ▀▀    ▀▀      ▀▀    ▀▀`;
 
+function readOptions(args: string[], locale: Locale) {
+  try {
+    return parseOptions({
+      args,
+      allowPositionals: true,
+      options: {
+        verbose: { type: "boolean", short: "v" },
+        help: { type: "boolean", short: "h" },
+        version: { type: "boolean" },
+        port: { type: "string" },
+        share: { type: "boolean" },
+        "export-model-only": { type: "boolean" },
+        "skip-content": { type: "boolean" },
+        "include-drafts": { type: "boolean" },
+        "no-include-drafts": { type: "boolean" },
+      },
+    });
+  } catch (error) {
+    // parseArgs provides an error code but no separate field for the flag.
+    if (!(error instanceof Error) || !("code" in error)) throw error;
+    const option = /['"](--?[\w-]+)/.exec(error.message)?.[1];
+    if (!option) throw error;
+    if (error.code === "ERR_PARSE_ARGS_INVALID_OPTION_VALUE" && option === "--port") {
+      throw new Error(t(locale, "cli.missingPort"));
+    }
+    throw new Error(t(locale, "cli.badFlag", { option }));
+  }
+}
+
 function parseArgs(args: string[], locale: Locale) {
-  const { values, positionals } = parseOptions({
-    args,
-    allowPositionals: true,
-    options: {
-      verbose: { type: "boolean", short: "v" },
-      help: { type: "boolean", short: "h" },
-      version: { type: "boolean" },
-      port: { type: "string" },
-      share: { type: "boolean" },
-      "export-model-only": { type: "boolean" },
-      "skip-content": { type: "boolean" },
-      "include-drafts": { type: "boolean" },
-      "no-include-drafts": { type: "boolean" },
-    },
-  });
+  const { values, positionals } = readOptions(args, locale);
   const [command, sitePath] = positionals;
   if (values.version) return { command: "version" } as const;
   if (values.help || !command || command === "help") return { command: "help" } as const;
@@ -198,7 +212,7 @@ async function main() {
 
     }
   } catch (error) {
-    if (!(error instanceof WebetteError)) {
+    if (!(error instanceof ReportedError)) {
       logger.error("error.unexpected", { error: error instanceof Error ? error.message : String(error) });
     }
     process.exitCode = 1;

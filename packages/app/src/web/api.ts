@@ -4,11 +4,11 @@
  * 127.0.0.1:<api port>).
  */
 
-import type { ApiErrorCode, SettingsSnapshot, SettingsEdit } from "webette";
+import type { ApiErrorCode, SettingsSnapshot, SettingsEdit, SiteProblem } from "webette";
 
 export type ApiResult<T> =
   | { ok: true; data: T }
-  | { ok: false; code: ApiErrorCode; error: string };
+  | { ok: false; code: ApiErrorCode; error: string; problem?: SiteProblem };
 
 export interface StatusData {
   version: string;
@@ -22,6 +22,7 @@ export interface BuildSummary {
   ok: boolean;
   durationMs: number;
   errors: string[];
+  problem?: SiteProblem;
   outputDir: string;
 }
 

@@ -67,6 +67,8 @@ export function showPopup(message: string, actions?: PopupAction[], body?: HTMLE
   position.textContent = "";
   content.replaceChildren(...(body ? [body] : []));
   content.hidden = !body;
+  if (body?.matches(".text-panel, .output")) popup.setAttribute("aria-describedby", content.id);
+  else popup.removeAttribute("aria-describedby");
   popup.classList.toggle("notice", !body || body.classList.contains("text-panel"));
   popupActions.replaceChildren(...controls.map(action => {
     const button = command(action);
@@ -171,23 +173,28 @@ export function showMenu(message: string, items: MenuItem[], options: {
   buttons[items.findIndex(item => options.focus ? item.label === options.focus : item.current)]?.focus();
 }
 
-export function showOutput(title: string, path: string, open: (path: string) => void) {
+export function resultPanel(pose: "work" | "read", label: string, text: string) {
   const panel = document.createElement("div");
   panel.className = "output";
   const picture = document.createElement("div");
-  picture.className = "menu-bebette work";
+  picture.className = "menu-bebette " + pose;
   picture.setAttribute("aria-hidden", "true");
   const details = document.createElement("div");
-  const folder = document.createElement("strong");
-  folder.textContent = path.split(/[\\/]/).at(-1) ?? path;
-  const location = document.createElement("p");
-  location.textContent = path;
-  details.append(folder, location);
+  const heading = document.createElement("strong");
+  heading.textContent = label;
+  const caption = document.createElement("p");
+  caption.textContent = text;
+  details.append(heading, caption);
   panel.append(picture, details);
+  return panel;
+}
+
+export function showOutput(title: string, path: string, open: (path: string) => void) {
+  const folder = path.split(/[\\/]/).at(-1) ?? path;
   showPopup(title, [
     { label: t("folder.open"), onClick: () => { hidePopup(); open(path); } },
     { label: t("common.close") },
-  ], panel);
+  ], resultPanel("work", folder, path));
 }
 
 export function hidePopup() {

@@ -76,7 +76,9 @@ webette/
 - Webhooks/queues: none
 
 ## Configuration
-- Env vars: `WEBETTE_TOOL_CONFIG`, `WEBETTE_LANG`, `LANG`
+- `WEBETTE_TOOL_CONFIG` selects the tool config. For CLI messages,
+  `WEBETTE_LANG` takes priority over `logging.locale` in that file,
+  then `LC_ALL`, `LC_MESSAGES` and `LANG`. The site language is separate.
 - Config files: `packages/engine/webette.tool.ts` (tool defaults), `webette.config.ts` in the site folder (site defaults), `webette.settings.json` (console overrides), `_templates/**` in site folder
 - Tool config resolution order: `WEBETTE_TOOL_CONFIG` env → optional tool root → `<cwd>/webette.tool.ts` → `packages/engine/webette.tool.ts`
 

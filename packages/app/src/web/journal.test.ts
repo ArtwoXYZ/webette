@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { setLocale } from "./i18n";
-import { describe, reactionFor } from "./journal";
+import { describe, explain, reactionFor } from "./journal";
 
 test("Bebette reacts to completed site changes, never to the wording of a log entry", () => {
   const success = (params: Record<string, unknown>, warnings = false) => reactionFor({ messageKey: "build.success", params }, warnings);
@@ -22,6 +22,13 @@ test("the console journal describes actions on the console", () => {
     expect(stop).toContain("Stop");
     expect(describe({ messageKey: "build.done", params: { durationMs: 24 } })).toContain("24");
     expect(stop).not.toContain("Ctrl+C");
+    const port = describe({ messageKey: "serve.portInUse", params: { port: 4174 } });
+    expect(port).toContain("4174");
+    expect(port).toContain(locale === "fr" ? "Aperçu" : "Preview");
+    expect(port).not.toContain("--port");
+    const missing = explain({ kind: "missingTemplates", path: "_templates" });
+    expect(missing.title).toContain("_templates");
+    expect(missing.hint).toContain(locale === "fr" ? "Tutoriel" : "Tutorial");
     const start = describe({ messageKey: "build.started", params: { rootDir: "C:\\Users\\Anna\\My site" } });
     expect(start).toContain("My site");
     expect(start).not.toContain("Anna");

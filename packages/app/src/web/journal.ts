@@ -1,5 +1,6 @@
 /** A short, local view of the engine journal. Technical detail stays inside this menu. */
 import { t as engineMessage } from "webette/messages";
+import type { SiteProblem } from "webette";
 import { buildTime, getLocale, t } from "./i18n";
 
 export type Reaction = "first" | "new" | "removed" | "failure" | "warning" | "large";
@@ -24,13 +25,33 @@ export function reactionFor(entry: Entry, warnings = false): Reaction | null {
   return null;
 }
 
+export function explain(problem: SiteProblem) {
+  switch (problem.kind) {
+    case "missingTemplates": return {
+      title: t("problem.missingTemplates", { path: problem.path }), hint: t("problem.chooseFolder"),
+    };
+    case "busyPort": return {
+      title: t("problem.busyPort", { port: problem.port }), hint: t("problem.changePort"),
+    };
+    case "template": return {
+      title: t("problem.template"),
+      hint: problem.line
+        ? t("logs.templateLine", { file: problem.template, line: problem.line })
+        : t("logs.template", { file: problem.template }),
+    };
+  }
+}
+
 export function describe(entry: Entry) {
   if (!entry.messageKey) return String(entry.raw ?? "");
   const params = entry.params ?? {};
   if (entry.level === "error" && typeof params.template === "string") {
-    return typeof params.line === "number"
-      ? t("logs.templateLine", { file: params.template, line: params.line })
-      : t("logs.template", { file: params.template });
+    return explain({ kind: "template", template: params.template,
+      line: typeof params.line === "number" ? params.line : undefined }).hint;
+  }
+  if (entry.messageKey === "serve.portInUse" && typeof params.port === "number") {
+    const { title, hint } = explain({ kind: "busyPort", port: params.port });
+    return `${title}. ${hint}`;
   }
   if (entry.messageKey === "build.success") return t("logs.pages", { count: Number(params.pages) });
   if (entry.messageKey === "build.exportModel.success") return t("logs.model");

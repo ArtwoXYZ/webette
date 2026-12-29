@@ -5,7 +5,6 @@
 export type Locale = "en" | "fr";
 export type Messages = Record<string, string>;
 
-// Requires "resolveJsonModule": true in your tsconfig
 import enMessages from "../../locales/en/logs.json";
 import frMessages from "../../locales/fr/logs.json";
 
@@ -15,11 +14,7 @@ const catalogs: Record<Locale, Messages> = {
 };
 
 export function normalizeLocale(raw?: string | null): Locale {
-  if (!raw) return "en";
-  const lc = raw.toLowerCase();
-  if (lc.startsWith("fr")) return "fr";
-  if (lc.startsWith("en")) return "en";
-  return "en";
+  return typeof raw === "string" && /^fr(?:$|[-_.@])/i.test(raw) ? "fr" : "en";
 }
 
 export function t(

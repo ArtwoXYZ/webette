@@ -61,6 +61,15 @@ The format and the release steps are described in
 
 ### Improved
 
+- A missing templates folder, a busy port or a mistake in a template
+  now comes with a suggestion and a direct way to reach the folder
+  menu, the site settings or the relevant log.
+
+- The command line follows the terminal language unless you set one.
+  French help, errors and messages use the same words as the console.
+  During a preview, each save gets one confirmation. The complete steps
+  stay in the journal and are available with `--verbose`.
+
 - Open menus over the whole console. Move with the arrow keys, press
   Enter to choose and Escape to go back. Recent folders show their
   full paths. Filter the activity log to see warnings and errors.

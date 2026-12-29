@@ -4,6 +4,7 @@
     --paper: #f5f2e8;
     --subtle: #d3d0c4;
     --sage: #bed6ae;
+    --gold: #f4cb70;
     --tomato: #ff7560;
     --rule: rgb(245 242 232 / 35%);
     --key: clamp(14px, min(1.42cqw + 11px, 3.5cqh), 27px);
@@ -107,7 +108,7 @@ body:not(.powered-off) #console-panel[inert] * {
     flex-shrink: 0;
     transform: skew(-23deg);
     background: linear-gradient(90deg, var(--tomato) 0 27%, transparent 27% 36%,
-        #f4cb70 36% 63%, transparent 63% 73%, var(--sage) 73%);
+        var(--gold) 36% 63%, transparent 63% 73%, var(--sage) 73%);
 }
 
 .popup-message {
@@ -162,7 +163,7 @@ body:not(.powered-off) #console-panel[inert] * {
 }
 
 .menu-bebette::after {
-    background-color: #f4cb70;
+    background-color: var(--gold);
     mask-image: var(--fx);
 }
 
@@ -323,6 +324,8 @@ body:not(.powered-off) #console-panel[inert] * {
     align-items: center;
 }
 
+.output:has(.read) strong { color: var(--gold); }
+.output:has(.read) p { font: inherit; line-height: 1.4; color: var(--paper); }
 .output strong {
     display: block;
     font: 700 1.22em/1.2 var(--font-main);
@@ -456,7 +459,7 @@ body:not(.powered-off) #console-panel[inert] * {
 .journal summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .journal button:hover { color: var(--sage); }
 .journal .log-error { color: #ffc1af; }
-.journal .log-warn { color: #f4cb70; }
+.journal .log-warn { color: var(--gold); }
 .journal p { margin: auto; text-align: center; }
 .journal ol:empty { flex: 0; padding: 0; }
 .journal:has(ol:empty) { justify-content: center; }

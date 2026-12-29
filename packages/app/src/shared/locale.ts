@@ -1,9 +1,6 @@
 /** The saved choice takes precedence over the desktop's message language. */
-export type Locale = "en" | "fr";
-
-export function normalizeLocale(raw?: string | null): Locale {
-  return typeof raw === "string" && /^fr(?:$|[-_.@])/i.test(raw) ? "fr" : "en";
-}
+import { normalizeLocale, type Locale } from "webette/messages";
+export { normalizeLocale, type Locale };
 
 // Bun's formatter can report en-US even on a French desktop. On systems
 // without a POSIX locale the window will use the webview's own language.

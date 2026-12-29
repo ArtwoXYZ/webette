@@ -2,7 +2,7 @@
 export default {
   logging: {
     level: 'info', // "debug" | "info" | "warn" | "error"
-    locale: 'fr', // "fr" | "en"
+    // Set locale to 'fr' or 'en' here to override the terminal language.
     dirName: '.webette', // site-local logs folder
   },
   serve: {

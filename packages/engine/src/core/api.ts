@@ -17,7 +17,7 @@ import { loadConfigFile } from "../config/site";
 import { getEnv } from "../config/env";
 import { build, type BuildOptions } from "./build";
 import { serve, type ServeHandle, type ServeOptions } from "./serve";
-import { createProjectLogger, type Logger } from "../logging/logger";
+import { createProjectLogger, ReportedError, type Logger } from "../logging/logger";
 import { loadVersion } from "../version";
 
 export const DEFAULT_API_PORT = 4177;
@@ -32,11 +32,20 @@ export interface ApiHandle {
   stop(): Promise<void>;
 }
 
+export type SiteProblem = ReportedError["problem"] | { kind: "template"; template: string; line?: number };
+
+function siteProblem(error: unknown): SiteProblem | undefined {
+  if (error instanceof ReportedError) return error.problem;
+  const { template, line } = templateLocation(error);
+  if (template) return { kind: "template", template, line };
+}
+
 interface LastBuild {
   at: string;
   ok: boolean;
   durationMs: number;
   errors: string[];
+  problem?: SiteProblem;
   outputDir: string;
 }
 
@@ -78,8 +87,8 @@ function ok(data: unknown, status = 200): Response {
   return Response.json({ ok: true, data }, { status });
 }
 
-function fail(code: ApiErrorCode, error: string, status: number): Response {
-  return Response.json({ ok: false, code, error }, { status });
+function fail(code: ApiErrorCode, error: string, status: number, problem?: SiteProblem): Response {
+  return Response.json({ ok: false, code, error, problem }, { status });
 }
 
 // ── Caller check ────────────────────────────────────────────────
@@ -309,6 +318,7 @@ export async function startApiServer(
     const startedAt = performance.now();
     const at = new Date().toISOString();
     const errors: string[] = [];
+    let problem: SiteProblem | undefined;
 
     let logger: Logger | undefined;
     try {
@@ -316,7 +326,10 @@ export async function startApiServer(
       await build(rootDir, { verbose, ...buildOptions }, logger);
     } catch (error) {
       errors.push(error instanceof Error ? error.message : String(error));
-      logger?.error("build.failed", { error: errors[0], ...templateLocation(error) });
+      problem = siteProblem(error);
+      if (!(error instanceof ReportedError)) {
+        logger?.error("build.failed", { error: errors[0], ...templateLocation(error) });
+      }
     }
 
     const summary: LastBuild = {
@@ -324,6 +337,7 @@ export async function startApiServer(
       ok: errors.length === 0,
       durationMs: Math.round(performance.now() - startedAt),
       errors,
+      problem,
       outputDir: path.join(rootDir, toolEnv.build.outputDirName),
     };
     state.lastBuild = summary;
@@ -345,17 +359,19 @@ export async function startApiServer(
 
     // Active before the first build, so its logs can be followed as they come.
     activateSite(rootDir);
+    let logger: Logger | undefined;
     try {
-      const logger = await siteLogger(rootDir, "serve");
+      logger = await siteLogger(rootDir, "serve");
       const handle = await serve(rootDir, { verbose, ...serveOptions }, logger);
       state.serve = { handle, port: handle.port };
       return ok({ port: handle.port, rootDir });
     } catch (error) {
-      return fail(
-        "serve_start_failed",
-        error instanceof Error ? error.message : String(error),
-        500
-      );
+      const message = error instanceof Error ? error.message : String(error);
+      const problem = siteProblem(error);
+      if (problem?.kind === "template") {
+        logger?.error("build.failed", { error: message, ...templateLocation(error) });
+      }
+      return fail("serve_start_failed", message, 500, problem);
     }
   }
 
