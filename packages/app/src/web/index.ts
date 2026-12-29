@@ -345,11 +345,16 @@ function openFolderPopup(focus?: string): void {
   showMenu(t(state.siteDir ? "folder.replacePrompt" : "folder.mountPrompt"), items, { pose: "magic", focus });
 }
 
-function openFolder(path: string | null): void {
-  if (path) {
-    void host.openPath({ path }).then(ok => {
-      if (!ok) showPopup(t("folder.preview"), undefined, textPanel(path));
-    }).catch(() => rejectAction(t("folder.unavailable")));
+async function openFolder(path: string | null): Promise<void> {
+  if (!path || els.folder.hasAttribute("aria-busy")) return;
+  els.folder.setAttribute("aria-busy", "true");
+  try {
+    const opened = await host.openPath({ path });
+    if (!opened && !isPopupOpen()) showPopup(t("folder.preview"), undefined, textPanel(path));
+  } catch {
+    if (!isPopupOpen()) rejectAction(t("folder.unavailable"));
+  } finally {
+    els.folder.removeAttribute("aria-busy");
   }
 }
 
@@ -563,15 +568,17 @@ function toggleMute(): void {
 els.mute.addEventListener("click", toggleMute);
 els.muteCompact.addEventListener("click", toggleMute);
 
-els.website.addEventListener("click", () => {
-  if (state.ui === "serving" && state.servePort !== null) {
-    playClick();
-    void host.openExternal({
-      url: `http://localhost:${state.servePort}`,
-    }).then(ok => { if (!ok) rejectAction(t("website.unavailable")); });
-    return;
+els.website.addEventListener("click", async () => {
+  if (state.ui !== "serving" || state.servePort === null) return rejectAction(t("action.noWebsite"));
+  if (els.website.hasAttribute("aria-busy")) return;
+  els.website.setAttribute("aria-busy", "true");
+  playClick();
+  try {
+    const opened = await host.openExternal({ url: `http://localhost:${state.servePort}` }).catch(() => false);
+    if (!opened && !isPopupOpen()) rejectAction(t("website.unavailable"));
+  } finally {
+    els.website.removeAttribute("aria-busy");
   }
-  rejectAction(t("action.noWebsite"));
 });
 
 els.folder.addEventListener("click", () => {
@@ -580,7 +587,7 @@ els.folder.addEventListener("click", () => {
   }
   if (state.ui === "serving") {
     playClick();
-    openFolder(state.siteDir);
+    void openFolder(state.siteDir);
     return;
   }
   playClick();

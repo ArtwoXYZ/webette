@@ -327,6 +327,8 @@ body.booting .screen-btn>button::after {
     .btn-container button { transition: filter 100ms ease-out, margin-bottom 90ms ease-out; }
 }
 
+.screen-btn button[aria-busy] { cursor: progress; }
+
 /* ── Test button glow while the server runs ───────────────────── */
 
 .btn-container button.btn-glow {

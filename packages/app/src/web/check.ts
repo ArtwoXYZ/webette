@@ -66,7 +66,9 @@ export async function checkConsole(frameless: boolean) {
 
     await click("#dev.next-action");
     await click("#open-website.next-action");
+    await waitFor("browser", () => element("#open-website:not([aria-busy])"));
     await click("#open-folder");
+    await waitFor("file explorer", () => element("#open-folder:not([aria-busy])"));
     await click("#settings");
     await action("settings.logs");
     await waitFor("live activity", () => element(".journal ol li"));
