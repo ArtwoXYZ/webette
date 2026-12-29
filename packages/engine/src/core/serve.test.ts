@@ -82,3 +82,52 @@ test("serve can exclude drafts and recovers after an invalid edit without a rebu
     await handle.stop();
   }
 }, 16000);
+
+test("a page sees its own next save and detaches when its preview stops or a port changes hands", async () => {
+  using first = testSite({ "Home/text.md": "The __webette-version route" });
+  using second = testSite({ "Home/text.md": "Other site" });
+  first.tool({ serve: { watcherDebounceMs: 30, liveReloadIntervalMs: 10000 } });
+  const a = await serve(first.root, options, testLogger);
+  const base = `http://127.0.0.1:${a.port}`;
+  const read = async () => (await fetch(`${base}/home/`)).text();
+  const stamp = (html: string) => html.match(/data-webette-preview="([^"]+)"/)?.[1];
+  const watch = (id: string) => fetch(`${base}/__webette-version?watch=${encodeURIComponent(id)}`, {
+    signal: AbortSignal.timeout(4000),
+  });
+  let current: string;
+  try {
+    const page = await read();
+    const initial = stamp(page)!;
+    expect(initial).toBeTruthy();
+    expect(page.match(/<script data-webette-preview/g)).toHaveLength(1);
+    expect(stamp(first.read("home/index.html"))).toBeUndefined();
+    const checking = watch(initial);
+    first.write("Home/text.md", "Café de l’été");
+    current = await (await checking).text();
+    expect(current).not.toBe(initial);
+    const changed = await read();
+    expect(changed).toContain("Café de l’été");
+    expect(stamp(changed)).toBe(current);
+    // A save between the HTML request and the first check must reach that tab too.
+    expect(await (await watch(initial)).text()).toBe(current);
+
+    const tabs = [watch(current), watch(current)];
+    await Bun.sleep(70);
+    await a.stop();
+    for (const response of await Promise.all(tabs)) expect(await response.text()).toBe("stopped");
+  } finally {
+    await a.stop();
+  }
+
+  const b = await serve(second.root, { ...options, port: a.port }, testLogger);
+  try {
+    expect(await (await watch(current)).text()).toBe("stopped");
+    const other = await read();
+    expect(other).toContain("Other site");
+    expect(stamp(other)).not.toBe(current);
+  } finally {
+    await b.stop();
+  }
+  await first.build();
+  expect(first.read("home/index.html")).not.toContain("data-webette-preview");
+}, 12000);

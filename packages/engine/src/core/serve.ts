@@ -11,6 +11,7 @@ import { lstat } from "node:fs/promises";
 import { watch, type FSWatcher } from "node:fs";
 
 import { getEnv } from "../config/env";
+import { markPreview, PreviewUpdates } from "./live-reload";
 import { createPreviewBuilder } from "./build";
 import type { BuildOptions } from "./build";
 import { ReportedError, type Logger } from "../logging/logger";
@@ -41,15 +42,27 @@ export interface ServeHandle {
 }
 
 /** Files in the model and hosting settings are local build data. */
-async function previewResponse(req: Request, outputDir: string, version: string): Promise<Response> {
+async function previewResponse(
+  req: Request,
+  outputDir: string,
+  updates: PreviewUpdates,
+  interval: number,
+  server: Bun.Server<unknown>
+): Promise<Response> {
   const url = new URL(req.url);
   if (req.method !== "GET" && req.method !== "HEAD") {
     return new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } });
   }
   if (url.pathname === "/__webette-version") {
-    return new Response(version, { headers: { "Cache-Control": "no-store" } });
+    const watch = url.searchParams.get("watch");
+    if (watch !== null && req.method === "GET") {
+      server.timeout(req, 0);
+      return updates.check(watch, req.signal, interval);
+    }
+    return new Response(updates.version, { headers: { "Cache-Control": "no-store" } });
   }
 
+  const stamp = updates.stamp;
   let pathname: string;
   try {
     pathname = decodeURIComponent(url.pathname);
@@ -79,10 +92,11 @@ async function previewResponse(req: Request, outputDir: string, version: string)
   const file = await fileFor(parts);
   const target = file ?? await fileFor(["404.html"]);
   if (!target) return new Response("Not found", { status: 404 });
-  return new Response(Bun.file(target), {
+  const response = new Response(Bun.file(target), {
     status: file ? 200 : 404,
     headers: { "Cache-Control": "no-cache" },
   });
+  return req.method === "GET" && target.endsWith(".html") ? markPreview(response, stamp) : response;
 }
 
 export async function serve(
@@ -105,7 +119,6 @@ export async function serve(
   if ((options.exportModel?.only ?? toolEnv.build.exportModel.only) || !(options.readContent ?? toolEnv.build.readContent)) {
     throw new Error("A preview needs HTML. Enable content reading and turn off model-only export.");
   }
-  let buildVersion = Date.now().toString();
   const outputDir = path.join(rootDir, toolEnv.build.outputDirName);
   const { siteTemplatesRoot: templatesRoot } =
     await resolveTemplatesRoots({
@@ -120,15 +133,15 @@ export async function serve(
   const preview = createPreviewBuilder(rootDir, options, logger);
   await preview.render();
 
-  buildVersion = Date.now().toString();
-  scoped.debug("serve.initialBuildDone", { version: buildVersion });
+  const updates = new PreviewUpdates();
+  scoped.debug("serve.initialBuildDone", { version: updates.version });
 
   // 2. HTTP Server
   try {
     const server = Bun.serve({
       hostname: options.share ? "0.0.0.0" : "127.0.0.1",
       port: requestedPort,
-      fetch: (req) => previewResponse(req, outputDir, buildVersion),
+      fetch: (req, server) => previewResponse(req, outputDir, updates, toolEnv.serve.liveReloadIntervalMs, server),
     });
     const port = server.port ?? requestedPort;
 
@@ -160,8 +173,8 @@ export async function serve(
         pending = false;
         try {
           await preview.render();
-          buildVersion = String(Math.max(Date.now(), Number(buildVersion) + 1));
-          watchLogger.info("serve.rebuildSuccess", { version: buildVersion });
+          updates.changed();
+          watchLogger.info("serve.rebuildSuccess", { version: updates.version });
         } catch (error) {
           watchLogger.error("serve.rebuildError", {
             error: error instanceof Error ? error.message : String(error),
@@ -201,6 +214,7 @@ export async function serve(
       }
     } catch (error) {
       for (const watcher of watchers) watcher.close();
+      updates.close();
       await server.stop(true);
       throw error;
     }
@@ -216,7 +230,11 @@ export async function serve(
         stopped = true;
         clearTimeout(rebuildTimer);
         for (const watcher of watchers) watcher.close();
-        closing = Promise.all([server.stop(true), running]).then(() => {
+        updates.close();
+        // Let pending version checks finish, without waiting on paused media downloads.
+        const force = setTimeout(() => void server.stop(true), 250);
+        const drained = server.stop().finally(() => clearTimeout(force));
+        closing = Promise.all([drained, running]).then(() => {
           preview.clear();
           scoped.info("serve.stopped", { port });
         });

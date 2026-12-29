@@ -7,7 +7,7 @@ export default {
   },
   serve: {
     port: 4173, // dev server port
-    liveReloadIntervalMs: 1000, // live reload polling interval (ms)
+    liveReloadIntervalMs: 1000, // maximum wait for a live preview change (ms)
     watcherDebounceMs: 300, // watcher debounce (ms)
   },
   build: {

@@ -24,7 +24,7 @@ Du plus détaillé au plus sélectif, les niveaux sont `debug`, `info`, `warn` e
 
 ## Aperçu
 
-Le champ `port` fixe le port d’écoute. Avec `liveReloadIntervalMs`, vous réglez le temps entre deux vérifications dans le navigateur. Avec `watcherDebounceMs`, vous réglez le temps d’attente après une modification avant de relancer la génération. Ces deux durées sont en millisecondes. La valeur de `build.includeDrafts` règle la présence des brouillons dans l’aperçu. Une génération complète les exclut toujours.
+Le champ `port` fixe le port d’écoute. Dès que la nouvelle page est prête, le navigateur l’affiche. Quand rien ne change, `liveReloadIntervalMs` fixe le délai entre deux vérifications. Avec `watcherDebounceMs`, vous réglez le temps d’attente après une modification avant de relancer la génération. Ces deux durées sont en millisecondes. La valeur de `build.includeDrafts` règle la présence des brouillons dans l’aperçu. Une génération complète les exclut toujours.
 
 ## Sortie
 

@@ -131,6 +131,10 @@ The format and the release steps are described in
 
 ### Fixed
 
+- A preview tab now stays on its own site after **Stop**, even if another
+  project uses the same port. Visible tabs get the next successful save
+  right away. Background tabs catch up when you return to them.
+
 - A page and a collection with the same name now get separate addresses.
   An existing `cafe-2` keeps its name when `Cafe` and `Café` sit beside it.
   Collections in different branches can use the same local address.
