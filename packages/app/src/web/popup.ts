@@ -5,6 +5,7 @@ import { playClick, playError } from "./sounds";
 export interface PopupAction {
   label: string;
   onClick?: () => void | Promise<void>;
+  quiet?: boolean;
 }
 
 export interface MenuItem extends PopupAction {
@@ -47,7 +48,7 @@ function command(action: PopupAction) {
   button.type = "button";
   button.textContent = action.label;
   button.addEventListener("click", () => {
-    playClick();
+    if (!action.quiet) playClick();
     void follow(action.onClick);
   });
   return button;
@@ -65,7 +66,8 @@ export function showPopup(message: string, actions?: PopupAction[], body?: HTMLE
   popup.inert = false;
   title.textContent = message;
   position.textContent = "";
-  content.replaceChildren(...(body ? [body] : []));
+  // A cartridge stays in its socket while the controls beside it change.
+  if (body !== content.firstElementChild) content.replaceChildren(...(body ? [body] : []));
   content.hidden = !body;
   if (body?.matches(".text-panel, .output")) popup.setAttribute("aria-describedby", content.id);
   else popup.removeAttribute("aria-describedby");
@@ -93,7 +95,7 @@ export function showPopup(message: string, actions?: PopupAction[], body?: HTMLE
     content.removeAttribute("role");
     content.removeAttribute("aria-label");
   }
-  popup.querySelector<HTMLElement>("input, select, [tabindex='0'], button")?.focus({ preventScroll: true });
+  popup.querySelector<HTMLElement>("input, select, [tabindex='0'], button:enabled")?.focus({ preventScroll: true });
   popup.querySelector<HTMLElement>(".popup-frame")!.scrollTop = 0;
 }
 

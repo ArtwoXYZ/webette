@@ -1,0 +1,147 @@
+/* A 320 × 304 shell. The starter supplies just the picture and the name. */
+.cartridge {
+    container-type: inline-size;
+    position: relative;
+    display: block;
+    aspect-ratio: 320 / 304;
+    background: url("shell.svg") center / contain no-repeat;
+    filter: drop-shadow(0 0.3em 0.15em #0005);
+    isolation: isolate;
+}
+
+.cartridge .sticker {
+    position: absolute;
+    inset: 17.76% 10% 20.72%;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    border-radius: 1.4cqi;
+    background-color: var(--sage);
+    color: #1c1d19;
+    /* A 44:29 window for the bundled labels. Keep the title outside it. */
+    padding: 1.8cqi 3cqi 0;
+    box-shadow: inset 0 1px #fff8, 0 1px 2px #0005;
+}
+
+.cartridge .sticker img {
+    width: 100%;
+    /* A percentage height in WebKit can include the name's grid row. */
+    height: auto;
+    align-self: stretch;
+    aspect-ratio: auto;
+    min-width: 0;
+    min-height: 0;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 0.6cqi;
+    background: #22231f;
+    outline: 1px solid #0002;
+    outline-offset: -1px;
+    pointer-events: none;
+}
+
+.cartridge strong {
+    display: block;
+    color: inherit;
+    padding: 0.83cqi 0;
+    font: 700 5.65cqi/1.1 "Drafting Mono", monospace;
+    text-align: start;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+}
+
+/* The 360 × 396 socket takes a 320 × 304 cartridge. Its notches line
+   up with the catches after 80 units of travel. */
+.cartridge-slot {
+    --travel: 26.31579%;
+    --slide: 260ms;
+    position: relative;
+    aspect-ratio: 360 / 396;
+    isolation: isolate;
+    background: url("socket.svg") center / contain no-repeat;
+}
+
+.cartridge-slot .cartridge {
+    width: 88.88889%;
+    margin-inline: auto;
+    translate: 0 min(var(--press, 0px), 22.36842%);
+}
+
+.cartridge-slot.loaded .cartridge { translate: 0 var(--travel); }
+
+/* Keep the catches against the walls at x=22 and x=338. Each moves
+   12 units into the notch, with one unit of clearance. */
+.cartridge-slot::before, .cartridge-slot::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+    inset: 38.1313% auto auto 0.55556%;
+    width: 5.55556%;
+    height: 4.54545%;
+    background:
+        repeating-linear-gradient(90deg, #812b23 0 1px, #ff8975 1px 2px, transparent 2px 4px) center / 46% 58% no-repeat,
+        linear-gradient(#ff927c 0 10%, #ea5340 14%, #c93c2f 80%, #81251f 85%);
+    border-radius: 17%;
+    box-shadow: 0 0 0 1px #461b13, 0 2px 2px #151310aa, inset 1px 0 #ff9881;
+}
+
+.cartridge-slot::after { left: auto; right: 0.55556%; scale: -1 1; }
+.cartridge-slot.loaded::before { translate: 60% 0; }
+.cartridge-slot.loaded::after { translate: -60% 0; }
+
+.cartridge-slot .socket-front {
+    position: absolute;
+    z-index: 1;
+    /* Seat the shoulders (260 + 80) flush with the top of the socket. */
+    inset: 85.85859% 2.36111% 1.5%;
+    border-radius: .75% .75% 1.2% 1.2% / 5% 5% 8% 8%;
+    background: linear-gradient(#eeece2, #d5d2c8 18%, #bdbab1 80%, #a9a59a 90%, #67645d 90%);
+    box-shadow: inset 0 1px #fffdf6, inset 1px 0 #eae8df, inset -1px 0 #77746b, 0 0.2em 0.16em #0006;
+    pointer-events: none;
+}
+
+.socket-front::after {
+    content: "";
+    position: absolute;
+    inset: 33% 6% 44% auto;
+    width: 7%;
+    border-radius: 15%;
+    background-color: #494741;
+    box-shadow: 0 1px #efebe1, 0 -1px #444139, inset 0 1px 1px #1117;
+}
+
+.cartridge-slot.loaded:not(.reading) .socket-front::after {
+    background-color: #d7ff9f;
+    box-shadow: 0 0 0 1px #585a43, 0 0 0.47em #d3ff8c;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* The last push seats both catches. The light follows once the
+       console has had a moment to read the cartridge. */
+    .cartridge-slot .cartridge { transition: translate 175ms 45ms cubic-bezier(0.2, 0, 0.2, 1.14); }
+    .cartridge-slot .cartridge.pressing { transition: none; }
+    .cartridge-slot.loaded .cartridge { animation: insert-case var(--slide) linear; transition: none; }
+    .cartridge-slot.loaded { animation: lock-case 75ms var(--slide) linear; }
+    .cartridge-slot::before, .cartridge-slot::after { transition: translate 45ms ease-in; }
+    .cartridge-slot.loaded::before, .cartridge-slot.loaded::after {
+        transition: none;
+        animation: wait-for-case var(--slide) step-end;
+    }
+
+    @keyframes insert-case {
+        from { translate: 0 var(--from, 0%); animation-timing-function: cubic-bezier(.36, 0, .6, 1); }
+        56%, 86% { translate: 0 22.36842%; animation-timing-function: ease-in; }
+        to { translate: 0 var(--travel); }
+    }
+    @keyframes wait-for-case { from { translate: 0 0; } }
+    @keyframes lock-case {
+        0%, 100% { translate: 0; }
+        24% { translate: 0 .36%; }
+        62% { translate: 0 -.09%; }
+    }
+}
+
+@media (forced-colors: active) {
+    .cartridge { filter: none; }
+    .cartridge .sticker { border: 1px solid CanvasText; }
+}

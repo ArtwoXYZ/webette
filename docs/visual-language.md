@@ -68,6 +68,8 @@ first example usable without sound and understandable without JavaScript.
 The two reference styles are the [pause menus](../packages/app/src/web/menus.css)
 and [webette.org](../websites/webette.org/_templates/assets/css/site.css).
 The [hub](../websites/hub.webette.org/_templates/assets/css/hub.css)
-uses sage covers for cartridges. In the [manual](../websites/documentation/_templates/assets/css/style.css)
+shares the [cartridge shell](../packages/app/src/web/assets/cartridge)
+and its sage label with the console. Run `bun run package:hub` after
+editing the originals. In the [manual](../websites/documentation/_templates/assets/css/style.css)
 sage marks the current topic and the code you can try. Each site can be
 built from its own folder, so keep its CSS there.

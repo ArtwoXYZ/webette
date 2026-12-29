@@ -247,12 +247,20 @@ async function checkHub(output: string) {
     files.push(...names);
     for (const locale of ["/", "/fr/"]) {
       const section = locale + kind + "s/";
-      assert.deepEqual(links(await page(section)), names, section);
+      const shelf = await page(section);
+      assert.deepEqual(links(shelf), names, section);
+      if (kind === "starter") {
+        assert.equal(shelf.match(/class="cartridge"/g)?.length, starters.length, section);
+        assert(shelf.includes('href="/assets/cartridge/cartridge.css"'), section);
+      }
       for (const id of ids) {
         const path = section + id + "/";
         const html = await page(path);
         assert.deepEqual(links(html), [`${kind}-${id}.zip`], path);
         if (kind === "starter") {
+          assert(shelf.includes(`src="/assets/previews/${id}.png"`), section);
+          assert(html.includes('class="cartridge-slot loaded"'), path);
+          assert(html.includes('class="socket-front"'), path);
           assert(html.includes(`href="/assets/previews/${id}.png"`), path);
           assert.match(html, /<img [^>]+alt="[^"\s][^"]+"/, path);
         } else {

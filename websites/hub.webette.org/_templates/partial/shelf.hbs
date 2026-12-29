@@ -3,8 +3,10 @@
     {{#each entries}}
       <li>
         <a class="label" href="{{route}}">
-          <img width="880" height="580"{{#if @index}} loading="lazy"{{/if}} src="{{asset 'previews'}}/{{slug}}.png" alt="">
-          <strong>{{displayName this}}</strong>
+          <span class="cartridge"><span class="sticker">
+            <img width="880" height="580"{{#if @index}} loading="lazy"{{/if}} src="{{asset 'previews'}}/{{slug}}.png" alt="">
+            <strong>{{displayName this}}</strong>
+          </span></span>
         </a>
         <p>{{description}}</p>
         <a class="download" href="{{asset 'downloads'}}/starter-{{slug}}.zip" download>{{say "Download ZIP" "Télécharger le ZIP"}}<span class="sr-only"> {{say "for" "de"}} {{displayName this}}</span> <span aria-hidden="true">↓</span></a>

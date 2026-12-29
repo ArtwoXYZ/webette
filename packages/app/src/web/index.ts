@@ -364,7 +364,7 @@ function openFolderPopup(focus?: string): void {
   });
   items.push({
     label: t("starter.insert"),
-    onClick: () => insertStarter(dir => mountSite(dir, true), openFolderPopup),
+    onClick: () => insertStarter(dir => mountSite(dir, true), () => openFolderPopup(t("starter.insert"))),
   });
   showMenu(t(state.siteDir ? "folder.replacePrompt" : "folder.mountPrompt"), items, { pose: "magic", focus });
 }

@@ -2,7 +2,8 @@
 
 Download a starter from the hub. In the console choose **Folder →
 Insert a cartridge…** and select the ZIP. Check the picture and author.
-Use **Create a site**, name a new folder and choose its parent. **Test**
+Slide the cartridge down or press **Insert**. Name a new folder and
+choose where to save it. **Test**
 starts a preview. **Eject** returns to the folder menu and leaves the
 current site alone.
 
@@ -49,6 +50,10 @@ for `name`, `description`, `author` and `license`, a minimum webette version
 in `YYYY.M.patch` form for `webette`, and `_starter/label.png` for both
 `label` and `preview`. Use `title` and `lang` for the site's initial
 title and language. The name on the label can differ from the title.
+
+For an uncropped picture, use 880 × 580 pixels. The console and the hub
+fill the label from the top centre, cropping any excess at the bottom or
+sides. Leave the name out of the picture. It appears just underneath.
 
 The configuration must match the literal output of
 [`starterConfig`](../packages/app/src/shared/cartridge.ts) for these

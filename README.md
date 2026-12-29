@@ -52,6 +52,7 @@ sounds, including button clicks.
 
 Pick a starter. Each is a small working site with a first edit to try.
 In the console choose **Folder → Insert a cartridge…** and select its ZIP.
+Press the cartridge, name your new folder and choose where to save it.
 You can also unzip it yourself and open the resulting folder.
 
 | Start with | First thing to try |

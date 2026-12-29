@@ -12,7 +12,7 @@ _model/entries/playground/add-a-link.json  db8f70e06d6a9ef8
 _model/entries/playground/cross-entry-references.json  add21ab71f8058d1
 _model/entries/playground/custom-layout-for-an-entry.json  b2feab2db7f9d7ea
 _model/entries/playground/edit-your-text.json  c0018b81d855804d
-_model/entries/playground/go-further.json  bff65ad80e0aebaf
+_model/entries/playground/go-further.json  6b9172db427f0ee9
 _model/entries/playground/ignore-a-block.json  ffdc7686326b5469
 _model/entries/playground/insert-an-image-inline.json  653900ab4c5afd11
 _model/entries/playground/introduction.json  869797b8e9ef1c77
@@ -28,7 +28,7 @@ _model/indexes/collections/playground.json  ea069868b558c57f
 _model/indexes/root.json  de83ec56309c4b30
 _model/root-entries/my-page.json  1d1cf4e4d38d272d
 _model/root-entries/off-the-list.json  cc3df683bafd5024
-_model/site.json  fe88c7573879e3e9
+_model/site.json  b89062b3114090b5
 assets/audio/index.html  98038ec93bde0f88
 assets/css/init.css  61260233a01f0c8e
 assets/css/style.css  16bf3529262f9c33
@@ -144,7 +144,7 @@ playground/add-a-link/index.html  7513f08f34d9e9cd
 playground/cross-entry-references/index.html  7607b34933de9277
 playground/custom-layout-for-an-entry/index.html  8949090eb0d872f2
 playground/edit-your-text/index.html  2d880e4dc0b5868a
-playground/go-further/index.html  c50f18e5eed6367d
+playground/go-further/index.html  06184ae4ca7ffee1
 playground/ignore-a-block/index.html  b5b078759c952717
 playground/index.html  5a3ce922c04b1cc8
 playground/insert-an-image-inline/index.html  29df367bdcb0cb91

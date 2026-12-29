@@ -42,8 +42,10 @@ The format and the release steps are described in
   journal, show a portfolio, pin images, write a handbook or play a text adventure.
   Each site includes a first edit to try.
 
-- Choose **Folder → Insert a cartridge** to preview a starter, then
-  create your site in a new folder. Eject leaves the current site alone.
+- Choose **Folder → Insert a cartridge** to preview a starter. Slide it
+  into the console or press **Insert**. The catches click and the light
+  turns green when you can name the new folder. **Eject** leaves your
+  current site alone.
 
 - Two optional publishing plugins prepare Standard.site documents and
   Wayback Machine capture requests. Check the local plans before choosing

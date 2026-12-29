@@ -53,7 +53,7 @@ interface Note {
   type?: OscillatorType;
 }
 
-function playNotes(notes: Note[]): void {
+function effectOutput() {
   if (settings.muted) return;
   const audio = audioContext();
   if (!audio) return;
@@ -67,6 +67,13 @@ function playNotes(notes: Note[]): void {
     effects = audio.createGain();
     effects.connect(audio.destination);
   }
+  return { audio, effects };
+}
+
+function playNotes(notes: Note[]): void {
+  const output = effectOutput();
+  if (!output) return;
+  const { audio, effects } = output;
   const now = audio.currentTime;
   for (const note of notes) {
     const osc = audio.createOscillator();
@@ -114,6 +121,57 @@ export function playSuccess(): void {
 /** Tiny click for regular interactions. */
 export function playClick(): void {
   playNotes([{ freq: 880, at: 0, duration: 0.05, volume: 0.04 }]);
+}
+
+/** The console's confirmation, with a rounder low voice and a short shimmer. */
+export function playCartridgeReady(): void {
+  playNotes([
+    { freq: 659.25, at: 0, duration: 0.1, volume: 0.045 },
+    { freq: 783.99, at: 0.055, duration: 0.12, volume: 0.05 },
+    { freq: 1046.5, at: 0.115, duration: 0.32, volume: 0.05 },
+    { freq: 523.25, at: 0.115, duration: 0.38, volume: 0.075, type: "triangle" },
+    { freq: 2093, at: 0.17, duration: 0.26, volume: 0.025, type: "sine" },
+  ]);
+}
+
+/** Plastic catches, a scrape along the guides and the stop on the way out. */
+export function playCartridge(action: "insert" | "eject"): void {
+  const output = effectOutput();
+  if (!output) return;
+  const { audio, effects } = output;
+  const rate = audio.sampleRate;
+  const buffer = audio.createBuffer(1, Math.ceil(rate * (action === "insert" ? 0.06 : 0.24)), rate);
+  const samples = buffer.getChannelData(0);
+  function tap(at: number, pitch: number, level: number) {
+    const start = Math.round(at * rate);
+    for (let i = start; i < Math.min(samples.length, start + rate * 0.05); i++) {
+      const t = (i - start) / rate;
+      const strike = (Math.random() - 0.5) * 0.34 * Math.exp(-t * 290);
+      const phase = 2 * Math.PI * pitch * t;
+      const body = Math.sin(phase) + 0.6 * Math.sin(2.8 * phase);
+      samples[i] = samples[i]! + level * (strike + 0.046 * body * Math.exp(-t * 145));
+    }
+  }
+  if (action === "insert") {
+    tap(0, 465, 1);
+    tap(0.009, 610, 0.8);
+  } else {
+    tap(0, 870, 0.64);
+    tap(0.018, 1080, 0.54);
+    // The catches clear the case after 45 ms. The case then slides up.
+    let friction = 0;
+    for (let i = Math.ceil(0.045 * rate); i < 0.175 * rate; i++) {
+      const progress = (i / rate - 0.045) / 0.13;
+      friction = friction * 0.78 + (Math.random() - 0.5) * 0.032;
+      samples[i] = friction * Math.sin(Math.PI * progress);
+    }
+    tap(0.172, 355, 0.73);
+    tap(0.191, 510, 0.26);
+  }
+  const source = audio.createBufferSource();
+  source.buffer = buffer;
+  source.connect(effects);
+  source.start();
 }
 
 // ── Background music ────────────────────────────────────────────

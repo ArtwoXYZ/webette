@@ -470,22 +470,40 @@ body:not(.powered-off) #console-panel[inert] .fx-blink::after {
 .journal ol:empty { flex: 0; padding: 0; }
 .journal:has(ol:empty) { justify-content: center; }
 
-.cartridge-slot { align-self: safe center; }
-.cartridge-label {
+.starter {
+    align-self: safe center;
     display: grid;
     align-items: center;
-    grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
-    gap: 0.6em 1.3em;
-    padding: 1em;
-    background-color: var(--sage);
-    color: var(--ink);
-    border-radius: 0.38em;
-    border-bottom: 0.25em solid #809576;
+    grid-template-columns: minmax(0, 44%) minmax(0, 1fr);
+    gap: 1em 6%;
+    padding-block: 0.5em;
 }
 
-.cartridge-label img { width: 100%; }
-.cartridge-label small { grid-column: 1 / -1; font-size: 0.8em; }
-.cartridge-label strong { display: block; font: bold 1.3em/1.2 var(--font-main); margin-bottom: 0.3em; }
+.starter .cartridge-slot {
+    width: min(100%, 43cqh, 405px);
+    justify-self: center;
+}
+.starter .cartridge { touch-action: none; cursor: grab; }
+.starter .cartridge:active { scale: 1; cursor: grabbing; }
+.starter .cartridge:disabled { cursor: default; opacity: 1; }
+.starter-details { line-height: 1.42; gap: 0.55em; }
+.starter-details small { font-size: max(14px, 0.83em); color: var(--subtle); }
+.starter-details .starter-hint { color: var(--gold); font-weight: 600; margin-top: 0.7em; }
+.popup-frame .starter label { grid-template-columns: minmax(0, 1fr); gap: 0.55em; }
+.starter-details input { font-size: max(16px, 1em); }
+.starter-details [role="alert"] { font-size: 0.91em; }
+
+@container console (max-height: 424px) and (min-aspect-ratio: 4/5) {
+    .starter { grid-template-columns: minmax(0, 40%) minmax(0, 1fr); gap: 4%; }
+    .starter .cartridge-slot { position: sticky; align-self: start; top: 0.5em; }
+    .starter-details { gap: 0.4em; }
+}
+
+@container console ((max-width: 555px) and (min-height: 425px)) or (max-aspect-ratio: 4/5) {
+    .starter { grid-template-columns: minmax(0, 1fr); gap: 0.5em; }
+    .starter .cartridge-slot { width: min(78%, 31cqh, 340px); }
+    .starter-details .starter-hint { margin-top: 0.3em; }
+}
 
 @container console (max-width: 750px) or (max-height: 520px) {
     .popup-frame { width: 88%; height: 85%; gap: 0.7em; }
@@ -510,8 +528,6 @@ body:not(.powered-off) #console-panel[inert] .fx-blink::after {
     .popup-frame label { gap: 0.4em; }
     .menu-list button { padding-right: 0.7em; }
     .menu-list button span { font-size: 1em; }
-    .cartridge-label { grid-template-columns: 1fr; }
-    .cartridge-label img { width: 80%; }
 }
 
 @container console (max-aspect-ratio: 4/5) and (min-height: 480px) {
@@ -554,7 +570,6 @@ body:not(.powered-off) #console-panel[inert] .fx-blink::after {
     .popup-frame { animation: open-menu 150ms cubic-bezier(0.2, 0, 0, 1); }
     .menu-list button:focus::before { animation: place-cursor 110ms ease-out; }
     .popup-frame button { transition: scale 130ms cubic-bezier(0.2, 0, 0, 1); }
-    .cartridge-label { animation: insert-cartridge 180ms ease-out; }
 }
 
 @keyframes open-menu {
@@ -565,10 +580,6 @@ body:not(.powered-off) #console-panel[inert] .fx-blink::after {
     from { transform: translateX(-0.2em); }
 }
 
-@keyframes insert-cartridge {
-    from { transform: translateY(-18%); }
-    to { transform: translateY(0); }
-}
 
 .popup-frame .music-volume {
     margin-top: 0.7em;

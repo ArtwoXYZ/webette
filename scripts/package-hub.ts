@@ -31,6 +31,10 @@ export async function buildDownloads(destination: string) {
     await mkdir(path.dirname(target), { recursive: true });
     await Bun.write(target, content);
   };
+  // Keep the catalogue portable and its cartridges identical to the console's.
+  for (const name of ["cartridge.css", "shell.svg", "socket.svg"]) {
+    await file("cartridge/" + name, await readFile(path.join(repo, "packages/app/src/web/assets/cartridge", name)));
+  }
   for (const id of starters) {
     const files = await folderContents(path.join(repo, "starters", id));
     await file(`previews/${id}.png`, files["_starter/label.png"]!);

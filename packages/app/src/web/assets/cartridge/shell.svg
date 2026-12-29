@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 304" fill="none">
+  <defs>
+    <linearGradient id="shell" x1="0" x2=".8" y1="0" y2="1">
+      <stop stop-color="#f4f1e7"/><stop offset="1" stop-color="#c1bdb3"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#66635d"/><stop offset=".04" stop-color="#9f9a90"/>
+      <stop offset=".96" stop-color="#8d8a81"/><stop offset="1" stop-color="#54524d"/>
+    </linearGradient>
+    <linearGradient id="brass" x2="0" y2="1">
+      <stop stop-color="#a55f27"/><stop offset=".48" stop-color="#f7cf72"/><stop offset="1" stop-color="#c1883d"/>
+    </linearGradient>
+    <pattern id="contacts" width="9" height="32" patternUnits="userSpaceOnUse" y="271">
+      <rect x="1" width="6" height="31" rx="1" fill="url(#brass)"/>
+    </pattern>
+    <g id="grip">
+      <path d="M0 1h74M0 8h74M0 15h74M0 22h74" stroke="#fffdf5" stroke-width="4" stroke-linecap="round"/>
+      <path d="M0 0h74M0 7h74M0 14h74M0 21h74" stroke="#969388" stroke-width="4" stroke-linecap="round"/>
+      <path d="M0 1h74M0 8h74M0 15h74M0 22h74" stroke="#b5b1a6" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g id="screw">
+      <circle cy="1" r="6.5" fill="#efede5"/><circle r="6.5" fill="#67655e"/>
+      <circle r="4.8" fill="#a5a298"/><path d="m-3 3 6-6" stroke="#484742" stroke-width="2"/>
+    </g>
+    <path id="outline" d="M12 2h296q10 0 10 10v51h-13v28h13v169h-13v36h-42v-22H57v22H15v-36H2V91h13V63H2V12Q2 2 12 2Z"/>
+  </defs>
+  <!-- The plug sits behind the case. The bottom of the label stays above the slot. -->
+  <rect x="39" y="258" width="242" height="46" rx="2" fill="#31342c"/>
+  <path fill="url(#contacts)" d="M58 271h204v32H58z"/>
+  <use href="#outline" transform="translate(0 6)" fill="url(#edge)" stroke="#242521" stroke-width="3"/>
+  <use href="#outline" fill="url(#shell)" stroke="#77756d" stroke-width="2"/>
+  <path d="M4 61V13q0-9 9-9h294q9 0 9 9M4 93v165m13 4v32" stroke="#fffdf7" stroke-width="3"/>
+  <path d="M316 13v48m0 32v166m-13 3v32" stroke="#aba89d" stroke-width="3"/>
+  <use href="#grip" x="28" y="15"/><use href="#grip" x="218" y="15"/>
+  <rect x="117" y="10" width="86" height="34" rx="17" fill="#fffdf5"/>
+  <rect x="117" y="8" width="86" height="34" rx="17" fill="#89867d"/>
+  <rect x="119" y="11" width="82" height="30" rx="15" fill="#373934"/>
+  <g transform="translate(143.5 16) skewX(-23)">
+    <path d="M0 0h11v19H0z" fill="#ff7560"/><path d="M15 0h11v19H15z" fill="#f4cb70"/>
+    <path d="M30 0h11v19H30z" fill="#bed6ae"/>
+  </g>
+  <rect x="28" y="51" width="264" height="195" rx="9" fill="#f0ede4"/>
+  <rect x="28" y="49" width="264" height="195" rx="9" fill="#77746b"/>
+  <rect x="30" y="52" width="260" height="191" rx="7" fill="#514f49"/>
+  <use href="#screw" x="23" y="251"/><use href="#screw" x="297" y="251"/>
+  <path d="M145 249h30l-15 11Z" fill="#eeebe2"/><path d="M145 247h30l-15 11Z" fill="#8d8a81"/>
+  <path d="M151 249h18l-9 6Z" fill="#b1ada3"/>
+  <path d="M31 270h11v26H31zM278 270h11v26h-11z" fill="#928d82"/>
+  <path d="M32 272h9v24h-9zM279 272h9v24h-9z" fill="#aea99e"/>
+</svg>
