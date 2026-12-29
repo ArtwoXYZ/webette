@@ -29,8 +29,9 @@ The format and the release steps are described in
   with reduced motion. Press a console key on the page to see the app
   in action. Switching languages keeps you on the same page.
 
-- Browse starter previews and plugin examples in the hub. Each page
-  explains what to try and links to the ZIP for that item.
+- Browse the hub in English or French. Open a cartridge to read the first
+  steps, or download the ZIP directly from the catalogue. Both languages
+  point to the same six starters and five plugins.
 
 - Six starter sites are available as separate ZIPs. Start a blog or a travel
   journal, show a portfolio, pin images, write a handbook or play a text adventure.

@@ -1,3 +1,3 @@
-# Choose a site folder.
+# Pick a cartridge.
 
-A starter is a working website you can make your own. Download a ZIP, open **Folder** in webette and choose **Insert a cartridge**. You can also unzip it yourself and open the folder.
+Each starter is a working website. Download the ZIP, then choose **Folder → Insert a cartridge** in webette. You can edit every file.

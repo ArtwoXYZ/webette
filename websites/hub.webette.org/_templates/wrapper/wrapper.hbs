@@ -1,30 +1,41 @@
 <!doctype html>
-<html lang="{{site.lang}}">
+<html lang="{{say 'en' 'fr'}}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{#unless (eq entry.route "/")}}{{#if collection}}{{#if (eq entry.route collection.route)}}{{displayName collection}}{{else}}{{displayName entry}}{{/if}} · {{/if}}{{/unless}}{{site.title}}</title>
-  <meta name="description" content="{{#if entry.description}}{{entry.description}}{{else}}{{site.description}}{{/if}}">
+  <title>{{#unless (home)}}{{#if (eq entry.route collection.route)}}{{displayName collection}}{{else}}{{displayName entry}}{{/if}} · {{/unless}}{{say "webette hub" "Catalogue webette"}}</title>
+  <meta name="description" content="{{#if entry.description}}{{entry.description}}{{else if collection.description}}{{collection.description}}{{else}}{{say site.description 'Téléchargez un modèle de site ou ajoutez une extension à votre site webette.'}}{{/if}}">
+  {{#if (eq layoutName "lost")}}
+    <meta name="robots" content="noindex">
+  {{else}}
+    <link rel="canonical" href="{{site.url}}{{entry.route}}">
+    <link rel="alternate" hreflang="en" href="{{site.url}}{{address 'en'}}">
+    <link rel="alternate" hreflang="fr" href="{{site.url}}{{address 'fr'}}">
+  {{/if}}
   <link rel="stylesheet" href="{{asset 'css/fonts.css'}}">
   <link rel="stylesheet" href="{{asset 'css/hub.css'}}">
   {{{iconsHead}}}
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">{{say "Skip to content" "Aller au contenu"}}</a>
   <header class="site-header">
-    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">webette <span>hub</span></span></a>
+    <a class="brand" href="{{say '/' '/fr/'}}"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">webette <span>{{say "hub" "catalogue"}}</span></span></a>
     <nav class="site-nav" aria-label="Catalogue">
-      <a href="/starters/"{{#if (eq collection.slug "starters")}} aria-current="true"{{/if}}>Starters</a>
-      <a href="/plugins/"{{#if (eq collection.slug "plugins")}} aria-current="true"{{/if}}>Plugins</a>
-      <a href="https://tangled.org/artwo.xyz/webette">Source ↗</a>
+      {{#each (sections)}}
+        <a href="{{route}}"{{#if (eq route @root.collection.route)}} aria-current="{{#if (eq route @root.entry.route)}}page{{else}}true{{/if}}"{{/if}}>{{displayName this}}</a>
+      {{/each}}
+      <a href="https://tangled.org/artwo.xyz/webette/tree/dev">{{say "Source" "Code source"}} <span aria-hidden="true">↗</span></a>
     </nav>
+    {{#unless (eq layoutName "lost")}}
+      <a class="language" lang="{{say 'fr' 'en'}}" hreflang="{{say 'fr' 'en'}}" href="{{address (say 'fr' 'en')}}">{{say "Français" "English"}}</a>
+    {{/unless}}
   </header>
   <main id="main">
     {{> (lookup . "layoutName")}}
   </main>
   <footer>
-    <a href="/">webette hub</a>
-    <p>Made with <a href="https://tangled.org/artwo.xyz/webette">webette</a> by <a href="https://artwo.xyz">Artwo</a>. Each download includes its own credits and licence.</p>
+    <a href="{{say '/' '/fr/'}}">{{say "webette hub" "Catalogue webette"}}</a>
+    <p>{{say "Made with" "Fait avec"}} <a href="https://tangled.org/artwo.xyz/webette">webette</a> {{say "by" "par"}} <a href="https://artwo.xyz/">Artwo</a>. {{say "Each ZIP includes its own credits and licence." "Chaque ZIP contient ses crédits et sa licence."}}</p>
   </footer>
   {{{liveReloadScript}}}
 </body>

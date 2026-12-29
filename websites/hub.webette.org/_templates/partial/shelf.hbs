@@ -1,13 +1,13 @@
-{{#if (eq kind "starters")}}
+{{#if (eq (sectionId folder) "starters")}}
   <ul class="starters">
     {{#each entries}}
       <li>
         <a class="label" href="{{route}}">
-          <img width="880" height="580" src="{{asset 'previews'}}/{{slug}}.png" alt="">
-          <strong>{{displayName}}</strong>
+          <img width="880" height="580"{{#if @index}} loading="lazy"{{/if}} src="{{asset 'previews'}}/{{slug}}.png" alt="">
+          <strong>{{displayName this}}</strong>
         </a>
         <p>{{description}}</p>
-        <a class="download" href="{{asset 'downloads'}}/starter-{{slug}}.zip" download>Download ZIP<span class="sr-only"> for {{displayName}}</span> <span aria-hidden="true">↓</span></a>
+        <a class="download" href="{{asset 'downloads'}}/starter-{{slug}}.zip" download>{{say "Download ZIP" "Télécharger le ZIP"}}<span class="sr-only"> {{say "for" "de"}} {{displayName this}}</span> <span aria-hidden="true">↓</span></a>
       </li>
     {{/each}}
   </ul>
@@ -16,11 +16,11 @@
     {{#each entries}}
       <li>
         <div>
-          <a class="name" href="{{route}}">{{displayName}}</a>
+          <a class="name" href="{{route}}">{{displayName this}}</a>
           <p>{{description}}</p>
         </div>
         {{#with (firstBlockOfType blocks "text")}}<pre>{{content.raw}}</pre>{{/with}}
-        <a class="download" href="{{asset 'downloads'}}/plugin-{{slug}}.zip" download>Download ZIP<span class="sr-only"> for {{displayName}}</span> <span aria-hidden="true">↓</span></a>
+        <a class="download" href="{{asset 'downloads'}}/plugin-{{slug}}.zip" download>{{say "Download ZIP" "Télécharger le ZIP"}}<span class="sr-only"> {{say "for" "de"}} {{displayName this}}</span> <span aria-hidden="true">↓</span></a>
       </li>
     {{/each}}
   </ul>
