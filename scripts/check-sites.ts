@@ -162,6 +162,7 @@ if (import.meta.main) {
   try {
     await downloads(temp);
     await checkWebsite(temp, "hub.webette.org", "hub.webette.org");
+    await checkWebsite(temp, "documentation", "doc.webette.org");
   } finally {
     await rm(temp, { recursive: true, force: true });
   }

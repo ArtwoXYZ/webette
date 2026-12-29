@@ -30,7 +30,7 @@ Every endpoint except the log stream answers in JSON:
 
 The active site is the last one given to `/build` or `/serve`. Both log
 endpoints read its log file, `<site>/<logging.dirName>/logs.jsonl`
-(see [logging.md](logging.md)).
+(see [Logging](../websites/documentation/03%20Reference/12%20Logging/01%20Guide.md)).
 
 ## Site settings
 

@@ -1,43 +1,16 @@
+// The manual uses the same site structure as the folders it explains.
 export default {
   site: {
-    title: "Webette Documentation",
+    title: "webette documentation",
     lang: "en",
+    url: "https://doc.webette.org",
+    author: "Artwo",
+    description: "Your folders already know what your website wants to be.",
+    icons: { source: "_templates/assets/images/bebette-pixel-1024.png", themeColor: "#1f1f1f" },
   },
-
-  collections: {
-    pages: {
-      path: "01 pages",
-      name: "Pages",
-      slug: "pages",
-    },
-    learn: {
-      path: "02 learn",
-      name: "Learn",
-      slug: "learn",
-    },
-    reference: {
-      path: "03 reference",
-      name: "Reference",
-      slug: "reference",
-    },
-    cookbook: {
-      path: "04 cookbook",
-      name: "Cookbook",
-      slug: "cookbook",
-    },
-    internals: {
-      path: "05 internals",
-      name: "Internals",
-      slug: "internals",
-    },
-  },
-
   templates: {
     root: "_templates",
-    assets: {
-      dir: "assets",
-      publicBase: "/assets",
-    },
+    assets: { dir: "assets", publicBase: "/assets" },
     default: {
       wrapper: "wrapper/wrapper.hbs",
       layout: "layout/entry.hbs",
@@ -45,18 +18,7 @@ export default {
       notFound: "layout/not-found.hbs",
       accessForbidden: "layout/access-forbidden.hbs",
     },
-    custom: {
-      entry: {
-        "pages/home": "layout/welcome.hbs",
-      },
-    },
+    custom: { index: { root: "layout/welcome.hbs" } },
   },
-
-  index: {
-    root: { collection: "pages", entry: "home" },
-  },
-
-  markdown: {
-    headingShift: 0,
-  },
+  markdown: { externalLinks: false },
 };

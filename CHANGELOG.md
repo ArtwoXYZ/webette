@@ -103,5 +103,9 @@ The format and the release steps are described in
 
 ### Docs
 
+- The manual now walks through a first site, explains the file conventions
+  and includes working examples for a reading list, home page and RSS feed.
+  Find the command line, settings, templates and plugin reference there too.
+
 - **What webette exposes on your machine**: `docs/privacy.md` lists the local
   servers, what is written where, and what the app opens outside its window.

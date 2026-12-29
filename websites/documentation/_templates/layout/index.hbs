@@ -1,21 +1,10 @@
-<main>
-  <article>
-    {{#menu}}
-      {{#if collection}}
-        <h2>{{displayName collection}}</h2>
-        <p>Collection index.</p>
-
-        {{#if currentCollectionItem.children}}
-          {{> navigation-items items=currentCollectionItem.children}}
-        {{/if}}
-      {{else}}
-        <h2>Site index</h2>
-        <p>You can browse all collections and entries of this demo site.</p>
-
-        {{> navigation-items items=items}}
-      {{/if}}
-    {{/menu}}
-  </article>
-</main>
-
-{{> footer}}
+<article class="prose">
+  <a class="folder" href="/">← Get started</a>
+  <h1>{{displayName collection}}</h1>
+  <p>{{collection.description}}</p>
+  <ol class="topics">
+    {{#each entries}}
+      <li><a href="{{route}}">{{displayName}}</a><p>{{description}}</p></li>
+    {{/each}}
+  </ol>
+</article>
