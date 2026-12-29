@@ -4,19 +4,20 @@ import { copyFile, mkdir, mkdtemp, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { cartridgeSlot, packFiles } from "../packages/app/src/shared/cartridge";
-import { build, Logger } from "../packages/engine/src/index";
+import { build, buildPublic, Logger } from "../packages/engine/src/index";
 import { assets, buildDownloads, folderContents, plugins, starters } from "./package-hub";
 
-export async function buildClean(root: string, now?: Date) {
+export async function buildClean(root: string, options: { now?: Date; destination?: string } = {}) {
   const temp = await mkdtemp(join(tmpdir(), "webette-log-"));
   try {
     const log = join(temp, "check.jsonl");
     const logger = new Logger({ locale: "en", scope: "site", logFilePath: log, minLevel: "warn" });
-    await build(root, { verbose: false, includeDrafts: false, now }, logger);
+    if (options.destination) await buildPublic(root, options.destination, logger);
+    else await build(root, { verbose: false, includeDrafts: false, now: options.now }, logger);
     if (await Bun.file(log).exists()) {
       assert.equal(await Bun.file(log).text(), "", `Build warnings in ${root}`);
     }
-    return join(root, "_public");
+    return options.destination ?? join(root, "_public");
   } finally {
     await rm(temp, { recursive: true, force: true });
   }
@@ -190,11 +191,8 @@ export async function checkWebsite(temp: string, folder: string, host: string) {
   const root = join(temp, host);
   await mkdir(root, { recursive: true });
   await copySite(resolve(import.meta.dir, "../websites", folder), root);
-  const built = await buildClean(root);
-  // Only test and package files that can go in the public document root.
-  const output = join(temp, "public", host);
-  await mkdir(output, { recursive: true });
-  await copySite(built, output);
+  // Use the same public copy as the desktop console.
+  const output = await buildClean(root, { destination: join(temp, host + "-public") });
   const { pages, links } = await checkPages(output, host);
   console.log(`${host}: ${pages} pages, ${links} references`);
   if (host === "webette.org") await checkLanguages(output, host);

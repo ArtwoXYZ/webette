@@ -12,7 +12,7 @@ function contains(parent: string, child: string) {
   return relative !== ".." && !relative.startsWith(".." + path.sep) && !path.isAbsolute(relative);
 }
 
-async function validateOutput(config: BuildConfig) {
+async function validateOutput(config: BuildConfig, temporary: boolean) {
   const { rootDir, outputDir, site, toolEnv, scoped, locale } = config;
   const logs = path.join(rootDir, toolEnv.logging.dirName);
   const templates = path.resolve(rootDir, config.siteTemplatesRoot ?? toolEnv.templates.root);
@@ -26,7 +26,7 @@ async function validateOutput(config: BuildConfig) {
     if (media?.outputDir !== undefined) checkOutputName(media.outputDir);
   }
   const existing = await checkLocalPath(rootDir, name);
-  if (!existing) return;
+  if (!existing || temporary) return;
   if (!existing.isDirectory()) {
     scoped.error("build.outputNotDirectory", { outputDir });
     throw new Error(t(locale, "build.outputNotDirectory", { outputDir }));
@@ -52,8 +52,9 @@ async function checkExistingFiles(dir: string): Promise<void> {
 export async function withBuildOutput<T>(
   config: BuildConfig,
   render: (working: BuildConfig) => Promise<T>,
+  { temporary = false } = {},
 ): Promise<T> {
-  await validateOutput(config);
+  await validateOutput(config, temporary);
   const only = config.exportModel.only;
 
   const destination = only ? config.exportModel.dir : config.outputDir;
@@ -77,6 +78,7 @@ export async function withBuildOutput<T>(
       },
     });
 
+    if (temporary) return result;
     await removeEmptyDirectories(outputDir, outputDir);
     if (!only && config.overwrite === "replace-files") {
       await publishFiles(config, outputDir);

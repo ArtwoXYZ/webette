@@ -57,7 +57,7 @@ if (!(await loadSharp())) {
 }
 
 await rm(outputDir, { recursive: true, force: true });
-await buildClean(siteDir, buildClock);
+await buildClean(siteDir, { now: buildClock });
 const { pages, links, external } = await checkPages(outputDir);
 for (const url of external) {
   const host = new URL(url).hostname;
