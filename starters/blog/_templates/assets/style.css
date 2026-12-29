@@ -1,0 +1,46 @@
+* { box-sizing: border-box }
+body { margin: 0; overflow-wrap: anywhere }
+.skip { position: absolute; left: 1rem; top: -10rem; z-index: 1; background: white; color: black; padding: .6rem }
+.skip:focus { top: 1rem }
+a { color: inherit; text-underline-offset: .18em }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px }
+figure { margin: 1.4em 0 }
+img, video, audio { display: block; max-width: 100%; height: auto }
+audio { height: 54px }
+pre { max-width: 100%; overflow: auto }
+table { display: block; max-width: 100%; overflow-x: auto }
+.text { white-space: pre-wrap }
+@font-face { font-family: Drafting; src: url(regular.woff2); font-display: swap }
+:root { --ink: #1e2c47; --stamp: #ac3822; --paper: #fcf7e9; --mono: Drafting, monospace }
+body { padding: 0 clamp(20px, 6vw, 7rem); margin: auto; max-width: 76rem; background: var(--paper); color: var(--ink); font: 1.18rem/1.58 Georgia, serif }
+.mast, footer, nav, .mark { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; align-items: center }
+.mast, footer, .page > a { font: .9rem/1.5 var(--mono) }
+.mast, footer { padding: 1.25rem 0; justify-content: space-between }
+.mast { border-bottom: 3px double }
+.mark { gap: .6rem; text-decoration: none }
+.mark span { color: var(--stamp); font: 1.8rem/1 serif }
+nav a { text-decoration: none }
+a:hover { color: var(--stamp); text-decoration: underline }
+.intro { margin: clamp(2.5rem, 7vw, 6rem) 0 }
+h1, h2, h3 { font-weight: normal; line-height: 1.02; letter-spacing: -.04em; text-wrap: balance }
+h1 { margin: 0; font-size: clamp(3rem, 10.7vw, 8.5rem) }
+.intro p { margin: .85rem 0 0; font-style: italic; font-size: clamp(1.15rem, 2.1vw, 1.5rem) }
+.letters { margin: 0; padding: 0; list-style: none; counter-reset: letter }
+.letters li { border-top: 1px solid; counter-increment: letter }
+.letters a { display: flex; gap: min(4vw, 3rem); align-items: center; padding: 1.45em 0; text-decoration: none }
+.letters a::before { content: counter(letter,decimal-leading-zero); font: 1rem var(--mono); color: var(--stamp) }
+.letters h2 { font-size: clamp(1.8rem, 3.65vw, 3rem); margin: 0 }
+.letters p { margin: .35rem 0 0; font-size: 1rem; line-height: 1.35 }
+.letters a > div { flex: 1 }
+.letters img { width: 15%; max-height: 5rem; object-fit: cover }
+.arrow { font: 1.9rem/1 Georgia, serif; color: var(--stamp) }
+.page { max-width: 38rem; margin: clamp(3rem, 6vw, 6rem) auto }
+.page h1 { font-size: clamp(2.8rem, 7vw, 5rem); margin: 1.8rem 0 }
+article { margin: 0 0 2.4em }
+article img { width: 100% }
+footer { margin-top: 2rem; border-top: 3px double }
+@media (max-width: 30rem) {
+  .mast { padding: 1rem 0 }
+  .letters a::before { display: none }
+  .letters img { display: none }
+}

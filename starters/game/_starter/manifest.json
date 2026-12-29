@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "id": "game",
+  "name": "Text adventure",
+  "description": "A branching railway story with three endings.",
+  "author": "webette",
+  "license": "Apache-2.0 + CC BY 4.0",
+  "webette": "2026.10.0",
+  "label": "_starter/label.png",
+  "preview": "_starter/label.png",
+  "title": "The Night Line",
+  "lang": "en"
+}

@@ -1,0 +1,52 @@
+* { box-sizing: border-box }
+body { margin: 0; overflow-wrap: anywhere }
+.skip { position: absolute; left: 1rem; top: -10rem; z-index: 1; background: white; color: black; padding: .6rem }
+.skip:focus { top: 1rem }
+a { color: inherit; text-underline-offset: .18em }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px }
+figure { margin: 1.4em 0 }
+img, video, audio { display: block; max-width: 100%; height: auto }
+audio { height: 54px }
+pre { max-width: 100%; overflow: auto }
+table { display: block; max-width: 100%; overflow-x: auto }
+.text { white-space: pre-wrap }
+@font-face { font-family: Drafting; src: url(regular.woff2); font-display: swap }
+:root { --ink: #282222; --paper: #f7f5ec; --accent: #874725 }
+body { max-width: 96rem; margin: auto; padding: 0 clamp(.875rem, 3.5vw, 4rem); background: var(--paper); color: var(--ink); font: 1.15rem/1.52 Georgia, serif }
+.mast, footer, nav { display: flex; justify-content: space-between; gap: .6rem 1.15rem; flex-wrap: wrap; align-items: center }
+.mast, footer { padding: 1.25rem 0; font: .88rem/1.25 Drafting, monospace }
+.mark { color: var(--accent) }
+.mast a { text-decoration: none }
+nav a:hover, nav [aria-current] { text-decoration: underline }
+.intro { text-align: center; margin: 2.25rem auto 3rem }
+h1, h2 { line-height: 1; margin: 0; font-weight: normal; letter-spacing: -.04em }
+h1 { font-size: clamp(2.8rem, 8.5vw, 6.5rem) }
+.intro p { margin: .9rem 0 0; text-wrap: balance }
+.pins { list-style: none; margin: 0; padding: 0; column-count: 3; column-gap: clamp(.85rem, 1.8vw, 2.25rem) }
+.pins li { display: inline-block; width: 100%; break-inside: avoid; margin-bottom: 1.5rem; vertical-align: top }
+.pins a { display: block; text-decoration: none }
+.pins a:hover h2 { text-decoration: underline; text-underline-offset: .2em }
+.pins img { width: 100%; border-radius: .25rem }
+.pins h2 { margin: .75rem 0 .4rem; font: .9rem/1.2 Drafting, monospace; letter-spacing: 0 }
+.pins p { margin: 0; line-height: 1.25 }
+.pins li:nth-child(3n) img { aspect-ratio: 1; object-fit: cover }
+.note { border-radius: .25rem; background: #e9bd7a; padding: clamp(1rem, 2vw, 2rem) }
+.note p { font: italic clamp(1.45rem, 3vw, 3rem)/1.14 Georgia, serif; text-wrap: balance; letter-spacing: -.035em }
+.note h2 { margin: 0 0 2.5rem }
+.pins li:nth-child(3n + 1) .note { background: #d3ddc6 }
+.pins li:nth-child(5n) .note { background: #b6cbdc }
+.pins li:nth-child(7n) .note { background: #eebdb4 }
+.page { max-width: 40rem; margin: 2.5rem auto }
+.page h1 { margin: .45em 0; text-wrap: balance }
+.page img { width: 100% }
+.subtitle { font-style: italic }
+footer { border-top: 1px solid; margin-top: 2rem }
+@media (max-width: 48rem) {
+  .pins { column-count: 2; font-size: 1rem }
+  .pins .note p { font-size: clamp(1.18rem, 4.5vw, 1.8rem) }
+  .pins h2 { font-size: .79rem }
+  .intro { margin: 1.5rem auto 2rem }
+}
+@media (max-width: 22rem) {
+  .pins { column-count: 1 }
+}

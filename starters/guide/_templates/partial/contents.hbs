@@ -1,0 +1,17 @@
+<nav id="contents" aria-label="Handbook">
+  <a href="/"{{#if (eq entry.route "/")}} aria-current="page"{{/if}}>Introduction</a>
+  {{#menu}}
+    {{#each items}}
+      {{#if (eq kind "collection")}}
+        <a class="chapter" href="{{route}}"{{#if (eq route @root.entry.route)}} aria-current="page"{{/if}}>{{displayName collection}}</a>
+        <ol>
+          {{#each children}}
+            <li><a href="{{route}}"{{#if (eq route @root.entry.route)}} aria-current="page"{{/if}}>{{displayName entry}}</a></li>
+          {{/each}}
+        </ol>
+      {{else}}
+        <a href="{{route}}">{{displayName entry}}</a>
+      {{/if}}
+    {{/each}}
+  {{/menu}}
+</nav>

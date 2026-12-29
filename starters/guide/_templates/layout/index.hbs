@@ -1,0 +1,15 @@
+<div class="book">
+  <main id="main">
+    <h1>{{#if collection}}{{displayName collection}}{{else}}{{site.title}}{{/if}}</h1>
+    <div class="lead">{{> blocks}}</div>
+    {{#if collection}}
+      {{> lessons entries=entries}}
+    {{else}}
+      {{#each collections}}
+        <h2><a href="{{route}}">{{displayName}}</a></h2>
+        {{> lessons entries=entries}}
+      {{/each}}
+    {{/if}}
+  </main>
+  {{> contents}}
+</div>

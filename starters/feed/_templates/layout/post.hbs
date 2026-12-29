@@ -1,0 +1,9 @@
+<main id="main" class="page">
+  {{#if collection}}<a href="{{collection.route}}">← {{displayName collection}}</a>{{/if}}
+  <article>
+    <h1>{{displayName entry}}</h1>
+    {{#if entry.description}}<p class="subtitle">{{entry.description}}</p>{{/if}}
+    {{> blocks}}
+  </article>
+  {{#if nextEntry}}<a href="{{nextEntry.route}}">Next · {{displayName nextEntry}} →</a>{{/if}}
+</main>

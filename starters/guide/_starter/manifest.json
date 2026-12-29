@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "id": "guide",
+  "name": "Documentation",
+  "description": "A handbook with chapters and a table of contents.",
+  "author": "webette",
+  "license": "Apache-2.0 + CC BY 4.0",
+  "webette": "2026.10.0",
+  "label": "_starter/label.png",
+  "preview": "_starter/label.png",
+  "title": "Small Editions",
+  "lang": "en"
+}

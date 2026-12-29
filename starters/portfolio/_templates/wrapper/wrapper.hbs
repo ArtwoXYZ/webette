@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="{{site.lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{#unless (eq entry.route "/")}}{{displayName entry}} · {{/unless}}{{site.title}}</title>
+  <link rel="stylesheet" href="{{asset 'style.css'}}">
+  {{{iconsHead}}}
+  {{{renderSocialHead this}}}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast"><a href="/" class="wordmark">{{site.title}}</a>
+    <nav aria-label="Pages">{{#menu}}{{#each items}}<a href="{{route}}"{{#if isCurrent}} aria-current="page"{{/if}}>{{#if title}}{{title}}{{else if (eq kind "collection")}}{{displayName collection}}{{else}}{{displayName entry}}{{/if}}</a>{{/each}}{{/menu}}</nav>
+  </header>
+  {{> (lookup . "layoutName")}}
+  <footer><a href="/">↑ {{site.title}}</a> <span>With <a href="https://tangled.org/artwo.xyz/webette">webette</a></span></footer>
+  {{{liveReloadScript}}}
+</body>
+</html>

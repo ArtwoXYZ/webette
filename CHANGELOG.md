@@ -8,6 +8,10 @@ The format and the release steps are described in
 
 ### Added
 
+- Five starter sites are available as separate ZIPs. Start a blog,
+  show a portfolio, pin images, write a handbook or play a text adventure.
+  Each site includes a first edit to try.
+
 - Choose **Folder → Insert a cartridge** to preview a starter, then
   create your site in a new folder. Eject leaves the current site alone.
 

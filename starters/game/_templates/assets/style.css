@@ -1,0 +1,33 @@
+* { box-sizing: border-box }
+body { margin: 0; overflow-wrap: anywhere }
+.skip { position: absolute; left: 1rem; top: -10rem; z-index: 1; background: white; color: black; padding: .6rem }
+.skip:focus { top: 1rem }
+a { color: inherit; text-underline-offset: .18em }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px }
+figure { margin: 1.4em 0 }
+img, video, audio { display: block; max-width: 100%; height: auto }
+audio { height: 54px }
+pre { max-width: 100%; overflow: auto }
+table { display: block; max-width: 100%; overflow-x: auto }
+.text { white-space: pre-wrap }
+@font-face { font-family: Drafting; src: url(regular.woff2); font-display: swap }
+:root { color-scheme: dark; --ink: #e7e6d2; --paper: #101623; --signal: #ffc465; --dim: #94aec7 }
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; background: var(--paper); color: var(--ink); font: 1.16rem/1.6 Drafting, monospace }
+header, footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; width: min(90%, 72rem); margin: 0 auto; padding: 1rem 0; color: var(--dim); font-size: .9rem }
+header { border-bottom: 1px solid; text-transform: uppercase; letter-spacing: .06em }
+header a { text-decoration: none }
+header a:hover { text-decoration: underline }
+footer { border-top: 1px solid }
+main { width: min(88%, 38rem); margin: auto; padding: clamp(2rem,7vh,5rem) 0 }
+.opening { text-align: center; width: min(90%, 58rem) }
+.opening p { max-width: 39ch; margin: auto; text-wrap: balance }
+h1 { margin: 0 0 .65em; color: var(--signal); font: 700 clamp(2rem,6.6vw,4rem)/1.07 Drafting, monospace; letter-spacing: -.06em; text-wrap: balance }
+.opening h1 { font-size: clamp(3.2rem,9.5vw,7.4rem); margin: .25em auto; text-shadow: 3px 4px #654537 }
+.signal { color: var(--dim); font-size: .95rem; letter-spacing: .04em }
+strong { color: var(--signal) }
+main ul, main ol { padding: 0; margin: 2rem auto 0; list-style: none }
+main li a { display: block; padding: .6rem 1rem; text-decoration: none; line-height: 1.4; margin-top: .65rem; color: var(--signal); border: 1px solid }
+main li a::before { content: "› "; font-weight: bold }
+main li a:hover, main li a:focus-visible { color: var(--paper); background: var(--signal); outline-color: var(--signal) }
+.opening ul, .opening ol { width: fit-content }
+@media (max-width: 35rem) { body { font-size: 1.06rem } header { font-size: .78rem } }

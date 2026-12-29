@@ -1,0 +1,11 @@
+<main id="main" class="opening">
+  {{#if collection}}
+    <h1>{{displayName collection}}</h1>
+    <p>Scene list · Contains spoilers</p>
+    <ol>{{#each entries}}<li><a href="{{route}}">{{displayName}}</a></li>{{/each}}</ol>
+  {{else}}
+    <p class="signal" aria-hidden="true">● ────────── 23:59</p>
+    <h1>{{site.title}}</h1>
+    {{> blocks}}
+  {{/if}}
+</main>
