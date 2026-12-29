@@ -138,6 +138,9 @@ The format and the release steps are described in
 
 ### Fixed
 
+- Keep the accents in folder names when extracting a download with
+  Linux's `unzip` command.
+
 - **Host** no longer lists an unchanged sitemap on every upload when you
   have not used **Build**. The public copy keeps dates from saved versions
   and dates you set with `updated.webt`.

@@ -53,6 +53,17 @@ test("a repeatable ZIP shows its label and creates a fresh, editable site only o
   expect(await f.slot.create(f.parent, "Again", token)).toEqual({ ok: false, reason: "changed" });
 });
 
+test.skipIf(!Bun.which("unzip"))("extracting with unzip keeps the accents in a site's folder names", async () => {
+  using f = fixture();
+  await f.save();
+  const folder = join(f.parent, "site");
+  const result = Bun.spawnSync(["unzip", "-q", f.file, "-d", folder], {
+    env: { ...process.env, LC_ALL: "C.UTF-8" },
+  });
+  expect(result.exitCode).toBe(0);
+  expect(await Bun.file(join(folder, "Posts/Été/01.md")).text()).toBe("Hello!");
+});
+
 test("incompatible releases, wrong metadata, executable additions, links and ambiguous names are refused", async () => {
   using f = fixture();
   const invalid = { ok: false, reason: "invalid" } as const;
