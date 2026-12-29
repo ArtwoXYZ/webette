@@ -8,8 +8,9 @@ The format and the release steps are described in
 
 ### Added
 
-- `buildPublic` prepares a new folder for a static host directly from
-  the site. It leaves local previews, drafts and private build data alone.
+- **Host** prepares a new folder with just the files for visitors. In
+  the desktop app you can also check changes, publish over SFTP and
+  restore the previous version on a server set up for webette.
 
 - Explore webette in English or French on the home page. Pause the
   folder demonstration at any point, or follow it as a still picture

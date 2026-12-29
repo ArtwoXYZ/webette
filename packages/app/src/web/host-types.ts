@@ -8,6 +8,8 @@
  * (`host.preview.ts`).
  */
 
+import type { PublicationResult, Review, ReviewRequest } from "../bun/publication";
+import type { CopyResult } from "../shared/site-copy";
 import type { Cartridge, StarterResult } from "../shared/cartridge";
 import type { Locale } from "./i18n";
 import type { WindowFrame } from "./window-resize";
@@ -23,6 +25,7 @@ export type HostRequests = {
       tutorialDir: string | null;
       events: string;
       selfCheck?: boolean;
+      hosting: "desktop" | "copy" | "off";
       recentFolders: string[];
       locale: Locale;
     };
@@ -37,6 +40,10 @@ export type HostRequests = {
     response: StarterResult<string> | null;
   };
   ejectStarter: { params: undefined; response: boolean };
+  prepareCopy: { params: { root: string; parent?: string }; response: CopyResult | null };
+  reviewPublication: { params: ReviewRequest; response: PublicationResult<Review> };
+  confirmPublication: { params: { token: string }; response: PublicationResult<{ unlocked: boolean }> };
+  cancelPublication: { params: { token: string }; response: boolean };
   pickFolder: { params: undefined; response: string | null };
   rememberRecentFolder: { params: { path: string }; response: string[] };
   setLocale: { params: { locale: Locale }; response: Locale };

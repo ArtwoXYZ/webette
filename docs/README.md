@@ -60,6 +60,7 @@ bun run packages/engine/src/cli.ts serve websites/documentation --port 0
 - [Vision and development principles](project-vision.md), [glossary](glossary.md) and [decisions](decisions.md)
 - [Repository map](codemap.md), [build pipeline and hooks](build-pipeline-and-hooks.md) and [Markdown internals](architecture-markdown.md)
 - [Local control API](local-api.md) and [what webette opens and writes](privacy.md)
+- [Publishing a copy and preparing an SFTP server](hosting.md)
 - [Starter distribution](starters.md) and [console artwork](console-art.md)
 - [Contributing](../CONTRIBUTING.md), [commit scopes](commit-scopes.md) and [releases](versioning.md)
 

@@ -25,7 +25,7 @@ in the documentation home page. Each word names something they can see.
   refresh. The app's button; the CLI command is `serve`.
 - **Build**: write the finished site into `_public/`. The app's button and
   the CLI command `build`.
-- **Host**: put the site online from the app (coming soon).
+- **Host**: prepare a copy of the site for visitors, or publish it to a prepared server over SFTP.
 - **Starter**: a ready-made site folder to begin from.
 
 In English, use “Your folders already know what your website wants to be.”

@@ -139,7 +139,7 @@ Each release carries one installer per system:
 - `bun run package:app` builds the installer of the current system into
   `packages/app/artifacts/`, then `bun run check:app` installs it as a person
   would. With a temporary profile, the installed console opens its tutorial,
-  sets a free port, starts a preview, reads the activity log, stops and builds.
+  sets a free port, starts a preview, reads the activity log, stops, builds and prepares a clean public copy.
   The check fetches the page requested by Website and checks the path passed
   by Folder. It leaves the external browser and file manager closed.
   The workflow runs both commands on each system. Use a build machine,
@@ -196,6 +196,11 @@ and `/_model/site.json` and check that neither returns 200. Follow the
 host-specific checks above. If a check fails, point the document root
 back at the previous directory. Record the commit and host for the next
 release.
+
+For a host managed through the desktop [SFTP setup](hosting.md), use
+**Host** from the approved checkout and verify the same public routes.
+The app manages the version directories and the link. Keep a ZIP as a
+separate backup. Avoid mixing a manual link change with SFTP uploads.
 
 ### Serving with Caddy
 

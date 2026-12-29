@@ -95,8 +95,28 @@ The app's main process refuses anything else: only `http` and `https`
 addresses go to the browser, and only existing folders go to the file
 explorer (never a file, which would launch the program tied to it).
 
-webette's own code sends nothing over the Internet: no telemetry, no update
-check.
+webette has no telemetry or automatic update checks.
+
+## Host
+
+**Prepare a copy** renders directly from the site to a new local folder.
+The app leaves out drafts, the model, settings, dotfiles, logs and server
+examples. **Unlisted** pages remain public to anyone with their address.
+Check everything in your assets and plugin output. The app skips the
+`onBuilt` hook when preparing a version. Other plugin hooks and the site
+configuration can still run code, so only open sites you trust.
+
+**Check changes** uses your SSH alias to read version information from
+the selected server. For a publication the app keeps the prepared files
+in a private temporary directory until you cancel, confirm, close the
+app or let ten minutes pass. A crash can leave these files in the system
+temporary folder. **Publish** sends the entire prepared copy over SFTP.
+**Restore** switches back to an existing version on that server.
+
+The app never asks for a password or a private key. It uses OpenSSH
+configuration on this computer and never saves the alias in the site.
+The HTTP preview has no SSH controls. [Hosting](hosting.md) explains
+the server layout, what the manifest contains and which files to keep.
 
 ## Starter archives
 

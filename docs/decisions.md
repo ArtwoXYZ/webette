@@ -124,6 +124,12 @@ choice would otherwise be re-debated; remove one when it stops being true.
   in the app asks for updates yet. Until then people download each version
   from the release page, and `package:app` keeps only the installer.
 
+- **Host works without a webette account.** Prepare a fresh copy for any
+  static host. The optional desktop transfer uses the installed OpenSSH
+  client and an explicit, reviewed version. Only a separate confirmation
+  can replace the active site. Credentials, target names and the decision
+  to publish stay out of site folders and starter ZIPs. See [hosting](hosting.md).
+
 ## Websites
 
 - **Keep an existing web server.** The [Caddy example](../websites/webette.caddy)
