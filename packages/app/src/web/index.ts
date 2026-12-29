@@ -1,6 +1,7 @@
 import { openHosting } from "./publish";
 import { insertStarter } from "./cartridge";
 import { checkConsole } from "./check";
+import { normalizeLocale } from "../shared/locale";
 import { audioSettings, musicChoices, type AudioSettings } from "../shared/audio-settings";
 import { EFFECT_CYCLE_MS } from "./music";
 import { openSiteSettings } from "./site-settings";
@@ -672,7 +673,7 @@ async function prepareApp(): Promise<void> {
   state.hosting = bootstrap.hosting;
   state.tutorialDir = bootstrap.tutorialDir;
   state.recentFolders = bootstrap.recentFolders;
-  setLocale(bootstrap.locale);
+  setLocale(bootstrap.locale ?? normalizeLocale(navigator.language));
   configureAudio(audioSettings(bootstrap.audio));
   applyTranslations();
   if (status.ok) {

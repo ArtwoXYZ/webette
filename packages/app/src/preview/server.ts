@@ -63,9 +63,7 @@ const apiBase = `http://127.0.0.1:${api.port}`;
 
 let recentFolders: string[] = [];
 let audio = audioSettings();
-let locale: Locale = normalizeLocale(
-  Intl.DateTimeFormat().resolvedOptions().locale
-);
+let locale: Locale | null = null;
 
 const bridge = engineBridge(apiBase, shared);
 

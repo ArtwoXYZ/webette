@@ -103,6 +103,10 @@ The format and the release steps are described in
 
 ### Fixed
 
+- A French Linux desktop now opens the console in French even if the
+  embedded formatter defaults to English. Saving a folder or changing
+  the sound leaves the system language in effect until you pick one.
+
 - Markdown links and images work inside groups of blocks. Linking to a
   picture in a different entry leaves the picture on the current page alone.
 - Links and menus follow pages renamed to make room for a tag or plugin

@@ -28,7 +28,7 @@ export type HostRequests = {
       selfCheck?: boolean;
       hosting: "desktop" | "copy" | "off";
       recentFolders: string[];
-      locale: Locale;
+      locale: Locale | null;
       audio: AudioSettings;
     };
   };
