@@ -5,6 +5,7 @@ The links below open the full texts kept inside this tutorial.
 - [webette source code and templates](entry: Webette Tool License) · Apache 2.0
 - [webette documentation and original artwork](entry: Webette Assets License) · CC BY 4.0
 - [Drafting Mono](entry: Drafting Mono Font License) · SIL Open Font License 1.1
+- [Fira Sans Condensed](/assets/fonts/FiraSansCondensed/OFL.txt) · SIL Open Font License 1.1
 - [Use of the webette name, logo and mascot](entry: Webette Trademark Policy)
 
 ## Pictures and film

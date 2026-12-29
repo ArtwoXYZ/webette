@@ -44,7 +44,7 @@ export default {
         root: 'layout/welcome.hbs',
       },
       entry: {
-        // Playground: fill this in to enable the custom layout for that one entry.
+        // Playground: comment out the line below to see the regular layout.
         'playground/custom-layout-for-an-entry': 'layout/playground-custom-entry.hbs',
       },
     },

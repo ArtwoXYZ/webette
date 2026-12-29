@@ -1,6 +1,6 @@
 ## Find this page
 
-In the console, keep **Test** running and click **Folder**. Open the first folder in this trail.
+Leave **Test** running and press **Folder** on the console. Open `01 Playground`, then `01 Introduction`. You’ll find two files.
 
 ```text
 01 Playground/
@@ -9,10 +9,12 @@ In the console, keep **Test** running and click **Folder**. Open the first folde
     └── 01 intro.md
 ```
 
-**Playground** is a collection. It holds a series of pages. **Introduction** is the entry you are reading. The two Markdown files inside are blocks. Look up at the short opening under the title. It comes from `00 intro.md`. This paragraph comes from `01 intro.md`.
+Open `00 intro.md` in a text editor. Type your name at the end of the line, save it and look just below the title of this page. You can leave your name there. You’ll see it again in [Reuse a block](entry: Cross-Entry References).
 
-## Make a small change
+## Where does the rest come from?
 
-Open `00 intro.md` in a text editor. Add your name to the end of the sentence and save. Look at this page again. When you see your name, you’ve edited a website.
+Open `01 intro.md`. That’s where you’ll find these instructions.
+
+**Playground** is a collection. Each folder inside it is an entry, like **Introduction**. The two files you’ve just opened are blocks. Their numbers tell webette which one goes first.
 
 [Try another edit](entry: Edit your text) or [see all the lessons](collection: Playground).

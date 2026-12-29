@@ -1,1 +1,1 @@
-This tutorial is a working webette site. Change a file and the page in front of you changes with it.
+Add your name to this sentence. As soon as you save the file, you’ll see it here.

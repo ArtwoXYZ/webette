@@ -1,15 +1,21 @@
-## Rename a spare page
+## Give a new page a name
 
-Find `04 My page` beside `01 Playground`. Rename the folder to `04 My postcards`. Use the menu to open it. Its new address ends in `/my-postcards/`. The number sets its order and stays out of the address.
+Beside `01 Playground`, make a folder named `06 My postcards`. Inside it, create a text file called `01 Note.txt`. Type a line you might send home and save it.
 
-Change the folder name back to `04 My page` before moving on. Links that use its old name will work again.
+Look for **My postcards** in the menu. Open the page. Its address ends in `/my-postcards/`.
 
-## Change just the label
+## Change the address
 
-Inside `04 My page`, create a file called `name.webt`. Write one line.
+Rename the folder to `06 Letters`. Open **Letters** from the menu. The same note now lives at `/letters/`. The number sets the order of the pages and stays out of the address.
+
+If you’ve already shared a page, you may want to keep its address. Try the next change.
+
+## Change just the title
+
+Inside `06 Letters`, create a file called `name.webt`. Write one line.
 
 ```text
 Letters from Tokyo
 ```
 
-The menu now reads **Letters from Tokyo**. The address still ends in `/my-page/`. Remove `name.webt` to restore the original label.
+The menu now reads **Letters from Tokyo**. The address still ends in `/letters/`. Remove `name.webt` to restore the original title.

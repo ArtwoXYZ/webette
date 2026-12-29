@@ -1,16 +1,5 @@
-<main id="main">
+<main id="main"{{#if (eq collection.slug "playground")}} class="lesson"{{/if}}>
   <article>
-    {{#if entry.tags}}
-      <div class="entry-tags">
-        {{#each entry.tags}}
-          {{#if ../tagPagesEnabled}}
-            <a class="tag" href="{{tagRoute this}}">{{this}}</a>
-          {{else}}
-            <span class="tag">{{this}}</span>
-          {{/if}}
-        {{/each}}
-      </div>
-    {{/if}}
     <section class="prose introduction">
       {{#if entry.isDraft}}<p class="draft-badge">Draft · only visible in Test</p>{{/if}}
       {{#if stamp}}<p class="draft-badge">{{stamp}}</p>{{/if}}
@@ -19,6 +8,17 @@
       {{#with (first blocks)}}
         {{#if (eq type "markdown")}}{{{content.html}}}{{/if}}
       {{/with}}
+      {{#if entry.tags}}
+        <div class="entry-tags">
+          {{#each entry.tags}}
+            {{#if ../tagPagesEnabled}}
+              <a class="tag" href="{{tagRoute this}}">{{this}}</a>
+            {{else}}
+              <span class="tag">{{this}}</span>
+            {{/if}}
+          {{/each}}
+        </div>
+      {{/if}}
       {{#if entry.hasToc}}{{> toc}}{{/if}}
     </section>
     {{#each blocks}}
@@ -30,4 +30,20 @@
     {{/each}}
     {{> prev-next}}
   </article>
+  {{#if (eq collection.slug "playground")}}
+    <nav class="lesson-folders" aria-label="Lesson folders">
+      <a class="lesson-folder" href="{{collection.route}}">{{collection.rawName}}</a>
+      <ul>
+        {{#each collection.entries}}
+          {{#unless isUnlisted}}
+            <li>
+              <a href="{{route}}"{{#if (eq route @root.entry.route)}} aria-current="page"{{/if}}>
+                {{rawName}}{{#if isDraft}} <span class="draft-pill">Draft</span>{{/if}}
+              </a>
+            </li>
+          {{/unless}}
+        {{/each}}
+      </ul>
+    </nav>
+  {{/if}}
 </main>
