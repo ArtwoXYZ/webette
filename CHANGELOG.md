@@ -13,8 +13,10 @@ The format and the release steps are described in
   restart when you’re ready. Nightly keeps its own settings and editable
   Playground folders.
 
-- Try [Mica](starters/mica/README.md), a portfolio example in the source
-  repository. Give each project a folder. The first picture sets its
+- Try [Mica](starters/mica/README.md), a portfolio example included with
+  the [Nightly downloads](https://github.com/ArtwoXYZ/webette/releases/tag/nightly).
+  Extract the project and choose **Folder → Choose a folder…** to open
+  **Mica**. Give each project a folder. The first picture sets its
   background when you build the site. Browse the projects with the arrow
   keys or open a picture to step through that project's images and films.
   Drop a symbol or a complete logo in `_logo`, or leave it empty to sign
@@ -28,10 +30,8 @@ The format and the release steps are described in
 - Open **Folder → Tutorial** in English or French. The Playground follows
   the console language and keeps your edits in a separate folder for each.
 
-- Open the travel journal from webette.org as a starter. It includes
-  two postcards, a draft and instructions in French. Try changing
-  the menu order or renaming a page in the illustrations on the site,
-  then make the same changes in the real folder.
+- Insert the [travel journal](https://github.com/ArtwoXYZ/webette/releases/download/nightly/starter-carnet.zip)
+  as a cartridge. It includes two postcards, a draft and instructions in French.
 
 - Choose the four-part console theme, Artwo’s lo-fi recording or no music
   in **Settings → Music**. Set the music volume separately from button
@@ -46,10 +46,11 @@ The format and the release steps are described in
   the hosting choices. The report counts home pages, collection indexes,
   tags and pages rendered by plugins.
 
-- Explore webette in English or French on the home page. Pause the
-  folder demonstration at any point, or follow it as a still picture
-  with reduced motion. Press a console key on the page to see the app
-  in action. Switching languages keeps you on the same page.
+- Switch between a portfolio, a blog and a travel journal on the home
+  page. Try moving a menu item, renaming a post or publishing a draft
+  right on the page. Pause the demonstration at any point, or follow it
+  as a still picture with reduced motion. Press a console key to see the
+  app in action. Switching languages keeps you on the same page.
 
 - Browse the hub in English or French. Open a cartridge to read the first
   steps, or download the ZIP directly from the catalogue. Both languages

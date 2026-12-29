@@ -1,3 +1,3 @@
 # Your folders already know what your website wants to be.
 
-webette makes a website from your files. In this travel journal, each place gets a folder. Put in a photo and a few lines of text and you have a page.
+Give each project in your portfolio a folder of its own. For a blog, make one folder per post. Drop in your writing and pictures and webette turns them into pages.

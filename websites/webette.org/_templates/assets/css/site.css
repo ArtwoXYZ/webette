@@ -321,9 +321,7 @@ a:hover {
   padding: clamp(2rem, 6vw, 4.5rem) var(--gutter) 0;
 }
 
-.hero-copy {
-  margin-bottom: clamp(2.25rem, 5vw, 3.5rem);
-}
+.hero-copy { margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem); }
 
 .hero-copy h1 {
   max-width: 31ch;
@@ -353,25 +351,111 @@ a:hover {
 
 /* The desk: green like the tutorial's hero, with two windows on it. */
 
-.stage {
-  position: relative;
+.stage { margin: 0; }
+
+.stage-pick {
+  display: flex;
+  min-inline-size: 0;
+  gap: 0.3rem;
   margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.stage-pick label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  min-block-size: 2.75rem;
+  padding: 0.6em clamp(0.7em, 2vw, 1.65em);
+  border-radius: 0.6rem 0.6rem 0 0;
+  font: 700 1rem/1.3 var(--font-mono);
+  background: var(--night-raised);
+  box-shadow: inset 0 1px 0 var(--rule), inset 0 -0.3rem 0 rgb(0 0 0 / 0.2);
+  cursor: pointer;
+}
+
+.stage-pick input {
+  appearance: none;
+  margin: 0;
+  width: 0.66em;
+  height: 0.84em;
+  transform: skew(-23deg);
+  background: var(--tomato);
+  cursor: pointer;
+}
+
+.stage-pick [value="blog"] { background: var(--gold); }
+.stage-pick [value="journal"] { background: var(--sage); }
+
+.stage-pick label:has(:checked) {
+  color: var(--ink);
+  background: var(--green);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);
+}
+
+.stage-pick :checked { box-shadow: 0 0 0 2px var(--ink); }
+.stage-pick input:focus-visible { outline: none; }
+/* WebKit drops :focus-visible when arrow keys move between native radios. */
+.stage-pick label:focus-within {
+  outline: 3px solid currentColor;
+  outline-offset: -5px;
+}
+
+@media (hover: hover) {
+  .stage-pick label:not(:has(:checked)):hover { background: var(--rule); }
+}
+
+@media (max-width: 30rem) {
+  .stage-pick label { flex: 1; padding-inline: 0.4em; font-size: 0.875rem; }
+}
+
+@media (forced-colors: active) {
+  .stage-pick input { appearance: auto; width: 1em; height: 1em; transform: none; }
+}
+
+.stage-surface {
+  position: relative;
+  display: grid;
   border-radius: 0.75rem;
   background:
-    radial-gradient(120% 90% at 20% 0%, rgb(255 255 255 / 0.16), transparent 60%),
+    radial-gradient(120% 90% at 20% 60%, rgb(255 255 255 / 0.15), transparent 65%),
     var(--green);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.25),
     inset 0 -0.5rem 0 rgb(0 0 0 / 0.1),
     0 30px 60px -30px rgb(0 0 0 / 0.8);
 }
 
+.stage:has([value="portfolio"]:checked) .stage-surface { border-start-start-radius: 0; }
+@media (max-width: 30rem) {
+  .stage:has([value="journal"]:checked) .stage-surface { border-start-end-radius: 0; }
+}
+
+/* The three desks share a grid cell so the page stays put when switching. */
 .stage-desk {
+  grid-area: 1 / 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(7rem, 13vw, 10.5rem) minmax(0, 1.12fr);
   column-gap: clamp(0.75rem, 1.5vw, 1.25rem);
   align-items: stretch;
   padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1rem, 3vw, 2.5rem) clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.stage:has([value="portfolio"]:checked) .stage-desk:not(.stage-desk--portfolio),
+.stage:has([value="blog"]:checked) .stage-desk:not(.stage-desk--blog),
+.stage:has([value="journal"]:checked) .stage-desk:not(.stage-desk--journal) {
+  opacity: 0;
+  pointer-events: none;
+
+  & *, & *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@supports not selector(:has(input)) {
+  .stage-pick, .stage-desk:not(.stage-desk--portfolio) { display: none; }
 }
 
 /* Both windows start on the same line and end on the same line. */
@@ -800,6 +884,72 @@ a:hover {
   font-style: italic;
 }
 
+/* The projects share a gallery wall. The blog leaves room for the first lines. */
+.win--browser { display: flex; flex-direction: column; }
+.win--browser .site { flex: 1; }
+
+.stage-desk--portfolio .site,
+.how--order .mini--site {
+  --site-ink: var(--ink);
+  --site-paper: var(--paper);
+  --site-muted: var(--rule);
+  --site-accent: var(--red);
+  font-family: var(--font-mono);
+}
+
+.stage-desk--portfolio .site-head strong {
+  font-size: 1.4em;
+  font-style: normal;
+  letter-spacing: -0.06em;
+}
+
+.stage-desk--portfolio .site-avatar { display: none; }
+
+.work-shelf {
+  margin-top: 1.25em;
+  display: grid;
+  grid-template-columns: 1fr 1.41fr;
+  align-items: end;
+  gap: 1em;
+}
+
+.work-shelf img {
+  width: 100%;
+  outline: 1px solid rgb(0 0 0 / 0.1);
+  outline-offset: -1px;
+}
+
+.work-shelf strong {
+  display: block;
+  margin-top: 0.5em;
+  font-size: 0.92em;
+}
+
+.stage-desk--blog .site,
+.how--rename .mini--site {
+  --site-paper: #faf1d8;
+  --site-ink: var(--ink);
+  --site-muted: var(--rule);
+  --site-accent: var(--red);
+}
+
+.stage-desk--blog .site-avatar { display: none; }
+
+.post-list > div {
+  margin-block-start: 1em;
+  border-top: 1px solid var(--ink);
+  padding-block-start: 0.8em;
+}
+
+.post-list small {
+  float: right;
+  font-family: var(--font-text);
+  color: var(--site-muted);
+}
+
+.post-list strong { font-size: 1.35em; }
+.post-list p { margin: 0.35em 0 0; }
+
 .site-cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -996,7 +1146,7 @@ img.bebette-pose {
   .stage *,
   .stage *::before,
   .stage *::after {
-    transition: none;
+    transition: none !important;
   }
 }
 
@@ -1375,6 +1525,8 @@ a.webt-md.more:active {
 
 .mini-nav {
   display: flex;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
   align-items: center;
   gap: 0.7rem;
   padding: 0.15rem 0;
@@ -1382,11 +1534,10 @@ a.webt-md.more:active {
 
 .mini-nav strong {
   flex: 1;
-  font-style: italic;
   font-size: 1.05rem;
 }
 
-.mini-nav span:not(.site-avatar) {
+.mini-nav span {
   color: var(--site-muted);
 }
 
@@ -1405,9 +1556,8 @@ a.webt-md.more:active {
   }
 }
 
-.mini-nav .site-avatar {
-  width: 1.4rem;
-  height: 1.4rem;
+@container (max-width: 13rem) {
+  .mini-nav strong { flex-basis: 100%; }
 }
 
 .mini-title {
@@ -2056,8 +2206,7 @@ a.webt-md.more:active {
   }
 }
 
-/* Coming soon: the page closes on the hero's green, centered, with one
-   red key. */
+/* The page closes on the desk's green with one red key. */
 
 .band--get {
   --edge: var(--green);
@@ -2126,7 +2275,8 @@ a.webt-md.more:active {
 }
 
 .band--get .prose h2,
-.band--get .prose p {
+.band--get .prose p,
+.band--get .prose strong {
   color: var(--ink);
 }
 
@@ -2143,8 +2293,7 @@ a.webt-md.more:active {
   outline-color: var(--ink);
 }
 
-/* Tangled's logo before the link to the code. */
-.band--get a[href^="https://tangled.org"]::before {
+.band--get a:not(.button)::before {
   content: "";
   display: inline-block;
   width: 0.9em;
@@ -2155,9 +2304,13 @@ a.webt-md.more:active {
   mask: url("../images/logo-tangled.svg") center / contain no-repeat;
 }
 
+.band--get a[href*="bsky.app"]::before {
+  mask-image: url("../images/logo-bluesky.svg");
+}
+
 /* Main frame and text */
 a.webt-md.button {
-  --accent: var(--red);
+  --accent: color-mix(in srgb, var(--red) 92%, var(--ink));
   display: block;
   width: fit-content;
   max-width: 100%;
@@ -2170,11 +2323,11 @@ a.webt-md.button {
     radial-gradient(13% 38% at 98% 10%, hsla(0, 0%, 100%, 0.21), hsla(0, 0%, 0%, 0)),
     radial-gradient(13% 38% at 98% 90%, hsla(0, 0%, 100%, 0.2), hsla(0, 0%, 0%, 0)),
     linear-gradient(var(--accent));
-  color: hsla(0, 0%, 100%, 0.65);
+  color: #fff;
   text-decoration: none;
-  font-weight: 300;
+  font-weight: 700;
   font-family: var(--font-mono);
-  font-size: 1.15rem;
+  font-size: 1.1875rem;
   position: relative;
   padding: 1.2rem 1.7rem 1.15rem;
   border-radius: 0.2rem;
@@ -2185,7 +2338,7 @@ a.webt-md.button {
     0 -0.1rem 0.1rem 0.3rem hsla(0, 0%, 0%, 0.35),
     inset -1px 0px 1px 0px hsla(0, 0%, 0%, 0.45);
   text-shadow: 1px -1px 1px #00000030;
-  filter: saturate(1.3) brightness(1.2) contrast(0.9);
+  filter: saturate(1.1);
   transition:
     box-shadow 0.1s ease-out,
     color 0.1s ease-out,
@@ -2246,21 +2399,6 @@ a.button.webt-md::after {
   z-index: -2;
 }
 
-/* The Bluesky key carries the butterfly, painted as the top layer of the
-   squircle so it sits under the label like the rest of the key. */
-a.webt-md.button[href*="bsky.app"] {
-  padding-left: 3.1rem;
-}
-
-a.button.webt-md[href*="bsky.app"]::before {
-  background:
-    url("../images/logo-bluesky.svg") 1.05rem 50% / 1.05rem auto no-repeat,
-    radial-gradient(30% 60% at 36% 50%, var(--accent), hsla(0, 0%, 0%, 0)),
-    radial-gradient(183% 130% at 130% 50%, hsla(0, 0%, 0%, 0.38), hsla(0, 0%, 0%, 0)),
-    radial-gradient(80% 72% at -30% 50%, var(--gradient01), var(--gradient02), hsla(0, 0%, 0%, 0)),
-    linear-gradient(var(--accent));
-}
-
 a.webt-md.button:hover {
   box-shadow:
     0 0 0 0.2rem hsla(0, 0%, 0%, 0.68),
@@ -2268,8 +2406,8 @@ a.webt-md.button:hover {
     0 0.1em 0.1rem 0.3rem color-mix(in hsl shorter hue, var(--accent) 1%, hsla(50, 0%, 100%, 0.12) 30%),
     0 -0.1rem 0.1rem 0.3rem hsla(0, 0%, 0%, 0.35),
     inset -2px 0px 1px 1px hsla(0, 0%, 0%, 0.65);
-  color: hsla(0, 0%, 100%, 0.55);
-  filter: saturate(1.3) brightness(1.15) contrast(0.9);
+  color: #fff;
+  filter: saturate(1.15);
 }
 
 a.webt-md.button:active {

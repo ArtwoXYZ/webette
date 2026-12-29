@@ -1,7 +1,7 @@
-## En attendant la bêta
+## Essayer webette
 
-L’appli est en cours de développement pour Linux, macOS et Windows. Vous pourrez l’installer à partir de la bêta. D’ici là, [ouvrez les dossiers d’exemple](https://tangled.org/artwo.xyz/webette/tree/dev/starters) pour voir comment sont faits un blog, un portfolio ou un petit jeu.
+Webette Nightly est la version de test pour Mac, Windows et Linux. Pour commencer, ouvrez **Dossier**, puis **Tutoriel**. Vous pourrez modifier le site d’exemple à votre guise.
 
-[Suivre webette sur Bluesky](url: https://bsky.app/profile/artwo.xyz, class: button)
+[Choisir ma version](url: https://github.com/ArtwoXYZ/webette/releases/tag/nightly, class: button)
 
-[Lire le code sur Tangled](https://tangled.org/artwo.xyz/webette/tree/dev)
+[Le code sur Tangled](https://tangled.org/artwo.xyz/webette/tree/dev) · [Les nouvelles sur Bluesky](https://bsky.app/profile/artwo.xyz)

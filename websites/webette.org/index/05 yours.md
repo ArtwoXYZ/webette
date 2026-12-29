@@ -1,5 +1,5 @@
-## The whole journal fits in one folder
+## Take the whole site with you
 
-**Notes** is a *collection*. Each place in it is an *entry*. Open **Hotel lobby** and you’ll find the two *blocks* on that page, a photograph and a story.
+Your writing, pictures and page templates live together. To work on another computer, copy the site folder across.
 
-A *template* in `_templates` puts the blocks on the page in file order. Copy the site folder and you take the design with you, along with all the original photos and text.
+This page is made with webette too. Each section comes from a text file. [See what’s in the folder](#files).

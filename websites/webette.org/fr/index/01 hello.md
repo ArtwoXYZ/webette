@@ -1,3 +1,3 @@
 # Ce sont vos dossiers qui organisent votre site web.
 
-Voici un carnet de voyage. Pour chaque lieu, créez un dossier. Glissez-y une photo et quelques lignes de texte. webette en fait une page.
+Pour un portfolio, créez un dossier par projet. Pour un blog, un dossier par billet. Glissez-y vos textes et vos images. webette en fait les pages de votre site.

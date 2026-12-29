@@ -1,5 +1,5 @@
-## Tout le carnet tient dans un dossier
+## Emportez tout le site
 
-Ouvrez **Notes**. Cette rubrique s’appelle une *collection*. Elle contient une *entrée* par lieu. Dans **Hall de l’hôtel**, la photo et le texte sont les deux *blocs* de la page.
+Les textes, les images et les modèles de page sont rangés ensemble. Pour passer d’un ordinateur à l’autre, copiez le dossier de votre site.
 
-Le *modèle* de page affiche les blocs dans l’ordre des fichiers. Vous le trouverez dans `_templates`. Pour emporter le carnet, ses originaux et sa mise en page, copiez le dossier du site.
+Cette page aussi est faite avec webette. Chaque section vient d’un fichier texte. [Jetez un œil au contenu du dossier](#files).

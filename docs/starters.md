@@ -16,8 +16,9 @@ Its [instructions](../starters/carnet/README.md) and postcards are in French.
 ## Trying the Mica portfolio
 
 [Mica](../starters/mica/README.md) is a separate example with local plugins.
-Run `bun run package:portfolio` to check the pages and links and build two
-archives in `dist/portfolio`. Extract `mica-projet.zip` and open its
+Download [the project ZIP](https://github.com/ArtwoXYZ/webette/releases/download/nightly/mica-projet.zip)
+or run `bun run package:portfolio` to check the pages and links and build
+both archives in `dist/portfolio`. Extract `mica-projet.zip` and open its
 `Mica` folder with **Folder → Choose a folder…**. Its configuration and
 plugins run on your computer. Format 1 cartridges exclude that code, so
 Mica stays out of the hub downloads.

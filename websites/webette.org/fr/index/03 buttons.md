@@ -1,8 +1,8 @@
 ## Les boutons de la console
 
-Pour ouvrir le carnet, choisissez **Dossier**, puis **Insérer une cartouche** et sélectionnez le fichier ZIP. Pour faire un premier essai sans rien télécharger, choisissez **Tutoriel**.
+La console vous sert à voir et à publier le site. Vous continuez à écrire et à retoucher vos images avec vos outils habituels. Appuyez sur les trois touches ci-dessous pour voir ce qu’elles font.
 
-### [Test](/assets/images/app-test-fr.jpg "La touche Test devient Stop. Choisissez « Site web » pour ouvrir le carnet dans votre navigateur.")
+### [Test](/assets/images/app-test-fr.jpg "La touche Test devient Stop. Choisissez « Site web » pour ouvrir l’aperçu dans votre navigateur.")
 
 Appuyez sur **Test**, puis sur **Site web**. L’aperçu s’ouvre dans le navigateur et s’actualise chaque fois que vous enregistrez un fichier.
 

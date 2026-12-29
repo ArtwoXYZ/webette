@@ -114,7 +114,7 @@ export async function checkPages(output: string, host = "local.test") {
   return { pages: pages.size, links: links.length, external, routes };
 }
 
-/** Replay the three examples on webette.org using the downloaded starter. */
+/** Check folder order, page addresses and drafts on a real starter. */
 async function checkJournal(root: string, out: string) {
   const home = () => Bun.file(join(out, "index.html")).text();
   const before = await home();
@@ -209,6 +209,14 @@ async function checkLanguages(output: string, host: string, paths: string[]) {
         assert.match(html, /class="stage" data-scene="done"/);
         assert.match(html, /class="stage-pause"[^>]+hidden/);
         assert.match(html, /<script src="\/assets\/js\/stage.js" defer>/);
+        for (const kind of ["portfolio", "blog", "journal"]) {
+          assert(html.includes(`name="example" value="${kind}" aria-describedby="${kind}-story"`), file);
+          assert(html.includes(`id="${kind}-story"`), file);
+          assert(html.includes(`class="stage-desk stage-desk--${kind}"`), file);
+        }
+        const [demo, get] = html.split('id="get"');
+        assert(demo && !/href="[^"]+\.zip"/i.test(demo), "Keep the examples on the page");
+        assert(get?.includes('href="https://github.com/ArtwoXYZ/webette/releases/tag/nightly"'), file);
         assert(html.includes(lang === "fr" ? "app-console-fr.png" : "app-console.png"), file);
         assert(html.includes('<script src="/assets/js/folders.js" defer>'), file);
         assert(html.includes('<script src="/assets/js/console.js" defer>'), file);
