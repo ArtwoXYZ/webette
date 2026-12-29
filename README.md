@@ -34,9 +34,10 @@ in the terminal when you are done.
 For the desktop console, run `bun run dev:app` in a desktop session.
 Choose **Folder**, open the tutorial or a site folder, press **Test**,
 then **Website**. **Build** writes the finished pages to `_public/`.
-**Host** is still in development. You can already
-[publish the public files](websites/documentation/04%20Cookbook/05%20Publish%20a%20folder/01%20Guide.md)
-on a static web host.
+**Host → Prepare a copy…** creates a folder you can upload to
+[any static host](websites/documentation/04%20Cookbook/05%20Publish%20a%20folder/01%20Guide.md).
+The desktop app can also [publish and restore versions over SFTP](docs/hosting.md)
+on a server prepared for webette.
 
 ## Make something of your own
 

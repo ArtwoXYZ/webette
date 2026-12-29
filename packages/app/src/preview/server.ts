@@ -20,6 +20,7 @@
  */
 
 import * as fs from "node:fs";
+import { saveCopy } from "../shared/site-copy";
 import { cartridgeSlot } from "../shared/cartridge";
 import { engineBridge, isConsoleRequest } from "../shared/engine-bridge";
 import type { HostRequests } from "../web/host-types";
@@ -75,6 +76,7 @@ const hostRequests: Record<string, (params: unknown) => unknown> = {
   apiFetch: params => bridge.apiFetch(params as HostRequests["apiFetch"]["params"]),
   getBootstrap: () => ({
     events: bridge.events,
+    hosting: shared ? "off" : "copy",
     tutorialDir: fs.existsSync(path.join(tutorialDir, "webette.config.ts"))
       ? tutorialDir
       : null,
@@ -82,6 +84,10 @@ const hostRequests: Record<string, (params: unknown) => unknown> = {
     locale,
   }),
   // Only a local preview can substitute typed paths for native file dialogs.
+  prepareCopy: (params) => {
+    const { root, parent } = params as HostRequests["prepareCopy"]["params"];
+    return shared || !parent ? null : saveCopy(root, parent, logger);
+  },
   insertStarter: (params) => shared ? null : slot.insert((params as { archive: string }).archive),
   createFromStarter: (params) => {
     if (shared) return null;

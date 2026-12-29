@@ -1,3 +1,4 @@
+import { openHosting } from "./publish";
 import { insertStarter } from "./cartridge";
 import { checkConsole } from "./check";
 import { openSiteSettings } from "./site-settings";
@@ -91,12 +92,14 @@ type UiState =
   | "idle" // no site mounted
   | "mounted" // site mounted, nothing running
   | "building"
+  | "hosting"
   | "starting" // serve requested, waiting for the server
   | "stopping"
   | "serving";
 
 interface AppState {
   ui: UiState;
+  hosting: "desktop" | "copy" | "off";
   siteDir: string | null;
   tutorialDir: string | null;
   recentFolders: string[];
@@ -106,6 +109,7 @@ interface AppState {
 
 const state: AppState = {
   ui: "booting",
+  hosting: "off",
   siteDir: null,
   tutorialDir: null,
   recentFolders: [],
@@ -172,8 +176,8 @@ function render(): void {
   // Physical buttons (subtle disable, clicks still captured).
   setEnabled(els.test, ui === "mounted" || ui === "serving");
   setEnabled(els.build, ui === "mounted");
-  setEnabled(els.host, false); // no host provider in this alpha
-  setEnabled(els.settings, true);
+  setEnabled(els.host, ui === "mounted" && state.hosting !== "off");
+  setEnabled(els.settings, ui !== "hosting");
   setEnabled(els.mute, true);
   setEnabled(els.muteCompact, true);
 
@@ -184,7 +188,7 @@ function render(): void {
   // LCD status words.
   setLcd(els.statusTest, ui === "starting" || ui === "serving");
   setLcd(els.statusBuild, ui === "building");
-  setLcd(els.statusHost, false);
+  setLcd(els.statusHost, ui === "hosting");
   setLcd(els.ready, ui === "serving");
   setLcd(els.website, ui === "serving");
   setLcd(els.folder, mounted || ui === "idle");
@@ -213,7 +217,7 @@ function render(): void {
   // Bebette of the moment (starting alternates via its own timer).
   if (reaction) setBebette(poses[reaction], reaction !== "failure");
   else if (ui === "idle" || ui === "mounted") setBebette(state.idleBebette);
-  else if (ui === "building") setBebette("work");
+  else if (ui === "building" || ui === "hosting") setBebette("work");
   else if (ui === "serving") setBebette("magic");
 }
 
@@ -485,6 +489,15 @@ async function stopServe(): Promise<void> {
 
 // ── Button wiring ───────────────────────────────────────────────
 
+// Keep a transfer or a native folder picker from racing another menu.
+for (const button of [els.test, els.build, els.host, els.folder, els.website, els.settings, els.power]) {
+  button.addEventListener("click", event => {
+    if (state.ui !== "hosting") return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }, true);
+}
+
 els.test.addEventListener("click", () => {
   if (state.ui === "serving") return void stopServe();
   if (state.ui === "mounted") return void startServe();
@@ -503,8 +516,29 @@ els.build.addEventListener("click", () => {
 });
 
 els.host.addEventListener("click", () => {
-  rejectAction(t("action.configureHost"));
+  if (state.hosting === "off") return rejectAction(t("host.desktop"));
+  if (state.ui === "serving") return rejectAction(t("host.stop"));
+  if (!state.siteDir) return rejectAction(t("action.chooseFolder"));
+  if (state.ui !== "mounted") return rejectAction(t("action.operationRunning"));
+  playClick();
+  openHosting(state.siteDir, state.hosting === "desktop", hostWork, openFolder);
 });
+
+async function hostWork<T>(action: () => Promise<T>) {
+  clearReaction();
+  state.ui = "hosting";
+  render();
+  startProgress();
+  try {
+    return await action();
+  } catch {
+    throw new Error(t("host.interrupted"));
+  } finally {
+    await completeProgress();
+    state.ui = "mounted";
+    render();
+  }
+}
 
 function textPanel(text: string) {
   const panel = document.createElement("p");
@@ -601,6 +635,7 @@ async function prepareApp(): Promise<void> {
 
   if (bootstrap.selfCheck) void appReady.then(() => checkConsole(isFrameless));
   activity.connect(bootstrap.events);
+  state.hosting = bootstrap.hosting;
   state.tutorialDir = bootstrap.tutorialDir;
   state.recentFolders = bootstrap.recentFolders;
   setLocale(bootstrap.locale);

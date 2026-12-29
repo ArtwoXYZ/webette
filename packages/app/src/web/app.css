@@ -582,7 +582,7 @@ body:not(.booting) .next-action {
     text-align: left;
 }
 
-:is(#site-settings, .starter-details) label {
+:is(#site-settings, .starter-details, .hosting) label {
     all: unset;
     display: grid;
     align-items: center;
@@ -597,7 +597,7 @@ body:not(.booting) .next-action {
     min-height: 1.8em;
 }
 
-:is(#site-settings, .starter-details) :is(input, select) {
+:is(#site-settings, .starter-details, .hosting) :is(input, select) {
     width: 100%;
     min-width: 0;
     min-height: 2em;
@@ -621,7 +621,7 @@ body:not(.booting) .next-action {
     accent-color: var(--black);
 }
 
-:is(#site-settings, .starter-details) :is(input, select):focus-visible {
+:is(#site-settings, .starter-details, .hosting) :is(input, select):focus-visible {
     outline: 2px solid var(--black);
     outline-offset: 1px;
 }
@@ -629,14 +629,14 @@ body:not(.booting) .next-action {
 #site-settings [role="alert"] { font-weight: bold; }
 
 /* The slot stays inside the LCD. The starter supplies its own label. */
-.cartridge-slot, .starter-details {
+.cartridge-slot, .starter-details, .hosting {
     display: grid;
     gap: 0.6em;
     padding: 4px;
     text-align: left;
 }
 
-.cartridge-slot p, .starter-details p { margin: 0; }
+.cartridge-slot p, .starter-details p, .hosting p { margin: 0; }
 .starter-details [role="alert"] { font-weight: bold; }
 
 .cartridge-label {

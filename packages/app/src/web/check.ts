@@ -56,6 +56,9 @@ export async function checkConsole(frameless: boolean) {
     await waitFor("stopped preview", () => element("#dev.next-action"));
     await click("#build");
     await action("common.ok");
+    await click("#host");
+    await action("host.copy");
+    await action("common.ok");
     await host.reportCheck({ ok: true });
   } catch (error) {
     await host.reportCheck({ ok: false, error: String(error) });

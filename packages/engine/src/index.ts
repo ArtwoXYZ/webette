@@ -5,7 +5,7 @@
  * scripts) can drive webette without going through the CLI.
  */
 
-export { build } from "./core/build";
+export { build, buildPublic } from "./core/build";
 export type { BuildOptions } from "./core/build";
 
 export { serve } from "./core/serve";

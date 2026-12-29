@@ -1,0 +1,154 @@
+/** The desktop can prepare a copy without an account. No test ever connects to a network host. */
+import { expect, test } from "bun:test";
+import { existsSync, mkdtempSync, readFileSync, readdirSync, readlinkSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { basename, join, resolve } from "node:path";
+import { testLogger, testSite } from "../../../engine/src/core/test-site";
+import { saveCopy } from "../shared/site-copy";
+import { publisher, type ReviewRequest } from "./publication";
+import { validDestination } from "./sftp";
+
+const target = { alias: "test-machine", domain: "sample.test" };
+const initial = { version: 1, id: "initial", previous: null, files: {} };
+
+function folder() {
+  const path = mkdtempSync(join(tmpdir(), "webette-remote-"));
+  return { path, [Symbol.dispose]() { rmSync(path, { force: true, recursive: true }); } };
+}
+
+test("Host prepares a separate, visitor-only copy and never exports into the site", async () => {
+  using site = testSite({ "Notes/First/text.md": "Hello" });
+  using out = folder();
+  const copy = await saveCopy(site.root, out.path, testLogger);
+  if (!copy.ok) throw new Error("Missing public copy");
+  expect(existsSync(join(copy.path, "index.html"))).toBe(true);
+  expect(existsSync(join(copy.path, "_model"))).toBe(false);
+  expect(existsSync(site.output)).toBe(false);
+  expect(await saveCopy(site.root, site.root, testLogger)).toEqual({ ok: false });
+  expect(await saveCopy(site.root, "../relative", testLogger)).toEqual({ ok: false });
+});
+
+test("use a literal SSH alias and one domain, never a path, option or batch command", () => {
+  expect(validDestination(target)).toBe(true);
+  for (const alias of ["", "bob@host", "-Fconfig", "my host", "machine\nquit", "../alias", "a".repeat(64)]) {
+    expect(validDestination({ ...target, alias })).toBe(false);
+  }
+  for (const domain of ["", "one", "../other", "x.test/a", "a..b", "a.b-", ".test", "*.test", "x.test\nquit", "x".repeat(64) + ".test"]) {
+    expect(validDestination({ ...target, domain })).toBe(false);
+  }
+});
+
+test("a server response cannot supply the next batch command", async () => {
+  const commands: string[] = [];
+  const host = publisher(testLogger, async (_, dir) => async batch => {
+    commands.push(...batch);
+    await Bun.write(join(dir, "active.json"), JSON.stringify({
+      ...initial, id: crypto.randomUUID(), previous: "bad\nquit", files: { "index.html": "a".repeat(64) },
+    }));
+  });
+  const result = await host.review({ ...target, root: "", action: "restore" });
+  expect(result).toEqual({ ok: false, reason: "connect" });
+  expect(commands).toEqual(["get current/manifest.json active.json"]);
+});
+
+test("confirmation is single-use, checks both versions again and only releases our own lock", async () => {
+  using site = testSite({ "Notes/First/text.md": "Hello" });
+  const request: ReviewRequest = { ...target, root: site.root, action: "publish" };
+  let dir = "";
+  let failure: "busy" | "changed" | "transfer" = "busy";
+  let commands: string[] = [];
+  const host = publisher(testLogger, async (_, work) => {
+    dir = work;
+    return async batch => {
+      commands.push(...batch);
+      if (batch.includes("get current/manifest.json active.json")) await Bun.write(join(dir, "active.json"), JSON.stringify(initial));
+      if (batch.includes("mkdir publish-lock") && failure === "busy") throw new Error("Already locked");
+      if (batch.includes("get current/manifest.json check.json")) {
+        const updated = { ...initial, id: crypto.randomUUID(), files: { "index.html": "0".repeat(64) } };
+        await Bun.write(join(dir, "check.json"), JSON.stringify(failure === "changed" ? updated : initial));
+      }
+      if (batch.some(command => command.startsWith("put "))) throw new Error("Connection interrupted");
+    };
+  });
+
+  async function review() {
+    commands = [];
+    const result = await host.review(request);
+    if (!result.ok) throw new Error(result.reason);
+    expect(commands).toEqual(["get current/manifest.json active.json"]);
+    expect(result.data.added).toBeGreaterThan(0);
+    return result.data.token;
+  }
+  const token = await review();
+  expect(await host.confirm("not reviewed")).toEqual({ ok: false, reason: "expired" });
+  host.discard(token);
+  expect(existsSync(dir)).toBe(false);
+  expect(await host.confirm(token)).toEqual({ ok: false, reason: "expired" });
+
+  const modified = await review();
+  writeFileSync(join(dir, "site/index.html"), "Edited after review");
+  expect(await host.confirm(modified)).toEqual({ ok: false, reason: "changed" });
+  expect(commands).toHaveLength(1);
+  for (failure of ["busy", "changed", "transfer"] as const) {
+    const next = await review();
+    expect(await host.confirm(next)).toEqual({ ok: false, reason: failure });
+    expect(commands.includes("rmdir publish-lock")).toBe(failure !== "busy");
+    expect(commands.some(command => command.startsWith("rename "))).toBe(false);
+    expect(await host.confirm(next)).toEqual({ ok: false, reason: "expired" });
+    expect(existsSync(dir)).toBe(false);
+  }
+});
+
+// OpenSSH's -D runs a local server over pipes. Exercise its actual batch
+// syntax, directory copies and link replacement wherever it is installed.
+const client = Bun.which("sftp");
+const server = client && [
+  "/usr/lib/ssh/sftp-server", "/usr/lib/openssh/sftp-server", "/usr/libexec/sftp-server",
+  resolve(realpathSync(client), "../../libexec/sftp-server"),
+].find(existsSync);
+
+test.skipIf(!client || !server || process.getuid?.() === 0)("OpenSSH publishes and restores complete folders", async () => {
+  using site = testSite({
+    "Posts/One/start.md": "First version", "Posts/Hidden/draft.webt": "", "Posts/Hidden/text.md": "A draft",
+    "_templates/assets/Café au lait/notes.txt": "Public",
+  });
+  site.configure({ templates: { root: "_templates", assets: { dir: "assets", publicBase: "/assets" } } });
+  using remote = folder();
+  const init = (domain: string) => Bun.spawnSync(["sh", resolve(import.meta.dir, "../../../../scripts/init-host.sh"), domain], {
+    cwd: remote.path, stdout: "ignore", stderr: "ignore",
+  }).success;
+  expect(init("../unrelated")).toBe(false);
+  expect(init(target.domain)).toBe(true);
+  expect(init(target.domain)).toBe(false);
+  const base = join(remote.path, "sites", target.domain);
+  const current = () => readlinkSync(join(base, "current"));
+  const text = () => readFileSync(join(base, "current/site/posts/one/index.html"), "utf8");
+  const host = publisher(testLogger, async (_, cwd) => async commands => {
+    const input = ["cd ../" + basename(remote.path) + "/sites/" + target.domain, ...commands, ""].join("\n");
+    const process = Bun.spawn([client!, "-D", server!, "-b", "-"], { cwd, stdin: new Blob([input]), stdout: "ignore" });
+    if (await process.exited !== 0) throw new Error("Transfer failed");
+  });
+  async function review(action: ReviewRequest["action"]) {
+    const result = await host.review({ ...target, action, root: site.root });
+    if (!result.ok) throw new Error(result.reason);
+    return result.data.token;
+  }
+  const first = await review("publish");
+  expect(readdirSync(join(base, "releases"))).toEqual(["initial"]);
+  site.write("Posts/One/start.md", "Second version");
+  expect((await host.confirm(first)).ok).toBe(true);
+  const a = current();
+  expect(text()).toContain("First version");
+  expect(existsSync(join(base, "current/site/posts/hidden"))).toBe(false);
+  expect(existsSync(join(base, "current/site/assets/Café au lait/notes.txt"))).toBe(true);
+  await site.build();
+  expect((await host.confirm(await review("publish"))).ok).toBe(true);
+  expect(await host.review({ ...target, root: site.root, action: "publish" })).toEqual({ ok: false, reason: "unchanged" });
+  const b = current();
+  expect(text()).toContain("Second version");
+  expect((await host.confirm(await review("restore"))).ok).toBe(true);
+  expect(current()).toBe(a);
+  expect(text()).toContain("First version");
+  expect(existsSync(join(base, b, "site/index.html"))).toBe(true);
+  expect(existsSync(join(base, "publish-lock"))).toBe(false);
+});

@@ -1,25 +1,26 @@
 # Publish a folder
 
-A webette site is made of files that a web server can serve directly. You need a host that can serve an `index.html` inside each folder. Use a domain or subdomain of its own. Addresses starting with `/` expect to start at the root.
+Choose a host that can serve an `index.html` inside each folder. Give the site its own domain or subdomain. Links starting with `/` use that domain as their starting point.
 
-## Prepare a clean build
+## Prepare a copy for your host
 
-1. Check the public URL in **Settings → Site settings → Site details**. Look for test links, personal information and media you want to keep private.
-2. Stop **Test**. Press **Build** and wait for confirmation. A preview can contain drafts and a reload script. A model-only export leaves existing pages untouched.
-3. Open the output folder. Look for `index.html`, the sections of your site, the assets and `sitemap.xml`. Review the [activity log](/reference/logging/) before continuing.
+1. Check the public URL in **Settings → Site settings → Site details**. Stop **Test**.
+2. Choose **Host → Prepare a copy…**. Select a location outside your site folder.
+3. Open the new folder. It holds the pages, pictures, styles, sitemap and any files made for visitors by plugins, such as `feed.xml`. Review them before you send anything. Unlisted pages are still public.
+4. Upload the **contents** to a new directory on the host. Keep `index.html` at the top. Switch to that directory once the upload finishes. Keep the previous version in case you need it.
 
-## Choose the public files
+The copy comes from a fresh build. Your preview can include drafts and a reload script. Keep the preview on your computer.
 
-Copy the **contents** of the output folder to a new empty directory for the host. Include the generated HTML, assets, sitemap, public icons and plugin files such as `feed.xml`. Keep the directory structure intact.
+## Publish from the desktop app
 
-Leave `_model` and local working files on your computer. Keep `nginx.conf` out of the public folder. Only use `.htaccess` after checking that its directives suit your Apache host. The site source, settings, templates and logs belong outside the public directory.
+If your host supports the [webette SFTP setup](https://tangled.org/artwo.xyz/webette/blob/dev/docs/hosting.md), choose **Host → Publish via SFTP…**. Enter the SSH alias and domain your administrator gave you. Choose **Check changes** to see how many files will appear, change or disappear.
 
-## Replace the previous site
+Check the domain before choosing **Publish**. The app sends the copy you just reviewed. If you edit a file in the meantime, cancel and check again to include the edit. To go back, choose **Host → Previous version…**, check the changes and select **Restore**.
 
-Keep a copy of the previous public version. Upload to a separate directory if your host supports switching versions. Replace the old version once the upload is complete. Copying files on top of an existing site can leave deleted pages and media online.
+## If you use the command line
+
+Run a full [build](/reference/command-line/) and copy the public files from `_public` to an empty folder. Leave `_model`, logs, settings and `nginx.conf` on your computer. Only use `.htaccess` after checking your Apache configuration. See [Sitemap and server settings](/features/sitemap-and-server-settings/).
 
 ## Check the live result
 
 Open the home page in a private browser window. Follow a link, load an image, refresh the inner page and test a missing address. Ask your host to return the generated `404.html` with status 404 and to disable directory listings. Confirm that draft paths and `/_model/site.json` are unavailable.
-
-See [Sitemap and server settings](/features/sitemap-and-server-settings/) for the files webette can prepare. Direct upload from **Host** is still in development.

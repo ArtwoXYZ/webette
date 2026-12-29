@@ -20,4 +20,4 @@ Build once more after any preview before you copy files to a host. The preview a
 
 Keep your work outside `_public`. The default build replaces that folder. A file you add directly to it can disappear on the next successful build. Put custom styles in the template’s asset folder and pictures beside your text.
 
-[Publish a folder](/cookbook/publish-a-folder/) explains exactly which files to transfer. **Host** is reserved for publishing from the console. Direct upload is still in development.
+**Host** prepares a clean copy of the site or sends it to a server you have set up. [Publish a folder](/cookbook/publish-a-folder/) explains each option.

@@ -1,4 +1,6 @@
 import "./env";
+import { publisher } from "./publication";
+import { saveCopy } from "../shared/site-copy";
 import { cartridgeSlot } from "../shared/cartridge";
 import { engineBridge } from "../shared/engine-bridge";
 import type { HostRequests } from "../web/host-types";
@@ -237,6 +239,8 @@ let setWindowFrame = (_frame: {
 const windowRequests: string[] = [];
 
 const slot = cartridgeSlot();
+const publications = publisher(logger);
+let copyPath: string | undefined;
 
 async function pickFolder() {
   const picked = await Utils.openFileDialog({
@@ -258,7 +262,7 @@ const rpc = defineElectrobunRPC<AppRPC>("bun", {
       getBootstrap: async () => {
         if (selfCheckFile) windowRequests.push("getBootstrap");
         const state = loadAppState();
-        return { tutorialDir: await resolveTutorialDir(), events: bridge.events, selfCheck: !!selfCheckFile, ...state };
+        return { tutorialDir: await resolveTutorialDir(), events: bridge.events, hosting: "desktop", selfCheck: !!selfCheckFile, ...state };
       },
       reportCheck: (params: unknown) => {
         if (!selfCheckFile) return false;
@@ -266,6 +270,21 @@ const rpc = defineElectrobunRPC<AppRPC>("bun", {
         return true;
       },
       pickFolder,
+      prepareCopy: async (params: unknown) => {
+        const { root } = params as HostRequests["prepareCopy"]["params"];
+        const parent = selfCheckFile ? path.dirname(selfCheckFile) : await pickFolder();
+        if (!parent) return null;
+        const copy = await saveCopy(root, parent, logger);
+        if (selfCheckFile && copy.ok) copyPath = copy.path;
+        return copy;
+      },
+      reviewPublication: (params: unknown) => publications.review(params as HostRequests["reviewPublication"]["params"]),
+      confirmPublication: (params: unknown) =>
+        publications.confirm((params as HostRequests["confirmPublication"]["params"]).token),
+      cancelPublication: (params: unknown) => {
+        publications.discard((params as HostRequests["cancelPublication"]["params"]).token);
+        return true;
+      },
       insertStarter: async () => {
         const picked = await Utils.openFileDialog({
           canChooseFiles: true,
@@ -343,6 +362,7 @@ setWindowFrame = ({ x, y, width, height }) =>
 // Graceful shutdown: stop an active serve + the API before the
 // default exit-on-last-window-closed kicks in.
 win.on("close", () => {
+  publications.discard();
   uiServer.stop(true);
   void api.stop();
 });
@@ -375,6 +395,9 @@ async function runSelfCheck(resultFile: string): Promise<void> {
     const { serve, lastBuild } = await apiStatus();
     result.previewStopped = !serve;
     result.build = lastBuild;
+    result.copyPrepared = !!copyPath && fs.existsSync(path.join(copyPath, "index.html")) &&
+      fs.existsSync(path.join(copyPath, "sitemap.xml")) && !fs.existsSync(path.join(copyPath, "_model")) &&
+      !fs.existsSync(path.join(copyPath, "webette.config.ts"));
     result.homePageBuilt = lastBuild?.ok === true &&
       fs.existsSync(path.join(lastBuild.outputDir, "index.html"));
   } catch (error) {

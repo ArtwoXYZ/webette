@@ -12,4 +12,4 @@ Retrouvez les pages, les styles et les images de votre site dans le dossier `_pu
 
 ### Publier
 
-Mettez votre site en ligne en un clic. *Bientôt disponible*
+Préparez un dossier à envoyer à votre hébergeur ou publiez le site par SFTP.

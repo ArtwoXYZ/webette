@@ -12,4 +12,4 @@ Find your finished pages, styles and pictures in the `_public` folder.
 
 ### Host
 
-Put your site online in one press. *Coming soon*
+Save a copy for your web host, or check the changes and publish over SFTP.
