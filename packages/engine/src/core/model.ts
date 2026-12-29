@@ -38,6 +38,8 @@ export interface Entry {
   isIndex?: boolean;   // flagged when entry is a custom index folder
   createdAt?: string;  // ISO timestamp of first appearance in the model
   updatedAt?: string;  // ISO timestamp of last change in the model
+  // Keep the automatic dates while an author supplies one or both dates.
+  historyDates?: { createdAt: string; updatedAt: string };
   fingerprint?: string; // stable hash of the entry content/structure
 }
 

@@ -2,6 +2,13 @@
 
 How to write and register a Webette plugin with the current API.
 
+## Available plugins
+
+- [Entry dates](../plugins/entry-dates/README.md) reads publication and
+  revision dates from an entry. Dates supplied by `transformEntry` take
+  precedence over history until the override is removed.
+- [RSS](../plugins/rss/README.md) builds a feed of selected public posts.
+
 ## Quick start
 
 A plugin is a folder with an ESM file and a `README.md`. Place it in
