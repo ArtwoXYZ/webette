@@ -52,9 +52,14 @@ body:not(.powered-off) #console-panel[inert] {
 body:not(.powered-off) #console-panel[inert] * {
     box-shadow: none;
     filter: none;
-    animation: none;
     transition: none;
     will-change: auto;
+}
+
+/* Pause in place. Cancelling the animation restarts even a finished cue on return. */
+body:not(.powered-off) #console-panel[inert] .next-action,
+body:not(.powered-off) #console-panel[inert] .fx-blink::after {
+    animation-play-state: paused;
 }
 
 @media (prefers-reduced-transparency: reduce) {

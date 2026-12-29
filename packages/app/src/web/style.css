@@ -69,16 +69,25 @@ body {
     background-color: var(--color-console-edges);
 }
 
-#console-bezel::before {
-    content: " ";
-    display: block;
+/* Only the bevel needs softening. Paint its narrow edges at a smaller
+   scale so closing a menu does not blur two full window-sized surfaces. */
+#console-bezel::before,
+#screen-bezel::before {
+    content: "";
     position: absolute;
     top: 0;
     left: 0;
-    width: 100%;
-    height: 100%;
-    border: var(--unit-spacing-large) outset var(--color-console-edges);
-    filter: blur(1.5px);
+    width: calc(100% / var(--bevel-scale));
+    height: calc(100% / var(--bevel-scale));
+    transform-origin: top left;
+    transform: scale(var(--bevel-scale));
+    filter: blur(calc(1.5px / var(--bevel-scale)));
+    pointer-events: none;
+}
+
+#console-bezel::before {
+    --bevel-scale: 4;
+    border: calc(var(--unit-spacing-large) / var(--bevel-scale)) outset var(--color-console-edges);
     opacity: 0.5;
 }
 
@@ -110,13 +119,19 @@ body {
     gap: var(--unit-spacing-large);
     align-items: stretch;
     will-change: transform;
+    /* The recessed lip runs along the edges. Keep the centre flat. */
+    --lip: round(up, 0.4cqmin, 1px);
+    --edge: rgb(0 0 0 / 36%), rgb(0 0 0 / 11%) calc(var(--lip) / 2), transparent var(--lip);
+    background-image:
+        linear-gradient(to bottom, rgb(0 0 0 / 60%), rgb(0 0 0 / 46%) var(--lip),
+            rgb(0 0 0 / 12%) var(--lip), transparent calc(2 * var(--lip))),
+        linear-gradient(to right, var(--edge)),
+        linear-gradient(to left, var(--edge)),
+        linear-gradient(to top, var(--edge));
     box-shadow:
-        0px round(up, 0.4cqmin, 1px) round(up, 0.4cqmin, 1px) 0px rgba(0, 0, 0, 0.2) inset,
-        0px round(up, 0.4cqmin, 1px) 0px 0px rgba(0, 0, 0, 0.4) inset,
-        0px 0px round(up, 0.4cqmin, 1px) 0px rgba(0, 0, 0, 0.7) inset,
-        0px -0.3cqmin round(up, 0.3cqmin, 1px) 0px rgba(0, 0, 0, 0.3),
-        0px round(up, 0.5cqmin, 1px) round(up, 0.5cqmin, 1px) 0px rgba(255, 255, 255, 0.7),
-        0px round(up, 0.2cqmin, 1px) 0px 0px rgba(255, 255, 255, 0.9);
+        0 -0.26cqmin rgb(0 0 0 / 25%),
+        0 -0.52cqmin rgb(0 0 0 / 10%),
+        0 0.3cqmin rgb(255 255 255 / 75%);
     background-color: var(--color-bg-panel);
 }
 
@@ -197,25 +212,22 @@ header,
     position: relative;
     z-index: 0;
     will-change: transform;
+    --rim: max(2px, 0.6cqmin);
+    --edge: rgb(0 0 0 / 32%), transparent var(--rim);
+    background-image:
+        linear-gradient(to right, var(--edge)),
+        linear-gradient(to left, var(--edge)),
+        linear-gradient(to bottom, rgb(0 0 0 / 40%), transparent var(--rim)),
+        linear-gradient(to top, rgb(255 255 255 / 80%), transparent 2px);
     box-shadow:
-        0px -0.2cqmin round(up, 0.1cqmin, 1px) 0px rgba(255, 255, 255, 1) inset,
-        0px round(up, 0.1cqmin, 1px) 0px 0px rgba(255, 255, 255, 1),
-        0px round(up, 0.1cqmin, 1px) round(up, 0.5cqmin, 1px) 0px rgba(0, 0, 0, 0.5) inset,
-        0px 0px round(up, 0.3cqmin, 1px) 0px rgba(0, 0, 0, 0.3) inset,
-        0px 0px round(up, 0.2cqmin, 1px) 0px rgba(0, 0, 0, 0.5);
+        0 0 0 max(1px, 0.12cqmin) rgb(0 0 0 / 12%),
+        0 max(1px, 0.2cqmin) 0 white;
 }
 
 #screen-bezel::before {
-    content: " ";
-    display: block;
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border: var(--unit-spacing-med) inset var(--color-screen-bezel);
-    border-radius: var(--unit-radiusx2);
-    filter: blur(1.5px);
+    --bevel-scale: 2;
+    border: calc(var(--unit-spacing-med) / var(--bevel-scale)) inset var(--color-screen-bezel);
+    border-radius: calc(var(--unit-radiusx2) / var(--bevel-scale));
     opacity: 0.6;
 }
 
@@ -229,7 +241,9 @@ header,
     z-index: 1;
     margin: var(--unit-spacing-med);
     will-change: transform;
-    box-shadow: 0px 0px round(up, 0.3cqmin, 1px) 0px rgba(0, 0, 0, 1);
+    box-shadow:
+        0 0 0 0.15cqmin rgb(0 0 0 / 31%),
+        0 0 0 0.3cqmin rgb(0 0 0 / 10%);
 }
 
 #screen {

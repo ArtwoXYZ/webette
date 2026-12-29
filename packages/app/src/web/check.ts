@@ -53,13 +53,17 @@ export async function checkConsole(frameless: boolean) {
       await click("#power");
     }
     const screen = element("#screen")!;
-    await waitFor("folder cue", () => element("#open-folder.next-action"));
+    const folder = await waitFor("folder cue", () => element("#open-folder.next-action"));
+    const guided = getComputedStyle(folder).animationName === "guide";
     const before = screen.getBoundingClientRect();
     await click("#open-folder.next-action");
     const behind = screen.getBoundingClientRect();
     if (!element("#console-panel[inert]") ||
         (["x", "y", "width", "height"] as const).some(key => Math.abs(before[key] - behind[key]) > 1)) {
       throw new Error("Opening the menu changed the LCD position or left the console active");
+    }
+    if (guided && getComputedStyle(folder).animationPlayState !== "paused") {
+      throw new Error("Opening the menu did not pause the Folder cue");
     }
     await action("folder.tutorial");
     const mounted = () => element("#site-name:not([hidden])")?.textContent ===

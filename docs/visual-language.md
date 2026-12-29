@@ -45,6 +45,18 @@ authors.
 - Keep the original Bebette drawings. Shrink or hide decoration before
   shrinking the words. A long path must still identify the right folder.
 
+## Soft focus
+
+Keep the menu and its type at full resolution. The casing underneath is
+drawn at a quarter of its size, blurred by one pixel and scaled back up.
+The LCD should stay in place when the menu opens. Pause the lights on the
+physical keys and the LCD without restarting a cue that has finished.
+
+Use short gradients for the long shadows around the panel and screen.
+The bevels keep their own soft edges. Check the return to the console as
+well as movement inside the menu, especially in software rendering.
+When the system asks for reduced transparency, use a solid backdrop.
+
 ## Before shipping
 
 Try a portrait window, a short landscape window, a phone and a wide desk.
