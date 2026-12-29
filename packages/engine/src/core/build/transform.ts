@@ -8,6 +8,7 @@
 
 import { stat } from 'node:fs/promises'
 import * as path from 'node:path'
+import { liveReload } from '../live-reload'
 import { resolveBlocks } from '../resolve'
 import { SiteModelTransformer } from '../site-model-transformer'
 import { finalizeMarkdown } from '../postprocess/markdown'
@@ -160,30 +161,7 @@ export async function resolveAndTransform(
     }
   }
 
-  const liveReloadScript = options.liveReload
-    ? `
-  <script>
-    (function () {
-      let lastVersion = null;
-      async function check() {
-        try {
-          const res = await fetch("/__webette-version", { cache: "no-store" });
-          if (!res.ok) return;
-          const text = await res.text();
-          if (lastVersion === null) {
-            lastVersion = text;
-          } else if (lastVersion !== text) {
-            location.reload();
-          }
-        } catch (e) {
-          // Non-fatal: we will retry later
-        }
-      }
-      setInterval(check, ${toolEnv.serve.liveReloadIntervalMs});
-      check();
-    })();
-  </script>`
-    : ''
+  const liveReloadScript = options.liveReload ? liveReload : ''
 
   const withReferences = await finalizeMarkdown(resolvedSiteWithPlugins, scoped)
   const resolvedSiteWithHistory = await applyHistory(withReferences, {

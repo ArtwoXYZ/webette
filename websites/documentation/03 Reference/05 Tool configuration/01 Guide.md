@@ -24,7 +24,7 @@ The levels run from `debug` to `info`, `warn` and `error`. Choose `en` or `fr` a
 
 ## Preview
 
-`port` selects the listening port. `liveReloadIntervalMs` controls how often a preview page checks for updates. `watcherDebounceMs` is the delay after file changes before rebuilding. Both delays are in milliseconds. Use `build.includeDrafts` to control drafts during previews. A full build always excludes drafts.
+`port` selects the listening port. The browser refreshes as soon as the new page is ready. While nothing changes, `liveReloadIntervalMs` sets how long the browser waits before checking again. `watcherDebounceMs` is the delay after file changes before rebuilding. Both delays are in milliseconds. Use `build.includeDrafts` to control drafts during previews. A full build always excludes drafts.
 
 ## Output
 

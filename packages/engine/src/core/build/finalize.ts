@@ -102,7 +102,7 @@ export async function renderAndFinalize(
 
   const injectLiveReload = (rawHtml: string): string => {
     if (!options.liveReload || !liveReloadScript) return rawHtml
-    if (rawHtml.includes('__webette-version')) return rawHtml
+    if (rawHtml.includes('<script data-webette-preview')) return rawHtml
     const closeBodyIndex = rawHtml.lastIndexOf('</body>')
     if (closeBodyIndex === -1) return `${rawHtml}${liveReloadScript}`
     return `${rawHtml.slice(0, closeBodyIndex)}${liveReloadScript}${rawHtml.slice(closeBodyIndex)}`

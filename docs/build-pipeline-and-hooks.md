@@ -36,4 +36,8 @@ A successful full build calls `onBuilt` after installing the local files. The fi
 
 ## 7. Preview
 
-`serve` watches the site folder and serializes rebuilds. It keeps serving the last successful output while a change is being rendered. A successful update changes the version that the injected live reload script polls. See [Command line](../websites/documentation/03%20Reference/01%20Command%20line/01%20Guide.md) and the [local control API](local-api.md).
+`serve` watches the site folder and serializes rebuilds. It keeps serving the last successful output while a change is being rendered. Each preview has a new session ID. The server marks the page with that ID and its version as it sends it. The generated files and the HTML cache stay independent of the session.
+
+A visible tab keeps one request open until the next successful build or the `liveReloadIntervalMs` timeout. A hidden tab cancels its request and checks the original version when it becomes visible. Stopping the preview ends the check. Starting another site on the same port cannot make an earlier tab reload into it.
+
+See [Command line](../websites/documentation/03%20Reference/01%20Command%20line/01%20Guide.md) and the [local control API](local-api.md).
