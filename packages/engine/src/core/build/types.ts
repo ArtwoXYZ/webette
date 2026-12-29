@@ -3,6 +3,7 @@
  */
 
 import * as path from 'node:path'
+import type { PreviewPass } from './preview-cache'
 import type { Block, Site } from '../model'
 import type { Logger } from '../../logging/logger'
 import type { Locale } from '../../logging/i18n'
@@ -79,6 +80,7 @@ type ResolvedTemplatesConfig = ReturnType<typeof resolveTemplatesConfig>
 // ── Build config (cross-phase context) ──────────────────────────
 
 export interface BuildConfig {
+  preview?: PreviewPass
   rootDir: string
   options: BuildOptions
   scoped: Logger

@@ -61,6 +61,7 @@ export async function renderAndFinalize(
   if (exportModel.only) return { pages: 0, sitemap: [] }
 
   const iconsResult = await buildIcons({
+    preview: config.preview,
     rootDir,
     outputDir,
     site: finalSite,
@@ -108,7 +109,7 @@ export async function renderAndFinalize(
   }
 
   const formatHtml = (rawHtml: string, targetPath: string): Promise<string> =>
-    formatHtmlFs(injectLiveReload(rawHtml), targetPath, { prettyPrint, logger: scoped })
+    formatHtmlFs(injectLiveReload(rawHtml), targetPath, { prettyPrint, logger: scoped, cache: config.preview?.cache.html })
 
   const renderSyntheticPage = createRenderPage({
     outputDir,

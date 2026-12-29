@@ -61,6 +61,7 @@ export async function resolveAndTransform(
   }
 
   const siteWithAssets = await resolveCollectionAssets({
+    preview: config.preview,
     rootDir,
     site: scanResult.scannedSite,
     toolEnv,
@@ -69,6 +70,7 @@ export async function resolveAndTransform(
   })
 
   const resolvedSite = await resolveBlocks(siteWithAssets, {
+    preview: config.preview,
     rootDir,
     readContent,
     logger: scoped.child('resolve'),

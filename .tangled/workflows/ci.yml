@@ -25,10 +25,12 @@ steps:
       fi
       bun run typecheck
 
-  - name: test
-    command: bun test
-
   # sharp needs the C++ runtime, which the image keeps out of the library path.
+  - name: test
+    command: |
+      export LD_LIBRARY_PATH="$(dirname "$(ls /nix/store/*/lib/libstdc++.so.6 | head -n 1)")"
+      bun test
+
   - name: check the tutorial output
     command: |
       export LD_LIBRARY_PATH="$(dirname "$(ls /nix/store/*/lib/libstdc++.so.6 | head -n 1)")"

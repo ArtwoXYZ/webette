@@ -16,6 +16,7 @@ import { parseRouteSegments, buildBlockRouteHint } from "./route-hints";
 export interface ResolveOptions {
   rootDir?: string;
   readContent?: boolean;
+  preview?: ResolveContext["preview"];
   logger?: ResolveContext["logger"];
   remarkPlugins?: ResolveContext["remarkPlugins"];
   beforeBlock?: ResolveContext["beforeBlock"];
@@ -39,6 +40,7 @@ function createContext(site: Site, options: ResolveOptions): ResolveContext {
     rootDir,
     site,
     toolEnv: options.toolEnv,
+    preview: options.preview,
     imageConfig,
     audioConfig,
     videoConfig,

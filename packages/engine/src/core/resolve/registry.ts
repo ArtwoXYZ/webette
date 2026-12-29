@@ -12,6 +12,7 @@ import { resolveUnclassified } from "./resolvers/unclassified";
 import { resolveNavigation } from "./resolvers/navigation";
 import { resolveReference } from "./resolvers/reference";
 import type { Logger } from "../../logging/logger";
+import type { PreviewPass } from "../build/preview-cache";
 import type { ImagePipelineConfig } from "../block-types/image/config";
 import type { AudioPipelineConfig } from "../block-types/audio/config";
 import type { VideoPipelineConfig } from "../block-types/video/config";
@@ -51,6 +52,7 @@ export interface ResolveContext {
   rootDir: string;
   site: Site;
   toolEnv?: WebetteEnv;
+  preview?: PreviewPass;
   imageConfig?: ImagePipelineConfig;
   audioConfig?: AudioPipelineConfig;
   videoConfig?: VideoPipelineConfig;

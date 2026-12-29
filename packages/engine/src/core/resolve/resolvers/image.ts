@@ -57,6 +57,7 @@ export const resolveImage: Resolver = async (block, ctx) => {
   }
 
   const variants = await generateImageVariants({
+    preview: ctx.preview,
     block,
     filePath,
     dimensions,
