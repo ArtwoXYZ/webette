@@ -23,8 +23,7 @@ import {
   type NavigationItem,
   buildEntryNode,
   buildRootEntryNode,
-  buildCollectionForestNodes,
-  buildCollectionSubtreeNode,
+  buildSiteMenu,
 } from "./builder";
 import {
   findCollectionForBlock,
@@ -218,14 +217,7 @@ export const resolveNavigation: Resolver = async (block, ctx) => {
     }
 
     if (targetCollection && shouldIncludeCollection(targetCollection)) {
-      finalItems = [
-        buildCollectionSubtreeNode(
-          ctx.site.collections ?? [],
-          targetCollection,
-          (collection) =>
-            (collection.entries ?? []).map((entry) => buildEntryNode(collection, entry))
-        ),
-      ];
+      finalItems = buildSiteMenu(ctx.site, targetCollection);
     } else if (!targetCollection && rawCollection) {
       ctx.logger?.warn("navigation.collectionMissing", {
         path: block.path,
@@ -233,16 +225,7 @@ export const resolveNavigation: Resolver = async (block, ctx) => {
       });
     }
   } else {
-    const rootEntryItems = (ctx.site.rootEntries ?? [])
-      .filter((entry) => shouldIncludeEntry(entry))
-      .map((entry) => buildRootEntryNode(entry));
-    finalItems = [
-      ...rootEntryItems,
-      ...buildCollectionForestNodes(
-        ctx.site.collections ?? [],
-        (collection) => (collection.entries ?? []).map((entry) => buildEntryNode(collection, entry))
-      ),
-    ];
+    finalItems = buildSiteMenu(ctx.site);
   }
 
   // ── Apply filters and state ────────────────────────────────────────────────

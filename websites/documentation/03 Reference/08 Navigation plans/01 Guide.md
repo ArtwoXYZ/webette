@@ -28,7 +28,7 @@ name: At the pier
 - `collection` is required for collection items; `entry` items can omit `collection` when indented (they inherit the closest parent collection).
 - Values can be names or slugs.
 - The order is the order of the file.
-- If there are no items (empty file, or only `name:`), webette expands it into a full navigation plan (each collection followed by its entries).
+- An empty file or one with just `name:` creates the same tree as the automatic menu.
 - If `mode: collection` is set and there are no items, webette expands it into a **single** collection (the chosen collection plus its entries).
 
 ## Draw the tree
@@ -62,7 +62,9 @@ Save the following recursive partial in `_templates/partial/navigation-items.hbs
 
 ## Generate a menu
 
-To follow the site tree automatically, call the `menu` helper from a layout with the same partial. An item can carry `isCurrent` for the open page and `isActive` for its branch.
+If you have a single page called `01 About` and a collection called `02 Notes`, rename them `02 About` and `01 Notes` to put the collection first. The same rule works inside a collection. Automatic menus use a common order for numbered siblings sorted by name in the same direction. If you sort by date, choose different directions or leave every folder unnumbered, pages come first and collections follow. A list you write by hand always keeps its own order.
+
+Call the `menu` helper from a layout with the same partial. An item can carry `isCurrent` for the open page and `isActive` for its branch.
 
 ```hbs
 {{#menu hideEntries=true}}

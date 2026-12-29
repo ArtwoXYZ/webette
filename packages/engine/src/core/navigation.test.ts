@@ -1,5 +1,7 @@
 /** Handwritten lists and automatic menus use the same visibility and current-page rules. */
 import { expect, test } from "bun:test";
+import { renameSync } from "node:fs";
+import { join } from "node:path";
 import { testSite } from "./test-site";
 
 const item = "{{#each items}}[{{#if isActive}}*{{/if}}{{route}}]{{#if children}}{{> items items=children}}{{/if}}{{/each}}";
@@ -16,6 +18,49 @@ const example = {
   "Notes/Private/Text.md": "Unlisted",
   "Notes/Private/unlisted.webt": "",
 };
+
+test("numbered pages and collections share the order of the site folder", async () => {
+  using site = testSite({
+    "_templates/layout/post.hbs": example["_templates/layout/post.hbs"],
+    "_templates/partial/items.hbs": item,
+    "01 À propos/navigation.webt": "",
+    "02 Notes/01 Hall/texte.md": "Le hall",
+  });
+  const check = async (order: string) => {
+    await site.build();
+    const page = site.read("a-propos/index.html");
+    expect(page).toContain("menu:" + order);
+    expect(page).toContain("plan:" + order);
+  };
+  await check("[*/a-propos/][/notes/][/notes/hall/]");
+  renameSync(join(site.root, "02 Notes"), join(site.root, "01 Notes"));
+  renameSync(join(site.root, "01 À propos"), join(site.root, "02 À propos"));
+  await check("[/notes/][/notes/hall/][*/a-propos/]");
+  site.configure({ sorting: { order: "desc" } });
+  await check("[*/a-propos/][/notes/][/notes/hall/]");
+  site.configure({ sorting: { entries: { type: "updated", order: "desc" } } });
+  await check("[*/a-propos/][/notes/][/notes/hall/]");
+  site.configure({ sorting: { collections: { order: "desc" } } });
+  await check("[*/a-propos/][/notes/][/notes/hall/]");
+});
+
+test("numbered subcollections stay with their siblings in a collection menu", async () => {
+  using site = testSite({
+    "_templates/layout/post.hbs": example["_templates/layout/post.hbs"],
+    "_templates/partial/items.hbs": item,
+    "Trips/01 North/Oslo/arrival.md": "Norway",
+    "Trips/02 South/navigation.webt": "mode: collection\ncollection: current",
+    "Trips/03 West/Porto/arrival.md": "Portugal",
+  });
+  await site.build();
+  const page = site.read("trips/south/index.html");
+  const order = "[*/trips/][/trips/north/][/trips/north/oslo/][*/trips/south/][/trips/west/][/trips/west/porto/]";
+  expect(page).toContain("menu:" + order);
+  expect(page).toContain("plan:" + order);
+  site.write("Trips/02 South/navigation.webt", "- collection: Trips, entry: South\n- collection: North");
+  await site.build();
+  expect(site.read("trips/south/index.html")).toContain("plan:[*/trips/south/][/trips/north/]");
+});
 
 test("a list starting with a collection or entry respects its order and scope", async () => {
   using site = testSite({

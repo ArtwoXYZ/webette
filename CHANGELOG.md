@@ -112,6 +112,10 @@ The format and the release steps are described in
 
 ### Fixed
 
+- A numbered page can now appear between collections in an automatic
+  menu. Rename `01 About` and `02 Notes` to swap their positions, even
+  if one is a single page and the other holds a set of pages.
+
 - The folder picker opens in your home folder. The cartridge picker
   starts in Downloads when available and shows ZIP archives on Linux.
   The console waits for your choice, even on a slow disk.

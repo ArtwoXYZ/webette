@@ -267,6 +267,24 @@ function sortList<T extends { rawName: string; createdAt?: string; updatedAt?: s
   return sorted;
 }
 
+/** Numbered siblings share one order even when some are collections.
+ * Keep separate lists for date sorting or conflicting instructions. */
+export function menuSiblings(site: Site, parent: Collection | undefined, children: Collection[]) {
+  const entries = (parent ? parent.entries : site.rootEntries) ?? [];
+  if (!children.length) return entries;
+  if (!entries.length) return children;
+  const items = [...entries, ...children];
+  if (!items.some(item => Number.isFinite(parseOrderKey(item.rawName)))) return items;
+  const sorting = site.config?.sorting;
+  if (!sorting) return sortList(items, DEFAULT_SORT);
+  const warned = new Set<string>();
+  const key = parent && sorting.entries?.custom ? resolveCollectionKey(parent, buildCollectionKeyIndex(site)) : undefined;
+  const pages = resolveEntrySort(sorting, key, warned);
+  const sections = resolveCollectionSort(sorting, warned);
+  if (pages.type !== "name" || sections.type !== "name" || pages.order !== sections.order) return items;
+  return sortList(items, pages);
+}
+
 function sortBlocks(blocks: Block[] | undefined, sort: SortSpec): Block[] | undefined {
   if (!blocks) return blocks;
   const sorted = sortList(blocks, sort);
