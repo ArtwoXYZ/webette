@@ -1,1 +1,1 @@
-An entry gets its name and address from a folder. Try giving one page two different names.
+Try changing a page’s title twice. Keep an eye on the address bar as you go.

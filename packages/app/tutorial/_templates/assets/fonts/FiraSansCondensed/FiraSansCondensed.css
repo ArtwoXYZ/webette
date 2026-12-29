@@ -1,0 +1,21 @@
+@font-face {
+    font-family: "Fira Sans Condensed";
+    src: url("FiraSansCondensed-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Fira Sans Condensed";
+    src: url("FiraSansCondensed-Italic.woff2") format("woff2");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Fira Sans Condensed";
+    src: url("FiraSansCondensed-SemiBold.woff2") format("woff2");
+    font-weight: 600;
+    font-display: swap;
+}

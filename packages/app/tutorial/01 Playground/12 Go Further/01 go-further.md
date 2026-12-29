@@ -1,6 +1,8 @@
 ## Make your own site
 
-[Pick a starter](https://tangled.org/artwo.xyz/webette/blob/dev/websites/documentation/01%20Concept/04%20Learn%20more/01%20Guide.md) to download a blog, portfolio, photo feed, guide or text adventure. Choose **Folder → Insert a cartridge** in the console. Your starter opens in a new folder. This tutorial stays here.
+[Pick a starter](https://tangled.org/artwo.xyz/webette/blob/dev/websites/documentation/01%20Concept/04%20Learn%20more/01%20Guide.md) for a blog, a portfolio, a photo feed, a guide, a game or the French travel journal. Download its ZIP.
+
+In the console, press **Stop** and choose **Folder → Insert a cartridge**. Open the ZIP, pick a place for the new folder and give it a name. You can reopen this tutorial from the Folder menu.
 
 ## Keep a guide nearby
 
