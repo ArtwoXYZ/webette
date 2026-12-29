@@ -8,7 +8,7 @@ export const assets = path.join(hub, "_templates/assets");
 export const starters = ["blog", "portfolio", "feed", "guide", "game"];
 export const plugins = ["entry-dates", "rss", "standard-site", "video", "wayback"];
 
-async function folderContents(root: string, prefix = "") {
+export async function folderContents(root: string, prefix = "") {
   const files: Record<string, Uint8Array> = {};
   async function visit(dir: string, rel: string) {
     for (const item of await readdir(dir, { withFileTypes: true })) {

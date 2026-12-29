@@ -1,11 +1,11 @@
-/** Install the actual downloads and check the pages a visitor can reach. */
+/** Check the downloads and public sites. --package also keeps each site's ZIP. */
 import assert from "node:assert/strict";
 import { copyFile, mkdir, mkdtemp, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { cartridgeSlot } from "../packages/app/src/shared/cartridge";
+import { cartridgeSlot, packFiles } from "../packages/app/src/shared/cartridge";
 import { build, Logger } from "../packages/engine/src/index";
-import { assets, buildDownloads, plugins, starters } from "./package-hub";
+import { assets, buildDownloads, folderContents, plugins, starters } from "./package-hub";
 
 export async function buildClean(root: string, now?: Date) {
   const temp = await mkdtemp(join(tmpdir(), "webette-log-"));
@@ -190,7 +190,11 @@ export async function checkWebsite(temp: string, folder: string, host: string) {
   const root = join(temp, host);
   await mkdir(root, { recursive: true });
   await copySite(resolve(import.meta.dir, "../websites", folder), root);
-  const output = await buildClean(root);
+  const built = await buildClean(root);
+  // Only test and package files that can go in the public document root.
+  const output = join(temp, "public", host);
+  await mkdir(output, { recursive: true });
+  await copySite(built, output);
   const { pages, links } = await checkPages(output, host);
   console.log(`${host}: ${pages} pages, ${links} references`);
   if (host === "webette.org") await checkLanguages(output, host);
@@ -205,15 +209,37 @@ export async function checkWebsite(temp: string, folder: string, host: string) {
       assert(Buffer.from(built).equals(zip), `Broken ZIP on the hub: ${file}`);
     }
   }
+  const files = await folderContents(output);
+  for (const [file, bytes] of Object.entries(files)) {
+    assert(publicPath(file) && !file.endsWith(".log"), "Private build file in " + host + "/" + file);
+    if (file.endsWith(".html") || file.endsWith(".xml")) {
+      assert(!Buffer.from(bytes).includes(root), "Local path in " + host + "/" + file);
+    }
+  }
+  return packFiles(files);
 }
 
 if (import.meta.main) {
   const temp = await mkdtemp(join(tmpdir(), "webette-sites-"));
   try {
     await downloads(temp);
-    await checkWebsite(temp, "hub.webette.org", "hub.webette.org");
-    await checkWebsite(temp, "documentation", "doc.webette.org");
-    await checkWebsite(temp, "webette.org", "webette.org");
+    const packages = new Map<string, Uint8Array>();
+    for (const [folder, host] of [
+      ["webette.org", "webette.org"],
+      ["documentation", "doc.webette.org"],
+      ["hub.webette.org", "hub.webette.org"],
+    ] as const) {
+      packages.set(host, await checkWebsite(temp, folder, host));
+    }
+    if (process.argv.includes("--package")) {
+      const dir = resolve(import.meta.dir, "../dist/sites");
+      await mkdir(dir, { recursive: true });
+      for (const [host, archive] of packages) {
+        const name = join(dir, host + ".zip");
+        await Bun.write(name, archive);
+        console.log("Wrote " + name);
+      }
+    }
   } finally {
     await rm(temp, { recursive: true, force: true });
   }

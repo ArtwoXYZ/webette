@@ -53,6 +53,9 @@ The format and the release steps are described in
 
 ### Improved
 
+- `bun run package:sites` prepares separate archives for webette.org,
+  the hub and the manual. Local models and server settings stay out.
+
 - The built-in tutorial has an editable page, keyboard-friendly menus,
   a trip through an album and a map of the lessons. Its links lead to
   the current guides and downloads. The app carries one copy of each
