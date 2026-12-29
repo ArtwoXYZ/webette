@@ -18,9 +18,11 @@ test("the English and French introductions agree with the console", async () => 
       expect(t("tagline")).toBe(text);
       expect(await read("docs/glossary.md")).toContain(text);
       expect(await read("websites/webette.org/" + home + "/01 hello.md")).toStartWith("# " + text);
+      const welcome = locale === "fr" ? "01 Bienvenue.md" : "01 Welcome.md";
+      expect(await read(`websites/documentation/${home}/${welcome}`)).toStartWith("# " + text);
       if (locale === "en") {
         for (const file of [
-          "README.md", "docs/README.md", "websites/documentation/index/01 Welcome.md",
+          "README.md", "docs/README.md",
           "packages/app/tutorial/index/02 welcome.md",
         ]) expect(await read(file)).toContain(text);
       }

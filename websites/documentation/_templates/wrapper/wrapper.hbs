@@ -1,28 +1,39 @@
 <!doctype html>
-<html lang="{{site.lang}}">
+<html lang="{{say 'en' 'fr'}}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{#unless (eq entry.route "/")}}{{displayName entry}} · {{/unless}}{{site.title}}</title>
-  <meta name="description" content="{{#if entry.description}}{{entry.description}}{{else if collection.description}}{{collection.description}}{{else}}{{site.description}}{{/if}}">
+  <title>{{#unless (home)}}{{#if (eq entry.route collection.route)}}{{displayName collection}}{{else}}{{displayName entry}}{{/if}} · {{/unless}}{{say "webette documentation" "Manuel webette"}}</title>
+  <meta name="description" content="{{#if entry.description}}{{entry.description}}{{else if collection.description}}{{collection.description}}{{else}}{{say site.description 'Ce sont vos dossiers qui organisent votre site web.'}}{{/if}}">
+  {{#if (errorPage)}}
+    <meta name="robots" content="noindex">
+  {{else}}
+    <link rel="canonical" href="{{site.url}}{{entry.route}}">
+    <link rel="alternate" hreflang="en" href="{{site.url}}{{address 'en'}}">
+    <link rel="alternate" hreflang="fr" href="{{site.url}}{{address 'fr'}}">
+  {{/if}}
   <link rel="stylesheet" href="{{asset 'css/fonts.css'}}">
   <link rel="stylesheet" href="{{asset 'css/style.css'}}">
+  <script src="{{asset 'js/contents.js'}}" defer></script>
   {{{iconsHead}}}
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="mast">
-    <a class="brand" href="/"><span aria-hidden="true"></span>webette <b>docs</b></a>
-    <nav aria-label="Sections">
-      {{#menu}}{{#each items}}
-        <a href="{{route}}"{{#if (eq route @root.entry.route)}} aria-current="page"{{/if}}>{{displayName collection}}</a>
-      {{/each}}{{/menu}}
+  <a class="skip-link" href="#main">{{say "Skip to content" "Aller au contenu"}}</a>
+  <header class="site-header">
+    <a class="brand" href="{{say '/' '/fr/'}}"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">webette <span>{{say "docs" "manuel"}}</span></span></a>
+    <nav class="site-nav" aria-label="{{say 'Sections' 'Rubriques'}}">
+      {{#each (sections)}}
+        <a href="{{route}}"{{#if (eq route @root.collection.route)}} aria-current="{{#if (eq route @root.entry.route)}}page{{else}}true{{/if}}"{{/if}}>{{displayName this}}</a>
+      {{/each}}
     </nav>
+    {{#unless (errorPage)}}
+      <a class="language" lang="{{say 'fr' 'en'}}" hreflang="{{say 'fr' 'en'}}" href="{{address (say 'fr' 'en')}}">{{say "Français" "English"}}</a>
+    {{/unless}}
   </header>
   <div class="workspace">
     <div class="desktop">{{> contents}}</div>
     <details class="mobile">
-      <summary>All topics</summary>
+      <summary>{{say "Contents" "Sommaire"}}</summary>
       {{> contents}}
     </details>
     <main id="main">
@@ -30,8 +41,8 @@
     </main>
   </div>
   <footer>
-    <a href="/">webette documentation</a>
-    <a href="https://tangled.org/artwo.xyz/webette/tree/dev">Source on Tangled ↗</a>
+    <a href="{{say '/' '/fr/'}}">{{say "webette documentation" "Manuel webette"}}</a>
+    <a href="https://tangled.org/artwo.xyz/webette/tree/dev/websites/documentation{{say '' '/fr'}}">{{say "Source on Tangled" "Source sur Tangled"}} <span aria-hidden="true">↗</span></a>
   </footer>
   {{{liveReloadScript}}}
 </body>

@@ -46,4 +46,4 @@ A plugin can register additional files. Never store your only copy of a file in 
 
 ## Check the active values
 
-The engine on its own starts with port `4174`, English logs and `replace-all`. The [repository’s tool file](https://tangled.org/artwo.xyz/webette/blob/dev/packages/engine/webette.tool.ts) selects port `4173`, French logs, `replace-files` and both server files. A setting saved in the app can override its corresponding value for one site. Command line options apply to the current run.
+The engine on its own starts with port `4174` and `replace-all`. The [repository’s tool file](https://tangled.org/artwo.xyz/webette/blob/dev/packages/engine/webette.tool.ts) selects port `4173`, `replace-files` and both server files. In both cases the log follows the terminal language unless you override it. A setting saved in the app can override its corresponding value for one site. Command line options apply to the current run.

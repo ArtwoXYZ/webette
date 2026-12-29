@@ -18,4 +18,4 @@ Voici comment écrire un lien vers le [Carnet de voyage](collection: Exemples, e
 
 Pour rejoindre un autre site, écrivez son adresse entre les parenthèses. Par exemple, le [code de webette](https://tangled.org/artwo.xyz/webette/tree/dev) se trouve sur Tangled.
 
-[Le guide des liens et des titres en anglais](https://tangled.org/artwo.xyz/webette/blob/dev/websites/documentation/02%20Features/01%20Augmented%20Markdown/01%20Guide.md)
+[Le guide des liens et des titres](https://tangled.org/artwo.xyz/webette/blob/dev/websites/documentation/fr/02%20Features/01%20Augmented%20Markdown/01%20Guide.md)

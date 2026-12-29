@@ -14,7 +14,7 @@ A folder called `Posts/01 First light` can have all of these names.
 | `slug` | `first-light` |
 | `route` | `/posts/first-light/` |
 
-The path locates the folder on your computer. The route is the address a visitor follows. The slug is the part of that address made from the name.
+The path locates the folder on your computer. The route is the address a visitor follows. The slug is a short identifier derived from the name. Use the full route for links.
 
 ## Find your content
 

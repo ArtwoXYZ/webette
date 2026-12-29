@@ -2,7 +2,7 @@
   <a class="folder" href="{{collection.route}}">← {{displayName collection}}</a>
   {{> body}}
 </article>
-<nav class="steps" aria-label="Related topics">
-  {{#if prevEntry}}<a href="{{prevEntry.route}}">← {{displayName prevEntry}}</a>{{/if}}
-  {{#if nextEntry}}<a href="{{nextEntry.route}}">{{displayName nextEntry}} →</a>{{else}}<a href="{{collection.route}}">All in {{displayName collection}} ↑</a>{{/if}}
+<nav class="steps" aria-label="{{say 'Related topics' 'Poursuivre la lecture'}}">
+  {{#if prevEntry}}<a href="{{prevEntry.route}}" rel="prev"><span>← {{say "Previous" "Précédent"}}</span>{{displayName prevEntry}}</a>{{/if}}
+  {{#if nextEntry}}<a href="{{nextEntry.route}}" rel="next"><span>{{say "Next" "Suivant"}} →</span>{{displayName nextEntry}}</a>{{else}}<a href="{{collection.route}}"><span>{{say "Back to" "Revenir à"}} ↑</span>{{displayName collection}}</a>{{/if}}
 </nav>

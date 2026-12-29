@@ -16,4 +16,4 @@ Remplacez la même ligne par celle-ci.
 
 Le texte entre crochets décrit l’image pour les personnes qui ne la voient pas. La légende s’affiche sous la carte. Remplacez `small` par `medium` pour demander une image plus grande.
 
-[Les tailles d’image dans le manuel en anglais](https://tangled.org/artwo.xyz/webette/blob/dev/websites/documentation/03%20Reference/09%20Media%20settings/01%20Guide.md)
+[Les tailles d’image dans le manuel](https://tangled.org/artwo.xyz/webette/blob/dev/websites/documentation/fr/03%20Reference/09%20Media%20settings/01%20Guide.md)
