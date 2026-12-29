@@ -1,4 +1,1 @@
-# Credits
-
-This collection is where you acknowledge the people, assets, and tools used in the demo.
-Use it as a template to list photo sources, fonts, or inspirations when you publish your own site.
+Meet the people behind the images, video, type and software in this site. The original licence texts travel with the folder.

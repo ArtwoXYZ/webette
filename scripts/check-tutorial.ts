@@ -13,8 +13,7 @@ process.env.TZ = "UTC";
 
 import { readdir, rm } from "node:fs/promises";
 import * as path from "node:path";
-import { build, createProjectLogger } from "../packages/engine/src/index";
-import { getEnv } from "../packages/engine/src/config/env";
+import { buildClean, checkPages } from "./check-sites";
 import { loadSharp } from "../packages/engine/src/core/block-types/image/sharp-loader";
 import { diffReference, formatReference, type OutputFile } from "./tutorial-reference";
 
@@ -58,9 +57,15 @@ if (!(await loadSharp())) {
 }
 
 await rm(outputDir, { recursive: true, force: true });
-const { env: toolEnv } = await getEnv();
-const logger = await createProjectLogger(siteDir, "webette.check", false, toolEnv);
-await build(siteDir, { verbose: false, quiet: true, now: buildClock }, logger);
+await buildClean(siteDir, buildClock);
+const { pages, links, external } = await checkPages(outputDir);
+for (const url of external) {
+  const host = new URL(url).hostname;
+  if (host.endsWith(".local") || host === "docs.webette.org" || host === "store.webette.org") {
+    throw new Error(`Placeholder in the tutorial: ${url}`);
+  }
+}
+console.log(`Tutorial: ${pages} pages, ${links} references, ${external.size} external links.`);
 
 const actual = formatReference(await readOutput(outputDir));
 const referenceFile = Bun.file(referencePath);

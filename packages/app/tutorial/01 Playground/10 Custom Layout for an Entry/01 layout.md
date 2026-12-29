@@ -1,74 +1,15 @@
-## One **entry**, one layout
+## Find the switch
 
+In the site folder, open `webette.config.ts` in a text editor. Find this line under `templates.custom.entry`.
 
-By default, every **entry** uses the same layout.  
-But sometimes one page needs to be special: a landing page, a gallery, a custom “about” page…
-
-So **webette** lets you override the layout for a single **entry**.
-
-## Where the override lives
-
-Open the site config:
-
-```
-webette.config.ts
+```ts
+'playground/custom-layout-for-an-entry': 'layout/playground-custom-entry.hbs',
 ```
 
-Then go to:
+Put `//` at the start of that line and save the file. The stamp disappears. Remove the two slashes to bring it back.
 
-`templates.custom.entry`
+## Open the layout
 
-This map uses keys like:
+`_templates/layout/playground-custom-entry.hbs` calls the same article partial as other lessons. It also passes a label. Try changing the words of the label. Only this entry should change.
 
-`<collection>/<entry>`
-
-For this page, the key is:
-
-`playground/custom-layout-for-an-entry`
-
-## Try it!
-
-Keep **webette** running in `serve` mode and open this page in the browser.
-
-Now:
-
-1) Open 
-```
-webette.config.ts
-```
-2) Find this line:
-
-`"playground/custom-layout-for-an-entry": ""`
-
-3) Replace the empty string with this layout path:
-
-`"layout/playground-custom-entry.hbs"`
-
-4) Save the config, then just wait: live reload should refresh the page automatically.
-
-You should now see a “Custom layout” badge at the top of the page.
-
-Bonus:
-
-Open the layout file and change the badge text:
-
-```
-_templates/layout/playground-custom-entry.hbs
-```
-
-Then save, and wait for live reload again.
-
-<!--
-Solution:
-
-In webette.config.ts:
-
-templates: {
-  ...
-  custom: {
-    entry: {
-      "playground/custom-layout-for-an-entry": "layout/playground-custom-entry.hbs",
-    },
-  },
-}
--->
+The same text can take on a different look without touching its folder.

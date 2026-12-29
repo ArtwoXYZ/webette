@@ -1,18 +1,17 @@
-<main>
+<main id="main">
   <article>
-    <header class="index-header">
-      <h1>{{#if collection}}{{displayName collection}} — {{/if}}#{{tag}}</h1>
-    </header>
+    <section class="prose">
+      <h1>{{#if collection}}{{displayName collection}} · {{/if}}#{{tag}}</h1>
+      {{#if collection}}<a href="{{collection.route}}tag/">All topics in {{displayName collection}}</a>
+      {{else}}<a href="/tag/">All topics</a>{{/if}}
+    </section>
     <section class="navigation">
+      <h2 class="navigation-title">Pages with this tag</h2>
       <ul class="navigation-list">
         {{#each entries}}
-          <li class="navigation-item navigation-item--entry">
-            <a href="{{route}}" class="navigation-link navigation-link--entry">{{displayName this}}</a>
-          </li>
+          <li class="navigation-item"><a href="{{route}}" class="navigation-link">{{displayName this}}</a></li>
         {{/each}}
       </ul>
     </section>
   </article>
 </main>
-
-{{> footer}}

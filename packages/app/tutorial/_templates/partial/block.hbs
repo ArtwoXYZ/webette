@@ -1,0 +1,28 @@
+{{#if (eq type "markdown")}}
+  <section class="markdown prose">{{{content.html}}}</section>
+{{else if (eq type "text")}}
+  <section class="text"><pre>{{content.raw}}</pre></section>
+{{else if (eq type "image")}}
+  {{#unless content.meta.renderedInline}}
+    <section class="image">
+      {{image this alt=name figure=true caption=name}}
+    </section>
+  {{/unless}}
+{{else if (eq type "audio")}}
+  <section class="audio">
+    <audio controls preload="metadata" src="{{route}}" aria-label="{{name}}"></audio>
+  </section>
+{{else if (eq type "video")}}
+  <section class="video">
+    <video controls preload="metadata" src="{{route}}" aria-label="{{name}}"></video>
+  </section>
+{{else if (eq type "navigation")}}
+  {{#if content.data.items}}
+    <section class="navigation">
+      {{#if content.data.name}}<h2 class="navigation-title">{{content.data.name}}</h2>{{/if}}
+      {{> navigation-items items=content.data.items}}
+    </section>
+  {{/if}}
+{{else if (eq type "folder")}}
+  {{#each subBlocks}}{{> block}}{{/each}}
+{{/if}}

@@ -49,6 +49,11 @@ The format and the release steps are described in
 
 ### Improved
 
+- The built-in tutorial has an editable page, keyboard-friendly menus,
+  a trip through an album and a map of the lessons. Its links lead to
+  the current guides and downloads. The app carries one copy of each
+  example photo and film.
+
 - A site no longer inherits another site's helpers or layouts. Changing
   an imported plugin file takes effect on the next build. If a plugin
   fails, webette keeps the last working site.

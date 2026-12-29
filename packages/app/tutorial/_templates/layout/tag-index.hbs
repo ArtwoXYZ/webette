@@ -1,16 +1,10 @@
-<main>
+<main id="main">
   <article>
-    <header class="index-header">
-      <h1>{{#if collection}}Tags — {{displayName collection}}{{else}}All tags{{/if}}</h1>
-    </header>
-    <section class="navigation">
+    <section class="prose">
+      <h1>{{#if collection}}Topics in {{displayName collection}}{{else}}All topics{{/if}}</h1>
       <div class="entry-tags">
-        {{#each tags}}
-          <a class="tag" href="{{tagRoute this ../collection}}">{{this}}</a>
-        {{/each}}
+        {{#each tags}}<a class="tag" href="{{tagRoute this ../collection}}">{{this}}</a>{{/each}}
       </div>
     </section>
   </article>
 </main>
-
-{{> footer}}

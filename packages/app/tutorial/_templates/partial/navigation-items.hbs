@@ -1,55 +1,16 @@
 <ul class="navigation-list">
   {{#each items}}
-  <li class="navigation-item navigation-item--{{ kind }} {{#if isCurrent}}is-current{{/if}} {{#if isActive}}is-active{{/if}} {{#if depth}}navigation-item--depth-{{depth}}{{/if}}">
-    {{#if (eq kind "title")}}
-      <span class="navigation-heading">{{ title }}</span>
-    {{else if (eq kind "collection")}}
-      {{#if (eq link false)}}
-      <span class="navigation-label navigation-label--collection">
-        <span class="navigation-label-prefix">Collection:</span>
-        {{#if title}}{{ title }}{{else}}{{ displayName collection }}{{/if}}
-      </span>
+    <li class="navigation-item navigation-item--{{kind}}">
+      {{#if (eq kind "title")}}
+        <span class="navigation-heading">{{title}}</span>
+      {{else if (eq link false)}}
+        <span class="navigation-label">{{> item-label}}</span>
       {{else}}
-      <a href="{{ route }}" class="navigation-link navigation-link--collection">
-        <span class="navigation-label-prefix">Collection:</span>
-        {{#if title}}{{ title }}{{else}}{{ displayName collection }}{{/if}}
-      </a>
+        <a href="{{route}}" class="navigation-link"{{#if (eq route @root.entry.route)}} aria-current="page"{{/if}}>
+          {{> item-label}}
+        </a>
       {{/if}}
-
-      {{#if collection.description}}
-      <div class="collection-description">{{{nl2br collection.description}}}</div>
-      {{/if}}
-
-      {{#if collection.assets}}
-      <div class="collection-assets">
-        {{#each collection.assets}}
-        {{#if (eq type "image")}}
-        {{image this class="collection-asset" variant="small"}}
-        {{else if (eq type "audio")}}
-        <audio controls src="{{ route }}"></audio>
-        {{else if (eq type "video")}}
-        <video controls src="{{ route }}"></video>
-        {{/if}}
-        {{/each}}
-      </div>
-      {{/if}}
-    {{else if (eq kind "entry")}}
-      {{#if (eq link false)}}
-      <span class="navigation-label navigation-label--entry">
-        {{#if title}}{{ title }}{{else}}{{ displayName entry }}{{/if}}
-        {{#if (match route "#([^#]+)$")}}, #{{match route "#([^#]+)$"}}{{/if}}
-      </span>
-      {{else}}
-      <a href="{{ route }}" class="navigation-link navigation-link--entry">
-        {{#if title}}{{ title }}{{else}}{{ displayName entry }}{{/if}}
-        {{#if (match route "#([^#]+)$")}}, #{{match route "#([^#]+)$"}}{{/if}}
-      </a>
-      {{/if}}
-    {{/if}}
-
-    {{#if children}}
-      {{> navigation-items items=children}}
-    {{/if}}
-  </li>
+      {{#if children}}{{> navigation-items items=children}}{{/if}}
+    </li>
   {{/each}}
 </ul>

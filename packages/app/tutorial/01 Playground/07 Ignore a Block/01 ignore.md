@@ -1,40 +1,17 @@
-## Sometimes you want a **block** to exist (but not render)
+## Find the hidden picture
 
-Maybe it's an old image you're not sure you want to delete yet.  
-Maybe it's a video you want to keep for later.  
-Maybe it's a "bonus" **block** you'll only use in a different layout.
+Open `01 Playground/07 Ignore a Block/ignore.webt`. It contains the name of a photograph. Replace the whole line with the name of the video.
 
-## The file `ignore.webt`
-
-To ignore **blocks** in a specific **entry**, create an `ignore.webt` file at the root of that **entry**.
-
-`ignore.webt` is just a list of **block** names, one per line.
-
-## What “ignored” actually means
-
-In **webette**, an ignored **block** is still detected and kept in the **model**.  
-It’s just marked as `skipRender`, so it won’t be included in the default `{{#each blocks}}` loop when the page is rendered.
-
-This is why ignoring is great for “keep it around, but don’t show it”.
-
-## A **block** is ignored right now
-
-This **entry** already has an `ignore.webt`, and it currently ignores:
-
-- `02 Herschel.webp`
-
-So if you don’t see that image on the page, that’s normal.
-
-## Try it!
-
-Edit this file:
-
-```
-01 Playground/07 Ignore a Block/ignore.webt
+```text
+03 Magnetic Field of Uranus.mp4
 ```
 
-And do this:
+Save. The reception room should appear and the video should disappear. Undo the edit and save again to get the video back.
 
-- Ignore the second **block** too: `03 Magnetic Field of Uranus.mp4`
-- In **webette** `serve` mode, just wait for live reload: both ignored **blocks** should be gone
-- Then make the first one appear again (the image), while keeping the second one ignored
+## What the marker does
+
+`ignore.webt` lists one filename per line, including its number and extension. The layout skips the listed blocks. Other pages can still refer to the files and a build can still copy them. Keep anything private outside the site folder.
+
+## About the film
+
+The silent animation follows the rotation of Uranus. The field’s axis is tilted relative to the planet’s spin, so the field swings around as the planet turns. The [credits](collection: Credits, entry: Credits for this website and webette) link to the original film.

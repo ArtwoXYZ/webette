@@ -1,5 +1,1 @@
-# Reorder with numbers
-
-Order is simple and predictable in **webette**.  
-This page introduces numeric prefixes and how they control sequencing.  
-It is a clean way to sort entries and blocks.
+The number at the start of a filename decides where it appears on the page. Move the photograph above the instructions to see how this works.
