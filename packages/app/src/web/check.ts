@@ -83,6 +83,11 @@ export async function checkConsole(frameless: boolean) {
     await action("settings.music");
     await action("music.lofi");
     const level = await waitFor("music volume", () => document.querySelector<HTMLInputElement>(".music-volume input"));
+    level.focus();
+    const savedChoice = element('.menu-list button[aria-current="true"]');
+    if (savedChoice?.textContent !== t("music.lofi")) {
+      throw new Error("The current music choice was lost when the volume took focus");
+    }
     level.value = "42";
     level.dispatchEvent(new Event("input"));
     level.dispatchEvent(new Event("change"));

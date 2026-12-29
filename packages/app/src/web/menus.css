@@ -233,11 +233,6 @@ body:not(.powered-off) #console-panel[inert] .fx-blink::after {
     visibility: hidden;
 }
 
-.menu-list button[aria-current]::after {
-    content: "✓";
-    font-family: var(--font-buttons);
-}
-
 .menu-list button:focus {
     background-color: var(--sage);
     color: var(--ink);
@@ -406,14 +401,20 @@ body:not(.powered-off) #console-panel[inert] .fx-blink::after {
 }
 
 .popup-frame input[type="checkbox"]:checked { background-color: var(--sage); border-color: var(--sage); }
+
+/* A system checkmark glyph can stay black on the dark menu after focus moves. */
+.menu-list button[aria-current]::after,
 .popup-frame input[type="checkbox"]:checked::before {
     content: "";
     width: 0.41em;
     height: 0.81em;
-    border: solid var(--ink);
+    border: solid currentColor;
     border-width: 0 0.16em 0.16em 0;
     transform: translateY(-0.09em) rotate(45deg);
 }
+.popup-frame input[type="checkbox"]:checked::before { color: var(--ink); }
+.menu-list button[aria-current]:not(:focus)::after { color: var(--sage); }
+
 @media (forced-colors: active) {
     .popup-frame input[type="checkbox"] { appearance: auto; }
     .popup-frame input[type="checkbox"]::before { display: none; }
