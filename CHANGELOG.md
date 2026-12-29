@@ -8,6 +8,11 @@ The format and the release steps are described in
 
 ### Added
 
+- Read the manual in English or French. Search its contents by topic,
+  switch languages on the current page and follow the Playground links
+  to examples in your language. The French edition starts with the travel
+  journal and its unpublished postcard.
+
 - Open **Folder → Tutorial** in English or French. The Playground follows
   the console language and keeps your edits in a separate folder for each.
 

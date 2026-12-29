@@ -16,4 +16,4 @@ Enregistrez. Les mots entre les étoiles apparaissent en gras. Gardez une seule 
 
 À côté de `01 Playground`, ouvrez le dossier [Ma page](collection: root, entry: Ma page). Vous pouvez y écrire ce qui vous plaît. La mise en forme fonctionne comme ici. On l’appelle Markdown.
 
-[Le guide du Markdown en anglais](https://tangled.org/artwo.xyz/webette/blob/dev/websites/documentation/02%20Features/01%20Augmented%20Markdown/01%20Guide.md)
+[Le guide du Markdown](https://tangled.org/artwo.xyz/webette/blob/dev/websites/documentation/fr/02%20Features/01%20Augmented%20Markdown/01%20Guide.md)

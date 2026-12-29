@@ -6,8 +6,9 @@ export default {
     url: "https://doc.webette.org",
     author: "Artwo",
     description: "Your folders already know what your website wants to be.",
-    icons: { source: "_templates/assets/images/bebette-pixel-1024.png", themeColor: "#1f1f1f" },
+    icons: { source: "_templates/assets/images/bebette-pixel-1024.png", themeColor: "#1c1d19" },
   },
+  plugins: { dir: "_plugins" },
   templates: {
     root: "_templates",
     assets: { dir: "assets", publicBase: "/assets" },
@@ -18,7 +19,7 @@ export default {
       notFound: "layout/not-found.hbs",
       accessForbidden: "layout/access-forbidden.hbs",
     },
-    custom: { index: { root: "layout/welcome.hbs" } },
+    custom: { index: { root: "layout/welcome.hbs", collection: { fr: "layout/welcome.hbs" } } },
   },
   markdown: { externalLinks: false },
 };

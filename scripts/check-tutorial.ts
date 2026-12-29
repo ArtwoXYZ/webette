@@ -78,7 +78,14 @@ try {
   const output = await buildClean(french, { now: buildClock });
   const result = await checkPages(output);
   assert.equal(result.pages, pages, "The Playgrounds should cover the same pages");
-  assert.deepEqual(result.external, external, "Check the lesson links and the image credits in both languages");
+  const manual = "https://tangled.org/artwo.xyz/webette/blob/dev/websites/documentation/";
+  const expected = new Set([...external].map(url => url.replace(manual, manual + "fr/")));
+  assert.deepEqual(result.external, expected, "Check the lesson links and the image credits in both languages");
+  for (const url of expected) {
+    if (!url.startsWith(manual)) continue;
+    const guide = decodeURIComponent(url.slice(manual.length));
+    assert(await Bun.file(path.join(import.meta.dir, "../websites/documentation", guide)).exists(), guide);
+  }
   const home = await Bun.file(path.join(output, "index.html")).text();
   assert(home.includes('<html lang="fr">') && home.includes('href="/playground/introduction/"'));
   const lesson = await Bun.file(path.join(output, "playground/reutiliser-un-bloc/index.html")).text();

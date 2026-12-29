@@ -6,7 +6,7 @@ Use **Test** while you write. Use **Build** when you are ready to take a copy of
 
 1. Open a site folder. Press **Test**, then **Website**.
 2. Save an edit. webette rebuilds the preview and refreshes the browser when the update succeeds.
-3. Press **Folder** while the preview is running to open the source in your file manager. Press **Test** again to stop the preview.
+3. Press **Folder** while the preview is running to open the source in your file manager. Press **Stop** to end the preview.
 
 The command line calls this mode `serve`. It includes drafts by default. It runs on your computer unless you explicitly share it. The preview has a small reload script and a local address. If an edit fails, read **Settings → Activity log**, fix the file and save it again.
 

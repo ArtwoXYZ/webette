@@ -1,10 +1,10 @@
 <article class="prose">
-  <a class="folder" href="/">← Get started</a>
+  <a class="folder" href="{{say '/' '/fr/'}}">← {{say "Get started" "Premiers pas"}}</a>
   <h1>{{displayName collection}}</h1>
   <p>{{collection.description}}</p>
   <ol class="topics">
     {{#each entries}}
-      <li><a href="{{route}}">{{displayName}}</a><p>{{description}}</p></li>
+      <li><a href="{{route}}">{{displayName this}}</a><p>{{description}}</p></li>
     {{/each}}
   </ol>
 </article>

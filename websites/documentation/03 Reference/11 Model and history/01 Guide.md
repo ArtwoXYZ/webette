@@ -17,7 +17,7 @@ Look for an entry's `route`, then follow its `blocks`. A block has a `type`, an 
 2. Run the same build again. Unchanged content keeps its dates.
 3. Edit a sentence and rebuild. The fingerprint changes and `updatedAt` moves forward. The entry keeps its original `createdAt`.
 
-webette reads the previous model before writing the new one. It looks up entries by their collection and their own slug. Moving an entry or changing its slug can start a new history. Keep a backup of the model when moving your build to another computer if those dates matter.
+webette reads the previous model before writing the new one. It looks up entries by their collection’s full route and their own slug. Moving an entry or changing its slug can start a new history. Keep a backup of the model when moving your build to another computer if those dates matter.
 
 ## Set a publication date
 

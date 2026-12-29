@@ -26,4 +26,4 @@ Names such as `Café` and `Cafe` can lead to the same address. webette adds a nu
 
 Use `index` for a page introduction. Keep `_templates` for the theme, `_assets` for [collection media](/features/collection-assets/) and `_public` for generated files. Hidden folders and names beginning with an underscore stay out of the ordinary page list.
 
-See [Names and descriptions](/features/names-and-descriptions/) for multi-line introductions and translation.
+See [Names and descriptions](/features/names-and-descriptions/) for a different title or a short introduction.

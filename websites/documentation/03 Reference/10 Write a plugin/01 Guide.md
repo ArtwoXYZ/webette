@@ -41,13 +41,13 @@ keeps the previous output available.
 - `extendTemplates(handlebars, ctx)` — register helpers/partials/layouts before templates are compiled.
 - `onGeneratePages(site, ctx)` — after tag pages, before sitemap. Use `ctx.renderPage` to generate arbitrary static pages. See [Generating static pages](#generating-static-pages) below.
 
-- `onBuilt(site, ctx)` — after the local site is on disk. A failure at this
+- `onBuilt(site, ctx)` runs after the local site is on disk. A failure at this
   stage reports an error and leaves the completed local build in place.
-  This hook is skipped for previews, model exports and unsuccessful renders.
+  This hook is skipped for previews, model exports, copies prepared with **Host** and unsuccessful renders.
 
 ## Context (`ctx`)
 
-After publication, `onBuilt` receives the site root, logger, plugin ID,
+After a full local build, `onBuilt` receives the site root, logger, plugin ID,
 its own settings and the public `sitemap` entries (each has `loc`, `source`
 and an optional `lastmod`). Use `await ctx.readState()` and
 `await ctx.saveState(value)` to read or replace a local JSON receipt under

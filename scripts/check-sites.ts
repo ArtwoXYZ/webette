@@ -279,7 +279,7 @@ export async function checkWebsite(temp: string, folder: string, host: string) {
   const output = await buildClean(root, { destination: join(temp, host + "-public") });
   const { pages, links, routes } = await checkPages(output, host);
   console.log(`${host}: ${pages} pages, ${links} references`);
-  if (host === "webette.org" || host === "hub.webette.org") await checkLanguages(output, host, routes);
+  await checkLanguages(output, host, routes);
   if (host === "hub.webette.org") await checkHub(output);
   const files = await folderContents(output);
   for (const [file, bytes] of Object.entries(files)) {
