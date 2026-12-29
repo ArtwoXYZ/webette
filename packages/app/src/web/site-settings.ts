@@ -105,6 +105,16 @@ function menu(api: WebetteApi, root: string, settings: SettingsSnapshot, parent:
     submit("save");
     if (overrides[group]) submit("reset");
 
+    const buttons = [...popupActions.querySelectorAll("button")];
+    const save = popupActions.querySelector<HTMLButtonElement>(".save")!;
+    function saving(busy: boolean) {
+      // The form and the group list both have Back. Keep the old list out of reach until the write finishes.
+      if (busy) form.setAttribute("aria-busy", "true");
+      else form.removeAttribute("aria-busy");
+      for (const control of [...buttons, ...controls.values()]) control.disabled = busy;
+      save.textContent = t(busy ? "edit.saving" : "edit.save");
+    }
+
     form.addEventListener("submit", async event => {
       event.preventDefault();
       if (form.hasAttribute("aria-busy")) return;
@@ -119,7 +129,7 @@ function menu(api: WebetteApi, root: string, settings: SettingsSnapshot, parent:
         else if (value !== values[group]![key]) changes[key] = value;
       }
       if (!Object.keys(changes).length) return back.onClick();
-      form.setAttribute("aria-busy", "true");
+      saving(true);
       try {
         const saved = await api.settings(root, { revision, changes: { [group]: changes } });
         if (!form.isConnected) return;
@@ -128,10 +138,11 @@ function menu(api: WebetteApi, root: string, settings: SettingsSnapshot, parent:
       } catch {
         error.textContent = t("action.failed");
       } finally {
-        form.removeAttribute("aria-busy");
+        saving(false);
       }
       playError();
       error.hidden = false;
+      save.focus({ preventScroll: true });
       error.scrollIntoView({ block: "nearest" });
     });
   }

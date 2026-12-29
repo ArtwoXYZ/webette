@@ -188,6 +188,7 @@ document.addEventListener("keydown", event => {
   if (popup.hidden || event.isComposing) return;
   if (event.key === "Escape" || (event.key === "ArrowLeft" && content.querySelector(".menu-list"))) {
     event.preventDefault();
+    if (content.querySelector('[aria-busy="true"]')) return;
     const back = dismiss;
     hidePopup();
     back?.();

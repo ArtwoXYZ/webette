@@ -60,6 +60,7 @@ export async function checkConsole(frameless: boolean) {
     const port = await waitFor("port", () => document.querySelector<HTMLInputElement>("#site-settings [name=port]"));
     port.value = "0";
     await action("edit.save");
+    await waitFor("saved settings", () => element("#screen-popup .menu-list button"));
     await action("common.back");
     await action("common.close");
 
