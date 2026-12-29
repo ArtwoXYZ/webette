@@ -77,6 +77,10 @@ The format and the release steps are described in
 
 ### Fixed
 
+- A handwritten navigation list now keeps its own links and labels.
+  Menus leave out hidden entries even when the last child is hidden,
+  and highlight the right page when several sections share a title.
+
 - Two pages with the same folder name in different collections now
   use their own layouts. A page at the site root keeps its default layout.
 

@@ -204,7 +204,7 @@ export const resolveNavigation: Resolver = async (block, ctx) => {
 
   let finalItems: NavigationItem[] = [];
 
-  if (roots.length > 0) {
+  if (parsedItems.length > 0) {
     finalItems = roots;
   } else if (options.mode === "collection") {
     const rawCollection = options.collection?.trim() ?? "current";
@@ -259,9 +259,9 @@ export const resolveNavigation: Resolver = async (block, ctx) => {
 
   const current = findCurrentForBlock(ctx.site, block);
   const currentCollectionKey = normalizeKey(current?.collection?.slug || current?.collection?.id || "");
-  const currentEntryId = current?.entry?.id;
+  const currentEntryRoute = current?.entry?.route;
 
-  finalItems = applyState(finalItems, { currentCollectionKey, currentEntryId });
+  finalItems = applyState(finalItems, { currentCollectionKey, currentEntryRoute });
 
   return {
     raw,
