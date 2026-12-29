@@ -1,3 +1,7 @@
+## Écrivez votre propre page
+
+Vous pouvez continuer à essayer des idées ici. Ouvrez [Ma page](collection: root, entry: Ma page) et remplacez le texte par le vôtre.
+
 ## Créez votre site
 
 [Choisissez un modèle de départ](https://tangled.org/artwo.xyz/webette/blob/dev/websites/documentation/fr/01%20Concept/04%20Learn%20more/01%20Guide.md) et téléchargez son fichier ZIP. Essayez **Carnet** pour retrouver les cartes postales de ce tutoriel. Vous pouvez aussi partir d’un blog, d’un portfolio, d’un album photo, d’un guide ou d’un jeu.

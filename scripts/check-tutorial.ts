@@ -47,6 +47,30 @@ function printList(title: string, files: string[]) {
   for (const file of files) console.error(`  ${file}`);
 }
 
+// Follow the actions a new reader sees, independently of the site menu.
+async function checkFirstLesson(output: string, locale: "fr" | "en") {
+  const fr = locale === "fr";
+  const page = (route: string) => Bun.file(path.join(output, route, "index.html")).text();
+  const links = (html: string, selector: string) => {
+    const targets: (string | null)[] = [];
+    new HTMLRewriter().on(selector, {
+      element(link) { targets.push(link.getAttribute("href")); },
+    }).transform(html);
+    return targets;
+  };
+  const home = await page("/");
+  assert(home.includes(`<html lang="${locale}">`));
+  const start = fr ? "/playground/changer-un-mot/" : "/playground/change-a-word/";
+  assert.deepEqual(links(home, "main a.button"), [start]);
+  const first = await page(start);
+  assert.deepEqual(links(first, "article a"), [fr ? "/playground/mettre-en-gras/" : "/playground/make-text-bold/"]);
+  const greeting = fr ? "Bonjour, je m’appelle Bebette" : "Hello, my name is Bebette";
+  assert(first.includes(greeting) && first.includes(fr ? "01 Bonjour.md" : "01 Hello.md"));
+  const reuse = await page(fr ? "/playground/reutiliser-un-bloc/" : "/playground/reuse-a-block/");
+  assert(reuse.includes(greeting) && reuse.includes("<video"));
+  assert.deepEqual(links(await page("/playground/"), "aside.topics a"), ["/playground/tag/"]);
+}
+
 process.chdir(root);
 const accept = process.argv.includes("--accept");
 
@@ -62,6 +86,7 @@ if (!(await loadSharp())) {
 await rm(outputDir, { recursive: true, force: true });
 await buildClean(siteDir, { now: buildClock });
 const { pages, links, external } = await checkPages(outputDir);
+await checkFirstLesson(outputDir, "en");
 for (const url of external) {
   const host = new URL(url).hostname;
   if (host.endsWith(".local") || host === "docs.webette.org" || host === "store.webette.org") {
@@ -86,10 +111,7 @@ try {
     const guide = decodeURIComponent(url.slice(manual.length));
     assert(await Bun.file(path.join(import.meta.dir, "../websites/documentation", guide)).exists(), guide);
   }
-  const home = await Bun.file(path.join(output, "index.html")).text();
-  assert(home.includes('<html lang="fr">') && home.includes('href="/playground/introduction/"'));
-  const lesson = await Bun.file(path.join(output, "playground/reutiliser-un-bloc/index.html")).text();
-  assert(lesson.includes("Ajoutez votre prénom") && lesson.includes("<video"));
+  await checkFirstLesson(output, "fr");
   assert(!await Bun.file(path.join(output, "playground/un-brouillon/index.html")).exists());
   console.log(`Tutorial (fr): ${result.pages} pages, ${result.links} references, ${result.external.size} external links.`);
 } finally {

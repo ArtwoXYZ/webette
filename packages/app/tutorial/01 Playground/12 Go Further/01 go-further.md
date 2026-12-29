@@ -1,3 +1,7 @@
+## Write a page of your own
+
+You can keep experimenting here. Open [My page](collection: root, entry: My page) and replace the text with your own.
+
 ## Make your own site
 
 [Pick a starter](https://tangled.org/artwo.xyz/webette/blob/dev/websites/documentation/01%20Concept/04%20Learn%20more/01%20Guide.md) for a blog, a portfolio, a photo feed, a guide, a game or the French travel journal. Download its ZIP.

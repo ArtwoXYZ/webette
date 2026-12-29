@@ -1,10 +1,8 @@
-The picture in this paragraph is a separate file beside the text. You can put it between two sentences and keep a single copy in the folder.
-
 ![A Japanese postcard from the 1960s](block: 01 1960's Japanese Postcard.jpg, variant: medium)
 
 ## Move the card
 
-Open `01 Playground/06 Insert an image inline/02 inline.md`. Find the line beginning with `![` below the opening paragraph. Cut it and paste it at the very end. Save the file. The postcard moves with that line.
+Open `01 Playground/06 Insert an image inline/02 inline.md`. Find the line beginning with `![` at the top of the file. Cut it and paste it at the very end. Save the file. The postcard moves with that line.
 
 ## Give it a caption
 

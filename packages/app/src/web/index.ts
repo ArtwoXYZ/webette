@@ -109,6 +109,7 @@ interface AppState {
   hosting: "desktop" | "copy" | "off";
   siteDir: string | null;
   hasTutorial: boolean;
+  previousTutorials: Partial<Record<Locale, string>>;
   recentFolders: string[];
   servePort: number | null;
   idleBebette: keyof typeof els.bebettes;
@@ -119,6 +120,7 @@ const state: AppState = {
   hosting: "off",
   siteDir: null,
   hasTutorial: false,
+  previousTutorials: {},
   recentFolders: [],
   servePort: null,
   idleBebette: "magic",
@@ -226,7 +228,8 @@ function render(): void {
     button.classList.toggle("next-action", button === next);
   }
   els.siteName.hidden = ui !== "mounted" || !state.siteDir;
-  els.siteName.textContent = state.siteDir ? folderName(state.siteDir) : "";
+  const previous = Object.values(state.previousTutorials).some(dir => dir === state.siteDir);
+  els.siteName.textContent = previous ? t("folder.previousTutorial") : state.siteDir ? folderName(state.siteDir) : "";
   els.siteName.title = state.siteDir ?? "";
   els.ready.hidden = !els.siteName.hidden;
   els.ready.setAttribute("aria-hidden", String(ui !== "serving"));
@@ -358,6 +361,11 @@ function openFolderPopup(focus?: string): void {
       if (dir) await mountSite(dir);
       else rejectAction(t("folder.tutorialFailed"));
     },
+  });
+  const previous = state.previousTutorials[getLocale()];
+  if (previous) items.push({
+    label: t("folder.previousTutorial"),
+    onClick: () => mountSite(previous),
   });
   items.push({
     label: t("starter.insert"),
@@ -702,6 +710,7 @@ async function prepareApp(): Promise<void> {
   state.hosting = bootstrap.hosting;
   state.nightly = bootstrap.nightly;
   state.hasTutorial = bootstrap.hasTutorial;
+  state.previousTutorials = bootstrap.previousTutorials;
   state.recentFolders = bootstrap.recentFolders;
   setLocale(bootstrap.locale ?? normalizeLocale(navigator.language));
   configureAudio(audioSettings(bootstrap.audio));

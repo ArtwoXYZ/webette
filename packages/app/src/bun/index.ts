@@ -1,5 +1,5 @@
 import "./env";
-import { hasTutorial, openTutorial } from "../shared/tutorial";
+import { hasTutorial, openTutorial, previousTutorials } from "../shared/tutorial";
 import { audioSettings, type AudioSettings } from "../shared/audio-settings";
 import { publisher } from "./publication";
 import { nightlyUpdates } from "./nightly";
@@ -233,7 +233,11 @@ const rpc = defineElectrobunRPC<AppRPC>("bun", {
       getBootstrap: () => {
         if (selfCheckFile) windowRequests.push("getBootstrap");
         const state = loadAppState();
-        return { hasTutorial: !!tutorialRoot, events: bridge.events, hosting: "desktop", selfCheck: !!selfCheckFile, nightly: nightly?.edition, ...state };
+        return {
+          hasTutorial: !!tutorialRoot,
+          previousTutorials: tutorialRoot ? previousTutorials(tutorialRoot, installed ? userData : undefined) : {},
+          events: bridge.events, hosting: "desktop", selfCheck: !!selfCheckFile, nightly: nightly?.edition, ...state,
+        };
       },
       updateNightly: async (params: unknown) => {
         if (!nightly) return { status: "failed" };

@@ -1,3 +1,3 @@
 {{#if (eq kind "collection")}}<span class="navigation-label-prefix">Dossier</span>{{/if}}
 {{#if title}}{{title}}{{else if entry}}{{displayName entry}}{{else}}{{displayName collection}}{{/if}}
-{{#if entry.isDraft}}<span class="draft-pill">Brouillon</span>{{/if}}
+{{#if entry.isDraft}}<span class="test-only">· Test uniquement</span>{{/if}}

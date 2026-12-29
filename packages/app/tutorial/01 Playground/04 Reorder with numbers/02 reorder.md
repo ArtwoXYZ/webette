@@ -1,6 +1,6 @@
 ## Move a picture
 
-Open `01 Playground/04 Reorder with numbers`. The three blocks start in this order.
+Open `01 Playground/04 Reorder with numbers`. Look for these three files.
 
 ```text
 00 intro.md
@@ -12,4 +12,4 @@ Rename the photograph to `01 Imperial Hotel Interior Lobby.png`. Keep its file e
 
 ## Try it on a page
 
-The same rule orders entries in a collection. Try swapping the numbers of two folders in `02 Example`. Look at the [list of examples](collection: Example) after saving.
+Open the [list of examples](collection: Example). In `02 Example`, change the number on `03 Album` to `00`. **Album** moves to the top of the list. Change the number back to `03` to restore the original order.

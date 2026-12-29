@@ -96,6 +96,11 @@ The format and the release steps are described in
 
 ### Improved
 
+- Start the Playground with one word. The first lesson shows which file
+  to open and where your edit will appear. Follow **Next lesson** to keep
+  going or browse by topic from the lesson list. If you have an older
+  copy, **Folder → Previous tutorial** reopens it with your edits intact.
+
 - Saving text in **Test** no longer makes webette resize the same photos
   and icons on every pass. The preview keeps recent conversions in memory
   and checks the contents of the files again when you save.

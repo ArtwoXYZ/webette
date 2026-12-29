@@ -1,13 +1,11 @@
-## What would you like to keep?
+## What’s on your desk?
 
-I kept the ticket from the last train, a map with my stop circled and a postcard I never sent.
+Open `04 My page` next to `01 Playground`, then open `01 Hello.md`. Replace the sentence with your own and save the file.
 
-Replace that sentence with three things you would keep. Press Enter twice to make a new paragraph.
+Press Enter twice to start another paragraph. Write a few words and save again. A plugin counts the words on the entire page every time you save. Look below the title.
 
-## A page in the site folder
+## Make a copy of this page
 
-**My page** sits right next to the Playground folder. It holds text, so webette gives it its own page here at `/my-page/`. Copy the folder into `02 Example` and open `/example/my-page/`. Edit the copy and compare the two pages.
+Copy the `04 My page` folder into `02 Example`. Open **Example** in the menu and choose **My page**. You can edit the copy and leave the original page intact.
 
-There’s [another page beside this one](collection: root, entry: Off the list). Can you see it in the menu?
-
-[Back to the Playground](collection: Playground)
+[See all lessons](collection: Playground)

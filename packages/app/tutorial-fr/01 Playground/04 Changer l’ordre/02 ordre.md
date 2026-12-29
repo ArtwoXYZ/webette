@@ -1,6 +1,6 @@
 ## Déplacez la photo
 
-Ouvrez `01 Playground/04 Changer l’ordre`. Les trois blocs se présentent dans cet ordre.
+Ouvrez `01 Playground/04 Changer l’ordre`. Repérez ces trois fichiers.
 
 ```text
 00 intro.md
@@ -12,4 +12,4 @@ Renommez la photo en `01 Imperial Hotel Interior Lobby.png`. Gardez bien l’ext
 
 ## Déplacez une page dans le menu
 
-Les nombres servent aussi à classer les pages d’une collection. Inversez les numéros de deux dossiers dans `02 Exemples`. Regardez la [liste des exemples](collection: Exemples).
+Ouvrez la [liste des exemples](collection: Exemples). Dans `02 Exemples`, remplacez le numéro du dossier `03 Album` par `00`. **Album** passe en tête de liste. Remettez le numéro `03` pour retrouver l’ordre de départ.

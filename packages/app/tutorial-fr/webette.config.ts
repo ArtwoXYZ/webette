@@ -44,6 +44,9 @@ export default {
         root: 'layout/welcome.hbs',
       },
       entry: {
+        'playground/changer-un-mot': 'layout/practice.hbs',
+        'playground/mettre-en-gras': 'layout/practice.hbs',
+        'playground/ajouter-un-lien': 'layout/practice.hbs',
         // Ajoutez deux barres obliques devant la ligne suivante pour retrouver le modèle habituel.
         'playground/changer-de-mise-en-page': 'layout/playground-custom-entry.hbs',
       },

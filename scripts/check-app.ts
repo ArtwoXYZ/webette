@@ -190,6 +190,11 @@ try {
     path.join(workDir, "starter-carnet.zip")
   );
   const resultFile = path.join(workDir, "result.json");
+  // The console should find this older copy in French only. Both languages
+  // must still open the current lessons from the installed package.
+  const profile = path.join(workDir, "profile");
+  const earlier = path.join(profile, "tutorial-fr", "01 Playground", "01 Introduction", "00 intro.md");
+  await Bun.write(earlier, "Bonjour, moi c’est Camille.");
   console.log(`Starting ${launcher}`);
 
   const app = Bun.spawn([launcher], {
@@ -245,6 +250,16 @@ try {
     throw new Error("The installed edition does not match the requested build.");
   }
   if (!result.console?.ok) throw new Error(result.console?.error ?? "The console did not respond.");
+  if (await Bun.file(earlier).text() !== "Bonjour, moi c’est Camille.") {
+    throw new Error("The new tutorial replaced earlier edits.");
+  }
+  for (const [folder, lesson] of [
+    ["tutorial", "01 Change a word/01 Hello.md"],
+    ["tutorial-fr", "01 Changer un mot/01 Bonjour.md"],
+  ] as const) {
+    const file = Bun.file(path.join(profile, "Playground", folder, "01 Playground", lesson));
+    if (!(await file.text()).includes("Bebette")) throw new Error(`Missing first lesson in ${folder}.`);
+  }
   if (!result.fitsDisplay) throw new Error("The console does not fit in the desktop work area.");
   if (!result.previewOpened) throw new Error("Website did not open the preview.");
   if (!result.folderOpened) throw new Error("Folder did not request the active site folder.");

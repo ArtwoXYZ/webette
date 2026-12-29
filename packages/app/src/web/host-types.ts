@@ -25,6 +25,7 @@ export type HostRequests = {
     params: undefined;
     response: {
       hasTutorial: boolean;
+      previousTutorials: Partial<Record<Locale, string>>;
       events: string;
       selfCheck?: boolean;
       nightly?: string;

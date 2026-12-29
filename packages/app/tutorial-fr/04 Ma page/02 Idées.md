@@ -1,13 +1,11 @@
-## Qu’avez-vous gardé du voyage ?
+## Et sur votre bureau ?
 
-J’ai gardé le billet du dernier train, un plan où j’avais entouré mon arrêt et une carte postale que je n’ai jamais envoyée.
+Ouvrez le dossier `04 Ma page` à côté de `01 Playground`, puis le fichier `01 Bonjour.md`. Remplacez la phrase par la vôtre et enregistrez.
 
-Remplacez cette phrase par trois objets que vous auriez gardés. Appuyez deux fois sur Entrée pour commencer un nouveau paragraphe.
+Pour ajouter un paragraphe, appuyez deux fois sur Entrée. Écrivez quelques mots et enregistrez. Une extension recompte les mots de toute la page à chaque modification. Regardez sous le titre.
 
-## Une page à la racine du site
+## Faites une copie de cette page
 
-Le dossier **Ma page** se trouve à côté du dossier Playground. Il contient du texte. webette lui donne donc une page à l’adresse `/ma-page/`. Copiez le dossier dans `02 Exemples` et ouvrez `/exemples/ma-page/`. Modifiez la copie et comparez les deux pages.
+Copiez le dossier `04 Ma page` dans `02 Exemples`. Ouvrez **Exemples** dans le menu, puis **Ma page**. Vous pouvez modifier la copie sans changer la page d’origine.
 
-Il y a [une autre page à côté de celle-ci](collection: root, entry: Hors menu). La voyez-vous dans le menu ?
-
-[Retour au Playground](collection: Playground)
+[Voir tous les exercices](collection: Playground)

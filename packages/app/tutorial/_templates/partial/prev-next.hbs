@@ -1,12 +1,15 @@
 {{#if collection}}
   <nav class="prev-next" aria-label="Read on">
     {{#if prevEntry}}
-      <a class="prev-next-link prev" href="{{prevEntry.route}}">◀ {{displayName prevEntry}}</a>
-    {{else}}
-      <a class="prev-next-link prev" href="{{collection.route}}">◀ {{displayName collection}}</a>
+      <a class="prev-next-link prev" href="{{prevEntry.route}}"><span aria-hidden="true">◀</span> {{displayName prevEntry}}</a>
+    {{else unless (eq collection.slug "playground")}}
+      <a class="prev-next-link prev" href="{{collection.route}}"><span aria-hidden="true">◀</span> {{displayName collection}}</a>
     {{/if}}
     {{#if nextEntry}}
-      <a class="prev-next-link next" href="{{nextEntry.route}}">{{displayName nextEntry}} ▶</a>
+      <a class="prev-next-link next" href="{{nextEntry.route}}">
+        {{#if (eq collection.slug "playground")}}<span class="next-label">Next lesson</span>{{/if}}
+        {{displayName nextEntry}} <span aria-hidden="true">▶</span>
+      </a>
     {{/if}}
   </nav>
 {{/if}}

@@ -130,10 +130,13 @@ choice would otherwise be re-debated; remove one when it stops being true.
   See the [migration guide](https://docs.electrobun.dev/electrobun/guides/migrating-to-v2/).
 - **Each language has its own editable tutorial folder.** The active console
   language chooses the example when the person opens Tutorial. Keep `tutorial`
-  for English so upgrades leave existing work in place. Assemble `tutorial-fr`
+  for English and assemble `tutorial-fr`
   from the bundled French lessons, the original artwork, licences and common
-  templates. Both copies live in user data. Never copy from another editable
-  example or overwrite changes on install, language switch or restart.
+  templates. Both copies live under `Playground` in user data. The first
+  exercises changed filenames, so folders from the earlier tutorial stay
+  at the top level and have their own Previous tutorial menu item. Never
+  copy from another editable example or overwrite changes on install,
+  language switch or restart. A new Nightly uses the same editable copies.
 - **Each build is started before it is published**: the app has a self-check
   mode (`WEBETTE_APP_SELF_CHECK`) that loads the window, builds the tutorial,
   writes the result to a file and quits. Reason: a package can build fine and

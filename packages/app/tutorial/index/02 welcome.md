@@ -2,6 +2,6 @@
 
 Your folders already know what your website wants to be.
 
-This site is yours to edit. Leave **Test** running and press **Folder** on the console. Put the folder beside this window.
+The files for this site are on your computer. Try changing a word in a file and watch the page update.
 
-[Let’s go!](collection: Playground, entry: Introduction, class: button)
+[Let’s go!](collection: Playground, entry: Change a word, class: button)

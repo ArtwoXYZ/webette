@@ -70,13 +70,22 @@ export async function checkConsole(frameless: boolean) {
     await waitFor("loaded cartridge", () => element(".cartridge-slot.loaded:not(.reading)"));
     await waitFor("starter folder name", () => element(".starter-details input"));
     await action("starter.eject");
-    await action("folder.tutorial");
+    const { nightly, previousTutorials } = await host.getBootstrap();
+    async function openTutorial() {
+      const previous = previousTutorials[getLocale()];
+      if (previous) {
+        await action("folder.previousTutorial");
+        await waitFor("earlier exercises", () => element("#site-name:not([hidden])")?.title === previous);
+        await click("#open-folder");
+      }
+      await action("folder.tutorial");
+    }
+    await openTutorial();
     const mounted = () => element("#site-name:not([hidden])")?.textContent ===
       (getLocale() === "fr" ? "tutorial-fr" : "tutorial") && element("#dev.next-action");
     await waitFor("mounted site", mounted);
     const original = getLocale();
     await click("#settings");
-    const nightly = (await host.getBootstrap()).nightly;
     if (nightly) {
       await action("settings.updates");
       if (element(".output strong")?.textContent !== `Nightly ${nightly}` ||
@@ -91,7 +100,7 @@ export async function checkConsole(frameless: boolean) {
     await action("common.close");
     if (mounted()) throw new Error("Changing the console language replaced the open site");
     await click("#open-folder");
-    await action("folder.tutorial");
+    await openTutorial();
     await waitFor("translated site", mounted);
     await click("#settings");
     await action("settings.music");

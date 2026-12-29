@@ -44,8 +44,11 @@ export default {
         root: 'layout/welcome.hbs',
       },
       entry: {
+        'playground/change-a-word': 'layout/practice.hbs',
+        'playground/make-text-bold': 'layout/practice.hbs',
+        'playground/add-a-link': 'layout/practice.hbs',
         // Playground: comment out the line below to see the regular layout.
-        'playground/custom-layout-for-an-entry': 'layout/playground-custom-entry.hbs',
+        'playground/change-the-layout': 'layout/playground-custom-entry.hbs',
       },
     },
   },

@@ -17,7 +17,8 @@ live together on your computer. Copy the folder and you have the whole project.
 
 The desktop app is in alpha. [Download Webette Nightly](https://github.com/ArtwoXYZ/webette/releases/tag/nightly)
 for Mac (Apple Silicon), Windows (x64) or Linux (x64). Open **Folder → Tutorial**
-to try it out. Use a copy when trying your own site. In **Settings → Updates**,
+to try it out. **Folder → Previous tutorial** reopens any earlier exercises
+you worked on. Use a copy when trying your own site. In **Settings → Updates**,
 you can check for a new edition, download it and restart when you’re ready.
 
 To try the tutorial from [`dev` on Tangled](https://tangled.org/artwo.xyz/webette/tree/dev)
@@ -30,10 +31,11 @@ bun install --frozen-lockfile
 bun run serve:tutorial
 ```
 
-Open the address printed in the terminal and choose **My page**.
-Edit [01 Hello.md](packages/app/tutorial/04%20My%20page/01%20Hello.md)
-and save it. Watch the page and its word count change. Press `Ctrl+C`
-in the terminal when you are done.
+Open the address printed in the terminal and choose **Let’s go!**.
+Replace “Bebette” with your name in
+[01 Hello.md](packages/app/tutorial/01%20Playground/01%20Change%20a%20word/01%20Hello.md).
+Save the file to see your name on the page. Press `Ctrl+C` in the terminal
+when you are done.
 
 For the desktop console, run `bun run dev:app` in a desktop session.
 Choose **Folder**, open the tutorial or a site folder, press **Test**,

@@ -8,7 +8,7 @@ Ouvrez **Mes cartes postales** dans le menu. L’adresse se termine par `/mes-ca
 
 Renommez le dossier en `06 Lettres`. Dans le menu, ouvrez **Lettres**. Le même texte se trouve maintenant à l’adresse `/lettres/`. Le nombre sert à classer la page. Il disparaît de l’adresse.
 
-## Gardez le lien que vous avez partagé
+## Changez le titre sans changer l’adresse
 
 Dans `06 Lettres`, créez un fichier appelé `name.webt`. Écrivez cette ligne et enregistrez.
 
