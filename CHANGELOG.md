@@ -8,6 +8,9 @@ The format and the release steps are described in
 
 ### Added
 
+- Choose **Folder → Insert a cartridge** to preview a starter, then
+  create your site in a new folder. Eject leaves the current site alone.
+
 - Two optional publishing plugins prepare Standard.site documents and
   Wayback Machine capture requests. Check the local plans before choosing
   to send anything.

@@ -20,6 +20,7 @@
  */
 
 import * as fs from "node:fs";
+import { cartridgeSlot } from "../shared/cartridge";
 import { engineBridge, isConsoleRequest } from "../shared/engine-bridge";
 import type { HostRequests } from "../web/host-types";
 import * as path from "node:path";
@@ -69,6 +70,7 @@ const bridge = engineBridge(apiBase, shared);
 // Only the requests that need this machine land here; the rest is
 // answered in the browser by `host.preview.ts`.
 
+const slot = cartridgeSlot();
 const hostRequests: Record<string, (params: unknown) => unknown> = {
   apiFetch: params => bridge.apiFetch(params as HostRequests["apiFetch"]["params"]),
   getBootstrap: () => ({
@@ -79,6 +81,17 @@ const hostRequests: Record<string, (params: unknown) => unknown> = {
     recentFolders,
     locale,
   }),
+  // Only a local preview can substitute typed paths for native file dialogs.
+  insertStarter: (params) => shared ? null : slot.insert((params as { archive: string }).archive),
+  createFromStarter: (params) => {
+    if (shared) return null;
+    const { parent, name, token } = params as { parent: string; name: string; token: string };
+    return slot.create(parent, name, token);
+  },
+  ejectStarter: () => {
+    slot.eject();
+    return true;
+  },
   rememberRecentFolder: (params) => {
     const folder = (params as { path: string }).path;
     recentFolders = [

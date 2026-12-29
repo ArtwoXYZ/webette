@@ -97,3 +97,16 @@ explorer (never a file, which would launch the program tied to it).
 
 webette's own code sends nothing over the Internet: no telemetry, no update
 check.
+
+## Starter archives
+
+The app reads the ZIP you choose locally. It shows the label before
+asking for a destination. Eject returns to the folder menu without
+writing. Create always makes a new directory. It refuses to merge into
+an existing folder, even an empty one.
+
+The check accepts only the files in the [starter format](starters.md).
+It does not run a configuration or plugin to show a label. A site can
+still contain HTML and templates from its author. Only open a starter
+from a source you trust. Once a site is on disk, its configuration and
+plugins are code that runs on your computer.

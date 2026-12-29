@@ -1,3 +1,4 @@
+import { insertStarter } from "./cartridge";
 import { checkConsole } from "./check";
 import { openSiteSettings } from "./site-settings";
 import { host } from "./host";
@@ -353,6 +354,10 @@ function openFolderPopup(): void {
         const picked = await host.pickFolder();
         if (picked) await mountSite(picked, true);
       },
+    },
+    {
+      label: t("starter.insert"),
+      onClick: () => insertStarter(dir => mountSite(dir, true), openFolderPopup),
     },
     { label: t("common.cancel") }
   );

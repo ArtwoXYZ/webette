@@ -32,6 +32,15 @@ export const host: Host = {
   setLocale: (params) => ask("setLocale", params),
 
   reportCheck: async () => false,
+  insertStarter: async () => {
+    const archive = window.prompt("Absolute path to the starter ZIP on the preview machine")?.trim();
+    return archive ? ask("insertStarter", { archive }) : null;
+  },
+  createFromStarter: async ({ name, token }) => {
+    const parent = window.prompt("Where should the new site folder go? Enter an absolute path.")?.trim();
+    return parent ? ask("createFromStarter", { name, token, parent }) : null;
+  },
+  ejectStarter: () => ask("ejectStarter"),
   pickFolder: async () => {
     const typed = window.prompt(
       "Preview mode: path of the site folder on the machine running webette"

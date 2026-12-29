@@ -1,6 +1,20 @@
 import { normalizeLocale, type Locale } from "../shared/locale";
 
 const en = {
+  "starter.insert": "Insert a cartridge…",
+  "starter.ready": "Cartridge inserted",
+  "starter.trust": "Only use starters you trust. Choose where to put the new folder.",
+  "starter.create": "Create a site",
+  "starter.eject": "Eject",
+  "starter.namePrompt": "Name your site folder",
+  "starter.folder": "New folder name",
+  "starter.choose": "Choose location…",
+  "starter.invalid": "Choose a complete webette starter ZIP.",
+  "starter.version": "Update webette to use this cartridge.",
+  "starter.changed": "The ZIP changed. Insert it again.",
+  "starter.name": "Use a simple folder name without a path.",
+  "starter.exists": "That name is taken. Choose another.",
+  "starter.write": "Cannot create a folder here. Choose another location.",
   "api.invalid_settings": "Check the site settings.",
   "api.settings_changed": "The settings have changed. Reopen them to see the latest values.",
   "edit.site": "Site details",
@@ -122,6 +136,20 @@ type MessageKey = keyof typeof en;
 type Catalog = Record<MessageKey, string>;
 
 const fr: Catalog = {
+  "starter.insert": "Insérer une cartouche…",
+  "starter.ready": "Cartouche insérée",
+  "starter.trust": "Choisissez où créer le dossier si vous faites confiance à la source du modèle.",
+  "starter.create": "Créer un site",
+  "starter.eject": "Éjecter",
+  "starter.namePrompt": "Nommez le dossier du site",
+  "starter.folder": "Nom du nouveau dossier",
+  "starter.choose": "Choisir l’emplacement…",
+  "starter.invalid": "Choisissez le ZIP complet d’un modèle webette.",
+  "starter.version": "Mettez webette à jour pour utiliser cette cartouche.",
+  "starter.changed": "Le ZIP a changé. Insérez-le à nouveau.",
+  "starter.name": "Donnez un nom au dossier, sans indiquer de chemin.",
+  "starter.exists": "Ce nom est déjà pris. Choisissez-en un autre.",
+  "starter.write": "Impossible de créer le dossier ici. Choisissez un autre emplacement.",
   "api.invalid_settings": "Vérifiez les réglages du site.",
   "api.settings_changed": "Les réglages ont changé. Rouvrez ce menu pour les actualiser.",
   "edit.site": "Identité",

@@ -1,0 +1,203 @@
+/** A starter is a small, ready-to-open site with a label. Never run code to inspect it. */
+import * as path from "node:path";
+import { lstat, mkdir, readFile, rmdir, unlink, writeFile } from "node:fs/promises";
+import { unzipSync, zipSync } from "fflate";
+import { loadVersion } from "webette";
+
+const maxZip = 16 * 1024 * 1024;
+const maxFiles = 256;
+const maxBytes = 64 * 1024 * 1024;
+const manifestPath = "_starter/manifest.json";
+const labelPath = "_starter/label.png";
+
+export interface StarterManifest {
+  format: 1;
+  id: string;
+  name: string;
+  description: string;
+  author: string;
+  license: string;
+  webette: string;
+  label: string;
+  preview: string;
+  title: string;
+  lang: string;
+}
+
+export type Cartridge = StarterManifest & { picture: string; token: string };
+export type StarterResult<T> = { ok: true; data: T } |
+  { ok: false; reason: "invalid" | "version" | "name" | "exists" | "write" | "changed" };
+
+export function portableName(name: string) {
+  return typeof name === "string" && name.length <= 96 && !!name && !name.startsWith(".") &&
+    !/[<>:"/\\|?*\x00-\x1f]|[. ]$/.test(name) && name === name.trim() &&
+    !/^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(name);
+}
+
+// Use one reproducible, data-only configuration for every starter. Existing
+// sites and personal edits still use the full TypeScript loader as usual.
+export function starterConfig({ title, lang }: Pick<StarterManifest, "title" | "lang">) {
+  const config = {
+    site: { title, lang },
+    templates: {
+      root: "_templates",
+      assets: { dir: "assets", publicBase: "/assets" },
+      default: {
+        wrapper: "wrapper/wrapper.hbs", layout: "layout/post.hbs", index: "layout/index.hbs",
+        notFound: "layout/not-found.hbs", accessForbidden: "layout/access-forbidden.hbs",
+      },
+    },
+    tags: { generatePages: false },
+  };
+  return "export default " + JSON.stringify(config, null, 2) + ";\n";
+}
+
+/** Sorted names and a constant ZIP timestamp keep identical builds byte-identical. */
+export function packFiles(files: Record<string, Uint8Array>) {
+  const names = Object.keys(files).sort();
+  return zipSync(Object.fromEntries(names.map(name => [name, files[name]!])), {
+    level: 6, mtime: new Date(2026, 0, 1),
+  });
+}
+
+function validPath(name: string) {
+  const segments = name.split("/");
+  return name.length <= 220 && segments.length <= 12 && segments.every(portableName) &&
+    !/^_(public|plugins|model)(?:\/|$)/i.test(name) &&
+    (name === "webette.config.ts" || name === manifestPath ||
+      /\.(?:md|txt|webt|hbs|css|woff2|jpg|jpeg|png|webp|gif|avif|ico)$/i.test(name));
+}
+
+function unpack(bytes: Uint8Array) {
+  if (!bytes.length || bytes.length > maxZip) throw new Error("size");
+  let size = 0;
+  let count = 0;
+  const seen = new Set<string>();
+  const sizes = new Map<string, number>();
+  const files = unzipSync(bytes, {
+    filter({ name, attrs, originalSize, size: compressed, compression }) {
+      const mode = (attrs >>> 16) & 0xf000;
+      if (++count > maxFiles || (size += originalSize) > maxBytes || !Number.isSafeInteger(size) ||
+          (compression === 0 && compressed !== originalSize)) throw new Error("size");
+      if (name.endsWith("/") && (!mode || mode === 0x4000)) return false;
+      const key = name.normalize("NFC").toLowerCase();
+      if ((mode && mode !== 0x8000) || !validPath(name) || seen.has(key)) throw new Error("path");
+      seen.add(key);
+      sizes.set(name, originalSize);
+      return true;
+    },
+  });
+  for (const [name, length] of sizes) {
+    if (files[name]?.length !== length) throw new Error("truncated");
+  }
+  const decode = (name: string) => new TextDecoder("utf-8", { fatal: true }).decode(files[name]);
+  if (!files[manifestPath]?.length || files[manifestPath].length > 4096) throw new Error("metadata");
+  const manifest: StarterManifest = JSON.parse(decode(manifestPath));
+  const short = (value: string, limit: number) => typeof value === "string" &&
+    value.length > 0 && value.length <= limit && !/[\x00-\x1f]/.test(value);
+  if (manifest.format !== 1 || !short(manifest.id, 48) || !/^[a-z][a-z0-9-]*$/.test(manifest.id) ||
+      !short(manifest.name, 60) || !short(manifest.description, 230) ||
+      !short(manifest.author, 80) || !short(manifest.license, 60) ||
+      !short(manifest.title, 100) || !short(manifest.lang, 32) || !/^[a-z]{2,8}(-[a-z0-9]{1,8})*$/i.test(manifest.lang) ||
+      !short(manifest.webette, 20) || !/^\d{4}\.\d{1,2}\.\d+$/.test(manifest.webette) ||
+      manifest.label !== labelPath || manifest.preview !== labelPath) throw new Error("metadata");
+
+  for (const required of [
+    "README.md", "_templates/wrapper/wrapper.hbs", "_templates/layout/post.hbs",
+    "_templates/layout/index.hbs", "_templates/layout/access-forbidden.hbs", "_templates/layout/not-found.hbs",
+  ]) if (!files[required]?.length) throw new Error("incomplete");
+  if (decode("webette.config.ts").replaceAll("\r\n", "\n") !== starterConfig(manifest)) throw new Error("config");
+
+  const image = files[labelPath];
+  if (!image || image.length < 24 || image.length > 1024 * 1024 ||
+      Buffer.from(image.subarray(0, 8)).toString("hex") !== "89504e470d0a1a0a") throw new Error("label");
+  const header = new DataView(image.buffer, image.byteOffset);
+  if (header.getUint32(12) !== 0x49484452 || !header.getUint32(16) || !header.getUint32(20) ||
+      header.getUint32(16) > 1600 || header.getUint32(20) > 1200) throw new Error("dimensions");
+  return { files, manifest, picture: "data:image/png;base64," + Buffer.from(image).toString("base64") };
+}
+
+async function archive(file: string) {
+  const info = await lstat(file);
+  if (!info.isFile() || info.size > maxZip) throw new Error("size");
+  const bytes = await readFile(file);
+  return { ...unpack(bytes), revision: Bun.hash(bytes) };
+}
+
+/** Every destination is new. Roll back only paths this installation has created. */
+async function install(folder: string, files: Record<string, Uint8Array>) {
+  await mkdir(folder);
+  const created: string[] = [];
+  const dirs = new Set([folder]);
+  try {
+    for (const [name, bytes] of Object.entries(files)) {
+      const parts = name.split("/");
+      const file = parts.pop()!;
+      let dir = folder;
+      for (const part of parts) {
+        dir = path.join(dir, part);
+        if (!dirs.has(dir)) {
+          await mkdir(dir);
+          dirs.add(dir);
+        }
+      }
+      const target = path.join(dir, file);
+      await writeFile(target, bytes, { flag: "wx" });
+      created.push(target);
+    }
+  } catch (error) {
+    for (const file of created) await unlink(file).catch(() => {});
+    for (const dir of [...dirs].reverse()) await rmdir(dir).catch(() => {});
+    throw error;
+  }
+}
+
+export function cartridgeSlot() {
+  let selected: { file: string; revision: ReturnType<typeof Bun.hash>; token: string } | undefined;
+  let generation = 0;
+  let writing = false;
+  return {
+    eject() {
+      generation++;
+      selected = undefined;
+    },
+    async insert(file: string): Promise<StarterResult<Cartridge>> {
+      const ticket = ++generation;
+      selected = undefined;
+      try {
+        const { manifest, picture, revision } = await archive(file);
+        if (ticket !== generation) return { ok: false, reason: "changed" };
+        const installed = loadVersion().split(".").map(Number);
+        const needed = manifest.webette.split(".").map(Number);
+        for (let i = 0; i < 3; i++) {
+          if (needed[i]! > installed[i]!) return { ok: false, reason: "version" };
+          if (needed[i]! < installed[i]!) break;
+        }
+        const token = crypto.randomUUID();
+        selected = { file, revision, token };
+        return { ok: true, data: { ...manifest, picture, token } };
+      } catch {
+        return { ok: false, reason: "invalid" };
+      }
+    },
+    async create(parent: string, name: string, token: string): Promise<StarterResult<string>> {
+      if (!portableName(name)) return { ok: false, reason: "name" };
+      const current = selected;
+      if (!current || current.token !== token) return { ok: false, reason: "changed" };
+      const source = await archive(current.file).catch(() => undefined);
+      if (writing || current !== selected || source?.revision !== current.revision) return { ok: false, reason: "changed" };
+      try {
+        writing = true;
+        if (!path.isAbsolute(parent) || !(await lstat(parent)).isDirectory()) throw new Error("folder");
+        const folder = path.join(parent, name);
+        await install(folder, source.files);
+        if (selected === current) selected = undefined;
+        return { ok: true, data: folder };
+      } catch (error) {
+        return { ok: false, reason: (error as NodeJS.ErrnoException).code === "EEXIST" ? "exists" : "write" };
+      } finally {
+        writing = false;
+      }
+    },
+  };
+}

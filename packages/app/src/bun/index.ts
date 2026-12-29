@@ -1,4 +1,5 @@
 import "./env";
+import { cartridgeSlot } from "../shared/cartridge";
 import { engineBridge } from "../shared/engine-bridge";
 import type { HostRequests } from "../web/host-types";
 import {
@@ -235,6 +236,17 @@ let setWindowFrame = (_frame: {
 // that never started its interface from one that just did not repaint.
 const windowRequests: string[] = [];
 
+const slot = cartridgeSlot();
+
+async function pickFolder() {
+  const picked = await Utils.openFileDialog({
+    canChooseFiles: false,
+    canChooseDirectory: true,
+    allowsMultipleSelection: false,
+  });
+  return picked[0] || null;
+}
+
 const rpc = defineElectrobunRPC<AppRPC>("bun", {
   handlers: {
     requests: {
@@ -253,13 +265,24 @@ const rpc = defineElectrobunRPC<AppRPC>("bun", {
         checkResult = params as HostRequests["reportCheck"]["params"];
         return true;
       },
-      pickFolder: async () => {
+      pickFolder,
+      insertStarter: async () => {
         const picked = await Utils.openFileDialog({
-          canChooseFiles: false,
-          canChooseDirectory: true,
+          canChooseFiles: true,
+          canChooseDirectory: false,
           allowsMultipleSelection: false,
+          allowedFileTypes: "zip",
         });
-        return picked[0] ?? null;
+        return picked[0] ? slot.insert(picked[0]) : null;
+      },
+      createFromStarter: async (params: unknown) => {
+        const { name, token } = params as HostRequests["createFromStarter"]["params"];
+        const parent = await pickFolder();
+        return parent ? slot.create(parent, name, token) : null;
+      },
+      ejectStarter: () => {
+        slot.eject();
+        return true;
       },
       rememberRecentFolder: (params: unknown) =>
         rememberRecentFolder((params as { path: string }).path),

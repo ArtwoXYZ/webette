@@ -1,0 +1,130 @@
+/** Exercise the ZIP and the destination folder together, including abandoned inserts. */
+import { expect, test } from "bun:test";
+import { mkdtempSync, rmSync, readdirSync, mkdirSync, symlinkSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { zipSync } from "fflate";
+import { cartridgeSlot, packFiles, starterConfig, type StarterManifest } from "./cartridge";
+
+const bytes = (text: string) => new TextEncoder().encode(text);
+const image = new Uint8Array(await Bun.file(join(import.meta.dir,
+  "../../../../websites/webette.org/_templates/assets/images/bebette-pixel.png")).arrayBuffer());
+
+function fixture() {
+  const parent = mkdtempSync(join(tmpdir(), "webette-starter-"));
+  const file = join(parent, "demo.zip");
+  const manifest: StarterManifest = {
+    format: 1, id: "blog", name: "Blog", description: "A small blog.", author: "webette",
+    license: "Apache-2.0", webette: "2026.1.0", title: "L’été", lang: "fr",
+    label: "_starter/label.png", preview: "_starter/label.png",
+  };
+  const files: Record<string, Uint8Array> = {
+    "README.md": bytes("Start here."),
+    "webette.config.ts": bytes(starterConfig(manifest)),
+    "_starter/manifest.json": bytes(JSON.stringify(manifest)),
+    "_starter/label.png": image,
+    "_templates/wrapper/wrapper.hbs": bytes("wrapper"),
+    "_templates/layout/index.hbs": bytes("index"),
+    "_templates/layout/post.hbs": bytes("post"),
+    "_templates/layout/not-found.hbs": bytes("404"),
+    "_templates/layout/access-forbidden.hbs": bytes("403"),
+    "Posts/Été/01.md": bytes("Hello!"),
+  };
+  return {
+    parent, file, manifest, files, slot: cartridgeSlot(),
+    save: () => Bun.write(file, packFiles(files)),
+    [Symbol.dispose]() { rmSync(parent, { recursive: true, force: true }); },
+  };
+}
+
+test("a repeatable ZIP shows its label and creates a fresh, editable site only once", async () => {
+  using f = fixture();
+  await f.save();
+  expect(packFiles(Object.fromEntries(Object.entries(f.files).reverse()))).toEqual(packFiles(f.files));
+  const result = await f.slot.insert(f.file);
+  if (!result.ok) throw new Error(result.reason);
+  const { token, picture } = result.data;
+  expect(picture).toStartWith("data:image/png;base64,");
+  expect(result.data.name).toBe("Blog");
+  expect(readdirSync(f.parent)).toEqual(["demo.zip"]);
+  const folder = join(f.parent, "Mon été");
+  expect(await f.slot.create(f.parent, "Mon été", token)).toEqual({ ok: true, data: folder });
+  expect(await Bun.file(join(folder, "Posts/Été/01.md")).text()).toBe("Hello!");
+  expect(await f.slot.create(f.parent, "Again", token)).toEqual({ ok: false, reason: "changed" });
+});
+
+test("incompatible releases, wrong metadata, executable additions, links and ambiguous names are refused", async () => {
+  using f = fixture();
+  const invalid = { ok: false, reason: "invalid" } as const;
+  for (const name of ["../out.md", "/out.md", "a\\b.md", "a/../b.md", "readme.md", "Posts/E\u0301té/01.md",
+    "CON.txt", "_public/site.md", ".git/config.md", "_plugins/a.js", "config.ts", "webette.config.ts",
+    "_starter/manifest.json", "_starter/label.png"]) {
+    await Bun.write(f.file, packFiles({ ...f.files, [name]: bytes("ignored") }));
+    expect(await f.slot.insert(f.file), name).toEqual(invalid);
+  }
+  await Bun.write(f.file, zipSync({ ...f.files, "link.txt": [bytes("README.md"), { os: 3, attrs: 0xa1ff0000 }] }));
+  expect(await f.slot.insert(f.file)).toEqual(invalid);
+  f.files["_starter/manifest.json"] = bytes(JSON.stringify({ ...f.manifest, webette: "9999.1.0" }));
+  await f.save();
+  expect(await f.slot.insert(f.file)).toEqual({ ok: false, reason: "version" });
+  delete f.files["README.md"];
+  await f.save();
+  expect(await f.slot.insert(f.file)).toEqual(invalid);
+});
+
+test("discard a previous selection on eject, change on disk, or another insertion", async () => {
+  using f = fixture();
+  await f.save();
+  const result = await f.slot.insert(f.file);
+  if (!result.ok) throw new Error(result.reason);
+  const install = () => f.slot.create(f.parent, "Site", result.data.token);
+  const changed = { ok: false, reason: "changed" } as const;
+  f.files["README.md"] = bytes("Edited!");
+  await f.save();
+  expect(await install()).toEqual(changed);
+  const other = await f.slot.insert(f.file);
+  if (!other.ok) throw new Error(other.reason);
+  expect(await install()).toEqual(changed);
+  f.slot.eject();
+  expect(await f.slot.create(f.parent, "Site", other.data.token)).toEqual(changed);
+  expect(readdirSync(f.parent)).toEqual(["demo.zip"]);
+});
+
+test("reject large archives, excess files and oversized labels before extracting", async () => {
+  using f = fixture();
+  await Bun.write(f.file, new Uint8Array(16 * 1024 * 1024 + 1));
+  expect(await f.slot.insert(f.file)).toEqual({ ok: false, reason: "invalid" });
+  await Bun.write(f.file, packFiles({ ...f.files, "_starter/label.png": new Uint8Array(1024 * 1024 + 1) }));
+  expect(await f.slot.insert(f.file)).toEqual({ ok: false, reason: "invalid" });
+  for (let i = 0; i < 256; i++) f.files[i + ".txt"] = bytes("small");
+  await f.save();
+  expect(await f.slot.insert(f.file)).toEqual({ ok: false, reason: "invalid" });
+});
+
+test("retry after a name conflict, protect existing files and clean up a partial copy", async () => {
+  using f = fixture();
+  await f.save();
+  const result = await f.slot.insert(f.file);
+  if (!result.ok) throw new Error(result.reason);
+  const create = (name: string, parent = f.parent) => f.slot.create(parent, name, result.data.token);
+  for (const name of ["", "NUL", ".hidden", "../escape", "C:\\bad", "/tmp", "a/b", "sub.", " a"]) {
+    expect(await create(name)).toEqual({ ok: false, reason: "name" });
+  }
+  const folder = join(f.parent, "Existing");
+  mkdirSync(folder);
+  await Bun.write(join(folder, "README.md"), "mine");
+  expect(await create("Existing")).toEqual({ ok: false, reason: "exists" });
+  expect(await Bun.file(join(folder, "README.md")).text()).toBe("mine");
+  expect(await create("Site", "relative")).toEqual({ ok: false, reason: "write" });
+  if (process.platform !== "win32") {
+    symlinkSync(folder, join(f.parent, "alias"));
+    expect(await create("Site", join(f.parent, "alias"))).toEqual({ ok: false, reason: "write" });
+  }
+  expect((await create("Free")).ok).toBeTrue();
+  f.files["README.md/oops.md"] = bytes("conflict");
+  await f.save();
+  const bad = await f.slot.insert(f.file);
+  if (!bad.ok) throw new Error(bad.reason);
+  expect((await f.slot.create(f.parent, "Partial", bad.data.token)).ok).toBeFalse();
+  expect(readdirSync(f.parent)).not.toContain("Partial");
+});

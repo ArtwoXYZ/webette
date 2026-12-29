@@ -8,6 +8,11 @@ choice would otherwise be re-debated; remove one when it stops being true.
 - **Starters live outside the tool.** They are distributed as folders or zips
   through the website and repositories, not bundled in the engine. Reason: keep
   the core lean and let starters evolve on their own.
+- **The hub serves [starter ZIPs](starters.md) from its own assets.** A ZIP
+  includes the label and an ordinary site folder. The console can read it
+  locally and the same files work after a manual extraction. The desktop
+  app uses fflate because the packaged Bun version cannot read ZIPs with
+  its built-in archive API. The engine has no ZIP dependency.
 - **`ignore.webt` takes explicit filenames only**, no glob patterns. Reason:
   keep the behavior obvious for people who are not developers.
 - **Standard.site (ATproto lexicon) support is a plugin**, not core. Reason:
