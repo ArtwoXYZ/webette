@@ -1,0 +1,56 @@
+/** The two editable Playgrounds share artwork only inside the installer. */
+import * as fs from "node:fs";
+import * as path from "node:path";
+import type { Locale } from "./locale";
+
+// The destination folders are the names a reader follows in each lesson.
+const sharedFolders = [
+  ["01 Playground/04 Reorder with numbers", "01 Playground/04 Changer l’ordre", "03 Imperial Hotel Interior Lobby.png"],
+  ["01 Playground/06 Insert an image inline", "01 Playground/06 Placer une image", "01 1960's Japanese Postcard.jpg"],
+  ["01 Playground/07 Ignore a Block", "01 Playground/07 Masquer un bloc", "02 Risshō Kōsei Kai Temple - Reception Room.jpg"],
+  ["01 Playground/07 Ignore a Block", "01 Playground/07 Masquer un bloc", "03 Magnetic Field of Uranus.mp4"],
+  ["03 Credits/02 Webette Tool License", "03 Crédits/02 Licence du logiciel", "02 Apache-2.0.txt"],
+  ["03 Credits/03 Webette Assets License", "03 Crédits/03 Licence des illustrations", "02 CC-BY-4.0.txt"],
+  ["03 Credits/04 Drafting Mono Font License", "03 Crédits/04 Licence de Drafting Mono", "02 OFL-1.1.txt"],
+  ["03 Credits/05 Webette Trademark Policy", "03 Crédits/05 Utilisation de la marque", "02 TRADEMARK-POLICY.txt"],
+] as const;
+
+export function hasTutorial(root: string) {
+  return fs.existsSync(path.join(root, "tutorial", "webette.config.ts"));
+}
+
+async function assembleFrench(root: string, temp: string) {
+  const english = path.join(root, "tutorial");
+  for (const file of ["_templates", "_plugins", "index/01 bebette.svg"]) {
+    await fs.promises.cp(path.join(english, file), path.join(temp, file), { recursive: true });
+  }
+  for (const [from, to, file] of sharedFolders) {
+    await fs.promises.cp(path.join(english, from, file), path.join(temp, to, file));
+  }
+  // French content includes just the layouts and plugins with visible text.
+  await fs.promises.cp(path.join(root, "tutorial-fr"), temp, { recursive: true });
+}
+
+/** Leave the original English folder in place on upgrades. Only open a
+ * finished copy, even if two windows request it at the same time. */
+export async function openTutorial(root: string, locale: Locale, userData?: string): Promise<string> {
+  const name = locale === "fr" ? "tutorial-fr" : "tutorial";
+  if (!userData && locale === "en") return path.join(root, name);
+  const parent = userData ?? path.join(root, ".cache");
+  const copy = path.join(parent, name);
+  if (fs.statSync(copy, { throwIfNoEntry: false })?.isDirectory()) return copy;
+  await fs.promises.mkdir(parent, { recursive: true });
+  const temp = await fs.promises.mkdtemp(path.join(parent, ".tutorial-"));
+  try {
+    if (locale === "fr") await assembleFrench(root, temp);
+    else await fs.promises.cp(path.join(root, name), temp, { recursive: true });
+    try {
+      await fs.promises.rename(temp, copy);
+    } catch (error) {
+      if (!fs.statSync(copy, { throwIfNoEntry: false })?.isDirectory()) throw error;
+    }
+  } finally {
+    await fs.promises.rm(temp, { recursive: true, force: true });
+  }
+  return copy;
+}

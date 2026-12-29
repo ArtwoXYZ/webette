@@ -1,0 +1,1 @@
+Copiez l’adresse de cette page. Revenez à l’exercice [Retirer une page du menu](collection: Playground, entry: Retirer une page du menu). Ajoutez le fichier indiqué dans le dossier de cette page, puis collez l’adresse dans le navigateur pour revenir ici.

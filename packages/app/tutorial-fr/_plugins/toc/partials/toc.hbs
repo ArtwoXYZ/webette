@@ -1,0 +1,15 @@
+{{#*inline "toc-items"}}
+  <ul>
+    {{#each items}}
+      <li><a href="#{{id}}">{{tocLabel text}}</a>
+        {{#if children}}{{> toc-items items=children}}{{/if}}
+      </li>
+    {{/each}}
+  </ul>
+{{/inline}}
+{{#with (tocItems blocks)}}
+  <nav class="webette-toc" aria-label="Sur cette page">
+    <strong>Sur cette page</strong>
+    {{> toc-items items=this}}
+  </nav>
+{{/with}}

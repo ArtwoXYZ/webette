@@ -11,7 +11,10 @@
 
 process.env.TZ = "UTC";
 
-import { readdir, rm } from "node:fs/promises";
+import assert from "node:assert/strict";
+import { mkdtemp, readdir, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { openTutorial } from "../packages/app/src/shared/tutorial";
 import * as path from "node:path";
 import { buildClean, checkPages } from "./check-sites";
 import { loadSharp } from "../packages/engine/src/core/block-types/image/sharp-loader";
@@ -66,6 +69,25 @@ for (const url of external) {
   }
 }
 console.log(`Tutorial: ${pages} pages, ${links} references, ${external.size} external links.`);
+
+// Use a disposable profile here. Opening someone's edited tutorial would
+// make this check depend on their last lesson and overwrite their preview.
+const profile = await mkdtemp(path.join(tmpdir(), "webette-tutorial-"));
+try {
+  const french = await openTutorial(path.dirname(siteDir), "fr", profile);
+  const output = await buildClean(french, { now: buildClock });
+  const result = await checkPages(output);
+  assert.equal(result.pages, pages, "The Playgrounds should cover the same pages");
+  assert.deepEqual(result.external, external, "Check the lesson links and the image credits in both languages");
+  const home = await Bun.file(path.join(output, "index.html")).text();
+  assert(home.includes('<html lang="fr">') && home.includes('href="/playground/introduction/"'));
+  const lesson = await Bun.file(path.join(output, "playground/reutiliser-un-bloc/index.html")).text();
+  assert(lesson.includes("Ajoutez votre prénom") && lesson.includes("<video"));
+  assert(!await Bun.file(path.join(output, "playground/un-brouillon/index.html")).exists());
+  console.log(`Tutorial (fr): ${result.pages} pages, ${result.links} references, ${result.external.size} external links.`);
+} finally {
+  await rm(profile, { recursive: true, force: true });
+}
 
 const actual = formatReference(await readOutput(outputDir));
 const referenceFile = Bun.file(referencePath);

@@ -122,10 +122,12 @@ choice would otherwise be re-debated; remove one when it stops being true.
   workspace lockfile through `hutch.config.ts`. The engine uses Bun APIs.
   Keep the application name, identifier and channel stable across upgrades.
   See the [migration guide](https://docs.electrobun.dev/electrobun/guides/migrating-to-v2/).
-- **The packaged app carries the tracked tutorial folder**. Electrobun 2
-  supports the accented file names and long paths in this project. The app
-  copies it once to user data because the install location may be read-only.
-  A later install leaves the person's changes alone.
+- **Each language has its own editable tutorial folder.** The active console
+  language chooses the example when the person opens Tutorial. Keep `tutorial`
+  for English so upgrades leave existing work in place. Assemble `tutorial-fr`
+  from the bundled French lessons, the original artwork, licences and common
+  templates. Both copies live in user data. Never copy from another editable
+  example or overwrite changes on install, language switch or restart.
 - **Each build is started before it is published**: the app has a self-check
   mode (`WEBETTE_APP_SELF_CHECK`) that loads the window, builds the tutorial,
   writes the result to a file and quits. Reason: a package can build fine and

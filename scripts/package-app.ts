@@ -29,15 +29,19 @@ try {
 
   // Ship just the tutorial sources tracked by Git. Never include a local
   // preview, project logs or files someone added while trying the example.
-  const tutorialDir = path.join(appDir, "tutorial");
-  const tracked = Bun.spawnSync(["git", "ls-files", "-z"], { cwd: tutorialDir });
-  if (tracked.exitCode !== 0) throw new Error("Could not list the tutorial's files with Git.");
-  const source = path.join(appDir, "build", "tutorial");
-  fs.rmSync(source, { recursive: true, force: true });
-  for (const file of tracked.stdout.toString().split("\0").filter(Boolean)) {
-    const target = path.join(source, file);
-    fs.mkdirSync(path.dirname(target), { recursive: true });
-    fs.copyFileSync(path.join(tutorialDir, file), target);
+  for (const name of ["tutorial", "tutorial-fr"]) {
+    const tutorialDir = path.join(appDir, name);
+    const tracked = Bun.spawnSync(["git", "ls-files", "-z"], { cwd: tutorialDir });
+    if (tracked.exitCode !== 0) throw new Error("Could not list the tutorial's files with Git.");
+    const files = tracked.stdout.toString().split("\0").filter(Boolean);
+    if (!files.includes("webette.config.ts")) throw new Error(`Missing sources for ${name}`);
+    const source = path.join(appDir, "build", name);
+    fs.rmSync(source, { recursive: true, force: true });
+    for (const file of files) {
+      const target = path.join(source, file);
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.copyFileSync(path.join(tutorialDir, file), target);
+    }
   }
 
   const build = Bun.spawnSync([process.execPath, "x", "--bun", "electrobun", "build", "--env=stable"], {

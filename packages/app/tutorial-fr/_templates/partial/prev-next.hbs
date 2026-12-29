@@ -1,0 +1,12 @@
+{{#if collection}}
+  <nav class="prev-next" aria-label="Poursuivre la lecture">
+    {{#if prevEntry}}
+      <a class="prev-next-link prev" href="{{prevEntry.route}}">◀ {{displayName prevEntry}}</a>
+    {{else}}
+      <a class="prev-next-link prev" href="{{collection.route}}">◀ {{displayName collection}}</a>
+    {{/if}}
+    {{#if nextEntry}}
+      <a class="prev-next-link next" href="{{nextEntry.route}}">{{displayName nextEntry}} ▶</a>
+    {{/if}}
+  </nav>
+{{/if}}

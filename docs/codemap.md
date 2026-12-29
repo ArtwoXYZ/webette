@@ -39,7 +39,8 @@ webette/
 │   └── app/             (desktop app, Electrobun, UI alpha in progress)
 │       ├── src/bun/     (main process: in-process API, UI HTTP server, RPC)
 │       ├── src/web/     (webview: console design + UI logic)
-│       └── tutorial/    (reference site)
+│       ├── tutorial/    (English reference site and shared media)
+│       └── tutorial-fr/ (French content and translated templates)
 ├── plugins/             (optional downloads and integration tests)
 ├── starters/            (independent sites, each with a cartridge label)
 ├── websites/
@@ -110,7 +111,7 @@ webette/
 - Electrobun's build tools are ordinary Linux programs that expect the system loader in `/lib64`: `package:app` does not run in a Nixery image (Tangled pipelines) without linking it first.
 - The desktop app runs with `packages/app` as working directory, so it does not read the repository's root `webette.tool.ts` (engine defaults apply: port 4174, no `.htaccess`).
 - Electrobun 2 uses Bun for the main process. `bun run typecheck` prepares the pinned SDK at `packages/app/.hutch/devkit` before checking the app. The first run downloads it.
-- `scripts/package-app.ts` copies the tracked tutorial sources into the installer. The app copies them to user data on first launch. Reinstalling keeps local changes. Development builds use the repository copy.
+- `scripts/package-app.ts` copies the tracked tutorial sources into the installer. On first use, `src/shared/tutorial.ts` assembles the selected language in user data. Reinstalling keeps local changes. Development builds use `packages/app/tutorial` for English and `packages/app/.cache/tutorial-fr` for French. To pick up changes to the French sources, move the latter folder aside and reopen Tutorial. The check always assembles a fresh copy.
 - Check the installer names in `scripts/app-artifacts.ts` on framework upgrades. They differ from the files used for automatic updates.
 - Electrobun leaves the macOS wrapper app with a broken signature when it does not sign it; `packages/app/scripts/post-wrap.ts` signs it ad hoc, and `check:app` verifies the signature of the app taken from the disk image.
 - On a virtual screen without GPU (Xvfb in CI), WebKitGTK keeps showing its first frame unless rendering is forced to software (`WEBKIT_DISABLE_DMABUF_RENDERER=1`, `LIBGL_ALWAYS_SOFTWARE=1`): a dark console in a CI screenshot is not an app bug.

@@ -19,7 +19,7 @@
  * them.
  */
 
-import * as fs from "node:fs";
+import { hasTutorial, openTutorial } from "../shared/tutorial";
 import { audioSettings } from "../shared/audio-settings";
 import { saveCopy } from "../shared/site-copy";
 import { rememberFolder } from "../shared/recent-folders";
@@ -34,7 +34,7 @@ import { normalizeLocale, type Locale } from "../shared/locale";
 const DEFAULT_PREVIEW_PORT = 4178;
 
 const webDir = path.resolve(import.meta.dir, "../web");
-const tutorialDir = path.resolve(import.meta.dir, "../../tutorial");
+const tutorialRoot = path.resolve(import.meta.dir, "../..");
 
 function readOption(name: string): string | undefined {
   const index = process.argv.indexOf(`--${name}`);
@@ -77,13 +77,15 @@ const hostRequests: Record<string, (params: unknown) => unknown> = {
   getBootstrap: () => ({
     events: bridge.events,
     hosting: shared ? "off" : "copy",
-    tutorialDir: fs.existsSync(path.join(tutorialDir, "webette.config.ts"))
-      ? tutorialDir
-      : null,
+    hasTutorial: hasTutorial(tutorialRoot),
     recentFolders,
     audio,
     locale,
   }),
+  openTutorial: params => {
+    const { locale } = params as HostRequests["openTutorial"]["params"];
+    return openTutorial(tutorialRoot, normalizeLocale(locale));
+  },
   // Only a local preview can substitute typed paths for native file dialogs.
   prepareCopy: (params) => {
     const { root, parent } = params as HostRequests["prepareCopy"]["params"];

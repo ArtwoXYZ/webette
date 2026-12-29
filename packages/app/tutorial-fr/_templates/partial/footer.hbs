@@ -1,0 +1,6 @@
+<footer class="site-footer">
+  <p><a href="/">webette</a> · <a href="/map/">Plan du tutoriel</a> · <a href="/map/checklist/">Avant de publier</a></p>
+  {{#if entry.updatedAt}}
+    <p>Mis à jour le <time datetime="{{entry.updatedAt}}">{{formatDate entry.updatedAt}}</time></p>
+  {{/if}}
+</footer>

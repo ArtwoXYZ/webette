@@ -1,0 +1,1 @@
+La licence Creative Commons Attribution 4.0 International s’applique à la documentation du projet et à ses illustrations originales. Pour les œuvres empruntées, consultez les [crédits](entry: À propos du site).

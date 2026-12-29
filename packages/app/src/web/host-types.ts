@@ -23,7 +23,7 @@ export type HostRequests = {
   getBootstrap: {
     params: undefined;
     response: {
-      tutorialDir: string | null;
+      hasTutorial: boolean;
       events: string;
       selfCheck?: boolean;
       hosting: "desktop" | "copy" | "off";
@@ -32,6 +32,7 @@ export type HostRequests = {
       audio: AudioSettings;
     };
   };
+  openTutorial: { params: { locale: Locale }; response: string | null };
   reportCheck: { params: { ok: boolean; error?: string }; response: boolean };
   insertStarter: {
     params: { archive?: string };

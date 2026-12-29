@@ -28,6 +28,7 @@ async function ask<Name extends keyof HostRequests>(
 export const host: Host = {
   apiFetch: (params) => ask("apiFetch", params),
   getBootstrap: () => ask("getBootstrap"),
+  openTutorial: params => ask("openTutorial", params),
   rememberRecentFolder: (params) => ask("rememberRecentFolder", params),
   setAudio: (params) => ask("setAudio", params),
   setLocale: (params) => ask("setLocale", params),

@@ -1,0 +1,1 @@
+Vous avez suivi un lien pour arriver ici. Le dossier `05 Hors menu` contient un fichier nommé `unlisted.webt`. La page est absente du menu et reste accessible à toute personne qui connaît son adresse.
