@@ -24,7 +24,7 @@ export async function renderAndFinalize(
   config: BuildConfig,
   pluginResult: PluginResult,
   transformResult: TransformResult,
-): Promise<number> {
+) {
   const {
     rootDir,
     scoped,
@@ -57,7 +57,7 @@ export async function renderAndFinalize(
   scoped.debug('build.exportModel.start', { path: exportDir })
   await writeModelExport({ exportDir, site: finalSite, logger: scoped })
 
-  if (exportModel.only) return 0
+  if (exportModel.only) return { pages: 0, sitemap: [] }
 
   const iconsResult = await buildIcons({
     rootDir,
@@ -149,7 +149,7 @@ export async function renderAndFinalize(
     await runOnGeneratePages(plugins, finalSite, pluginContextBase, renderSyntheticPage)
   }
 
-  await writeSitemap({
+  const sitemap = await writeSitemap({
     outputDir,
     site: finalSite,
     generateIndex,
@@ -181,5 +181,5 @@ export async function renderAndFinalize(
     writeIfChanged,
   })
 
-  return renderedPages
+  return { pages: renderedPages, sitemap }
 }

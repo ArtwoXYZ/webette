@@ -136,8 +136,8 @@ async function loadEntryState(filePath: string, historyKey: string, target: Prev
     target.entries[entryKey(historyKey, { slug: entrySlug })] = {
       fingerprint: entry.fingerprint,
       isDraft: entry.isDraft,
-      createdAt: entry.createdAt,
-      updatedAt: entry.updatedAt,
+      createdAt: entry.historyDates?.createdAt ?? entry.createdAt,
+      updatedAt: entry.historyDates?.updatedAt ?? entry.updatedAt,
     };
     await collectBlockState(entry.blocks, historyKey, entrySlug, target);
   } catch {
@@ -310,8 +310,9 @@ async function computeEntryHistory(
     ...entry,
     blocks,
     fingerprint,
-    createdAt,
-    updatedAt,
+    ...(entry.createdAt || entry.updatedAt ? { historyDates: { createdAt, updatedAt } } : {}),
+    createdAt: entry.createdAt ?? createdAt,
+    updatedAt: entry.updatedAt ?? updatedAt,
   };
 }
 

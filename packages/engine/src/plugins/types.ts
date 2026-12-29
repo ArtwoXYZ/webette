@@ -2,6 +2,7 @@
  * Plugin API types.
  */
 
+import type { SitemapUrl } from "../core/sitemap";
 import type { Logger } from "../logging/logger";
 import type { Site, Collection, Entry, Block } from "../core/model";
 import Handlebars from "handlebars";
@@ -56,6 +57,12 @@ export type PluginContext = {
   };
 };
 
+type LocalState = { readState: () => Promise<unknown> };
+export type PublishedContext = Pick<PluginContext, "pluginId" | "rootDir" | "logger" | "thisPluginConfig"> & LocalState & {
+  sitemap: readonly SitemapUrl[];
+  saveState: (value: unknown) => Promise<void>;
+};
+
 export interface Plugin {
   // Optional identifier; if missing we derive one from the filename
   pluginId?: string;
@@ -70,7 +77,9 @@ export interface Plugin {
   // Per-entry mutation after blocks
   transformEntry?: (entry: Entry, ctx: PluginContext & { collection: Collection }) => Promise<Entry | void> | Entry | void;
   // Template extensions (helpers/partials/layouts)
-  extendTemplates?: (hb: typeof Handlebars, ctx: PluginContext) => Promise<void> | void;
+  extendTemplates?: (hb: typeof Handlebars, ctx: PluginContext & LocalState) => Promise<void> | void;
+  // Once the build is on disk. Never called on a preview, a model export or a failed render.
+  onBuilt?: (site: Site, ctx: PublishedContext) => Promise<void> | void;
   // Called after tag pages, before sitemap. Use ctx.renderPage to generate static pages.
   onGeneratePages?: (site: Site, ctx: PluginContext & { renderPage: RenderPage }) => Promise<void> | void;
 }

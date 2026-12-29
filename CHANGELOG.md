@@ -8,6 +8,18 @@ The format and the release steps are described in
 
 ### Added
 
+- Two optional publishing plugins prepare Standard.site documents and
+  Wayback Machine capture requests. Check the local plans before choosing
+  to send anything.
+
+- The optional Video plugin uses FFmpeg to make a poster, read duration,
+  dimensions and codec, and optionally create an MP4 copy. Unchanged
+  videos reuse the local cache.
+
+- Two optional plugins for journals. Entry dates uses `created.webt` and
+  `updated.webt` for the dates on your pages, their order and the sitemap.
+  RSS writes `feed.xml` for the collections you choose.
+
 - Change site details, layouts, build, preview, Markdown and image settings
   from the console. Use the original values again or undo the last change
   without editing your TypeScript.

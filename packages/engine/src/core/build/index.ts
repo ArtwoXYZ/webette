@@ -1,6 +1,7 @@
 /** Build the site, then report only the version that actually reached the output. */
 import type { Logger } from '../../logging/logger'
 import { loadPreviousState, entryChanges } from '../export/history'
+import { runOnBuilt } from '../../plugins/runner'
 import { initializeBuild } from './initialize'
 import { loadAndInitPlugins } from './plugins'
 import { scanAndValidate } from './scan'
@@ -21,14 +22,21 @@ export async function build(rootDir: string, options: BuildOptions, logger: Logg
     const plugins = await loadAndInitPlugins(working)
     const scanned = await scanAndValidate(working, plugins)
     const transformed = await resolveAndTransform(working, plugins, scanned, previous)
-    const pages = await renderAndFinalize(working, plugins, transformed)
-    return { pages, ...entryChanges(previous, transformed.finalSite) }
+    const { pages, sitemap } = await renderAndFinalize(working, plugins, transformed)
+    return {
+      plugins, sitemap, site: transformed.finalSite,
+      summary: { pages, ...entryChanges(previous, transformed.finalSite) },
+    }
   })
+  // Only a completed local publication may trigger an external service.
+  if (!options.liveReload && !exportModel.only && config.readContent) {
+    await runOnBuilt(result.plugins.plugins, result.site, result.plugins.pluginContextBase, result.sitemap)
+  }
   scoped.info('build.exportModel.success', { path: exportModel.dir })
   if (exportModel.only) {
     if (!options.quiet) scoped.info('build.exportOnly.success', { path: exportModel.dir })
   } else {
-    scoped.info('build.success', { path: outputDir, ...result })
+    scoped.info('build.success', { path: outputDir, ...result.summary })
   }
   if (!options.quiet) {
     const duration = ((performance.now() - start) / 1000).toFixed(1)

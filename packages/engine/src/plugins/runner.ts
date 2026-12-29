@@ -4,6 +4,8 @@
 
 import type { Block, Collection, Entry, Site } from "../core/model";
 import type { LoadedPlugin, PluginContext, RenderPage } from "./types";
+import { pluginState } from "./state";
+import type { SitemapUrl } from "../core/sitemap";
 import type Handlebars from "handlebars";
 
 const logError = (logger: PluginContext["logger"], pluginId: string, hook: string, error: unknown) => {
@@ -145,6 +147,7 @@ export async function runExtendTemplates(plugins: LoadedPlugin[], ctx: PluginCon
     try {
       await plugin.extendTemplates(handlebars, {
         ...ctx,
+        readState: pluginState(ctx, plugin.pluginId).readState,
         pluginId: plugin.pluginId,
         thisPluginConfig: ctx.pluginConfig?.[plugin.pluginId] as Record<string, unknown> | undefined,
       });
@@ -176,6 +179,23 @@ export async function runOnGeneratePages(
       await plugin.onGeneratePages(site, pluginCtx);
     } catch (err) {
       logError(ctx.logger, plugin.pluginId, "onGeneratePages", err);
+    }
+  }
+}
+
+export async function runOnBuilt(
+  plugins: LoadedPlugin[], site: Site, ctx: PluginContext, sitemap: SitemapUrl[]
+) {
+  for (const { onBuilt, pluginId } of plugins) {
+    if (!onBuilt) continue;
+    try {
+      await onBuilt(site, {
+        rootDir: ctx.rootDir, logger: ctx.logger, pluginId, sitemap,
+        thisPluginConfig: ctx.pluginConfig?.[pluginId] as Record<string, unknown> | undefined,
+        ...pluginState(ctx, pluginId),
+      });
+    } catch (error) {
+      logError(ctx.logger, pluginId, "onBuilt", error);
     }
   }
 }

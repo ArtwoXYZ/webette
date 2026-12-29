@@ -2,6 +2,19 @@
 
 How to write and register a Webette plugin with the current API.
 
+## Available plugins
+
+- [Entry dates](../plugins/entry-dates/README.md) reads publication and
+  revision dates from an entry. Dates supplied by `transformEntry` take
+  precedence over history until the override is removed.
+- [RSS](../plugins/rss/README.md) builds a feed of selected public posts.
+- [Video](../plugins/video/README.md) creates a JPEG poster, reads metadata
+  and can prepare an MP4 copy with FFmpeg.
+- [Wayback Machine](../plugins/wayback/README.md) prepares capture requests
+  for the addresses in the sitemap.
+- [Standard.site](../plugins/standard-site/README.md) exports AT Protocol
+  documents and can update an author's records on request.
+
 ## Quick start
 
 A plugin is a folder with an ESM file and a `README.md`. Place it in
@@ -28,7 +41,7 @@ export default {
 
 To select individual plugins, use `plugins: ["_plugins/stamp/stamp.js"]`.
 Review plugins before enabling them. Each runs with the same permissions
-as the person running webette. A failed import or hook stops the build and
+as the person running webette. A failed import or rendering hook stops the build and
 keeps the previous output available.
 
 ## Hooks you can implement
@@ -41,11 +54,20 @@ keeps the previous output available.
 - `extendTemplates(handlebars, ctx)` — register helpers/partials/layouts before templates are compiled.
 - `onGeneratePages(site, ctx)` — after tag pages, before sitemap. Use `ctx.renderPage` to generate arbitrary static pages. See [Generating static pages](#generating-static-pages) below.
 
-Hooks run in that order: init -> scan -> resolved -> transformBlock -> transformEntry -> extendTemplates -> **onGeneratePages**.
+- `onBuilt(site, ctx)` — after the local site is on disk. A failure at this
+  stage reports an error and leaves the completed local build in place.
+  This hook is skipped for previews, model exports and unsuccessful renders.
 
 ## Context (`ctx`)
 
-Always available:
+After publication, `onBuilt` receives the site root, logger, plugin ID,
+its own settings and the public `sitemap` entries (each has `loc`, `source`
+and an optional `lastmod`). Use `await ctx.readState()` and
+`await ctx.saveState(value)` to read or replace a local JSON receipt under
+`.webette/plugins`. A template extension may also call `ctx.readState()`.
+Keep tokens out of these files and out of site configuration.
+
+For earlier hooks:
 - `rootDir` — absolute site root.
 - `env` — loaded `webette.tool.ts` config.
 - `logger` — child logger for your plugin.
