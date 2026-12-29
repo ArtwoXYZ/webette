@@ -1,19 +1,22 @@
 <article class="item">
   <header>
-    <a href="{{collection.route}}">← {{displayName collection}}</a>
+    <a class="back" href="{{collection.route}}">← {{displayName collection}}</a>
     <h1>{{displayName entry}}</h1>
     <p>{{entry.description}}</p>
-    {{#if (eq collection.slug "starters")}}
-      <a class="download" href="{{asset 'downloads'}}/starter-{{entry.slug}}.zip" download>Download ZIP ↓</a>
-      <p class="install">Choose Folder → Insert a cartridge in webette. Use version 2026.10.0 or later.</p>
+    {{#if (eq (sectionId collection) "starters")}}
+      <a class="download" href="{{asset 'downloads'}}/starter-{{entry.slug}}.zip" download>{{say "Download ZIP" "Télécharger le ZIP"}} <span aria-hidden="true">↓</span></a>
+      <p class="install">{{#unless (eq entry.slug "carnet")}}{{say "" "Le site fourni est en anglais. "}}{{/unless}}{{say "In webette, choose" "Dans webette, choisissez"}} <strong>{{say "Folder → Insert a cartridge" "Dossier → Insérer une cartouche"}}</strong>. {{say "You can also unzip the site and open its folder." "Vous pouvez aussi décompresser le ZIP et ouvrir son dossier."}}</p>
     {{else}}
-      <a class="download" href="{{asset 'downloads'}}/plugin-{{entry.slug}}.zip" download>Download ZIP ↓</a>
-      <p class="install">Extract into <code>_plugins</code> and follow the README. Check the code before running it.</p>
+      <a class="download" href="{{asset 'downloads'}}/plugin-{{entry.slug}}.zip" download>{{say "Download ZIP" "Télécharger le ZIP"}} <span aria-hidden="true">↓</span></a>
+      <p class="install">{{say "Extract the ZIP into" "Décompressez le ZIP dans"}} <code>_plugins</code>. {{say "Read the README and check the code before running it." "Lisez le README et vérifiez le code avant de l’exécuter."}}</p>
     {{/if}}
   </header>
   <div class="detail">
-    {{#if (eq collection.slug "starters")}}
-      <a href="{{asset 'previews'}}/{{entry.slug}}.png"><img width="880" height="580" src="{{asset 'previews'}}/{{entry.slug}}.png" alt="Open a larger preview of {{displayName entry}}"></a>
+    {{#if (eq (sectionId collection) "starters")}}
+      <a class="picture" href="{{asset 'previews'}}/{{entry.slug}}.png">
+        <img width="880" height="580" src="{{asset 'previews'}}/{{entry.slug}}.png" alt="{{#with (firstBlockOfType blocks 'text')}}{{content.raw}}{{/with}}">
+        <span>{{say "Open the full image" "Voir l’image en grand"}} <span aria-hidden="true">↗</span></span>
+      </a>
     {{else}}
       {{#with (firstBlockOfType blocks "text")}}<pre>{{content.raw}}</pre>{{/with}}
     {{/if}}

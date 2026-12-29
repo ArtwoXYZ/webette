@@ -1,18 +1,18 @@
 <header class="intro">
   <div>
-    {{#if collection}}<h1>{{displayName collection}}</h1>{{/if}}
+    {{#unless (home)}}<h1>{{displayName collection}}</h1>{{/unless}}
     {{> prose}}
   </div>
-  <img src="{{asset 'images/bebette-read.svg'}}" alt="">
+  <img src="{{asset 'images/bebette-read.svg'}}" alt="" width="160" height="131">
 </header>
-{{#if collection}}
-  {{> shelf entries=entries kind=collection.slug}}
-{{else}}
-  {{#each collections}}
-    <section aria-labelledby="{{slug}}">
-      <h2 id="{{slug}}"><a href="{{route}}">{{displayName}}</a></h2>
-      {{#if (eq slug "plugins")}}<p class="lead">{{description}}</p>{{/if}}
-      {{> shelf entries=entries kind=slug}}
+{{#if (home)}}
+  {{#each (sections)}}
+    <section aria-labelledby="{{sectionId this}}">
+      <h2 id="{{sectionId this}}"><a href="{{route}}">{{displayName this}}</a></h2>
+      {{#if (eq (sectionId this) "plugins")}}<p class="lead">{{description}}</p>{{/if}}
+      {{> shelf folder=this}}
     </section>
   {{/each}}
+{{else}}
+  {{> shelf folder=collection}}
 {{/if}}

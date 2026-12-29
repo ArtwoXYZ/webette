@@ -1,0 +1,1 @@
+Décompressez l’extension dans le dossier `_plugins` du site. Son fichier README indique les lignes à ajouter dans `webette.config.ts`. Vérifiez le code avant d’activer une extension. Elle s’exécute sur votre ordinateur.

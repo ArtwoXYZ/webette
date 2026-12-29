@@ -108,7 +108,10 @@ export async function checkPages(output: string, host = "local.test") {
       assert(pages.get(file)!.has(decodeURIComponent(target.hash.slice(1))), `Missing anchor: ${message}`);
     }
   }
-  return { pages: pages.size, links: links.length, external };
+  // webette puts a directory guard at assets/index.html and in each media folder.
+  const routes = [...pages.keys()].filter(file => !file.startsWith("assets/") && /(^|\/)index\.html$/.test(file))
+    .map(file => "/" + file.slice(0, -"index.html".length));
+  return { pages: pages.size, links: links.length, external, routes };
 }
 
 /** Replay the three examples on webette.org using the downloaded starter. */
@@ -183,12 +186,15 @@ async function downloads(temp: string) {
 }
 
 /** Each translation is a real page, even when scripts or motion are disabled. */
-async function checkLanguages(output: string, host: string) {
+async function checkLanguages(output: string, host: string, paths: string[]) {
   const origin = "https://" + host;
   const routes = new Set<string>();
-  for (const [en, fr] of [
-    ["/", "/fr/"], ["/features/", "/fr/fonctionnalites/"], ["/how-webette-is-made/", "/fr/fabrication/"],
-  ] as const) {
+  const translated: Record<string, string> = host === "webette.org" ? {
+    "/features/": "/fr/fonctionnalites/",
+    "/how-webette-is-made/": "/fr/fabrication/",
+  } : {};
+  for (const en of paths.filter(path => !path.startsWith("/fr/"))) {
+    const fr = translated[en] ?? "/fr" + en;
     for (const [lang, route, other] of [["en", en, fr], ["fr", fr, en]] as const) {
       const file = join(output, route, "index.html");
       const html = await Bun.file(file).text();
@@ -199,7 +205,7 @@ async function checkLanguages(output: string, host: string) {
       assert.equal(html.match(/<meta name="description"/g)?.length, 1, file);
       assert.equal(html.match(/class="language"[^>]+href="([^"]+)"/)?.[1], other, file);
       routes.add(origin + route);
-      if (en === "/") {
+      if (host === "webette.org" && en === "/") {
         assert.match(html, /class="stage" data-scene="done"/);
         assert.match(html, /class="stage-pause"[^>]+hidden/);
         assert.match(html, /<script src="\/assets\/js\/stage.js" defer>/);
@@ -224,9 +230,45 @@ async function checkLanguages(output: string, host: string) {
       }
     }
   }
+  assert.deepEqual(paths.map(path => origin + path).sort(), [...routes].sort(), "Unpaired translation");
   const sitemap = await Bun.file(join(output, "sitemap.xml")).text();
   const listed = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url!);
   assert.deepEqual(listed.sort(), [...routes].sort(), "The sitemap must include each translation once");
+}
+
+/** The same cartridge should arrive from the catalogue, shelf or detail page. */
+async function checkHub(output: string) {
+  const page = (route: string) => Bun.file(join(output, route, "index.html")).text();
+  const links = (html: string) =>
+    [...html.matchAll(/href="\/assets\/downloads\/([^"]+\.zip)" download/g)].map(match => match[1]!).sort();
+  const files: string[] = [];
+  for (const [kind, ids] of [["starter", starters], ["plugin", plugins]] as const) {
+    const names = ids.map(id => `${kind}-${id}.zip`).sort();
+    files.push(...names);
+    for (const locale of ["/", "/fr/"]) {
+      const section = locale + kind + "s/";
+      assert.deepEqual(links(await page(section)), names, section);
+      for (const id of ids) {
+        const path = section + id + "/";
+        const html = await page(path);
+        assert.deepEqual(links(html), [`${kind}-${id}.zip`], path);
+        if (kind === "starter") {
+          assert(html.includes(`href="/assets/previews/${id}.png"`), path);
+          assert.match(html, /<img [^>]+alt="[^"\s][^"]+"/, path);
+        } else {
+          assert.match(html, /<pre>\s*\S/, path);
+        }
+      }
+    }
+  }
+  for (const locale of ["/", "/fr/"]) {
+    assert.deepEqual(links(await page(locale)), files.sort(), "Missing or duplicate download in " + locale);
+  }
+  for (const file of files) {
+    const built = await Bun.file(join(output, "assets/downloads", file)).bytes();
+    const zip = await Bun.file(join(assets, "downloads", file)).bytes();
+    assert(Buffer.from(built).equals(zip), `Broken ZIP on the hub: ${file}`);
+  }
 }
 
 export async function checkWebsite(temp: string, folder: string, host: string) {
@@ -235,20 +277,10 @@ export async function checkWebsite(temp: string, folder: string, host: string) {
   await copySite(resolve(import.meta.dir, "../websites", folder), root);
   // Use the same public copy as the desktop console.
   const output = await buildClean(root, { destination: join(temp, host + "-public") });
-  const { pages, links } = await checkPages(output, host);
+  const { pages, links, routes } = await checkPages(output, host);
   console.log(`${host}: ${pages} pages, ${links} references`);
-  if (host === "webette.org") await checkLanguages(output, host);
-  if (host === "hub.webette.org") {
-    const home = await Bun.file(join(output, "index.html")).text();
-    const downloads = [...home.matchAll(/href="\/assets\/downloads\/([^"]+\.zip)"/g)].map(match => match[1]!);
-    const expected = [...starters.map(id => "starter-" + id + ".zip"), ...plugins.map(id => "plugin-" + id + ".zip")];
-    assert.deepEqual(downloads.sort(), expected.sort(), "Missing or duplicate download on the hub");
-    for (const file of expected) {
-      const built = await Bun.file(join(output, "assets/downloads", file)).bytes();
-      const zip = await Bun.file(join(assets, "downloads", file)).bytes();
-      assert(Buffer.from(built).equals(zip), `Broken ZIP on the hub: ${file}`);
-    }
-  }
+  if (host === "webette.org" || host === "hub.webette.org") await checkLanguages(output, host, routes);
+  if (host === "hub.webette.org") await checkHub(output);
   const files = await folderContents(output);
   for (const [file, bytes] of Object.entries(files)) {
     assert(publicPath(file) && !file.endsWith(".log"), "Private build file in " + host + "/" + file);
