@@ -15,7 +15,7 @@ import {
   getResizedFrame,
   type ResizeEdge,
   type WindowFrame,
-} from "./window-resize";
+} from "../shared/window-frame";
 import {
   configureAudio,
   endMusic,

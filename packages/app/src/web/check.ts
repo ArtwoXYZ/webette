@@ -39,9 +39,9 @@ export async function checkConsole(frameless: boolean) {
       const handles = document.querySelectorAll<HTMLElement>(".window-resize-handle");
       if (handles.length !== 8) throw new Error("Missing window edges");
       for (const [width, height] of [[540, 388], [368, 568], [682, 678], [initial.width, initial.height]] as const) {
-        const previous = window.innerWidth;
         await host.setWindowFrame({ ...initial, width, height });
-        await waitFor("window resize", () => window.innerWidth !== previous);
+        await waitFor(`window resize to ${width} × ${height}`, () =>
+          Math.abs(innerWidth - width) <= 1 && Math.abs(innerHeight - height) <= 1);
         for (const control of [element("#power")!, ...handles]) {
           const box = control.getBoundingClientRect();
           const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
@@ -83,6 +83,11 @@ export async function checkConsole(frameless: boolean) {
     await action("settings.music");
     await action("music.lofi");
     const level = await waitFor("music volume", () => document.querySelector<HTMLInputElement>(".music-volume input"));
+    level.focus();
+    const savedChoice = element('.menu-list button[aria-current="true"]');
+    if (savedChoice?.textContent !== t("music.lofi")) {
+      throw new Error("The current music choice was lost when the volume took focus");
+    }
     level.value = "42";
     level.dispatchEvent(new Event("input"));
     level.dispatchEvent(new Event("change"));

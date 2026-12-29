@@ -13,7 +13,7 @@ import type { CopyResult } from "../shared/site-copy";
 import type { Cartridge, StarterResult } from "../shared/cartridge";
 import type { AudioSettings } from "../shared/audio-settings";
 import type { Locale } from "./i18n";
-import type { WindowFrame } from "./window-resize";
+import type { WindowFrame } from "../shared/window-frame";
 
 export type HostRequests = {
   apiFetch: {

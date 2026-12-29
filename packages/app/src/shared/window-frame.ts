@@ -1,3 +1,4 @@
+/** Desktop placement and the console's drag handles use logical screen coordinates. */
 export interface WindowFrame {
   x: number;
   y: number;
@@ -16,6 +17,37 @@ const PORTRAIT_LAYOUT_RATIO = 85 / 80;
 
 const clamp = (value: number, min: number, max: number): number =>
   Math.min(max, Math.max(min, value));
+
+// Some window managers only provide the full display bounds. An unavailable
+// display can also come back from Electrobun as an empty object or zeroes.
+export function getWorkArea(display: { workArea?: WindowFrame; bounds?: WindowFrame }) {
+  return [display.workArea, display.bounds].find(area =>
+    area && [area.x, area.y, area.width, area.height].every(Number.isFinite) &&
+    area.width >= 1 && area.height >= 1
+  );
+}
+
+export function getInitialWindowFrame(area: WindowFrame, frameless: boolean): WindowFrame {
+  // Keep the edges within reach. Linux also needs room for the title bar.
+  const maxWidth = clamp(area.width - 32, WINDOW_MIN_WIDTH, WINDOW_MAX_WIDTH);
+  const maxHeight = clamp(area.height - (frameless ? 32 : 64), WINDOW_MIN_HEIGHT, WINDOW_MAX_HEIGHT);
+  const height = Math.floor(Math.min(maxHeight, area.height));
+  const width = Math.floor(Math.min(maxWidth, area.width, height * LANDSCAPE_MAX_RATIO));
+  return {
+    x: Math.floor(area.x + (area.width - width) / 2),
+    y: Math.floor(area.y + (area.height - height) / 2),
+    width,
+    height,
+  };
+}
+
+export function fitsWorkArea(frame: WindowFrame, area: WindowFrame): boolean {
+  // Allow one logical pixel for the round trip through a scaled display.
+  return frame.width > 0 && frame.height > 0 &&
+    frame.x >= area.x - 1 && frame.y >= area.y - 1 &&
+    frame.x + frame.width <= area.x + area.width + 1 &&
+    frame.y + frame.height <= area.y + area.height + 1;
+}
 
 function frameWithSize(
   start: WindowFrame,

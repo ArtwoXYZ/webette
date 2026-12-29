@@ -185,6 +185,7 @@ try {
   }
   const result = JSON.parse(resultText) as {
     uiLoaded?: boolean;
+    fitsDisplay?: boolean;
     console?: { ok: boolean; error?: string };
     previewOpened?: boolean;
     folderOpened?: boolean;
@@ -195,6 +196,7 @@ try {
   console.log(JSON.stringify(result, null, 2));
   if (!result.uiLoaded) throw new Error("The window did not load the interface.");
   if (!result.console?.ok) throw new Error(result.console?.error ?? "The console did not respond.");
+  if (!result.fitsDisplay) throw new Error("The console does not fit in the desktop work area.");
   if (!result.previewOpened) throw new Error("Website did not open the preview.");
   if (!result.folderOpened) throw new Error("Folder did not request the active site folder.");
   if (!result.previewStopped) throw new Error("Stop left a running preview.");

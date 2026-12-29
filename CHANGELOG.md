@@ -131,6 +131,11 @@ The format and the release steps are described in
 
 ### Fixed
 
+- On smaller screens the console opens within the available desktop space,
+  keeping the power button and the bottom row clear of the dock or taskbar.
+- The check mark beside your language or music stays visible when you
+  move to a different option or adjust the volume.
+
 - A preview tab now stays on its own site after **Stop**, even if another
   project uses the same port. Visible tabs get the next successful save
   right away. Background tabs catch up when you return to them.
