@@ -124,6 +124,22 @@ choice would otherwise be re-debated; remove one when it stops being true.
   in the app asks for updates yet. Until then people download each version
   from the release page, and `package:app` keeps only the installer.
 
+## Websites
+
+- **Keep an existing web server.** The [Caddy example](../websites/webette.caddy)
+  adds three independent static hosts to one server. It reads a directory
+  of prepared versions, mounted read-only. Pointing `current` at another
+  complete version changes the files that visitors see without changing
+  the web server or restarting the other sites. DNS, certificates and
+  server credentials stay outside the repository.
+
+- **Each project website has its own static archive.** `bun run package:sites`
+  builds the home page, hub and manual in disposable folders. Only the
+  documents and assets for visitors go in the ZIPs. A host should never
+  need to block access to a local model that was uploaded by mistake.
+  Pull requests check these same files without publishing them. A public
+  deployment needs an approved revision on `main` and a server destination.
+
 ## Workflow
 
 - **No AI attribution in the history**: no `Co-Authored-By` trailer or similar

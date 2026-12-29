@@ -1,0 +1,23 @@
+# Import from the Caddyfile after the first versions and DNS are ready.
+# Mount the parent read-only. "current" changes between complete versions.
+(webette_site) {
+	root * /srv/webette/{args[0]}/current/site
+	encode zstd gzip
+	file_server
+	handle_errors 404 {
+		rewrite * /404.html
+		file_server
+	}
+}
+
+webette.org {
+	import webette_site webette.org
+}
+
+hub.webette.org {
+	import webette_site hub.webette.org
+}
+
+doc.webette.org {
+	import webette_site doc.webette.org
+}

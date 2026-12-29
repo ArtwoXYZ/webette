@@ -155,3 +155,76 @@ Each release carries one installer per system:
   ArtwoXYZ/webette`): it publishes a draft release named `test-<run>`, only
   visible to the owner. Delete it once tried
   (`gh release delete test-<run> --repo ArtwoXYZ/webette`).
+
+## 7. Project websites
+
+The site folders in `websites/` can be built and checked on any branch.
+Only use an approved commit on `main` for a public upload. For webette.org,
+record Artwo's review of the home page before publishing it.
+
+From a clean checkout of that revision, run the following commands.
+
+```sh
+bun install --frozen-lockfile
+bun run package:sites
+```
+
+The second command checks the site links, builds and tries the starters,
+compares the ten hub downloads with their sources and writes three ZIPs
+in `dist/sites/`. It makes no network requests to the hosts.
+
+| ZIP | Document root | Check after upload |
+| --- | --- | --- |
+| `webette.org.zip` | `webette.org` | `/`, `/fr/` and the language link on `/features/` |
+| `hub.webette.org.zip` | `hub.webette.org` | Open a starter and download its ZIP |
+| `doc.webette.org.zip` | `doc.webette.org` | Follow a recipe from the home page |
+
+Choose the archive for the host being released. Extract it to a new empty
+directory on the server. Its `index.html` goes at the top level, with
+`assets/` beside it. Keep the previous directory for rollback. Never copy
+the whole checkout, the original ZIP or the working `_public/` folder to
+the new document root.
+
+Serve the directory as a static website. Use `index.html` for directory
+requests and `/404.html` with HTTP status 404 for missing pages. Disable
+directory listing. Each host needs working DNS and a certificate. No Bun
+process runs on the host.
+
+Check the staged directory and switch the document root to it in one step.
+Read the home page and `/sitemap.xml` over HTTPS. Request a missing page
+and `/_model/site.json` and check that neither returns 200. Follow the
+host-specific checks above. If a check fails, point the document root
+back at the previous directory. Record the commit and host for the next
+release.
+
+### Serving with Caddy
+
+[webette.caddy](../websites/webette.caddy) is an optional Caddy 2 fragment.
+It assumes a directory per hostname below `/srv/webette`. Each `current`
+is a relative link to one complete version, and only its `site/` directory
+is public. For example, the server reads `/srv/webette/webette.org/current/site/index.html`.
+
+When using Docker Compose, add the following two mounts to the existing
+Caddy service. Keep its original configuration, certificate storage and
+ports. The left side of each mount is a path on the host. The server
+administrator owns the configuration file, separately from the account
+that uploads sites.
+
+```yaml
+volumes:
+  - /srv/webette/sites:/srv/webette:ro
+  - /etc/webette/webette.caddy:/etc/caddy/webette.caddy:ro
+```
+
+Add `import /etc/caddy/webette.caddy` outside the existing site blocks
+in the main Caddyfile. Only include hostnames with a prepared first
+version and working DNS. Validate the combined configuration with
+`caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile` in the
+same environment. Changing mounts requires recreating the Caddy service.
+Plan that initial change with the operator and test the existing sites
+afterwards. Later uploads only change a link **inside** the parent mount.
+
+See [Caddy's static file server](https://caddyserver.com/docs/caddyfile/directives/file_server),
+[custom errors](https://caddyserver.com/docs/caddyfile/directives/handle_errors),
+[automatic HTTPS](https://caddyserver.com/docs/automatic-https) and
+[Docker bind mounts](https://docs.docker.com/engine/storage/bind-mounts/).
