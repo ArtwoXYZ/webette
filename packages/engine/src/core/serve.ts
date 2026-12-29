@@ -14,7 +14,7 @@ import { getEnv } from "../config/env";
 import { build } from "./build";
 import type { BuildOptions } from "./build";
 import type { Logger } from "../logging/logger";
-import { resolveTemplatesRoots } from "./templates/engine";
+import { resolveTemplatesRoots, templateLocation } from "./templates/engine";
 import { siteEnvironment } from "../config/settings";
 import { createSite } from "../config/site";
 import { resolveTemplatesConfig } from "./templates/config";
@@ -166,7 +166,10 @@ export async function serve(
           buildVersion = String(Math.max(Date.now(), Number(buildVersion) + 1));
           watchLogger.info("serve.rebuildSuccess", { version: buildVersion });
         } catch (error) {
-          watchLogger.error("serve.rebuildError", { error: String(error) });
+          watchLogger.error("serve.rebuildError", {
+            error: error instanceof Error ? error.message : String(error),
+            ...templateLocation(error),
+          });
         }
       } while (pending && !stopped);
     }
@@ -229,6 +232,7 @@ export async function serve(
     scoped.error(inUse ? "serve.portInUse" : "serve.startFailed", {
       port: requestedPort,
       error: message,
+      ...templateLocation(error),
     });
     throw error;
   }

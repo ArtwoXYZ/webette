@@ -9,6 +9,7 @@
 
 import * as path from "node:path";
 import { existsSync, statSync } from "node:fs";
+import { templateLocation } from "./templates/engine";
 import { checkLocalPath } from "../utils/fs";
 
 import { editSettings, SettingsChanged } from "../config/settings";
@@ -315,7 +316,7 @@ export async function startApiServer(
       await build(rootDir, { verbose, ...buildOptions }, logger);
     } catch (error) {
       errors.push(error instanceof Error ? error.message : String(error));
-      logger?.error("build.failed", { error: errors[0] });
+      logger?.error("build.failed", { error: errors[0], ...templateLocation(error) });
     }
 
     const summary: LastBuild = {
