@@ -1,6 +1,8 @@
 # Plan du site et serveur
 
-À chaque génération, webette crée un fichier `sitemap.xml` à la racine du dossier de sortie. Il recense les pages publiques avec leur date de dernière modification. Les pages hors menu et celles exclues de la génération en sont absentes.
+À chaque génération, webette crée un fichier `sitemap.xml` à la racine du dossier de sortie. Il recense les adresses des pages publiques. Les pages hors menu et celles exclues de la génération en sont absentes.
+
+Le champ `lastmod` indique quand la page a changé. Avec **Publier → Préparer une copie…**, une page inchangée garde la date enregistrée lors de la dernière génération. Si vous avez choisi une date avec `updated.webt` et l’extension de gestion des dates, elle a la priorité. Quand la date est inconnue, seule l’adresse figure dans le plan du site.
 
 ## Indiquez l’adresse publique
 

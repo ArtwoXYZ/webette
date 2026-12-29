@@ -135,17 +135,23 @@ test.skipIf(!client || !server || process.getuid?.() === 0)("OpenSSH publishes a
   }
   const first = await review("publish");
   expect(readdirSync(join(base, "releases"))).toEqual(["initial"]);
-  site.write("Posts/One/start.md", "Second version");
   expect((await host.confirm(first)).ok).toBe(true);
   const a = current();
   expect(text()).toContain("First version");
   expect(existsSync(join(base, "current/site/posts/hidden"))).toBe(false);
   expect(existsSync(join(base, "current/site/assets/Café au lait/notes.txt"))).toBe(true);
-  await site.build();
-  expect((await host.confirm(await review("publish"))).ok).toBe(true);
   expect(await host.review({ ...target, root: site.root, action: "publish" })).toEqual({ ok: false, reason: "unchanged" });
+  expect(existsSync(site.output)).toBe(false);
+  site.write("Posts/One/start.md", "Second version");
+  await site.build();
+  const second = await review("publish");
+  // The pending version stays frozen even if the source changes during review.
+  site.write("Posts/One/start.md", "A later edit");
+  expect((await host.confirm(second)).ok).toBe(true);
   const b = current();
   expect(text()).toContain("Second version");
+  site.write("Posts/One/start.md", "Second version");
+  expect(await host.review({ ...target, root: site.root, action: "publish" })).toEqual({ ok: false, reason: "unchanged" });
   expect((await host.confirm(await review("restore"))).ok).toBe(true);
   expect(current()).toBe(a);
   expect(text()).toContain("First version");

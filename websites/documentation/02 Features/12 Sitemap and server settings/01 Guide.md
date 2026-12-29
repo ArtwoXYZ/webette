@@ -1,6 +1,8 @@
 # Sitemap and server settings
 
-A build creates `sitemap.xml` at the top of the output folder. It lists the public pages and their last change dates. The sitemap leaves out unlisted items and pages excluded from the build.
+A build creates `sitemap.xml` at the top of the output folder. It lists the addresses of public pages. Unlisted pages and pages left out of the build stay out of the sitemap.
+
+The `lastmod` field tells search engines when a page last changed. When you choose **Host → Prepare a copy…**, unchanged pages keep the dates recorded in the last build. A date you set with `updated.webt` and the entry dates plugin takes priority. If the date is unknown, the sitemap just lists the address.
 
 ## Use your own address
 

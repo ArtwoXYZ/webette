@@ -70,8 +70,14 @@ sites/example.org/
 
 **Check changes** reads the active manifest. This file contains version
 identifiers, relative paths and SHA-256 file hashes. It is an inventory
-of the uploaded copy, so never edit a version in place. A fresh render
-can change generated dates even when the visible text looks the same.
+of the uploaded copy, so never edit a version in place.
+
+The public sitemap keeps the last change recorded by a local build
+for unchanged pages and respects an author's `updated.webt` date.
+Preparing a copy does not save a new model. If the only time known
+for a page is the time of this export, webette leaves out the optional
+[`lastmod` field](https://www.sitemaps.org/protocol.html). Templates and
+plugins that print the current time can still produce different files.
 
 **Publish** reserves the site with a `publish-lock` directory, checks
 the active manifest again, uploads a complete new folder and verifies

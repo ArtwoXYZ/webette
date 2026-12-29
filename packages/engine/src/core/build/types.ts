@@ -81,6 +81,7 @@ type ResolvedTemplatesConfig = ReturnType<typeof resolveTemplatesConfig>
 
 export interface BuildConfig {
   preview?: PreviewPass
+  unsavedDates?: Set<string>
   rootDir: string
   options: BuildOptions
   scoped: Logger

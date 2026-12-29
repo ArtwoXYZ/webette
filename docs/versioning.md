@@ -172,6 +172,9 @@ bun run package:sites
 The second command checks the site links, builds and tries the starters,
 compares all hub downloads with their sources and writes three ZIPs
 in `dist/sites/`. It makes no network requests to the hosts.
+The project sites start without a local model. Their sitemaps omit
+the packaging time so a second run from the same sources can reproduce
+the archives. You can compare the ZIP checksums before staging them.
 
 | ZIP | Document root | Check after upload |
 | --- | --- | --- |
