@@ -43,9 +43,9 @@ export function testSite(files: Record<string, string | Uint8Array> = {}) {
   };
 }
 
-export async function cli(args: string[], cwd: string) {
+export async function cli(args: string[], cwd: string, env: Record<string, string> = {}) {
   const child = Bun.spawn([process.execPath, join(import.meta.dir, "../cli.ts"), ...args], {
-    cwd, stdout: "pipe", stderr: "pipe", timeout: 5000,
+    cwd, env: { ...process.env, ...env }, stdout: "pipe", stderr: "pipe", timeout: 5000,
   });
   const [code, stdout, stderr] = await Promise.all([
     child.exited, new Response(child.stdout).text(), new Response(child.stderr).text(),

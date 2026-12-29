@@ -47,22 +47,37 @@ const MASCOT = `
             ▀▀▀▀  ▀▀▀▀      ▀▀▀▀  ▀▀▀▀  ▀▀▀▀  ▀▀▀▀
             ▀▀    ▀▀        ▀▀    ▀▀      ▀▀    ▀▀`;
 
+function readOptions(args: string[], locale: Locale) {
+  try {
+    return parseOptions({
+      args,
+      allowPositionals: true,
+      options: {
+        verbose: { type: "boolean", short: "v" },
+        help: { type: "boolean", short: "h" },
+        version: { type: "boolean" },
+        port: { type: "string" },
+        share: { type: "boolean" },
+        "export-model-only": { type: "boolean" },
+        "skip-content": { type: "boolean" },
+        "include-drafts": { type: "boolean" },
+        "no-include-drafts": { type: "boolean" },
+      },
+    });
+  } catch (error) {
+    // parseArgs provides an error code but no separate field for the flag.
+    if (!(error instanceof Error) || !("code" in error)) throw error;
+    const option = /['"](--?[\w-]+)/.exec(error.message)?.[1];
+    if (!option) throw error;
+    if (error.code === "ERR_PARSE_ARGS_INVALID_OPTION_VALUE" && option === "--port") {
+      throw new Error(t(locale, "cli.missingPort"));
+    }
+    throw new Error(t(locale, "cli.badFlag", { option }));
+  }
+}
+
 function parseArgs(args: string[], locale: Locale) {
-  const { values, positionals } = parseOptions({
-    args,
-    allowPositionals: true,
-    options: {
-      verbose: { type: "boolean", short: "v" },
-      help: { type: "boolean", short: "h" },
-      version: { type: "boolean" },
-      port: { type: "string" },
-      share: { type: "boolean" },
-      "export-model-only": { type: "boolean" },
-      "skip-content": { type: "boolean" },
-      "include-drafts": { type: "boolean" },
-      "no-include-drafts": { type: "boolean" },
-    },
-  });
+  const { values, positionals } = readOptions(args, locale);
   const [command, sitePath] = positionals;
   if (values.version) return { command: "version" } as const;
   if (values.help || !command || command === "help") return { command: "help" } as const;

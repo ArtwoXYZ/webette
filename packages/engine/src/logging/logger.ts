@@ -6,7 +6,7 @@ import { checkLocalPath } from "../utils/fs";
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { getEnv, resolveLocale, type WebetteEnv } from "../config/env";
-import { t, normalizeLocale, type Locale } from "./i18n";
+import { t, type Locale } from "./i18n";
 
 export type LogLevel = "debug" | "info" | "warn" | "error";
 
@@ -16,11 +16,6 @@ export interface PersistedLogRecord {
   scope: string;
   messageKey: string;
   params?: Record<string, unknown>;
-}
-
-export interface LogRecord extends PersistedLogRecord {
-  renderedMessage: string;
-  locale: Locale;
 }
 
 const levelOrder: LogLevel[] = ["debug", "info", "warn", "error"];
@@ -94,7 +89,6 @@ export class Logger {
     if (!shouldLog(level, this.minLevel)) return;
 
     const timestamp = new Date().toISOString();
-    const renderedMessage = t(this.locale, messageKey, params ?? {});
 
     const persisted: PersistedLogRecord = {
       timestamp,
@@ -104,15 +98,16 @@ export class Logger {
       params,
     };
 
-    // Full log record with locale-specific rendered message.
-    // Currently only used for console output, but kept as a structured object
-    // so it can be forwarded elsewhere later (web UI, remote logging, etc.).
-    const record: LogRecord = {
-      ...persisted,
-      renderedMessage,
-      locale: this.locale,
-    };
+    if (this.logFilePath) {
+      fs.appendFileSync(this.logFilePath, JSON.stringify(persisted) + "\n", "utf8");
+    }
 
+    // On each save, one confirmation is enough. Keep every step in the
+    // journal and in --verbose output, and always show warnings and errors.
+    if (this.compact && level === "info" && this.scope.startsWith("webette.cli.serve.") &&
+        (messageKey.startsWith("build.") || messageKey.startsWith("scan."))) return;
+
+    const renderedMessage = t(this.locale, messageKey, params);
     let formatted: string;
     if (this.compact) {
       // Compact mode: short symbol prefix, no timestamp or scope.
@@ -137,12 +132,6 @@ export class Logger {
       case "error":
         console.error(formatted);
         break;
-    }
-
-    // 2) Persistence in .webette/logs.jsonl (neutral format, always full timestamps)
-    if (this.logFilePath) {
-      const line = JSON.stringify(persisted) + "\n";
-      fs.appendFileSync(this.logFilePath, line, "utf8");
     }
   }
 

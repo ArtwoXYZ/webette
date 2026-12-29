@@ -73,7 +73,7 @@ type WebetteEnvOverrides = Partial<{
 const defaultEnv: WebetteEnv = {
   logging: {
     level: "info",
-    locale: "en",
+    locale: normalizeLocale(process.env.LC_ALL || process.env.LC_MESSAGES || process.env.LANG),
     dirName: ".webette",
   },
   serve: {
@@ -316,7 +316,5 @@ export async function getEnv(toolRoot?: string): Promise<{ env: WebetteEnv; warn
 }
 
 export function resolveLocale(config: WebetteEnv): Locale {
-  return normalizeLocale(
-    process.env.WEBETTE_LANG ?? config.logging.locale ?? process.env.LANG
-  );
+  return normalizeLocale(process.env.WEBETTE_LANG || config.logging.locale);
 }
