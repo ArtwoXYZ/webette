@@ -84,13 +84,6 @@ export async function renderSite(options: {
       ? templatesCustom.entry
       : undefined;
 
-  const entryCollectionById = new Map<string, Collection>();
-  for (const collection of site.collections ?? []) {
-    for (const entry of collection.entries) {
-      entryCollectionById.set(entry.id, collection);
-    }
-  }
-
   const templatesRootsForLayouts = await resolveTemplatesRoots({
     rootDir,
     templatesRoot: env.templates.root,
@@ -108,13 +101,11 @@ export async function renderSite(options: {
 
   const pickEntryLayoutName = async (
     entry: Entry,
-    renderCollection: Collection | undefined
+    collection: Collection | undefined
   ): Promise<string> => {
-    if (!entryLayoutOverrides) return layoutPartialName;
-    const sourceCollection = entryCollectionById.get(entry.id) ?? renderCollection;
-    if (!sourceCollection) return layoutPartialName;
+    if (!entryLayoutOverrides || !collection) return layoutPartialName;
 
-    const key = `${sourceCollection.slug || sourceCollection.id}/${entry.slug || entry.id}`;
+    const key = `${collection.slug || collection.id}/${entry.slug || entry.id}`;
     const overridePath = entryLayoutOverrides[key];
     if (!overridePath) return layoutPartialName;
 

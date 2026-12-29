@@ -74,3 +74,23 @@ test("import.meta identifies the source folder, including in an imported helper"
   await site.build();
   expect(site.read("index.html")).toContain(realpathSync(join(site.root, "_settings")));
 });
+
+test("entry layouts stay in their own collection when page names repeat", async () => {
+  using site = testSite({
+    "Welcome/Text.md": "Home page",
+    "Letters/Welcome/Text.md": "A letter",
+    "Photos/Welcome/Text.md": "A photograph",
+    "_templates/layout/letter.hbs": "<h1>Letter layout</h1>",
+    "_templates/layout/photo.hbs": "<h1>Photo layout</h1>",
+  });
+  site.configure({
+    templates: { root: "_templates", custom: { entry: {
+      "letters/welcome": "layout/letter.hbs",
+      "photos/welcome": "layout/photo.hbs",
+    } } },
+  });
+  await site.build();
+  expect(site.read("letters/welcome/index.html")).toContain("Letter layout");
+  expect(site.read("photos/welcome/index.html")).toContain("Photo layout");
+  expect(site.read("welcome/index.html")).toContain("Home page");
+});

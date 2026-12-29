@@ -77,6 +77,9 @@ The format and the release steps are described in
 
 ### Fixed
 
+- Two pages with the same folder name in different collections now
+  use their own layouts. A page at the site root keeps its default layout.
+
 - Headings and footnotes now have distinct links across the files of
   one page. Markdown plugins run once per block and external links
   respect your settings after webette resolves internal links.
