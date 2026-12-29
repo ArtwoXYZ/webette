@@ -168,8 +168,6 @@ export async function writeModelExport(options: {
         );
       }
     }
-
-    logger.info("build.exportModel.success", { path: exportDir });
   } catch (err: any) {
     logger.error("build.exportModel.error", { path: exportDir, error: String(err) });
     throw err;

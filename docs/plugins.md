@@ -4,15 +4,32 @@ How to write and register a Webette plugin with the current API.
 
 ## Quick start
 
-1) Create an ESM file under the site root, e.g. `_plugins/my-plugin.js`.
-2) Export an object with any hooks you need.
-3) Reference it in `webette.config.ts`:
+A plugin is a folder with an ESM file and a `README.md`. Place it in
+`_plugins` at the site root. The readme describes the extension and must
+include these four lines, with the appropriate values for your work.
+
+```md
+**Name**: My plugin
+**Version**: 1.0.0
+**Author**: Example
+**License**: Apache-2.0
+```
+
+Name the file after the folder, for example `_plugins/stamp/stamp.js`.
+Export an object with the hooks below. To enable the plugins in that folder,
+use the following in `webette.config.ts`.
+
 ```ts
 export default {
-  // ...
-  plugins: ["_plugins/my-plugin.js"],
+  plugins: { dir: "_plugins" },
+  pluginConfig: { stamp: { text: "Made by hand" } },
 };
 ```
+
+To select individual plugins, use `plugins: ["_plugins/stamp/stamp.js"]`.
+Review plugins before enabling them. Each runs with the same permissions
+as the person running webette. A failed import or hook stops the build and
+keeps the previous output available.
 
 ## Hooks you can implement
 
@@ -33,7 +50,12 @@ Always available:
 - `env` — loaded `webette.tool.ts` config.
 - `logger` — child logger for your plugin.
 - `readContent` — whether the build is allowed to read block contents.
-- `exportDir` — `_public/_model` (resolved).
+- `exportDir` — temporary location of this build’s model.
+- `preview` — true for a live preview, including its initial build.
+- `modelOnly` — true for a model export. Skip writing pages and media.
+- `writeOutput(relativePath, textOrBytes)` — add a file to this build, for
+  example `await ctx.writeOutput("feed.xml", xml)`. The path must be under
+  the output directory. A file that already exists cannot be overwritten.
 - `pluginId` — the id of this plugin (filename-based if not provided).
 - `addExpectedOutput(relativePath)` — whitelist one file (relative to output dir) so prune keeps it.
 - `addExpectedDir(relativeDir)` — whitelist a whole directory/prefix under the output; all files inside are kept by prune.
@@ -49,7 +71,9 @@ Extra in some hooks:
 When `overwrite=replace-files`, Webette deletes any file not expected. If your plugin writes assets or pages:
 - Use `addExpectedOutput("assets/images/plugins/foo/thumb.webp")` for single files.
 - Use `addExpectedDir("assets/images/plugins/foo")` if you generate many files under one folder.
-Paths are always relative to the output folder (e.g. `_public` by default).
+Paths are relative to the output folder. Do not write to a hard-coded
+`_public` path. Each render takes place in a temporary directory.
+A file produced with `writeOutput` or `renderPage` is registered automatically.
 
 ## Template extensions
 
@@ -58,7 +82,8 @@ Paths are always relative to the output folder (e.g. `_public` by default).
 - partials: `handlebars.registerPartial("name", templateString)`
 - layouts: write a file and register it as a partial; reference by name from templates.
 
-Site templates override tool templates. In serve mode, the site templates are watched if present; otherwise the tool templates are watched.
+Each render gets its own Handlebars instance. Helpers, partials and layouts
+last for that build. A change to a local import is picked up on the next build.
 
 ## Simple example
 

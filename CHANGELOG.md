@@ -8,6 +8,14 @@ The format and the release steps are described in
 
 ### Added
 
+- Change site details, layouts, build, preview, Markdown and image settings
+  from the console. Use the original values again or undo the last change
+  without editing your TypeScript.
+
+- The console points to Folder, Test and Website in turn. Bebette reacts
+  when a site first builds, a page changes or a build fails. Open Settings
+  for the live activity log, language and information about webette.
+
 - **Desktop app downloads**: each release now comes with the desktop app for
   Linux, macOS and Windows, so webette can be used without installing Bun.
   The builds are not signed yet: macOS and Windows ask for a confirmation the
@@ -18,6 +26,22 @@ The format and the release steps are described in
   site from the first launch, in a copy of its own that you can change freely.
 
 ### Improved
+
+- A site no longer inherits another site's helpers or layouts. Changing
+  an imported plugin file takes effect on the next build. If a plugin
+  fails, webette keeps the last working site.
+
+- The desktop app uses Electrobun 2 and Bebette’s pixel icon. Installed
+  copies keep their tutorial edits, language and recent folders.
+
+- A broken template leaves the last successful site in place. Dates survive
+  full rebuilds. A model or structure export leaves your pages and assets alone.
+
+- **Choose a preview port** with `webette serve --port 8080`. Use `--port 0`
+  to pick a free port. Check options with `--help` or the version with `--version`.
+- **Local files stay out of previews**. The preview skips the model export,
+  dotfiles, symbolic links and the sample server configuration.
+- Updated the dependencies used to read media, render pages and build the app.
 
 - **Previews stay on your computer**: `webette serve` and the app's Test button
   now only answer your own machine. Add `--share` to `webette serve` to let
@@ -30,6 +54,12 @@ The format and the release steps are described in
   no longer be set outside the site folder.
 
 ### Fixed
+
+- A broken settings file now stops the build before cleanup. Editing a file
+  imported by the settings also updates the preview.
+- Missing folders and incorrect command options are reported before webette
+  creates any files. Previews open filenames with spaces or accents and
+  recover after a failed save.
 
 - **Stable page dates**: root entries and index folders no longer get a new
   date on every build. `sitemap.xml` and the dates shown on pages now only

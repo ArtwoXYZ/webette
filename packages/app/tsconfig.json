@@ -1,8 +1,10 @@
 {
-  "extends": "../../tsconfig.json",
+  "extends": ["./.hutch/devkit/tsconfig.json", "../../tsconfig.json"],
   "compilerOptions": {
+    // The projected SDK sets baseUrl, removed in TypeScript 7. Its paths are relative.
+    "baseUrl": null,
     "lib": ["ESNext", "DOM"],
     "types": ["bun"]
   },
-  "include": ["src/**/*", "scripts/**/*", "electrobun.config.ts"]
+  "include": ["src/**/*", "scripts/**/*", "electrobun.config.ts", "hutch.config.ts"]
 }

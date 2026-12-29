@@ -17,4 +17,6 @@ export type { ApiServerOptions, ApiHandle, ApiErrorCode } from "./core/api";
 export { createProjectLogger, Logger } from "./logging/logger";
 export type { LogLevel } from "./logging/logger";
 
+export type { SettingsEdit, SettingsSnapshot } from "./config/settings";
+
 export { loadVersion } from "./version";

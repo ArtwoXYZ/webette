@@ -2,7 +2,7 @@
  * Built-in Handlebars helpers available in templates.
  */
 
-import Handlebars from 'handlebars'
+import type Handlebars from 'handlebars'
 import type { Collection, Entry } from '../model'
 import {
   findEntriesByTags,
@@ -24,11 +24,9 @@ import { isHbsOptions, resolveRoot } from './types'
 import { registerMenuHelper } from './menu'
 import { normalizeRouteSlashes } from '../../utils/path'
 
-let helpersRegistered = false
-
-function registerMatchHelper() {
-  if (Handlebars.helpers.match) return
-  Handlebars.registerHelper(
+function registerMatchHelper(hb: typeof Handlebars) {
+  if (hb.helpers.match) return
+  hb.registerHelper(
     'match',
     (value: unknown, pattern: unknown, flags?: unknown, options?: unknown) => {
       const isOptionsObject = isHbsOptions(flags)
@@ -51,18 +49,12 @@ function registerMatchHelper() {
   )
 }
 
-export function registerDefaultHelpers(options?: { defaultLayoutName?: string }) {
-  if (helpersRegistered) {
-    registerMatchHelper()
-    return
-  }
-  helpersRegistered = true
-
+export function registerDefaultHelpers(hb: typeof Handlebars, options?: { defaultLayoutName?: string }) {
   const fallbackLayout = options?.defaultLayoutName?.trim() || 'layout'
 
   const safeString = (value: unknown) => (value == null ? '' : String(value))
 
-  Handlebars.registerHelper('displayName', function (this: unknown, value: unknown, options: Handlebars.HelperOptions) {
+  hb.registerHelper('displayName', function (this: unknown, value: unknown, options: Handlebars.HelperOptions) {
     const isOptionsOnly = isHbsOptions(value) && options === undefined
     const target = isOptionsOnly ? (this as unknown) : value
 
@@ -127,7 +119,7 @@ export function registerDefaultHelpers(options?: { defaultLayoutName?: string })
     return `${value.slice(0, length)}.`
   }
 
-  Handlebars.registerHelper('imageSrc', function (block: unknown, options: Handlebars.HelperOptions) {
+  hb.registerHelper('imageSrc', function (block: unknown, options: Handlebars.HelperOptions) {
     if (!isImageBlock(block)) return ''
     const variant = normalizeVariantName(options?.hash?.variant)
     const defaultVariant = resolveDefaultVariantFromContext(options)
@@ -135,7 +127,7 @@ export function registerDefaultHelpers(options?: { defaultLayoutName?: string })
     return picked.src ?? ''
   })
 
-  Handlebars.registerHelper('image', function (block: unknown, options: Handlebars.HelperOptions) {
+  hb.registerHelper('image', function (block: unknown, options: Handlebars.HelperOptions) {
     if (!isImageBlock(block)) return ''
     const hash = options?.hash ?? {}
 
@@ -166,10 +158,10 @@ export function registerDefaultHelpers(options?: { defaultLayoutName?: string })
       site,
     })
 
-    return new Handlebars.SafeString(html)
+    return new hb.SafeString(html)
   })
 
-  Handlebars.registerHelper('asset', function (value: unknown, options) {
+  hb.registerHelper('asset', function (value: unknown, options) {
     const raw = value == null ? '' : String(value)
     const base = resolveAssetsBaseFromContext(options)
     if (!base) return raw
@@ -177,7 +169,7 @@ export function registerDefaultHelpers(options?: { defaultLayoutName?: string })
     return clean ? `${base}/${clean}` : base
   })
 
-  Handlebars.registerHelper(
+  hb.registerHelper(
     'renderSocialHead',
     function (this: unknown, context: unknown, options: Handlebars.HelperOptions) {
       const isOptionsOnly = isHbsOptions(context) && options === undefined
@@ -190,48 +182,48 @@ export function registerDefaultHelpers(options?: { defaultLayoutName?: string })
           : {}
       const page = target && typeof target === 'object' ? (target as Record<string, unknown>) : {}
       const html = buildSocialHead({ root, page })
-      return html ? new Handlebars.SafeString(html) : ''
+      return html ? new hb.SafeString(html) : ''
     },
   )
 
-  Handlebars.registerHelper('eq', (a: unknown, b: unknown) => a === b)
-  Handlebars.registerHelper('neq', (a: unknown, b: unknown) => a !== b)
-  Handlebars.registerHelper('in', (value: unknown, list: unknown) =>
+  hb.registerHelper('eq', (a: unknown, b: unknown) => a === b)
+  hb.registerHelper('neq', (a: unknown, b: unknown) => a !== b)
+  hb.registerHelper('in', (value: unknown, list: unknown) =>
     Array.isArray(list) ? list.includes(value as never) : false,
   )
-  Handlebars.registerHelper(
+  hb.registerHelper(
     'safe',
-    (html: unknown) => new Handlebars.SafeString(html == null ? '' : String(html)),
+    (html: unknown) => new hb.SafeString(html == null ? '' : String(html)),
   )
-  Handlebars.registerHelper('first', (arr: unknown) => (Array.isArray(arr) ? arr[0] : undefined))
-  Handlebars.registerHelper('firstBlockOfType', (blocks: unknown, type: string) =>
+  hb.registerHelper('first', (arr: unknown) => (Array.isArray(arr) ? arr[0] : undefined))
+  hb.registerHelper('firstBlockOfType', (blocks: unknown, type: string) =>
     Array.isArray(blocks) ? blocks.find((b: any) => b?.type === type) : undefined,
   )
-  Handlebars.registerHelper('upper', (value: unknown) => safeString(value).toUpperCase())
-  Handlebars.registerHelper('lower', (value: unknown) => safeString(value).toLowerCase())
-  Handlebars.registerHelper('capitalize', (value: unknown) => {
+  hb.registerHelper('upper', (value: unknown) => safeString(value).toUpperCase())
+  hb.registerHelper('lower', (value: unknown) => safeString(value).toLowerCase())
+  hb.registerHelper('capitalize', (value: unknown) => {
     const s = safeString(value)
     return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''
   })
-  Handlebars.registerHelper('titleCase', (value: unknown) =>
+  hb.registerHelper('titleCase', (value: unknown) =>
     safeString(value).replace(
       /\w\S*/g,
       (word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase(),
     ),
   )
-  Handlebars.registerHelper('truncate', (value: unknown, len: unknown) => {
+  hb.registerHelper('truncate', (value: unknown, len: unknown) => {
     const s = safeString(value)
     const length = typeof len === 'number' ? len : parseInt(String(len), 10)
     return Number.isFinite(length) ? truncate(s, length) : s
   })
-  Handlebars.registerHelper('nl2br', (value: unknown) => {
+  hb.registerHelper('nl2br', (value: unknown) => {
     const s = safeString(value)
     if (!s) return ''
     const html = s.replace(/\r?\n/g, '<br>')
-    return new Handlebars.SafeString(html)
+    return new hb.SafeString(html)
   })
-  registerMatchHelper()
-  Handlebars.registerHelper('formatDate', function (value: unknown, options) {
+  registerMatchHelper(hb)
+  hb.registerHelper('formatDate', function (value: unknown, options) {
     const date = toDate(value)
     if (!date) return ''
     const hash = options?.hash ?? {}
@@ -249,7 +241,7 @@ export function registerDefaultHelpers(options?: { defaultLayoutName?: string })
       return date.toISOString()
     }
   })
-  Handlebars.registerHelper('fromNow', function (value: unknown, options) {
+  hb.registerHelper('fromNow', function (value: unknown, options) {
     const date = toDate(value)
     if (!date) return ''
 
@@ -281,31 +273,31 @@ export function registerDefaultHelpers(options?: { defaultLayoutName?: string })
 
     return rtf.format(diffSeconds, 'second')
   })
-  Handlebars.registerHelper('add', (a: unknown, b: unknown) => {
+  hb.registerHelper('add', (a: unknown, b: unknown) => {
     const na = toNumber(a)
     const nb = toNumber(b)
     if (na == null || nb == null) return ''
     return na + nb
   })
-  Handlebars.registerHelper('subtract', (a: unknown, b: unknown) => {
+  hb.registerHelper('subtract', (a: unknown, b: unknown) => {
     const na = toNumber(a)
     const nb = toNumber(b)
     if (na == null || nb == null) return ''
     return na - nb
   })
-  Handlebars.registerHelper('multiply', (a: unknown, b: unknown) => {
+  hb.registerHelper('multiply', (a: unknown, b: unknown) => {
     const na = toNumber(a)
     const nb = toNumber(b)
     if (na == null || nb == null) return ''
     return na * nb
   })
-  Handlebars.registerHelper('divide', (a: unknown, b: unknown) => {
+  hb.registerHelper('divide', (a: unknown, b: unknown) => {
     const na = toNumber(a)
     const nb = toNumber(b)
     if (na == null || nb == null || nb === 0) return ''
     return na / nb
   })
-  Handlebars.registerHelper('percent', (part: unknown, total: unknown, decimals?: unknown) => {
+  hb.registerHelper('percent', (part: unknown, total: unknown, decimals?: unknown) => {
     const p = toNumber(part)
     const t = toNumber(total)
     if (p == null || t == null || t === 0) return ''
@@ -319,7 +311,7 @@ export function registerDefaultHelpers(options?: { defaultLayoutName?: string })
     return d > 0 ? value.toFixed(d) : Math.round(value)
   })
 
-  Handlebars.registerHelper('withCollection', function (slug: string, options: Handlebars.HelperOptions) {
+  hb.registerHelper('withCollection', function (slug: string, options: Handlebars.HelperOptions) {
     const root = resolveRoot(options)
     const collections: Collection[] = root.model?.collections ?? root.collections ?? []
     const match = collections.find(
@@ -328,7 +320,7 @@ export function registerDefaultHelpers(options?: { defaultLayoutName?: string })
     return match ? options.fn(match, { data: options.data }) : ''
   })
 
-  Handlebars.registerHelper('withEntry', function (identifier: string, options: Handlebars.HelperOptions) {
+  hb.registerHelper('withEntry', function (identifier: string, options: Handlebars.HelperOptions) {
     const root = resolveRoot(options)
     const collections: Collection[] = root.model?.collections ?? root.collections ?? []
     const rootEntries: Entry[] = root.model?.rootEntries ?? []
@@ -364,7 +356,7 @@ export function registerDefaultHelpers(options?: { defaultLayoutName?: string })
     return options.fn(foundEntry, { data })
   })
 
-  Handlebars.registerHelper(
+  hb.registerHelper(
     'filterByTag',
     function (this: Record<string, unknown>, entries: unknown, options: Handlebars.HelperOptions) {
       if (!Array.isArray(entries)) return []
@@ -374,7 +366,7 @@ export function registerDefaultHelpers(options?: { defaultLayoutName?: string })
     },
   )
 
-  Handlebars.registerHelper(
+  hb.registerHelper(
     'collectAllEntries',
     function (this: Record<string, unknown>, collections?: unknown) {
       const cols = Array.isArray(collections)
@@ -391,7 +383,7 @@ export function registerDefaultHelpers(options?: { defaultLayoutName?: string })
     },
   )
 
-  Handlebars.registerHelper(
+  hb.registerHelper(
     'getCollectionTags',
     function (collection: unknown) {
       if (!collection || typeof collection !== 'object') return []
@@ -399,7 +391,7 @@ export function registerDefaultHelpers(options?: { defaultLayoutName?: string })
     },
   )
 
-  Handlebars.registerHelper(
+  hb.registerHelper(
     'getSiteTags',
     function (this: Record<string, unknown>) {
       const cols = Array.isArray(this.collections) ? (this.collections as Collection[]) : []
@@ -410,12 +402,12 @@ export function registerDefaultHelpers(options?: { defaultLayoutName?: string })
     },
   )
 
-  Handlebars.registerHelper('slugifyTag', (tag: unknown) => {
+  hb.registerHelper('slugifyTag', (tag: unknown) => {
     if (tag == null) return ''
     return normalizeSlug(String(tag))
   })
 
-  Handlebars.registerHelper('tagRoute', (tag: unknown, collectionOrOptions: unknown, maybeOptions: unknown) => {
+  hb.registerHelper('tagRoute', (tag: unknown, collectionOrOptions: unknown, maybeOptions: unknown) => {
     if (tag == null) return ''
     const slug = normalizeSlug(String(tag))
     if (!slug) return ''
@@ -448,19 +440,19 @@ export function registerDefaultHelpers(options?: { defaultLayoutName?: string })
     return `/tag/${slug}/`
   })
 
-  registerMenuHelper(Handlebars)
+  registerMenuHelper(hb)
 
-  Handlebars.registerHelper('renderLayout', function (name: unknown, options) {
+  hb.registerHelper('renderLayout', function (name: unknown, options) {
     const layoutName = (typeof name === 'string' && name.trim()) || fallbackLayout
-    const partial = Handlebars.partials[layoutName]
+    const partial = hb.partials[layoutName]
     if (!partial) return ''
 
     const context = options.data?.root ?? {}
     const templateFn =
       typeof partial === 'function'
         ? (partial as Handlebars.TemplateDelegate)
-        : Handlebars.compile(partial as string)
+        : hb.compile(partial as string)
 
-    return new Handlebars.SafeString(templateFn(context))
+    return new hb.SafeString(templateFn(context))
   })
 }

@@ -4,7 +4,7 @@
 
 import * as path from "node:path";
 import * as fs from "node:fs/promises";
-import { pathToFileURL } from "node:url";
+import { loadModuleFresh } from "../utils/load-module";
 import type { Plugin, LoadedPlugin } from "./types";
 import type { Logger } from "../logging/logger";
 
@@ -30,16 +30,17 @@ const METADATA_FIELDS: { key: keyof PluginMetadata; pattern: RegExp }[] = [
 
 const REQUIRED_METADATA_FIELDS: (keyof PluginMetadata)[] = ["name", "version", "author", "license"];
 
-async function importPlugin(modulePath: string, logger: Logger): Promise<Plugin | null> {
+async function importPlugin(modulePath: string, logger: Logger): Promise<Plugin> {
   try {
-    const mod = await import(pathToFileURL(modulePath).href);
-    const plugin = (mod?.default ?? mod) as Plugin;
-    if (plugin && typeof plugin === "object") return plugin;
-    logger.warn("build.pluginImportInvalidExport", { path: modulePath });
-    return null;
+    const mod = await loadModuleFresh(modulePath);
+    const plugin = "default" in mod ? mod.default : mod;
+    if (!plugin || typeof plugin !== "object" || Array.isArray(plugin)) {
+      throw new Error("Expected a plugin object");
+    }
+    return plugin as Plugin;
   } catch (err) {
-    logger.warn("build.pluginImportFailed", { path: modulePath, error: String(err) });
-    return null;
+    logger.error("build.pluginImportFailed", { path: modulePath, error: String(err) });
+    throw new Error(`Cannot load plugin ${modulePath}: ${String(err)}`, { cause: err });
   }
 }
 
@@ -80,7 +81,10 @@ async function scanPluginsDirectory(pluginsDir: string, logger: Logger): Promise
       const folderPath = path.join(pluginsDir, entry.name);
       const folderEntries = await fs.readdir(folderPath);
 
-      const jsFile = folderEntries.find(f => f.endsWith('.js') || f.endsWith('.mjs'));
+      const files = folderEntries.filter(f => /\.m?js$/.test(f)).sort();
+      const jsFile = files.find(f => path.parse(f).name === entry.name)
+        ?? files.find(f => path.parse(f).name === "index")
+        ?? files[0];
       if (!jsFile) continue;
 
       const readmeFile = folderEntries.find(f => f.toLowerCase() === 'readme.md');
@@ -161,7 +165,6 @@ export async function loadPlugins(options: {
 
   for (const desc of descriptors) {
     const plugin = await importPlugin(desc.pluginPath, logger);
-    if (!plugin) continue;
 
     const metadata = await parsePluginMetadata(desc.readmePath, logger);
 
@@ -175,6 +178,9 @@ export async function loadPlugins(options: {
     }
 
     const pluginId = plugin.pluginId ?? desc.id;
+    if (loaded.some(item => item.pluginId === pluginId)) {
+      throw new Error(`Two plugins use the name "${pluginId}". Choose a different pluginId.`);
+    }
 
     loaded.push({
       ...plugin,

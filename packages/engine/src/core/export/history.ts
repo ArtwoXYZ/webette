@@ -16,7 +16,7 @@ export interface HistoryRecord {
 export interface PreviousState {
   site?: HistoryRecord;
   collections: Record<string, HistoryRecord>;
-  entries: Record<string, HistoryRecord>;
+  entries: Record<string, HistoryRecord & { isDraft?: boolean }>;
   blocks: Record<string, HistoryRecord>;
 }
 
@@ -135,6 +135,7 @@ async function loadEntryState(filePath: string, historyKey: string, target: Prev
     const entrySlug = entry.slug || entry.id;
     target.entries[entryKey(historyKey, { slug: entrySlug })] = {
       fingerprint: entry.fingerprint,
+      isDraft: entry.isDraft,
       createdAt: entry.createdAt,
       updatedAt: entry.updatedAt,
     };
@@ -444,3 +445,19 @@ export async function applyHistory(
 }
 
 export const initialState: PreviousState = emptyState;
+
+/** Content changes for the console, excluding generated pages and index folders. */
+export function entryChanges(previous: PreviousState, site: Site) {
+  // Switching between Test and Build hides drafts without deleting any pages.
+  const before = new Set(Object.keys(previous.entries).filter(key =>
+    !key.startsWith("__index__") && !previous.entries[key]?.isDraft
+  ));
+  const current = new Set<string>();
+  for (const collection of site.collections ?? []) {
+    for (const entry of collection.entries) if (!entry.isDraft) current.add(entryKey(collectionKey(collection), entry));
+  }
+  for (const entry of site.rootEntries ?? []) if (!entry.isDraft) current.add(entryKey(ROOT_ENTRIES_KEY, entry));
+  let added = 0;
+  for (const key of current) if (!before.delete(key)) added++;
+  return { first: !previous.site, entries: current.size, added, removed: before.size };
+}

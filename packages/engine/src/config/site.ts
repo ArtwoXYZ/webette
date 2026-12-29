@@ -3,11 +3,14 @@
  */
 
 import * as path from "node:path";
+import { stat } from "node:fs/promises";
 import type { Site, SortingConfig } from "../core/model";
 import { loadDefaultExportFresh } from "../utils/load-module";
 import type { Logger } from "../logging/logger";
 
-interface WebetteConfigFile {
+import { applySiteSettings } from "./settings";
+
+export interface WebetteConfigFile {
   site?: Record<string, unknown>;
   collections?: Record<string, unknown>;
   templates?: Record<string, unknown>;
@@ -21,15 +24,21 @@ interface WebetteConfigFile {
   tags?: Record<string, unknown>;
 }
 
-async function loadConfigFile(rootDir: string, logger: Logger): Promise<WebetteConfigFile> {
+export async function loadConfigFile(rootDir: string, logger: Logger): Promise<WebetteConfigFile> {
   const configPath = path.join(rootDir, "webette.config.ts");
 
   try {
-    // Bun caches ESM by path (ignores query/hash), so we load via Bun.build + data: import.
+    // Sites can use the default settings. A present but unreadable config is different.
+    try {
+      await stat(configPath);
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") return {};
+      throw error;
+    }
     const raw = await loadDefaultExportFresh<Record<string, unknown>>(configPath);
 
-    if (!raw || typeof raw !== "object") {
-      return {};
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+      throw new Error("Expected an object as the default export");
     }
 
     const site =
@@ -104,16 +113,15 @@ async function loadConfigFile(rootDir: string, logger: Logger): Promise<WebetteC
       tags,
     };
   } catch (err) {
-    logger.warn("config.site.loadFailed", {
-      path: configPath,
-      error: String(err),
-    });
-    return {};
+    const error = err instanceof Error ? err.message : String(err);
+    logger.error("config.site.loadFailed", { path: configPath, error });
+    throw new Error(`Cannot read ${configPath}. ${error}`, { cause: err });
   }
 }
 
 export async function createSite(rootDir: string, logger: Logger): Promise<Site> {
   const config = await loadConfigFile(rootDir, logger);
+  const settings = await applySiteSettings(rootDir, config);
 
   const siteSection: Record<string, unknown> =
     config.site && typeof config.site === "object" ? { ...config.site } : {};
@@ -153,6 +161,7 @@ export async function createSite(rootDir: string, logger: Logger): Promise<Site>
     rootDir,
     site: siteSection,
     config: {
+      ...settings,
       collections: collectionsConfig,
       ...(plugins ? { plugins } : {}),
       ...(templatesConfig ? { templates: templatesConfig } : {}),

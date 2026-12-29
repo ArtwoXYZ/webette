@@ -9,8 +9,10 @@
 
 import * as path from "node:path";
 import { existsSync, statSync } from "node:fs";
-import { stat } from "node:fs/promises";
+import { checkLocalPath } from "../utils/fs";
 
+import { editSettings, SettingsChanged } from "../config/settings";
+import { loadConfigFile } from "../config/site";
 import { getEnv } from "../config/env";
 import { build, type BuildOptions } from "./build";
 import { serve, type ServeHandle, type ServeOptions } from "./serve";
@@ -44,7 +46,6 @@ interface ApiState {
   logStart: number;
   serve: { handle: ServeHandle; port: number } | null;
   lastBuild: LastBuild | null;
-  buildRunning: boolean;
 }
 
 // ── JSON response helpers ───────────────────────────────────────
@@ -54,6 +55,9 @@ interface ApiState {
  * localize themselves; `error` is an English debug/fallback message.
  */
 export type ApiErrorCode =
+  | "invalid_options"
+  | "invalid_settings"
+  | "settings_changed"
   | "invalid_json_body"
   | "missing_root_dir"
   | "invalid_root_dir"
@@ -87,7 +91,7 @@ function fail(code: ApiErrorCode, error: string, status: number): Response {
  * a domain is pointed at 127.0.0.1; local programs do neither.
  */
 export function isLocalCaller(req: Request): boolean {
-  if (req.headers.has("origin")) return false;
+  if (req.headers.has("origin") || ["cross-site", "same-site"].includes(req.headers.get("sec-fetch-site") ?? "")) return false;
   const host = req.headers.get("host") ?? "";
   const hostname = host.startsWith("[")
     ? host.slice(0, host.indexOf("]") + 1)
@@ -98,8 +102,24 @@ export function isLocalCaller(req: Request): boolean {
 // ── Request body parsing ────────────────────────────────────────
 
 interface SiteRequestBody {
+  edit?: unknown;
   rootDir: string;
   options?: Partial<BuildOptions & ServeOptions>;
+}
+
+function validOptions(options: unknown, preview: boolean): options is SiteRequestBody["options"] {
+  if (options === undefined) return true;
+  if (!options || typeof options !== "object" || Array.isArray(options)) return false;
+  const flags = ["verbose", "prettyPrint", "generateIndex", "protectAssets", "writeHtaccess", "writeNginxSample"];
+  flags.push(...(preview ? ["share", "includeDrafts"] : ["readContent"]));
+  return Object.entries(options).every(([key, value]) => {
+    if (flags.includes(key)) return typeof value === "boolean";
+    if (preview && key === "port") {
+      return typeof value === "number" && Number.isInteger(value) && value >= 0 && value <= 65535;
+    }
+    return !preview && key === "exportModel" && value && typeof value === "object" &&
+      Object.keys(value).length === 1 && typeof value.only === "boolean";
+  });
 }
 
 async function readSiteBody(
@@ -118,20 +138,15 @@ async function readSiteBody(
   }
 
   const resolved = path.resolve(rootDir);
-  if (!existsSync(resolved) || !statSync(resolved).isDirectory()) {
+  if (resolved.includes("\0") || !existsSync(resolved) || !statSync(resolved).isDirectory()) {
     return { error: fail("invalid_root_dir", `rootDir is not a directory: ${resolved}`, 400) };
   }
 
   const options = (raw as { options?: unknown })?.options;
-  return {
-    body: {
-      rootDir: resolved,
-      options:
-        options && typeof options === "object"
-          ? (options as SiteRequestBody["options"])
-          : undefined,
-    },
-  };
+  if (!validOptions(options, new URL(req.url).pathname === "/serve")) {
+    return { error: fail("invalid_options", "Check the option names and values for this command.", 400) };
+  }
+  return { body: { rootDir: resolved, options, edit: (raw as SiteRequestBody).edit } };
 }
 
 // ── Log reading (incremental, byte-offset cursor) ───────────────
@@ -143,13 +158,15 @@ interface LogChunk {
   reset: boolean;
 }
 
-async function readLogsSince(logPath: string, cursor: number): Promise<LogChunk> {
-  let size: number;
-  try {
-    size = (await stat(logPath)).size;
-  } catch {
-    return { lines: [], cursor: 0, reset: false };
-  }
+async function readLogsSince(rootDir: string, logFile: string, cursor: number): Promise<LogChunk> {
+  const info = await checkLocalPath(rootDir, logFile).catch((error: NodeJS.ErrnoException) => {
+    if (error.code !== "ENOENT") throw error;
+    return undefined;
+  });
+  if (!info) return { lines: [], cursor: 0, reset: cursor !== 0 };
+  if (!info.isFile()) throw new Error("The project log is not a file.");
+  const size = info.size;
+  const logPath = path.join(rootDir, logFile);
 
   let from = Math.max(0, cursor);
   let reset = false;
@@ -193,8 +210,8 @@ function logSize(logPath: string): number {
 }
 
 function parseCursor(raw: string): number | null {
-  const cursor = Number.parseInt(raw, 10);
-  return Number.isNaN(cursor) || cursor < 0 ? null : cursor;
+  const cursor = Number(raw);
+  return /^\d+$/.test(raw) && Number.isSafeInteger(cursor) ? cursor : null;
 }
 
 // ── Log stream (server-sent events) ─────────────────────────────
@@ -224,19 +241,19 @@ export async function startApiServer(
     logStart: 0,
     serve: null,
     lastBuild: null,
-    buildRunning: false,
   };
 
   const siteLogger = (rootDir: string, command: string) =>
     createProjectLogger(rootDir, `webette.api.${command}`, verbose, toolEnv);
 
-  const logPathFor = (rootDir: string) =>
-    path.join(rootDir, toolEnv.logging.dirName, "logs.jsonl");
+  const logFile = path.join(toolEnv.logging.dirName, "logs.jsonl");
+  const logPathFor = (rootDir: string) => path.join(rootDir, logFile);
 
   function activateSite(rootDir: string) {
     if (state.activeSite === rootDir) return;
     state.logStart = logSize(logPathFor(rootDir));
     state.activeSite = rootDir;
+    state.lastBuild = null;
   }
 
   // Open log streams, so stop() can end them.
@@ -251,14 +268,28 @@ export async function startApiServer(
     });
   }
 
+  async function handleSettings(req: Request) {
+    const parsed = await readSiteBody(req);
+    if ("error" in parsed) return parsed.error;
+    const { rootDir, edit } = parsed.body;
+    if (state.serve && state.activeSite !== rootDir) {
+      return fail("other_site_active", "Stop the other preview first.", 409);
+    }
+    try {
+      const config = await loadConfigFile(rootDir, scoped);
+      return ok(await editSettings(rootDir, config, toolEnv, edit));
+    } catch (error) {
+      const reason = error instanceof Error ? error.message : String(error);
+      if (error instanceof SettingsChanged) return fail("settings_changed", reason, 409);
+      return fail("invalid_settings", reason, 400);
+    }
+  }
+
   async function handleBuild(req: Request): Promise<Response> {
     const parsed = await readSiteBody(req);
     if ("error" in parsed) return parsed.error;
     const { rootDir, options: buildOptions } = parsed.body;
 
-    if (state.buildRunning) {
-      return fail("build_already_running", "A build is already running.", 409);
-    }
     if (state.serve) {
       return state.activeSite === rootDir
         ? fail(
@@ -273,19 +304,18 @@ export async function startApiServer(
         );
     }
 
-    state.buildRunning = true;
     activateSite(rootDir);
     const startedAt = performance.now();
     const at = new Date().toISOString();
     const errors: string[] = [];
 
+    let logger: Logger | undefined;
     try {
-      const logger = await siteLogger(rootDir, "build");
+      logger = await siteLogger(rootDir, "build");
       await build(rootDir, { verbose, ...buildOptions }, logger);
     } catch (error) {
       errors.push(error instanceof Error ? error.message : String(error));
-    } finally {
-      state.buildRunning = false;
+      logger?.error("build.failed", { error: errors[0] });
     }
 
     const summary: LastBuild = {
@@ -311,14 +341,11 @@ export async function startApiServer(
         409
       );
     }
-    if (state.buildRunning) {
-      return fail("build_running", "A build is running; retry once it completes.", 409);
-    }
 
     // Active before the first build, so its logs can be followed as they come.
     activateSite(rootDir);
-    const logger = await siteLogger(rootDir, "serve");
     try {
+      const logger = await siteLogger(rootDir, "serve");
       const handle = await serve(rootDir, { verbose, ...serveOptions }, logger);
       state.serve = { handle, port: handle.port };
       return ok({ port: handle.port, rootDir });
@@ -350,7 +377,7 @@ export async function startApiServer(
       return fail("invalid_cursor", '"since" must be a non-negative integer (byte offset).', 400);
     }
 
-    const { lines, cursor, reset } = await readLogsSince(logPathFor(state.activeSite), since);
+    const { lines, cursor, reset } = await readLogsSince(state.activeSite, logFile, since);
     return ok({ entries: lines.map((line) => line.entry), cursor, reset });
   }
 
@@ -384,14 +411,19 @@ export async function startApiServer(
               if (!first) send(sseEvent("reset", { site }));
             }
             if (!site) return;
-            const chunk = await readLogsSince(logPathFor(site), cursor);
+            const chunk = await readLogsSince(site, logFile, cursor);
+            if (site !== state.activeSite || !logStreams.has(close)) return;
             if (chunk.reset) send(sseEvent("reset", { site }));
             for (const line of chunk.lines) {
               send(sseEvent("log", line.entry, line.cursor));
             }
             cursor = chunk.cursor;
-          } catch {
-            // The client left between two reads: close() already ran.
+          } catch (error) {
+            if (logStreams.has(close)) {
+              scoped.error("api.logReadFailed", { error: String(error) });
+              send(sseEvent("unavailable", { site }));
+              close();
+            }
           } finally {
             reading = false;
           }
@@ -401,6 +433,7 @@ export async function startApiServer(
         close = () => {
           clearInterval(timer);
           if (!logStreams.delete(close)) return;
+          req.signal.removeEventListener("abort", close);
           try {
             controller.close();
           } catch {
@@ -425,6 +458,23 @@ export async function startApiServer(
         "Cache-Control": "no-cache",
       },
     });
+  }
+
+  // Reserve the writer before awaiting config, the first render or watcher shutdown.
+  let writer: Promise<Response> | undefined;
+  let closing: Promise<void> | undefined;
+  async function write(route: string, operation: () => Promise<Response>) {
+    if (closing) return fail("internal_error", "The API is stopping.", 503);
+    if (writer) {
+      return fail(route === "POST /build" ? "build_already_running" : "build_running",
+        "Another operation is in progress. Try again when it finishes.", 409);
+    }
+    writer = operation();
+    try {
+      return await writer;
+    } finally {
+      writer = undefined;
+    }
   }
 
   const server = Bun.serve({
@@ -455,14 +505,17 @@ export async function startApiServer(
           case "GET /status":
             response = await handleStatus();
             break;
+          case "POST /settings":
+            response = await write(route, () => handleSettings(req));
+            break;
           case "POST /build":
-            response = await handleBuild(req);
+            response = await write(route, () => handleBuild(req));
             break;
           case "POST /serve":
-            response = await handleServe(req);
+            response = await write(route, () => handleServe(req));
             break;
           case "POST /stop":
-            response = await handleStop();
+            response = await write(route, handleStop);
             break;
           case "GET /logs":
             response = await handleLogs(url);
@@ -500,16 +553,18 @@ export async function startApiServer(
     port: boundPort,
   });
 
+  async function shutdown() {
+    for (const close of [...logStreams]) close();
+    const stopped = server.stop(true);
+    await writer?.catch(() => undefined);
+    await state.serve?.handle.stop();
+    state.serve = null;
+    await stopped;
+    scoped.info("api.stopped", { port: boundPort });
+  }
+
   return {
     port: boundPort,
-    async stop() {
-      if (state.serve) {
-        await state.serve.handle.stop();
-        state.serve = null;
-      }
-      for (const close of [...logStreams]) close();
-      await server.stop(true);
-      scoped.info("api.stopped", { port: boundPort });
-    },
+    stop: () => closing ??= shutdown(),
   };
 }

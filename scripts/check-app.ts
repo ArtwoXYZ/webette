@@ -1,7 +1,7 @@
 /**
  * Installs the desktop app just packaged by `bun run package:app`, the way
  * a person would, then starts it and checks that it works: the window
- * loads the interface, and the app builds its tutorial site.
+ * loads the console, previews a fresh tutorial and builds it.
  *
  *   bun run check:app
  *
@@ -70,8 +70,37 @@ function installedApp(): string {
   return path.join(appData, IDENTIFIER, "stable", "app");
 }
 
-/** Installs the packaged file; returns the program that starts the app. */
-function install(installer: string, workDir: string): string {
+// Windows Setup can leave a confirmation window open after reporting
+// success. The test machine has nobody to dismiss it. Wait for the
+// installer itself to confirm completion before closing that window.
+async function installOnWindows(setup: string) {
+  const child = Bun.spawn([setup], { cwd: path.dirname(setup), stdout: "pipe", stderr: "pipe" });
+  let confirmed = false;
+  async function forward(stream: ReadableStream<Uint8Array>) {
+    const decoder = new TextDecoder();
+    let tail = "";
+    for await (const bytes of stream) {
+      const output = decoder.decode(bytes, { stream: true });
+      process.stdout.write(output);
+      tail = (tail + output).slice(-4096);
+      if (tail.includes("Installation completed successfully")) confirmed = true;
+    }
+  }
+  const logs = Promise.all([forward(child.stdout), forward(child.stderr)]);
+  const deadline = Date.now() + TIMEOUT_MS;
+  while (!confirmed && child.exitCode === null && Date.now() < deadline) await Bun.sleep(200);
+  if (confirmed) await Promise.race([child.exited, Bun.sleep(3000)]);
+  if (child.exitCode === null) {
+    if (!confirmed) takeScreenshot();
+    child.kill();
+  }
+  const code = await child.exited;
+  await logs;
+  if (!confirmed && code !== 0) throw new Error(`Setup stopped without confirmation (exit code ${code}).`);
+}
+
+/** Installs the packaged file and returns the program that starts the app. */
+async function install(installer: string, workDir: string): Promise<string> {
   if (process.platform === "darwin") {
     // The disk image holds the app: copy it out, as people drag it out.
     const mount = path.join(workDir, "volume");
@@ -91,7 +120,8 @@ function install(installer: string, workDir: string): string {
   run(["tar", "-xf", installer, "-C", workDir], workDir);
   const setup = findFile(workDir, process.platform === "win32" ? "Webette-Setup.exe" : "installer");
   if (!setup) throw new Error(`No setup program in ${path.basename(installer)}.`);
-  run([setup], path.dirname(setup));
+  if (process.platform === "win32") await installOnWindows(setup);
+  else run([setup], path.dirname(setup));
 
   const launcher = path.join(
     installedApp(),
@@ -118,7 +148,7 @@ try {
   }
 
   const workDir = fs.mkdtempSync(path.join(os.tmpdir(), "webette-check-"));
-  const launcher = install(installer, workDir);
+  const launcher = await install(installer, workDir);
   const resultFile = path.join(workDir, "result.json");
   console.log(`Starting ${launcher}`);
 
@@ -155,12 +185,20 @@ try {
   }
   const result = JSON.parse(resultText) as {
     uiLoaded?: boolean;
+    console?: { ok: boolean; error?: string };
+    previewOpened?: boolean;
+    folderOpened?: boolean;
+    previewStopped?: boolean;
     homePageBuilt?: boolean;
   };
   console.log(JSON.stringify(result, null, 2));
   if (!result.uiLoaded) throw new Error("The window did not load the interface.");
+  if (!result.console?.ok) throw new Error(result.console?.error ?? "The console did not respond.");
+  if (!result.previewOpened) throw new Error("Website did not open the preview.");
+  if (!result.folderOpened) throw new Error("Folder did not request the active site folder.");
+  if (!result.previewStopped) throw new Error("Stop left a running preview.");
   if (!result.homePageBuilt) throw new Error("The app did not build its tutorial site.");
-  console.log("\nThe app installs, starts and builds its tutorial site.");
+  console.log("\nThe app installs, starts, previews and builds its tutorial site.");
 } catch (error) {
   console.error(error instanceof Error ? error.message : String(error));
   process.exit(1);

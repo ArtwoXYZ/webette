@@ -2,7 +2,7 @@
  * Utilities for diffed writes, retried deletes, and recursive directory operations.
  */
 
-import { copyFile, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { copyFile, lstat, stat, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import * as path from "node:path";
 import type { Logger } from "../logging/logger";
 
@@ -98,4 +98,24 @@ export async function copyDirectory(sourceDir: string, targetDir: string): Promi
       await copyFile(srcPath, dstPath);
     }
   }
+}
+
+/** Do not follow links when opening a site-owned log, output or settings file. */
+export async function checkLocalPath(rootDir: string, relative: string) {
+  const root = await stat(rootDir);
+  if (!root.isDirectory()) throw new Error(`Expected a site folder at ${rootDir}`);
+  let current = rootDir;
+  let info = root;
+  for (const part of relative.split(/[\\/]/)) {
+    if (!part || part === "." || part === ".." || part.includes(":")) throw new Error(`Invalid path: ${relative}`);
+    current = path.join(current, part);
+    try {
+      info = await lstat(current);
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") return;
+      throw error;
+    }
+    if (info.isSymbolicLink()) throw new Error(`Expected a local path without symbolic links: ${current}`);
+  }
+  return info;
 }

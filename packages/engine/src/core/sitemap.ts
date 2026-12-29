@@ -94,7 +94,7 @@ export async function writeSitemap(options: {
   const wrote = await writeIfChanged(sitemapPath, lines.join("\n"), logger);
   const logFn = wrote ? logger.info.bind(logger) : logger.debug.bind(logger);
   logFn("build.sitemap", {
-    path: sitemapPath,
+    path: "sitemap.xml",
     count: urls.size,
     includeDrafts,
     absolute: !!(siteModel.site as any)?.url,

@@ -35,7 +35,7 @@
         <div class="window-resize-handle electrobun-webkit-app-region-no-drag" data-edge="sw"></div>
         <div class="window-resize-handle electrobun-webkit-app-region-no-drag" data-edge="w"></div>
         <div class="window-resize-handle electrobun-webkit-app-region-no-drag" data-edge="nw"></div>
-        <div id="console-panel">
+        <div id="console-panel" inert>
             <nav class="console-side" id="console-left">
                 <div class="side-top">
                     <div id="speaker">
@@ -143,6 +143,7 @@
                                 </div>
                                 <div class="screen-infos-section">
                                     <span class="ready lcd-item">Ready</span>
+                                    <span id="site-name" hidden></span>
                                 </div>
                                 <div class="screen-infos-section">
                                     <div class="screen-btn">
@@ -159,6 +160,7 @@
                             </div>
 
                             <div id="screen-bebettes">
+                                <span id="reaction" role="status" aria-live="polite"></span>
                                 <div class="lcd-item" id="bebette-magic">
                                     <img class="bebette" src="assets/img/bebette-magic.svg"
                                         alt="small cartoon spider with a magic wand" />
@@ -175,9 +177,10 @@
                                 <span id="ground"></span>
                             </div>
 
-                            <div id="screen-popup" hidden>
+                            <div id="screen-popup" role="dialog" aria-modal="true" aria-labelledby="popup-title" hidden>
                                 <div class="popup-frame electrobun-webkit-app-region-no-drag">
-                                    <p class="popup-message"></p>
+                                    <p class="popup-message" id="popup-title"></p>
+                                    <div class="popup-content" hidden></div>
                                     <div class="popup-actions"></div>
                                 </div>
                             </div>
@@ -186,7 +189,7 @@
                 </div>
 
                 <div id="version" class="electrobun-webkit-app-region-drag">
-                    <span>v1.2026.30</span>
+                    <span>webette</span>
                 </div>
             </div>
 

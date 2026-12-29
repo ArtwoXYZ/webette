@@ -146,7 +146,7 @@ example/tag/index.html  b5254f42cb553b1f
 example/tag/visibility/index.html  00a1b2898982cc5c
 example/you-can-unlist-me/index.html  a6617c4e192ed604
 index.html  8ccbada09fe004cf
-nginx.conf  ca369d176fcc26bc
+nginx.conf  9b0bbc18f1e8be1d
 playground/add-a-link/index.html  d146e28ece5157b0
 playground/cross-entry-references/index.html  fdb6d0b03eb8dbda
 playground/custom-layout-for-an-entry/index.html  b4ed092ad07799e0

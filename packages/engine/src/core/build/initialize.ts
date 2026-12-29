@@ -8,6 +8,7 @@ import { stat } from 'node:fs/promises'
 import * as path from 'node:path'
 import { getEnv, resolveLocale } from '../../config/env'
 import { createSite } from '../../config/site'
+import { siteEnvironment } from '../../config/settings'
 import { resolveTemplatesConfig } from '../templates/config'
 import { writeIfChanged as writeIfChangedFs } from '../../utils/fs'
 import { createExpectedOutputsRegistry } from './utils/prune'
@@ -27,7 +28,9 @@ export async function initializeBuild(
 
   const pluginExpected = createExpectedOutputsRegistry()
 
-  const { env: toolEnv } = await getEnv()
+  const { env } = await getEnv()
+  const site = await createSite(rootDir, scoped)
+  const toolEnv = siteEnvironment(env, site)
   const locale = resolveLocale(toolEnv)
   const buildTime = options.now ?? new Date()
   const prettyPrint =
@@ -48,7 +51,6 @@ export async function initializeBuild(
 
   scoped.debug('build.start', { rootDir })
 
-  const site = await createSite(rootDir, scoped)
   const remarkPlugins = Array.isArray(site.config?.markdown?.remarkPlugins)
     ? (site.config.markdown.remarkPlugins as unknown[])
     : []
@@ -128,9 +130,6 @@ export async function initializeBuild(
 
   const assetsBase = templatesAssets ? normalizeAssetsBase(templatesAssets.publicBase) : undefined
   const assetsBaseRelative = assetsBase ? assetsBase.replace(/^\/+/, '') : undefined
-  if (assetsBaseRelative) {
-    pluginExpected.addExpectedDir(assetsBaseRelative)
-  }
 
   const readContent =
     typeof options.readContent === 'boolean' ? options.readContent : toolEnv.build.readContent
@@ -143,7 +142,7 @@ export async function initializeBuild(
 
   const exportModel = {
     dir: path.join(outputDir, '_model'),
-    only: options.exportModel?.only ?? toolEnv.build.exportModel.only,
+    only: !readContent || (options.exportModel?.only ?? toolEnv.build.exportModel.only),
   }
 
   return {

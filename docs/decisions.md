@@ -53,6 +53,11 @@ choice would otherwise be re-debated; remove one when it stops being true.
 
 ## Desktop app
 
+- **The console saves overrides in `webette.settings.json`** at the root of
+  the site. This keeps imports, comments and computed values in
+  `webette.config.ts` intact. Only fields the user changes are stored.
+  They take precedence over the site and tool defaults. Explicit command
+  options take precedence over them. A single local copy lets the user undo.
 - **The engine API runs inside the app's main process**
   (`startApiServer({ port: 0 })`), not as a spawned `webette api`. Reason: no
   child process to supervise, no orphan, and no port clash with a CLI-launched
@@ -96,12 +101,14 @@ choice would otherwise be re-debated; remove one when it stops being true.
 - **The background music is rendered once and played on repeat** by the
   audio engine. Reason: a timer feeding notes ahead stuttered on macOS, which
   slows timers down in background windows.
-- **The packaged app carries the tutorial as an archive** (`tutorial.tar`,
-  the files Git tracks) and unpacks it to its user data folder the first
-  time, then builds that copy. Reason: building writes next to the site, and
-  an installed app folder may be read-only; the copy also keeps what the
-  person changes in it. An archive rather than a folder because Electrobun
-  1.x fails to hash a bundle holding accented file names.
+- **Electrobun 2 runs the app on Bun**, with Bun also managing the
+  workspace lockfile through `hutch.config.ts`. The engine uses Bun APIs.
+  Keep the application name, identifier and channel stable across upgrades.
+  See the [migration guide](https://docs.electrobun.dev/electrobun/guides/migrating-to-v2/).
+- **The packaged app carries the tracked tutorial folder**. Electrobun 2
+  supports the accented file names and long paths in this project. The app
+  copies it once to user data because the install location may be read-only.
+  A later install leaves the person's changes alone.
 - **Each build is started before it is published**: the app has a self-check
   mode (`WEBETTE_APP_SELF_CHECK`) that loads the window, builds the tutorial,
   writes the result to a file and quits. Reason: a package can build fine and

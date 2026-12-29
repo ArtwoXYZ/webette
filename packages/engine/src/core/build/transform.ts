@@ -12,13 +12,13 @@ import { resolveBlocks } from '../resolve'
 import { SiteModelTransformer } from '../site-model-transformer'
 import { rewriteInternalLinks } from '../postprocess/markdown-links'
 import { rewriteInternalImages } from '../postprocess/markdown-images'
-import { applyHistory, loadPreviousState } from '../export/history'
+import { applyHistory, type PreviousState } from '../export/history'
 import {
   runOnResolved,
   runTransformBlocks,
   runTransformEntry,
 } from '../../plugins/runner'
-import { copyDirectory, rmWithRetries } from '../../utils/fs'
+import { copyDirectory } from '../../utils/fs'
 import { resolveCollectionAssets } from './utils/collection-assets'
 import { applySorting } from './utils/sorting'
 import { resolveSystemSlugCollisions } from './utils/resolve-system-slugs'
@@ -29,6 +29,7 @@ export async function resolveAndTransform(
   config: BuildConfig,
   pluginResult: PluginResult,
   scanResult: ScanResult,
+  previousState: PreviousState,
 ): Promise<TransformResult> {
   const {
     rootDir,
@@ -45,13 +46,7 @@ export async function resolveAndTransform(
   } = config
   const { plugins, pluginContextBase, pluginReservedRoutes } = pluginResult
 
-  const previousState = await loadPreviousState(config.exportModel.dir).catch(() => ({
-    collections: {},
-    entries: {},
-    blocks: {},
-  }))
-
-  if (templatesAssets && assetsBaseRelative) {
+  if (!config.exportModel.only && templatesAssets && assetsBaseRelative) {
     const rootValue = siteTemplatesRoot ?? toolEnv.templates.root
     const templatesRoot = path.isAbsolute(rootValue) ? rootValue : path.join(rootDir, rootValue)
     const assetsSourceDir = path.isAbsolute(templatesAssets.dir)
@@ -62,17 +57,6 @@ export async function resolveAndTransform(
       .then((s) => s.isDirectory())
       .catch(() => false)
     if (assetsSourceExists) {
-      try {
-        await rmWithRetries(assetsTargetDir, { recursive: true, force: true })
-      } catch (err) {
-        scoped.warn('build.assetsCleanupFailed', {
-          path: assetsTargetDir,
-          error: String(err),
-        })
-        if (options.liveReload !== true) {
-          throw err
-        }
-      }
       await copyDirectory(assetsSourceDir, assetsTargetDir)
     }
   }
@@ -96,7 +80,7 @@ export async function resolveAndTransform(
   let resolvedSiteWithPlugins = resolvedSite
   if (plugins.length) {
     resolvedSiteWithPlugins = await runOnResolved(plugins, resolvedSite, pluginContextBase)
-    if (resolvedSiteWithPlugins.collections || resolvedSiteWithPlugins.rootEntries) {
+    if (resolvedSiteWithPlugins.collections || resolvedSiteWithPlugins.rootEntries || resolvedSiteWithPlugins.indexes) {
       const updatedCollections = [] as NonNullable<typeof resolvedSiteWithPlugins.collections>
       const rootCollectionForTransforms: Collection = {
         id: '__root__',
@@ -138,6 +122,12 @@ export async function resolveAndTransform(
         : undefined
 
       let nextIndexes = resolvedSiteWithPlugins.indexes
+      if (nextIndexes?.root) {
+        nextIndexes = {
+          ...nextIndexes,
+          root: await transformEntryWithPlugins(rootCollectionForTransforms, nextIndexes.root),
+        }
+      }
       if (nextIndexes?.collections && updatedCollections.length) {
         const collectionByKey = new Map(
           updatedCollections.map((collection) => [collection.slug || collection.id, collection]),

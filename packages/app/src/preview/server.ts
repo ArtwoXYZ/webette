@@ -20,6 +20,8 @@
  */
 
 import * as fs from "node:fs";
+import { engineBridge, isConsoleRequest } from "../shared/engine-bridge";
+import type { HostRequests } from "../web/host-types";
 import * as path from "node:path";
 import type { BunPlugin } from "bun";
 import { startApiServer, Logger } from "webette";
@@ -61,35 +63,16 @@ let locale: Locale = normalizeLocale(
   Intl.DateTimeFormat().resolvedOptions().locale
 );
 
-// A preview opened from another machine needs the served site to be
-// reachable from there as well: ask the engine to share it.
-function shareServe(body: string): string {
-  const request = JSON.parse(body) as { options?: Record<string, unknown> };
-  return JSON.stringify({
-    ...request,
-    options: { ...request.options, share: true },
-  });
-}
+const bridge = engineBridge(apiBase, shared);
 
 // ── Host requests ───────────────────────────────────────────────
 // Only the requests that need this machine land here; the rest is
 // answered in the browser by `host.preview.ts`.
 
 const hostRequests: Record<string, (params: unknown) => unknown> = {
-  apiFetch: async (params) => {
-    const { path: apiPath, method, body } = params as {
-      path: string;
-      method?: string;
-      body?: string;
-    };
-    const response = await fetch(`${apiBase}${apiPath}`, {
-      method: method ?? "GET",
-      headers: body ? { "Content-Type": "application/json" } : undefined,
-      body: shared && apiPath === "/serve" && body ? shareServe(body) : body,
-    });
-    return { status: response.status, body: await response.text() };
-  },
+  apiFetch: params => bridge.apiFetch(params as HostRequests["apiFetch"]["params"]),
   getBootstrap: () => ({
+    events: bridge.events,
     tutorialDir: fs.existsSync(path.join(tutorialDir, "webette.config.ts"))
       ? tutorialDir
       : null,
@@ -150,12 +133,26 @@ const server = Bun.serve({
   port,
   // Builds and serve startups can be slow on big sites.
   idleTimeout: 255,
-  async fetch(req) {
-    const pathname = decodeURIComponent(new URL(req.url).pathname);
+  async fetch(req, server) {
+    const url = new URL(req.url);
+    if (url.pathname === bridge.events) {
+      server.timeout(req, 0);
+      return bridge.stream(req);
+    }
+    let pathname: string;
+    try {
+      pathname = decodeURIComponent(url.pathname);
+    } catch {
+      return new Response("Invalid path", { status: 400 });
+    }
 
     if (pathname.startsWith("/__host/")) {
-      const handler = hostRequests[pathname.slice("/__host/".length)];
-      if (!handler || req.method !== "POST") {
+      if (!isConsoleRequest(req, shared) || req.headers.get("content-type") !== "application/json") {
+        return new Response("Forbidden", { status: 403 });
+      }
+      const name = pathname.slice("/__host/".length);
+      const handler = hostRequests[name];
+      if (!Object.hasOwn(hostRequests, name) || !handler || req.method !== "POST") {
         return new Response("Unknown host request", { status: 404 });
       }
       return Response.json(await handler(await req.json()));

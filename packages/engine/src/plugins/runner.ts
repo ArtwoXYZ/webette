@@ -4,10 +4,11 @@
 
 import type { Block, Collection, Entry, Site } from "../core/model";
 import type { LoadedPlugin, PluginContext, RenderPage } from "./types";
-import Handlebars from "handlebars";
+import type Handlebars from "handlebars";
 
 const logError = (logger: PluginContext["logger"], pluginId: string, hook: string, error: unknown) => {
   logger.error("plugin.hookError", { pluginId, hook, error: String(error) });
+  throw new Error(`${pluginId}.${hook}: ${String(error)}`, { cause: error });
 };
 
 export async function runOnInit(plugins: LoadedPlugin[], ctx: PluginContext) {
@@ -138,11 +139,11 @@ export async function runTransformEntry(
   return current;
 }
 
-export async function runExtendTemplates(plugins: LoadedPlugin[], ctx: PluginContext) {
+export async function runExtendTemplates(plugins: LoadedPlugin[], ctx: PluginContext, handlebars: typeof Handlebars) {
   for (const plugin of plugins) {
     if (!plugin.extendTemplates) continue;
     try {
-      await plugin.extendTemplates(Handlebars, {
+      await plugin.extendTemplates(handlebars, {
         ...ctx,
         pluginId: plugin.pluginId,
         thisPluginConfig: ctx.pluginConfig?.[plugin.pluginId] as Record<string, unknown> | undefined,

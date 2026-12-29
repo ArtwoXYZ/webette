@@ -133,15 +133,18 @@ function warnInvalid(
   });
 }
 
-function warnIfNotNumber(
+function readNumber(
   warnings: ConfigWarning[],
   field: string,
-  value: unknown,
-  defaultVal: number
+  value: number | undefined,
+  defaultVal: number,
+  min: number,
+  max: number
 ) {
-  if (value !== undefined && typeof value !== "number") {
-    warnInvalid(warnings, field, value, "number", defaultVal);
-  }
+  if (value === undefined) return defaultVal;
+  if (Number.isInteger(value) && value >= min && value <= max) return value;
+  warnInvalid(warnings, field, value, `${min}–${max}`, defaultVal);
+  return defaultVal;
 }
 
 /**
@@ -195,20 +198,16 @@ function mergeEnv(defaults: WebetteEnv, overrides: WebetteEnvOverrides, warnings
   const liveReloadIntervalMs = overrides.serve?.liveReloadIntervalMs;
   const watcherDebounceMs = overrides.serve?.watcherDebounceMs;
 
-  warnIfNotNumber(warnings, "serve.port", port, defaults.serve.port);
-  warnIfNotNumber(warnings, "serve.liveReloadIntervalMs", liveReloadIntervalMs, defaults.serve.liveReloadIntervalMs);
-  warnIfNotNumber(warnings, "serve.watcherDebounceMs", watcherDebounceMs, defaults.serve.watcherDebounceMs);
-
   const serve = {
-    ...defaults.serve,
-    ...(typeof port === "number" ? { port } : {}),
-    ...(typeof liveReloadIntervalMs === "number" ? { liveReloadIntervalMs } : {}),
-    ...(typeof watcherDebounceMs === "number" ? { watcherDebounceMs } : {}),
+    port: readNumber(warnings, "serve.port", port, defaults.serve.port, 0, 65535),
+    liveReloadIntervalMs: readNumber(warnings, "serve.liveReloadIntervalMs", liveReloadIntervalMs, defaults.serve.liveReloadIntervalMs, 1, 2147483647),
+    watcherDebounceMs: readNumber(warnings, "serve.watcherDebounceMs", watcherDebounceMs, defaults.serve.watcherDebounceMs, 0, 2147483647),
   };
 
   const overwritePolicy = overrides.build?.overwrite;
   if (overwritePolicy !== undefined && !isOverwritePolicy(overwritePolicy)) {
-    warnInvalid(warnings, "build.overwrite", overwritePolicy, "none | replace-all | replace-files", defaults.build.overwrite);
+    // Guessing "replace-all" on a typo can delete an existing site.
+    throw new Error(`Invalid build.overwrite "${overwritePolicy}". Choose none, replace-all or replace-files.`);
   }
 
   const build = {
@@ -304,12 +303,12 @@ export async function getEnv(toolRoot?: string): Promise<{ env: WebetteEnv; warn
   if (configPath) {
     try {
       const parsed = await loadDefaultExportFresh<WebetteEnvOverrides>(configPath);
-      overrides = parsed && typeof parsed === "object" ? (parsed as WebetteEnvOverrides) : {};
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+        throw new Error("Expected an object as the default export");
+      }
+      overrides = parsed;
     } catch (err) {
-      warnings.push({
-        key: "config.tool.loadFailed",
-        params: { path: configPath, error: String(err) },
-      });
+      throw new Error(`Cannot read ${configPath}. ${String(err)}`, { cause: err });
     }
   }
 
@@ -318,6 +317,6 @@ export async function getEnv(toolRoot?: string): Promise<{ env: WebetteEnv; warn
 
 export function resolveLocale(config: WebetteEnv): Locale {
   return normalizeLocale(
-    config.logging.locale ?? process.env.WEBETTE_LANG ?? process.env.LANG
+    process.env.WEBETTE_LANG ?? config.logging.locale ?? process.env.LANG
   );
 }

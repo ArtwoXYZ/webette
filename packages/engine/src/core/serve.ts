@@ -7,7 +7,7 @@
 
 import * as os from "node:os";
 import * as path from "node:path";
-import { stat } from "node:fs/promises";
+import { lstat } from "node:fs/promises";
 import { watch, type FSWatcher } from "node:fs";
 
 import { getEnv } from "../config/env";
@@ -15,12 +15,15 @@ import { build } from "./build";
 import type { BuildOptions } from "./build";
 import type { Logger } from "../logging/logger";
 import { resolveTemplatesRoots } from "./templates/engine";
+import { siteEnvironment } from "../config/settings";
 import { createSite } from "../config/site";
 import { resolveTemplatesConfig } from "./templates/config";
 
 export interface ServeOptions extends BuildOptions {
   /** Also answer other devices on the local network (default: this machine only). */
   share?: boolean;
+  /** Use 0 to let the OS choose a free port. */
+  port?: number;
 }
 
 /** Addresses other devices can use to reach this machine. */
@@ -37,19 +40,71 @@ export interface ServeHandle {
   stop(): Promise<void>;
 }
 
+/** Files in the model and hosting settings are local build data. */
+async function previewResponse(req: Request, outputDir: string, version: string): Promise<Response> {
+  const url = new URL(req.url);
+  if (req.method !== "GET" && req.method !== "HEAD") {
+    return new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } });
+  }
+  if (url.pathname === "/__webette-version") {
+    return new Response(version, { headers: { "Cache-Control": "no-store" } });
+  }
+
+  let pathname: string;
+  try {
+    pathname = decodeURIComponent(url.pathname);
+  } catch {
+    return new Response("Bad request", { status: 400 });
+  }
+  const parts = pathname.split("/").filter(Boolean);
+  if (parts.some((part) => part.startsWith(".") || /[\\:\0]|[. ]$/.test(part))
+    || ["_model", "nginx.conf"].includes(parts[0]?.toLowerCase() ?? "")) {
+    return new Response("Not found", { status: 404 });
+  }
+
+  // Check each component, including an index or a 404 page added while serving.
+  async function fileFor(names: string[]) {
+    let file = outputDir;
+    for (const name of ["", ...names]) {
+      file = path.join(file, name);
+      const info = await lstat(file).catch(() => undefined);
+      if (!info || info.isSymbolicLink()) return;
+      if (info.isFile()) return file === path.join(outputDir, ...names) ? file : undefined;
+      if (!info.isDirectory()) return;
+    }
+    const index = path.join(file, "index.html");
+    if (await lstat(index).then((s) => s.isFile(), () => false)) return index;
+  }
+
+  const file = await fileFor(parts);
+  const target = file ?? await fileFor(["404.html"]);
+  if (!target) return new Response("Not found", { status: 404 });
+  return new Response(Bun.file(target), {
+    status: file ? 200 : 404,
+    headers: { "Cache-Control": "no-cache" },
+  });
+}
+
 export async function serve(
   rootDir: string,
   options: ServeOptions,
   logger: Logger
 ): Promise<ServeHandle> {
   const scoped = logger.child("serve");
-  const { env: toolEnv } = await getEnv();
+  const { env } = await getEnv();
   const site = await createSite(rootDir, scoped);
+  const toolEnv = siteEnvironment(env, site);
   const { siteTemplatesRoot } = resolveTemplatesConfig(
     toolEnv.templates,
     site.config?.templates
   );
-  const port = toolEnv.serve.port;
+  const requestedPort = options.port ?? toolEnv.serve.port;
+  if (!Number.isInteger(requestedPort) || requestedPort < 0 || requestedPort > 65535) {
+    throw new Error("Invalid preview port");
+  }
+  if ((options.exportModel?.only ?? toolEnv.build.exportModel.only) || !(options.readContent ?? toolEnv.build.readContent)) {
+    throw new Error("A preview needs HTML. Enable content reading and turn off model-only export.");
+  }
   let buildVersion = Date.now().toString();
   const outputDir = path.join(rootDir, toolEnv.build.outputDirName);
   const { siteTemplatesRoot: templatesRoot } =
@@ -59,7 +114,6 @@ export async function serve(
       siteTemplatesRoot,
       logger: scoped,
     });
-  const notFoundPath = path.join(outputDir, "404.html");
 
   scoped.info("serve.initialBuild", { rootDir });
 
@@ -76,44 +130,10 @@ export async function serve(
   try {
     const server = Bun.serve({
       hostname: options.share ? "0.0.0.0" : "127.0.0.1",
-      port,
-      async fetch(req) {
-        const url = new URL(req.url);
-
-        if (url.pathname === "/__webette-version") {
-          return new Response(buildVersion, {
-            headers: { "Cache-Control": "no-store" },
-          });
-        }
-
-        const requestedPath =
-          url.pathname === "/" ? "/index.html" : url.pathname;
-
-        const filePath = path.join(outputDir, requestedPath);
-
-        try {
-          const fileStat = await stat(filePath);
-          if (fileStat.isDirectory()) {
-            const indexPath = path.join(filePath, "index.html");
-            return new Response(Bun.file(indexPath));
-          }
-          return new Response(Bun.file(filePath));
-        } catch {
-          try {
-            const notFoundStat = await stat(notFoundPath);
-            if (notFoundStat.isFile()) {
-              return new Response(Bun.file(notFoundPath), {
-                status: 404,
-                headers: { "Content-Type": "text/html; charset=utf-8" },
-              });
-            }
-          } catch {
-            // fall through to plain text 404
-          }
-          return new Response("Not found", { status: 404 });
-        }
-      },
+      port: requestedPort,
+      fetch: (req) => previewResponse(req, outputDir, buildVersion),
     });
+    const port = server.port ?? requestedPort;
 
     scoped.info("serve.listening", {
       url: `http://localhost:${port}`,
@@ -129,207 +149,87 @@ export async function serve(
     }
 
     const watchLogger = scoped.child("watch");
-
-    const collectSegments = (p: string | undefined) =>
-      (p ?? "")
-        .split(/[\\/]/)
-        .map((s) => s.trim())
-        .filter(Boolean);
-
-    const ignoreNames = new Set<string>([
-      ...collectSegments(toolEnv.build.outputDirName),
-      ...collectSegments(toolEnv.logging.dirName),
-      ...collectSegments(path.join(toolEnv.build.outputDirName, "_model")),
-    ]);
-
-    const shouldIgnore = (name: string) => {
-      const parts = name.split(/[\\/]/).filter(Boolean);
-      if (parts.some((part) => ignoreNames.has(part))) return true;
-
-      // Also ignore anything inside the absolute output or logging directories
-      const fullPath = path.join(rootDir, name);
-      const normalized = path.normalize(fullPath);
-      const outputNormalized = path.normalize(outputDir);
-      const loggingNormalized = path.normalize(path.join(rootDir, toolEnv.logging.dirName));
-      const exportNormalized = path.normalize(path.join(outputDir, "_model"));
-
-      return (
-        normalized.startsWith(outputNormalized + path.sep) ||
-        normalized === outputNormalized ||
-        normalized.startsWith(exportNormalized + path.sep) ||
-        normalized === exportNormalized ||
-        normalized.startsWith(loggingNormalized + path.sep) ||
-        normalized === loggingNormalized
-      );
-    };
-
-    let rebuildTimer: ReturnType<typeof setTimeout> | null = null;
-
-    let rebuildRunning = false;
-    let rebuildPending = false;
+    const ignored = [outputDir, path.join(rootDir, toolEnv.logging.dirName)].map((dir) =>
+      path.resolve(dir)
+    );
+    let rebuildTimer: ReturnType<typeof setTimeout> | undefined;
+    let running: Promise<void> | undefined;
+    let pending = false;
     let stopped = false;
 
-    const runRebuild = async () => {
-      // Serialize rebuilds: never run two builds concurrently.
-      if (stopped) return;
-      if (rebuildRunning) {
-        rebuildPending = true;
-        return;
-      }
-
-      rebuildRunning = true;
-
-      try {
-        // Coalesce multiple file events into as few builds as possible.
-        do {
-          rebuildPending = false;
-
-          await build(
-            rootDir,
-            { ...options, liveReload: true, quiet: true },
-            logger
-          );
-
-          buildVersion = Date.now().toString();
-
-          watchLogger.info("serve.rebuildSuccess", {
-            version: buildVersion,
-          });
-        } while (rebuildPending);
-      } catch (err) {
-        watchLogger.error("serve.rebuildError", {
-          error: String(err),
-        });
-      } finally {
-        rebuildRunning = false;
-      }
-    };
-
-    const scheduleRebuild = () => {
-      if (stopped) return;
-      if (rebuildTimer) clearTimeout(rebuildTimer);
-
-      rebuildTimer = setTimeout(() => {
-        void runRebuild();
-      }, toolEnv.serve.watcherDebounceMs);
-    };
-
-    const watchPaths = new Set<string>([rootDir]);
-    if (path.normalize(templatesRoot) !== path.normalize(rootDir)) {
-      watchPaths.add(templatesRoot);
+    async function rebuild() {
+      // A save during a failed build matters too. Always process the last save.
+      do {
+        pending = false;
+        try {
+          await build(rootDir, { ...options, liveReload: true, quiet: true }, logger);
+          buildVersion = String(Math.max(Date.now(), Number(buildVersion) + 1));
+          watchLogger.info("serve.rebuildSuccess", { version: buildVersion });
+        } catch (error) {
+          watchLogger.error("serve.rebuildError", { error: String(error) });
+        }
+      } while (pending && !stopped);
     }
 
-    const lastMtime = new Map<string, number>();
+    function scheduleRebuild() {
+      if (stopped) return;
+      clearTimeout(rebuildTimer);
+      rebuildTimer = setTimeout(() => {
+        if (running) pending = true;
+        else running = rebuild().finally(() => { running = undefined; });
+      }, toolEnv.serve.watcherDebounceMs);
+    }
 
-    // 3. File watchers (site root + fallback templates)
+    const watchPaths = [rootDir];
+    const relative = path.relative(rootDir, templatesRoot);
+    if (relative === ".." || relative.startsWith(".." + path.sep) || path.isAbsolute(relative)) {
+      watchPaths.push(templatesRoot);
+    }
+
     const watchers: FSWatcher[] = [];
-    for (const watchPath of watchPaths) {
-      const watcher = watch(
-        watchPath,
-        { recursive: true },
-        async (eventType, filename) => {
-          const name = filename?.toString() ?? "";
-
-          if (!name) {
-            watchLogger.debug("serve.watchEvent", {
-              eventType,
-              filename: "<unknown>",
-              base: watchPath,
-            });
-            if (rebuildRunning) {
-              rebuildPending = true;
-            }
-            scheduleRebuild();
-            return;
-          }
-          if (shouldIgnore(name)) return;
-
-          const fullPath = path.join(watchPath, name);
-          try {
-            const s = await stat(fullPath);
-            const prev = lastMtime.get(fullPath);
-            lastMtime.set(fullPath, s.mtimeMs);
-            if (prev != null && prev === s.mtimeMs) {
-              return; // ignore pure atime changes
-            }
-          } catch {
-            // ignore stat errors (deleted files etc.)
-          }
-
-          watchLogger.debug("serve.watchEvent", {
-            eventType,
-            filename: name,
-            base: watchPath,
-          });
-
-          if (rebuildRunning) {
-            rebuildPending = true;
-          }
-
+    try {
+      for (const watchPath of watchPaths) {
+        const watcher = watch(watchPath, { recursive: true }, (eventType, filename) => {
+          const full = path.resolve(watchPath, filename?.toString() ?? "");
+          if (path.relative(path.dirname(outputDir), full).startsWith(".webette-build-")) return;
+          if (ignored.some((dir) => full === dir || full.startsWith(dir + path.sep))) return;
+          watchLogger.debug("serve.watchEvent", { eventType, filename, base: watchPath });
           scheduleRebuild();
-        }
-      );
-      watchers.push(watcher);
+        });
+        watcher.on("error", (error) => watchLogger.error("serve.watchError", { error: String(error) }));
+        watchers.push(watcher);
+      }
+    } catch (error) {
+      for (const watcher of watchers) watcher.close();
+      await server.stop(true);
+      throw error;
     }
 
     watchLogger.debug("serve.watchReady", { rootDir, templatesRoot });
-
     scoped.info("serve.stopHint");
 
+    let closing: Promise<void> | undefined;
     return {
       port,
-      async stop() {
-        if (stopped) return;
+      stop() {
+        if (closing) return closing;
         stopped = true;
-
-        if (rebuildTimer) {
-          clearTimeout(rebuildTimer);
-          rebuildTimer = null;
-        }
-        for (const watcher of watchers) {
-          watcher.close();
-        }
-        await server.stop(true);
-
-        scoped.info("serve.stopped", { port });
+        clearTimeout(rebuildTimer);
+        for (const watcher of watchers) watcher.close();
+        closing = Promise.all([server.stop(true), running]).then(() => {
+          scoped.info("serve.stopped", { port });
+        });
+        return closing;
       },
     };
   } catch (error) {
-    const normalizedError =
-      error instanceof Error &&
-        /^Failed to start server\. Is port \d+ in use\?$/.test(error.message)
-        ? (() => {
-          // Bun can throw a generic message with a stale hardcoded port number.
-          error.message = `Failed to start server. Is port ${port} in use?`;
-          return error;
-        })()
-        : error;
-
-    const errorMessage =
-      normalizedError instanceof Error ? normalizedError.message : String(normalizedError);
-    const looksLikePortInUse =
-      normalizedError instanceof Error &&
-      (errorMessage.includes("EADDRINUSE") ||
-        /^Failed to start server\. Is port \d+ in use\?$/.test(errorMessage));
-
-    if (looksLikePortInUse) {
-      scoped.error("serve.portInUse", {
-        port: port,
-        error: errorMessage,
-      });
-      console.error(`\n${"=".repeat(60)}`);
-      console.error(`ERROR: Port ${port} is already in use!`);
-      console.error("\nPossible solutions:");
-      console.error(`  1. Kill the process using port ${port}`);
-      console.error("  2. Change the port in webette.tool.ts (or src/config/env.ts default)");
-      console.error("  3. Wait for the port to be freed");
-      console.error(`${"=".repeat(60)}\n`);
-    } else {
-      scoped.error("serve.startFailed", {
-        error: errorMessage,
-        stack: normalizedError instanceof Error ? normalizedError.stack : undefined,
-      });
-    }
-    throw normalizedError;
+    const message = error instanceof Error ? error.message : String(error);
+    const inUse = (error as NodeJS.ErrnoException).code === "EADDRINUSE" ||
+      /EADDRINUSE|Is port \d+ in use/.test(message);
+    scoped.error(inUse ? "serve.portInUse" : "serve.startFailed", {
+      port: requestedPort,
+      error: message,
+    });
+    throw error;
   }
 }

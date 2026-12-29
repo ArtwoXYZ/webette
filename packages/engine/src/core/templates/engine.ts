@@ -75,7 +75,7 @@ export async function resolveTemplatesRoots(options: {
   return { siteTemplatesRoot, hasSiteTemplates };
 }
 
-async function registerPartials(templatesRoot: string, logger?: Logger) {
+async function registerPartials(hb: typeof Handlebars, templatesRoot: string, logger?: Logger) {
   const partialsDir = path.join(templatesRoot, "partial");
 
   try {
@@ -86,7 +86,7 @@ async function registerPartials(templatesRoot: string, logger?: Logger) {
       const name = path.parse(entry.name).name;
       const partialPath = path.join(partialsDir, entry.name);
       const source = await readFile(partialPath, "utf8");
-      Handlebars.registerPartial(name, source);
+      hb.registerPartial(name, source);
     }
   } catch (err: any) {
     if (err?.code !== "ENOENT") {
@@ -98,7 +98,7 @@ async function registerPartials(templatesRoot: string, logger?: Logger) {
   }
 }
 
-async function registerLayouts(templatesRoot: string, logger?: Logger) {
+async function registerLayouts(hb: typeof Handlebars, templatesRoot: string, logger?: Logger) {
   const layoutsDir = path.join(templatesRoot, "layout");
 
   try {
@@ -109,7 +109,7 @@ async function registerLayouts(templatesRoot: string, logger?: Logger) {
       const name = path.parse(entry.name).name;
       const layoutPath = path.join(layoutsDir, entry.name);
       const source = await readFile(layoutPath, "utf8");
-      Handlebars.registerPartial(name, source);
+      hb.registerPartial(name, source);
     }
   } catch (err: any) {
     if (err?.code !== "ENOENT") {
@@ -133,7 +133,9 @@ export async function createTemplateRenderer(options: {
   pluginContext?: PluginContext;
 }): Promise<TemplateResolution> {
   const layoutPartialName = path.parse(options.defaultLayoutName).name || options.defaultLayoutName;
-  registerDefaultHelpers({ defaultLayoutName: layoutPartialName });
+  // Helpers and partials can be supplied by a site or an individual plugin.
+  const hb = Handlebars.create();
+  registerDefaultHelpers(hb, { defaultLayoutName: layoutPartialName });
 
   const { siteTemplatesRoot } = await resolveTemplatesRoots({
     rootDir: options.rootDir,
@@ -142,11 +144,11 @@ export async function createTemplateRenderer(options: {
     logger: options.logger,
   });
 
-  await registerLayouts(siteTemplatesRoot, options.logger);
-  await registerPartials(siteTemplatesRoot, options.logger);
+  await registerLayouts(hb, siteTemplatesRoot, options.logger);
+  await registerPartials(hb, siteTemplatesRoot, options.logger);
 
   if (options.plugins && options.plugins.length && options.pluginContext) {
-    await runExtendTemplates(options.plugins, options.pluginContext);
+    await runExtendTemplates(options.plugins, options.pluginContext, hb);
   }
 
   const wrapperCandidates = [
@@ -184,7 +186,7 @@ export async function createTemplateRenderer(options: {
   });
 
   const templateSource = await readFile(templatePath, "utf8");
-  const compiled = Handlebars.compile(templateSource);
+  const compiled = hb.compile(templateSource);
 
   return {
     templatePath,

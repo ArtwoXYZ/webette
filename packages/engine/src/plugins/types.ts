@@ -30,6 +30,10 @@ export type PluginContext = {
   logger: Logger;
   readContent: boolean;
   exportDir: string;
+  preview: boolean;
+  modelOnly: boolean;
+  /** Add a new file to this build, with a path relative to the output folder. */
+  writeOutput: (relativePath: string, content: string | Uint8Array) => Promise<void>;
   pluginId: string;
   addExpectedOutput: (relativePath: string) => void;
   addExpectedDir: (relativeDir: string) => void;

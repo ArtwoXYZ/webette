@@ -250,7 +250,7 @@ body.booting .screen-btn>button::after {
     opacity: 0 !important;
 }
 
-/* Blink at ~170 BPM: one on/off cycle = two beats. */
+/* One on/off cycle lasts two beats of the bundled loop. */
 @keyframes fx-blink {
 
     0%,
@@ -265,7 +265,7 @@ body.booting .screen-btn>button::after {
 }
 
 .fx-blink::after {
-    animation: fx-blink 0.7059s steps(1) infinite;
+    animation: fx-blink var(--two-beats, 895.522ms) steps(1) infinite;
 }
 
 /* ── On-screen buttons: fx sparks light up on hover ───────────── */
@@ -331,57 +331,299 @@ body.booting .screen-btn>button::after {
 }
 
 #screen-popup .popup-frame {
-    max-width: 80%;
-    border: round(calc(var(--unit-base) * 0.35), 1px) solid var(--black);
     background-color: var(--color-bg-screen);
-    padding: var(--unit-spacing-large);
     display: flex;
     flex-direction: column;
-    gap: var(--unit-spacing-large);
     align-items: center;
     text-align: center;
-    opacity: 0.92;
 }
 
-#screen-popup .popup-message {
-    font-family: var(--font-main);
-    font-size: var(--font-size-small);
-    font-weight: bold;
+#screen-popup .popup-message,
+#screen-popup .popup-actions :is(select, button) {
+    font: bold var(--font-size-small)/1.15 var(--font-main);
     color: var(--black);
-    text-transform: uppercase;
 }
 
-#screen-popup .popup-actions {
-    display: flex;
-    gap: var(--unit-spacing-large);
-    flex-wrap: wrap;
-    justify-content: center;
+#screen-popup .popup-message { text-transform: uppercase; }
+#screen-popup .popup-actions { display: flex; flex-wrap: wrap; justify-content: center; }
+#screen-popup .popup-actions :is(select, button) { border-radius: 100px; }
+#screen-popup .popup-actions button { background: var(--black); color: var(--color-bg-screen); }
+#screen-popup .popup-actions select {
+    flex-basis: 100%;
+    background: var(--color-bg-screen);
+    border: 2px solid;
 }
 
-#screen-popup .popup-actions button {
-    font-weight: bold;
-    font-family: var(--font-main);
-    font-size: var(--font-size-small);
-    color: var(--color-bg-screen);
-    background-color: var(--black);
-    border-radius: 100px;
-    padding: calc(var(--unit-spacing-small) * 0.5) calc(var(--unit-spacing-large) * 0.8);
+/* Only the next action gets the console's two sparks or its backlight. */
+.screen-btn > button.next-action::before,
+.screen-btn > button.next-action::after {
+    opacity: 1;
+}
+
+@keyframes guide {
+    0%, 100% { filter: brightness(1); }
+    48% { filter: brightness(1.13) drop-shadow(0 0 0.27em #fff5d5); }
+}
+
+body:not(.booting) .next-action {
+    animation: guide 1.8s ease-in-out 3;
+}
+
+#site-name, #reaction {
+    font: bold var(--font-size-small)/1.25 var(--font-main);
+    color: var(--black);
+}
+
+.screen-infos-section:nth-child(2) { min-width: 0; }
+
+#site-name:not([hidden]) {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
     opacity: 0.86;
 }
 
-#screen-popup .popup-actions .recent-folders {
-    flex-basis: 100%;
+#reaction {
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -105%);
+    background: var(--color-bg-screen);
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+#reaction:not(:empty) {
+    padding: 0.14em 0.52em;
+    border: 0.12em solid;
+}
+
+#reaction[data-state="failure"] { border-style: double; border-width: 0.25em; }
+#reaction[data-state="new"] { left: 52%; }
+#screen-bebettes:has([data-state="first"]) > div.lcd-item { opacity: 0.86; }
+
+/* An opaque LCD menu. Preserve the two bands and use the screen's own ink. */
+#screen { position: relative; }
+#screen-popup {
+    min-height: 0;
     min-width: 0;
-    font-weight: bold;
-    font-family: var(--font-main);
-    font-size: var(--font-size-small);
+    padding: clamp(3px, 1.6cqmin, 16px);
+    border-radius: inherit;
+    background: color-mix(in srgb, var(--color-bg-screen) 79%, transparent);
+}
+
+#screen-popup .popup-frame {
+    width: fit-content;
+    min-width: 0;
+    max-width: 100%;
+    max-height: 100%;
+    border: max(2px, calc(var(--unit-base) * 0.25)) solid var(--black);
+    padding: clamp(4px, 1.6cqmin, 15px);
+    gap: clamp(4px, 1.5cqmin, 15px);
+    overflow: auto;
+    opacity: 1;
     color: var(--black);
-    background-color: var(--color-bg-screen);
-    border: round(calc(var(--unit-base) * 0.25), 1px) solid var(--black);
-    border-radius: 100px;
-    padding: calc(var(--unit-spacing-small) * 0.5) var(--unit-spacing-large);
+    line-height: 1.24;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--black) transparent;
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+#screen-popup .popup-message {
+    overflow-wrap: anywhere;
+    line-height: 1.2;
+}
+
+#screen-popup .popup-actions {
+    align-items: center;
+    gap: clamp(5px, 1.15cqmin, 12px);
+    max-width: 100%;
+}
+
+#screen-popup .popup-actions :is(select, button) {
+    opacity: 1;
+    min-height: 1.85em;
+    min-width: 0;
+    max-width: 100%;
+    line-height: 1.15;
+    padding: 0.28em 0.74em;
+    overflow-wrap: anywhere;
+    cursor: pointer;
 }
 
 #screen-popup .popup-actions button:hover {
-    opacity: 1;
+    box-shadow: inset 0 0 0 0.12em var(--black);
+    background-color: var(--color-bg-screen);
+    color: var(--black);
 }
+
+#screen-popup .popup-content:not([hidden]) {
+    width: 100%;
+    max-width: 100%;
+    min-height: 0;
+    font: normal var(--font-size-small)/1.35 var(--font-main);
+    overflow: auto;
+    overflow-wrap: anywhere;
+    scrollbar-width: thin;
+}
+
+#screen-popup .text-panel { white-space: pre-wrap; }
+
+#screen-popup.has-content .popup-frame { width: 100%; }
+#screen-popup:has(.journal) .popup-frame { height: 100%; }
+#screen-popup:has(.journal) .popup-content { flex: 1; }
+.journal {
+    height: 100%;
+    display: flex;
+    flex-flow: column;
+    text-align: left;
+}
+
+.journal ol {
+    flex: 1;
+    overflow: auto;
+    scrollbar-width: thin;
+    scroll-padding-bottom: 0.25em;
+    list-style: none;
+    padding: 0.25em;
+}
+
+.journal li { margin: 0.12em 0; }
+.journal li.log-error { background: var(--black); color: var(--color-bg-screen); }
+.journal li.log-warn { font-weight: bold; }
+.journal p { text-align: center; }
+
+#console-bezel :focus-visible {
+    outline: 2px solid var(--black);
+    outline-offset: 3px;
+}
+
+#console-bezel .journal ol:focus-visible { outline-offset: -2px; }
+
+@media (max-height: 410px), (max-width: 420px) {
+    #screen-popup .popup-frame { padding: 5px; gap: 5px; }
+    #screen-popup { padding: 3px; }
+    #screen-popup .popup-actions :is(select, button) { padding: 0.2em 0.55em; }
+    #screen-popup .popup-actions { gap: 6px; }
+    #screen-popup .popup-message { text-transform: none; }
+    #screen-popup.has-content .popup-content { min-height: 2.4em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #console-bezel *, #console-bezel::after, #console-bezel *::after, #console-bezel *::before {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* The clip on a physical key also clips its shadows. Light its socket. */
+.btn-container:has(.next-action) {
+    border-radius: var(--unit-radius);
+    box-shadow: 0 0 0 0.26em #fff5d5, 0 0 0.8em 0.38em #fff5d590;
+}
+
+#console-bezel .btn-container:has(:focus-visible) {
+    outline: 2px solid var(--black);
+    outline-offset: 4px;
+}
+
+#screen-popup.has-content .popup-actions { flex-shrink: 0; }
+#screen-popup.has-content .popup-message { flex-shrink: 0; }
+#screen-popup .popup-actions button { min-height: max(24px, 1.85em); }
+
+/* Compact landscape windows have a power switch just above Mute. */
+@media (aspect-ratio > 85/75) and (max-width: 640px),
+       (aspect-ratio > 85/75) and (max-height: 430px) {
+    html.window-frameless #console-right .side-top {
+        padding-top: 21px;
+    }
+}
+
+@media (aspect-ratio > 85/75) and (max-width: 410px) {
+    .side-top .side-btn-container { padding-inline: 0; margin-inline: 0; }
+    .console-side label { font-size: clamp(9px, 3.1vw, 11px); }
+    #version span { font-size: 9px; border-width: 1px; }
+    header h1 { font-size: 12px; }
+    #screen-infos { padding: 0 3px; grid-template-columns: minmax(0, 1fr) auto; }
+    #screen-infos .screen-infos-section:first-child { display: none; }
+    #screen-infos .screen-infos-section .ready { font-size: 10px; padding: 0.2em; border-width: 1px; }
+    #screen-infos .screen-btn { margin: 0; }
+    #screen-infos .screen-btn button { padding: 3px 4px; font-size: 10px; }
+    #screen-bebettes { gap: var(--unit-spacing-small); }
+    #reaction { font-size: 9px; }
+    #screen-popup .popup-actions button { padding: 0.18em 0.42em; }
+}
+
+@media (max-width: 460px) and (max-aspect-ratio: 85/75) {
+    html.window-frameless #console-bezel { min-width: 0; min-height: 0; }
+    html.window-frameless #power { --power-size: 28px; }
+    #console-panel #screen-bezel { margin-top: 0.6em; }
+}
+
+@media (max-height: 300px) and (max-width: 370px) {
+    html.window-frameless #console-bezel { min-width: 0; min-height: 0; }
+    #console-main { min-width: 0; }
+    .console-side label { font-size: 9px; }
+    #console-panel #screen-infos .screen-btn > button { font-size: 10px; }
+    #screen-infos .ready { white-space: nowrap; }
+}
+
+/* The console's embossed labels are for physical buttons, not the LCD. */
+#screen-popup :is(.popup-message, .popup-actions) { flex-shrink: 0; }
+
+#site-settings {
+    display: grid;
+    gap: 0.6em;
+    padding: 4px;
+    text-align: left;
+}
+
+#site-settings label {
+    all: unset;
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: 0.6em;
+    min-width: 0;
+    cursor: pointer;
+}
+
+#site-settings label:has([type="checkbox"]) {
+    grid-template-columns: 1fr auto;
+    min-height: 1.8em;
+}
+
+#site-settings :is(input, select) {
+    width: 100%;
+    min-width: 0;
+    min-height: 2em;
+    border: 0.1em solid;
+    border-radius: 0.24em;
+    padding: 0.2em 0.36em;
+    font: inherit;
+    line-height: 1.2;
+    color: var(--black);
+    background-color: var(--color-bg-screen);
+    -webkit-user-select: text;
+    user-select: text;
+    appearance: auto;
+}
+
+#site-settings input[type="checkbox"] {
+    width: 1.35em;
+    height: 1.35em;
+    min-height: 0;
+    cursor: pointer;
+    accent-color: var(--black);
+}
+
+#site-settings :is(input, select):focus-visible {
+    outline: 2px solid var(--black);
+    outline-offset: 1px;
+}
+
+#site-settings [role="alert"] { font-weight: bold; }

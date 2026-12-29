@@ -31,6 +31,7 @@ export const host: Host = {
   rememberRecentFolder: (params) => ask("rememberRecentFolder", params),
   setLocale: (params) => ask("setLocale", params),
 
+  reportCheck: async () => false,
   pickFolder: async () => {
     const typed = window.prompt(
       "Preview mode: path of the site folder on the machine running webette"
@@ -56,7 +57,7 @@ export const host: Host = {
 
   closeWindow: async () => {
     console.info("[preview] the desktop app would close its window");
-    return true;
+    return false;
   },
 
   getWindowFrame: async () => ({

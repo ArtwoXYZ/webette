@@ -1,17 +1,10 @@
-/**
- * Output pruning for `overwrite=replace-files`.
- *
- * Deletes files in the output directory that aren't expected for the current build.
- */
-
-import { readdir } from "node:fs/promises";
+/** Asset directory protection and incremental output publication. */
+import { mkdir, readdir, rename } from "node:fs/promises";
 import * as path from "node:path";
-import type { Logger } from "../../../logging/logger";
-import type { WebetteEnv } from "../../../config/env";
-import { DEFAULT_PAGE_FILENAME } from "./render-to-file";
-import type { Block, Collection, Entry, Site } from "../../model";
-import { removeEmptyDirectories, rmWithRetries } from "../../../utils/fs";
-import { normalizeRouteSlashes } from "../../../utils/path";
+import type { BuildConfig } from "../types";
+import type { Block, Entry, Site } from "../../model";
+import { rmWithRetries } from "../../../utils/fs";
+import { checkOutputName } from "../../../utils/path";
 
 export type ExpectedOutputsRegistry = {
   addExpectedOutput: (relativePath: string) => void;
@@ -82,8 +75,10 @@ export function collectProtectedDirs(options: {
     if (!route) return;
     const rel = route.replace(/^[/\\]+/, "");
     if (!rel) return;
+    checkOutputName(rel);
     const abs = path.join(outputDir, rel);
     let dir = path.dirname(abs);
+    if (path.normalize(dir) === path.normalize(outputDir)) return;
     const normalizedOutput = path.normalize(outputDir);
     while (dir && path.normalize(dir).startsWith(normalizedOutput)) {
       addDir(dir);
@@ -130,182 +125,57 @@ export function collectProtectedDirs(options: {
   return dirsToCover;
 }
 
-export async function pruneOrphans(options: {
-  outputDir: string;
-  exportDir: string;
-  site: Site;
-  includeDrafts: boolean;
-  overwrite: WebetteEnv["build"]["overwrite"];
-  generateIndex: boolean;
-  writeHtaccess: boolean;
-  writeNginxSample: boolean;
-  protectedDirs?: Set<string>;
-  pluginExpected: ExpectedOutputsRegistry;
-  logger: Logger;
-}): Promise<void> {
-  const {
-    outputDir,
-    exportDir,
-    site,
-    includeDrafts,
-    overwrite,
-    generateIndex,
-    writeHtaccess,
-    writeNginxSample,
-    protectedDirs,
-    pluginExpected,
-    logger,
-  } = options;
+/**
+ * A preview keeps its output folder and unchanged pages. The finished
+ * build tells us which files to keep, including media produced by plugins.
+ */
+export async function publishFiles(config: BuildConfig, staged: string) {
+  const { outputDir, scoped, pluginExpected } = config;
+  const { expectedOutputs, expectedPrefixes } = pluginExpected;
+  const keep = (file: string) =>
+    expectedOutputs.has(file) || [...expectedPrefixes].some(prefix => file.startsWith(prefix));
 
-  if (overwrite === "replace-all") {
-    await removeEmptyDirectories(outputDir, outputDir);
-    return;
-  }
-
-  logger.info("build.outputPruneStarted");
-
-  const expectedOutputs = new Set<string>();
-  const expectedPrefixes = new Set<string>(pluginExpected.expectedPrefixes);
-
-  const addOutput = (relPath: string | undefined) => {
-    if (!relPath) return;
-    const normalized = relPath.replace(/^[/\\]+/, "");
-    if (normalized) expectedOutputs.add(path.normalize(normalized));
-  };
-
-  for (const extra of pluginExpected.expectedOutputs) {
-    addOutput(extra);
-  }
-
-  if (protectedDirs && protectedDirs.size) {
-    for (const dirPath of protectedDirs) {
-      const rel = path.relative(outputDir, dirPath).replace(/\\+/g, "/");
-      addOutput(path.join(rel, DEFAULT_PAGE_FILENAME));
-    }
-  }
-
-  const exportRel = path.relative(outputDir, exportDir);
-  addOutput(path.join(exportRel, "site.json"));
-  for (const collection of site.collections ?? []) {
-    const colDir = path.join(exportRel, "entries", collection.slug || collection.id);
-    for (const entry of collection.entries) {
-      if (!includeDrafts && entry.isDraft) continue;
-      addOutput(path.join(colDir, `${entry.slug || entry.id}.json`));
-    }
-  }
-
-  for (const entry of site.rootEntries ?? []) {
-    if (!includeDrafts && entry.isDraft) continue;
-    addOutput(path.join(exportRel, "root-entries", `${entry.slug || entry.id}.json`));
-  }
-  if (site.indexes?.root) {
-    addOutput(path.join(exportRel, "indexes", "root.json"));
-  }
-  for (const collectionKey of Object.keys(site.indexes?.collections ?? {})) {
-    addOutput(path.join(exportRel, "indexes", "collections", `${collectionKey}.json`));
-  }
-
-  const addEntryPage = (entry: Entry, collection?: Collection) => {
-    const routeRelative = entry.route
-      ? normalizeRouteSlashes(entry.route)
-      : collection
-        ? path.join(collection.slug || collection.id, entry.slug || entry.id)
-        : (entry.slug || entry.id);
-    addOutput(path.join(routeRelative, DEFAULT_PAGE_FILENAME));
-  };
-
-  if (generateIndex) {
-    addOutput(DEFAULT_PAGE_FILENAME);
-    for (const collection of site.collections ?? []) {
-      const routeRelative = collection.route
-        ? normalizeRouteSlashes(collection.route)
-        : collection.slug || collection.id;
-      const collectionIndex = routeRelative
-        ? path.join(routeRelative, DEFAULT_PAGE_FILENAME)
-        : DEFAULT_PAGE_FILENAME;
-      addOutput(collectionIndex);
-    }
-  }
-
-  addOutput("404.html");
-  addOutput("sitemap.xml");
-  if (writeHtaccess) addOutput(".htaccess");
-  if (writeNginxSample) addOutput("nginx.conf");
-
-  const collectBlocks = (blocks: Block[]) => {
-    for (const blk of blocks) {
-      if (blk.route) addOutput(blk.route);
-      if (blk.content?.variants) {
-        for (const variant of blk.content.variants) {
-          if (variant.route) addOutput(variant.route);
-        }
+  async function update(relative: string) {
+    const source = path.join(staged, relative);
+    const target = path.join(outputDir, relative);
+    const files = await readdir(source, { withFileTypes: true }).catch((error: NodeJS.ErrnoException) => {
+      if (error.code === "ENOENT") return [];
+      throw error;
+    });
+    const old = new Map((await readdir(target, { withFileTypes: true })).map(item => [item.name, item]));
+    for (const file of files) {
+      const previous = old.get(file.name);
+      old.delete(file.name);
+      const name = path.join(relative, file.name);
+      const from = path.join(source, file.name);
+      const to = path.join(target, file.name);
+      if (file.isDirectory() && previous?.isDirectory()) {
+        await update(name);
+        continue;
       }
-      if (blk.subBlocks) collectBlocks(blk.subBlocks);
-    }
-  };
-
-  for (const collection of site.collections ?? []) {
-    for (const entry of collection.entries) {
-      if (!includeDrafts && entry.isDraft) continue;
-      collectBlocks(entry.blocks);
-      addEntryPage(entry, collection);
-    }
-  }
-  for (const entry of site.rootEntries ?? []) {
-    if (!includeDrafts && entry.isDraft) continue;
-    collectBlocks(entry.blocks);
-    addEntryPage(entry);
-  }
-
-  if (site.indexes?.root) {
-    if (includeDrafts || !site.indexes.root.isDraft) {
-      collectBlocks(site.indexes.root.blocks);
-    }
-  }
-  for (const entry of Object.values(site.indexes?.collections ?? {})) {
-    if (!includeDrafts && entry.isDraft) continue;
-    collectBlocks(entry.blocks);
-  }
-
-  for (const collection of site.collections ?? []) {
-    if (collection.assets) {
-      collectBlocks(collection.assets);
-    }
-  }
-
-  const listFilesRecursive = async (dir: string): Promise<string[]> => {
-    const results: string[] = [];
-    const entries = await readdir(dir, { withFileTypes: true }).catch(() => []);
-    for (const item of entries) {
-      const rel = path.join(path.relative(outputDir, dir), item.name);
-      if (item.isDirectory()) {
-        results.push(...(await listFilesRecursive(path.join(dir, item.name))));
-      } else {
-        results.push(path.normalize(rel));
+      if (previous?.isFile() && file.isFile()) {
+        // Avoid loading a large video into memory just to compare it.
+        const next = Bun.file(from);
+        if (next.size <= 1024 * 1024 && next.size === Bun.file(to).size &&
+            Buffer.compare(await next.bytes(), await Bun.file(to).bytes()) === 0) continue;
+      } else if (previous) {
+        await rmWithRetries(to, { recursive: true, force: true });
       }
+      await rename(from, to);
     }
-    return results;
-  };
-
-  const existingFiles = await listFilesRecursive(outputDir);
-  const toDelete = existingFiles.filter((file) => {
-    const normalizedFile = file.replace(/^[/\\]+/, "");
-    const keepByFile = expectedOutputs.has(normalizedFile);
-    const keepByPrefix = Array.from(expectedPrefixes).some((prefix) =>
-      normalizedFile.startsWith(prefix)
-    );
-    return !(keepByFile || keepByPrefix);
-  });
-
-  for (const rel of toDelete) {
-    const abs = path.join(outputDir, rel);
-    try {
-      await rmWithRetries(abs, { force: true });
-      logger.info("build.outputPruned", { path: abs });
-    } catch (err) {
-      logger.warn("build.outputPruneFailed", { path: abs, error: String(err) });
+    for (const file of old.values()) {
+      const name = path.join(relative, file.name);
+      if (keep(name)) continue;
+      const to = path.join(target, file.name);
+      if (file.isDirectory()) {
+        await update(name);
+        if ((await readdir(to)).length) continue;
+      }
+      await rmWithRetries(to, { recursive: file.isDirectory(), force: true });
+      scoped.debug("build.outputPruned", { path: to });
     }
   }
 
-  await removeEmptyDirectories(outputDir, outputDir);
+  await mkdir(outputDir, { recursive: true });
+  await update("");
 }

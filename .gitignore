@@ -46,3 +46,9 @@ packages/app/artifacts/
 .vscode
 .claude
 
+# Electrobun 2 projects the platform SDK locally.
+.hutch/
+.cottontail-tmp/
+
+# Output staged during a build
+.webette-build-*/
