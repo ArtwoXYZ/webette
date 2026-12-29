@@ -142,6 +142,7 @@ html.ready body:has(> .project) {
   display: block;
   width: 100%;
   height: auto;
+  object-fit: contain;
   filter: drop-shadow(0 3px 4px #1809081a) drop-shadow(0 10px 12px #160b0a1f);
 }
 .film { cursor: pointer; }

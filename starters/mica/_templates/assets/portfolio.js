@@ -39,8 +39,13 @@ function arrange() {
   if (width <= 0 || height <= 0) return;
   const ratios = media.map(link => {
     const item = link.firstElementChild;
-    const w = item.videoWidth || item.naturalWidth || item.width;
-    const h = item.videoHeight || item.naturalHeight || item.height;
+    const w = item.videoWidth || item.naturalWidth;
+    const h = item.videoHeight || item.naturalHeight;
+    // Responsive files round their dimensions differently. Use the original
+    // proportions unless the browser has rotated the photo.
+    const width = Number(item.getAttribute("width"));
+    const height = Number(item.getAttribute("height"));
+    if (width && height && (!w || (w > h) === (width > height))) return width / height;
     return w && h ? w / h : 16 / 9;
   });
   let size = 0;
@@ -57,9 +62,11 @@ function arrange() {
   const minimum = media.length > 4 ? Math.min(140, height) : 0;
   size = Math.min(height * cap, Math.max(minimum, size));
   media.forEach((link, index) => {
-    const w = Math.min(width, Math.max(1, Math.floor(size * ratios[index]))) + "px";
+    const w = Math.min(width, Math.max(1, size * ratios[index])) + "px";
     link.style.setProperty("--w", w);
-    if (link.firstElementChild.srcset) link.firstElementChild.sizes = w;
+    const item = link.firstElementChild;
+    item.style.aspectRatio = ratios[index];
+    if (item.srcset) item.sizes = w;
   });
 }
 
