@@ -97,6 +97,17 @@ explorer (never a file, which would launch the program tied to it).
 
 webette has no telemetry or automatic update checks.
 
+**Webette Nightly** stores its own settings and editable tutorials under
+`org.webette.desktop.nightly`. A site you open in both apps is the same
+folder on disk. Try new builds on a copy.
+
+In Nightly, **Settings → Updates → Check for updates** asks GitHub for
+the release files for this operating system and processor. **Download**
+requests an update for the installed build. GitHub and its download hosts
+see ordinary network information such as your IP address. The app sends
+no site files or settings. **Restart and install** replaces Nightly after
+the preview stops. The browser preview has no access to the updater.
+
 ## Host
 
 **Prepare a copy** renders directly from the site to a new local folder.

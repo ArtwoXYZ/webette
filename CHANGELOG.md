@@ -8,6 +8,11 @@ The format and the release steps are described in
 
 ### Added
 
+- Install **Webette Nightly** alongside webette to try upcoming changes.
+  In **Settings → Updates**, check for a new build, download it and
+  restart when you’re ready. Nightly keeps its own settings and editable
+  Playground folders.
+
 - Try [Mica](starters/mica/README.md), a portfolio example in the source
   repository. Give each project a folder. The first picture sets its
   background when you build the site. Browse the projects with the arrow

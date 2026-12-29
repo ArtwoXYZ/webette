@@ -5,13 +5,14 @@
  *
  * Electrobun only builds for its host, so the release workflow
  * (`.github/workflows/release.yml`) runs this once per system. The result
- * is a single file in `packages/app/artifacts/`, named after webette and
- * its version.
+ * goes into `packages/app/artifacts/`. Nightly also keeps the files
+ * the installed app uses to update itself.
  */
 
 import * as fs from "node:fs";
 import * as path from "node:path";
-import { ARTIFACT_FOLDER, distributableFor } from "./app-artifacts";
+import { ARTIFACT_FOLDER, distributableFor, nightlyFiles } from "./app-artifacts";
+import { NIGHTLY } from "../packages/app/src/shared/nightly";
 
 const root = path.resolve(import.meta.dir, "..");
 const appDir = path.join(root, "packages", "app");
@@ -25,7 +26,8 @@ try {
   const { version } = (await Bun.file(path.join(appDir, "package.json")).json()) as {
     version: string;
   };
-  const { built, published } = distributableFor(version, process.platform, process.arch);
+  const nightly = process.env.WEBETTE_NIGHTLY;
+  const { built, published } = distributableFor(version, process.platform, process.arch, !!nightly);
 
   // Ship just the tutorial sources tracked by Git. Never include a local
   // preview, project logs or files someone added while trying the example.
@@ -58,13 +60,25 @@ try {
     throw new Error(`The build finished without producing ${built}.`);
   }
 
-  // Electrobun also writes what its updater would download (a second
-  // archive and `update.json`). In-app update is not wired yet: only the
-  // installer is kept, so the folder holds exactly what gets published.
+  const keep = new Set([published]);
+  if (nightly) {
+    const files = nightlyFiles(process.platform, process.arch);
+    for (const name of Object.values(files)) {
+      if (!fs.statSync(path.join(artifactDir, name)).size) throw new Error(`Empty update file: ${name}`);
+      keep.add(name);
+    }
+    const manifest = await Bun.file(path.join(artifactDir, files.manifest)).json();
+    const checksum = await Bun.file(path.join(artifactDir, files.checksum)).json();
+    if (manifest.identifier !== NIGHTLY.identifier || manifest.version !== `${version}-nightly.${nightly}` ||
+        manifest.artifact?.file !== files.bundle || !manifest.hash || manifest.hash !== checksum.hash ||
+        !/^[a-f0-9]{64}$/.test(checksum.tarSha256) || !(checksum.tarSize > 0)) {
+      throw new Error("The Nightly update does not match this installer.");
+    }
+  }
   const publishedPath = path.join(artifactDir, published);
   fs.renameSync(builtPath, publishedPath);
   for (const name of fs.readdirSync(artifactDir)) {
-    if (name !== published) fs.rmSync(path.join(artifactDir, name), { recursive: true });
+    if (!keep.has(name)) fs.rmSync(path.join(artifactDir, name), { recursive: true });
   }
 
   const { size } = fs.statSync(publishedPath);

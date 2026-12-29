@@ -14,6 +14,7 @@ import type { Cartridge, StarterResult } from "../shared/cartridge";
 import type { AudioSettings } from "../shared/audio-settings";
 import type { Locale } from "./i18n";
 import type { WindowFrame } from "../shared/window-frame";
+import type { UpdateAction, UpdateResult } from "../shared/nightly";
 
 export type HostRequests = {
   apiFetch: {
@@ -26,12 +27,14 @@ export type HostRequests = {
       hasTutorial: boolean;
       events: string;
       selfCheck?: boolean;
+      nightly?: number;
       hosting: "desktop" | "copy" | "off";
       recentFolders: string[];
       locale: Locale | null;
       audio: AudioSettings;
     };
   };
+  updateNightly: { params: { action: UpdateAction }; response: UpdateResult };
   openTutorial: { params: { locale: Locale }; response: string | null };
   reportCheck: { params: { ok: boolean; error?: string }; response: boolean };
   insertStarter: {

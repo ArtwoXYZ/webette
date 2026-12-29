@@ -18,9 +18,12 @@ import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
 import { ARTIFACT_FOLDER, distributableFor } from "./app-artifacts";
+import { NIGHTLY } from "../packages/app/src/shared/nightly";
 
 const root = path.resolve(import.meta.dir, "..");
-const IDENTIFIER = "org.webette.desktop";
+const nightly = process.env.WEBETTE_NIGHTLY;
+const IDENTIFIER = nightly ? NIGHTLY.identifier : "org.webette.desktop";
+const appName = nightly ? NIGHTLY.name : "Webette";
 const TIMEOUT_MS = 5 * 60_000;
 const SCREENSHOT = path.join(root, "packages", "app", "build", "screenshot.png");
 
@@ -104,21 +107,25 @@ async function install(installer: string, workDir: string): Promise<string> {
   if (process.platform === "darwin") {
     // The disk image holds the app: copy it out, as people drag it out.
     const mount = path.join(workDir, "volume");
+    const app = path.join(workDir, `${appName}.app`);
     run(["hdiutil", "attach", "-nobrowse", "-readonly", "-mountpoint", mount, installer], workDir);
     try {
-      run(["cp", "-R", path.join(mount, "Webette.app"), workDir], workDir);
+      const bundle = fs.readdirSync(mount).find(name =>
+        name.replaceAll(" ", "") === `${appName.replaceAll(" ", "")}.app`);
+      if (!bundle) throw new Error(`Missing ${appName} on the disk image.`);
+      run(["cp", "-R", path.join(mount, bundle), app], workDir);
     } finally {
       run(["hdiutil", "detach", mount], workDir);
     }
     // A bundle whose signature does not hold is reported as "damaged" once
     // downloaded, with no way to open it: refuse it here.
-    run(["codesign", "--verify", "--deep", "--strict", "--verbose=2", path.join(workDir, "Webette.app")], workDir);
-    return path.join(workDir, "Webette.app", "Contents", "MacOS", "launcher");
+    run(["codesign", "--verify", "--deep", "--strict", "--verbose=2", app], workDir);
+    return path.join(app, "Contents", "MacOS", "launcher");
   }
 
   // Linux and Windows: unpack the download, run the setup program it holds.
   run(["tar", "-xf", installer, "-C", workDir], workDir);
-  const setup = findFile(workDir, process.platform === "win32" ? "Webette-Setup.exe" : "installer");
+  const setup = findFile(workDir, process.platform === "win32" ? `${appName}-Setup.exe` : "installer");
   if (!setup) throw new Error(`No setup program in ${path.basename(installer)}.`);
   if (process.platform === "win32") await installOnWindows(setup);
   else run([setup], path.dirname(setup));
@@ -141,7 +148,7 @@ try {
   const { version } = (await Bun.file(path.join(root, "packages", "app", "package.json")).json()) as {
     version: string;
   };
-  const { published } = distributableFor(version, process.platform, process.arch);
+  const { published } = distributableFor(version, process.platform, process.arch, !!nightly);
   const installer = path.join(root, ARTIFACT_FOLDER, published);
   if (!fs.existsSync(installer)) {
     throw new Error(`No ${published}: run "bun run package:app" first.`);
@@ -149,6 +156,10 @@ try {
 
   const workDir = fs.mkdtempSync(path.join(os.tmpdir(), "webette-check-"));
   const launcher = await install(installer, workDir);
+  fs.copyFileSync(
+    path.join(root, "websites/hub.webette.org/_templates/assets/downloads/starter-carnet.zip"),
+    path.join(workDir, "starter-carnet.zip")
+  );
   const resultFile = path.join(workDir, "result.json");
   console.log(`Starting ${launcher}`);
 
@@ -184,6 +195,7 @@ try {
     );
   }
   const result = JSON.parse(resultText) as {
+    nightly?: number;
     uiLoaded?: boolean;
     fitsDisplay?: boolean;
     console?: { ok: boolean; error?: string };
@@ -195,6 +207,9 @@ try {
   };
   console.log(JSON.stringify(result, null, 2));
   if (!result.uiLoaded) throw new Error("The window did not load the interface.");
+  if (result.nightly !== (nightly ? Number(nightly) : undefined)) {
+    throw new Error("The installed edition does not match the requested build.");
+  }
   if (!result.console?.ok) throw new Error(result.console?.error ?? "The console did not respond.");
   if (!result.fitsDisplay) throw new Error("The console does not fit in the desktop work area.");
   if (!result.previewOpened) throw new Error("Website did not open the preview.");

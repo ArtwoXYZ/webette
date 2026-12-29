@@ -2,6 +2,7 @@ import "./env";
 import { hasTutorial, openTutorial } from "../shared/tutorial";
 import { audioSettings, type AudioSettings } from "../shared/audio-settings";
 import { publisher } from "./publication";
+import { nightlyUpdates } from "./nightly";
 import { saveCopy } from "../shared/site-copy";
 import { MAX_RECENT_FOLDERS, rememberFolder } from "../shared/recent-folders";
 import { cartridgeSlot } from "../shared/cartridge";
@@ -11,6 +12,7 @@ import type { HostRequests } from "../web/host-types";
 import {
   BrowserWindow,
   Screen,
+  Updater,
   Utils,
   defineElectrobunRPC,
   type ElectrobunRPCSchema,
@@ -97,6 +99,12 @@ const uiServer = Bun.serve({
 // ── Tutorial site resolution ────────────────────────────────────
 const bundled = path.resolve(import.meta.dir, "..");
 const installed = hasTutorial(bundled);
+const nightly = installed
+  ? await nightlyUpdates(Updater, async () => !!(await apiStatus()).serve).catch(error => {
+    console.error("Could not read the installed edition", error);
+    return undefined;
+  })
+  : undefined;
 const tutorialRoot = installed ? bundled : [
   process.cwd(),
   path.resolve(import.meta.dir, "../../../../../.."),
@@ -225,7 +233,11 @@ const rpc = defineElectrobunRPC<AppRPC>("bun", {
       getBootstrap: () => {
         if (selfCheckFile) windowRequests.push("getBootstrap");
         const state = loadAppState();
-        return { hasTutorial: !!tutorialRoot, events: bridge.events, hosting: "desktop", selfCheck: !!selfCheckFile, ...state };
+        return { hasTutorial: !!tutorialRoot, events: bridge.events, hosting: "desktop", selfCheck: !!selfCheckFile, nightly: nightly?.number, ...state };
+      },
+      updateNightly: async (params: unknown) => {
+        if (!nightly) return { status: "failed" };
+        return nightly.run((params as HostRequests["updateNightly"]["params"]).action);
       },
       openTutorial: async (params: unknown) => {
         if (!tutorialRoot) return null;
@@ -260,6 +272,7 @@ const rpc = defineElectrobunRPC<AppRPC>("bun", {
         return true;
       },
       insertStarter: async () => {
+        if (selfCheckFile) return slot.insert(path.join(path.dirname(selfCheckFile), "starter-carnet.zip"));
         const downloads = Utils.paths.downloads;
         const picked = await Utils.openFileDialog({
           startingFolder: fs.statSync(downloads, { throwIfNoEntry: false })?.isDirectory() ? downloads : Utils.paths.home,
@@ -330,7 +343,7 @@ const rpc = defineElectrobunRPC<AppRPC>("bun", {
 const isFrameless = process.platform === "win32" || process.platform === "darwin";
 const workArea = getWorkArea(Screen.getPrimaryDisplay());
 const win = new BrowserWindow({
-  title: "Webette",
+  title: nightly ? "Webette Nightly" : "Webette",
   frame: workArea ? getInitialWindowFrame(workArea, isFrameless) : { width: 800, height: 546 },
   url: `http://127.0.0.1:${uiServer.port}/main/index.html${isFrameless ? "?frameless=1" : ""}`,
   titleBarStyle: isFrameless ? "hidden" : "default",
@@ -372,6 +385,7 @@ async function runSelfCheck(resultFile: string): Promise<void> {
     const deadline = Date.now() + 260_000;
     while (!checkResult && Date.now() < deadline) await Bun.sleep(200);
     result.uiLoaded = uiRequested;
+    result.nightly = nightly?.number;
     const frame = win.getFrame();
     result.windowFrame = frame;
     result.workArea = workArea;

@@ -139,10 +139,12 @@ choice would otherwise be re-debated; remove one when it stops being true.
   writes the result to a file and quits. Reason: a package can build fine and
   still fail to start (a missing native binary, a path that only exists in
   the repository).
-- **In-app update is not wired yet.** Electrobun has an updater, but it reads
-  its files from one fixed web address under its own file names, and nothing
-  in the app asks for updates yet. Until then people download each version
-  from the release page, and `package:app` keeps only the installer.
+- **Nightly updates on request.** Nightly has a distinct application name
+  and identifier so shortcuts, settings and editable tutorials stay apart.
+  Both editions use Electrobun’s default channel inside their own install.
+  The Nightly updater reads a fixed GitHub prerelease URL. It never consults
+  the latest stable release. The person chooses when to check, download and
+  restart. Regular releases still contain just the installers.
 
 - **Host works without a webette account.** Prepare a fresh copy for any
   static host. The optional desktop transfer uses the installed OpenSSH

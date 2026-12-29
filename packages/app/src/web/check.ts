@@ -65,12 +65,26 @@ export async function checkConsole(frameless: boolean) {
     if (guided && getComputedStyle(folder).animationPlayState !== "paused") {
       throw new Error("Opening the menu did not pause the Folder cue");
     }
+    await action("starter.insert");
+    await action("starter.load");
+    await waitFor("loaded cartridge", () => element(".cartridge-slot.loaded:not(.reading)"));
+    await waitFor("starter folder name", () => element(".starter-details input"));
+    await action("starter.eject");
     await action("folder.tutorial");
     const mounted = () => element("#site-name:not([hidden])")?.textContent ===
       (getLocale() === "fr" ? "tutorial-fr" : "tutorial") && element("#dev.next-action");
     await waitFor("mounted site", mounted);
     const original = getLocale();
     await click("#settings");
+    const nightly = (await host.getBootstrap()).nightly;
+    if (nightly) {
+      await action("settings.updates");
+      if (element(".output strong")?.textContent !== `Nightly ${nightly}` ||
+          !element(".popup-actions")?.textContent?.includes(t("nightly.check"))) {
+        throw new Error("The installed Nightly does not offer a manual update check");
+      }
+      await action("common.back");
+    }
     await action("settings.language");
     await action(original === "fr" ? "settings.english" : "settings.french");
     await waitFor("language change", () => getLocale() !== original);

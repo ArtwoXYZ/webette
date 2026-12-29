@@ -156,6 +156,38 @@ Each release carries one installer per system:
   visible to the owner. Delete it once tried
   (`gh release delete test-<run> --repo ArtwoXYZ/webette`).
 
+### Webette Nightly
+
+The [Nightly prerelease](https://github.com/ArtwoXYZ/webette/releases/tag/nightly)
+is for hands-on tests. Its builds are started by hand. The console shows
+the workflow run number. Each Nightly keeps the engine version and adds
+`-nightly.<run>` to the desktop package version. Release tags keep their
+usual version.
+
+On a branch of the mirror, run the three installer checks without publishing.
+
+```sh
+gh workflow run release.yml --repo ArtwoXYZ/webette --ref <branch> -f nightly=true -f checks_only=true
+```
+
+For a local test, set `WEBETTE_NIGHTLY` to the same positive integer for
+`package:app` and `check:app`. The latter runs the installer, so use a
+disposable account. It checks the build number and opens the update panel
+offline. The browser preview has no update menu.
+
+Nightly has its own identifier, `org.webette.desktop.nightly`, and uses
+Electrobun’s default channel under that identifier. The names beginning
+with `stable-` are internal to its [update protocol](https://docs.electrobun.dev/electrobun/guides/updates/).
+Keep these filenames intact. The three `webette-nightly-*` installers
+are the files for people to download.
+
+Only publish after all three installer checks pass for the same commit.
+Use the fixed `nightly` prerelease on the mirror. Keep its tag in place,
+record the source commit and run in the notes and retain the previous
+artifacts for recovery. Upload the update archives and checksums before
+the matching `*-update.json` files. Never mark this prerelease as latest.
+A fix for a bad build gets a new, higher run number.
+
 ## 7. Project websites
 
 The site folders in `websites/` can be built and checked on any branch.

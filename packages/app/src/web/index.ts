@@ -1,4 +1,5 @@
 import { openHosting } from "./publish";
+import { showNightly } from "./nightly";
 import { insertStarter } from "./cartridge";
 import { checkConsole } from "./check";
 import { normalizeLocale } from "../shared/locale";
@@ -104,6 +105,7 @@ type UiState =
 
 interface AppState {
   ui: UiState;
+  nightly?: number;
   hosting: "desktop" | "copy" | "off";
   siteDir: string | null;
   hasTutorial: boolean;
@@ -547,6 +549,7 @@ els.settings.addEventListener("click", () => {
 
 function openSettings(focus?: string, status?: string) {
   const root = state.siteDir;
+  const nightly = state.nightly;
   const audio = getAudio();
   showMenu(t("label.settings"), [
     ...(root ? [{ label: t("settings.site"), onClick: () => openSiteSettings(api, root, () => openSettings(t("settings.site"))) }] : []),
@@ -557,6 +560,10 @@ function openSettings(focus?: string, status?: string) {
       onClick: openMusic,
     },
     { label: t("settings.logs"), onClick: () => showJournal(() => openSettings(t("settings.logs"))) },
+    ...(nightly ? [{
+      label: t("settings.updates"), detail: `Nightly ${nightly}`,
+      onClick: () => showNightly(nightly, state.ui === "serving", () => openSettings(t("settings.updates"))),
+    }] : []),
     {
       label: t("settings.about"),
       onClick: showAbout,
@@ -693,13 +700,14 @@ async function prepareApp(): Promise<void> {
   if (bootstrap.selfCheck) void appReady.then(() => checkConsole(isFrameless));
   activity.connect(bootstrap.events);
   state.hosting = bootstrap.hosting;
+  state.nightly = bootstrap.nightly;
   state.hasTutorial = bootstrap.hasTutorial;
   state.recentFolders = bootstrap.recentFolders;
   setLocale(bootstrap.locale ?? normalizeLocale(navigator.language));
   configureAudio(audioSettings(bootstrap.audio));
   applyTranslations();
   if (status.ok) {
-    els.version.textContent = `v${status.data.version}`;
+    els.version.textContent = state.nightly ? `Nightly ${state.nightly}` : `v${status.data.version}`;
     if (status.data.serve && status.data.activeSite) {
       state.siteDir = status.data.activeSite;
       state.servePort = status.data.serve.port;

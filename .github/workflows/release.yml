@@ -20,6 +20,10 @@ on:
         description: Check installers without creating a draft release
         type: boolean
         default: false
+      nightly:
+        description: Build Webette Nightly with its update files, without publishing
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -27,6 +31,10 @@ permissions:
 jobs:
   package:
     name: package (${{ matrix.os }})
+    permissions:
+      contents: read
+    env:
+      WEBETTE_NIGHTLY: ${{ github.event_name == 'workflow_dispatch' && inputs.nightly && github.run_number || '' }}
     strategy:
       fail-fast: false
       matrix:
@@ -71,7 +79,7 @@ jobs:
           if-no-files-found: error
 
   publish:
-    if: github.event_name != 'workflow_dispatch' || !inputs.checks_only
+    if: github.event_name != 'workflow_dispatch' || (!inputs.checks_only && !inputs.nightly)
     needs: package
     runs-on: ubuntu-latest
     env:
