@@ -8,6 +8,9 @@ The format and the release steps are described in
 
 ### Added
 
+- Browse starter previews and plugin examples in the hub. Each page
+  explains what to try and links to the ZIP for that item.
+
 - Five starter sites are available as separate ZIPs. Start a blog,
   show a portfolio, pin images, write a handbook or play a text adventure.
   Each site includes a first edit to try.

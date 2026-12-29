@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="{{site.lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{#unless (eq entry.route "/")}}{{#if collection}}{{#if (eq entry.route collection.route)}}{{displayName collection}}{{else}}{{displayName entry}}{{/if}} · {{/if}}{{/unless}}{{site.title}}</title>
+  <meta name="description" content="{{#if entry.description}}{{entry.description}}{{else}}{{site.description}}{{/if}}">
+  <link rel="stylesheet" href="{{asset 'css/fonts.css'}}">
+  <link rel="stylesheet" href="{{asset 'css/hub.css'}}">
+  {{{iconsHead}}}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">webette <span>hub</span></span></a>
+    <nav class="site-nav" aria-label="Catalogue">
+      <a href="/starters/"{{#if (eq collection.slug "starters")}} aria-current="true"{{/if}}>Starters</a>
+      <a href="/plugins/"{{#if (eq collection.slug "plugins")}} aria-current="true"{{/if}}>Plugins</a>
+      <a href="https://tangled.org/artwo.xyz/webette">Source ↗</a>
+    </nav>
+  </header>
+  <main id="main">
+    {{> (lookup . "layoutName")}}
+  </main>
+  <footer>
+    <a href="/">webette hub</a>
+    <p>Made with <a href="https://tangled.org/artwo.xyz/webette">webette</a> by <a href="https://artwo.xyz">Artwo</a>. Each download includes its own credits and licence.</p>
+  </footer>
+  {{{liveReloadScript}}}
+</body>
+</html>
