@@ -233,7 +233,7 @@ const rpc = defineElectrobunRPC<AppRPC>("bun", {
       getBootstrap: () => {
         if (selfCheckFile) windowRequests.push("getBootstrap");
         const state = loadAppState();
-        return { hasTutorial: !!tutorialRoot, events: bridge.events, hosting: "desktop", selfCheck: !!selfCheckFile, nightly: nightly?.number, ...state };
+        return { hasTutorial: !!tutorialRoot, events: bridge.events, hosting: "desktop", selfCheck: !!selfCheckFile, nightly: nightly?.edition, ...state };
       },
       updateNightly: async (params: unknown) => {
         if (!nightly) return { status: "failed" };
@@ -385,7 +385,7 @@ async function runSelfCheck(resultFile: string): Promise<void> {
     const deadline = Date.now() + 260_000;
     while (!checkResult && Date.now() < deadline) await Bun.sleep(200);
     result.uiLoaded = uiRequested;
-    result.nightly = nightly?.number;
+    result.nightly = nightly?.edition;
     const frame = win.getFrame();
     result.windowFrame = frame;
     result.workArea = workArea;

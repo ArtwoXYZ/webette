@@ -6,9 +6,8 @@
 # is its mirror: it lends the build machines Tangled does not have, and its
 # releases hold the downloads. The other checks run on Tangled.
 #
-# Started by hand on a branch, it publishes a draft release instead (only
-# visible to the repository owner): the way to try the builds without
-# releasing anything.
+# A manual build makes a draft unless checks_only or nightly is selected.
+# Both options leave the artifacts in Actions until someone reviews them.
 name: release
 
 on:
@@ -29,12 +28,38 @@ permissions:
   contents: write
 
 jobs:
+  edition:
+    if: github.event_name == 'workflow_dispatch' && inputs.nightly
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      nightly: ${{ steps.next.outputs.nightly }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      # Only a published Nightly counts. Retries and checks share its next number.
+      - id: next
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          previous=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[] | select(.tag_name == "nightly" and .draft == false) | .id')
+          manifest=""
+          if [[ -n "$previous" ]]; then
+            manifest="$RUNNER_TEMP/previous.json"
+            gh release download nightly --pattern stable-linux-x64-update.json --output "$manifest"
+          fi
+          label=$(bun scripts/next-nightly.ts "$manifest")
+          echo "nightly=$label" >> "$GITHUB_OUTPUT"
+
   package:
+    needs: edition
+    if: ${{ !cancelled() && (needs.edition.result == 'success' || needs.edition.result == 'skipped') }}
     name: package (${{ matrix.os }})
     permissions:
       contents: read
     env:
-      WEBETTE_NIGHTLY: ${{ github.event_name == 'workflow_dispatch' && inputs.nightly && github.run_number || '' }}
+      WEBETTE_NIGHTLY: ${{ needs.edition.outputs.nightly }}
     strategy:
       fail-fast: false
       matrix:
@@ -79,7 +104,7 @@ jobs:
           if-no-files-found: error
 
   publish:
-    if: github.event_name != 'workflow_dispatch' || (!inputs.checks_only && !inputs.nightly)
+    if: ${{ !cancelled() && needs.package.result == 'success' && (github.event_name != 'workflow_dispatch' || (!inputs.checks_only && !inputs.nightly)) }}
     needs: package
     runs-on: ubuntu-latest
     env:

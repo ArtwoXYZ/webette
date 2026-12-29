@@ -160,9 +160,12 @@ Each release carries one installer per system:
 
 The [Nightly prerelease](https://github.com/ArtwoXYZ/webette/releases/tag/nightly)
 is for hands-on tests. Its builds are started by hand. The console shows
-the workflow run number. Each Nightly keeps the engine version and adds
-`-nightly.<run>` to the desktop package version. Release tags keep their
-usual version.
+the Paris date followed by the edition for that day. `Nightly 2026.12.29.2`
+is the second edition published on 29 December 2026. Compact windows
+shorten Nightly to N. The workflow reads the last public Nightly manifest
+once before starting the three builds. Checks and retries use the same
+next number until publication. Each package keeps the engine version
+and adds a suffix such as `-nightly.20261229.2`.
 
 On a branch of the mirror, run the three installer checks without publishing.
 
@@ -170,7 +173,7 @@ On a branch of the mirror, run the three installer checks without publishing.
 gh workflow run release.yml --repo ArtwoXYZ/webette --ref <branch> -f nightly=true -f checks_only=true
 ```
 
-For a local test, set `WEBETTE_NIGHTLY` to the same positive integer for
+For a local test, set `WEBETTE_NIGHTLY` to the same date and edition for
 `package:app` and `check:app`. The latter runs the installer, so use a
 disposable account. It checks the build number and opens the update panel
 offline. The browser preview has no update menu.
@@ -184,9 +187,10 @@ are the files for people to download.
 Only publish after all three installer checks pass for the same commit.
 Use the fixed `nightly` prerelease on the mirror. Keep its tag in place,
 record the source commit and run in the notes and retain the previous
-artifacts for recovery. Upload the update archives and checksums before
+artifacts for recovery. Only promote the next edition for the current
+day. Upload the update archives and checksums before
 the matching `*-update.json` files. Never mark this prerelease as latest.
-A fix for a bad build gets a new, higher run number.
+A fix for a bad build gets a new edition.
 
 ## 7. Project websites
 

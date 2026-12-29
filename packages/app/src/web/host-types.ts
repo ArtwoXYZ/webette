@@ -27,7 +27,7 @@ export type HostRequests = {
       hasTutorial: boolean;
       events: string;
       selfCheck?: boolean;
-      nightly?: number;
+      nightly?: string;
       hosting: "desktop" | "copy" | "off";
       recentFolders: string[];
       locale: Locale | null;

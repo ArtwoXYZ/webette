@@ -12,7 +12,7 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { ARTIFACT_FOLDER, distributableFor, nightlyFiles } from "./app-artifacts";
-import { NIGHTLY } from "../packages/app/src/shared/nightly";
+import { NIGHTLY, desktopVersion } from "../packages/app/src/shared/nightly";
 
 const root = path.resolve(import.meta.dir, "..");
 const appDir = path.join(root, "packages", "app");
@@ -69,7 +69,7 @@ try {
     }
     const manifest = await Bun.file(path.join(artifactDir, files.manifest)).json();
     const checksum = await Bun.file(path.join(artifactDir, files.checksum)).json();
-    if (manifest.identifier !== NIGHTLY.identifier || manifest.version !== `${version}-nightly.${nightly}` ||
+    if (manifest.identifier !== NIGHTLY.identifier || manifest.version !== desktopVersion(version, nightly) ||
         manifest.artifact?.file !== files.bundle || !manifest.hash || manifest.hash !== checksum.hash ||
         !/^[a-f0-9]{64}$/.test(checksum.tarSha256) || !(checksum.tarSize > 0)) {
       throw new Error("The Nightly update does not match this installer.");

@@ -195,7 +195,7 @@ try {
     );
   }
   const result = JSON.parse(resultText) as {
-    nightly?: number;
+    nightly?: string;
     uiLoaded?: boolean;
     fitsDisplay?: boolean;
     console?: { ok: boolean; error?: string };
@@ -207,7 +207,7 @@ try {
   };
   console.log(JSON.stringify(result, null, 2));
   if (!result.uiLoaded) throw new Error("The window did not load the interface.");
-  if (result.nightly !== (nightly ? Number(nightly) : undefined)) {
+  if (result.nightly !== (nightly || undefined)) {
     throw new Error("The installed edition does not match the requested build.");
   }
   if (!result.console?.ok) throw new Error(result.console?.error ?? "The console did not respond.");

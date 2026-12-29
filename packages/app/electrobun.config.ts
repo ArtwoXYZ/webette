@@ -2,11 +2,9 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import type { ElectrobunConfig } from "electrobun";
 import packageJson from "./package.json";
-import { NIGHTLY, nightlyNumber } from "./src/shared/nightly";
+import { NIGHTLY, desktopVersion } from "./src/shared/nightly";
 
 const nightly = process.env.WEBETTE_NIGHTLY;
-const version = nightly ? `${packageJson.version}-nightly.${nightly}` : packageJson.version;
-if (nightly && !nightlyNumber(version)) throw new Error("Expected a positive Nightly build number.");
 
 // sharp's JavaScript is bundled into the main process, but its native
 // binaries cannot be: at runtime sharp requires `@img/sharp-<platform>`
@@ -52,7 +50,7 @@ export default {
   app: {
     name: nightly ? NIGHTLY.name : "Webette",
     identifier: nightly ? NIGHTLY.identifier : "org.webette.desktop",
-    version,
+    version: desktopVersion(packageJson.version, nightly),
   },
   // Only Nightly can contact the preview release, always at the same address.
   ...(nightly ? { release: { baseUrl: NIGHTLY.baseUrl, generatePatch: false } } : {}),

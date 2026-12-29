@@ -105,7 +105,7 @@ type UiState =
 
 interface AppState {
   ui: UiState;
-  nightly?: number;
+  nightly?: string;
   hosting: "desktop" | "copy" | "off";
   siteDir: string | null;
   hasTutorial: boolean;
@@ -578,7 +578,7 @@ function showAbout() {
   logo.src = "assets/img/bebette.svg";
   logo.alt = "";
   panel.append(logo, textPanel(t("tagline")));
-  showPopup("webette " + els.version.textContent,
+  showPopup(state.nightly ? `webette Nightly ${state.nightly}` : "webette " + els.version.textContent,
     [{ label: t("common.back"), onClick: () => openSettings(t("settings.about")) }], panel);
 }
 
@@ -707,7 +707,11 @@ async function prepareApp(): Promise<void> {
   configureAudio(audioSettings(bootstrap.audio));
   applyTranslations();
   if (status.ok) {
-    els.version.textContent = state.nightly ? `Nightly ${state.nightly}` : `v${status.data.version}`;
+    els.version.textContent = state.nightly ?? `v${status.data.version}`;
+    if (state.nightly) {
+      els.version.classList.add("nightly");
+      els.version.title = `Nightly ${state.nightly}`;
+    }
     if (status.data.serve && status.data.activeSite) {
       state.siteDir = status.data.activeSite;
       state.servePort = status.data.serve.port;
