@@ -55,7 +55,8 @@ export async function build(rootDir: string, options: BuildOptions, logger: Logg
     scoped.info('build.success', { path: outputDir, ...result.summary })
   }
   if (!options.quiet) {
-    const duration = ((performance.now() - start) / 1000).toFixed(1)
-    logger.info('build.done', { duration: `${duration}s` })
+    const durationMs = Math.round(performance.now() - start)
+    const duration = durationMs < 1000 ? durationMs + ' ms' : (durationMs / 1000).toFixed(1) + 's'
+    logger.info('build.done', { duration, durationMs })
   }
 }

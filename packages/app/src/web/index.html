@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="init.css" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="menus.css" />
 </head>
 
 <body class="booting powered-off">
@@ -35,8 +36,8 @@
         <div class="window-resize-handle electrobun-webkit-app-region-no-drag" data-edge="sw"></div>
         <div class="window-resize-handle electrobun-webkit-app-region-no-drag" data-edge="w"></div>
         <div class="window-resize-handle electrobun-webkit-app-region-no-drag" data-edge="nw"></div>
-        <div id="console-panel" inert>
-            <nav class="console-side" id="console-left">
+        <main id="console-panel" inert>
+            <div class="console-side" id="console-left">
                 <div class="side-top">
                     <div id="speaker">
                         <svg id="speaker-vents" viewBox="-8 -8 116 116" xmlns="http://www.w3.org/2000/svg" width="100%"
@@ -90,7 +91,7 @@
                         <label class="btn-big" for="dev"> Test </label>
                     </div>
                 </div>
-            </nav>
+            </div>
 
             <div id="console-main">
                 <header class="electrobun-webkit-app-region-drag">
@@ -115,7 +116,7 @@
 
                 <div id="screen-bezel">
                     <div id="screen-border">
-                        <main id="screen">
+                        <div id="screen">
                             <div id="status-bar">
                                 <div id="loading">
                                     <span class="lcd-item lcd-active"></span><span
@@ -176,15 +177,7 @@
 
                                 <span id="ground"></span>
                             </div>
-
-                            <div id="screen-popup" role="dialog" aria-modal="true" aria-labelledby="popup-title" hidden>
-                                <div class="popup-frame electrobun-webkit-app-region-no-drag">
-                                    <p class="popup-message" id="popup-title"></p>
-                                    <div class="popup-content" hidden></div>
-                                    <div class="popup-actions"></div>
-                                </div>
-                            </div>
-                        </main>
+                        </div>
                     </div>
                 </div>
 
@@ -212,7 +205,7 @@
                     </div>
                 </div>
                 <div class="side-bottom">
-                    <nav class="side-btn-container">
+                    <div class="side-btn-container">
                         <div class="btn-container">
                             <div class="btn-clip">
                                 <button class="btn-big" type="button" id="build"></button>
@@ -226,8 +219,19 @@
                             </div>
                         </div>
                         <label class="btn-big" for="host"> Host </label>
-                    </nav>
+                    </div>
                 </div>
+            </div>
+        </main>
+        <div id="screen-popup" role="dialog" aria-modal="true" aria-labelledby="popup-title" hidden>
+            <div class="popup-frame electrobun-webkit-app-region-no-drag">
+                <div class="popup-heading">
+                    <div class="menu-stripe" aria-hidden="true"></div>
+                    <h2 class="popup-message" id="popup-title"></h2>
+                    <span class="popup-position" aria-hidden="true"></span>
+                </div>
+                <div class="popup-content" hidden></div>
+                <div class="popup-actions"></div>
             </div>
         </div>
     </div>

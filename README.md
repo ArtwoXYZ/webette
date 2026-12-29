@@ -39,6 +39,11 @@ then **Website**. **Build** writes the finished pages to `_public/`.
 The desktop app can also [publish and restore versions over SFTP](docs/hosting.md)
 on a server prepared for webette.
 
+Menus open over the console. Use the mouse or the arrow keys and Enter.
+Escape goes back one screen. **Settings → Activity log** shows what
+changed while you worked. Filter the log to find a warning or the file
+and line to check when a template breaks.
+
 ## Make something of your own
 
 Pick a starter. Each is a small working site with a first edit to try.

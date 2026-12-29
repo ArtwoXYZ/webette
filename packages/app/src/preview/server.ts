@@ -21,6 +21,7 @@
 
 import * as fs from "node:fs";
 import { saveCopy } from "../shared/site-copy";
+import { rememberFolder } from "../shared/recent-folders";
 import { cartridgeSlot } from "../shared/cartridge";
 import { engineBridge, isConsoleRequest } from "../shared/engine-bridge";
 import type { HostRequests } from "../web/host-types";
@@ -30,7 +31,6 @@ import { startApiServer, Logger } from "webette";
 import { normalizeLocale, type Locale } from "../shared/locale";
 
 const DEFAULT_PREVIEW_PORT = 4178;
-const MAX_RECENT_FOLDERS = 5;
 
 const webDir = path.resolve(import.meta.dir, "../web");
 const tutorialDir = path.resolve(import.meta.dir, "../../tutorial");
@@ -100,10 +100,7 @@ const hostRequests: Record<string, (params: unknown) => unknown> = {
   },
   rememberRecentFolder: (params) => {
     const folder = (params as { path: string }).path;
-    recentFolders = [
-      folder,
-      ...recentFolders.filter((recent) => recent !== folder),
-    ].slice(0, MAX_RECENT_FOLDERS);
+    recentFolders = rememberFolder(recentFolders, folder);
     return recentFolders;
   },
   setLocale: (params) => {

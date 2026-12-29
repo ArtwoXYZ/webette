@@ -103,6 +103,10 @@ choice would otherwise be re-debated; remove one when it stops being true.
   button closes it and its edges resize it, so it reads as an object rather
   than a window. Linux keeps its window manager's frame, which the console
   cannot replace reliably across desktops.
+- **Menus open over the console.** Paths, forms and the activity log need
+  room. The LCD keeps showing the next action, progress and Bebette.
+  The menu takes keyboard focus and the controls behind it stay inactive.
+  The preview keeps running while you read its log.
 - **The background music is rendered once and played on repeat** by the
   audio engine. Reason: a timer feeding notes ahead stuttered on macOS, which
   slows timers down in background windows.

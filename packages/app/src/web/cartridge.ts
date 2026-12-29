@@ -81,7 +81,7 @@ export async function insertStarter(mount: (dir: string) => Promise<void>, menu:
       },
       { label: t("common.back"), onClick: inspect },
       eject,
-    ], panel, dismiss);
+    ], panel, inspect);
     input.select();
     input.addEventListener("keydown", event => {
       if (event.key === "Enter" && !event.isComposing) popupActions.querySelector("button")?.click();

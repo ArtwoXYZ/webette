@@ -1,8 +1,8 @@
-/** A settings page at a time, inside the console screen. */
+/** Edit one section at a time. Leave the site configuration in the author’s hands. */
 import type { SettingsEdit, SettingsSnapshot } from "webette";
 import type { WebetteApi } from "./api";
 import { t } from "./i18n";
-import { popupActions, showPopup, type PopupAction } from "./popup";
+import { popupActions, showMenu, showPopup } from "./popup";
 import { playClick, playError } from "./sounds";
 
 const fields = {
@@ -54,25 +54,24 @@ function control(key: Field, current: Value, layouts: string[]) {
   return input;
 }
 
-export async function openSiteSettings(api: WebetteApi, rootDir: string, edit?: SettingsEdit) {
+export async function openSiteSettings(api: WebetteApi, rootDir: string, parent: () => void, edit?: SettingsEdit) {
   const result = await api.settings(rootDir, edit);
-  if (!result.ok) return showPopup(t(`api.${result.code}`));
-  menu(api, rootDir, result.data, edit ? t("edit.restored") : undefined);
+  if (!result.ok) return showPopup(t(`api.${result.code}`), [{ label: t("common.back"), onClick: parent }]);
+  menu(api, rootDir, result.data, parent, edit ? t("edit.restored") : undefined);
 }
 
-function menu(api: WebetteApi, root: string, settings: SettingsSnapshot, title = t("settings.site")) {
+function menu(api: WebetteApi, root: string, settings: SettingsSnapshot, parent: () => void, status?: string, focus?: Group) {
   const { values, overrides, layouts, revision } = settings;
-  const actions: PopupAction[] = (Object.keys(fields) as Group[]).map(group => ({
-    label: t(`edit.${group}`), onClick: () => showGroup(group),
+  const actions = (Object.keys(fields) as Group[]).map(group => ({
+    label: t(`edit.${group}`), detail: t(`groups.${group}`), onClick: () => showGroup(group),
   }));
-  if (settings.canUndo) actions.push({
-    label: t("edit.undo"), onClick: () => openSiteSettings(api, root, { revision, undo: true }),
-  });
-  actions.push({ label: t("common.close") });
-  showPopup(title, actions);
+  const footer = settings.canUndo ? [{
+    label: t("edit.undo"), onClick: () => openSiteSettings(api, root, parent, { revision, undo: true }),
+  }] : [];
+  showMenu(t("settings.site"), actions, { back: parent, footer, status, focus: focus && t(`edit.${focus}`) });
 
   function showGroup(group: Group) {
-    const back = { label: t("common.back"), onClick: () => menu(api, root, settings) };
+    const back = { label: t("common.back"), onClick: () => menu(api, root, settings, parent, undefined, group) };
     if (group === "templates" && !layouts.length) return showPopup(t("edit.noLayouts"), [back]);
 
     const form = document.createElement("form");
@@ -91,19 +90,30 @@ function menu(api: WebetteApi, root: string, settings: SettingsSnapshot, title =
     error.setAttribute("role", "alert");
     error.hidden = true;
     form.append(error);
-    showPopup(t(`edit.${group}`), [back], form);
+    showPopup(t(`edit.${group}`), [back], form, back.onClick);
 
     function submit(key: "save" | "reset") {
       const button = document.createElement("button");
       button.type = "submit";
+      button.className = key;
       button.setAttribute("form", form.id);
       button.value = key;
       button.formNoValidate = key === "reset";
       button.textContent = t(`edit.${key}`);
-      popupActions.prepend(button);
+      popupActions.append(button);
     }
-    if (overrides[group]) submit("reset");
     submit("save");
+    if (overrides[group]) submit("reset");
+
+    const buttons = [...popupActions.querySelectorAll("button")];
+    const save = popupActions.querySelector<HTMLButtonElement>(".save")!;
+    function saving(busy: boolean) {
+      // The form and the group list both have Back. Keep the old list out of reach until the write finishes.
+      if (busy) form.setAttribute("aria-busy", "true");
+      else form.removeAttribute("aria-busy");
+      for (const control of [...buttons, ...controls.values()]) control.disabled = busy;
+      save.textContent = t(busy ? "edit.saving" : "edit.save");
+    }
 
     form.addEventListener("submit", async event => {
       event.preventDefault();
@@ -119,19 +129,20 @@ function menu(api: WebetteApi, root: string, settings: SettingsSnapshot, title =
         else if (value !== values[group]![key]) changes[key] = value;
       }
       if (!Object.keys(changes).length) return back.onClick();
-      form.setAttribute("aria-busy", "true");
+      saving(true);
       try {
         const saved = await api.settings(root, { revision, changes: { [group]: changes } });
         if (!form.isConnected) return;
-        if (saved.ok) return menu(api, root, saved.data, t("edit.saved"));
+        if (saved.ok) return menu(api, root, saved.data, parent, t("edit.saved"), group);
         error.textContent = t(`api.${saved.code}`);
       } catch {
         error.textContent = t("action.failed");
       } finally {
-        form.removeAttribute("aria-busy");
+        saving(false);
       }
       playError();
       error.hidden = false;
+      save.focus({ preventScroll: true });
       error.scrollIntoView({ block: "nearest" });
     });
   }

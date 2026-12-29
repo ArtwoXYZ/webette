@@ -1,6 +1,7 @@
 import "./env";
 import { publisher } from "./publication";
 import { saveCopy } from "../shared/site-copy";
+import { MAX_RECENT_FOLDERS, rememberFolder } from "../shared/recent-folders";
 import { cartridgeSlot } from "../shared/cartridge";
 import { engineBridge } from "../shared/engine-bridge";
 import type { HostRequests } from "../web/host-types";
@@ -132,7 +133,6 @@ async function findOrUnpackTutorial(): Promise<string | null> {
 
 // ── Persistent app state ────────────────────────────────────────
 
-const MAX_RECENT_FOLDERS = 5;
 const appStatePath = path.join(userData, "app-state.json");
 
 interface AppState {
@@ -176,11 +176,7 @@ function updateAppState(patch: Partial<AppState>): AppState {
 }
 
 function rememberRecentFolder(folder: string): string[] {
-  const current = loadAppState();
-  const recentFolders = [
-    folder,
-    ...current.recentFolders.filter((recent) => recent !== folder),
-  ].slice(0, MAX_RECENT_FOLDERS);
+  const recentFolders = rememberFolder(loadAppState().recentFolders, folder);
   return updateAppState({ recentFolders }).recentFolders;
 }
 

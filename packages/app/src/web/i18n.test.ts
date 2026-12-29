@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { setLocale, t } from "./i18n";
+import { buildTime, setLocale, t } from "./i18n";
 
 afterEach(() => setLocale("en"));
 
@@ -14,9 +14,10 @@ describe("app i18n", () => {
 
   test("interpolates translated messages", () => {
     setLocale("fr");
-    expect(t("build.completed", { duration: "1.4" })).toBe(
-      "Site généré en 1.4s"
-    );
+    expect(t("build.completed", { duration: buildTime(1400) })).toMatch(/^Site généré en 1,4\ss$/);
+    expect(buildTime(43)).toMatch(/^43\sms$/);
+    setLocale("en");
+    expect(buildTime(1280)).toMatch(/^1\.3\ss(ec)?$/);
   });
 
   test("translates stable API error codes", () => {

@@ -3,7 +3,7 @@
     --black: #000;
     --grey: hsl(31.6, 9.3%, 40.2%);
     --light-grey: #aaabaa;
-    --beige: hsl(0, 0%, 93.3%);
+    --beige: #f0eee7;
     --red: #b82f2f;
     --yellow: #f9dc84;
     --green: #7afb82;
@@ -15,13 +15,13 @@
     --color-console-bottomn: var(--accent01);
     --color-console-edges: var(--beige);
     --color-screen-bezel: var(--beige);
-    --color-bg-screen: var(--light-grey);
+    --color-bg-screen: #b4bda9;
     --color-logo: var(--accent01);
-    --color-version: var(--accent01);
+    --color-version: #b12d26;
     --color-btn-01: var(--beige);
-    --color-btn-01-label: var(--beige);
+    --color-btn-01-label: #fffdf5;
     --color-btn-02: var(--grey);
-    --color-btn-02-label: var(--grey);
+    --color-btn-02-label: #615a52;
 
 
     /* Unités relatives */
@@ -229,6 +229,7 @@ header,
 
 #screen {
     background-color: var(--color-bg-screen);
+    background-image: linear-gradient(160deg, rgb(255 255 220 / 8%), transparent 58%, rgb(28 29 24 / 5%));
     border-radius: var(--unit-radius);
     width: 100%;
     height: 100%;
@@ -246,7 +247,7 @@ label {
     z-index: 2;
     padding-top: calc(var(--unit-spacing-small) + 4cqi);
     margin-bottom: var(--unit-spacing-med);
-    pointer-events: none;
+    pointer-events: auto;
 }
 
 .side-top label {
@@ -331,6 +332,7 @@ label {
     width: 100%;
     height: 100%;
     background-color: var(--color-btn-01);
+    background-image: linear-gradient(to bottom, rgb(255 255 255 / 17%), transparent 72%);
     border-radius: var(--unit-radiusx025);
     box-shadow:
         var(--shadow-btn-depth), var(--shadow-btn-depth-dark),
@@ -361,13 +363,13 @@ label {
     visibility: hidden;
 }
 
-.btn-container button:hover {
+.btn-container button:active {
     --shadow-btn-depth-dark: 0 -1cqmin 2cqmin 0 inset rgba(0, 0, 0, 0.4);
     box-shadow: var(--shadow-btn-depth), var(--shadow-btn-depth-dark);
     margin-bottom: -2cqmin;
 }
 
-.btn-container button:hover::after {
+.btn-container button:active::after {
     visibility: visible;
 }
 
@@ -396,7 +398,7 @@ label {
     background-color: var(--color-btn-02);
 }
 
-.btn-container button.btn-small:hover {
+.btn-container button.btn-small:active {
     --hlight-btn-in: 0 1cqmin 0cqmin 0 inset rgba(255, 255, 255, 0.15);
     --hlight-btn-out: 0 1cqmin 1cqmin 0 rgba(255, 255, 255, 0.15);
     margin-bottom: round(-1.5cqmin, 1px);

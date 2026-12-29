@@ -4,10 +4,10 @@ import { checkConsole } from "./check";
 import { openSiteSettings } from "./site-settings";
 import { host } from "./host";
 import { journal, type Reaction } from "./journal";
-import { showPopup, hidePopup, popupActions, isPopupOpen, type PopupAction } from "./popup";
+import { showMenu, showOutput, showPopup, hidePopup, isPopupOpen, type PopupAction } from "./popup";
 import { WebetteApi, type BuildSummary } from "./api";
 import type { ApiErrorCode } from "webette";
-import { getLocale, setLocale, t, type Locale } from "./i18n";
+import { buildTime, getLocale, setLocale, t, type Locale } from "./i18n";
 import {
   getResizedFrame,
   type ResizeEdge,
@@ -143,8 +143,10 @@ function clearReaction() {
   render();
 }
 
-function showJournal() {
-  showPopup(t("settings.logs"), [{ label: t("common.close") }], activity.open());
+function showJournal(back?: () => void) {
+  showPopup(t("settings.logs"), [
+    { label: t(back ? "common.back" : "common.close"), onClick: back },
+  ], activity.open());
 }
 
 const logAction = (): PopupAction => ({ label: t("settings.logs"), onClick: showJournal });
@@ -268,6 +270,13 @@ async function mountSite(dir: string, remember = false): Promise<void> {
     state.recentFolders = await host.rememberRecentFolder({
       path: dir,
     });
+    if (!state.recentFolders.includes(dir)) {
+      playError();
+      showPopup(t("folder.unavailable"), [
+        { label: t("common.back"), onClick: () => openFolderPopup() },
+      ], textPanel(dir));
+      return;
+    }
   }
   if (state.siteDir !== dir) { activity.clear(); clearReaction(); }
   state.siteDir = dir;
@@ -310,75 +319,42 @@ function apiError(code: ApiErrorCode): string {
   return t(`api.${code}`);
 }
 
-function prependRecentFoldersMenu(): void {
-  if (state.recentFolders.length === 0) return;
+function openRecentFolders() {
+  const items = state.recentFolders.map(folder => ({
+    label: folderName(folder), detail: folder, onClick: () => mountSite(folder, true),
+  }));
+  showMenu(t("folder.recent"), items, { paths: true, back: () => openFolderPopup(t("folder.recent")) });
+}
 
-  const select = document.createElement("select");
-  select.className = "recent-folders";
-  select.ariaLabel = t("folder.recent");
-
-  const placeholder = document.createElement("option");
-  placeholder.textContent = t("folder.recentPlaceholder");
-  placeholder.value = "";
-  placeholder.disabled = true;
-  placeholder.selected = true;
-  select.append(placeholder);
-
-  for (const folder of state.recentFolders) {
-    const option = document.createElement("option");
-    option.textContent = folderName(folder);
-    option.value = folder;
-    option.title = folder;
-    select.append(option);
-  }
-
-  select.addEventListener("change", () => {
-    if (!select.value) return;
-    playClick();
-    hidePopup();
-    void mountSite(select.value, true);
+function openFolderPopup(focus?: string): void {
+  const { tutorialDir, recentFolders } = state;
+  const items: PopupAction[] = [{
+    label: t("folder.choose"),
+    onClick: async () => {
+      const picked = await host.pickFolder();
+      if (picked) await mountSite(picked, true);
+      else openFolderPopup();
+    },
+  }];
+  if (recentFolders.length) items.push({ label: t("folder.recent"), onClick: openRecentFolders });
+  if (tutorialDir) items.push({ label: t("folder.tutorial"), onClick: () => mountSite(tutorialDir) });
+  items.push({
+    label: t("starter.insert"),
+    onClick: () => insertStarter(dir => mountSite(dir, true), openFolderPopup),
   });
-  popupActions.prepend(select);
-  select.focus();
+  showMenu(t(state.siteDir ? "folder.replacePrompt" : "folder.mountPrompt"), items, { pose: "magic", focus });
 }
 
-function openFolderPopup(): void {
-  const actions: PopupAction[] = [];
-  if (state.tutorialDir) {
-    const tutorialDir = state.tutorialDir;
-    actions.push({
-      label: t("folder.tutorial"),
-      onClick: () => mountSite(tutorialDir),
-    });
-  }
-  actions.push(
-    {
-      label: t("folder.choose"),
-      onClick: async () => {
-        const picked = await host.pickFolder();
-        if (picked) await mountSite(picked, true);
-      },
-    },
-    {
-      label: t("starter.insert"),
-      onClick: () => insertStarter(dir => mountSite(dir, true), openFolderPopup),
-    },
-    { label: t("common.cancel") }
-  );
-  showPopup(
-    state.siteDir
-      ? t("folder.replacePrompt")
-      : t("folder.mountPrompt"),
-    actions
-  );
-  prependRecentFoldersMenu();
-}
-
-function openFolder(path: string | null): void {
-  if (path) {
-    void host.openPath({ path }).then(ok => {
-      if (!ok) showPopup(t("folder.preview"), undefined, textPanel(path));
-    }).catch(() => rejectAction(t("folder.unavailable")));
+async function openFolder(path: string | null): Promise<void> {
+  if (!path || els.folder.hasAttribute("aria-busy")) return;
+  els.folder.setAttribute("aria-busy", "true");
+  try {
+    const opened = await host.openPath({ path });
+    if (!opened && !isPopupOpen()) showPopup(t("folder.preview"), undefined, textPanel(path));
+  } catch {
+    if (!isPopupOpen()) rejectAction(t("folder.unavailable"));
+  } finally {
+    els.folder.removeAttribute("aria-busy");
   }
 }
 
@@ -404,18 +380,7 @@ async function runBuild(): Promise<void> {
   if (summary.ok) {
     playSuccess();
     if (isPopupOpen()) return;
-    showPopup(
-      t("build.completed", {
-        duration: (summary.durationMs / 1000).toFixed(1),
-      }),
-      [
-        {
-          label: t("folder.open"),
-          onClick: () => openFolder(summary.outputDir),
-        },
-        { label: t("common.ok") },
-      ]
-    );
+    showOutput(t("build.completed", { duration: buildTime(summary.durationMs) }), summary.outputDir, openFolder);
   } else {
     playError();
     react("failure");
@@ -550,36 +515,45 @@ function textPanel(text: string) {
 els.settings.addEventListener("click", () => {
   playClick();
   if (["building", "starting", "stopping"].includes(state.ui)) return showJournal();
-  const actions: PopupAction[] = [
-    { label: t("settings.language"), onClick: openLanguage },
-    logAction(),
-    { label: t("settings.about"), onClick: () => showPopup("webette " + els.version.textContent, undefined, textPanel(t("tagline"))) },
-    { label: t("common.close") },
-  ];
-  const root = state.siteDir;
-  if (root) actions.unshift({ label: t("settings.site"), onClick: () => openSiteSettings(api, root) });
-  showPopup(t("label.settings"), actions);
+  openSettings();
 });
 
+function openSettings(focus?: string, status?: string) {
+  const root = state.siteDir;
+  showMenu(t("label.settings"), [
+    ...(root ? [{ label: t("settings.site"), onClick: () => openSiteSettings(api, root, () => openSettings(t("settings.site"))) }] : []),
+    { label: t("settings.language"), detail: t(getLocale() === "fr" ? "settings.french" : "settings.english"), onClick: openLanguage },
+    { label: t("settings.logs"), onClick: () => showJournal(() => openSettings(t("settings.logs"))) },
+    {
+      label: t("settings.about"),
+      onClick: showAbout,
+    },
+  ], { pose: "read", focus, status });
+}
+
+function showAbout() {
+  const panel = document.createElement("div");
+  panel.className = "about";
+  const logo = new Image();
+  logo.src = "assets/img/bebette.svg";
+  logo.alt = "";
+  panel.append(logo, textPanel(t("tagline")));
+  showPopup("webette " + els.version.textContent,
+    [{ label: t("common.back"), onClick: () => openSettings(t("settings.about")) }], panel);
+}
+
 function openLanguage() {
-  showPopup(t("settings.language"), [
-    {
-      label: t("settings.french"),
-      onClick: () => changeLocale("fr"),
-    },
-    {
-      label: t("settings.english"),
-      onClick: () => changeLocale("en"),
-    },
-    { label: t("common.cancel") },
-  ]);
+  showMenu(t("settings.language"), [
+    { label: t("settings.french"), current: getLocale() === "fr", onClick: () => changeLocale("fr") },
+    { label: t("settings.english"), current: getLocale() === "en", onClick: () => changeLocale("en") },
+  ], { pose: "read", back: () => openSettings(t("settings.language")) });
 }
 
 async function changeLocale(locale: Locale): Promise<void> {
   const persisted = await host.setLocale({ locale });
   setLocale(persisted);
   applyTranslations();
-  showPopup(t("settings.languageChanged"));
+  openSettings(t("settings.language"), t("settings.languageChanged"));
 }
 
 function toggleMute(): void {
@@ -594,15 +568,17 @@ function toggleMute(): void {
 els.mute.addEventListener("click", toggleMute);
 els.muteCompact.addEventListener("click", toggleMute);
 
-els.website.addEventListener("click", () => {
-  if (state.ui === "serving" && state.servePort !== null) {
-    playClick();
-    void host.openExternal({
-      url: `http://localhost:${state.servePort}`,
-    }).then(ok => { if (!ok) rejectAction(t("website.unavailable")); });
-    return;
+els.website.addEventListener("click", async () => {
+  if (state.ui !== "serving" || state.servePort === null) return rejectAction(t("action.noWebsite"));
+  if (els.website.hasAttribute("aria-busy")) return;
+  els.website.setAttribute("aria-busy", "true");
+  playClick();
+  try {
+    const opened = await host.openExternal({ url: `http://localhost:${state.servePort}` }).catch(() => false);
+    if (!opened && !isPopupOpen()) rejectAction(t("website.unavailable"));
+  } finally {
+    els.website.removeAttribute("aria-busy");
   }
-  rejectAction(t("action.noWebsite"));
 });
 
 els.folder.addEventListener("click", () => {
@@ -611,7 +587,7 @@ els.folder.addEventListener("click", () => {
   }
   if (state.ui === "serving") {
     playClick();
-    openFolder(state.siteDir);
+    void openFolder(state.siteDir);
     return;
   }
   playClick();

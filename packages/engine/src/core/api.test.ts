@@ -303,7 +303,10 @@ test("entry changes are reported once per successful render, not on failure", as
     { first: false, added: 1, removed: 0, entries: 2 },
     { first: false, added: 0, removed: 1, entries: 1 },
   ]);
-  expect(logs.at(-1)?.messageKey).toBe("build.failed");
+  expect(logs.at(-1)).toMatchObject({
+    messageKey: "build.failed",
+    params: { template: path.join("_templates", "layout", "post.hbs"), line: 1 },
+  });
 });
 
 test("switching between preview and publication never reports drafts as added or removed", async () => {

@@ -1,8 +1,8 @@
-/** The Host menu lives on the LCD. Only the last, separate confirmation can switch versions. */
+/** Host always asks for a separate confirmation before switching versions. */
 import type { ReviewRequest } from "../bun/publication";
 import { host } from "./host";
 import { t } from "./i18n";
-import { popupActions, showPopup, type PopupAction } from "./popup";
+import { popupActions, showMenu, showOutput, showPopup, type MenuItem } from "./popup";
 import { playError, playSuccess } from "./sounds";
 
 function info(text: string) {
@@ -20,12 +20,12 @@ export function openHosting(
   const back = { label: t("common.back"), onClick: menu };
 
   function menu() {
-    const actions: PopupAction[] = [{ label: t("host.copy"), onClick: copy }];
+    const actions: MenuItem[] = [{ label: t("host.copy"), detail: t("host.copyHint"), onClick: copy }];
     if (desktop) actions.push(
-      { label: t("host.remote"), onClick: () => destination("publish") },
-      { label: t("host.previousMenu"), onClick: () => destination("restore") },
+      { label: t("host.remote"), detail: t("host.remoteHint"), onClick: () => destination("publish") },
+      { label: t("host.previousMenu"), detail: t("host.restoreHint"), onClick: () => destination("restore") },
     );
-    showPopup(t("label.host"), [...actions, close], info(t("host.intro")));
+    showMenu(t("label.host"), actions);
   }
 
   async function copy() {
@@ -36,10 +36,7 @@ export function openHosting(
       return showPopup(t("host.copyFailed"), [back, close]);
     }
     playSuccess();
-    showPopup(t("host.ready"), [
-      { label: t("folder.open"), onClick: () => openFolder(result.path) },
-      { label: t("common.ok") },
-    ], info(result.path));
+    showOutput(t("host.ready"), result.path, openFolder);
   }
 
   function destination(action: ReviewRequest["action"], alias = "", domain = "") {
@@ -66,7 +63,7 @@ export function openHosting(
         action, root, alias: server.value.trim(), domain: site.value.trim().toLowerCase(),
       }) },
       back,
-    ], form);
+    ], form, menu);
     form.addEventListener("keydown", event => {
       if (event.key !== "Enter" || event.isComposing) return;
       event.preventDefault();
@@ -99,10 +96,12 @@ export function openHosting(
       t("host.target", { domain, alias }),
       t("host.summary", { added, changed, removed }), ...examples,
     ].join("\n");
+    const panel = info(summary);
+    panel.className = "transfer-review";
     showPopup(t(action === "publish" ? "host.check" : "host.checkRestore"), [
       { label: t("common.cancel"), onClick: discard },
       { label: t(action === "publish" ? "host.publish" : "host.restore"), onClick: confirm },
-    ], info(summary), discard);
+    ], panel, discard);
   }
   menu();
 }
