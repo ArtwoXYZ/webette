@@ -2,7 +2,8 @@
  * Navigation node construction — builds NavigationItem nodes from site model data.
  */
 
-import type { Block, Collection, Entry } from "../../../model";
+import type { Block, Collection, Entry, Site } from "../../../model";
+import { menuSiblings } from "../../../build/utils/sorting";
 import { normalizeCollectionPathKey, resolveParentPathKey } from "../../../../utils/path";
 
 export type NavigationItem =
@@ -162,10 +163,9 @@ function buildCollectionNode(
 
 // ── Collection forest ─────────────────────────────────────────────────────────
 
-export function buildCollectionForestNodes(
-  collections: Collection[],
-  buildChildrenForCollection: (collection: Collection) => NavigationItem[]
-): NavigationItem[] {
+/** Automatic menus and navigation blocks follow the same folder tree. */
+export function buildSiteMenu(site: Site, section?: Collection): NavigationItem[] {
+  const collections = site.collections ?? [];
   const byPath = new Map<string, Collection>();
   for (const collection of collections) {
     byPath.set(normalizeCollectionPathKey(collection.path), collection);
@@ -181,27 +181,14 @@ export function buildCollectionForestNodes(
     childrenByParent.set(effectiveParentKey, siblings);
   }
 
-  const buildNode = (collection: Collection): NavigationItem => {
-    const collectionKey = normalizeCollectionPathKey(collection.path);
-    const entryChildren = buildChildrenForCollection(collection);
-    const nestedCollectionChildren = (childrenByParent.get(collectionKey) ?? []).map(buildNode);
-    return buildCollectionNode(collection, [...entryChildren, ...nestedCollectionChildren]);
-  };
+  function children(parent?: Collection): NavigationItem[] {
+    const key = parent ? normalizeCollectionPathKey(parent.path) : "";
+    const folders = childrenByParent.get(key) ?? [];
+    return menuSiblings(site, parent, folders).map(item => {
+      if ("entries" in item) return buildCollectionNode(item, children(item));
+      return parent ? buildEntryNode(parent, item) : buildRootEntryNode(item);
+    });
+  }
 
-  return (childrenByParent.get("") ?? []).map(buildNode);
-}
-
-export function buildCollectionSubtreeNode(
-  allCollections: Collection[],
-  targetCollection: Collection,
-  buildChildrenForCollection: (collection: Collection) => NavigationItem[]
-): NavigationItem {
-  const targetKey = normalizeCollectionPathKey(targetCollection.path);
-  const subtreeCollections = allCollections.filter((collection) => {
-    const key = normalizeCollectionPathKey(collection.path);
-    return key === targetKey || key.startsWith(`${targetKey}/`);
-  });
-
-  const [root] = buildCollectionForestNodes(subtreeCollections, buildChildrenForCollection);
-  return root ?? buildCollectionNode(targetCollection, buildChildrenForCollection(targetCollection));
+  return section ? [buildCollectionNode(section, children(section))] : children();
 }

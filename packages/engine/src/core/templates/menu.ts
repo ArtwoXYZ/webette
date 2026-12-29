@@ -3,12 +3,10 @@
  */
 
 import type Handlebars from "handlebars";
-import type { Collection, Entry } from "../model";
+import type { Site } from "../model";
 import {
   type NavigationItem,
-  buildEntryNode,
-  buildRootEntryNode,
-  buildCollectionForestNodes,
+  buildSiteMenu,
 } from "../resolve/resolvers/navigation/builder";
 import { applyVisibility, applyLinkFlags, applyState } from "../resolve/resolvers/navigation/filters";
 import {
@@ -52,15 +50,10 @@ export function registerMenuHelper(handlebars: typeof Handlebars) {
     if (!options || typeof options.fn !== "function") return "";
 
     const root = options?.data?.root ?? {};
-    const model = (root as any).model ?? root;
-    const collections: Collection[] = Array.isArray((model as any).collections)
-      ? (model as any).collections
-      : [];
-    const rootEntries: Entry[] = Array.isArray((model as any).rootEntries)
-      ? (model as any).rootEntries
-      : [];
-    const currentCollection = (root as any).collection;
-    const currentEntry = (root as any).entry;
+    const model: Site = root.model ?? root;
+    const { collections = [], rootEntries = [] } = model;
+    const currentCollection = root.collection;
+    const currentEntry = root.entry;
 
     const parsedOptions: MenuOptions = options?.hash ?? {};
     const includeUnlisted = parseBoolean(parsedOptions.includeUnlisted) === true;
@@ -85,12 +78,7 @@ export function registerMenuHelper(handlebars: typeof Handlebars) {
     const isIncludedEntryItem = (entry: EntryLike, collection?: CollectionLike) =>
       isIncludedEntry(entry, collection, includeUnlisted, includeDrafts, excludeEntries);
 
-    const tree = [
-      ...rootEntries.map(buildRootEntryNode),
-      ...buildCollectionForestNodes(collections, collection =>
-        (collection.entries ?? []).map(entry => buildEntryNode(collection, entry))
-      ),
-    ];
+    const tree = buildSiteMenu(model);
     const flags = { hideCollections, hideEntries, collectionsLink, entriesLink };
     let items = applyVisibility(tree, {
       options: flags,
