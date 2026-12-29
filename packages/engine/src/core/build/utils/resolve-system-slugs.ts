@@ -6,9 +6,9 @@
  * etc. if needed) and a warning is emitted.
  */
 
-import type { Site, Collection, Entry } from '../../model'
+import type { Site } from '../../model'
 import type { Logger } from '../../../logging/logger'
-import { normalizeRouteSlashes } from '../../../utils/path'
+import { resolveRoutes } from '../../routes'
 
 export const SYSTEM_SLUGS = ['tag']
 
@@ -22,93 +22,63 @@ function findUniqueSlug(base: string, taken: Set<string>): string {
   return candidate
 }
 
-/**
- * Returns a new Site where any slug colliding with a system route has been renamed.
- * Emits a warning for each rename via the provided logger.
- *
- * `extraReserved` allows plugins to declare additional reserved top-level segments
- * (via `ctx.addReservedRoute`). These are merged with `SYSTEM_SLUGS` additively.
- */
-export function resolveSystemSlugCollisions(site: Site, logger: Logger, extraReserved: string[] = []): Site {
-  const systemSet = new Set([...SYSTEM_SLUGS, ...extraReserved])
-
-  const topLevelSlugs = new Set<string>([
-    ...SYSTEM_SLUGS,
-    ...extraReserved,
-    ...(site.collections ?? []).map(c => c.slug || c.id),
-    ...(site.rootEntries ?? []).map(e => e.slug || e.id),
+/** Plugins reserve top-level routes. Tag pages also live inside collections. */
+export function resolveSystemSlugCollisions(
+  site: Site, logger: Logger, extraReserved: string[] = [], tagsEnabled = true,
+): Site {
+  const builtIn = new Set(tagsEnabled ? SYSTEM_SLUGS : [])
+  if (!builtIn.size && !extraReserved.length) return site
+  const reserved = new Set([...builtIn, ...extraReserved])
+  const taken = new Set([
+    ...reserved,
+    ...(site.collections ?? []).map(collection => collection.slug || collection.id),
+    ...(site.rootEntries ?? []).map(entry => entry.slug || entry.id),
   ])
-
-  let anyChange = false
-
-  // --- Collections ---
-  const newCollections: Collection[] = (site.collections ?? []).map(collection => {
-    const collectionSlug = collection.slug || collection.id
-    let currentCollection = collection
-
-    if (systemSet.has(collectionSlug)) {
-      const newSlug = findUniqueSlug(collectionSlug, topLevelSlugs)
-      topLevelSlugs.add(newSlug)
-      logger.warn('build.tags.slugRenamed', { kind: 'collection', oldSlug: collectionSlug, newSlug })
-      currentCollection = { ...collection, slug: newSlug, route: `/${newSlug}/` }
-      anyChange = true
+  let changed = false
+  const indexes = site.indexes?.collections ? { ...site.indexes.collections } : undefined
+  const collections = site.collections?.map(collection => {
+    const original = collection.slug || collection.id
+    let slug = original
+    const segments = collection.path.includes("/") ? builtIn : reserved
+    if (segments.has(original)) {
+      slug = findUniqueSlug(original, taken)
+      taken.add(slug)
+      logger.warn('build.tags.slugRenamed', { kind: 'collection', oldSlug: original, newSlug: slug })
+      if (indexes?.[original]) {
+        indexes[slug] = indexes[original]
+        delete indexes[original]
+      }
+      changed = true
     }
-
-    // --- Entries within this collection ---
-    const colRoute = normalizeRouteSlashes(currentCollection.route ?? (currentCollection.slug || currentCollection.id))
-    // When the collection was renamed, the colRoute differs from the original — all entry routes must be rebased.
-    const collectionRenamed = currentCollection !== collection
-    const entrySlugs = new Set<string>([
-      ...SYSTEM_SLUGS,
-      ...currentCollection.entries.map(e => e.slug || e.id),
-    ])
-
-    let anyEntryChange = false
-    const newEntries: Entry[] = currentCollection.entries.map(entry => {
-      const entrySlug = entry.slug || entry.id
-
-      if (systemSet.has(entrySlug)) {
-        const newEntrySlug = findUniqueSlug(entrySlug, entrySlugs)
-        entrySlugs.add(newEntrySlug)
-        logger.warn('build.tags.slugRenamedInCollection', {
-          oldSlug: entrySlug,
-          newSlug: newEntrySlug,
-          collection: currentCollection.slug || currentCollection.id,
-        })
-        anyEntryChange = true
-        anyChange = true
-        return { ...entry, slug: newEntrySlug, route: `/${colRoute}/${newEntrySlug}/` }
-      }
-
-      // Rebase route when collection was renamed (prefix changed)
-      if (collectionRenamed) {
-        anyEntryChange = true
-        return { ...entry, route: `/${colRoute}/${entrySlug}/` }
-      }
-
-      return entry
+    const names = new Set(collection.entries.map(entry => entry.slug || entry.id))
+    const entries = collection.entries.map(entry => {
+      const oldSlug = entry.slug || entry.id
+      if (!builtIn.has(oldSlug)) return entry
+      const newSlug = findUniqueSlug(oldSlug, names)
+      names.add(newSlug)
+      changed = true
+      logger.warn('build.tags.slugRenamedInCollection', { oldSlug, newSlug, collection: slug })
+      return { ...entry, slug: newSlug }
     })
-
-    if (!anyEntryChange && currentCollection === collection) return collection
-    return { ...currentCollection, entries: anyEntryChange ? newEntries : currentCollection.entries }
+    return { ...collection, slug, entries }
   })
 
-  // --- Root entries ---
-  const newRootEntries: Entry[] | undefined = site.rootEntries?.map(entry => {
-    const entrySlug = entry.slug || entry.id
-    if (!systemSet.has(entrySlug)) return entry
-
-    const newSlug = findUniqueSlug(entrySlug, topLevelSlugs)
-    topLevelSlugs.add(newSlug)
-    logger.warn('build.tags.slugRenamed', { kind: 'entry', oldSlug: entrySlug, newSlug })
-    anyChange = true
-    return { ...entry, slug: newSlug, route: `/${newSlug}/` }
+  const rootEntries = site.rootEntries?.map(entry => {
+    const oldSlug = entry.slug || entry.id
+    if (!reserved.has(oldSlug)) return entry
+    const newSlug = findUniqueSlug(oldSlug, taken)
+    taken.add(newSlug)
+    logger.warn('build.tags.slugRenamed', { kind: 'entry', oldSlug, newSlug })
+    changed = true
+    return { ...entry, slug: newSlug }
   })
 
-  if (!anyChange) return site
-  return {
+  if (!changed) return site
+  // Reuse the normal router so renamed parents keep their nested sections.
+  return resolveRoutes({
     ...site,
-    collections: newCollections,
-    ...(newRootEntries ? { rootEntries: newRootEntries } : {}),
-  }
+    ...(collections ? { collections } : {}),
+    ...(rootEntries ? { rootEntries } : {}),
+    ...(indexes ? { indexes: { ...site.indexes, collections: indexes } } : {}),
+  })
 }

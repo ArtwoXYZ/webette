@@ -78,7 +78,13 @@ export async function resolveAndTransform(
 
   let resolvedSiteWithPlugins = resolvedSite
   if (plugins.length) {
+    const reservedBefore = pluginReservedRoutes.length
     resolvedSiteWithPlugins = await runOnResolved(plugins, resolvedSite, pluginContextBase)
+    if (reservedBefore !== pluginReservedRoutes.length) {
+      resolvedSiteWithPlugins = resolveSystemSlugCollisions(
+        resolvedSiteWithPlugins, scoped, pluginReservedRoutes, tagsConfig.anyPageEnabled,
+      )
+    }
     if (resolvedSiteWithPlugins.collections || resolvedSiteWithPlugins.rootEntries || resolvedSiteWithPlugins.indexes) {
       const updatedCollections = [] as NonNullable<typeof resolvedSiteWithPlugins.collections>
       const rootCollectionForTransforms: Collection = {
@@ -186,9 +192,5 @@ export async function resolveAndTransform(
   })
   const sortedSite = applySorting(resolvedSiteWithHistory, scoped.child('sorting'))
 
-  const finalSite = tagsConfig.anyPageEnabled || pluginReservedRoutes.length > 0
-    ? resolveSystemSlugCollisions(sortedSite, scoped, pluginReservedRoutes)
-    : sortedSite
-
-  return { finalSite, liveReloadScript }
+  return { finalSite: sortedSite, liveReloadScript }
 }

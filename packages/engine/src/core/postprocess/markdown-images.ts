@@ -129,7 +129,7 @@ export function rewriteInternalImages(
   site: Site,
   entry: Entry,
   collection: Collection | undefined,
-  inlineBlockIds: Set<string>,
+  inlineBlockPaths: Set<string>,
   logger?: Logger
 ) {
   const transformChild = (node: Content): Content => transformNode(node) as Content;
@@ -200,7 +200,7 @@ export function rewriteInternalImages(
             site,
           });
           if (html) {
-            inlineBlockIds.add(blockTarget.id);
+            inlineBlockPaths.add(blockTarget.path);
             return { type: "html", value: html } as MdastHtml;
           }
         }
@@ -208,7 +208,7 @@ export function rewriteInternalImages(
         if (targetRoute) {
           node.url = targetRoute;
           if (isImageBlock(blockTarget)) {
-            inlineBlockIds.add(blockTarget.id);
+            inlineBlockPaths.add(blockTarget.path);
           }
         } else {
           logger?.warn("markdown.internalImage.unresolved", {

@@ -8,6 +8,7 @@ import { posix } from 'node:path'
 import { scanSite } from '../scan'
 import { runOnScan } from '../../plugins/runner'
 import { countDraftEntries, filterDraftEntries, listDraftEntries } from './utils/drafts'
+import { resolveSystemSlugCollisions } from './utils/resolve-system-slugs'
 import { collectIndexFolders } from './utils/index-folders'
 import { countBlocks } from './types'
 import type { BuildConfig, PluginResult, ScanResult } from './types'
@@ -42,7 +43,11 @@ export async function scanAndValidate(
     scannedSiteWithPlugins = await runOnScan(plugins, scannedSite, pluginContextBase)
   }
 
-  const siteWithIndexFolders = collectIndexFolders(scannedSiteWithPlugins, {
+  // Menus and internal links must see the same addresses that will be written.
+  const routed = resolveSystemSlugCollisions(
+    scannedSiteWithPlugins, scoped, pluginResult.pluginReservedRoutes, config.tagsConfig.anyPageEnabled,
+  )
+  const siteWithIndexFolders = collectIndexFolders(routed, {
     includeDrafts,
     logger: scoped.child('index'),
   })

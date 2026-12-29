@@ -77,6 +77,11 @@ The format and the release steps are described in
 
 ### Fixed
 
+- Markdown links and images work inside groups of blocks. Linking to a
+  picture in a different entry leaves the picture on the current page alone.
+- Links and menus follow pages renamed to make room for a tag or plugin
+  page. Nested folders keep their full address.
+
 - A draft home page now stays out of the public build. The exported
   folder tree also leaves out drafts. Excluding them is normal and
   appears in the activity log as information.
