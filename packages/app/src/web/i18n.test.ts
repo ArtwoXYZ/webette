@@ -23,7 +23,7 @@ describe("app i18n", () => {
   test("translates stable API error codes", () => {
     setLocale("fr");
     expect(t("api.invalid_root_dir")).toBe(
-      "Le dossier de site sélectionné est invalide"
+      "Dossier introuvable. Vérifiez son emplacement."
     );
   });
 });

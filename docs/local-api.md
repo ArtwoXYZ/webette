@@ -13,8 +13,18 @@ Every endpoint except the log stream answers in JSON:
 - success: `{ "ok": true, "data": ... }`
 - failure: `{ "ok": false, "code": "...", "error": "..." }`
 
-`code` is stable and meant for programs (`ApiErrorCode` lists them all);
+`code` is stable and meant for programs (`ApiErrorCode` lists them all).
 `error` is an English message for debugging.
+
+A failed preview can also return a `problem`. For a completed build that
+failed, look in `data.problem`. Use its `kind` to offer a specific fix in
+the user's language. Keep the error message available for other failures.
+
+| Kind | Fields |
+| --- | --- |
+| `missingTemplates` | `path` of the missing folder, relative to the site |
+| `template` | `template` file and, when known, `line` (starting at 1) |
+| `busyPort` | Requested `port` number |
 
 ## Endpoints
 

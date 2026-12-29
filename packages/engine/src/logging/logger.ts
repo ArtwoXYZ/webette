@@ -10,6 +10,17 @@ import { t, type Locale } from "./i18n";
 
 export type LogLevel = "debug" | "info" | "warn" | "error";
 
+/** Already in the journal. Keep the facts so the app can suggest a fix in its own language. */
+export class ReportedError extends Error {
+  constructor(
+    message: string,
+    readonly problem: { kind: "missingTemplates"; path: string } | { kind: "busyPort"; port: number },
+    options?: ErrorOptions
+  ) {
+    super(message, options);
+  }
+}
+
 export interface PersistedLogRecord {
   timestamp: string;
   level: LogLevel;

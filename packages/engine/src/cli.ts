@@ -10,11 +10,10 @@ import { resolve } from "node:path";
 import { build } from "./core/build";
 import { serve } from "./core/serve";
 import { startApiServer } from "./core/api";
-import { createProjectLogger, Logger } from "./logging/logger";
+import { createProjectLogger, Logger, ReportedError } from "./logging/logger";
 import { getEnv, resolveLocale } from "./config/env";
 import { t, type Locale } from "./logging/i18n";
 import { loadVersion } from "./version";
-import { WebetteError } from "./core/templates/engine";
 
 const supportsCliColor =
   typeof process !== "undefined" && Boolean(process.stdout?.isTTY);
@@ -213,7 +212,7 @@ async function main() {
 
     }
   } catch (error) {
-    if (!(error instanceof WebetteError)) {
+    if (!(error instanceof ReportedError)) {
       logger.error("error.unexpected", { error: error instanceof Error ? error.message : String(error) });
     }
     process.exitCode = 1;

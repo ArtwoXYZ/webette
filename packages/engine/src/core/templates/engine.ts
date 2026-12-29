@@ -6,17 +6,9 @@ import { readFile, readdir, stat } from "node:fs/promises";
 import * as path from "node:path";
 import Handlebars from "handlebars";
 import { registerDefaultHelpers } from "./helpers";
-import type { Logger } from "../../logging/logger";
+import { ReportedError, type Logger } from "../../logging/logger";
 import { runExtendTemplates } from "../../plugins/runner";
 import type { LoadedPlugin, PluginContext } from "../../plugins/types";
-
-/** Marks an error that has already been logged — the CLI catch-all should not re-log it. */
-export class WebetteError extends Error {
-  constructor(message: string) {
-    super(message);
-    this.name = "WebetteError";
-  }
-}
 
 type TemplateResolution = {
   templatePath: string; // resolved wrapper path
@@ -69,7 +61,9 @@ export async function resolveTemplatesRoots(options: {
   const hasSiteTemplates = await pathExists(siteTemplatesRoot);
   if (!hasSiteTemplates) {
     options.logger?.error("template.noTemplatesFolder", { path: siteTemplatesRoot });
-    throw new WebetteError(`webette: no templates folder found at ${siteTemplatesRoot}`);
+    throw new ReportedError(`webette: no templates folder found at ${siteTemplatesRoot}`, {
+      kind: "missingTemplates", path: path.relative(options.rootDir, siteTemplatesRoot),
+    });
   }
 
   return { siteTemplatesRoot, hasSiteTemplates };

@@ -6,10 +6,10 @@ import { audioSettings, musicChoices, type AudioSettings } from "../shared/audio
 import { EFFECT_CYCLE_MS } from "./music";
 import { openSiteSettings } from "./site-settings";
 import { host } from "./host";
-import { journal, type Reaction } from "./journal";
-import { showMenu, showOutput, showPopup, hidePopup, isPopupOpen, type PopupAction } from "./popup";
+import { explain, journal, type Reaction } from "./journal";
+import { resultPanel, showMenu, showOutput, showPopup, hidePopup, isPopupOpen, type PopupAction } from "./popup";
 import { WebetteApi, type BuildSummary } from "./api";
-import type { ApiErrorCode } from "webette";
+import type { ApiErrorCode, SiteProblem } from "webette";
 import { buildTime, getLocale, setLocale, t, type Locale } from "./i18n";
 import {
   getResizedFrame,
@@ -154,7 +154,19 @@ function showJournal(back?: () => void) {
   ], activity.open());
 }
 
-const logAction = (): PopupAction => ({ label: t("settings.logs"), onClick: showJournal });
+function showProblem(title: string, problem: SiteProblem | undefined, detail: string) {
+  if (isPopupOpen()) return;
+  const root = state.siteDir;
+  let action: PopupAction = { label: t("settings.logs"), onClick: showJournal };
+  if (problem?.kind === "missingTemplates") {
+    action = { label: t("label.folder"), onClick: () => openFolderPopup() };
+  } else if (problem?.kind === "busyPort" && root) {
+    action = { label: t("settings.site"), onClick: () => openSiteSettings(api, root, () => openSettings(t("settings.site"))) };
+  }
+  const info = problem && explain(problem);
+  showPopup(title, [action, { label: t("common.close") }],
+    info ? resultPanel("read", info.title, info.hint) : textPanel(detail));
+}
 
 function setBebette(active: BebetteName | null, blink = true): void {
   for (const [name, el] of Object.entries(els.bebettes)) {
@@ -378,7 +390,8 @@ async function runBuild(): Promise<void> {
 
   if (!result.ok) {
     react("failure");
-    rejectAction(t("build.requestFailed", { reason: apiError(result.code) }));
+    playError();
+    if (!isPopupOpen()) showPopup(t("build.requestFailed", { reason: apiError(result.code) }));
     return;
   }
   const summary: BuildSummary = result.data;
@@ -389,8 +402,7 @@ async function runBuild(): Promise<void> {
   } else {
     playError();
     react("failure");
-    if (!isPopupOpen()) showPopup(t("build.failed", { count: summary.errors.length }),
-      [logAction(), { label: t("common.close") }], textPanel(summary.errors.join("\n")));
+    showProblem(t("build.failed"), summary.problem, summary.errors.join("\n"));
   }
 }
 
@@ -429,8 +441,8 @@ async function startServe(): Promise<void> {
     render();
     playError();
     react("failure");
-    if (!isPopupOpen()) showPopup(t("serve.startFailed", { reason: apiError(result.code) }),
-      [logAction(), { label: t("common.close") }], textPanel(result.error));
+    if (result.code === "serve_start_failed") showProblem(apiError(result.code), result.problem, result.error);
+    else if (!isPopupOpen()) showPopup(apiError(result.code));
     return;
   }
 

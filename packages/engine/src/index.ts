@@ -12,7 +12,7 @@ export { serve } from "./core/serve";
 export type { ServeOptions, ServeHandle } from "./core/serve";
 
 export { startApiServer, DEFAULT_API_PORT } from "./core/api";
-export type { ApiServerOptions, ApiHandle, ApiErrorCode } from "./core/api";
+export type { ApiServerOptions, ApiHandle, ApiErrorCode, SiteProblem } from "./core/api";
 
 export { createProjectLogger, Logger } from "./logging/logger";
 export type { LogLevel } from "./logging/logger";

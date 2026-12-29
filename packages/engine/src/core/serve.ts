@@ -13,7 +13,7 @@ import { watch, type FSWatcher } from "node:fs";
 import { getEnv } from "../config/env";
 import { build } from "./build";
 import type { BuildOptions } from "./build";
-import type { Logger } from "../logging/logger";
+import { ReportedError, type Logger } from "../logging/logger";
 import { resolveTemplatesRoots, templateLocation } from "./templates/engine";
 import { siteEnvironment } from "../config/settings";
 import { createSite } from "../config/site";
@@ -234,6 +234,7 @@ export async function serve(
       error: message,
       ...templateLocation(error),
     });
+    if (inUse) throw new ReportedError(message, { kind: "busyPort", port: requestedPort }, { cause: error });
     throw error;
   }
 }

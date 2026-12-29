@@ -233,6 +233,41 @@ describe("local API caller check", () => {
 const command = (name: string, rootDir: string, options?: unknown) =>
   fetch(`${base}/${name}`, { method: "POST", body: JSON.stringify({ rootDir, options }) });
 
+test("the first preview and a build report the same actionable template problem", async () => {
+  const missing = { kind: "missingTemplates", path: "templates" };
+  expect(await (await command("serve", site)).json()).toMatchObject({ ok: false, problem: missing });
+  expect(await (await command("build", site)).json()).toMatchObject({ data: { ok: false, problem: missing } });
+
+  using fixture = testSite({
+    "_templates/layout/index.hbs": "{{> caption}}",
+    "_templates/partial/caption.hbs": "Title\n{{#if}}",
+  });
+  const template = path.join("_templates", "partial", "caption.hbs");
+  const problem = { kind: "template", template, line: 2 };
+  expect(await (await command("serve", fixture.root, { port: 0 })).json()).toMatchObject({
+    code: "serve_start_failed", problem,
+  });
+  expect((await pollLogs()).entries.at(-1)).toMatchObject({
+    messageKey: "build.failed", params: { template, line: 2, error: expect.stringContaining("Parse error") },
+  });
+  expect(await (await command("build", fixture.root)).json()).toMatchObject({ data: { ok: false, problem } });
+  fixture.write(template, "All done");
+  const fixed = await (await command("build", fixture.root)).json() as { data: object };
+  expect(fixed.data).toMatchObject({ ok: true, errors: [] });
+  expect(fixed.data).not.toHaveProperty("problem");
+});
+
+test("a busy preview port has its own remedy and leaves the other server alone", async () => {
+  using fixture = testSite();
+  const response = await command("serve", fixture.root, { port: api.port });
+  expect(await response.json()).toMatchObject({
+    code: "serve_start_failed", problem: { kind: "busyPort", port: api.port },
+  });
+  expect((await pollLogs()).entries.at(-1)).toMatchObject({ messageKey: "serve.portInUse" });
+  expect((await command("serve", fixture.root, { port: 0 })).ok).toBeTrue();
+  expect((await command("stop", fixture.root)).ok).toBeTrue();
+});
+
 describe("one output writer at a time", () => {
   test("a simultaneous start only creates one server and stop frees its port", async () => {
     using fixture = testSite({ "Notes/First/text.md": "Hello" });
