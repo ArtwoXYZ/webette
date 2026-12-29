@@ -1,88 +1,35 @@
-<main>
+<main id="main">
   <article>
-    {{#if collection}}
-      <header class="index-header">
-        <h1>{{displayName collection}}</h1>
-        {{#if collection.description}}
-          <p>{{{nl2br collection.description}}}</p>
-        {{/if}}
-      </header>
-    {{else}}
-      <header class="index-header">
-        <h1>{{site.title}}</h1>
-        <p>You can browse all collections and entries of this demo site.</p>
-      </header>
-    {{/if}}
-
-    {{#if blocks}}
-      <section class="index-content">
-        {{#each blocks}}
-          {{#if (eq type "markdown")}}
-            <section class="markdown prose">
-              {{{safe content.html}}}
-            </section>
-          {{else if (eq type "text")}}
-            <section class="text">
-              <pre>{{content.raw}}</pre>
-            </section>
-          {{else if (eq type "image")}}
-            {{#unless content.meta.renderedInline}}
-              <section class="image">
-                {{image this figure=true caption=name class="my-class"}}
-              </section>
-            {{/unless}}
-          {{else if (eq type "audio")}}
-            <section class="audio">
-              <audio controls src="{{route}}"></audio>
-            </section>
-          {{else if (eq type "video")}}
-            <section class="video">
-              <video controls src="{{route}}"></video>
-            </section>
-          {{else if (eq type "navigation")}}
-            {{#if content.data.items}}
-              <section class="navigation">
-                {{#if content.data.name}}
-                  <h2 class="navigation-title">{{content.data.name}}</h2>
-                {{/if}}
-
-                {{> navigation-items items=content.data.items}}
-              </section>
-            {{/if}}
-          {{/if}}
-        {{/each}}
-      </section>
-    {{/if}}
-
-    {{#menu}}
-      {{#if collection}}
-        <section class="navigation">
-          <h2 class="navigation-title">Collection contents</h2>
+    <section class="prose">
+      <h1>{{#if collection}}{{displayName collection}}{{else}}{{site.title}}{{/if}}</h1>
+      {{#if collection.description}}<p>{{collection.description}}</p>{{/if}}
+      {{#each blocks}}
+        {{#if (eq type "markdown")}}{{{content.html}}}{{else}}{{> block}}{{/if}}
+      {{/each}}
+    </section>
+    <section class="navigation">
+      {{#menu}}
+        {{#if collection}}
+          <h2 class="navigation-title">In this folder</h2>
           {{#if currentCollectionItem.children}}
             {{> navigation-items items=currentCollectionItem.children}}
+          {{else}}
+            <p>This collection has no listed pages yet.</p>
           {{/if}}
-        </section>
-      {{else}}
-        <section class="navigation">
-          <h2 class="navigation-title">Site map</h2>
+        {{else}}
+          <h2 class="navigation-title">In this site</h2>
           {{> navigation-items items=items}}
-        </section>
-      {{/if}}
-    {{/menu}}
+        {{/if}}
+      {{/menu}}
+    </section>
   </article>
-
   {{#if collection}}
-    {{#with (getCollectionTags collection)}}
-      <aside class="collection-tags">
-        <h3 class="collection-tags-title">Tags in this collection</h3>
-        <div class="entry-tags">
-          {{#each this}}
-            <span class="tag">{{this}}</span>
-          {{/each}}
-        </div>
-      </aside>
-    {{/with}}
+    {{#if tagPagesEnabled}}
+      {{#with (getCollectionTags collection)}}
+        <aside class="entry-tags" aria-label="Topics in this folder">
+          {{#each this}}<a class="tag" href="{{tagRoute this @root.collection}}">{{this}}</a>{{/each}}
+        </aside>
+      {{/with}}
+    {{/if}}
   {{/if}}
 </main>
-
-{{> footer}}

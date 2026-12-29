@@ -1,0 +1,13 @@
+<main id="main">
+  <article>
+    <section class="prose">
+      <h1>{{entry.name}}</h1>
+      <p>Follow a branch to open its page. Each entry below has its own folder. A plugin named <code>map</code> makes this page and the <a href="/map/checklist/">publication checklist</a> when webette builds the site.</p>
+      {{#if tagPagesEnabled}}<p><a href="/tag/">Browse by topic</a></p>{{/if}}
+    </section>
+    <section class="navigation">
+      <h2 class="navigation-title">The site folder</h2>
+      {{#menu}}{{> navigation-items items=items}}{{/menu}}
+    </section>
+  </article>
+</main>

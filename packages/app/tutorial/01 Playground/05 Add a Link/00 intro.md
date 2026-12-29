@@ -1,5 +1,1 @@
-# Add a Link
-
-Links are the paths between pages.  
-Here you will learn the normal Markdown way and the **webette** shortcuts.  
-It is a quick tour of internal and external targets.
+A link can lead to another page in this site or to a different website. Start with a link you can check here.

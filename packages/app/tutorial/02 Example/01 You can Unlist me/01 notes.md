@@ -1,7 +1,1 @@
-# You can Unlist me
-
-> This page is an example for the `unlisted.webt` feature
-
-Am I unlisted ?
-
-If you want to see how to do it, read [Unlist an Entry](collection: playground, entry: Unlist an Entry).
+Copy this page’s address. Return to the [unlisting exercise](collection: Playground, entry: Unlist an Entry) and add a marker to its folder. Come back using the saved address.

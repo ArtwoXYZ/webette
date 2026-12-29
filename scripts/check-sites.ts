@@ -7,13 +7,19 @@ import { cartridgeSlot } from "../packages/app/src/shared/cartridge";
 import { build, Logger } from "../packages/engine/src/index";
 import { assets, buildDownloads, plugins, starters } from "./package-hub";
 
-export async function buildClean(root: string) {
-  const log = join(root, ".webette/check.jsonl");
-  await mkdir(join(root, ".webette"), { recursive: true });
-  const logger = new Logger({ locale: "en", scope: "site", logFilePath: log, minLevel: "warn" });
-  await build(root, { verbose: false, includeDrafts: false }, logger);
-  assert.equal((await Bun.file(log).exists()) ? await Bun.file(log).text() : "", "", `Build warnings in ${root}`);
-  return join(root, "_public");
+export async function buildClean(root: string, now?: Date) {
+  const temp = await mkdtemp(join(tmpdir(), "webette-log-"));
+  try {
+    const log = join(temp, "check.jsonl");
+    const logger = new Logger({ locale: "en", scope: "site", logFilePath: log, minLevel: "warn" });
+    await build(root, { verbose: false, includeDrafts: false, now }, logger);
+    if (await Bun.file(log).exists()) {
+      assert.equal(await Bun.file(log).text(), "", `Build warnings in ${root}`);
+    }
+    return join(root, "_public");
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
 }
 
 const publicPath = (file: string) => !file.split("/").some(part =>
@@ -64,6 +70,18 @@ export async function checkPages(output: string, host = "local.test") {
           if (url !== null) links.push({ from: file, url: url.replaceAll("&amp;", "&") });
         }
       } })
+      .on("[srcset]", { element(el) {
+        for (const candidate of el.getAttribute("srcset")!.split(/,\s+/)) {
+          const url = candidate.trim().split(/\s+/)[0]!;
+          links.push({ from: file, url: url.replaceAll("&amp;", "&") });
+        }
+      } })
+      .on('meta[property="og:image"], meta[name="twitter:image"], meta[name="msapplication-TileImage"]', {
+        element(el) {
+          const url = el.getAttribute("content") ?? "";
+          links.push({ from: file, url: url.replaceAll("&amp;", "&") });
+        },
+      })
       .transform(html);
     assert.equal(headings, 1, `Expected one heading in ${file}`);
     assert(/<title>[^<]+<\/title>/i.test(html), `Missing title in ${file}`);

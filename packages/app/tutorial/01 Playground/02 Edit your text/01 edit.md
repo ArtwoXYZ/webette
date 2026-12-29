@@ -1,32 +1,19 @@
-## The simplest kind of content
+## Finish this sentence
 
-This page is just a Markdown file living inside an **entry**.
-No frontmatter required.
+Open this file in a text editor.
 
-## Where this page comes from
-
-You are reading:
-
-```
+```text
 01 Playground/02 Edit your text/01 edit.md
 ```
 
-Open it.
-Edit it.
-Save it.
-If `serve` is running, the page should update right away.
+Find the sentence below. Replace “postcards” with something you like. Keep the two stars on each side.
 
-## Try it (small exercise)
+> I want to make a site about **postcards**.
 
-Replace the blanks in this paragraph with your own words:
+Save the file. Your word should appear in bold. Try one star on each side to put the word in italics. Leave a blank line and write a second paragraph.
 
-> Today I want to build a site about **______**.  
-> My first page will be about **______**. 
+## Make it yours
 
-Then try one extra thing:
-- make one word *italic*
-- add a link (internal or external)
-- add a new short paragraph
+The [My page](collection: root, entry: My page) folder at the top of this site is a place to try your own text. It uses the same Markdown as this page.
 
-If you want to learn how to format Markdown, see:
-[Markdown formatting (docs)](https://docs.webette.org/markdown)
+[Read the Markdown guide](https://tangled.org/artwo.xyz/webette/blob/dev/websites/documentation/02%20Features/01%20Augmented%20Markdown/01%20Guide.md)

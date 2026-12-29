@@ -1,45 +1,15 @@
-## Ordering is consistent everywhere
+## Move a picture
 
-Rules (same everywhere):
+Open `01 Playground/04 Reorder with numbers`. The three blocks start in this order.
 
-- First: numeric order (ascending) when a name starts with a number
-- Then: alphabetical order (when numbers are equal, or when there is no number)
-
-This works the same for:
-
-- **collections** (folder names at the site root)
-- **entries** (folders inside a **collection**)
-- **blocks** (files inside an **entry**)
-
-The numbers are *only* for ordering.
-They are not part of the title.
-
-## About *zeros*
-
-The prefix is read as a number, so leading zeros don't matter:
-
-- `1`, `01`, `001` all mean **“1”**
-- `2` comes after `01` and before `003`
-
-Both styles are fine:
-
-- `01`, `02`, `03`…
-- `001`, `002`, `003`…
-
-Just try to keep it consistent inside the same folder.
-
-Items without a numeric prefix come after the numbered ones (and are sorted alphabetically).
-
-## Try it
-
-In this **entry**, you have a file called:
-
-```
-01 Playground/04 Reorder with numbers/03 Imperial Hotel Interior Lobby.png
+```text
+00 intro.md
+02 reorder.md
+03 Imperial Hotel Interior Lobby.png
 ```
 
-Rename it to start earlier, for example:
+Rename the photograph to `01 Imperial Hotel Interior Lobby.png`. Keep its file extension. It should appear between the introduction and this paragraph. Change it back to `03` when you’re done.
 
-`03 Imperial Hotel Interior Lobby.png` → `01 Imperial Hotel Interior Lobby.png`
+## Try it on a page
 
-Then, in **webette** `serve` mode, just wait for live reload and check the order of the **blocks**.
+The same rule orders entries in a collection. Try swapping the numbers of two folders in `02 Example`. Look at the [list of examples](collection: Example) after saving.

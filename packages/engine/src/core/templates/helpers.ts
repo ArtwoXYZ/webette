@@ -6,7 +6,7 @@ import type Handlebars from 'handlebars'
 import type { Collection, Entry } from '../model'
 import {
   findEntriesByTags,
-  collectAllEntries as collectAllEntriesUtil,
+  collectListedEntries,
   collectCollectionTags as getCollectionTagsUtil,
   collectSiteTags as getSiteTagsUtil,
   type TagFilterMode,
@@ -379,7 +379,7 @@ export function registerDefaultHelpers(hb: typeof Handlebars, options?: { defaul
       )
         ? ((this.model as Record<string, unknown>).rootEntries as Entry[])
         : undefined
-      return collectAllEntriesUtil(cols as Collection[], rootEntries)
+      return collectListedEntries(cols as Collection[], rootEntries)
     },
   )
 
@@ -402,20 +402,20 @@ export function registerDefaultHelpers(hb: typeof Handlebars, options?: { defaul
     },
   )
 
-  hb.registerHelper('slugifyTag', (tag: unknown) => {
+  const slugForTag = (tag: unknown, options?: Handlebars.HelperOptions | null) => {
     if (tag == null) return ''
-    return normalizeSlug(String(tag))
-  })
+    const slugs = options ? resolveRoot(options).tagSlugs : undefined
+    return slugs?.get(String(tag)) ?? normalizeSlug(String(tag))
+  }
+  hb.registerHelper('slugifyTag', slugForTag)
 
   hb.registerHelper('tagRoute', (tag: unknown, collectionOrOptions: unknown, maybeOptions: unknown) => {
-    if (tag == null) return ''
-    const slug = normalizeSlug(String(tag))
-    if (!slug) return ''
-
     // Handlebars options objects always have both `hash` and `data`; collection objects never do.
     const hbsOptions = isHbsOptions(maybeOptions) ? maybeOptions
       : isHbsOptions(collectionOrOptions) ? collectionOrOptions
       : null
+    const slug = slugForTag(tag, hbsOptions)
+    if (!slug) return ''
     const root = hbsOptions?.data?.root
 
     const resolveColRoute = (col: Record<string, unknown>): string =>

@@ -1,3 +1,1 @@
-# Playground
-
-This collection is a guided tour of Webette features. Use the list below to jump into each step.
+Keep **Test** running and open your site folder. Start with **Introduction**, or pick one small change to try. You can stop after any lesson and come back later.

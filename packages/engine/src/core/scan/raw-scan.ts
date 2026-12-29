@@ -239,6 +239,7 @@ export async function scanStructureFolderRaw(options: {
   rawName: string;
   treatTxtAsMarkdown: boolean;
   ignoredFolders: RawStructureIgnoredFolder[];
+  parentUnlisted?: boolean;
   logger?: Logger;
 }): Promise<RawStructureNode | undefined> {
   const {
@@ -259,7 +260,7 @@ export async function scanStructureFolderRaw(options: {
     return undefined;
   }
 
-  const isUnlisted = await isUnlistedCollection(absolute);
+  const isUnlisted = options.parentUnlisted || await isUnlistedCollection(absolute);
   const description = await readDescriptionFile(absolute);
   const displayName = await readNameFile(absolute);
   const tags = await readTagsFile(absolute);
@@ -307,6 +308,7 @@ export async function scanStructureFolderRaw(options: {
       rootDir,
       relPath: child.path,
       rawName: child.rawName,
+      parentUnlisted: isUnlisted,
       treatTxtAsMarkdown,
       ignoredFolders,
       logger,

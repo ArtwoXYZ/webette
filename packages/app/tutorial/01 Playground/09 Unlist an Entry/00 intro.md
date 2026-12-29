@@ -1,5 +1,1 @@
-# Unlist an Entry
-
-Sometimes a page should exist quietly.  
-This entry explains unlisted pages and how they behave in menus and indexes.  
-The URL stays valid even when the page is hidden from lists.
+A page can stay available at its address while disappearing from lists. Try this with a page in the Example folder.

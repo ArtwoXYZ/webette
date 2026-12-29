@@ -1,41 +1,23 @@
 export default {
   site: {
     title: 'webette',
+    description: 'Your folders already know what your website wants to be.',
     lang: 'en',
     author: 'Artwo',
-    url: 'https://example.webette.local',
     social: {
       injectHead: true,
-      image: '_templates/assets/social.png',
+      image: '/assets/social.png',
       titleTemplate: '{{pageTitle}} | {{siteTitle}}',
       descriptionTemplate: '{{pageDescription}}',
-      defaultDescription: 'Webette example site',
+      defaultDescription: 'Your folders already know what your website wants to be.',
       excerptFromFirstTextBlock: true,
       excerptMaxWords: 30,
       excerptSuffix: '…',
     },
     icons: {
       source: '_templates/assets/icon.jpg',
-      themeColor: '#ffffff',
+      themeColor: '#1f1f1f',
       colorScheme: 'light dark',
-    },
-  },
-
-  collections: {
-    posts: {
-      path: '01 posts',
-      name: 'Posts',
-      slug: 'posts',
-    },
-    lab: {
-      path: '02 lab',
-      name: 'Lab',
-      slug: 'lab',
-    },
-    'another-one': {
-      path: '03 another one',
-      name: 'Another one!',
-      slug: 'another-one',
     },
   },
 
@@ -63,7 +45,7 @@ export default {
       },
       entry: {
         // Playground: fill this in to enable the custom layout for that one entry.
-        'playground/custom-layout-for-an-entry': '',
+        'playground/custom-layout-for-an-entry': 'layout/playground-custom-entry.hbs',
       },
     },
   },

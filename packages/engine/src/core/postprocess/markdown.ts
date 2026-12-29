@@ -10,37 +10,44 @@ import { rewriteInternalLinks } from "./markdown-links";
 export async function finalizeMarkdown(site: Site, logger: Logger): Promise<Site> {
   const enableExternalLinks = site.config?.markdown?.externalLinks !== false;
   const rewriteEntryBlocks = async (entry: Entry, collection?: Collection): Promise<Entry> => {
-    const inlineBlockIds = new Set<string>();
+    const inlineBlockPaths = new Set<string>();
     const headingIds = new Set<string>();
     let footnotes = 0;
-    const blocks: Block[] = [];
-
-    // Keep headings in reading order, independent of how fast each file resolves.
-    for (const block of entry.blocks) {
-      if (block.type !== "markdown" || !block.content?.ast) {
-        blocks.push(block);
-        continue;
+    // A folder block stays on the same page. Its headings share the page's
+    // counter, in reading order, independent of how fast each file resolves.
+    const renderBlocks = async (group: Block[]) => {
+      const blocks: Block[] = [];
+      for (const block of group) {
+        if (block.subBlocks?.length) {
+          blocks.push({ ...block, subBlocks: await renderBlocks(block.subBlocks) });
+        } else if (block.type === "markdown" && block.content?.ast) {
+          const ast = block.content.ast as Root;
+          rewriteInternalLinks(ast, site, entry, collection, logger);
+          rewriteInternalImages(ast, site, entry, collection, inlineBlockPaths, logger);
+          const notes = ast.children.some(node => node.type === "footnoteDefinition");
+          const html = await renderMarkdownToHtml(ast, {
+            enableExternalLinks,
+            headingIds,
+            footnotes: notes ? ++footnotes : 0,
+          });
+          blocks.push({ ...block, content: { ...block.content, html } });
+        } else {
+          blocks.push(block);
+        }
       }
-      const ast = block.content.ast as Root;
-      rewriteInternalLinks(ast, site, entry, collection, logger);
-      rewriteInternalImages(ast, site, entry, collection, inlineBlockIds, logger);
-      const notes = ast.children.some(node => node.type === "footnoteDefinition");
-      const html = await renderMarkdownToHtml(ast, {
-        enableExternalLinks,
-        headingIds,
-        footnotes: notes ? ++footnotes : 0,
-      });
-      blocks.push({ ...block, content: { ...block.content, html } });
-    }
-
-    return {
-      ...entry,
-      blocks: blocks.map(block => {
-        if (!inlineBlockIds.has(block.id)) return block;
-        const meta = { ...block.content?.meta, renderedInline: true };
-        return { ...block, content: { ...block.content, meta } };
-      }),
+      return blocks;
     };
+
+    // An image may come before the Markdown that used it. File paths also
+    // distinguish an image from one with the same ID in a different entry.
+    const markInline = (block: Block): Block => {
+      if (block.subBlocks?.length) return { ...block, subBlocks: block.subBlocks.map(markInline) };
+      if (!inlineBlockPaths.has(block.path)) return block;
+      const meta = { ...block.content?.meta, renderedInline: true };
+      return { ...block, content: { ...block.content, meta } };
+    };
+    const blocks = await renderBlocks(entry.blocks);
+    return { ...entry, blocks: inlineBlockPaths.size ? blocks.map(markInline) : blocks };
   };
 
   const collections = site.collections

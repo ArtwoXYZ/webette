@@ -202,19 +202,18 @@ export function matchRootEntry(site: Site, name: string): Entry | undefined {
 }
 
 export function matchBlock(entry: Entry, name: string): Block | undefined {
-  const targetBase = normalizeTargetName(name);
-  const targetWithExt = normalizeTargetName(path.parse(name).name);
-  return entry.blocks.find((blk) => {
-    const rawName = typeof (blk as { rawName?: unknown }).rawName === "string" ? blk.rawName : "";
-    const names = [
-      blk.slug,
-      blk.id,
-      blk.name,
-      rawName,
-      path.parse(rawName).name,
-    ]
-      .filter(Boolean)
-      .map((n) => normalizeTargetName(String(n)));
-    return names.includes(targetBase) || names.includes(targetWithExt);
-  });
+  let group = entry.blocks;
+  let found: Block | undefined;
+  for (const part of name.split("/")) {
+    const target = normalizeTargetName(part);
+    if (!target) return undefined;
+    // A fully specified filename wins over matching a stem with another extension.
+    found = group.find(block => block.rawName === part.trim())
+      ?? group.find(block => normalizeName(block.rawName).toLowerCase() === normalizeName(part).toLowerCase())
+      ?? group.find(block => [block.slug, block.id, block.name, block.rawName]
+        .some(value => normalizeTargetName(value) === target));
+    if (!found) return undefined;
+    group = found.subBlocks ?? [];
+  }
+  return found;
 }

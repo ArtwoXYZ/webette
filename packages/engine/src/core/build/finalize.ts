@@ -14,6 +14,7 @@ import { formatHtml as formatHtmlFs } from './utils/html'
 import { buildIcons } from './utils/icons'
 import { renderSite } from './utils/render'
 import { renderTagPages } from './utils/tag-pages'
+import { collectSiteTags, tagSlugs } from '../tag-filter'
 import { createRenderPage } from './utils/render-synthetic-page'
 import { collectProtectedDirs } from './utils/prune'
 import { protectAssetDirs } from './utils/protect-assets'
@@ -78,7 +79,9 @@ export async function renderAndFinalize(
     pluginContext: pluginContextBase,
   })
 
+  const slugs = tagSlugs(collectSiteTags(finalSite.collections ?? [], finalSite.rootEntries))
   const renderBaseContext = {
+    tagSlugs: slugs,
     model: finalSite,
     site: {
       ...finalSite.site,
@@ -138,6 +141,7 @@ export async function renderAndFinalize(
 
   if (tagsConfig.anyPageEnabled) {
     await renderTagPages({
+      slugs,
       site: finalSite,
       tagsConfig,
       renderPage: renderSyntheticPage,
