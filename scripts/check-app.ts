@@ -120,7 +120,12 @@ async function install(installer: string, workDir: string): Promise<string> {
     // A bundle whose signature does not hold is reported as "damaged" once
     // downloaded, with no way to open it: refuse it here.
     run(["codesign", "--verify", "--deep", "--strict", "--verbose=2", app], workDir);
-    return path.join(app, "Contents", "MacOS", "launcher");
+    const launcher = path.join(app, "Contents", "MacOS", "launcher");
+    // The first launch replaces the wrapper. Its completion dialog holds
+    // the installation lock until someone clicks Close.
+    process.env.ELECTROBUN_INSTALLER_UI_AUTOCLOSE = "1";
+    if (process.env.WEBETTE_CHECK_UPDATE === "1") run([launcher], path.dirname(launcher));
+    return launcher;
   }
 
   // Linux and Windows: unpack the download, run the setup program it holds.
