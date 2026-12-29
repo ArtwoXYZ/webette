@@ -5,7 +5,7 @@ import { packFiles } from "../packages/app/src/shared/cartridge";
 
 export const hub = path.resolve(import.meta.dir, "../websites/hub.webette.org");
 export const assets = path.join(hub, "_templates/assets");
-export const starters = ["blog", "portfolio", "feed", "guide", "game"];
+export const starters = ["blog", "portfolio", "feed", "guide", "game", "carnet"];
 export const plugins = ["entry-dates", "rss", "standard-site", "video", "wayback"];
 
 export async function folderContents(root: string, prefix = "") {

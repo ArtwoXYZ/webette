@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "id": "carnet",
+  "name": "Carnet de voyage",
+  "description": "Le carnet de webette.org, avec deux étapes et un brouillon à terminer.",
+  "author": "webette",
+  "license": "Apache-2.0 + CC BY 4.0 · photos CC BY-SA et domaine public",
+  "webette": "2026.10.0",
+  "label": "_starter/label.png",
+  "preview": "_starter/label.png",
+  "title": "Mon site",
+  "lang": "fr"
+}

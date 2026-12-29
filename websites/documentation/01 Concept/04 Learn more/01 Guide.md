@@ -18,6 +18,7 @@ Each link downloads a ZIP to use with **Folder → Insert a cartridge**. You can
 - [Image feed](https://tangled.org/artwo.xyz/webette/raw/dev/websites/hub.webette.org/_templates/assets/downloads/starter-feed.zip) for photographs and short observations.
 - [Documentation](https://tangled.org/artwo.xyz/webette/raw/dev/websites/hub.webette.org/_templates/assets/downloads/starter-guide.zip) for lessons with a shared table of contents.
 - [Text adventure](https://tangled.org/artwo.xyz/webette/raw/dev/websites/hub.webette.org/_templates/assets/downloads/starter-game.zip) for a story with choices.
+- [Carnet de voyage](https://tangled.org/artwo.xyz/webette/raw/dev/websites/hub.webette.org/_templates/assets/downloads/starter-carnet.zip) for the French travel journal shown on webette.org.
 
 ## Keep exploring
 

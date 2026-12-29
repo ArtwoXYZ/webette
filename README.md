@@ -61,8 +61,9 @@ You can also unzip it yourself and open the resulting folder.
 | [Image feed](starters/feed) | Pin a photo to the wall. |
 | [Guide](starters/guide) | Add a chapter. |
 | [Game](starters/game) | Follow the paths to three endings. |
+| [Carnet de voyage](starters/carnet) | Try the French travel journal from webette.org. |
 
-[Download the five starters and five plugins](websites/documentation/01%20Concept/04%20Learn%20more/01%20Guide.md)
+[Download the starters and plugins](websites/documentation/01%20Concept/04%20Learn%20more/01%20Guide.md)
 or [look through their source](plugins). Open site folders and install
 plugins from people you trust. Templates and plugins can run local code.
 See [privacy and sharing](docs/privacy.md).

@@ -1,6 +1,6 @@
 /** Check the downloads and public sites. --package also keeps each site's ZIP. */
 import assert from "node:assert/strict";
-import { copyFile, mkdir, mkdtemp, readdir, rm } from "node:fs/promises";
+import { copyFile, mkdir, mkdtemp, readdir, rename, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { cartridgeSlot, packFiles } from "../packages/app/src/shared/cartridge";
@@ -110,6 +110,30 @@ export async function checkPages(output: string, host = "local.test") {
   return { pages: pages.size, links: links.length, external };
 }
 
+/** Replay the three examples on webette.org using the downloaded starter. */
+async function checkJournal(root: string, out: string) {
+  const home = () => Bun.file(join(out, "index.html")).text();
+  const before = await home();
+  assert.match(before, /À propos<\/a>\s*<a [^>]+>Notes<\/a>/);
+  assert(before.includes("Salon de réception"));
+  assert(!before.includes("Vol de nuit"));
+  assert(!(await Bun.file(join(out, "notes/vol-de-nuit/index.html")).exists()));
+
+  const notes = join(root, "01 Notes");
+  await rename(join(root, "02 Notes"), notes);
+  await rename(join(root, "01 À propos"), join(root, "02 À propos"));
+  await rename(join(notes, "02 Salon de réception"), join(notes, "02 Salon de thé"));
+  await rm(join(notes, "03 Vol de nuit/draft.webt"));
+  await buildClean(root);
+  const after = await home();
+  assert.match(after, /Notes<\/a>\s*<a [^>]+>À propos<\/a>/);
+  assert(after.includes('href="/notes/salon-de-the/"') && after.includes("Salon de thé"));
+  assert(!after.includes("Salon de réception"));
+  assert(!(await Bun.file(join(out, "notes/salon-de-reception/index.html")).exists()));
+  assert(after.includes('href="/notes/vol-de-nuit/"') && after.includes("Vol de nuit"));
+  await checkPages(out);
+}
+
 async function downloads(temp: string) {
   const generated = join(temp, "generated");
   await buildDownloads(generated);
@@ -129,6 +153,7 @@ async function downloads(temp: string) {
     const out = await buildClean(root);
     const { pages, links } = await checkPages(out);
     console.log(`${id}: ${pages} pages, ${links} references`);
+    if (id === "carnet") await checkJournal(root, out);
     if (id === "blog") {
       await Bun.write(join(root, "Posts/01 My first post/01 Hello.txt"), "My own first post.");
       await buildClean(root);
