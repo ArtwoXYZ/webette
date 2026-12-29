@@ -70,3 +70,31 @@ test("root and collection indexes receive transforms and plugins see the current
   site.write(extra, 'export default { onGeneratePages(site, ctx) { return ctx.renderPage({route:"/posts/one/", layoutName:"post"}) } };');
   await expect(site.build()).rejects.toThrow("posts/one");
 });
+
+test("publication hooks only see finished local builds and store receipts outside the output", async () => {
+  using site = testSite({
+    "Posts/One/start.md": "First",
+    "_plugins/example/README.md": metadata,
+    [extra]: `export default {
+      async onBuilt(site, ctx) {
+        const previous = await ctx.readState();
+        await ctx.saveState({ count: (previous?.count ?? 0) + 1, urls: ctx.sitemap.map(p => p.loc) });
+      }
+    }`,
+  });
+  site.configure({ site: { url: "https://example.test/notes" }, plugins });
+  const state = () => Bun.file(join(site.root, ".webette/plugins/example.json"));
+  await site.build({ liveReload: true });
+  await site.build({ exportModel: { only: true } });
+  await site.build({ readContent: false });
+  expect(await state().exists()).toBeFalse();
+  await site.build();
+  expect(await state().json()).toEqual({ count: 1, urls: [
+    "https://example.test/notes/", "https://example.test/notes/posts/", "https://example.test/notes/posts/one/",
+  ] });
+  expect(site.exists(".webette/plugins/example.json")).toBeFalse();
+  await site.build();
+  site.write("_templates/layout/post.hbs", "{{#if}}");
+  await expect(site.build()).rejects.toThrow();
+  expect((await state().json()).count).toBe(2);
+}, 20000);

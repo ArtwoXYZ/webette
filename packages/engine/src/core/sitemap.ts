@@ -7,7 +7,7 @@ import type { Logger } from "../logging/logger";
 import { writeIfChanged } from "../utils/fs";
 import type { Site } from "./model";
 
-type SitemapUrl = {
+export type SitemapUrl = {
   loc: string;
   lastmod?: string;
   source: "entry" | "collection" | "root" | "root-entry";
@@ -19,7 +19,7 @@ export async function writeSitemap(options: {
   generateIndex: boolean;
   includeDrafts: boolean;
   logger: Logger;
-}): Promise<void> {
+}): Promise<SitemapUrl[]> {
   const { outputDir, site: siteModel, generateIndex, includeDrafts, logger } = options;
   const urls = new Map<string, SitemapUrl>();
 
@@ -28,7 +28,8 @@ export async function writeSitemap(options: {
     const absoluteBase = (siteModel.site as any)?.url;
     if (absoluteBase && typeof absoluteBase === "string") {
       try {
-        const loc = new URL(normalized.replace(/^\//, ""), absoluteBase).toString();
+        const base = absoluteBase.replace(/\/+$/, "") + "/";
+        const loc = new URL(normalized.replace(/^\//, ""), base).toString();
         return loc;
       } catch {
         // fall through to relative
@@ -99,4 +100,5 @@ export async function writeSitemap(options: {
     includeDrafts,
     absolute: !!(siteModel.site as any)?.url,
   });
+  return [...urls.values()];
 }
