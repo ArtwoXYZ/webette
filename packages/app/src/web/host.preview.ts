@@ -29,6 +29,7 @@ export const host: Host = {
   apiFetch: (params) => ask("apiFetch", params),
   getBootstrap: () => ask("getBootstrap"),
   rememberRecentFolder: (params) => ask("rememberRecentFolder", params),
+  setAudio: (params) => ask("setAudio", params),
   setLocale: (params) => ask("setLocale", params),
 
   reportCheck: async () => false,

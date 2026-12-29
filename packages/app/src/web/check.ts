@@ -1,4 +1,5 @@
 /** Exercise the installed console on a disposable copy of the tutorial. */
+import { loadRecording, LOOP_SECONDS, renderMusicLoop } from "./music";
 import { host } from "./host";
 import { t, type MessageKey } from "./i18n";
 
@@ -55,6 +56,29 @@ export async function checkConsole(frameless: boolean) {
     await action("folder.tutorial");
     await waitFor("mounted site", () => element("#dev.next-action"));
     await click("#settings");
+    await action("settings.music");
+    await action("music.lofi");
+    const level = await waitFor("music volume", () => document.querySelector<HTMLInputElement>(".music-volume input"));
+    level.value = "42";
+    level.dispatchEvent(new Event("input"));
+    level.dispatchEvent(new Event("change"));
+    // A CI machine need not have speakers. Exercise the installed renderer
+    // and decoder in its native webview without relying on autoplay.
+    const offline = new OfflineAudioContext(1, 1, 44100);
+    const chip = await renderMusicLoop(offline.sampleRate);
+    const digital = await loadRecording(offline);
+    for (const [buffer, passes] of [[chip, 1], [digital, 3]] as const) {
+      if (Math.abs(buffer.duration - LOOP_SECONDS * passes) > 0.1 ||
+          !buffer.getChannelData(0).some(sample => Math.abs(sample) > 0.01)) {
+        throw new Error("Missing console music");
+      }
+    }
+    const saved = (await host.getBootstrap()).audio;
+    if (saved.music !== "lofi" || saved.volume !== 42) throw new Error("Music preference was not saved");
+    await action("music.off");
+    if (!element(".music-volume input:disabled")) throw new Error("Music volume is still active");
+    await action("music.console");
+    await action("common.back");
     await action("settings.site");
     await action("edit.serve");
     const port = await waitFor("port", () => document.querySelector<HTMLInputElement>("#site-settings [name=port]"));

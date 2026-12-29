@@ -63,7 +63,7 @@ previews it starts. Keep it for networks you trust.
   and a backup in `.webette/settings.previous.json`. Both files stay
   outside the generated pages. Sharing the site folder shares these
   settings too, including the author and URL if you entered them.
-- The desktop app keeps its own state (recent folders, language) in the
+- The desktop app keeps its own state (recent folders, language, sound settings) in the
   system's user data folder for `org.webette.desktop`.
 
 `webette.config.ts`, `webette.tool.ts` and plugins are programs: they run with

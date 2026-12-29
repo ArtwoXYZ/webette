@@ -8,6 +8,10 @@ The format and the release steps are described in
 
 ### Added
 
+- Choose the four-part console theme, Artwo’s lo-fi recording or no music
+  in **Settings → Music**. Set the music volume separately from button
+  sounds. The console remembers your choices, including **Mute**.
+
 - **Host** prepares a new folder with just the files for visitors. In
   the desktop app you can also check changes, publish over SFTP and
   restore the previous version on a server set up for webette.
@@ -98,6 +102,10 @@ The format and the release steps are described in
   no longer be set outside the site folder.
 
 ### Fixed
+
+- A French Linux desktop now opens the console in French even if the
+  embedded formatter defaults to English. Saving a folder or changing
+  the sound leaves the system language in effect until you pick one.
 
 - Markdown links and images work inside groups of blocks. Linking to a
   picture in a different entry leaves the picture on the current page alone.

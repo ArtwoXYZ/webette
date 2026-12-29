@@ -11,6 +11,7 @@
 import type { PublicationResult, Review, ReviewRequest } from "../bun/publication";
 import type { CopyResult } from "../shared/site-copy";
 import type { Cartridge, StarterResult } from "../shared/cartridge";
+import type { AudioSettings } from "../shared/audio-settings";
 import type { Locale } from "./i18n";
 import type { WindowFrame } from "./window-resize";
 
@@ -27,7 +28,8 @@ export type HostRequests = {
       selfCheck?: boolean;
       hosting: "desktop" | "copy" | "off";
       recentFolders: string[];
-      locale: Locale;
+      locale: Locale | null;
+      audio: AudioSettings;
     };
   };
   reportCheck: { params: { ok: boolean; error?: string }; response: boolean };
@@ -46,6 +48,7 @@ export type HostRequests = {
   cancelPublication: { params: { token: string }; response: boolean };
   pickFolder: { params: undefined; response: string | null };
   rememberRecentFolder: { params: { path: string }; response: string[] };
+  setAudio: { params: AudioSettings; response: AudioSettings };
   setLocale: { params: { locale: Locale }; response: Locale };
   openExternal: { params: { url: string }; response: boolean };
   openPath: { params: { path: string }; response: boolean };

@@ -21,6 +21,23 @@ The poses share the lower third of the LCD. The current cue lasts 2.6
 seconds without waiting for input. A still frame must explain each reaction
 when motion is reduced. The two-beat blink follows the 134 BPM loop.
 
+## Sound
+
+Artwo wrote the theme. The console plays the four parts of the
+[score](../packages/app/src/web/score.ts) at 134 BPM. The lead opens alone.
+Bass and pluck enter at bar five and quiet chords at bar nine. Keep the
+staggered releases at the end of bar 25. One loop lasts about 44.78 seconds.
+
+**Settings → Music** also offers Artwo’s stereo recording
+[webette digital](../packages/app/src/web/assets/webette-digital.mp3).
+Load it only on request. The recording contains three passes. After its
+quiet opening, the second and third passes repeat with a short crossfade
+at the join. Keep the recording quieter than its master so switching
+between versions leaves the clicks and confirmation sounds audible.
+
+**No music** keeps the button sounds. **Mute** silences everything.
+Store these preferences in the local app profile.
+
 ## Pause menus
 
 The casing and LCD stay visible behind a dark, lightly grained surface.

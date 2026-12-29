@@ -1,4 +1,5 @@
 import "./env";
+import { audioSettings, type AudioSettings } from "../shared/audio-settings";
 import { publisher } from "./publication";
 import { saveCopy } from "../shared/site-copy";
 import { MAX_RECENT_FOLDERS, rememberFolder } from "../shared/recent-folders";
@@ -14,7 +15,7 @@ import {
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { startApiServer, Logger, type ApiHandle } from "webette";
-import { normalizeLocale, type Locale } from "../shared/locale";
+import { normalizeLocale, desktopLocale, type Locale } from "../shared/locale";
 
 // ── Engine API (in-process) ─────────────────────────────────────
 // The engine API runs inside the main process: no child process to
@@ -137,7 +138,8 @@ const appStatePath = path.join(userData, "app-state.json");
 
 interface AppState {
   recentFolders: string[];
-  locale: Locale;
+  locale: Locale | null;
+  audio: AudioSettings;
 }
 
 function loadStoredState(): Record<string, unknown> {
@@ -158,26 +160,23 @@ function loadAppState(): AppState {
         .filter((folder): folder is string => typeof folder === "string")
         .slice(0, MAX_RECENT_FOLDERS)
     : [];
-  const locale =
-    stored.locale === "en" || stored.locale === "fr"
-      ? stored.locale
-      : normalizeLocale(Intl.DateTimeFormat().resolvedOptions().locale);
-  return { recentFolders: folders, locale };
+  const locale = desktopLocale(stored.locale, process.env);
+  return { recentFolders: folders, locale, audio: audioSettings(stored.audio) };
 }
 
-function updateAppState(patch: Partial<AppState>): AppState {
-  const next = { ...loadAppState(), ...patch };
+function updateAppState(patch: Partial<AppState>) {
+  // Save only explicit choices. An inferred language must follow the desktop.
   fs.mkdirSync(path.dirname(appStatePath), { recursive: true });
   fs.writeFileSync(
     appStatePath,
-    JSON.stringify({ ...loadStoredState(), ...next }, null, 2)
+    JSON.stringify({ ...loadStoredState(), ...patch }, null, 2)
   );
-  return next;
 }
 
 function rememberRecentFolder(folder: string): string[] {
   const recentFolders = rememberFolder(loadAppState().recentFolders, folder);
-  return updateAppState({ recentFolders }).recentFolders;
+  updateAppState({ recentFolders });
+  return recentFolders;
 }
 
 // ── Actions outside the app ─────────────────────────────────────
@@ -301,10 +300,16 @@ const rpc = defineElectrobunRPC<AppRPC>("bun", {
       },
       rememberRecentFolder: (params: unknown) =>
         rememberRecentFolder((params as { path: string }).path),
-      setLocale: (params: unknown) =>
-        updateAppState({
-          locale: normalizeLocale((params as { locale: string }).locale),
-        }).locale,
+      setAudio: (params: unknown) => {
+        const audio = audioSettings(params);
+        updateAppState({ audio });
+        return audio;
+      },
+      setLocale: (params: unknown) => {
+        const locale = normalizeLocale((params as { locale: string }).locale);
+        updateAppState({ locale });
+        return locale;
+      },
       openExternal: async (params: unknown) => {
         const { url } = params as { url: string };
         if (!selfCheckFile) return openWebPage(url);
