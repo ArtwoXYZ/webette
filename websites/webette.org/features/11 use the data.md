@@ -2,7 +2,7 @@
 
 ### Your whole site as data
 
-Each build also writes the site as JSON in `_public/_model`: every section, page and file, with its address and its dates. Handy for search, feeds or other tools.
+Inspect your sections, pages, files and their dates as JSON in `_public/_model`. Use that local data to make a search index or a feed.
 
 ### A local API
 
@@ -10,4 +10,4 @@ Each build also writes the site as JSON in `_public/_model`: every section, page
 
 ### Readable logs
 
-Every step is logged in `.webette/logs.jsonl`, in English or French, and the files are easy to read for a script.
+Read messages in English or French. A script can follow the same events in `.webette/logs.jsonl`, one record per line.

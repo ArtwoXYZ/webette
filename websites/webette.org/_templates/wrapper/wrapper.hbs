@@ -1,32 +1,43 @@
 <!doctype html>
-<html lang="{{site.lang}}">
+<html lang="{{say 'en' 'fr'}}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{{#if (eq entry.slug "index")}}webette: {{site.description}}{{else}}{{displayName entry}} | webette{{/if}}</title>
-    <meta name="description" content="{{site.description}}" />
+    <title>{{#if (eq entry.slug "index")}}webette · {{entry.description}}{{else}}{{displayName entry}} | webette{{/if}}</title>
+    {{#if (address "en")}}
+      <link rel="alternate" hreflang="en" href="{{site.url}}{{address 'en'}}" />
+      <link rel="alternate" hreflang="fr" href="{{site.url}}{{address 'fr'}}" />
+      <link rel="alternate" hreflang="x-default" href="{{site.url}}{{address 'en'}}" />
+      {{{renderSocialHead this}}}
+    {{else}}
+      <meta name="robots" content="noindex" />
+    {{/if}}
     <link rel="preload" href="{{asset 'fonts/DraftingMono/woff2/DraftingMono-Bold.woff2'}}" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="{{asset 'css/fonts.css'}}" />
     <link rel="stylesheet" href="{{asset 'css/site.css'}}" />
     {{{iconsHead}}}
-    {{{renderSocialHead this}}}
-    <script src="{{asset 'js/stage.js'}}" defer></script>
+    {{#if (eq entry.slug "index")}}
+      <script src="{{asset 'js/stage.js'}}" defer></script>
+    {{/if}}
   </head>
   <body>
     {{> symbols}}
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">{{say "Skip to content" "Aller au contenu"}}</a>
 
     <header class="site-header">
-      <a class="brand" href="/" aria-label="webette, home">
+      <a class="brand" href="{{say '/' '/fr/'}}" aria-label="{{say 'webette, home' 'webette, accueil'}}">
         <span class="brand-mark" aria-hidden="true"></span>
         <span class="brand-name">webette</span>
       </a>
       <nav class="site-nav" aria-label="Site">
-        <a href="/#folders">How it works</a>
-        <a href="/features/">Features</a>
-        <a href="/#buttons">The app</a>
-        <a href="/#get">Get webette</a>
+        <a href="{{say '/' '/fr/'}}#folders">{{say "How it works" "Le principe"}}</a>
+        <a href="{{say '/features/' '/fr/fonctionnalites/'}}"{{#if (eq entry.slug (say "features" "fonctionnalites"))}} aria-current="page"{{/if}}>{{say "Features" "Fonctions"}}</a>
+        <a href="{{say '/' '/fr/'}}#buttons">{{say "The app" "L’appli"}}</a>
+        <a href="{{say '/' '/fr/'}}#get">{{say "Get webette" "Essayer"}}</a>
       </nav>
+      {{#if (address "en")}}
+        <a class="language" lang="{{say 'fr' 'en'}}" hreflang="{{say 'fr' 'en'}}" href="{{address (say 'fr' 'en')}}">{{say "Français" "English"}}</a>
+      {{/if}}
     </header>
 
     {{{renderLayout layoutName}}}

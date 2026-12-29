@@ -8,6 +8,10 @@ The format and the release steps are described in
 
 ### Added
 
+- Explore webette in English or French on the home page. Pause the
+  folder demonstration at any point, or follow it as a still picture
+  with reduced motion. Switching languages keeps you on the same page.
+
 - Browse starter previews and plugin examples in the hub. Each page
   explains what to try and links to the ZIP for that item.
 

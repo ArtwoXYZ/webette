@@ -1,235 +1,100 @@
 # webette
 
-[![Bluesky followers](https://img.shields.io/bluesky/followers/artwo.xyz?style=plastic&logo=bluesky&label=bluesky&labelColor=000&color=0e73ff)](https://bsky.app/profile/artwo.xyz)
+**Your folders already know what your website wants to be.**
 
-![Banner](./.tangled/assets/banner.png)
+Put a photo and a text file in a folder called `02 Reception room`.
+A page called **Reception room** appears next to **Hotel lobby**.
+Change the number to move the page. Add `draft.webt` to keep it for later.
 
-**Static sites from your folders. A tiny framework with big dreams.**
+![Two folders in Notes become two illustrated pages on a website, with Bebette between the windows.](.tangled/assets/desk.png)
 
-webette is a filesystem-first static site generator.
-Place your content in folders, give it a few templates, and let it weave your site for you.
+webette is for people who want a little place of their own on the web.
+The editor is your file explorer. Your writing, pictures and templates
+live together on your computer. Copy the folder and you have the whole project.
 
-webette is designed to feel intuitive and lightweight, especially for small personal and creative websites.
-But because it’s hackable, it can also scale into much more ambitious creations.
+## Take it for a spin
 
-It is still **not ready for real deployment**, but it is already a living, evolving project with a clear direction.
-This README explains what webette is today, what it wants to become, and why it exists.
+The desktop app is in alpha. Public downloads for Linux, macOS and Windows
+will come with the beta. For now you can try the current version from
+[`dev` on Tangled](https://tangled.org/artwo.xyz/webette/tree/dev)
+with [Bun](https://bun.sh/).
 
- 
-
-## 🎯 Who is webette for?
-
-webette is aimed at people who want a simple, transparent way to build and maintain a website without learning a complex toolchain. It is especially suitable for:
-
-* people making personal sites,
-* artists building lightweight portfolios,
-* non-developers who prefer folders over frameworks,
-* Neocities and Nekoweb-style projects,
-* small archives and creative experiments.
-
-If you can manage files and folders, you can manage a webette site.
-
-And above all, webette exists to encourage more people to have their own personal space on the web, something simple and truly theirs.
-
- 
-
-## 🔮 The spirit of webette
-
-webette is built on a simple idea:
-
-> **Your folders already know what your website wants to be.**
-> Let a tool respect that, not fight it.
-
-Instead of inventing a new mental model, webette leans on the one you already use every day: the filesystem.
-
-* Collections are folders.
-* Entries are subfolders.
-* Blocks are just files.
-* Structure is something you see, not something you configure.
-
-webette’s job is to observe, understand, and weave that structure into a coherent website.
-It's a quiet, invisible helper doing sensible things.
-
- 
-
-## ✨ What webette aims to become
-
-webette is early in its journey, but its goals are clear:
-
-### **A static site generator shaped by your folders**
-
-Not an abstract CMS, not an opaque pipeline: visible, intuitive structure.
-
-### **A modular tool you can grow with**
-
-webette will eventually support:
-
-* plugins (new block types, processors, enrichers),
-* transform pipelines you can enable or disable,
-* custom behaviors on any folder or file type.
-
-### **Starters you can trust**
-
-Two families of starters:
-
-* **Skelette starters**: minimal, no CSS, just enough to get going.
-* **Full starters**: polished templates, layouts, structure, components.
-
-### **Themes without ceremony**
-
-A handful of Handlebars templates can define an entire site.
-webette wants theme creation to feel like sketching: light, creative, playful.
-
-### **A tool that stays out of the way**
-
-webette doesn’t want to be “clever.”
-It wants to be predictable, inspectable, and simple to debug.
-
- 
-
-## ⚠️ Current state
-
-webette is under active development.
-It can scan folders, generate routes, resolve content types, and render templates…
-but **it is not ready for publishing real websites yet**.
-
-Think of it as a working foundation with a lot still to build on top of it.
-
- 
-
-## ⚙️ What exists today
-
-* Folder → collection / entry / block detection
-* Slug generation, ordering via numeric prefixes
-* Markdown rendering (unified / remark / rehype)
-* Optional plain text mode for `.txt`
-* Image support + metadata + variants (sharp if available)
-* Audio support with metadata
-* Video copying
-* Template rendering via Handlebars
-* A `serve` mode with rebuild + live watch
-* A browsable internal model exported on build to `_public/_model` (site/collections/entries/blocks carry `createdAt`/`updatedAt` plus a fingerprint)
-
- 
-
-## 📦 Installation (current workflow)
-
-webette is not on npm yet.
-To experiment:
-
-```bash
-git clone https://tangled.org/artwo.xyz/webette.git
+```sh
+git clone --branch dev https://tangled.org/artwo.xyz/webette
 cd webette
-bun install
-cd packages/engine && bun link
+bun install --frozen-lockfile
+bun run serve:tutorial
 ```
 
-`bun link` registers `webette` as a global command on your machine, pointing directly at the local sources.
-After that, `webette` is available anywhere in your terminal — no path prefix needed.
+Open the address printed in the terminal and choose **My page**.
+Edit [01 Hello.md](packages/app/tutorial/04%20My%20page/01%20Hello.md)
+and save it. Watch the page and its word count change. Press `Ctrl+C`
+in the terminal when you are done.
 
-Later, webette will ship as a standalone bun binary.
+For the desktop console, run `bun run dev:app` in a desktop session.
+Choose **Folder**, open the tutorial or a site folder, press **Test**,
+then **Website**. **Build** writes the finished pages to `_public/`.
+**Host** is still in development. You can already
+[publish the public files](websites/documentation/04%20Cookbook/05%20Publish%20a%20folder/01%20Guide.md)
+on a static web host.
 
- 
+## Make something of your own
 
-## 🗂️ Project layout (how webette sees your folders)
+Pick a starter. Each is a small working site with a first edit to try.
+In the console choose **Folder → Insert a cartridge…** and select its ZIP.
+You can also unzip it yourself and open the resulting folder.
 
-```
+| Start with | First thing to try |
+| --- | --- |
+| [Blog](starters/blog) | Write a post in a plain text file. |
+| [Portfolio](starters/portfolio) | Add a project and its pictures. |
+| [Image feed](starters/feed) | Pin a photo to the wall. |
+| [Guide](starters/guide) | Add a chapter. |
+| [Game](starters/game) | Follow the paths to three endings. |
+
+[Download the five starters and five plugins](websites/documentation/01%20Concept/04%20Learn%20more/01%20Guide.md)
+or [look through their source](plugins). Open site folders and install
+plugins from people you trust. Templates and plugins can run local code.
+See [privacy and sharing](docs/privacy.md).
+
+## How a folder becomes a page
+
+```text
 my-site/
-  posts/                 ← a collection
-    01 my first post/    ← an entry
-      01 index.md
-      02 photo.jpg
-    02 another post/
-      1 index.md
-  pages/                 ← another collection
-    about/
-      index.md
-  _templates/            ← your templates
+├── webette.config.ts
+├── Notes/
+│   ├── 01 Hotel lobby/
+│   │   └── 01 Story.md
+│   └── 02 Reception room/
+│       ├── 01 Photo.jpg
+│       └── 02 Story.txt
+└── _templates/
 ```
 
-Then:
+**Notes** is a collection. Each folder inside is an entry.
+Each file in an entry is a block. The numbers put the photo above the
+story. A template decides how those blocks look on the page.
 
-```bash
-webette build my-site/
-webette serve my-site/
-```
+Read [the manual](docs/README.md) or explore
+[the home page](websites/webette.org). The home page,
+[the catalogue](websites/hub.webette.org) and
+[the documentation](websites/documentation) are webette folders too.
 
-Output appears in `my-site/_public/`.
+## A spider with a cap
 
- 
+Bebette has eight legs and a strong opinion on folder hierarchies.
+[Artwo](https://bsky.app/profile/artwo.xyz) drew her, built the first
+engine and [writes about how webette is made](websites/webette.org/how%20webette%20is%20made).
 
-## 📚 About the documentation
+[Issues and pull requests](CONTRIBUTING.md) live on Tangled. Work starts
+on `dev`. See the [changelog](CHANGELOG.md) for recent changes and the
+[release guide](docs/versioning.md) for desktop builds.
 
-The [docs](https://tangled.org/artwo.xyz/webette/tree/main/docs) intentionally mix:
-
-* what works today,
-* what is being built,
-* what webette intends to support later.
-
-They currently act as both reference and roadmap.
-The work in progress is tracked in the [issues](https://tangled.org/artwo.xyz/webette/issues).
-
- 
-
-## 🤝 Contributing
-
-webette is still early and the foundations are still shifting.
-Issues and discussion are welcome; PRs may be reviewed slowly (or declined) until the API stabilizes.
-If you submit a contribution, please see `CONTRIBUTING.md` for the conventions and licensing terms.
-
- 
-
-## 🕷️ bebette
-
-bebette is the official spider mascot of webette.
-Designed by me, **@artwo.xyz**, she wears a cap, has eight legs, and a strong opinion on folder hierarchies.
-
- 
-
-## 📜 License
-
-webette is free and open source.
-See `LICENSING.md` for the licensing overview, `LICENSE` for the Apache-2.0 text, and `TRADEMARKS.md` for trademark and affiliation rules.
-
- 
-
-## 🤔 Why choose webette instead of another static site generator?
-
-webette isn’t here to reinvent the wheel, and its author knows the existing SSG landscape well.
-Tools like Hugo, Eleventy, or Astro are powerful and battle-tested.
-webette simply aims at a different goal.
-
-### **A filesystem-first approach you don’t have to learn**
-
-Most SSGs build an internal model (routes, taxonomies, collections).
-webette doesn’t. The directory tree *is* the structure.
-If you can use folders, you can use webette.
-
-### **Designed for people who want maintenance to be effortless**
-
-Updating a webette site is deliberately simple: drop a file, edit a folder.
-Once the initial setup is done, maintaining the site becomes nearly frictionless.
-
-### **Friendly to non-developers and creative users**
-
-webette doesn’t assume knowledge of pipelines, templating engines, or complex configs.
-It’s suitable for personal sites, portfolios, small archives, Neocities/Nekoweb projects: places where the filesystem is already the most intuitive UI.
-
-### **A focused tool for a specific niche**
-
-webette isn’t trying to replace larger SSGs.
-It exists for people who want a transparent, filesystem-driven way to create and maintain a simple personal space on the web.
-
-### **Fun for tinkerers and wannabe hackers**
-
-If you like making small tools, experimenting with templates, or building plugins, webette gives you a simple API to explore.
-It’s a lightweight playground for people who enjoy customizing their tools without fighting them.
-
- 
-
-## 🌱 Final note
-
-webette is still young, but it already has a personality.
-It grows quietly, one thread at a time, toward a tool that feels light, intuitive, and joyful to use.
-
-Thank you for being early. The web is better with curious people in it.
+The [source code](LICENSE) is under Apache 2.0. The documentation and
+artwork are under [CC BY 4.0](LICENSES/CC-BY-4.0.txt) unless otherwise
+credited. The [hotel lobby](https://commons.wikimedia.org/wiki/File:Imperial_Hotel_Interior_Lobby.jpg)
+comes from the National Gallery of Art Library, recoloured by Artwo under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The
+[reception room](https://commons.wikimedia.org/wiki/File:Rissh%C5%8D_K%C5%8Dsei_Kai_Temple_-_Reception_Room.jpg)
+is in the public domain. See [licensing](LICENSING.md) and
+[trademarks](TRADEMARKS.md).

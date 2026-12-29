@@ -8,7 +8,7 @@ Watch your site in your browser. It refreshes each time you save.
 
 ### Build
 
-Get the finished site in a `_public` folder, ready for any web host.
+Find your finished pages, styles and pictures in the `_public` folder.
 
 ### Host
 

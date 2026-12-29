@@ -9,9 +9,7 @@ export default {
     description: 'Your folders already know what your website wants to be.',
     social: {
       injectHead: true,
-      titleTemplate: '{{siteTitle}}',
-      defaultDescription:
-        'webette turns a folder on your computer into a website. Folders become pages, files become their content.',
+      image: '/assets/images/bebette-pixel-1024.png',
     },
     icons: {
       source: '_templates/assets/images/bebette-pixel-1024.png',
@@ -19,6 +17,9 @@ export default {
       colorScheme: 'dark',
     },
   },
+
+  plugins: { dir: '_plugins' },
+  tags: { enabled: false },
 
   templates: {
     root: '_templates',

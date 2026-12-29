@@ -12,19 +12,19 @@
           {{{safe content.html}}}
         </header>
       {{else if (match slug "^for-")}}
-        <header class="page-part prose" id="{{slug}}">
+        <header class="page-part prose">
           {{{safe content.html}}}
         </header>
       {{else}}
-        <section class="page-group prose" id="{{slug}}">
+        <section class="page-group prose">
           {{{safe content.html}}}
-          {{#if (eq @root.entry.slug "features")}}{{> features-art group=slug}}{{/if}}
+          {{#if (eq @root.entry.slug (say "features" "fonctionnalites"))}}{{> features-art group=slug}}{{/if}}
         </section>
       {{/if}}
     {{/if}}
   {{/each}}
 
-  <p class="page-back"><a href="/">Back to the home page</a></p>
+  <p class="page-back"><a href="{{say '/' '/fr/'}}">{{say "Back to the home page" "Retour à l’accueil"}}</a></p>
 </main>
 
 {{> footer}}

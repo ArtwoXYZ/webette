@@ -1,5 +1,5 @@
 ## Your site stays yours
 
-A webette site is a folder on your computer, not an account on someone else's server. Copy it, back it up, open it again in ten years.
+Look inside the site folder. **Notes** is a collection. **Hotel lobby** is an entry, the page you saw above. Its photo is one block and the story underneath is another. A template in `_templates` decides where they go.
 
-The pages it builds are plain HTML files that any web host can serve, free ones like Neocities included. And the look lives in the same folder, in `_templates`, ready to open and change.
+Copy the folder, back it up, open it again in ten years. Your pages are plain HTML that any web host can serve.

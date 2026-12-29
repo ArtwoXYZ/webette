@@ -7,10 +7,10 @@
 {{#if (eq group "write-the-way-you-like")}}
   <figure class="page-art" aria-hidden="true">
     <div class="mini mini--site">
-      <p class="mini-bar"><span class="win-address"><svg><use href="#icon-lock" /></svg>my-site.example/notes/hotel-lobby</span></p>
+      <p class="mini-bar"><span class="win-address"><svg><use href="#icon-lock" /></svg><span><span class="example-host">{{say "my-site" "mon-site"}}.example</span>/notes/{{say "hotel-lobby" "hall-de-lhotel"}}</span></span></p>
       <div class="mini-body mini-page">
-        <p class="mini-title">Hotel lobby</p>
-        <p class="mini-text">Marble pillars, a green carpet, and the doors open onto the street.</p>
+        <p class="mini-title">{{say "Hotel lobby" "Hall de l’hôtel"}}</p>
+        <p class="mini-text">{{say "Marble pillars, a green carpet, and the doors open onto the street." "Des colonnes en marbre, un tapis vert, des portes qui donnent sur la rue."}}</p>
         <img src="{{asset 'images/photo-lobby.webp'}}" alt="" />
         <p class="mini-audio"><span class="mini-play"><svg><use href="#icon-play" /></svg></span><span class="mini-wave"></span>1:24</p>
       </div>
@@ -23,8 +23,8 @@
       <p class="mini-bar"><span class="win-dots"><i></i><i></i><i></i></span>Notes</p>
       <div class="mini-body">
         <p class="mini-row"><svg><use href="#icon-folder" /></svg>index</p>
-        <p class="mini-row"><svg><use href="#icon-folder" /></svg>01 Hotel lobby</p>
-        <p class="mini-row"><svg><use href="#icon-folder" /></svg>02 Reception room</p>
+        <p class="mini-row"><svg><use href="#icon-folder" /></svg>01 {{say "Hotel lobby" "Hall de l’hôtel"}}</p>
+        <p class="mini-row"><svg><use href="#icon-folder" /></svg>02 {{say "Reception room" "Salon de réception"}}</p>
         <p class="mini-row mini-row--webt"><svg><use href="#icon-webt" /></svg>navigation.webt</p>
         <p class="mini-row mini-row--webt"><svg><use href="#icon-webt" /></svg>tag.webt</p>
       </div>
@@ -35,7 +35,7 @@
   <figure class="page-art" aria-hidden="true">
     <div class="mini mini--share">
       <img src="{{asset 'images/photo-lobby.webp'}}" alt="" />
-      <p><small>my-site.example</small><strong>Hotel lobby</strong>Marble pillars, a green carpet…</p>
+      <p><small>{{say "my-site" "mon-site"}}.example</small><strong>{{say "Hotel lobby" "Hall de l’hôtel"}}</strong>{{say "Marble pillars, a green carpet…" "Des colonnes en marbre, un tapis vert…"}}</p>
     </div>
     <div class="mini-icons">
       <img src="{{asset 'images/bebette-pixel.png'}}" alt="" />
@@ -63,9 +63,9 @@
   <figure class="page-art" aria-hidden="true">
     <div class="mini mini--terminal">
       <p class="mini-bar"><span class="win-dots"><i></i><i></i><i></i></span>Terminal</p>
-      <pre class="mini-body"><span class="t-prompt">~ $</span> webette serve my-site
-<span class="t-info">ℹ</span> 🌐 Server listening on http://localhost:4173
-<span class="t-info">ℹ</span> Press Ctrl+C to stop the server.</pre>
+      <pre class="mini-body"><span class="t-prompt">~ $</span> webette serve {{say "my-site" "mon-site"}}
+<span class="t-info">ℹ</span> 🌐 {{say "Server listening on" "Serveur lancé sur"}} http://localhost:4173
+<span class="t-info">ℹ</span> {{say "Press Ctrl+C to stop the server." "Appuie sur Ctrl+C pour arrêter le serveur."}}</pre>
     </div>
   </figure>
 {{/if}}
@@ -102,11 +102,11 @@
 {{#if (eq group "use-the-data")}}
   <figure class="page-art" aria-hidden="true">
     <div class="mini mini--code">
-      <p class="mini-bar"><span class="win-dots"><i></i><i></i><i></i></span>_model/entries/notes/hotel-lobby.json</p>
+      <p class="mini-bar"><span class="win-dots"><i></i><i></i><i></i></span>_model/entries/notes/{{say "hotel-lobby" "hall-de-lhotel"}}.json</p>
       <pre class="mini-body">{
-  <span class="c-key">"name"</span>: <span class="c-str">"Hotel lobby"</span>,
-  <span class="c-key">"slug"</span>: <span class="c-str">"hotel-lobby"</span>,
-  <span class="c-key">"route"</span>: <span class="c-str">"/notes/hotel-lobby/"</span>,
+  <span class="c-key">"name"</span>: <span class="c-str">"{{say "Hotel lobby" "Hall de l’hôtel"}}"</span>,
+  <span class="c-key">"slug"</span>: <span class="c-str">"{{say "hotel-lobby" "hall-de-lhotel"}}"</span>,
+  <span class="c-key">"route"</span>: <span class="c-str">"/notes/{{say "hotel-lobby" "hall-de-lhotel"}}/"</span>,
   <span class="c-key">"createdAt"</span>: <span class="c-str">"2026-10-03T09:12:00.000Z"</span>,
   <span class="c-key">"blocks"</span>: [ … ]
 }</pre>

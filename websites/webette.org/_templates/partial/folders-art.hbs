@@ -5,17 +5,17 @@
 --}}
 <figure class="how how--order" aria-hidden="true">
   <div class="mini">
-    <p class="mini-bar"><span class="win-dots"><i></i><i></i><i></i></span>my-site</p>
+    <p class="mini-bar"><span class="win-dots"><i></i><i></i><i></i></span>{{say "my-site" "mon-site"}}</p>
     <div class="mini-body">
-      <p class="mini-row"><svg><use href="#icon-folder" /></svg>01 About</p>
+      <p class="mini-row"><svg><use href="#icon-folder" /></svg>01 {{say "About" "À propos"}}</p>
       <p class="mini-row"><svg><use href="#icon-folder" /></svg>02 Notes</p>
     </div>
   </div>
   {{> how-arrow}}
   <div class="mini mini--site">
-    <p class="mini-bar"><span class="win-address"><svg><use href="#icon-lock" /></svg>my-site.example</span></p>
+    <p class="mini-bar"><span class="win-address"><svg><use href="#icon-lock" /></svg>{{say "my-site" "mon-site"}}.example</span></p>
     <div class="mini-body">
-      <p class="mini-nav"><span class="site-avatar"></span><strong>My site</strong><span>About</span><span>Notes</span></p>
+      <p class="mini-nav"><span class="site-avatar"></span><strong>{{say "My site" "Mon site"}}</strong><span>{{say "About" "À propos"}}</span><span>Notes</span></p>
     </div>
   </div>
 </figure>
@@ -24,34 +24,34 @@
   <div class="mini">
     <p class="mini-bar"><span class="win-dots"><i></i><i></i><i></i></span>Notes</p>
     <div class="mini-body">
-      <p class="mini-row mini-row--big"><svg><use href="#icon-folder" /></svg><span class="mini-edit">02 Tea room</span></p>
+      <p class="mini-row mini-row--big"><svg><use href="#icon-folder" /></svg><span class="mini-edit">02 {{say "Tea room" "Salon de thé"}}</span></p>
     </div>
   </div>
   {{> how-arrow}}
   <div class="mini mini--site">
-    <p class="mini-bar"><span class="win-address"><svg><use href="#icon-lock" /></svg>my-site.example/notes/tea-room</span></p>
+    <p class="mini-bar"><span class="win-address"><svg><use href="#icon-lock" /></svg><span><span class="example-host">{{say "my-site" "mon-site"}}.example</span>/notes/{{say "tea-room" "salon-de-the"}}</span></span></p>
     <div class="mini-body">
-      <p class="mini-title">Tea room</p>
+      <p class="mini-title">{{say "Tea room" "Salon de thé"}}</p>
     </div>
   </div>
 </figure>
 
 <figure class="how how--draft" aria-hidden="true">
   <div class="mini">
-    <p class="mini-bar"><span class="win-dots"><i></i><i></i><i></i></span>03 Night flight</p>
+    <p class="mini-bar"><span class="win-dots"><i></i><i></i><i></i></span>03 {{say "Night flight" "Vol de nuit"}}</p>
     <div class="mini-body">
-      <p class="mini-row"><svg><use href="#icon-text" /></svg>text.md</p>
+      <p class="mini-row"><svg><use href="#icon-text" /></svg>{{say "text.md" "texte.md"}}</p>
       <p class="mini-row"><svg><use href="#icon-photo" /></svg>photo.jpg</p>
       <p class="mini-row mini-row--mark"><svg><use href="#icon-webt" /></svg>draft.webt</p>
     </div>
   </div>
   {{> how-arrow}}
   <div class="mini mini--site">
-    <p class="mini-bar"><span class="win-address"><svg><use href="#icon-lock" /></svg>my-site.example/notes</span></p>
+    <p class="mini-bar"><span class="win-address"><svg><use href="#icon-lock" /></svg><span><span class="example-host">{{say "my-site" "mon-site"}}.example</span>/notes</span></span></p>
     <div class="mini-body">
       <div class="mini-card">
         <img src="{{asset 'images/photo-airport.webp'}}" alt="" />
-        <span class="mini-card-text"><strong>Night flight</strong><em>Draft</em></span>
+        <span class="mini-card-text"><strong>{{say "Night flight" "Vol de nuit"}}</strong><em>{{say "Draft" "Brouillon"}}</em></span>
       </div>
     </div>
   </div>

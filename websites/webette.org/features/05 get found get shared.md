@@ -6,7 +6,7 @@ Every build writes a sitemap, the list search engines read to find all your page
 
 ### Good-looking links
 
-Each page carries a title, a summary and an image, so a link to it shows a proper preview in chats and on social networks. With no summary written, webette can take the start of the text.
+Give shared links a title, a summary and a picture. webette can use the start of your text as the summary.
 
 ### Icons for every device
 

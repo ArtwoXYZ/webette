@@ -1,6 +1,6 @@
 ## Your file explorer is the editor
 
-There is nothing new to learn. What you do to your folders, your website does too.
+Open your site folder. What you do to your folders, your website does too.
 
 ### Number folders to set the order
 

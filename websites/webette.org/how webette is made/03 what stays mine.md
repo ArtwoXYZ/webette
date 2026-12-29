@@ -14,4 +14,4 @@ Bebette, her poses and her pixel art are drawn by me.
 
 ### All in the open
 
-The code and its whole history are public on [Tangled](https://tangled.org/artwo.xyz/webette), so anyone can see how webette changes.
+The code and its whole history are public on [Tangled](https://tangled.org/artwo.xyz/webette/tree/dev), so anyone can see how webette changes.

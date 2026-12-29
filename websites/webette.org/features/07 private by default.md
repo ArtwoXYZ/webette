@@ -1,9 +1,9 @@
 ## Private by default
 
-### It all happens on your computer
+### It happens on your computer
 
-Your test site is only visible to you. To check it on your phone, you choose to share it on your home network, and webette tells you so.
+Your preview is local. You can share it with devices on your network to check it on a phone. Anyone on that network can then see it, including drafts.
 
-### No account, no tracking
+### No account or tracking
 
-webette does not contact any outside service. No sign-up, no analytics, nothing sent anywhere.
+webette works offline. You decide which links, images and plugins to add. A plugin runs code on your computer, so only use ones you trust.
