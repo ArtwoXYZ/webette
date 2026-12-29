@@ -20,6 +20,8 @@ The [glossary](glossary.md) defines entries, collections and blocks. Keep scanne
 
 `resolveAndTransform` copies theme assets for a full render, resolves collection media, reads blocks and calls `onResolved`. Plugins can transform blocks and entries, including root pages and index content. A hook can mutate an object or return its replacement. Check whether a parent collection exists before relying on its fields.
 
+Plugins can call `await ctx.loadSharp()` to reuse the image library bundled with webette. The result is the Sharp constructor or `null` when unavailable. [Mica's image-color plugin](../starters/mica/_plugins/image-color/README.md) leaves the colour unset in that case, so the template can use its own background.
+
 The [Markdown pass](architecture-markdown.md) resolves internal links and images with the complete site available. History compares fingerprints and restores dates before sorting. See [Model and history](../websites/documentation/03%20Reference/11%20Model%20and%20history/01%20Guide.md) for the export.
 
 ## 5. Render

@@ -13,6 +13,18 @@ Each starter has a README with a first edit to try. For the travel journal
 on webette.org, download [Carnet de voyage](../websites/hub.webette.org/_templates/assets/downloads/starter-carnet.zip).
 Its [instructions](../starters/carnet/README.md) and postcards are in French.
 
+## Trying the Mica portfolio
+
+[Mica](../starters/mica/README.md) is a separate example with local plugins.
+Run `bun run package:portfolio` to check the pages and links and build two
+archives in `dist/portfolio`. Extract `mica-projet.zip` and open its
+`Mica` folder with **Folder → Choose a folder…**. Its configuration and
+plugins run on your computer. Format 1 cartridges exclude that code, so
+Mica stays out of the hub downloads.
+
+The second ZIP, `mica-site.zip`, contains the public files for a web host.
+The Markdown guides, templates and plugins stay in the editable project.
+
 ## Distribution
 
 The source lives in [starters](../starters). The hub serves a copy of

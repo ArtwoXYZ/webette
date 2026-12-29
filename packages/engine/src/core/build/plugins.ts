@@ -10,6 +10,7 @@ import { checkOutputName } from '../../utils/path'
 import { loadPlugins, resolvePluginSources } from '../../plugins/loader'
 import { runOnInit } from '../../plugins/runner'
 import type { PluginContext } from '../../plugins/types'
+import { loadSharp } from '../block-types/image/sharp-loader'
 import {
   findEntriesByTags,
   collectAllEntries,
@@ -57,6 +58,7 @@ export async function loadAndInitPlugins(config: BuildConfig): Promise<PluginRes
     exportDir,
     preview: !!config.options.liveReload,
     modelOnly: exportModel.only,
+    loadSharp: () => loadSharp(scoped),
     async writeOutput(name, content) {
       if (exportModel.only) throw new Error("A model export cannot write web pages")
       checkOutputName(name)
