@@ -43,6 +43,43 @@ test("a clean export omits the model, drafts, leftover files and private assets"
   expect(readdirSync(site.root).filter(name => name.startsWith(".webette-build-"))).toEqual([]);
 });
 
+test("repeated exports keep only recorded or authored sitemap dates", async () => {
+  using site = testSite({
+    "Posts/One/start.md": "First",
+    "Posts/Two/start.md": "Second",
+    "About/start.md": "About the site",
+    "_plugins/dates/README.md": "**Name**: Dates\n**Version**: 1.0\n**Author**: Example\n**License**: MIT",
+    "_plugins/dates/dates.js": `export default {
+      pluginId: "dates",
+      transformEntry(entry) {
+        if (entry.slug === "one") entry.updatedAt = "2024-06-01T10:00:00.000Z";
+        if (entry.slug === "two") entry.createdAt = "2023-08-03T11:00:00.000Z";
+      }
+    }`,
+  });
+  site.configure({ plugins: { dir: "_plugins" } });
+  const copy = async () => {
+    using out = destination();
+    await buildPublic(site.root, out.path, testLogger);
+    return readFileSync(join(out.path, "sitemap.xml"), "utf8");
+  };
+  const first = await copy();
+  expect(first).toContain("<lastmod>2024-06-01T10:00:00.000Z</lastmod>");
+  expect(first.match(/<lastmod>/g)).toHaveLength(1);
+  expect(await copy()).toBe(first);
+  expect(existsSync(site.output)).toBe(false);
+
+  const saved = "2025-01-03T12:00:00.000Z";
+  await site.build({ now: new Date(saved) });
+  expect(await copy()).toBe(site.read("sitemap.xml"));
+  site.write("Posts/Two/start.md", "Edited since the last build");
+  const changed = await copy();
+  expect(changed).toContain("<lastmod>2024-06-01T10:00:00.000Z</lastmod>");
+  expect(changed).toContain(`<lastmod>${saved}</lastmod>`);
+  expect(changed).not.toMatch(/<loc>\/posts\/two\/<\/loc>\s*<lastmod>/);
+  expect(await copy()).toBe(changed);
+});
+
 test("export keeps generated files but never calls the publication hook", async () => {
   using site = testSite({
     "Posts/One/start.md": "First",

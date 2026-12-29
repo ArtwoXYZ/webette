@@ -131,6 +131,10 @@ The format and the release steps are described in
 
 ### Fixed
 
+- **Host** no longer lists an unchanged sitemap on every upload when you
+  have not used **Build**. The public copy keeps dates from saved versions
+  and dates you set with `updated.webt`.
+
 - On smaller screens the console opens within the available desktop space,
   keeping the power button and the bottom row clear of the dock or taskbar.
 - The check mark beside your language or music stays visible when you

@@ -159,6 +159,7 @@ export async function renderAndFinalize(
     site: finalSite,
     generateIndex,
     includeDrafts,
+    unsavedDates: config.unsavedDates,
     logger: scoped,
   })
   const protectedDirs = collectProtectedDirs({

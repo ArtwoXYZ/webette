@@ -18,10 +18,15 @@ export async function writeSitemap(options: {
   site: Site;
   generateIndex: boolean;
   includeDrafts: boolean;
+  unsavedDates?: ReadonlySet<string>;
   logger: Logger;
 }): Promise<SitemapUrl[]> {
   const { outputDir, site: siteModel, generateIndex, includeDrafts, logger } = options;
   const urls = new Map<string, SitemapUrl>();
+  const lastModified = (page: Pick<Site, "fingerprint" | "updatedAt" | "createdAt">) =>
+    page.fingerprint && options.unsavedDates?.has(page.fingerprint)
+      ? undefined
+      : page.updatedAt ?? page.createdAt;
 
   const buildLoc = (route: string | undefined) => {
     const normalized = (route ?? "/").replace(/\/{2,}/g, "/") || "/";
@@ -51,10 +56,10 @@ export async function writeSitemap(options: {
   };
 
   if (generateIndex) {
-    addUrl("/", siteModel.updatedAt ?? siteModel.createdAt, "root");
+    addUrl("/", lastModified(siteModel), "root");
     for (const collection of siteModel.collections ?? []) {
       if (collection.isUnlisted) continue;
-      const colLastmod = collection.updatedAt ?? collection.createdAt;
+      const colLastmod = lastModified(collection);
       addUrl(collection.route ?? `/${collection.slug || collection.id}`, colLastmod, "collection");
     }
   }
@@ -63,7 +68,7 @@ export async function writeSitemap(options: {
   for (const entry of siteModel.rootEntries ?? []) {
     if (!includeDrafts && entry.isDraft) continue;
     if (entry.isUnlisted) continue;
-    const lastmod = entry.updatedAt ?? entry.createdAt;
+    const lastmod = lastModified(entry);
     addUrl(entry.route, lastmod, "root-entry");
   }
 
@@ -72,7 +77,7 @@ export async function writeSitemap(options: {
     for (const entry of collection.entries) {
       if (!includeDrafts && entry.isDraft) continue;
       if (entry.isUnlisted) continue;
-      const lastmod = entry.updatedAt ?? entry.createdAt;
+      const lastmod = lastModified(entry);
       addUrl(entry.route, lastmod, "entry");
     }
   }

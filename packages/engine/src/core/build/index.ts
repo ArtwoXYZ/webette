@@ -34,6 +34,9 @@ export async function buildPublic(rootDir: string, destination: string, logger: 
     writeHtaccess: false, writeNginxSample: false,
   }, logger)
   await withBuildOutput(config, async working => {
+    // A copy does not save its model. Keep its temporary timestamps out of
+    // the sitemap so publishing twice can report an unchanged site.
+    working.unsavedDates = new Set()
     await renderVersion(working, config.exportModel.dir)
     await copyPublicFiles(working.outputDir, target)
   }, { temporary: true })

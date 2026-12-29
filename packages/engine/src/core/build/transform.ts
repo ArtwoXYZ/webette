@@ -169,6 +169,7 @@ export async function resolveAndTransform(
     rootDir,
     readContent,
     now: config.buildTime,
+    unsavedDates: config.unsavedDates,
   })
   const sortedSite = applySorting(resolvedSiteWithHistory, scoped.child('sorting'))
 

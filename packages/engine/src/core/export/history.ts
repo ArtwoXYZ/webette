@@ -77,14 +77,17 @@ function hashObject(value: unknown): string {
   return createHash("sha1").update(serialized).digest("hex");
 }
 
-function nextTimestamps(prev: HistoryRecord | undefined, fingerprint: string, nowIso: string) {
-  if (prev?.fingerprint === fingerprint) {
+function nextTimestamps(
+  prev: HistoryRecord | undefined, fingerprint: string, nowIso: string, unsavedDates?: Set<string>
+) {
+  if (prev?.fingerprint === fingerprint && (prev.updatedAt || prev.createdAt)) {
     return {
       createdAt: prev.createdAt ?? nowIso,
       updatedAt: prev.updatedAt ?? prev.createdAt ?? nowIso,
     };
   }
 
+  unsavedDates?.add(fingerprint);
   return {
     createdAt: prev?.createdAt ?? nowIso,
     updatedAt: nowIso,
@@ -282,10 +285,19 @@ async function computeBlockHistory(
   };
 }
 
+interface HistoryContext {
+  previous: PreviousState;
+  rootDir: string;
+  readContent: boolean;
+  nowIso: string;
+  // Page fingerprints for which this render supplied the update time.
+  unsavedDates?: Set<string>;
+}
+
 async function computeEntryHistory(
   collectionKeyValue: string,
   entry: Entry,
-  ctx: { previous: PreviousState; nowIso: string; rootDir: string; readContent: boolean }
+  ctx: HistoryContext
 ): Promise<Entry> {
   const blocks = await Promise.all(
     entry.blocks.map((blk) =>
@@ -313,7 +325,9 @@ async function computeEntryHistory(
 
   const entryFullKey = entryKey(collectionKeyValue, entry);
   const prev = ctx.previous.entries[entryFullKey];
-  const { createdAt, updatedAt } = nextTimestamps(prev, fingerprint, ctx.nowIso);
+  const { createdAt, updatedAt } = nextTimestamps(
+    prev, fingerprint, ctx.nowIso, entry.updatedAt ? undefined : ctx.unsavedDates
+  );
 
   return {
     ...entry,
@@ -327,7 +341,7 @@ async function computeEntryHistory(
 
 async function computeCollectionHistory(
   collection: Collection,
-  ctx: { previous: PreviousState; nowIso: string; rootDir: string; readContent: boolean }
+  ctx: HistoryContext
 ): Promise<Collection> {
   const collectionKeyValue = collectionKey(collection);
 
@@ -348,7 +362,7 @@ async function computeCollectionHistory(
   });
 
   const prev = ctx.previous.collections[collectionKeyValue];
-  const { createdAt, updatedAt } = nextTimestamps(prev, fingerprint, ctx.nowIso);
+  const { createdAt, updatedAt } = nextTimestamps(prev, fingerprint, ctx.nowIso, ctx.unsavedDates);
 
   return {
     ...collection,
@@ -361,41 +375,18 @@ async function computeCollectionHistory(
 
 export async function applyHistory(
   site: Site,
-  options: { previous: PreviousState; rootDir: string; readContent: boolean; now?: Date }
+  options: Omit<HistoryContext, "nowIso"> & { now?: Date }
 ): Promise<Site> {
   const nowIso = (options.now ?? new Date()).toISOString();
+  const ctx = { ...options, nowIso };
   const collections = site.collections
-    ? await Promise.all(
-      site.collections.map((collection) =>
-        computeCollectionHistory(collection, {
-          previous: options.previous,
-          nowIso,
-          rootDir: options.rootDir,
-          readContent: options.readContent,
-        })
-      )
-    )
+    ? await Promise.all(site.collections.map(collection => computeCollectionHistory(collection, ctx)))
     : undefined;
   const rootEntries = site.rootEntries
-    ? await Promise.all(
-      site.rootEntries.map((entry) =>
-        computeEntryHistory(ROOT_ENTRIES_KEY, entry, {
-          previous: options.previous,
-          nowIso,
-          rootDir: options.rootDir,
-          readContent: options.readContent,
-        })
-      )
-    )
+    ? await Promise.all(site.rootEntries.map(entry => computeEntryHistory(ROOT_ENTRIES_KEY, entry, ctx)))
     : undefined;
-
   const rootIndex = site.indexes?.root
-    ? await computeEntryHistory(ROOT_INDEX_KEY, site.indexes.root, {
-      previous: options.previous,
-      nowIso,
-      rootDir: options.rootDir,
-      readContent: options.readContent,
-    })
+    ? await computeEntryHistory(ROOT_INDEX_KEY, site.indexes.root, ctx)
     : undefined;
 
   const keys = historyKeys(site.collections);
@@ -404,12 +395,7 @@ export async function applyHistory(
       await Promise.all(
         Object.entries(site.indexes.collections).map(async ([key, entry]) => [
           key,
-          await computeEntryHistory(collectionIndexKey(keys.get(key) ?? key), entry, {
-            previous: options.previous,
-            nowIso,
-            rootDir: options.rootDir,
-            readContent: options.readContent,
-          }),
+          await computeEntryHistory(collectionIndexKey(keys.get(key) ?? key), entry, ctx),
         ])
       )
     )
@@ -434,7 +420,7 @@ export async function applyHistory(
       collections: orderedIndexCollections,
     },
   });
-  const siteTimestamps = nextTimestamps(options.previous.site, siteFingerprint, nowIso);
+  const siteTimestamps = nextTimestamps(options.previous.site, siteFingerprint, nowIso, ctx.unsavedDates);
 
   return {
     ...site,
