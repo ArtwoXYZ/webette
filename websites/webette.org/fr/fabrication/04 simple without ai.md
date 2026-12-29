@@ -1,9 +1,5 @@
-## Simple, avec ou sans IA
+## Et pour votre site ?
 
-### Votre site se passe d’assistant
+webette fonctionne sur votre ordinateur, sans compte ni assistant. Pour corriger une phrase, ouvrez le fichier texte qui la contient. Pour ajouter une photo, glissez-la dans le dossier de la page.
 
-Une IA peut écrire un site en quelques minutes. Le faire vivre, c’est une autre histoire. Avec webette, vos fichiers restent dans un dossier que vous modifiez avec votre explorateur de fichiers et votre éditeur de texte, avec ou sans assistant.
-
-### Des fichiers qui durent
-
-Les services d’IA changent, augmentent leurs tarifs ou disparaissent. Votre site peut s’en passer. Renommez un dossier ou modifiez un texte et votre site change, aujourd’hui comme dans dix ans.
+Une fois le site généré, l’hébergeur a seulement besoin des pages, des images et des autres fichiers publics. Vous gardez vos originaux et vous pouvez changer d’hébergeur.

@@ -1,17 +1,5 @@
-## What stays mine
+## Where does AI come in?
 
-### Every decision
+When I came back to the project, I started working with an AI coding assistant. It helps me write code, test the app and put the documentation together.
 
-What webette is, what it does and how it looks are my choices. The assistant works from them.
-
-### Every release
-
-I direct the work and check what comes out of it. Nothing reaches a release without my approval.
-
-### Every drawing
-
-Bebette, her poses and her pixel art are drawn by me.
-
-### All in the open
-
-The code and its whole history are public on [Tangled](https://tangled.org/artwo.xyz/webette/tree/dev), so anyone can see how webette changes.
+I decide what webette does, what it looks like and when a version is ready to go out. I draw Bebette myself, from the top of her cap to the tips of her eight legs.

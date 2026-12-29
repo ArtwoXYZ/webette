@@ -1,13 +1,17 @@
-## Choisissez votre hébergeur
+## Mettre le carnet en ligne
 
-### Un site facile à copier
+### Préparer une copie
 
-Envoyez à votre hébergeur les pages et ressources publiques de `_public`. Gardez `_model` et les fichiers de configuration sur votre ordinateur. Il n’y a rien à installer sur le serveur.
+Dans **Publier**, choisissez **Préparer une copie**. Le nouveau dossier contient les fichiers destinés aux visiteurs. Envoyez-le à un hébergeur de sites statiques. Les données de travail restent sur votre ordinateur.
 
-### Des exemples de configuration
+### Publier depuis la console
 
-Vous gérez le serveur ? webette fournit un exemple `nginx.conf` et un fichier `.htaccess` pour Apache. Ils désactivent la liste des fichiers des dossiers et protègent les données de travail.
+Si vous avez préparé votre serveur pour webette, choisissez **Publier par SFTP**. Vérifiez le nom du site et la liste des changements avant de confirmer l’envoi.
 
-### Un brouillon à finir plus tard
+### Revenir en arrière
 
-Ajoutez `draft.webt` à une page. Elle reste visible dans l’aperçu, y compris si vous le partagez. Quand vous appuyez sur Générer, la page reste de côté.
+Une erreur s’est glissée dans la dernière version ? Sur ce même serveur, **Version précédente** permet de remettre en ligne le site d’avant.
+
+### Garder un brouillon
+
+Le fichier `draft.webt` réserve une page à l’aperçu. Retirez-le du dossier et générez à nouveau le site quand la page est prête.

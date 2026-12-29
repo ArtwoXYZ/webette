@@ -1,3 +1,3 @@
-## Pourquoi en parler
+## Ouvrir le dossier
 
-Avec webette, j’ai envie que vous sachiez ce que vous fabriquez et comment. Ça vaut aussi pour webette.
+Les [fichiers de cette page](https://tangled.org/artwo.xyz/webette/tree/dev/websites/webette.org/fr/fabrication) sont sur Tangled, avec [le reste du projet](https://tangled.org/artwo.xyz/webette/tree/dev). Tout en bas de la page, vous retrouverez leurs noms dans l’ordre où webette les a lus.

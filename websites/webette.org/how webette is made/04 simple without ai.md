@@ -1,9 +1,5 @@
-## Simple, with or without AI
+## What about your site?
 
-### Your site does not need an assistant
+webette runs on your computer without an account or an assistant. To fix a sentence, open the file that contains it. To add a photograph, drop it in the page’s folder.
 
-An AI can write a website in minutes. Keeping it alive is another story. A webette site stays a folder of plain files that you update with your file explorer and a text editor, with or without an assistant at hand.
-
-### Made to outlast the tools
-
-AI services change, raise their prices or disappear. Your site does not depend on them: rename a folder or edit a text, and it is updated, today or in ten years.
+Once you’ve built the site, your web host only needs the pages, pictures and other public files. You keep the originals and can move to another host whenever you like.

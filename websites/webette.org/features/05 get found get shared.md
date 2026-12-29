@@ -1,17 +1,17 @@
-## Get found, get shared
+## Sending a link
 
-### Ready for search engines
+### A glimpse of the story
 
-Every build writes a sitemap, the list search engines read to find all your pages.
+A link shared in a chat can show the title, a picture and a short description. Choose them yourself or let webette use the opening lines of the story as the description.
 
-### Good-looking links
+### A familiar icon
 
-Give shared links a title, a summary and a picture. webette can use the start of your text as the summary.
+Give webette one image and it can make the icons for browser tabs and phone home screens.
 
-### Icons for every device
+### A map for search engines
 
-Give webette one picture, and it makes the icons for browser tabs, phone home screens and the rest.
+The file `sitemap.xml` lists the addresses of the pages on your site. webette updates it each time you build.
 
-### A friendly "page not found"
+### An old address
 
-Every site gets its own 404 page, in its own style.
+Someone may still have the link to a page you renamed. Make a 404 page that helps them find their way back to the journal.

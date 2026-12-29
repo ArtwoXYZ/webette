@@ -61,7 +61,7 @@ bun run packages/engine/src/cli.ts serve websites/documentation --port 0
 - [Repository map](codemap.md), [build pipeline and hooks](build-pipeline-and-hooks.md) and [Markdown internals](architecture-markdown.md)
 - [Local control API](local-api.md) and [what webette opens and writes](privacy.md)
 - [Publishing a copy and preparing an SFTP server](hosting.md)
-- [Starter distribution](starters.md) and [console artwork](console-art.md)
+- [Starter distribution](starters.md), [console artwork](console-art.md) and [visual language](visual-language.md)
 - [Contributing](../CONTRIBUTING.md), [commit scopes](commit-scopes.md) and [releases](versioning.md)
 
 The manual describes the current product. Keep engineering notes and decisions here. Run `bun test scripts/documentation.test.ts` to exercise the examples and `bun run check:sites` to build the manual and verify its links.

@@ -1,17 +1,17 @@
-## Créez vos propres thèmes
+## Dessiner un thème
 
-### Des modèles en HTML
+### Un en-tête pour tout le site
 
-Rangez les modèles Handlebars dans `_templates`. Une enveloppe entoure chaque page, une mise en page en dispose les éléments et des fragments contiennent les parties communes.
+Les modèles de pages sont des fichiers HTML écrits avec Handlebars, dans `_templates`. Placez le titre et le menu du site dans un fragment commun. Une modification se verra sur toutes les pages qui l’utilisent.
 
-### Des fonctions prêtes à servir
+### Une mise en page pour les photos
 
-Placez une image à la bonne taille, affichez une date relative, listez les pages par mot-clé, construisez un menu ou reliez deux pages par leur nom.
+Utilisez une grille pour les albums et une seule colonne pour les récits. Le fichier `webette.config.ts` indique à webette quel modèle utiliser pour chaque page ou rubrique.
 
-### Des pages sur mesure
+### Des fonctions dans les modèles
 
-Dans `webette.config.ts`, donnez à une page, à l’accueil d’une rubrique ou à la page 404 sa propre mise en page.
+Les fonctions fournies avec webette savent notamment afficher une date, choisir la taille d’une image ou retrouver une page par son nom.
 
-### Un dossier à partager
+### Une cartouche à partager
 
-Un thème tient dans un dossier de site avec ses modèles, ses styles et du contenu d’exemple. Compressez-le en ZIP pour que quelqu’un d’autre puisse s’en servir.
+Gardez les modèles, les styles et quelques pages d’exemple dans un dossier de site. Une cartouche est une archive ZIP qui contient un tel site et son étiquette. On l’ouvre dans **Dossier**, puis **Insérer une cartouche**.

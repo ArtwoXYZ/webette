@@ -8,6 +8,11 @@ The format and the release steps are described in
 
 ### Added
 
+- Open the travel journal from webette.org as a starter. It includes
+  two postcards, a draft and instructions in French. Try changing
+  the menu order or renaming a page in the illustrations on the site,
+  then make the same changes in the real folder.
+
 - Choose the four-part console theme, Artwo’s lo-fi recording or no music
   in **Settings → Music**. Set the music volume separately from button
   sounds. The console remembers your choices, including **Mute**.
@@ -18,13 +23,14 @@ The format and the release steps are described in
 
 - Explore webette in English or French on the home page. Pause the
   folder demonstration at any point, or follow it as a still picture
-  with reduced motion. Switching languages keeps you on the same page.
+  with reduced motion. Press a console key on the page to see the app
+  in action. Switching languages keeps you on the same page.
 
 - Browse starter previews and plugin examples in the hub. Each page
   explains what to try and links to the ZIP for that item.
 
-- Five starter sites are available as separate ZIPs. Start a blog,
-  show a portfolio, pin images, write a handbook or play a text adventure.
+- Six starter sites are available as separate ZIPs. Start a blog or a travel
+  journal, show a portfolio, pin images, write a handbook or play a text adventure.
   Each site includes a first edit to try.
 
 - Choose **Folder → Insert a cartridge** to preview a starter, then

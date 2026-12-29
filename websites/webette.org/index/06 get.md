@@ -1,7 +1,7 @@
-## Coming soon to your computer
+## While we work on the beta
 
-The app for Linux, macOS and Windows is in alpha. The first public downloads will arrive with the beta. Curious already? [Open a starter](https://tangled.org/artwo.xyz/webette/tree/dev/starters) to see how a blog, a portfolio or even a game fits in a folder.
+The desktop app is in alpha for Linux, macOS and Windows. Downloads will be available with the beta. In the meantime, [look inside a starter](https://tangled.org/artwo.xyz/webette/tree/dev/starters) to see how a blog, a portfolio or a little game fits in a folder.
 
-[Follow the beta on Bluesky](url: https://bsky.app/profile/artwo.xyz, class: button)
+[Follow webette on Bluesky](url: https://bsky.app/profile/artwo.xyz, class: button)
 
-Or [read the code on Tangled](https://tangled.org/artwo.xyz/webette/tree/dev).
+[Read the code on Tangled](https://tangled.org/artwo.xyz/webette/tree/dev)

@@ -1,17 +1,17 @@
-## Organize as your site grows
+## Finding your way around
 
-### A home page for each section
+### A map at the front
 
-Each section lists what it holds, on its own. Want a real home page for it instead? Add a folder named `index` inside.
+A collection normally lists its entries. Give it an `index` folder to make an opening page with a map and a few words about the trip.
 
-### Menus in the order you want
+### A shorter menu
 
-`navigation.webt` is a plain list of sections and pages. webette turns it into a menu, and an empty one lists everything.
+When your template supports it, a file called `navigation.webt` lets you choose which links to show and in what order.
 
-### Sort by name or by date
+### The latest stop first
 
-Order a section by name, by date of creation or by last change. webette remembers each page's dates from one build to the next.
+Sort entries by name, by the date you made them or by the date you last changed them. webette remembers those dates between builds.
 
-### Tags
+### Every hotel on the trip
 
-Put tags in `tag.webt`, and webette can build a page for each tag, so visitors find everything on the same subject.
+Add a file called `tag.webt` and write one tag per line. Give several entries the tag `hotel` and webette can collect them on a single page.

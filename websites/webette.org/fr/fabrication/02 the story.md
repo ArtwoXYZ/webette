@@ -1,9 +1,5 @@
-## L’histoire
+## Au début, il y avait les dossiers
 
-### Le premier moteur, à la main
+J’ai écrit la première version du moteur à la main. C’est la partie de webette qui lit vos dossiers et en fait des pages.
 
-J’ai commencé webette en solo. La première version du moteur, ce qui lit les dossiers et fabrique les pages, je l’ai écrite à la main.
-
-### La suite, avec un assistant IA
-
-Pour finir le projet, j’ai repris le développement avec un assistant de programmation. Il m’aide à écrire le code, les tests et la documentation pour que webette arrive plus vite sur votre ordinateur.
+Le principe se voit jusque dans ce site. Le texte que vous lisez est rangé dans le dossier `fr/fabrication`. Pour changer l’ordre des sections, il me suffit de renommer les fichiers.

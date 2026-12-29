@@ -1,13 +1,13 @@
-## Réutilisez vos données
+## Utiliser le carnet ailleurs
 
-### Tout le site en JSON
+### Dans un autre programme
 
-Retrouvez les rubriques, les pages, les fichiers et leurs dates dans `_public/_model`. Profitez de ces données locales pour créer un index de recherche ou un flux.
+Après la génération, `_public/_model` contient une description du site au format JSON. Vous pouvez vous en servir pour créer un moteur de recherche. Gardez ces fichiers hors du site public.
 
-### Une API locale
+### Dans votre propre interface
 
-Lancez `webette api` pour générer et tester un site ou consulter le journal depuis un autre programme. L’appli utilise cette API.
+La commande `webette api` lance l’API locale qu’utilise la console. Vous pouvez lui demander de générer un site, de lancer l’aperçu ou de l’arrêter.
 
-### Un journal lisible
+### Dans un script
 
-Lisez les messages en français ou en anglais. Un script peut suivre les mêmes événements dans `.webette/logs.jsonl`, à raison d’un par ligne.
+Le journal de la console est disponible en français et en anglais. Pour suivre les mêmes événements dans un script, lisez `.webette/logs.jsonl`. Chaque ligne décrit un événement.

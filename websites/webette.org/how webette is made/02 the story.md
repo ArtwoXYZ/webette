@@ -1,9 +1,5 @@
-## The story
+## It started with folders
 
-### The first engine, by hand
+I wrote the first version of the engine by hand. That’s the part of webette that reads the folders on your computer and makes pages out of them.
 
-I started webette alone. The first version of the engine, the way it reads folders and builds pages, I wrote by hand.
-
-### Then, with an AI assistant
-
-To finish the project, I picked the development back up with an AI coding assistant. It helps me write code, tests and documentation, so that webette can reach your computer sooner.
+This site works the same way. The words you’re reading sit in a folder called `how webette is made`. To move a section up the page, I can rename a file.

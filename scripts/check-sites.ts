@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { cartridgeSlot, packFiles } from "../packages/app/src/shared/cartridge";
 import { build, buildPublic, Logger } from "../packages/engine/src/index";
+import { t } from "../packages/engine/src/logging/i18n";
 import { assets, buildDownloads, folderContents, plugins, starters } from "./package-hub";
 
 export async function buildClean(root: string, options: { now?: Date; destination?: string } = {}) {
@@ -203,6 +204,22 @@ async function checkLanguages(output: string, host: string) {
         assert.match(html, /class="stage-pause"[^>]+hidden/);
         assert.match(html, /<script src="\/assets\/js\/stage.js" defer>/);
         assert(html.includes(lang === "fr" ? "app-console-fr.png" : "app-console.png"), file);
+        assert(html.includes('<script src="/assets/js/folders.js" defer>'), file);
+        assert(html.includes('<script src="/assets/js/console.js" defer>'), file);
+        for (const key of ["test", "build", "host"]) {
+          const image = `/assets/images/app-${key}${lang === "fr" ? "-fr" : ""}.jpg`;
+          assert(html.includes(`href="${image}" title="`), file);
+          assert(await Bun.file(join(output, image)).exists(), image);
+        }
+        for (const example of ["order", "rename", "draft"]) {
+          assert.equal(html.split(`class="how how--${example}"`).length, 2, file);
+        }
+        assert.equal(html.match(/<figcaption hidden>/g)?.length, 3, file);
+        const rootDir = "/home/artwo/" + (lang === "fr" ? "mon-site" : "my-site");
+        for (const key of ["initialBuild", "listening", "stopHint", "rebuildSuccess"]) {
+          const message = t(lang, `serve.${key}`, { rootDir, url: "http://localhost:4173" });
+          assert(html.includes(message), `Terminal text is out of sync in ${file}: ${message}`);
+        }
         assert(!/<audio|<video/.test(html), "The home page must work silently");
       }
     }

@@ -9,11 +9,14 @@
   --night-raised: hsl(0 0% 16%);
   --rule: hsl(0 0% 28%);
   --paper: #ecebe6;
-  --muted: #a8a59d;
+  --muted: #bcb8af;
   --green: hsl(107.6 16.4% 57.3%);
   --green-deep: hsl(107.6 16% 50%);
   --red: hsl(3 64.3% 50.6%);
   --ink: #1d1d1b;
+  --sage: #bed6ae;
+  --gold: #f4cb70;
+  --tomato: #ff7560;
 
   /* The fake computer, in dark mode: its windows, and the little site
      shown in them. */
@@ -192,9 +195,15 @@ a:hover {
   text-decoration: none;
 }
 
-.site-nav a:hover {
+.site-nav a:hover,
+.site-nav a[aria-current] {
+  color: var(--sage);
   text-decoration: underline;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 2px;
 }
+
+.site-nav a[aria-current] { text-decoration-color: var(--gold); }
 
 .language {
   color: var(--muted);
@@ -212,7 +221,7 @@ a:hover {
     order: 1;
     flex-basis: 100%;
     justify-content: space-between;
-    font-size: clamp(0.875rem, 4.4vw, 1.125rem);
+    font-size: clamp(0.875rem, 4.05vw, 1.125rem);
     column-gap: 0.3rem;
   }
 }
@@ -235,6 +244,19 @@ a:hover {
   font-weight: 700;
   color: var(--paper);
   text-wrap: balance;
+}
+
+/* The three colours and the angle come from the console menu. */
+:is(.hero-copy, .page-head, .lost) h1::before {
+  content: "";
+  display: inline-block;
+  vertical-align: -0.035em;
+  width: 0.9em;
+  height: 0.78em;
+  margin: 0 0.52em 0 0.16em;
+  transform: skew(-23deg);
+  background: linear-gradient(90deg, var(--tomato) 0 27%, transparent 27% 36%,
+    var(--gold) 36% 63%, transparent 63% 73%, var(--sage) 73%);
 }
 
 .prose h2 {
@@ -276,9 +298,13 @@ a:hover {
   font-family: var(--font-mono);
   font-weight: 500;
   font-size: 0.85em;
-  white-space: nowrap;
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
 }
 
+.prose :is(strong, em) { color: var(--paper); }
 .prose h3 code {
   padding: 0;
   background: none;
@@ -307,6 +333,7 @@ a:hover {
 }
 
 .hero-copy h1:lang(fr) {
+  max-width: 33ch;
   text-wrap: balance;
 }
 
@@ -317,7 +344,7 @@ a:hover {
 }
 
 .hero-copy h1 + p {
-  max-width: 38rem;
+  max-width: 39rem;
   margin-top: 1.25rem;
   color: var(--muted);
   font-size: 1.1875rem;
@@ -801,12 +828,12 @@ a:hover {
   inset: auto 0 0;
   display: grid;
   padding: 2.2em 0.85em 0.7em;
-  background: linear-gradient(transparent, rgb(0 0 0 / 0.78));
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.63) 48%, rgb(0 0 0 / 0.87));
   color: #fff;
 }
 
 .card-text small {
-  color: rgb(255 255 255 / 0.75);
+  color: rgb(255 255 255 / 0.9);
   font-family: var(--font-text);
   font-size: 0.78em;
 }
@@ -995,24 +1022,67 @@ img.bebette-pose {
   }
 }
 
+/* Keep the correspondence between the two windows visible on a phone.
+   Bebette shares the space above the browser with its handwritten label. */
 @media (max-width: 52rem) {
+  .hero { padding-top: clamp(1.25rem, 3.8vw, 2rem); }
+  .hero-copy { margin-bottom: clamp(1.6rem, 4vw, 2.4rem); }
+  .hero-copy h1 + p {
+    font-size: clamp(1.0625rem, 3.1vw, 1.16rem);
+    margin-top: 0.9rem;
+  }
+
   .stage-desk {
-    grid-template-columns: 1fr;
-    gap: 0.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+    padding: 1.1rem clamp(0.85rem, 3.4vw, 1.65rem) 1.5rem;
   }
 
-  .stage-col--folder {
-    margin-top: 1.5rem;
+  .stage-label {
+    margin-bottom: 0.82rem;
+    font-size: clamp(0.85rem, 3.7vw, 1rem);
   }
 
+  .stage-pause { top: 0.48rem; right: 0.75rem; }
   .stage-bebette {
-    width: 8rem;
-    margin: 0.75rem 0 0.25rem;
+    width: clamp(4.5rem, 19vw, 7.3rem);
+    justify-self: end;
+    margin: 0.52rem 7% -2rem 0;
   }
 
-  .win {
-    font-size: clamp(0.78rem, 3.3vw, 0.92rem);
+  .win { font-size: clamp(0.78rem, 3.3vw, 0.96rem); }
+  .files-grid { min-height: 0; justify-content: center; gap: 0.2em; }
+  .files-status, .win-tabs { display: none; }
+  .files-drop { padding-block: 0.25em; }
+  .files-side { padding-block: 0.7em; }
+  .site { padding: 0.8em 1em 1em; }
+  .site-title { font-size: 2em; margin-top: 0.48em; }
+  .site-lede { margin: 0.2em 0 0.75em; }
+  .card { aspect-ratio: 1.37; }
+  .card-text { padding-inline: 0.6em; }
+  .card-text strong { font-size: 1.04em; }
+}
+
+@media (min-width: 37rem) and (max-width: 52rem) {
+  .stage-desk {
+    grid-template-columns: minmax(0, 1fr) clamp(4.75rem, 12vw, 6.6rem) minmax(0, 1.16fr);
+    column-gap: 0.6rem;
+    padding-block: 1.5rem 1.75rem;
   }
+  .stage-bebette { margin: 0 0 1.5rem; width: 99%; }
+  .files-grid { min-height: 6rem; }
+  .files-side { display: none; }
+  .win--files { grid-template-columns: 1fr; }
+  .win { font-size: 0.82rem; }
+  .files-status { display: block; }
+  .win-tabs { display: flex; }
+  .win-toolbar .win-arrows { display: none; }
+  .card { aspect-ratio: 1.2; }
+  .win-toolbar { gap: 0.6em; padding-inline: 0.65em; }
+}
+
+@media (max-width: 30rem) {
+  .hero-copy h1:lang(fr) { font-size: clamp(1.28rem, 6.46vw, 2rem); }
 }
 
 /* Sections after the hero. Each one has its own composition: centered
@@ -1117,6 +1187,85 @@ a.webt-md.more:active {
   grid-template-columns: minmax(0, 1fr) 2.75rem minmax(0, 1fr);
   align-items: center;
   margin: clamp(3.5rem, 7vw, 5rem) 0 0;
+}
+
+/* Play with a copy of the journal, without access to the visitor’s files. */
+.how [hidden] { display: none; }
+.how figcaption {
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin-top: 0.85rem;
+  color: var(--sage);
+  font-size: 1rem;
+}
+
+.how figcaption :is(button, label) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  min-height: 2.5rem;
+  padding: 0.3rem 0.75rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.how figcaption :is(button, label)::before {
+  content: "";
+  width: 0.55em;
+  height: 0.72em;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.how figcaption :is(button, label):is(:hover, :focus-visible),
+.how--rename:focus-within figcaption {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 0.23em;
+}
+
+.how--draft .mini-body:has(.mini-row--mark) { min-height: 8rem; }
+.how--draft.ready .mini-card { outline: none; }
+.how--draft.ready img { opacity: 1; }
+.how--draft.ready em { background: var(--sage); color: var(--ink); }
+.how--rename .mini-row--big { padding-inline: 0; }
+.how--rename .mini-row--big svg { width: 1.65rem; }
+.how--rename .mini-title { overflow-wrap: anywhere; }
+.how--rename .win-address { white-space: normal; overflow-wrap: anywhere; line-height: 1.15; }
+.how--rename .mini-bar { height: auto; min-height: 2.3em; padding-block: 0.25em; }
+.how--rename .mini-field {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 0;
+  padding-inline: 0.4rem;
+  background: var(--window-field);
+  border-radius: 0.28rem;
+  border: 1px solid var(--sage);
+  color: var(--sage);
+  font-size: 1rem;
+}
+
+.mini-field:focus-within {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.mini-field input {
+  min-height: 2.4rem;
+  min-width: 0;
+  width: 100%;
+  border: none;
+  padding: 0;
+  background: none;
+  color: var(--paper);
+  font: inherit;
+  caret-color: var(--gold);
+  outline: none;
 }
 
 /* The arrow keeps some air on both sides, so it never touches a window. */
@@ -1330,7 +1479,7 @@ a.webt-md.more:active {
 
 @media (max-width: 30rem) {
   .how {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: center;
   }
 
@@ -1339,9 +1488,9 @@ a.webt-md.more:active {
   }
 
   .how-arrow {
-    width: 3rem;
+    width: 2.25rem;
     rotate: 90deg;
-    margin: 0.25rem 0;
+    margin: 1rem 0;
   }
 }
 
@@ -1425,7 +1574,6 @@ a.webt-md.more:active {
   grid-row: 4;
   justify-self: center;
   margin-top: clamp(3rem, 6vw, 4.5rem);
-  padding: 0.5rem 1.6rem 0.8rem;
   border-radius: 8px;
   background: linear-gradient(#ededeb, #cbcbc8);
   box-shadow:
@@ -1442,6 +1590,102 @@ a.webt-md.more:active {
   text-transform: uppercase;
 }
 
+.band--buttons h3 a {
+  display: block;
+  padding: 0.5rem 1.6rem 0.8rem;
+  border-radius: inherit;
+  color: inherit;
+  text-decoration: none;
+  cursor: zoom-in;
+}
+
+.band--buttons h3 a:focus-visible {
+  outline: 3px solid var(--sage);
+  outline-offset: 10px;
+}
+
+.band--buttons h3:hover {
+  background: linear-gradient(white, #ebebe7);
+}
+
+.band--buttons h3:active {
+  transform: translateY(2px);
+}
+
+.app-photo {
+  max-width: 94vw;
+  width: min(1080px, max(28rem, (94vh - 9.5rem) * 1080 / 730));
+  max-height: 94vh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  background: var(--night);
+  color: var(--paper);
+  font-size: 1.125rem;
+}
+
+.app-photo::backdrop {
+  background: rgb(0 0 0 / 80%);
+}
+
+.app-photo form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.625rem 1rem;
+  font: bold 1rem var(--font-mono);
+}
+
+.app-photo button {
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 3px;
+  background: var(--sage);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.app-photo button:hover {
+  background: var(--paper);
+}
+
+.app-photo img {
+  width: 100%;
+  height: auto;
+}
+
+.app-photo p {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Leave the screenshot room on a phone held on its side. */
+@media (min-aspect-ratio: 3/2) and (max-height: 36rem) {
+  .app-photo[open] {
+    --caption: clamp(13rem, 32vw, 20rem);
+    display: grid;
+    width: calc(132vh + var(--caption));
+    grid-template-columns: minmax(0, 1fr) var(--caption);
+    grid-template-rows: auto 1fr;
+    font-size: 1rem;
+  }
+
+  .app-photo img {
+    align-self: center;
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+
+  .app-photo p {
+    text-align: left;
+  }
+}
+
 .band--buttons h3 + p {
   grid-row: 5;
   justify-self: center;
@@ -1449,25 +1693,6 @@ a.webt-md.more:active {
   margin-top: 1.4rem;
   text-align: center;
   text-wrap: balance;
-}
-
-/* Host is not there yet: its key looks a little faded. */
-.band--buttons h3:nth-of-type(3) {
-  background: linear-gradient(#bdbdba, #a3a3a0);
-  color: #4a4a48;
-}
-
-.band--buttons p em {
-  display: block;
-  width: fit-content;
-  margin: 0.75rem auto 0;
-  padding: 0.1rem 0.7rem;
-  border-radius: 99px;
-  box-shadow: inset 0 0 0 1px rgb(233 178 90 / 0.5);
-  color: #e9b25a;
-  font-style: normal;
-  font-size: 0.875rem;
-  font-weight: 500;
 }
 
 .band--buttons h3:nth-of-type(1),
@@ -1576,7 +1801,7 @@ a.webt-md.more:active {
   position: absolute;
   top: 46%;
   left: 50%;
-  width: 60%;
+  width: 65%;
   height: auto;
   translate: -50% -50%;
   border-radius: 1em;
@@ -1666,9 +1891,9 @@ a.webt-md.more:active {
 
 /* Small screens: the desktop folder steps aside. */
 @media (max-width: 40rem) {
-  .desktop-icon {
-    display: none;
-  }
+  .desktop-icon { display: none; }
+  .desktop-app { width: 76%; }
+  .desktop-screen { aspect-ratio: 1.26; }
 }
 
 /* Terminal: still the app's band; the terminal leads, the text answers. */
@@ -2214,6 +2439,10 @@ a.webt-md.button:hover::before {
   margin: 1.5rem 0 0;
 }
 
+.page-group > h2 + p {
+  margin-top: 0.15rem;
+}
+
 .page-group > h3 {
   margin-top: 2.25rem;
 }
@@ -2471,6 +2700,9 @@ a.webt-md.button:hover::before {
   border-radius: 1rem;
   background: var(--green);
 }
+
+.lost a { color: var(--sage); }
+.lost a:hover { color: var(--gold); }
 
 .lost h1 {
   font-family: var(--font-mono);

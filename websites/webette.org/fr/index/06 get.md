@@ -1,7 +1,7 @@
-## Bientôt sur votre ordinateur
+## En attendant la bêta
 
-L’appli pour Linux, macOS et Windows est en version alpha. Les premiers téléchargements publics arriveront avec la bêta. En attendant, [ouvrez un exemple](https://tangled.org/artwo.xyz/webette/tree/dev/starters) pour voir comment un blog, un portfolio et même un jeu tiennent dans un dossier.
+L’appli est en cours de développement pour Linux, macOS et Windows. Vous pourrez l’installer à partir de la bêta. D’ici là, [ouvrez les dossiers d’exemple](https://tangled.org/artwo.xyz/webette/tree/dev/starters) pour voir comment sont faits un blog, un portfolio ou un petit jeu.
 
-[Suivre la bêta sur Bluesky](url: https://bsky.app/profile/artwo.xyz, class: button)
+[Suivre webette sur Bluesky](url: https://bsky.app/profile/artwo.xyz, class: button)
 
-Ou [lire le code sur Tangled](https://tangled.org/artwo.xyz/webette/tree/dev).
+[Lire le code sur Tangled](https://tangled.org/artwo.xyz/webette/tree/dev)

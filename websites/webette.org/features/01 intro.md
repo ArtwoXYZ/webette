@@ -1,3 +1,3 @@
-# Reasons to try webette
+# What can I make with webette?
 
-Nothing to learn to get started, and plenty to explore when you want more. Here is what webette already does, first for everyone, then for tinkerers.
+Let’s go back to the travel journal. How do you put a photo between paragraphs, find every hotel on the trip or show a page to a friend before it goes online?

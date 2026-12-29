@@ -1,17 +1,17 @@
-## Faites découvrir votre site
+## Partager une adresse
+
+### Un lien dans un message
+
+Quand vous envoyez une page, son titre, son résumé et une photo peuvent accompagner le lien. Vous choisissez ces éléments. Le début du récit peut aussi servir de résumé.
+
+### Une icône reconnaissable
+
+À partir d’une seule image, webette crée les icônes de l’onglet du navigateur et de l’écran d’accueil du téléphone.
 
 ### Un plan pour les moteurs de recherche
 
-webette génère un plan du site qui donne aux moteurs de recherche l’adresse de vos pages.
+Le fichier `sitemap.xml` répertorie les pages du site et leurs adresses. webette le met à jour à chaque génération.
 
-### Des liens à partager
+### Une ancienne adresse
 
-Choisissez un titre, une image et un résumé pour l’aperçu des liens dans les conversations et les réseaux sociaux. webette peut prendre le début de votre texte comme résumé.
-
-### Une icône pour chaque appareil
-
-Donnez une image à webette. Elle deviendra l’icône des onglets du navigateur, de l’écran d’accueil du téléphone et des autres appareils.
-
-### Une page 404 bien à vous
-
-Quand une adresse ne mène plus à rien, votre site peut le dire à sa façon.
+Vous avez renommé une page ? Les anciens liens peuvent mener à une erreur 404. Prévoyez une page qui explique ce qui s’est passé et propose un chemin pour retrouver le carnet.

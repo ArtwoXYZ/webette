@@ -18,6 +18,8 @@
     {{{iconsHead}}}
     {{#if (eq entry.slug "index")}}
       <script src="{{asset 'js/stage.js'}}" defer></script>
+      <script src="{{asset 'js/folders.js'}}" defer></script>
+      <script src="{{asset 'js/console.js'}}" defer></script>
     {{/if}}
   </head>
   <body>
@@ -31,9 +33,9 @@
       </a>
       <nav class="site-nav" aria-label="Site">
         <a href="{{say '/' '/fr/'}}#folders">{{say "How it works" "Le principe"}}</a>
-        <a href="{{say '/features/' '/fr/fonctionnalites/'}}"{{#if (eq entry.slug (say "features" "fonctionnalites"))}} aria-current="page"{{/if}}>{{say "Features" "Fonctions"}}</a>
+        <a href="{{say '/features/' '/fr/fonctionnalites/'}}"{{#if (eq entry.slug (say "features" "fonctionnalites"))}} aria-current="page"{{/if}}>{{say "Features" "Fonctionnalités"}}</a>
         <a href="{{say '/' '/fr/'}}#buttons">{{say "The app" "L’appli"}}</a>
-        <a href="{{say '/' '/fr/'}}#get">{{say "Get webette" "Essayer"}}</a>
+        <a href="{{say '/' '/fr/'}}#get">{{say "The beta" "La bêta"}}</a>
       </nav>
       {{#if (address "en")}}
         <a class="language" lang="{{say 'fr' 'en'}}" hreflang="{{say 'fr' 'en'}}" href="{{address (say 'fr' 'en')}}">{{say "Français" "English"}}</a>
