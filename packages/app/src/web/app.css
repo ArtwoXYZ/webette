@@ -582,7 +582,7 @@ body:not(.booting) .next-action {
     text-align: left;
 }
 
-#site-settings label {
+:is(#site-settings, .starter-details) label {
     all: unset;
     display: grid;
     align-items: center;
@@ -597,7 +597,7 @@ body:not(.booting) .next-action {
     min-height: 1.8em;
 }
 
-#site-settings :is(input, select) {
+:is(#site-settings, .starter-details) :is(input, select) {
     width: 100%;
     min-width: 0;
     min-height: 2em;
@@ -621,9 +621,57 @@ body:not(.booting) .next-action {
     accent-color: var(--black);
 }
 
-#site-settings :is(input, select):focus-visible {
+:is(#site-settings, .starter-details) :is(input, select):focus-visible {
     outline: 2px solid var(--black);
     outline-offset: 1px;
 }
 
 #site-settings [role="alert"] { font-weight: bold; }
+
+/* The slot stays inside the LCD. The starter supplies its own label. */
+.cartridge-slot, .starter-details {
+    display: grid;
+    gap: 0.6em;
+    padding: 4px;
+    text-align: left;
+}
+
+.cartridge-slot p, .starter-details p { margin: 0; }
+.starter-details [role="alert"] { font-weight: bold; }
+
+.cartridge-label {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 32%) minmax(0, 1fr);
+    gap: 0.35em 0.7em;
+    padding: 0.55em;
+    border: 0.15em solid;
+    border-bottom-width: 0.4em;
+    background: var(--color-bg-screen);
+}
+
+.cartridge-label img {
+    width: 100%;
+    filter: grayscale(1) contrast(1.25);
+    mix-blend-mode: multiply;
+}
+
+.cartridge-label small { grid-column: 1 / -1; font-size: 0.9em; }
+.cartridge-label strong { display: block; font-size: 1.2em; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .cartridge-label { animation: insert-cartridge 180ms ease-out; }
+}
+
+@keyframes insert-cartridge {
+    from { transform: translateY(-18%); }
+    to { transform: translateY(0); }
+}
+
+
+#console-bezel .popup-content:focus-visible { outline-offset: -2px; }
+
+@media (max-height: 410px) {
+    .cartridge-slot { padding: 2px }
+    .cartridge-label { padding: 0.3em; line-height: 1.15; gap: 0.25em 0.5em }
+}

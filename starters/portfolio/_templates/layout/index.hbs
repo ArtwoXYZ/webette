@@ -1,0 +1,11 @@
+<main id="main">
+  <header class="intro">
+    <h1>{{#if collection}}{{displayName collection}}{{else}}{{site.title}}{{/if}}</h1>
+    <div>{{> blocks}}</div>
+  </header>
+  {{#if collection}}
+    {{> projects entries=entries}}
+  {{else}}
+    {{#each collections}}{{> projects entries=entries}}{{/each}}
+  {{/if}}
+</main>

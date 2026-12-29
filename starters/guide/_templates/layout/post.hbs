@@ -1,0 +1,12 @@
+<div class="book">
+  <main id="main">
+    {{#if collection}}<a class="parent" href="{{collection.route}}">{{displayName collection}}</a>{{/if}}
+    <h1>{{displayName entry}}</h1>
+    {{> blocks}}
+    <nav class="step" aria-label="Other lessons">
+      {{#if prevEntry}}<a href="{{prevEntry.route}}">← {{displayName prevEntry}}</a>{{/if}}
+      {{#if nextEntry}}<a href="{{nextEntry.route}}">{{displayName nextEntry}} →</a>{{else}}<a href="/">All chapters →</a>{{/if}}
+    </nav>
+  </main>
+  {{> contents}}
+</div>

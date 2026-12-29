@@ -1,0 +1,146 @@
+/** Install the actual downloads and check the pages a visitor can reach. */
+import assert from "node:assert/strict";
+import { copyFile, mkdir, mkdtemp, readdir, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { cartridgeSlot } from "../packages/app/src/shared/cartridge";
+import { build, Logger } from "../packages/engine/src/index";
+import { assets, buildDownloads, plugins, starters } from "./package-hub";
+
+export async function buildClean(root: string) {
+  const log = join(root, ".webette/check.jsonl");
+  await mkdir(join(root, ".webette"), { recursive: true });
+  const logger = new Logger({ locale: "en", scope: "site", logFilePath: log, minLevel: "warn" });
+  await build(root, { verbose: false, includeDrafts: false }, logger);
+  assert.equal((await Bun.file(log).exists()) ? await Bun.file(log).text() : "", "", `Build warnings in ${root}`);
+  return join(root, "_public");
+}
+
+const publicPath = (file: string) => !file.split("/").some(part =>
+  part === "_model" || part.startsWith(".") || part === "nginx.conf");
+
+export async function copySite(from: string, to: string) {
+  for (const item of await readdir(from, { withFileTypes: true })) {
+    if (!publicPath(item.name) || item.name === "_public" || item.name.endsWith(".log")) continue;
+    const dest = join(to, item.name);
+    if (item.isDirectory()) {
+      await mkdir(dest, { recursive: true });
+      await copySite(join(from, item.name), dest);
+    } else if (item.isFile()) await copyFile(join(from, item.name), dest);
+    else throw new Error(`Unexpected link in ${from}/${item.name}`);
+  }
+}
+
+export async function checkPages(output: string, host = "local.test") {
+  const origin = "https://" + host;
+  const files = new Set([...new Bun.Glob("**/*").scanSync({ cwd: output, onlyFiles: true })]
+    .map(file => file.replaceAll("\\", "/")).filter(publicPath));
+  const pages = new Map<string, Set<string>>();
+  const links: { from: string; url: string }[] = [];
+  const external = new Set<string>();
+  assert(files.has("index.html") && files.has("404.html"), "Missing home or error page");
+  for (const file of files) {
+    if (file.endsWith(".css")) {
+      const css = await Bun.file(join(output, file)).text();
+      for (const [, url] of css.matchAll(/url\(\s*["']?([^\s"')]+)["']?\s*\)/gi)) {
+        if (url && !url.startsWith("#")) links.push({ from: file, url });
+      }
+    }
+    if (!file.endsWith(".html")) continue;
+    const html = await Bun.file(join(output, file)).text();
+    const ids = new Set<string>();
+    let headings = 0;
+    new HTMLRewriter()
+      .on("[id]", { element(el) {
+        const id = el.getAttribute("id")!;
+        assert(!ids.has(id), `Duplicate id #${id} in ${file}`);
+        ids.add(id);
+      } })
+      .on("h1", { element: () => { headings++; } })
+      .on("[href], [src], [poster]", { element(el) {
+        for (const attr of ["href", "src", "poster"]) {
+          const url = el.getAttribute(attr);
+          if (url !== null) links.push({ from: file, url: url.replaceAll("&amp;", "&") });
+        }
+      } })
+      .transform(html);
+    assert.equal(headings, 1, `Expected one heading in ${file}`);
+    assert(/<title>[^<]+<\/title>/i.test(html), `Missing title in ${file}`);
+    assert(/<html[^>]+lang=["'][^"']+/i.test(html), `Missing language in ${file}`);
+    pages.set(file, ids);
+  }
+  for (const { from, url } of links) {
+    const message = `${from} → ${url.slice(0, 160)}`;
+    assert(url && url !== "#", `Empty link: ${message}`);
+    if (/^(?:mailto:|tel:|data:)/i.test(url)) continue;
+    const target = new URL(url, origin + "/" + from);
+    assert(["https:", "http:"].includes(target.protocol), `Unresolved link: ${message}`);
+    if (target.host !== host) {
+      external.add(target.href);
+      continue;
+    }
+    let file = decodeURIComponent(target.pathname.slice(1));
+    if (!file || file.endsWith("/")) file += "index.html";
+    if (!files.has(file) && files.has(file + "/index.html")) file += "/index.html";
+    assert(files.has(file), `Missing file: ${message}`);
+    if (target.hash && pages.has(file)) {
+      assert(pages.get(file)!.has(decodeURIComponent(target.hash.slice(1))), `Missing anchor: ${message}`);
+    }
+  }
+  return { pages: pages.size, links: links.length, external };
+}
+
+async function downloads(temp: string) {
+  const generated = join(temp, "generated");
+  await buildDownloads(generated);
+  for (const file of new Bun.Glob("**/*").scanSync({ cwd: generated, onlyFiles: true })) {
+    const bytes = await Bun.file(join(generated, file)).bytes();
+    const published = await Bun.file(join(assets, file)).bytes();
+    assert(Buffer.from(bytes).equals(published), `Stale ${file}. Run bun run package:hub`);
+  }
+  for (const id of starters) {
+    const slot = cartridgeSlot();
+    const label = await slot.insert(join(assets, "downloads", `starter-${id}.zip`));
+    if (!label.ok) throw new Error(`${id}: ${label.reason}`);
+    assert.equal(label.data.id, id);
+    const site = await slot.create(temp, id, label.data.token);
+    if (!site.ok) throw new Error(`${id}: ${site.reason}`);
+    const root = site.data;
+    const out = await buildClean(root);
+    const { pages, links } = await checkPages(out);
+    console.log(`${id}: ${pages} pages, ${links} references`);
+    if (id === "blog") {
+      await Bun.write(join(root, "Posts/01 My first post/01 Hello.txt"), "My own first post.");
+      await buildClean(root);
+      assert((await Bun.file(join(out, "index.html")).text()).includes("My first post"));
+      assert((await Bun.file(join(out, "posts/my-first-post/index.html")).text()).includes("My own first post."));
+    }
+    if (id === "game") {
+      // Prove all scenes and endings are reachable by playing from the first page.
+      const visited = new Set(["index.html"]);
+      const endings = new Set<string>();
+      for (const file of visited) {
+        const html = await Bun.file(join(out, file)).text();
+        for (const [, next] of html.matchAll(/href="\/(scenes\/[^/"]+\/)"/g)) visited.add(next + "index.html");
+        for (const [ending] of html.matchAll(/End [1-3] of 3/g)) endings.add(ending);
+      }
+      for (const scene of new Bun.Glob("scenes/*/index.html").scanSync({ cwd: out })) {
+        assert(visited.has(scene.replaceAll("\\", "/")), `Unreachable scene: ${scene}`);
+      }
+      assert.equal(endings.size, 3, "Unreachable ending");
+    }
+  }
+  for (const id of plugins) {
+    const result = await cartridgeSlot().insert(join(assets, "downloads", `plugin-${id}.zip`));
+    assert(!result.ok, "Plugin ZIP accepted as a starter");
+  }
+}
+
+if (import.meta.main) {
+  const temp = await mkdtemp(join(tmpdir(), "webette-sites-"));
+  try {
+    await downloads(temp);
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+}

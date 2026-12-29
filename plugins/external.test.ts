@@ -18,7 +18,10 @@ function offline(variables: Record<string, string>, respond: (request: Request) 
   const before = new Map(Object.keys(variables).map(key => [key, process.env[key]]));
   Object.assign(process.env, variables);
   const original = globalThis.fetch;
-  globalThis.fetch = (async (input, init) => respond(new Request(input, init))) as typeof fetch;
+  globalThis.fetch = (async (input, init) => {
+    const request = input instanceof Request ? new Request(input, init) : new Request(input.toString(), init);
+    return respond(request);
+  }) as typeof fetch;
   return {
     [Symbol.dispose]() {
       globalThis.fetch = original;

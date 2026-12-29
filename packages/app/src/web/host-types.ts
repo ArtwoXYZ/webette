@@ -8,6 +8,7 @@
  * (`host.preview.ts`).
  */
 
+import type { Cartridge, StarterResult } from "../shared/cartridge";
 import type { Locale } from "./i18n";
 import type { WindowFrame } from "./window-resize";
 
@@ -27,6 +28,15 @@ export type HostRequests = {
     };
   };
   reportCheck: { params: { ok: boolean; error?: string }; response: boolean };
+  insertStarter: {
+    params: { archive?: string };
+    response: StarterResult<Cartridge> | null;
+  };
+  createFromStarter: {
+    params: { name: string; token: string; parent?: string };
+    response: StarterResult<string> | null;
+  };
+  ejectStarter: { params: undefined; response: boolean };
   pickFolder: { params: undefined; response: string | null };
   rememberRecentFolder: { params: { path: string }; response: string[] };
   setLocale: { params: { locale: Locale }; response: Locale };

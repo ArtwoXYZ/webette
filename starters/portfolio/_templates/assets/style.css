@@ -1,0 +1,51 @@
+* { box-sizing: border-box }
+body { margin: 0; overflow-wrap: anywhere }
+.skip { position: absolute; left: 1rem; top: -10rem; z-index: 1; background: white; color: black; padding: .6rem }
+.skip:focus { top: 1rem }
+a { color: inherit; text-underline-offset: .18em }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px }
+figure { margin: 1.4em 0 }
+img, video, audio { display: block; max-width: 100%; height: auto }
+audio { height: 54px }
+pre { max-width: 100%; overflow: auto }
+table { display: block; max-width: 100%; overflow-x: auto }
+.text { white-space: pre-wrap }
+@font-face { font-family: Fira; src: url(regular.woff2); font-display: swap }
+:root { --ink: #e7e9db; --paper: #161a17; --acid: #d6ff72 }
+body { max-width: 100rem; margin: auto; padding: 0 clamp(1.2rem,4vw,5rem); background: var(--paper); color: var(--ink); font: 1.15rem/1.5 Fira, sans-serif }
+.mast, footer, nav, .intro { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem 1.7rem }
+.mast, footer { padding: 1.1rem 0; font-size: 1rem }
+.mast { border-bottom: 1px solid #6b756d }
+.wordmark, .subtitle, .caption p, .caption::before { font: .85rem/1.35 monospace; text-transform: uppercase; letter-spacing: .04em }
+.wordmark { color: var(--acid) }
+.wordmark::before { content: ""; display: inline-block; width: .65rem; height: .65rem; margin-right: .55rem; background: currentColor }
+.mast a, .projects a { text-decoration: none }
+nav a:hover, nav [aria-current] { text-decoration: underline }
+a:hover { color: var(--acid) }
+.intro { margin: clamp(2.4rem,5vw,5.5rem) 0; align-items: end }
+.intro > div { max-width: 19rem; width: 35% }
+.intro p { margin: 0; text-wrap: pretty; line-height: 1.25 }
+h1, h2 { margin: 0; font-weight: normal; letter-spacing: -.05em; text-wrap: balance }
+h1 { font-size: clamp(4rem,12.5vw,13rem); line-height: .95 }
+.projects { margin: 0; padding: 0; list-style: none; counter-reset: work }
+.projects li { counter-increment: work }
+.projects a { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: end; gap: 3vw; padding: 2rem 0; border-top: 1px solid #6b756d }
+.projects li:first-child a { border: 0; padding-top: 0 }
+.projects img { width: 100%; aspect-ratio: 1.65; object-fit: cover }
+.caption::before { display: block; content: "No. " counter(work, decimal-leading-zero); margin-bottom: 2.4em; color: var(--acid) }
+.caption h2 { font-size: clamp(2.4rem,5.5vw,5rem); line-height: .98 }
+.caption p { margin: .85rem 0 0 }
+.caption span { display: inline-block; color: var(--acid); margin-top: .55em; font: 2.75rem/1 sans-serif }
+.page { max-width: 62rem; margin: 3rem auto }
+.page h1 { margin: .4em 0; font-size: clamp(3rem,8vw,7.5rem) }
+article p, article ul, article .text { max-width: 34em }
+article img { width: 100% }
+article { margin: 0 0 3rem }
+footer { margin-top: 3rem; border-top: 1px solid #6b756d }
+@media (max-width: 42rem) {
+  .intro > div { width: auto }
+  .projects a { display: block }
+  .caption { position: relative; margin-top: 1rem; padding-right: 2.5rem }
+  .caption::before { margin: 0 0 .45rem }
+  .caption span { position: absolute; right: 0; top: .1rem; margin: 0; font-size: 1.9rem }
+}
