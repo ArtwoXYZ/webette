@@ -77,6 +77,10 @@ The format and the release steps are described in
 
 ### Fixed
 
+- Headings and footnotes now have distinct links across the files of
+  one page. Markdown plugins run once per block and external links
+  respect your settings after webette resolves internal links.
+
 - Code examples and plain text keep the spaces you wrote, even when the
   page layout and its partials are indented.
 
