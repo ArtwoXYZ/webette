@@ -3,18 +3,21 @@
   "private": true,
   "workspaces": ["packages/*"],
   "scripts": {
-    "typecheck": "bun run --filter '*' typecheck",
+    "typecheck": "bun run --filter '*' typecheck && tsc -p scripts/tsconfig.json",
     "build:tutorial": "bun run packages/engine/src/cli.ts build packages/app/tutorial",
     "check:tutorial": "bun run scripts/check-tutorial.ts",
     "serve:tutorial": "bun run packages/engine/src/cli.ts serve packages/app/tutorial",
     "dev:app": "bun run --cwd packages/app dev",
     "preview:app": "bun run --cwd packages/app preview",
+    "package:hub": "bun run scripts/package-hub.ts",
+    "check:sites": "bun run scripts/check-sites.ts",
     "package:app": "bun run scripts/package-app.ts",
     "check:app": "bun run scripts/check-app.ts",
     "release:notes": "bun run scripts/release-notes.ts"
   },
   "devDependencies": {
-    "@types/bun": "1.3.14"
+    "@types/bun": "1.3.14",
+    "typescript": "7.0.2"
   },
   "overrides": {
     "basic-ftp": "^6.2.8"

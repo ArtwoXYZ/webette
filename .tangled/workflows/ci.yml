@@ -33,3 +33,8 @@ steps:
     command: |
       export LD_LIBRARY_PATH="$(dirname "$(ls /nix/store/*/lib/libstdc++.so.6 | head -n 1)")"
       bun run check:tutorial
+
+  - name: check the starters and downloads
+    command: |
+      export LD_LIBRARY_PATH="$(dirname "$(ls /nix/store/*/lib/libstdc++.so.6 | head -n 1)")"
+      bun run check:sites

@@ -6,6 +6,7 @@
       "name": "webette",
       "devDependencies": {
         "@types/bun": "1.3.14",
+        "typescript": "7.0.2",
       },
     },
     "packages/app": {
