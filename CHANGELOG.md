@@ -150,8 +150,10 @@ The format and the release steps are described in
 - The folder picker opens in your home folder. The cartridge picker
   starts in Downloads when available and shows ZIP archives on Linux.
   The console waits for your choice, even on a slow disk.
-- Menus keep the console in soft focus without blurring the whole
-  window on each key press.
+
+- Menus keep the console in soft focus and take less work to redraw.
+  The light on the next button pauses while you choose an option and
+  no longer starts over when you return.
 
 - A French Linux desktop now opens the console in French even if the
   embedded formatter defaults to English. Saving a folder or changing

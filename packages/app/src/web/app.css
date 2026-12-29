@@ -35,7 +35,10 @@ html.window-frameless #console-bezel {
     box-shadow: 0 3px 4px rgba(0, 0, 0, 0.35);
 }
 
-html.window-frameless #console-bezel::before,
+html.window-frameless #console-bezel::before {
+    border-radius: calc(var(--unit-radius) / var(--bevel-scale));
+}
+
 html.window-frameless #console-bezel::after {
     border-radius: inherit;
 }
