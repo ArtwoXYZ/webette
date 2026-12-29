@@ -1,7 +1,9 @@
 # Votre signature
 
-Dans **Réglages du site**, ouvrez **Informations du site** et remplacez Mica par votre nom.
+Dans **Réglages du site → Informations du site**, remplacez Mica par votre nom.
 
-À côté de `Projets`, ouvrez `01 À propos` et `02 Contact`. Modifiez les textes et remplacez les deux occurrences de l’adresse d’exemple.
+Ouvrez le dossier `_logo`. Retirez `symbole.svg` pour garder le nom seul, ou remplacez la fleur par votre propre symbole.
 
-Vérifiez le lien de contact, puis choisissez **Générer**. La notice reste dans votre dossier, à l’abri des visiteurs.
+Votre logo contient déjà votre nom ? Déposez `logo.png` ou `logo.svg` dans ce dossier. Il remplacera le nom et la fleur.
+
+Adaptez `01 À propos` et `02 Contact`. Changez l’adresse aux deux endroits, puis choisissez **Générer**.

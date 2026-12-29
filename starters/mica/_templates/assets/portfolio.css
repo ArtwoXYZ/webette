@@ -50,6 +50,7 @@ html.ready body:has(> .project) {
   flex: none;
   min-height: var(--mast);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   background: var(--paper);
   padding: 0 calc(var(--rail) + var(--margin) + 10px);
@@ -57,6 +58,7 @@ html.ready body:has(> .project) {
 .mast nav { display: flex; flex-wrap: wrap; gap: 1em; margin-bottom: 8px; }
 .brand {
   display: inline-flex;
+  max-width: 100%;
   align-items: center;
   justify-content: center;
   gap: .16em;
@@ -70,7 +72,9 @@ html.ready body:has(> .project) {
   text-decoration: none;
   padding: 6px 0;
 }
-.brand img { width: .99em; height: .99em; }
+.brand img { object-fit: contain; }
+.brand .symbol { flex: none; width: .99em; height: .99em; }
+.brand .logo { width: auto; min-width: 0; max-width: min(100%, 340px); height: calc(var(--mast) - 16px); }
 .burger, .close {
   position: absolute;
   right: max(4px, calc(var(--margin) - 8px));
@@ -353,7 +357,7 @@ dialog::backdrop { background: rgb(20 18 23 / 54%); backdrop-filter: blur(13px);
   .work, .play, .cover img { transition: transform 230ms var(--ease), scale 230ms var(--ease); }
   .burger span { transition: width 180ms var(--ease); }
   .arrow, .tags button, .info { transition: color 140ms, background-color 140ms; }
-  .brand:hover img { transform: rotate(22.5deg); transition: transform 230ms var(--ease); }
+  .brand:hover .symbol { transform: rotate(22.5deg); transition: transform 230ms var(--ease); }
   dialog[open]:not(.viewer) { animation: reveal 190ms var(--ease); }
   @keyframes reveal { from { opacity: 0; transform: translateY(5px); } }
 }

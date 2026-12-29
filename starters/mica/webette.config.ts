@@ -16,6 +16,11 @@ export default {
     },
   },
   images: { requiresImageEngine: true, quality: 87, sizes: { small: 360, medium: 880, large: 1280 } },
-  plugins: ["_plugins/entry-dates/entry-dates.js", "_plugins/image-color/image-color.js", "_plugins/media-covers/media-covers.js"],
+  plugins: [
+    "_plugins/entry-dates/entry-dates.js",
+    "_plugins/image-color/image-color.js",
+    "_plugins/media-covers/media-covers.js",
+    "_plugins/site-logo/site-logo.js",
+  ],
   tags: { generatePages: false },
 };

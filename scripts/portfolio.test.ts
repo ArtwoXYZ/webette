@@ -1,6 +1,6 @@
 /** Build Mica with the same folders, templates and local plugins as the sample. */
 import { expect, test } from "bun:test";
-import { cpSync, readFileSync, readdirSync, renameSync, rmSync } from "node:fs";
+import { cpSync, readFileSync, readdirSync, renameSync, rmSync, symlinkSync } from "node:fs";
 import { join } from "node:path";
 import { buildPublic, createPreviewBuilder } from "../packages/engine/src/core/build";
 import { loadSharp } from "../packages/engine/src/core/block-types/image/sharp-loader";
@@ -112,4 +112,69 @@ test("an animation has a real still in the page before any script runs", async (
   const sharp = await loadSharp();
   const meta = await sharp!(join(site.output, still!)).metadata();
   expect(meta.pages ?? 1).toBe(1);
+});
+
+test("the signature follows the files, keeping the home link and tab title named", async () => {
+  using site = portfolio({
+    "Projets/Print/Poster.png": await png(33, 85, 23, 255),
+    "01 Contact/Address.md": "Rennes",
+    "webette.settings.json": JSON.stringify({ site: { title: "Lune & Orme" } }),
+    "_logo/symbole.svg": readFileSync(join(mica, "_logo/symbole.svg")),
+  });
+  const preview = createPreviewBuilder(site.root, { verbose: false }, testLogger);
+  const home = () => site.read("index.html");
+  await preview.render();
+  expect(home()).toContain('class="symbol" src="/assets/logo/symbole.png"');
+  expect(home()).toContain('rel="icon" href="/assets/logo/symbole.png"');
+  expect(home()).toContain('aria-label="Lune &#x26; Orme, accueil"');
+
+  const mark = await png(4, 17, 214, 255);
+  site.write("_logo/icone.png", "broken");
+  site.write("_logo/Symbole.PNG", mark);
+  await preview.render();
+  const sharp = (await loadSharp())!;
+  expect(home()).toContain('rel="icon" href="/assets/logo/symbole.png"');
+  expect(await sharp(join(site.output, "assets/logo/symbole.png")).raw().toBuffer())
+    .toEqual(Buffer.from([4, 17, 214, 255]));
+
+  site.write("_logo/logo.svg", '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="80"><rect width="640" height="80"/></svg>');
+  await preview.render();
+  for (const page of ["index.html", "contact/index.html", "projets/print/index.html", "404.html"]) {
+    const html = site.read(page);
+    expect(html).toMatch(/class="brand"[^>]+aria-label="Lune &#x26; Orme, accueil">\s*<img class="logo" src="\/assets\/logo\/logo.png" alt="Lune &#x26; Orme">\s*<\/a>/);
+    expect(html).not.toContain('rel="icon"');
+  }
+  const meta = await sharp(join(site.output, "assets/logo/logo.png")).metadata();
+  expect(meta.width! / meta.height!).toBe(8);
+  expect(site.exists("assets/logo/symbole.png")).toBeFalse();
+  expect(home()).toContain("<title>Lune &#x26; Orme</title>");
+
+  site.write("_logo/icone.png", mark);
+  await preview.render();
+  expect(home()).toContain('rel="icon" href="/assets/logo/icone.png"');
+  rmSync(join(site.root, "_logo"), { recursive: true });
+  await preview.render();
+  expect(home()).toMatch(/class="brand"[^>]+>\s*Lune &#x26; Orme\s*<\/a>/);
+  expect(home()).not.toContain('rel="icon"');
+  expect(site.exists("assets/logo/logo.png")).toBeFalse();
+}, 15000);
+
+test("a broken logo or a link outside the site leaves a usable text signature", async () => {
+  using outside = testSite({ "logo.png": await png(18, 19, 20, 255) });
+  using site = portfolio({
+    "01 Contact/Address.md": "Rennes",
+    "_logo/logo.png": "broken",
+    "_logo/draft.svg": "private",
+    "_logo/symbole.png": await png(30, 20, 100, 255),
+  });
+  await site.build();
+  expect(site.read("index.html")).toMatch(/class="brand"[^>]+>\s*Mica\s*<\/a>/);
+  expect(site.exists("assets/logo/logo.png")).toBeFalse();
+  rmSync(join(site.root, "_logo"), { recursive: true });
+  symlinkSync(outside.root, join(site.root, "_logo"), "junction");
+  const destination = join(outside.root, "public");
+  await buildPublic(site.root, destination, testLogger);
+  const home = readFileSync(join(destination, "index.html"), "utf8");
+  expect(home).not.toContain("assets/logo/");
+  expect(readdirSync(destination)).not.toContain("_logo");
 });

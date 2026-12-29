@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{#unless (eq entry.route "/")}}{{displayName entry}} · {{/unless}}{{site.title}}</title>
   <link rel="stylesheet" href="{{asset 'portfolio.css'}}">
-  <link rel="icon" href="{{asset 'mark.svg'}}" type="image/svg+xml">
+  {{#if site.tabIcon}}<link rel="icon" href="{{site.tabIcon}}" type="image/png">{{/if}}
   {{{renderSocialHead this}}}
   <script defer src="{{asset 'portfolio.js'}}"></script>
 </head>
@@ -13,7 +13,12 @@
   <a class="skip" href="#main">Aller au contenu</a>
   <header class="mast">
     <a class="brand" href="/" aria-label="{{site.title}}, accueil">
-      <img src="{{asset 'mark.svg'}}" alt="" width="31" height="31">{{site.title}}
+      {{#if site.headerLogo.alone}}
+        <img class="logo" src="{{site.headerLogo.url}}" alt="{{site.title}}">
+      {{else}}
+        {{#if site.headerLogo}}<img class="symbol" src="{{site.headerLogo.url}}" alt="">{{/if}}
+        {{site.title}}
+      {{/if}}
     </a>
     <button class="burger js" type="button" aria-label="Ouvrir le menu" aria-haspopup="dialog" aria-controls="menu" data-open="menu">
       <span></span><span></span><span></span>

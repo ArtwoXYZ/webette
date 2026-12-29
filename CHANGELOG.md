@@ -12,7 +12,8 @@ The format and the release steps are described in
   repository. Give each project a folder. The first picture sets its
   background when you build the site. Browse the projects with the arrow
   keys or open a picture to step through that project's images and films.
-  The editable folder includes a short guide in English and French.
+  Drop a symbol or a complete logo in `_logo`, or leave it empty to sign
+  with your name. The editable folder includes a guide in English and French.
 
 - Read the manual in English or French. Search its contents by topic,
   switch languages on the current page and follow the Playground links

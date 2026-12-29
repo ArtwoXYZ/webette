@@ -1,7 +1,9 @@
 # Sign your work
 
-In **Site settings**, open **Site details** and replace Mica with your name.
+In **Site settings → Site details**, replace Mica with your name.
 
-Next to `Projets`, open `01 À propos` and `02 Contact`. Change the text and replace the example address in both places.
+Open `_logo`. Remove `symbole.svg` to show just your name, or replace the flower with your own symbol.
 
-Check the contact link, then choose **Build**. The guide stays in your folder, out of the public site.
+Does your logo already include your name? Drop `logo.png` or `logo.svg` into that folder. It replaces both the symbol and the name.
+
+Edit `01 À propos` and `02 Contact`. Change the address in both places, then choose **Build**.

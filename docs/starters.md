@@ -22,6 +22,12 @@ archives in `dist/portfolio`. Extract `mica-projet.zip` and open its
 plugins run on your computer. Format 1 cartridges exclude that code, so
 Mica stays out of the hub downloads.
 
+Set the site title in **Site settings → Site details**. To replace the
+entire header signature, drop `logo.png` in `_logo`. To keep the text,
+replace `symbole.svg` with your own symbol or remove it for text alone.
+See [Site logo](../starters/mica/_plugins/site-logo/README.md) for tab
+icons and image formats.
+
 The second ZIP, `mica-site.zip`, contains the public files for a web host.
 The Markdown guides, templates and plugins stay in the editable project.
 
