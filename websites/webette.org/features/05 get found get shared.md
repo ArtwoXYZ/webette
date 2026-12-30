@@ -1,13 +1,13 @@
-## Sharing a link
+## Sharing
 
-### Change a title and keep the link
+### Links that last
 
-Someone has already shared your blog post **The bakery** at `/posts/the-bakery/`. Write “Before dawn at the bakery” in `name.webt`. The folder keeps its name and the link still works.
+The numbers you use to sort pages stay out of their addresses. You can reorder a series or change the title readers see without breaking links you’ve already shared.
 
-### Choose the text that goes with it
+### A preview in a message
 
-Write “At five the smell of warm bread woke me.” in `description.webt`. Messaging apps can show that line below the title when you share the link.
+Each page can have its own title, description and picture. Messaging apps that show link previews can use all three when someone shares a page.
 
-### Give the tab an icon
+### A familiar icon
 
-Look at the tab for this page. That’s Bebette, our spider. We gave webette one drawing to make icons for browser tabs and phone home screens.
+From a single drawing, webette makes icons for browser tabs, bookmarks and phone home screens.

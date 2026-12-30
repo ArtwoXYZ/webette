@@ -206,6 +206,19 @@ async function checkLanguages(output: string, host: string, paths: string[]) {
       assert.equal(html.match(/<meta name="description"/g)?.length, 1, file);
       assert.equal(html.match(/class="language"[^>]+href="([^"]+)"/)?.[1], other, file);
       routes.add(origin + route);
+      if (host === "webette.org") {
+        assert(html.includes('<script src="/assets/js/konami.js" defer>'), file);
+        assert(html.includes('class="music-stop" hidden'), file);
+        assert(!html.includes("console-theme.js"), "Wait for the code before loading music");
+        if (en === "/features/") {
+          for (const id of ["portfolio", "blog", "game"]) {
+            const prefix = lang === "fr" ? "/fr" : "";
+            assert(html.includes(`href="https://hub.webette.org${prefix}/starters/${id}/"`), file);
+            assert(html.includes(`src="/assets/cartridge/${id}.png"`), file);
+          }
+          assert(!html.includes(".zip"), "Show the cartridge before offering a download");
+        }
+      }
       if (host === "webette.org" && en === "/") {
         assert.match(html, /class="stage" data-scene="done"/);
         assert.match(html, /class="stage-pause"[^>]+hidden/);

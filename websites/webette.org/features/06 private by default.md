@@ -1,13 +1,13 @@
-## Before you publish
+## Live preview
 
-### Keep a post in draft
+### On your computer
 
-Create an empty file called `draft.webt` in the post’s folder. You can read the draft in the preview and publish the rest of the site. Remove the file when the post is ready.
+The console runs on Mac, Windows and Linux. It works offline and needs no account. Every time you save a file, the preview in your browser updates.
 
-### Check the page on your phone
+### A draft in context
 
-By default, only your computer can open the preview. On a trusted network, run `webette serve --share --no-include-drafts` in a terminal. Other devices on that network can now open the site with drafts hidden.
+An unfinished article takes its place among the other posts in your preview. You can read the whole issue together and still hold that article back when you publish.
 
-### Continue on another computer
+### Folders and Git repositories
 
-If you use Git, push your edits with your usual Git client. On the other computer, [open the repository in webette](https://doc.webette.org/cookbook/open-from-git/). One local copy works for all the sites in that repository.
+A regular folder is all you need. If you’re working together in Git, the console can also open a repository, find several sites inside it and show you what’s changed before you update.

@@ -1,3 +1,7 @@
-# How do files become pages?
+# What webette can do
 
-You’re reading [01 intro.md](https://tangled.org/artwo.xyz/webette/blob/main/websites/webette.org/features/01%20intro.md). Open [the folder behind this page](https://tangled.org/artwo.xyz/webette/tree/main/websites/webette.org/features) and you’ll find a file for each section. The first two digits put them in reading order.
+webette turns your folders into websites. You can work on the entire site offline, see every change in your browser and publish to the host of your choice.
+
+Each **cartridge** is a complete site you can make your own. The catalogue includes a portfolio, a blog and even a playable story with eight scenes and three possible endings.
+
+[Browse all six cartridges](https://hub.webette.org/starters/)

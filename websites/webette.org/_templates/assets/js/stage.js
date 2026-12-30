@@ -84,8 +84,15 @@
     update();
   });
 
+  // WebKit can lose :focus-visible when an arrow moves to the next radio.
+  const picker = stage.querySelector(".stage-pick");
+  picker.addEventListener("keydown", event => {
+    if (event.key.startsWith("Arrow")) picker.dataset.keyboard = "";
+  });
+  picker.addEventListener("pointerdown", () => delete picker.dataset.keyboard);
+
   // Show the finished example straight away, even if the loop is paused.
-  stage.querySelector(".stage-pick").addEventListener("change", () => {
+  picker.addEventListener("change", () => {
     clearTimeout(timer);
     timer = undefined;
     index = scenes.findIndex(([name]) => name === "done");

@@ -1,9 +1,9 @@
-## Les modèles
+## La mise en page
 
-### Un pied de page commun
+### Une composition par rubrique
 
-Les liens tout en bas de cette page viennent de [footer.hbs](https://tangled.org/artwo.xyz/webette/blob/main/websites/webette.org/_templates/partial/footer.hbs). Pour ajouter le manuel au bas des six pages de la vitrine, on a modifié ce seul fichier.
+Une grille de tirages pour les photos, une colonne étroite pour les textes, un film en plein écran pour l’accueil. Chaque rubrique peut avoir sa propre mise en page en HTML et CSS.
 
-### Une grille pour les photos, une colonne pour les textes
+### Des éléments en commun
 
-Dans `_templates/layout`, créez un modèle HTML avec Handlebars pour les albums et un autre pour les articles. Indiquez dans `webette.config.ts` quelle rubrique utilise chaque modèle. [Voir comment les modèles s’assemblent](https://doc.webette.org/fr/features/templates-and-layouts/).
+Les modèles Handlebars réutilisent les mêmes éléments d’une page à l’autre. Une modification de l’en-tête peut ainsi changer le menu de tout le site.

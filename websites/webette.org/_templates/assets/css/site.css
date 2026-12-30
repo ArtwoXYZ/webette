@@ -144,6 +144,40 @@ a:hover {
   top: 1rem;
 }
 
+/* The console's three stripes become a small level meter while it plays. */
+.music-stop:not([hidden]) {
+  position: fixed;
+  z-index: 20;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 0.85em;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  background: var(--night-deep);
+  color: var(--paper);
+  box-shadow: 0 0.3rem 1rem #0005;
+  font: 700 0.875rem/1.3 var(--font-mono);
+  cursor: pointer;
+}
+
+.music-stop:hover { color: var(--sage); }
+.music-stop span { display: flex; align-items: end; gap: 2px; transform: skew(-23deg); }
+.music-stop i { width: 0.42em; height: 1em; background: var(--tomato); transform-origin: bottom; }
+.music-stop i:nth-child(2) { background: var(--gold); animation-delay: -300ms; }
+.music-stop i:last-child { background: var(--sage); animation-delay: -600ms; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .music-stop i { animation: meter 896ms ease-in-out infinite; }
+  @keyframes meter {
+    0%, 50%, 100% { transform: scaleY(1); }
+    24% { transform: scaleY(0.35); }
+    72% { transform: scaleY(0.65); }
+  }
+}
+
 /* Header */
 
 .site-header {
@@ -396,11 +430,11 @@ a:hover {
 }
 
 .stage-pick :checked { box-shadow: 0 0 0 2px var(--ink); }
-.stage-pick input:focus-visible { outline: none; }
-/* WebKit drops :focus-visible when arrow keys move between native radios. */
-.stage-pick label:focus-within {
-  outline: 3px solid currentColor;
-  outline-offset: -5px;
+.stage-pick input:focus-visible { outline: none; border-radius: 0; }
+.stage-pick input:focus-visible + span,
+.stage-pick[data-keyboard] input:focus + span {
+  text-decoration: underline 2px;
+  text-underline-offset: 0.22em;
 }
 
 @media (hover: hover) {
@@ -2502,6 +2536,56 @@ a.webt-md.button:hover::before {
   font-size: 1.1875rem;
 }
 
+/* The labels link to their pages in the catalogue. Keep enough of each
+   shell exposed to pick it up, even with no hover on a touch screen. */
+.page-head:has(.page-cartridges) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: center;
+}
+
+.page-head:has(.page-cartridges) .prose p:first-of-type { color: var(--paper); }
+.page-head:has(.page-cartridges) .prose a { color: var(--sage); font-weight: 600; }
+.page-head:has(.page-cartridges) .prose a:hover { color: var(--paper); }
+
+.page-cartridges {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  isolation: isolate;
+  padding: 10% 12%;
+  width: 100%;
+  max-width: 33rem;
+  justify-self: center;
+}
+
+.page-cartridges .cartridge {
+  --tilt: 0deg;
+  width: 160%;
+  margin-left: -30%;
+  transform: rotate(var(--tilt));
+  text-decoration: none;
+  filter: drop-shadow(0 0.6rem 0.5rem #0008);
+}
+
+.page-cartridges .cartridge:first-child { --tilt: -13deg; --sage: var(--tomato); }
+.page-cartridges .cartridge:nth-child(2) { --sage: var(--gold); z-index: 1; bottom: 13%; }
+.page-cartridges .cartridge:last-child { --tilt: 13deg; }
+.page-cartridges .cartridge:last-child strong { text-align: end; }
+.page-cartridges .cartridge:is(:hover, :focus-visible) { z-index: 2; }
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .page-cartridges .cartridge { transition: transform 180ms var(--ease); }
+  .page-cartridges .cartridge:is(:hover, :focus-visible) {
+    transform: translateY(-7%) rotate(calc(var(--tilt) / 2));
+  }
+}
+
+@media (max-width: 49rem) {
+  .page-head:has(.page-cartridges) { grid-template-columns: 1fr; gap: 1.5rem; }
+  .page-cartridges { max-width: 27rem; }
+}
+
 /* A part of the page ("For everyone", "For tinkerers"): a large centered
    title under a row of pixel crenels. */
 .page-part {
@@ -2535,6 +2619,15 @@ a.webt-md.button:hover::before {
   font-size: 1.1875rem;
   text-wrap: balance;
 }
+
+.page-part p + p {
+  margin-inline: auto;
+  text-wrap: balance;
+  color: var(--sage);
+}
+
+.page-part a { white-space: nowrap; }
+.page-part a:hover { color: var(--paper); }
 
 .page-part + .page-group {
   margin-top: clamp(2.5rem, 5vw, 3.5rem);
@@ -2780,22 +2873,21 @@ a.webt-md.button:hover::before {
   color: var(--green);
 }
 
-.c-fn {
-  color: #7fa8d8;
+img.mini {
+  width: 100%;
+  height: auto;
 }
 
-.mini--terminal {
-  background: hsl(0 0% 7%);
+.mini--mica {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  color: var(--ink);
+  text-align: center;
+  font: 700 0.875rem/1.3 var(--font-mono);
 }
 
-.mini--terminal pre {
-  margin: 0;
-  color: #d7d5cf;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  line-height: 1.6;
-  white-space: pre-wrap;
-}
+.mini--mica > div { padding: 14% 12% 9%; }
+.mini--mica img { width: 100%; aspect-ratio: 5 / 7; object-fit: cover; margin-bottom: 12%; }
 
 @media (max-width: 46rem) {
   /* One column: the title, then its drawing, then the items. */

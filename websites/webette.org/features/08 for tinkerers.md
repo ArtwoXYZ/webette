@@ -1,3 +1,5 @@
-## Designing your own site
+## Like to code?
 
-Start with a [cartridge from the catalogue](https://hub.webette.org/starters/). Inside you’ll find a complete site, including the text and images on each page and the code that arranges them.
+The templates, styles and plugins live in your site folder. You can change them all and share your own design as a cartridge.
+
+[Layouts](#page-layouts) · [Plugins](#plugins) · [API and automation](#api-and-automation)

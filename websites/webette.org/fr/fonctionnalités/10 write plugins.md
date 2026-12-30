@@ -1,13 +1,13 @@
 ## Les extensions
 
-### Un sommaire pour les textes longs
+### Une couleur par projet
 
-Dans le Playground, ajoutez un fichier vide nommé `toc.webt` au dossier d’une page qui contient des sous-titres. L’extension `_plugins/toc` en fait un sommaire. Ajoutez un sous-titre et un lien de plus apparaît.
+Dans le portfolio Mica, le fond de chaque page prend la couleur moyenne de l’image principale. Une extension la calcule au moment de créer le site. Le navigateur n’a plus qu’à l’afficher.
 
-### Un abonnement au blog
+### RSS, vidéo et dates
 
-[L’extension RSS](https://hub.webette.org/fr/plugins/rss/) crée le fichier `feed.xml`. Vos lecteurs peuvent s’y abonner pour recevoir les nouveaux billets dans leur lecteur de flux.
+Les [extensions du catalogue](https://hub.webette.org/fr/plugins/) permettent entre autres de proposer un flux RSS, de choisir les affiches des vidéos ou de dater les articles d’un blog.
 
-### Votre propre extension
+### Vos propres extensions
 
-La fonction `shout` de l’exemple transforme « Bonjour » en « BONJOUR ». Écrivez-la en JavaScript dans `_plugins/shout/shout.js` pour l’utiliser dans vos modèles. [Le manuel explique où placer le fichier et comment activer l’extension](https://doc.webette.org/fr/reference/write-a-plugin/). Les extensions s’exécutent sur votre ordinateur. Choisissez des sources de confiance.
+Un fichier JavaScript peut suffire pour prendre en charge un nouveau format, enrichir les modèles ou produire un fichier supplémentaire à chaque génération.

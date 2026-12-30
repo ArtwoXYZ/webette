@@ -9,11 +9,15 @@
       <link rel="alternate" hreflang="fr" href="{{site.url}}{{address 'fr'}}" />
       <link rel="alternate" hreflang="x-default" href="{{site.url}}{{address 'en'}}" />
       {{{renderSocialHead this}}}
+      <script src="{{asset 'js/konami.js'}}" defer></script>
     {{else}}
       <meta name="robots" content="noindex" />
     {{/if}}
     <link rel="preload" href="{{asset 'fonts/DraftingMono/woff2/DraftingMono-Bold.woff2'}}" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="{{asset 'css/fonts.css'}}" />
+    {{#if (eq entry.slug (say "features" "fonctionnalites"))}}
+      <link rel="stylesheet" href="{{asset 'cartridge/cartridge.css'}}" />
+    {{/if}}
     <link rel="stylesheet" href="{{asset 'css/site.css'}}" />
     {{{iconsHead}}}
     {{#if (eq entry.slug "index")}}
@@ -39,6 +43,14 @@
       </nav>
       {{#if (address "en")}}
         <a class="language" lang="{{say 'fr' 'en'}}" hreflang="{{say 'fr' 'en'}}" href="{{address (say 'fr' 'en')}}">{{say "Français" "English"}}</a>
+        <button type="button" class="music-stop" hidden>
+          <span aria-hidden="true"><i></i><i></i><i></i></span>
+          {{say "Stop music" "Couper la musique"}}
+        </button>
+        <span class="music-status visually-hidden" role="status"
+          data-on="{{say 'webette music playing. Press Escape to stop.' 'Musique de webette en cours. Échap pour arrêter.'}}"
+          data-off="{{say 'Music stopped.' 'Musique arrêtée.'}}"
+          data-error="{{say 'Could not play music.' 'Lecture de la musique impossible.'}}"></span>
       {{/if}}
     </header>
 

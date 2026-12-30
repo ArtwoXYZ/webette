@@ -1,3 +1,7 @@
-# Que fait webette de vos fichiers ?
+# Ce que fait webette
 
-Ce paragraphe se trouve dans le fichier [01 intro.md](https://tangled.org/artwo.xyz/webette/blob/main/websites/webette.org/fr/fonctionnalit%C3%A9s/01%20intro.md). Dans [le dossier de cette page](https://tangled.org/artwo.xyz/webette/tree/main/websites/webette.org/fr/fonctionnalit%C3%A9s), chaque section a son fichier. Les deux premiers chiffres indiquent dans quel ordre les lire.
+webette transforme un dossier en site web. Vous pouvez préparer vos pages hors ligne, voir chaque modification dans votre navigateur et publier chez l’hébergeur de votre choix.
+
+Les **cartouches** sont des sites complets à personnaliser. Le catalogue propose un portfolio, un blog et même une histoire à jouer, avec huit scènes et trois fins possibles.
+
+[Voir les six cartouches](https://hub.webette.org/fr/starters/)

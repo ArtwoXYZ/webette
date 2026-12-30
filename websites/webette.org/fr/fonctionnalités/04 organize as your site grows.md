@@ -1,17 +1,13 @@
-## L’ordre des projets
+## L’organisation du site
 
-### Une page par projet
+### Des rubriques qui suivent vos dossiers
 
-Ouvrez [le portfolio Mica](https://tangled.org/artwo.xyz/webette/tree/main/starters/mica/Projets). Dans `Projets`, vous trouverez un dossier pour chaque projet. C’est ce que webette appelle une **collection**. Chaque projet est une **entrée**.
+Dans un portfolio, chaque projet peut avoir sa page et rejoindre une ou plusieurs séries grâce aux mots-clés. Pour choisir quelle œuvre ouvre l’exposition, l’ordre des dossiers suffit.
 
-### Choisir le premier projet
+### Des collections à parcourir
 
-Pour ouvrir le portfolio sur **Lisière**, renommez `02 Lisière` en `00 Lisière`. Le projet passe avant **Ondes**. Son adresse reste la même.
+Les billets d’un blog, les recettes d’un livre ou les épisodes d’un podcast forment une collection. À chaque nouvelle entrée, webette met à jour le sommaire et les liens vers les pages voisines.
 
-### Un projet, plusieurs catégories
+### Un menu à la carte
 
-Dans `tag.webt`, écrivez un mot-clé par ligne. Dans Mica, le filtre **Animation** fait apparaître **Écho** et **Escales**. **Écho** figure aussi dans **Identité visuelle**.
-
-### Un menu plus court
-
-Vous pouvez publier trente projets et n’afficher que **Projets** et **À propos** dans le menu. Si votre modèle le prévoit, [choisissez les liens du menu](https://doc.webette.org/fr/features/navigation-and-indexes/) dans `navigation.webt`.
+Un portfolio de cent projets peut tenir en deux liens dans le menu, « Projets » et « À propos ». Les autres pages restent accessibles depuis la galerie.

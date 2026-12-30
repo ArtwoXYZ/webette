@@ -1,6 +1,6 @@
 {{!--
-  A page other than the home page. Its first Markdown block opens it (the
-  title and a sentence). A block whose name starts with "for" (like
+  A page other than the home page. Its first Markdown block opens it.
+  A block whose name starts with "for" (like
   "08 for tinkerers.md") opens a part of the page; every other block is one
   group, with its title on the left and its items on the right.
 --}}
@@ -8,8 +8,21 @@
   {{#each blocks}}
     {{#if (eq type "markdown")}}
       {{#if @first}}
-        <header class="page-head prose">
-          {{{safe content.html}}}
+        <header class="page-head">
+          <div class="prose">{{{safe content.html}}}</div>
+          {{#if (eq @root.entry.slug (say "features" "fonctionnalites"))}}
+            <div class="page-cartridges">
+              <a class="cartridge" href="{{say 'https://hub.webette.org/starters/portfolio/' 'https://hub.webette.org/fr/starters/portfolio/'}}">
+                <span class="sticker"><img src="{{asset 'cartridge/portfolio.png'}}" alt="" width="880" height="580" /><strong>Portfolio</strong></span>
+              </a>
+              <a class="cartridge" href="{{say 'https://hub.webette.org/starters/blog/' 'https://hub.webette.org/fr/starters/blog/'}}">
+                <span class="sticker"><img src="{{asset 'cartridge/blog.png'}}" alt="" width="880" height="580" /><strong>Blog</strong></span>
+              </a>
+              <a class="cartridge" href="{{say 'https://hub.webette.org/starters/game/' 'https://hub.webette.org/fr/starters/game/'}}">
+                <span class="sticker"><img src="{{asset 'cartridge/game.png'}}" alt="" width="880" height="580" /><strong>{{say "Adventure" "Jeu textuel"}}</strong></span>
+              </a>
+            </div>
+          {{/if}}
         </header>
       {{else if (match slug "^for-")}}
         <header class="page-part prose">
