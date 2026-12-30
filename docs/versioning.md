@@ -86,7 +86,9 @@ following the conventions in [CONTRIBUTING.md](../CONTRIBUTING.md).
    (`## v2026.10.0`) and add a new empty `## Unreleased` above it. Review the
    entries against the previous release: drop fixes for problems that never
    shipped, merge duplicates.
-4. Run `bun run typecheck`, `bun test` and `bun run check:tutorial`.
+4. Run `bun run typecheck`, `bun test`, `bun run check:tutorial` and
+   `bun run check:sites`. Check the release notes with
+   `bun run release:notes v2026.10.0`, substituting the chosen version.
 5. Merge these changes into `dev`, then merge `dev` into `main`.
 6. From `main`, create an annotated tag whose message is the release notes,
    and push it:
@@ -112,6 +114,14 @@ following the conventions in [CONTRIBUTING.md](../CONTRIBUTING.md).
    Before publishing, each build is installed on its system, started, and
    builds its tutorial site (`bun run check:app`): a release only appears if
    all three pass.
+
+For the first official release, check the landing pages on both hosts.
+During development, Tangled opens on `dev` and GitHub on
+`t3/webette-nightly` so people can try the same examples from the README.
+Once the release is available on both hosts, make `main` the default on
+each host. Keep targeting `dev` for contributions. Verify the French and
+English links on both landing pages and open a fresh copy from Git without
+specifying a branch.
 
 Never move a tag or reuse a version that was published.
 
