@@ -119,9 +119,10 @@ The format and the release steps are described in
   and icons on every pass. The preview keeps recent conversions in memory
   and checks the contents of the files again when you save.
 
-- A missing templates folder, a busy port or a mistake in a template
-  now comes with a suggestion and a direct way to reach the folder
-  menu, the site settings or the relevant log.
+- If another app uses the preview port, choose **Use a free port**.
+  The change lasts for one preview and leaves the site files alone.
+  Missing templates and template errors now lead to the folder menu
+  or the relevant log.
 
 - The command line follows the terminal language unless you set one.
   French help, errors and messages use the same words as the console.

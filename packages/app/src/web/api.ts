@@ -75,8 +75,8 @@ export class WebetteApi {
     return this.call("/build", "POST", { rootDir });
   }
 
-  serve(rootDir: string): Promise<ApiResult<ServeData>> {
-    return this.call("/serve", "POST", { rootDir });
+  serve(rootDir: string, port?: number): Promise<ApiResult<ServeData>> {
+    return this.call("/serve", "POST", { rootDir, options: port === undefined ? undefined : { port } });
   }
 
   stop(): Promise<ApiResult<StopData>> {
