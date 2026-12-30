@@ -107,7 +107,7 @@ The format and the release steps are described in
   and saves a backup beside the tutorial folder.
 
 - You can press the console keys right up to the edge of their frames.
-  **Test** lights up green while your preview runs. On the first preview,
+  **Test** glows warm ivory while your preview runs. On the first preview,
   the three Bebettes appear together beside a single **Ready** indicator.
 
 - Saving text in **Test** no longer makes webette resize the same photos

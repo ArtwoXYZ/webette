@@ -53,7 +53,7 @@ The small rubber keys are matte and travel less. On the Playground key,
 the lettering and triangle move with the red plastic.
 
 Light the face and the thin front edge from within. The red key warms
-on hover or keyboard focus. The green light belongs to a running preview.
+on hover or keyboard focus. An ivory light marks a running preview.
 Keep the Stop label readable without colour. With reduced motion, keep
 the change in light and shadow and leave the keys in place.
 

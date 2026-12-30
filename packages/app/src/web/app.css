@@ -316,14 +316,14 @@ body.booting .screen-btn>button::after {
 
 .screen-btn button[aria-busy] { cursor: progress; }
 
-/* The Test lamp sits behind the white plastic, underneath its reflections. */
+/* Warm ivory shines through the face and the thin front edge. */
 .btn-big.btn-glow .btn-clip {
     --lamp:
-        radial-gradient(52% 12% at 50% 93%, #d4ffbe, #7dffa1ec 55%, transparent),
-        linear-gradient(transparent 77%, #16623682 83%, #0b481e9e),
-        radial-gradient(70% 85% at 50% 42%, #fff 3%, #e5ffe2 15%, #baffb5 39%, #78f79a 64%, #42c478 83%, #338b52);
-    border-color: #194a2c;
-    box-shadow: 0 0 calc(var(--depth) * 1.4) #80ff9da1;
+        radial-gradient(52% 12% at 50% 93%, #fffce5, #ffe8b7ec 55%, transparent),
+        linear-gradient(transparent 77%, #9e795182 83%, #6548279e),
+        radial-gradient(70% 85% at 50% 42%, #fff 3%, #fffffa 15%, #fffce9 39%, #fff0cd 64%, #eec68b 83%, #c79052);
+    border-color: #654c36;
+    box-shadow: 0 0 calc(var(--depth) * 1.4) #ffe6aca1;
 }
 
 .btn-small.btn-glow .btn-clip {
