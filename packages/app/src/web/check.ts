@@ -19,13 +19,26 @@ export async function checkConsole(frameless: boolean) {
     throw new Error(`Waiting for ${name}. ${message ?? ""}`);
   }
 
-  const click = async (selector: string) => {
+  const available = async (selector: string) => {
     const control = await waitFor(selector, () => element(selector));
     if (!control.getClientRects().length || control.closest("[inert], [hidden], [aria-disabled=true]")) {
       throw new Error(`Unavailable control: ${selector}`);
     }
-    control.click();
+    return control;
   };
+  const click = async (selector: string) => (await available(selector)).click();
+
+  // The lower lip is where a pointer can miss the moving part of a key.
+  async function pressTest(running: boolean) {
+    const key = await available(running ? "#dev" : "#dev.next-action");
+    if (key.classList.contains("btn-glow") !== running) throw new Error("Incorrect Test light");
+    const rim = key.getBoundingClientRect();
+    const cap = key.querySelector(".btn-clip")!.getBoundingClientRect();
+    const hit = document.elementFromPoint(rim.left + rim.width / 2, (cap.bottom + rim.bottom) / 2);
+    if (cap.bottom >= rim.bottom || hit !== key) throw new Error("Unreachable Test key edge");
+    key.click();
+  }
+
   const action = async (key: MessageKey) => {
     const button = await waitFor(key, () =>
       [...document.querySelectorAll<HTMLButtonElement>("#screen-popup:not([hidden]) button")]
@@ -65,19 +78,42 @@ export async function checkConsole(frameless: boolean) {
     if (guided && getComputedStyle(folder).animationPlayState !== "paused") {
       throw new Error("Opening the menu did not pause the Folder cue");
     }
-    await action("folder.tutorial");
+    await action("starter.insert");
+    await action("starter.load");
+    await waitFor("loaded cartridge", () => element(".cartridge-slot.loaded:not(.reading)"));
+    await waitFor("starter folder name", () => element(".starter-details input"));
+    await action("starter.eject");
+    const { nightly, previousTutorials } = await host.getBootstrap();
+    async function openTutorial() {
+      const previous = previousTutorials[getLocale()];
+      if (previous) {
+        await action("folder.previousTutorial");
+        await waitFor("earlier exercises", () => element("#site-name:not([hidden])")?.title === previous);
+        await click("#open-folder");
+      }
+      await action("folder.tutorial");
+    }
+    await openTutorial();
     const mounted = () => element("#site-name:not([hidden])")?.textContent ===
       (getLocale() === "fr" ? "tutorial-fr" : "tutorial") && element("#dev.next-action");
     await waitFor("mounted site", mounted);
     const original = getLocale();
     await click("#settings");
+    if (nightly) {
+      await action("settings.updates");
+      if (element(".output strong")?.textContent !== `Nightly ${nightly}` ||
+          !element(".popup-actions")?.textContent?.includes(t("nightly.check"))) {
+        throw new Error("The installed Nightly does not offer a manual update check");
+      }
+      await action("common.back");
+    }
     await action("settings.language");
     await action(original === "fr" ? "settings.english" : "settings.french");
     await waitFor("language change", () => getLocale() !== original);
     await action("common.close");
     if (mounted()) throw new Error("Changing the console language replaced the open site");
     await click("#open-folder");
-    await action("folder.tutorial");
+    await openTutorial();
     await waitFor("translated site", mounted);
     await click("#settings");
     await action("settings.music");
@@ -117,7 +153,7 @@ export async function checkConsole(frameless: boolean) {
     await action("common.back");
     await action("common.close");
 
-    await click("#dev.next-action");
+    await pressTest(false);
     await click("#open-website.next-action");
     await waitFor("browser", () => element("#open-website:not([aria-busy])"));
     await click("#open-folder");
@@ -127,12 +163,22 @@ export async function checkConsole(frameless: boolean) {
     await waitFor("live activity", () => element(".journal ol li"));
     await action("common.back");
     await action("common.close");
-    await click("#dev");
+    await pressTest(true);
     await waitFor("stopped preview", () => element("#dev.next-action"));
+    if (element("#dev.btn-glow")) throw new Error("Test light stayed on after Stop");
+    async function checkOutput() {
+      const counts = await waitFor("page count", () => element(".output-counts"));
+      if (!Number.parseInt(counts.textContent ?? "")) throw new Error("Missing tutorial pages");
+      if (element(".output details[open]")) throw new Error("The full path is visible on arrival");
+      await click(".output summary");
+      if (!element(".output details[open] code")?.textContent) throw new Error("Missing folder location");
+      return counts.textContent;
+    }
     await click("#build");
-    await action("common.close");
-    await click("#host");
+    const built = await checkOutput();
+    await action("output.host");
     await action("host.copy");
+    if (await checkOutput() !== built) throw new Error("The copy and build have different page counts");
     await action("common.close");
     await host.reportCheck({ ok: true });
   } catch (error) {

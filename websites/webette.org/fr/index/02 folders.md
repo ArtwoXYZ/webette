@@ -1,17 +1,17 @@
-## Un carnet de voyage dans vos dossiers
+## Essayez avec ces dossiers
 
-Le salon de réception vient de rejoindre le hall de l’hôtel dans `Notes`. Essayez ces trois gestes ici ou [téléchargez le carnet (ZIP)](https://tangled.org/artwo.xyz/webette/raw/dev/websites/hub.webette.org/_templates/assets/downloads/starter-carnet.zip) pour les refaire sur votre ordinateur.
+Changez l’ordre des rubriques, renommez une page ou gardez-la en brouillon. Vous pouvez tout essayer ici, sans rien installer.
 
-### Dans quel ordre lire le carnet ?
+### Les projets avant la bio
 
-Avec `01 À propos` et `02 Notes`, la présentation vient en premier. Inversez les numéros pour commencer par les récits. Le menu garde les noms sans les numéros.
+Dans ce portfolio, la première rubrique du menu est **À propos**. Inversez les numéros des dossiers pour placer **Projets** en tête. Les numéros restent sur votre ordinateur.
 
-### Du salon de réception au salon de thé
+### Un nouveau titre pour un billet
 
-Renommez le dossier `02 Salon de réception` en `02 Salon de thé`. La page change de titre et d’adresse. Les liens du carnet suivent.
+Remplacez `Le fournil` par le titre de votre choix. Le nom du dossier donne au billet son titre et son adresse. Les liens du blog se mettent à jour.
 
-### Le vol de nuit attendra
+### Une page encore en chantier
 
-Le fichier vide `draft.webt` fait de la dernière carte un brouillon. Vous pouvez la relire dans l’aperçu. Retirez ce fichier pour inclure la carte dans le site.
+Dans ce carnet de voyage, **Vol de nuit** est un brouillon. Tant que le dossier contient un fichier vide nommé `draft.webt`, la page reste visible dans l’aperçu. Retirez-le pour inclure la page dans le site publié.
 
 [Voir les autres fonctionnalités](url: /fr/fonctionnalites/, class: more)

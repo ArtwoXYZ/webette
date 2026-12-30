@@ -1,0 +1,11 @@
+<ul class="lesson-list">
+  {{#each collection.entries}}
+    {{#unless isUnlisted}}
+      <li>
+        <a href="{{route}}"{{#if (eq route @root.entry.route)}} aria-current="page"{{/if}}>
+          {{rawName}}{{#if isDraft}} <span class="test-only">· Test uniquement</span>{{/if}}
+        </a>
+      </li>
+    {{/unless}}
+  {{/each}}
+</ul>

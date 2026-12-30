@@ -21,6 +21,7 @@ test("Host prepares a separate, visitor-only copy and never exports into the sit
   using out = folder();
   const copy = await saveCopy(site.root, out.path, testLogger);
   if (!copy.ok) throw new Error("Missing public copy");
+  expect(copy.report).toEqual({ pages: 3, draftsSkipped: 0 });
   expect(existsSync(join(copy.path, "index.html"))).toBe(true);
   expect(existsSync(join(copy.path, "_model"))).toBe(false);
   expect(existsSync(site.output)).toBe(false);

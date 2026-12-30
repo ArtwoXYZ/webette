@@ -45,6 +45,18 @@ authors.
 - Keep the original Bebette drawings. Shrink or hide decoration before
   shrinking the words. A long path must still identify the right folder.
 
+## Keys
+
+The frame stays fixed. Make the whole frame clickable and let the key
+travel into it. The white plastic catches the light along its edges.
+The small rubber keys are matte and travel less. On the Playground key,
+the lettering and triangle move with the red plastic.
+
+Light the face and the thin front edge from within. The red key warms
+on hover or keyboard focus. An ivory light marks a running preview.
+Keep the Stop label readable without colour. With reduced motion, keep
+the change in light and shadow and leave the keys in place.
+
 ## Soft focus
 
 Keep the menu and its type at full resolution. The casing underneath is
@@ -68,6 +80,8 @@ first example usable without sound and understandable without JavaScript.
 The two reference styles are the [pause menus](../packages/app/src/web/menus.css)
 and [webette.org](../websites/webette.org/_templates/assets/css/site.css).
 The [hub](../websites/hub.webette.org/_templates/assets/css/hub.css)
-uses sage covers for cartridges. In the [manual](../websites/documentation/_templates/assets/css/style.css)
+shares the [cartridge shell](../packages/app/src/web/assets/cartridge)
+and its sage label with the console. Run `bun run package:hub` after
+editing the originals. In the [manual](../websites/documentation/_templates/assets/css/style.css)
 sage marks the current topic and the code you can try. Each site can be
 built from its own folder, so keep its CSS there.

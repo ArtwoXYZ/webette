@@ -156,6 +156,53 @@ Each release carries one installer per system:
   visible to the owner. Delete it once tried
   (`gh release delete test-<run> --repo ArtwoXYZ/webette`).
 
+### Webette Nightly
+
+The [Nightly prerelease](https://github.com/ArtwoXYZ/webette/releases/tag/nightly)
+is for hands-on tests. Its builds are started by hand. The console shows
+the Paris date followed by the edition for that day. `Nightly 2026.12.29.2`
+is the second edition published on 29 December 2026. Compact windows
+shorten Nightly to N. The workflow reads the last public Nightly manifest
+once before starting the three builds. Checks and retries use the same
+next number until publication. Each package keeps the engine version
+and adds a suffix such as `-nightly.20261229.2`.
+
+On a branch of the mirror, run the three installer checks without publishing.
+
+```sh
+gh workflow run release.yml --repo ArtwoXYZ/webette --ref <branch> -f nightly=true -f checks_only=true
+```
+
+For a local test, set `WEBETTE_NIGHTLY` to the same date and edition for
+`package:app` and `check:app`. The latter runs the installer, so use a
+disposable account. It checks the build number and opens the update panel
+offline. The browser preview has no update menu.
+
+After publishing, check the public feed on the same three systems.
+
+```sh
+gh workflow run release.yml --repo ArtwoXYZ/webette --ref <branch> -f check_update=true
+```
+
+This installs a test-only Nightly dated 1 January 2000 on each runner.
+It checks for the public edition, downloads it and restarts. The new app
+must acknowledge the expected version and hash. The workflow discards
+the test installers and skips publication.
+
+Nightly has its own identifier, `org.webette.desktop.nightly`, and uses
+Electrobun’s default channel under that identifier. The names beginning
+with `stable-` are internal to its [update protocol](https://docs.electrobun.dev/electrobun/guides/updates/).
+Keep these filenames intact. The three `webette-nightly-*` installers
+are the files for people to download.
+
+Only publish after all three installer checks pass for the same commit.
+Use the fixed `nightly` prerelease on the mirror. Keep its tag in place,
+record the source commit and run in the notes and retain the previous
+artifacts for recovery. Only promote the next edition for the current
+day. Upload the update archives and checksums before
+the matching `*-update.json` files. Never mark this prerelease as latest.
+A fix for a bad build gets a new edition.
+
 ## 7. Project websites
 
 The site folders in `websites/` can be built and checked on any branch.

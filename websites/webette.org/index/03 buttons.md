@@ -1,8 +1,8 @@
 ## Meet the console
 
-To open the journal, choose **Folder**, then **Insert a cartridge** and select the ZIP. You can also choose **Tutorial** to start with the example site that comes with the app.
+Use the console to preview your site and publish it. Keep writing and editing pictures in your usual apps. Press the three keys below to see what each one does.
 
-### [Test](/assets/images/app-test.jpg "The Test key now reads Stop. Choose Website to open the journal in your browser.")
+### [Test](/assets/images/app-test.jpg "The Test key now reads Stop. Choose Website to open the preview in your browser.")
 
 Press **Test**, then **Website** to see a preview in your browser. The page refreshes whenever you save a file.
 

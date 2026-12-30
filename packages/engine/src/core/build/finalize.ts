@@ -15,7 +15,7 @@ import { buildIcons } from './utils/icons'
 import { renderSite } from './utils/render'
 import { renderTagPages } from './utils/tag-pages'
 import { collectSiteTags, tagSlugs } from '../tag-filter'
-import { createRenderPage } from './utils/render-synthetic-page'
+import { createRenderPage, type RenderPage } from './utils/render-synthetic-page'
 import { collectProtectedDirs } from './utils/prune'
 import { protectAssetDirs } from './utils/protect-assets'
 import { writeNginxSampleFile, writeRootHtaccessFile } from './utils/server-files'
@@ -111,7 +111,7 @@ export async function renderAndFinalize(
   const formatHtml = (rawHtml: string, targetPath: string): Promise<string> =>
     formatHtmlFs(injectLiveReload(rawHtml), targetPath, { prettyPrint, logger: scoped, cache: config.preview?.cache.html })
 
-  const renderSyntheticPage = createRenderPage({
+  const writePage = createRenderPage({
     outputDir,
     templateRenderer,
     renderBaseContext,
@@ -119,6 +119,12 @@ export async function renderAndFinalize(
     formatHtml,
     addExpectedOutput: pluginExpected.addExpectedOutput,
   })
+  let generatedPages = 0
+  const renderSyntheticPage: RenderPage = async page => {
+    const wrote = await writePage(page)
+    if (wrote) generatedPages++
+    return wrote
+  }
 
   const { renderedPages } = await renderSite({
     rootDir,
@@ -187,5 +193,5 @@ export async function renderAndFinalize(
     writeIfChanged,
   })
 
-  return { pages: renderedPages, sitemap }
+  return { pages: renderedPages + generatedPages, sitemap }
 }

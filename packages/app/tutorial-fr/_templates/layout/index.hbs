@@ -1,35 +1,36 @@
 <main id="main">
   <article>
     <section class="prose">
-      <h1>{{#if collection}}{{displayName collection}}{{else}}{{site.title}}{{/if}}</h1>
+      <h1>{{#if (eq collection.slug "playground")}}Les exercices du Playground{{else if collection}}{{displayName collection}}{{else}}{{site.title}}{{/if}}</h1>
       {{#if collection.description}}<p>{{collection.description}}</p>{{/if}}
       {{#each blocks}}
         {{#if (eq type "markdown")}}{{{content.html}}}{{else}}{{> block}}{{/if}}
       {{/each}}
     </section>
     <section class="navigation">
-      {{#menu}}
-        {{#if collection}}
-          <h2 class="navigation-title">Dans ce dossier</h2>
-          {{#if currentCollectionItem.children}}
-            {{> navigation-items items=currentCollectionItem.children}}
+      {{#if (eq collection.slug "playground")}}
+        <h2 class="navigation-title">Choisissez un exercice</h2>
+        {{> lesson-list}}
+      {{else}}
+        {{#menu}}
+          {{#if collection}}
+            <h2 class="navigation-title">Dans ce dossier</h2>
+            {{#if currentCollectionItem.children}}
+              {{> navigation-items items=currentCollectionItem.children}}
+            {{else}}
+              <p>Cette collection n’a encore aucune page à afficher dans la liste.</p>
+            {{/if}}
           {{else}}
-            <p>Cette collection n’a encore aucune page à afficher dans la liste.</p>
+            <h2 class="navigation-title">Dans ce site</h2>
+            {{> navigation-items items=items}}
           {{/if}}
-        {{else}}
-          <h2 class="navigation-title">Dans ce site</h2>
-          {{> navigation-items items=items}}
-        {{/if}}
-      {{/menu}}
+        {{/menu}}
+      {{/if}}
     </section>
   </article>
-  {{#if collection}}
-    {{#if tagPagesEnabled}}
-      {{#with (getCollectionTags collection)}}
-        <aside class="entry-tags" aria-label="Thèmes de ce dossier">
-          {{#each this}}<a class="tag" href="{{tagRoute this @root.collection}}">{{this}}</a>{{/each}}
-        </aside>
-      {{/with}}
+  {{#if tagPagesEnabled}}
+    {{#if (getCollectionTags collection)}}
+      <aside class="topics"><a href="{{collection.route}}tag/">Parcourir ce dossier par thème</a></aside>
     {{/if}}
   {{/if}}
 </main>

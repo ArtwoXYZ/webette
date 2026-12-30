@@ -233,6 +233,23 @@ describe("local API caller check", () => {
 const command = (name: string, rootDir: string, options?: unknown) =>
   fetch(`${base}/${name}`, { method: "POST", body: JSON.stringify({ rootDir, options }) });
 
+test("the console gets counts for this render, including only the indexes it built", async () => {
+  using fixture = testSite({
+    "index/Welcome.md": "Home",
+    "Posts/index/Intro.md": "Letters",
+    "Posts/One/start.md": "Hello",
+    "Posts/Two/start.md": "Soon",
+    "Posts/Two/draft.webt": "",
+  });
+  const first = await (await command("build", fixture.root)).json();
+  expect(first).toMatchObject({ data: { ok: true, report: { pages: 3, draftsSkipped: 1 } } });
+  const second = await (await command("build", fixture.root, { generateIndex: false })).json();
+  const result = { ok: true, report: { pages: 1, draftsSkipped: 1 } };
+  expect(second).toMatchObject({ data: result });
+  const status = await (await fetch(`${base}/status`)).json();
+  expect(status).toMatchObject({ data: { lastBuild: result } });
+});
+
 test("a conflicting route names the address and the source on the console", async () => {
   using fixture = testSite({ "A/First/Text.md": "First", "B/Last/Text.md": "Last" });
   fixture.configure({ collections: { A: { route: "lake" }, B: { route: "lake" } } });

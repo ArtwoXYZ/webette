@@ -37,9 +37,9 @@
             {{#each items}}
               {{#if (eq kind "collection")}}
                 <details name="sections">
-                  <summary class="top-menu-tab{{#if isActive}} is-current{{/if}}">{{displayName collection}}</summary>
+                  <summary class="top-menu-tab{{#if isActive}} is-current{{/if}}">{{#if (eq collection.slug "playground")}}Exercices{{else}}{{displayName collection}}{{/if}}</summary>
                   <div class="top-menu-panel navigation">
-                    <a class="top-menu-overview" href="{{route}}"{{#if (eq route @root.entry.route)}} aria-current="page"{{/if}}>Voir {{displayName collection}}</a>
+                    <a class="top-menu-overview" href="{{route}}"{{#if (eq route @root.entry.route)}} aria-current="page"{{/if}}>{{#if (eq collection.slug "playground")}}Tous les exercices{{else}}Voir {{displayName collection}}{{/if}}</a>
                     {{> navigation-items items=children}}
                   </div>
                 </details>

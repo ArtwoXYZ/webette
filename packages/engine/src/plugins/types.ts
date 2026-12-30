@@ -8,6 +8,7 @@ import type { Site, Collection, Entry, Block } from "../core/model";
 import Handlebars from "handlebars";
 import type { WebetteEnv } from "../config/env";
 import type { TagFilterOptions } from "../core/tag-filter";
+import type { SharpModule } from "../core/block-types/image/sharp-loader";
 
 /**
  * Function signature exposed to plugins via `onGeneratePages`.
@@ -33,6 +34,8 @@ export type PluginContext = {
   exportDir: string;
   preview: boolean;
   modelOnly: boolean;
+  /** Reuse the image library shipped with the console, if available. */
+  loadSharp: () => Promise<SharpModule | null>;
   /** Add a new file to this build, with a path relative to the output folder. */
   writeOutput: (relativePath: string, content: string | Uint8Array) => Promise<void>;
   pluginId: string;

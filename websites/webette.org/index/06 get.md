@@ -1,7 +1,7 @@
-## While we work on the beta
+## Try webette
 
-The desktop app is in alpha for Linux, macOS and Windows. Downloads will be available with the beta. In the meantime, [look inside a starter](https://tangled.org/artwo.xyz/webette/tree/dev/starters) to see how a blog, a portfolio or a little game fits in a folder.
+Webette Nightly is the test version for Mac, Windows and Linux. Choose **Folder**, then **Tutorial** to start with a copy of the example site you can edit freely.
 
-[Follow webette on Bluesky](url: https://bsky.app/profile/artwo.xyz, class: button)
+[Choose a download](url: https://github.com/ArtwoXYZ/webette/releases/tag/nightly, class: button)
 
-[Read the code on Tangled](https://tangled.org/artwo.xyz/webette/tree/dev)
+[Code on Tangled](https://tangled.org/artwo.xyz/webette/tree/dev) · [News on Bluesky](https://bsky.app/profile/artwo.xyz)

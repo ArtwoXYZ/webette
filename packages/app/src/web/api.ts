@@ -4,7 +4,7 @@
  * 127.0.0.1:<api port>).
  */
 
-import type { ApiErrorCode, SettingsSnapshot, SettingsEdit, SiteProblem } from "webette";
+import type { ApiErrorCode, BuildSummary, SettingsSnapshot, SettingsEdit, SiteProblem } from "webette";
 
 export type ApiResult<T> =
   | { ok: true; data: T }
@@ -15,15 +15,6 @@ export interface StatusData {
   activeSite: string | null;
   serve: { port: number } | null;
   lastBuild: BuildSummary | null;
-}
-
-export interface BuildSummary {
-  at: string;
-  ok: boolean;
-  durationMs: number;
-  errors: string[];
-  problem?: SiteProblem;
-  outputDir: string;
 }
 
 export interface ServeData {

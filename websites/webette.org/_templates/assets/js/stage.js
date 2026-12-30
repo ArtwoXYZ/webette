@@ -4,7 +4,7 @@
   if (!stage || !window.IntersectionObserver || !stage.getAnimations) return;
 
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  const desk = stage.querySelector(".stage-desk");
+  const desk = stage.querySelector(".stage-surface");
   const button = stage.querySelector(".stage-pause");
   const label = button.querySelector(".visually-hidden");
   const scenes = [
@@ -54,6 +54,13 @@
     }
   }
 
+  // Neither switching examples nor switching motion off should play the
+  // transition from a half-completed drag.
+  function showResult() {
+    stage.dataset.scene = "done";
+    for (const animation of desk.getAnimations({ subtree: true })) animation.cancel();
+  }
+
   function showPreference() {
     button.hidden = motion.matches;
     paused = false;
@@ -61,7 +68,7 @@
     label.textContent = button.dataset.pause;
     if (motion.matches) {
       update();
-      stage.dataset.scene = "done";
+      showResult();
     } else {
       index = 0;
       remaining = scenes[0][1];
@@ -74,6 +81,16 @@
     paused = !paused;
     button.dataset.paused = String(paused);
     label.textContent = paused ? button.dataset.play : button.dataset.pause;
+    update();
+  });
+
+  // Show the finished example straight away, even if the loop is paused.
+  stage.querySelector(".stage-pick").addEventListener("change", () => {
+    clearTimeout(timer);
+    timer = undefined;
+    index = scenes.findIndex(([name]) => name === "done");
+    remaining = scenes[index][1];
+    showResult();
     update();
   });
 

@@ -1,1 +1,1 @@
-Donnez deux titres différents à la même page. Regardez son adresse après chaque changement.
+Créez une page en ajoutant un dossier. Renommez-le et observez ce qui change dans le menu et dans la barre d’adresse.

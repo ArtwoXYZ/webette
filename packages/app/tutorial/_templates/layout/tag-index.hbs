@@ -2,9 +2,9 @@
   <article>
     <section class="prose">
       <h1>{{#if collection}}Topics in {{displayName collection}}{{else}}All topics{{/if}}</h1>
-      <div class="entry-tags">
-        {{#each tags}}<a class="tag" href="{{tagRoute this ../collection}}">{{this}}</a>{{/each}}
-      </div>
+      <ul class="entry-tags">
+        {{#each tags}}<li><a href="{{tagRoute this ../collection}}">{{this}}</a></li>{{/each}}
+      </ul>
     </section>
   </article>
 </main>

@@ -12,7 +12,7 @@
   }
 
   order.querySelector("button").addEventListener("click", event => {
-    for (const selector of [".mini-row span", ".mini-nav span:not(.site-avatar)"]) {
+    for (const selector of [".mini-row span", ".mini-nav span"]) {
       const [first, second] = order.querySelectorAll(selector);
       const previous = first.textContent;
       first.textContent = second.textContent;

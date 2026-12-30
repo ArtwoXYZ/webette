@@ -24,11 +24,13 @@ test("a clean export omits the model, drafts, leftover files and private assets"
     "_templates/assets/deep/trace.log": "PRIVATE",
   });
   site.configure({ templates: { root: "_templates", assets: { dir: "assets", publicBase: "/assets" } } });
-  await site.build({ liveReload: true, includeDrafts: true });
+  const previewReport = await site.build({ liveReload: true, includeDrafts: true });
+  expect(previewReport).toEqual({ pages: 4, draftsSkipped: 0 });
   const preview = site.read("posts/one/index.html");
   site.write("_public/unrelated.txt", "PRIVATE");
   site.write("Posts/One/start.md", "Edited before export");
-  await buildPublic(site.root, out.path, testLogger);
+  const report = await buildPublic(site.root, out.path, testLogger);
+  expect(report).toEqual({ pages: 3, draftsSkipped: 1 });
   const files = readdirSync(out.path, { recursive: true }).map(name => String(name).replaceAll("\\", "/"));
   expect(files).toContain("index.html");
   expect(files).toContain("assets/picture.txt");
@@ -88,13 +90,16 @@ test("export keeps generated files but never calls the publication hook", async 
       pluginId: "sample",
       async onGeneratePages(site, ctx) {
         await ctx.writeOutput("feed.xml", "<rss/>");
+        await ctx.renderPage({ route: "/archive/", layoutName: "index" });
       },
       onBuilt() { throw new Error("Do not publish while preparing files"); }
     }`,
   });
   using out = destination();
   site.configure({ plugins: { dir: "_plugins" } });
-  await buildPublic(site.root, out.path, testLogger);
+  const report = await buildPublic(site.root, out.path, testLogger);
+  expect(report.pages).toBe(4);
+  expect(existsSync(join(out.path, "archive/index.html"))).toBe(true);
   expect(readFileSync(join(out.path, "feed.xml"), "utf8")).toBe("<rss/>");
   expect(existsSync(site.output)).toBe(false);
 });

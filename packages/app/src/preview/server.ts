@@ -19,7 +19,7 @@
  * them.
  */
 
-import { hasTutorial, openTutorial } from "../shared/tutorial";
+import { hasTutorial, openTutorial, previousTutorials } from "../shared/tutorial";
 import { audioSettings } from "../shared/audio-settings";
 import { saveCopy } from "../shared/site-copy";
 import { rememberFolder } from "../shared/recent-folders";
@@ -78,6 +78,7 @@ const hostRequests: Record<string, (params: unknown) => unknown> = {
     events: bridge.events,
     hosting: shared ? "off" : "copy",
     hasTutorial: hasTutorial(tutorialRoot),
+    previousTutorials: shared ? {} : previousTutorials(tutorialRoot),
     recentFolders,
     audio,
     locale,

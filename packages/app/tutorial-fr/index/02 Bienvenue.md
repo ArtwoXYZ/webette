@@ -2,6 +2,6 @@
 
 Ce sont vos dossiers qui organisent votre site web.
 
-Vous pouvez modifier tout ce site. Laissez **Test** en marche et cliquez sur **Dossier** dans la console. Gardez le dossier ouvert à côté de cette fenêtre.
+Les fichiers de ce site sont sur votre ordinateur. Essayez de changer un mot et regardez la page se mettre à jour.
 
-[Écrire mon prénom](collection: Playground, entry: Introduction, class: button)
+[Commencer](collection: Playground, entry: Changer un mot, class: button)

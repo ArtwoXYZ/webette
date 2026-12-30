@@ -10,6 +10,7 @@
     "dev:app": "bun run --cwd packages/app dev",
     "preview:app": "bun run --cwd packages/app preview",
     "package:hub": "bun run scripts/package-hub.ts",
+    "package:portfolio": "bun run scripts/package-portfolio.ts",
     "package:sites": "bun run scripts/check-sites.ts --package",
     "check:sites": "bun run scripts/check-sites.ts",
     "package:app": "bun run scripts/package-app.ts",

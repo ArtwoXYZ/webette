@@ -8,30 +8,30 @@
     <p class="mini-bar"><span class="win-dots"><i></i><i></i><i></i></span>{{say "my-site" "mon-site"}}</p>
     <div class="mini-body">
       <p class="mini-row"><svg><use href="#icon-folder" /></svg>01 <span>{{say "About" "À propos"}}</span></p>
-      <p class="mini-row"><svg><use href="#icon-folder" /></svg>02 <span>Notes</span></p>
+      <p class="mini-row"><svg><use href="#icon-folder" /></svg>02 <span>{{say "Work" "Projets"}}</span></p>
     </div>
   </div>
   {{> how-arrow}}
   <div class="mini mini--site" aria-live="polite" aria-atomic="true">
     <p class="mini-bar"><span class="win-address"><svg><use href="#icon-lock" /></svg>{{say "my-site" "mon-site"}}.example</span></p>
     <div class="mini-body">
-      <p class="mini-nav"><span class="site-avatar"></span><strong>{{say "My site" "Mon site"}}</strong><span>{{say "About" "À propos"}}</span><span>Notes</span></p>
+      <p class="mini-nav"><strong>Mica</strong><span>{{say "About" "À propos"}}</span><span>{{say "Work" "Projets"}}</span></p>
     </div>
   </div>
   <figcaption hidden>
-    <button type="button" data-alt="{{say 'Put About first' 'Commencer par À propos'}}">{{say "Put Notes first" "Commencer par Notes"}}</button>
+    <button type="button" data-alt="{{say 'Put About first' 'Commencer par À propos'}}">{{say "Put Work first" "Commencer par Projets"}}</button>
   </figcaption>
 </figure>
 
 <figure class="how how--rename">
   <div class="mini">
-    <p class="mini-bar"><span class="win-dots"><i></i><i></i><i></i></span>Notes</p>
+    <p class="mini-bar"><span class="win-dots"><i></i><i></i><i></i></span>{{say "Posts" "Billets"}}</p>
     <div class="mini-body">
       <div class="mini-row mini-row--big">
         <svg aria-hidden="true"><use href="#icon-folder" /></svg>
-        <span class="mini-edit">02 {{say "Tea room" "Salon de thé"}}</span>
+        <span class="mini-edit">02 {{say "The bakery" "Le fournil"}}</span>
         <label class="mini-field" hidden>02
-          <input id="place" type="text" aria-label="{{say 'Place name' 'Nom du lieu'}}" value="{{say 'Tea room' 'Salon de thé'}}"
+          <input id="place" type="text" value="{{say 'The bakery' 'Le fournil'}}"
             maxlength="36" autocomplete="off" spellcheck="false" />
         </label>
       </div>
@@ -39,13 +39,13 @@
   </div>
   {{> how-arrow}}
   <div class="mini mini--site" aria-live="polite" aria-atomic="true">
-    <p class="mini-bar"><span class="win-address"><svg><use href="#icon-lock" /></svg><span><span class="example-host">{{say "my-site" "mon-site"}}.example</span>/notes/<span class="place-slug">{{say "tea-room" "salon-de-the"}}</span>/</span></span></p>
+    <p class="mini-bar"><span class="win-address"><svg><use href="#icon-lock" /></svg><span><span class="example-host">{{say "my-site" "mon-site"}}.example</span>/{{say "posts" "billets"}}/<span class="place-slug">{{say "the-bakery" "le-fournil"}}</span>/</span></span></p>
     <div class="mini-body">
-      <p class="mini-title">{{say "Tea room" "Salon de thé"}}</p>
+      <p class="mini-title">{{say "The bakery" "Le fournil"}}</p>
     </div>
   </div>
   <figcaption hidden>
-    <label for="place">{{say "Try another name" "Essayez un autre nom"}}</label>
+    <label for="place">{{say "Try another title" "Essayez un autre titre"}}</label>
   </figcaption>
 </figure>
 

@@ -1,1 +1,1 @@
-Cette page est à vous. Ouvrez `04 Ma page/01 Bonjour.md` avec un éditeur de texte. Écrivez une phrase, enregistrez et regardez le résultat ici. Une petite extension compte les mots à chaque modification. Le résultat apparaît sous le titre.
+Sur mon bureau, il y a une lampe, un carnet et une petite console rouge.

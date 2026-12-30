@@ -1,0 +1,30 @@
+<main id="main" class="project" tabindex="-1" data-route="{{route}}"{{#if imageColor}} style="--image: {{imageColor}}"{{/if}}>
+  <h1 class="sr">{{displayName}}</h1>
+  <div class="stage">
+    <a class="arrow prev" aria-label="Projet précédent" aria-keyshortcuts="ArrowLeft" {{#if previous.route}}href="{{previous.route}}"{{else}}hidden{{/if}}>{{> arrow}}</a>
+    <div class="gallery">
+      {{#each blocks}}{{> media}}{{/each}}
+    </div>
+    <a class="arrow next" aria-label="Projet suivant" aria-keyshortcuts="ArrowRight" {{#if following.route}}href="{{following.route}}"{{else}}hidden{{/if}}>{{> arrow}}</a>
+  </div>
+  <footer class="tools js">
+    <div class="tags" role="group" aria-label="Filtrer par tag">
+      {{#each tags}}<button type="button" data-tag="{{this}}">#{{this}}</button>{{/each}}
+      <button class="more" type="button" data-open="info" aria-controls="info" aria-haspopup="dialog" aria-label="Voir tous les tags dans la fiche du projet" hidden></button>
+    </div>
+    <button class="info" aria-label="Infos sur le projet" type="button" data-open="info" aria-controls="info" aria-haspopup="dialog">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 5.5V7"/>
+      </svg><span>Infos</span>
+    </button>
+  </footer>
+  <dialog id="info" class="sheet" aria-labelledby="info-title">
+    <button class="close" type="button" data-close aria-label="Fermer les informations" autofocus></button>
+    {{#if dateLabel}}<time datetime="{{createdAt}}">{{dateLabel}}</time>{{/if}}
+    <h2 id="info-title">{{displayName}}</h2>
+    {{#if description}}<p>{{description}}</p>{{/if}}
+    {{> text}}
+    <div class="tags">{{#each tags}}<button type="button" data-tag="{{this}}">#{{this}}</button>{{/each}}</div>
+  </dialog>
+  <noscript><h2>{{displayName}}</h2><p>{{description}}</p>{{> text}}</noscript>
+</main>

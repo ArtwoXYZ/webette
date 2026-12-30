@@ -1,0 +1,22 @@
+{{#unless skipRender}}
+  {{#if (eq type "image")}}
+    <a class="work" href="{{imageSrc this variant="default"}}" aria-haspopup="dialog">
+      {{#if content.meta.still}}
+        <img src="{{content.meta.still}}" data-motion="{{imageSrc this variant="default"}}" width="{{content.meta.width}}" height="{{content.meta.height}}" alt="{{name}}">
+      {{else}}
+        {{image this alt=name sizes="(max-width: 640px) 90vw, 46vw" loading="eager"}}
+      {{/if}}
+    </a>
+  {{else if (eq type "video")}}
+    <a class="work film" href="{{route}}" aria-label="Lire la vidéo · {{name}}" aria-haspopup="dialog">
+      {{#if content.meta.poster}}
+        <img src="{{content.meta.poster}}" alt="{{name}}" width="{{content.meta.width}}" height="{{content.meta.height}}">
+      {{else}}
+        <video src="{{route}}#t=0.1" preload="metadata" playsinline muted></video>
+      {{/if}}
+      <span class="play" aria-hidden="true"></span>
+    </a>
+  {{else if subBlocks}}
+    {{#each subBlocks}}{{> media}}{{/each}}
+  {{/if}}
+{{/unless}}

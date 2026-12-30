@@ -58,22 +58,21 @@ With reduced transparency the backdrop is solid.
 
 ## Starter cartridges
 
-**Folder → Insert a cartridge…** opens the system file picker. An empty
-slot takes up no space when opening a site folder. The label appears
-in the menu above Create a site and Eject. The current placeholder
-uses a plain border and a short vertical slide. All text is live and
-translatable. The picture comes from the chosen ZIP.
+**Folder → Insert a cartridge…** opens the system file picker. The chosen
+ZIP supplies the home page picture, name, description, author and licence.
+Keep the lettering live. The label fills its frame from the top centre.
+See [the starter format](starters.md) for the preferred size.
 
-| Requested artwork from Artwo | Canvas | States |
-| --- | --- | --- |
-| `slot.svg` | 320 × 12 | Empty, occupied. Align its lower edge to the label. |
-| `cartridge.svg` | 320 × 120 | Loose, seated. Leave the centre clear for text and a picture. |
-| `cartridge-label.svg` | 292 × 92 | Frame only. Reserve 96 × 64 on the left for a screenshot, 184 × 64 for text, 292 × 20 below for credits. |
-| `insert.svg` | 320 × 132 | Three positions, 20, 10 and 0 pixels above the slot, over 180 ms. |
-| `eject.svg` | 320 × 132 | Lift by 8 then 20 pixels, over 140 ms. Finish at the folder menu. |
+The [shell](../packages/app/src/web/assets/cartridge/shell.svg) measures
+320 × 304 inside a [socket](../packages/app/src/web/assets/cartridge/socket.svg)
+of 360 × 396. Press the shell, use **Insert**, or push it down. Releasing
+before halfway lets it slide back. Both catches ride against the case until
+the last 12 units of travel. They snap into the notches as the shoulders
+reach the socket. Keep the dark guides visible behind them.
 
-Use transparent backgrounds and the dark ink of the label. A template can resize with
-the screen. Keep the name, description, author and licence out of the
-drawing. The inserted and empty states must work as stills. With reduced
-motion the label changes immediately. These files are an art brief,
-not dependencies for the current build.
+The console plays the plastic click at the stop. A quarter of a second
+later the green light, confirmation and folder name appear together.
+**Eject** releases the catches, lifts the shell and returns to the folder
+menu. Reduced motion keeps the two states still. **Mute** leaves the
+visual cues intact. Run `bun run package:hub` to copy the artwork and
+styles into the standalone catalogue.

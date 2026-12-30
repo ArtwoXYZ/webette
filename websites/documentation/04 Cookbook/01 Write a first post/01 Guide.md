@@ -1,6 +1,6 @@
 # Write a first post
 
-Start with the [Blog cartridge](/concept/learn-more/). In the console, choose **Folder → Insert a cartridge** and open the starter ZIP. Give the new site a name. Start **Test**, open the website and press **Folder** to see its files.
+Start with the [Blog cartridge](/concept/learn-more/). In the console, choose **Folder → Insert a cartridge** and open the starter ZIP. Press **Insert**, name the folder and choose where to put it. Start **Test**, open the website and press **Folder** to see its files.
 
 ## Write the letter
 

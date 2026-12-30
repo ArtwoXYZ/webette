@@ -1,10 +1,12 @@
 /** Pause menus sit above the console. Keep the hardware inactive until the last page closes. */
+import type { BuildReport } from "webette";
 import { t } from "./i18n";
 import { playClick, playError } from "./sounds";
 
 export interface PopupAction {
   label: string;
   onClick?: () => void | Promise<void>;
+  quiet?: boolean;
 }
 
 export interface MenuItem extends PopupAction {
@@ -47,7 +49,7 @@ function command(action: PopupAction) {
   button.type = "button";
   button.textContent = action.label;
   button.addEventListener("click", () => {
-    playClick();
+    if (!action.quiet) playClick();
     void follow(action.onClick);
   });
   return button;
@@ -65,7 +67,8 @@ export function showPopup(message: string, actions?: PopupAction[], body?: HTMLE
   popup.inert = false;
   title.textContent = message;
   position.textContent = "";
-  content.replaceChildren(...(body ? [body] : []));
+  // A cartridge stays in its socket while the controls beside it change.
+  if (body !== content.firstElementChild) content.replaceChildren(...(body ? [body] : []));
   content.hidden = !body;
   if (body?.matches(".text-panel, .output")) popup.setAttribute("aria-describedby", content.id);
   else popup.removeAttribute("aria-describedby");
@@ -93,7 +96,7 @@ export function showPopup(message: string, actions?: PopupAction[], body?: HTMLE
     content.removeAttribute("role");
     content.removeAttribute("aria-label");
   }
-  popup.querySelector<HTMLElement>("input, select, [tabindex='0'], button")?.focus({ preventScroll: true });
+  popup.querySelector<HTMLElement>("input, select, [tabindex='0'], button:enabled")?.focus({ preventScroll: true });
   popup.querySelector<HTMLElement>(".popup-frame")!.scrollTop = 0;
 }
 
@@ -173,7 +176,7 @@ export function showMenu(message: string, items: MenuItem[], options: {
   buttons[items.findIndex(item => options.focus ? item.label === options.focus : item.current)]?.focus();
 }
 
-export function resultPanel(pose: "work" | "read", label: string, text: string) {
+export function resultPanel(pose: "work" | "read" | "magic", label: string, text: string) {
   const panel = document.createElement("div");
   panel.className = "output";
   const picture = document.createElement("div");
@@ -189,12 +192,46 @@ export function resultPanel(pose: "work" | "read", label: string, text: string) 
   return panel;
 }
 
-export function showOutput(title: string, path: string, open: (path: string) => void) {
-  const folder = path.split(/[\\/]/).at(-1) ?? path;
-  showPopup(title, [
-    { label: t("folder.open"), onClick: () => { hidePopup(); open(path); } },
+export function folderName(folder: string): string {
+  const trimmed = folder.replace(/[\\/]+$/, "");
+  return trimmed.split(/[\\/]/).pop() || folder;
+}
+
+export function showOutput(result: {
+  title: string;
+  name: string;
+  path: string;
+  report: BuildReport;
+  hint: string;
+  open: (path: string) => void;
+  host?: () => void;
+}) {
+  const { pages, draftsSkipped } = result.report;
+  const panel = resultPanel("work", result.name, result.hint);
+  const counts = document.createElement("div");
+  counts.className = "output-counts";
+  counts.textContent = t(pages === 1 ? "output.page" : "output.pages", { count: pages });
+  if (draftsSkipped) {
+    const drafts = document.createElement("span");
+    drafts.textContent = t(draftsSkipped === 1 ? "output.draft" : "output.drafts", { count: draftsSkipped });
+    counts.append(" ", drafts);
+  }
+  const location = document.createElement("details");
+  const summary = document.createElement("summary");
+  summary.textContent = t("output.location");
+  const path = document.createElement("code");
+  path.textContent = result.path;
+  location.append(summary, path);
+  location.addEventListener("toggle", () => {
+    if (location.open) location.scrollIntoView({ block: "nearest" });
+  });
+  panel.querySelector("strong")!.after(counts);
+  panel.querySelector("p")!.after(location);
+  showPopup(result.title, [
+    { label: t("folder.open"), onClick: () => { hidePopup(); result.open(result.path); } },
+    ...result.host ? [{ label: t("output.host"), onClick: result.host }] : [],
     { label: t("common.close") },
-  ], resultPanel("work", folder, path));
+  ], panel);
 }
 
 export function hidePopup() {

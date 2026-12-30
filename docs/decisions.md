@@ -130,19 +130,30 @@ choice would otherwise be re-debated; remove one when it stops being true.
   See the [migration guide](https://docs.electrobun.dev/electrobun/guides/migrating-to-v2/).
 - **Each language has its own editable tutorial folder.** The active console
   language chooses the example when the person opens Tutorial. Keep `tutorial`
-  for English so upgrades leave existing work in place. Assemble `tutorial-fr`
+  for English and assemble `tutorial-fr`
   from the bundled French lessons, the original artwork, licences and common
-  templates. Both copies live in user data. Never copy from another editable
-  example or overwrite changes on install, language switch or restart.
+  templates. Both copies live under `Playground` in user data. The first
+  exercises changed filenames, so folders from the earlier tutorial stay
+  at the top level and have their own Previous tutorial menu item. Never
+  copy from another editable example or overwrite changes on install,
+  language switch or restart. A new Nightly uses the same editable copies.
+- **Opening Tutorial can refresh the original 2026.12.30.1 stylesheet once.**
+  Existing Playgrounds would otherwise keep the old start key. Check the
+  entire file against the original, allowing for Windows line endings.
+  Leave a backup beside the site, e.g. `Playground/tutorial-fr.2026.12.30.1.css`.
+  Skip missing, linked or edited files. Keep the backup after restoring a
+  copy by hand so the console leaves it alone on the next open.
 - **Each build is started before it is published**: the app has a self-check
   mode (`WEBETTE_APP_SELF_CHECK`) that loads the window, builds the tutorial,
   writes the result to a file and quits. Reason: a package can build fine and
   still fail to start (a missing native binary, a path that only exists in
   the repository).
-- **In-app update is not wired yet.** Electrobun has an updater, but it reads
-  its files from one fixed web address under its own file names, and nothing
-  in the app asks for updates yet. Until then people download each version
-  from the release page, and `package:app` keeps only the installer.
+- **Nightly updates on request.** Nightly has a distinct application name
+  and identifier so shortcuts, settings and editable tutorials stay apart.
+  Both editions use Electrobun’s default channel inside their own install.
+  The Nightly updater reads a fixed GitHub prerelease URL. It never consults
+  the latest stable release. The person chooses when to check, download and
+  restart. Regular releases still contain just the installers.
 
 - **Host works without a webette account.** Prepare a fresh copy for any
   static host. The optional desktop transfer uses the installed OpenSSH

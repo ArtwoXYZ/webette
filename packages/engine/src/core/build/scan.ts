@@ -99,5 +99,5 @@ export async function scanAndValidate(
     blocks: blocksCount,
   })
 
-  return { scannedSite: siteWithIndexFolders }
+  return { scannedSite: siteWithIndexFolders, draftsSkipped: includeDrafts ? 0 : draftCount }
 }

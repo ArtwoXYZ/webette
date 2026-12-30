@@ -1,6 +1,6 @@
 # Choisir un modèle
 
-Chaque lien télécharge un ZIP. Dans webette, choisissez **Dossier → Insérer une cartouche**, ouvrez le ZIP et cliquez sur **Créer un site**. Vous pouvez aussi le décompresser dans un dossier vide. Le fichier README de chaque modèle propose un premier essai.
+Chaque lien télécharge un ZIP. Dans webette, choisissez **Dossier → Insérer une cartouche**, ouvrez le ZIP et glissez la cartouche dans la fente. Vous pouvez aussi le décompresser dans un dossier vide. Le fichier README de chaque modèle propose un premier essai.
 
 ## Six sites à modifier
 

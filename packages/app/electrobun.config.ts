@@ -2,6 +2,11 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import type { ElectrobunConfig } from "electrobun";
 import packageJson from "./package.json";
+import { NIGHTLY, desktopVersion } from "./src/shared/nightly";
+
+const nightly = process.env.WEBETTE_NIGHTLY;
+const checkUpdate = process.env.WEBETTE_CHECK_UPDATE === "1";
+if (checkUpdate && nightly !== "2000.01.01.1") throw new Error("Update checks need a disposable build.");
 
 // sharp's JavaScript is bundled into the main process, but its native
 // binaries cannot be: at runtime sharp requires `@img/sharp-<platform>`
@@ -45,18 +50,19 @@ function sharpNativePackages(): Record<string, string> {
 
 export default {
   app: {
-    name: "Webette",
-    identifier: "org.webette.desktop",
-    // The app and the engine are released together, under one version.
-    version: packageJson.version,
+    name: nightly ? NIGHTLY.name : "Webette",
+    identifier: nightly ? NIGHTLY.identifier : "org.webette.desktop",
+    version: desktopVersion(packageJson.version, nightly),
   },
+  // Only Nightly can contact the preview release, always at the same address.
+  ...(nightly ? { release: { baseUrl: NIGHTLY.baseUrl, generatePatch: false } } : {}),
   build: {
     mainProcess: "bun",
     mac: { icons: "icons/icon.iconset" },
     win: { icon: "icons/icon.iconset/icon_256x256.png" },
     linux: { icon: "icons/icon.png" },
     bun: {
-      entrypoint: "./src/bun/index.ts",
+      entrypoint: checkUpdate ? "./scripts/check-update.ts" : "./src/bun/index.ts",
     },
     views: {
       main: {

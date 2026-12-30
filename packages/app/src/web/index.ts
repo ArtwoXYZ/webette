@@ -1,4 +1,5 @@
 import { openHosting } from "./publish";
+import { showNightly } from "./nightly";
 import { insertStarter } from "./cartridge";
 import { checkConsole } from "./check";
 import { normalizeLocale } from "../shared/locale";
@@ -7,8 +8,8 @@ import { EFFECT_CYCLE_MS } from "./music";
 import { openSiteSettings } from "./site-settings";
 import { host } from "./host";
 import { explain, journal, type Reaction } from "./journal";
-import { resultPanel, showMenu, showOutput, showPopup, hidePopup, isPopupOpen, type PopupAction } from "./popup";
-import { WebetteApi, type BuildSummary } from "./api";
+import { folderName, resultPanel, showMenu, showOutput, showPopup, hidePopup, isPopupOpen, type PopupAction } from "./popup";
+import { WebetteApi } from "./api";
 import type { ApiErrorCode, SiteProblem } from "webette";
 import { buildTime, getLocale, setLocale, t, type Locale } from "./i18n";
 import {
@@ -104,9 +105,11 @@ type UiState =
 
 interface AppState {
   ui: UiState;
+  nightly?: string;
   hosting: "desktop" | "copy" | "off";
   siteDir: string | null;
   hasTutorial: boolean;
+  previousTutorials: Partial<Record<Locale, string>>;
   recentFolders: string[];
   servePort: number | null;
   idleBebette: keyof typeof els.bebettes;
@@ -117,6 +120,7 @@ const state: AppState = {
   hosting: "off",
   siteDir: null,
   hasTutorial: false,
+  previousTutorials: {},
   recentFolders: [],
   servePort: null,
   idleBebette: "magic",
@@ -216,15 +220,16 @@ function render(): void {
   els.website.title = ui === "serving" ? t("hint.openWebsite") : "";
   els.folder.title = ui === "serving" ? t("hint.openFolder") : "";
 
-  // Test button label + glow.
+  // The cue invites a press. The light stays on while Test is running.
   els.testLabel.textContent = ` ${t(ui === "serving" ? "label.stop" : "label.test")} `;
-  els.test.classList.toggle("btn-glow", ui === "mounted");
+  els.test.classList.toggle("btn-glow", ui === "serving");
   const next = ui === "idle" ? els.folder : ui === "mounted" ? els.test : ui === "serving" ? els.website : null;
   for (const button of [els.folder, els.test, els.website]) {
     button.classList.toggle("next-action", button === next);
   }
   els.siteName.hidden = ui !== "mounted" || !state.siteDir;
-  els.siteName.textContent = state.siteDir ? folderName(state.siteDir) : "";
+  const previous = Object.values(state.previousTutorials).some(dir => dir === state.siteDir);
+  els.siteName.textContent = previous ? t("folder.previousTutorial") : state.siteDir ? folderName(state.siteDir) : "";
   els.siteName.title = state.siteDir ?? "";
   els.ready.hidden = !els.siteName.hidden;
   els.ready.setAttribute("aria-hidden", String(ui !== "serving"));
@@ -302,11 +307,6 @@ async function mountSite(dir: string, remember = false): Promise<void> {
   render();
 }
 
-function folderName(folder: string): string {
-  const trimmed = folder.replace(/[\\/]+$/, "");
-  return trimmed.split(/[\\/]/).pop() || folder;
-}
-
 function applyTranslations(): void {
   document.documentElement.lang = getLocale();
   els.statusTest.textContent = t("label.test");
@@ -362,9 +362,14 @@ function openFolderPopup(focus?: string): void {
       else rejectAction(t("folder.tutorialFailed"));
     },
   });
+  const previous = state.previousTutorials[getLocale()];
+  if (previous) items.push({
+    label: t("folder.previousTutorial"),
+    onClick: () => mountSite(previous),
+  });
   items.push({
     label: t("starter.insert"),
-    onClick: () => insertStarter(dir => mountSite(dir, true), openFolderPopup),
+    onClick: () => insertStarter(dir => mountSite(dir, true), () => openFolderPopup(t("starter.insert"))),
   });
   showMenu(t(state.siteDir ? "folder.replacePrompt" : "folder.mountPrompt"), items, { pose: "magic", focus });
 }
@@ -383,14 +388,15 @@ async function openFolder(path: string | null): Promise<void> {
 }
 
 async function runBuild(): Promise<void> {
-  if (!state.siteDir) return;
+  const root = state.siteDir;
+  if (!root) return;
   playClick();
   clearReaction();
   state.ui = "building";
   render();
   startProgress();
 
-  const result = await api.build(state.siteDir);
+  const result = await api.build(root);
   await completeProgress();
   state.ui = "mounted";
   render();
@@ -401,11 +407,17 @@ async function runBuild(): Promise<void> {
     if (!isPopupOpen()) showPopup(t("build.requestFailed", { reason: apiError(result.code) }));
     return;
   }
-  const summary: BuildSummary = result.data;
+  const summary = result.data;
   if (summary.ok) {
     playSuccess();
     if (isPopupOpen()) return;
-    showOutput(t("build.completed", { duration: buildTime(summary.durationMs) }), summary.outputDir, openFolder);
+    showOutput({
+      title: t("build.completed", { duration: buildTime(summary.durationMs) }),
+      name: folderName(root), path: summary.outputDir, report: summary.report, open: openFolder,
+      hint: t(summary.report.pages ? "build.local" : "build.empty"),
+      host: state.hosting === "off" || !summary.report.pages ? undefined
+        : () => openHosting(root, state.hosting === "desktop", hostWork, openFolder),
+    });
   } else {
     playError();
     react("failure");
@@ -478,6 +490,21 @@ async function stopServe(): Promise<void> {
 
 // ── Button wiring ───────────────────────────────────────────────
 
+// Firefox activates a button on Space without holding its :active style.
+// Let the browser click once. Holding Enter must not toggle Test or Mute again.
+for (const button of document.querySelectorAll<HTMLButtonElement>(".btn-container button")) {
+  const release = () => button.classList.remove("key-held");
+  button.addEventListener("keydown", event => {
+    if (event.key !== " " && event.key !== "Enter") return;
+    if (event.repeat) return event.preventDefault();
+    button.classList.add("key-held");
+  });
+  button.addEventListener("keyup", event => {
+    if (event.key === " " || event.key === "Enter") release();
+  });
+  button.addEventListener("blur", release);
+}
+
 // Keep a transfer or a native folder picker from racing another menu.
 for (const button of [els.test, els.build, els.host, els.folder, els.website, els.settings, els.power]) {
   button.addEventListener("click", event => {
@@ -545,6 +572,7 @@ els.settings.addEventListener("click", () => {
 
 function openSettings(focus?: string, status?: string) {
   const root = state.siteDir;
+  const nightly = state.nightly;
   const audio = getAudio();
   showMenu(t("label.settings"), [
     ...(root ? [{ label: t("settings.site"), onClick: () => openSiteSettings(api, root, () => openSettings(t("settings.site"))) }] : []),
@@ -555,6 +583,10 @@ function openSettings(focus?: string, status?: string) {
       onClick: openMusic,
     },
     { label: t("settings.logs"), onClick: () => showJournal(() => openSettings(t("settings.logs"))) },
+    ...(nightly ? [{
+      label: t("settings.updates"), detail: `Nightly ${nightly}`,
+      onClick: () => showNightly(nightly, state.ui === "serving", () => openSettings(t("settings.updates"))),
+    }] : []),
     {
       label: t("settings.about"),
       onClick: showAbout,
@@ -569,7 +601,7 @@ function showAbout() {
   logo.src = "assets/img/bebette.svg";
   logo.alt = "";
   panel.append(logo, textPanel(t("tagline")));
-  showPopup("webette " + els.version.textContent,
+  showPopup(state.nightly ? `webette Nightly ${state.nightly}` : "webette " + els.version.textContent,
     [{ label: t("common.back"), onClick: () => openSettings(t("settings.about")) }], panel);
 }
 
@@ -691,13 +723,19 @@ async function prepareApp(): Promise<void> {
   if (bootstrap.selfCheck) void appReady.then(() => checkConsole(isFrameless));
   activity.connect(bootstrap.events);
   state.hosting = bootstrap.hosting;
+  state.nightly = bootstrap.nightly;
   state.hasTutorial = bootstrap.hasTutorial;
+  state.previousTutorials = bootstrap.previousTutorials;
   state.recentFolders = bootstrap.recentFolders;
   setLocale(bootstrap.locale ?? normalizeLocale(navigator.language));
   configureAudio(audioSettings(bootstrap.audio));
   applyTranslations();
   if (status.ok) {
-    els.version.textContent = `v${status.data.version}`;
+    els.version.textContent = state.nightly ?? `v${status.data.version}`;
+    if (state.nightly) {
+      els.version.classList.add("nightly");
+      els.version.title = `Nightly ${state.nightly}`;
+    }
     if (status.data.serve && status.data.activeSite) {
       state.siteDir = status.data.activeSite;
       state.servePort = status.data.serve.port;

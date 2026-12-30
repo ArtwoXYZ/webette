@@ -11,7 +11,7 @@ A good way to learn webette is to keep the browser and the folder open side by s
 
 ## Choose a starter
 
-Each link downloads a ZIP to use with **Folder → Insert a cartridge**. You can also extract it yourself. Read the README inside for a first edit.
+Each link downloads a ZIP. In webette, choose **Folder → Insert a cartridge**, select the ZIP and slide the cartridge into the slot. You can also extract it yourself. Read the README inside for a first edit.
 
 - [Blog](https://tangled.org/artwo.xyz/webette/raw/dev/websites/hub.webette.org/_templates/assets/downloads/starter-blog.zip) for letters, photographs and notes.
 - [Portfolio](https://tangled.org/artwo.xyz/webette/raw/dev/websites/hub.webette.org/_templates/assets/downloads/starter-portfolio.zip) for a collection of projects.

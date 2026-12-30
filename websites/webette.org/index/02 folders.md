@@ -1,17 +1,17 @@
-## A travel journal, folder by folder
+## Try it with these folders
 
-We’ve just added the reception room to `Notes`. Try these three changes here, or [download the journal in French (ZIP)](https://tangled.org/artwo.xyz/webette/raw/dev/websites/hub.webette.org/_templates/assets/downloads/starter-carnet.zip) and try them in your own folders.
+Reorder the menu, rename a page or keep a draft to yourself. Try all three right here in your browser.
 
-### Where should the journal start?
+### Work before the bio
 
-Call the folders `01 About` and `02 Notes` to put the introduction first. The menu follows that order and leaves the numbers out.
+This portfolio starts with **About** in the menu. Swap the folder numbers to put **Work** first. The numbers stay on your computer.
 
-### A tea room, as it turns out
+### A new title for a post
 
-Rename `02 Reception room` to `02 Tea room`. The page gets a new title and address. The menu link changes along with it.
+Replace `The bakery` with a title of your own. The folder name gives the post its title and web address. The links on the blog follow along.
 
-### The flight home can wait
+### A page in progress
 
-Still working on the last page? Put an empty file called `draft.webt` in its folder. You can see the page in the preview. Remove the file when you’re ready to share it.
+In this travel journal, **Night flight** is still a draft. An empty file called `draft.webt` lets you read the page in the preview. Remove the file to include the page on the finished site.
 
 [What else can webette do?](url: /features/, class: more)

@@ -8,6 +8,20 @@ The format and the release steps are described in
 
 ### Added
 
+- Install **Webette Nightly** alongside webette to try upcoming changes.
+  In **Settings → Updates**, check for a new build, download it and
+  restart when you’re ready. Nightly keeps its own settings and editable
+  Playground folders.
+
+- Try [Mica](starters/mica/README.md), a portfolio example included with
+  the [Nightly downloads](https://github.com/ArtwoXYZ/webette/releases/tag/nightly).
+  Extract the project and choose **Folder → Choose a folder…** to open
+  **Mica**. Give each project a folder. The first picture sets its
+  background when you build the site. Browse the projects with the arrow
+  keys or open a picture to step through that project's images and films.
+  Drop a symbol or a complete logo in `_logo`, or leave it empty to sign
+  with your name. The editable folder includes a guide in English and French.
+
 - Read the manual in English or French. Search its contents by topic,
   switch languages on the current page and follow the Playground links
   to examples in your language. The French edition starts with the travel
@@ -16,10 +30,8 @@ The format and the release steps are described in
 - Open **Folder → Tutorial** in English or French. The Playground follows
   the console language and keeps your edits in a separate folder for each.
 
-- Open the travel journal from webette.org as a starter. It includes
-  two postcards, a draft and instructions in French. Try changing
-  the menu order or renaming a page in the illustrations on the site,
-  then make the same changes in the real folder.
+- Insert the [travel journal](https://github.com/ArtwoXYZ/webette/releases/download/nightly/starter-carnet.zip)
+  as a cartridge. It includes two postcards, a draft and instructions in French.
 
 - Choose the four-part console theme, Artwo’s lo-fi recording or no music
   in **Settings → Music**. Set the music volume separately from button
@@ -29,10 +41,16 @@ The format and the release steps are described in
   the desktop app you can also check changes, publish over SFTP and
   restore the previous version on a server set up for webette.
 
-- Explore webette in English or French on the home page. Pause the
-  folder demonstration at any point, or follow it as a still picture
-  with reduced motion. Press a console key on the page to see the app
-  in action. Switching languages keeps you on the same page.
+- After **Build**, see how many pages webette made and how many drafts
+  it left out. Open the folder, reveal its location or go straight to
+  the hosting choices. The report counts home pages, collection indexes,
+  tags and pages rendered by plugins.
+
+- Switch between a portfolio, a blog and a travel journal on the home
+  page. Try moving a menu item, renaming a post or publishing a draft
+  right on the page. Pause the demonstration at any point, or follow it
+  as a still picture with reduced motion. Press a console key to see the
+  app in action. Switching languages keeps you on the same page.
 
 - Browse the hub in English or French. Open a cartridge to read the first
   steps, or download the ZIP directly from the catalogue. Both languages
@@ -42,8 +60,10 @@ The format and the release steps are described in
   journal, show a portfolio, pin images, write a handbook or play a text adventure.
   Each site includes a first edit to try.
 
-- Choose **Folder → Insert a cartridge** to preview a starter, then
-  create your site in a new folder. Eject leaves the current site alone.
+- Choose **Folder → Insert a cartridge** to preview a starter. Slide it
+  into the console or press **Insert**. The catches click and the light
+  turns green when you can name the new folder. **Eject** leaves your
+  current site alone.
 
 - Two optional publishing plugins prepare Standard.site documents and
   Wayback Machine capture requests. Check the local plans before choosing
@@ -75,6 +95,20 @@ The format and the release steps are described in
   site from the first launch, in a copy of its own that you can change freely.
 
 ### Improved
+
+- Start the Playground with one word. The first lesson shows which file
+  to open and where your edit will appear. Follow **Next lesson** to keep
+  going or browse by topic from the lesson list. If you have an older
+  copy, **Folder → Previous tutorial** reopens it with your edits intact.
+
+- The Playground’s red key lights up on hover and keyboard focus. Open
+  **Folder → Tutorial** to get the new key in a Nightly 2026.12.30.1
+  Playground. webette updates only the original, unedited stylesheet
+  and saves a backup beside the tutorial folder.
+
+- You can press the console keys right up to the edge of their frames.
+  **Test** glows warm ivory while your preview runs. On the first preview,
+  the three Bebettes appear together beside a single **Ready** indicator.
 
 - Saving text in **Test** no longer makes webette resize the same photos
   and icons on every pass. The preview keeps recent conversions in memory
@@ -130,6 +164,9 @@ The format and the release steps are described in
   no longer be set outside the site folder.
 
 ### Fixed
+
+- Keep the accents in folder names when extracting a download with
+  Linux's `unzip` command.
 
 - **Host** no longer lists an unchanged sitemap on every upload when you
   have not used **Build**. The public copy keeps dates from saved versions

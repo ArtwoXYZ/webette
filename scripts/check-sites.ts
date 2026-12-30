@@ -114,7 +114,7 @@ export async function checkPages(output: string, host = "local.test") {
   return { pages: pages.size, links: links.length, external, routes };
 }
 
-/** Replay the three examples on webette.org using the downloaded starter. */
+/** Check folder order, page addresses and drafts on a real starter. */
 async function checkJournal(root: string, out: string) {
   const home = () => Bun.file(join(out, "index.html")).text();
   const before = await home();
@@ -209,6 +209,14 @@ async function checkLanguages(output: string, host: string, paths: string[]) {
         assert.match(html, /class="stage" data-scene="done"/);
         assert.match(html, /class="stage-pause"[^>]+hidden/);
         assert.match(html, /<script src="\/assets\/js\/stage.js" defer>/);
+        for (const kind of ["portfolio", "blog", "journal"]) {
+          assert(html.includes(`name="example" value="${kind}" aria-describedby="${kind}-story"`), file);
+          assert(html.includes(`id="${kind}-story"`), file);
+          assert(html.includes(`class="stage-desk stage-desk--${kind}"`), file);
+        }
+        const [demo, get] = html.split('id="get"');
+        assert(demo && !/href="[^"]+\.zip"/i.test(demo), "Keep the examples on the page");
+        assert(get?.includes('href="https://github.com/ArtwoXYZ/webette/releases/tag/nightly"'), file);
         assert(html.includes(lang === "fr" ? "app-console-fr.png" : "app-console.png"), file);
         assert(html.includes('<script src="/assets/js/folders.js" defer>'), file);
         assert(html.includes('<script src="/assets/js/console.js" defer>'), file);
@@ -247,12 +255,20 @@ async function checkHub(output: string) {
     files.push(...names);
     for (const locale of ["/", "/fr/"]) {
       const section = locale + kind + "s/";
-      assert.deepEqual(links(await page(section)), names, section);
+      const shelf = await page(section);
+      assert.deepEqual(links(shelf), names, section);
+      if (kind === "starter") {
+        assert.equal(shelf.match(/class="cartridge"/g)?.length, starters.length, section);
+        assert(shelf.includes('href="/assets/cartridge/cartridge.css"'), section);
+      }
       for (const id of ids) {
         const path = section + id + "/";
         const html = await page(path);
         assert.deepEqual(links(html), [`${kind}-${id}.zip`], path);
         if (kind === "starter") {
+          assert(shelf.includes(`src="/assets/previews/${id}.png"`), section);
+          assert(html.includes('class="cartridge-slot loaded"'), path);
+          assert(html.includes('class="socket-front"'), path);
           assert(html.includes(`href="/assets/previews/${id}.png"`), path);
           assert.match(html, /<img [^>]+alt="[^"\s][^"]+"/, path);
         } else {

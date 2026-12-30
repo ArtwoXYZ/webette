@@ -1,8 +1,12 @@
+## Write a page of your own
+
+You can keep experimenting here. Open [My page](collection: root, entry: My page) and replace the text with your own.
+
 ## Make your own site
 
 [Pick a starter](https://tangled.org/artwo.xyz/webette/blob/dev/websites/documentation/01%20Concept/04%20Learn%20more/01%20Guide.md) for a blog, a portfolio, a photo feed, a guide, a game or the French travel journal. Download its ZIP.
 
-In the console, press **Stop** and choose **Folder → Insert a cartridge**. Open the ZIP, pick a place for the new folder and give it a name. You can reopen this tutorial from the Folder menu.
+In the console, press **Stop** and choose **Folder → Insert a cartridge**. Open the ZIP and press **Insert**. Name the new folder and choose where to put it. You can reopen this tutorial from the Folder menu.
 
 ## Keep a guide nearby
 

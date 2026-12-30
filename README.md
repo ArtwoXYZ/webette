@@ -9,15 +9,20 @@ Change the number to move the page. Add `draft.webt` to keep it for later.
 ![Two folders in Notes become two illustrated pages on a website, with Bebette between the windows.](.tangled/assets/desk.png)
 
 webette is for people who want a little place of their own on the web.
+Give each project in your portfolio a folder, or make one per blog post.
 The editor is your file explorer. Your writing, pictures and templates
 live together on your computer. Copy the folder and you have the whole project.
 
 ## Take it for a spin
 
-The desktop app is in alpha. Public downloads for Linux, macOS and Windows
-will come with the beta. For now you can try the current version from
-[`dev` on Tangled](https://tangled.org/artwo.xyz/webette/tree/dev)
-with [Bun](https://bun.sh/).
+The desktop app is in alpha. [Download Webette Nightly](https://github.com/ArtwoXYZ/webette/releases/tag/nightly)
+for Mac (Apple Silicon), Windows (x64) or Linux (x64). Open **Folder → Tutorial**
+to try it out. **Folder → Previous tutorial** reopens any earlier exercises
+you worked on. Use a copy when trying your own site. In **Settings → Updates**,
+you can check for a new edition, download it and restart when you’re ready.
+
+To try the tutorial from [`dev` on Tangled](https://tangled.org/artwo.xyz/webette/tree/dev)
+with [Bun](https://bun.sh/), run these commands.
 
 ```sh
 git clone --branch dev https://tangled.org/artwo.xyz/webette
@@ -26,10 +31,11 @@ bun install --frozen-lockfile
 bun run serve:tutorial
 ```
 
-Open the address printed in the terminal and choose **My page**.
-Edit [01 Hello.md](packages/app/tutorial/04%20My%20page/01%20Hello.md)
-and save it. Watch the page and its word count change. Press `Ctrl+C`
-in the terminal when you are done.
+Open the address printed in the terminal and choose **Let’s go!**.
+Replace “Bebette” with your name in
+[01 Hello.md](packages/app/tutorial/01%20Playground/01%20Change%20a%20word/01%20Hello.md).
+Save the file to see your name on the page. Press `Ctrl+C` in the terminal
+when you are done.
 
 For the desktop console, run `bun run dev:app` in a desktop session.
 Choose **Folder**, open the tutorial or a site folder, press **Test**,
@@ -52,6 +58,7 @@ sounds, including button clicks.
 
 Pick a starter. Each is a small working site with a first edit to try.
 In the console choose **Folder → Insert a cartridge…** and select its ZIP.
+Press the cartridge, name your new folder and choose where to save it.
 You can also unzip it yourself and open the resulting folder.
 
 | Start with | First thing to try |
@@ -61,7 +68,13 @@ You can also unzip it yourself and open the resulting folder.
 | [Image feed](starters/feed) | Pin a photo to the wall. |
 | [Guide](starters/guide) | Add a chapter. |
 | [Game](starters/game) | Follow the paths to three endings. |
-| [Carnet de voyage](starters/carnet) | Try the French travel journal from webette.org. |
+| [Carnet de voyage](starters/carnet) | Finish a draft postcard in the French travel journal. |
+
+For the portfolio in the webette.org demo, [download Mica](https://github.com/ArtwoXYZ/webette/releases/download/nightly/mica-projet.zip).
+It includes four local plugins that run on your computer. Extract this ZIP
+and open **Mica** with **Folder → Choose a folder…**. Follow the
+[first exercise](starters/mica/_guide/en/01%20The%20first%20poster.md)
+to change the cover and background together.
 
 [Download the starters and plugins](websites/documentation/01%20Concept/04%20Learn%20more/01%20Guide.md)
 or [look through their source](plugins). Open site folders and install

@@ -1,6 +1,6 @@
 # Écrire un premier billet
 
-Téléchargez la [cartouche Blog](/fr/concept/learn-more/). Dans la console, choisissez **Dossier → Insérer une cartouche** et ouvrez le ZIP. Cliquez sur **Créer un site**, donnez-lui un nom et choisissez où le ranger. Cliquez sur **Test**, puis sur **Site web** pour voir le résultat et sur **Dossier** pour retrouver les fichiers.
+Téléchargez la [cartouche Blog](/fr/concept/learn-more/). Dans la console, choisissez **Dossier → Insérer une cartouche** et ouvrez le ZIP. Appuyez sur **Insérer**, nommez le dossier et choisissez où le ranger. Cliquez sur **Test**, puis sur **Site web** pour voir le résultat et sur **Dossier** pour retrouver les fichiers.
 
 ## Écrivez la lettre
 

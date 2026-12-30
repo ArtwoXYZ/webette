@@ -220,14 +220,12 @@ strong {
 
 /* Inline code */
 .prose :not(pre)>code {
-    padding: 0.06rem 0.28rem;
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
-    border: 1px solid var(--border);
-    background: var(--surface-1);
+    display: inline-block;
+    max-width: 100%;
+    font-weight: 600;
     font-family: var(--font-mono);
     font-size: 0.9rem;
-    color: var(--text-code);
+    color: inherit;
     line-height: 1.6;
 }
 
@@ -424,7 +422,6 @@ section.video video { max-width: 100%; height: auto; }
 .prose pre code { font-family: inherit; }
 .prose .webette-toc a { font-weight: 500; }
 .prose a:hover, .webette-toc a:hover, .site-footer a:hover { text-decoration-thickness: 2px; }
-.prose .button:focus-visible { outline-color: #fff; outline-offset: .65rem; }
 .text pre { color: var(--text); max-width: 90ch; }
 
 /* Vertical webette mark */
@@ -508,7 +505,6 @@ section.video video { max-width: 100%; height: auto; }
 
     .home .prose:has(.button) > * { grid-column: 1; margin: 0; }
     .home .prose > p:has(.button) { grid-column: 2; grid-row: 1 / 4; }
-    .home .prose .button { margin: .5rem; }
 }
 
 /* The menu stays in the header. Each section opens its own folder tree. */
@@ -569,7 +565,8 @@ summary.top-menu-tab::after { content: "+"; color: inherit; margin-left: .35rem;
     text-decoration: none;
 }
 
-.top-menu-overview:hover, .lesson-folder:hover { text-decoration: underline; }
+.top-menu-overview:hover, .lesson-folder { text-decoration: underline; }
+.lesson-folder:hover { text-decoration-thickness: 2px; }
 
 .top-menu-panel .navigation-list .navigation-list {
     border-left: 1px dotted currentColor;
@@ -637,40 +634,64 @@ summary.top-menu-tab::after { content: "+"; color: inherit; margin-left: .35rem;
     }
 }
 
-.draft-badge, .word-count, .draft-pill {
-    width: fit-content;
-    border: 1px solid currentColor;
-    padding: .18rem .45rem;
-    font: 700 .8rem/1.45 var(--font-mono);
-    color: inherit;
-}
-
-.draft-pill { font-size: .7rem; }
-
-/* --------------------------------------------------------------------------
-   Tags
-   -------------------------------------------------------------------------- */
-
-.entry-tags {
+section .lesson-list li + li { border-top: 1px solid var(--rule); }
+section .lesson-list a {
     display: flex;
-    flex-wrap: wrap;
-    gap: .5rem;
-    margin-top: 1rem;
+    gap: .6rem;
+    align-items: center;
+    color: var(--text);
+    padding: .68rem 0;
+    font-weight: 600;
+    text-decoration: none;
+}
+section .lesson-list a::after {
+    content: "";
+    margin-left: auto;
+    border: .3rem solid transparent;
+    border-left: .5rem solid var(--text);
+}
+section .lesson-list a:hover { text-decoration: underline; text-underline-offset: .2em; }
+
+.draft-badge, .word-count {
+    color: var(--gold);
+    font: 600 .9rem/1.45 var(--font-mono);
 }
 
-.tag {
-    display: inline-block;
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: lowercase;
-    padding: 0.35rem 0.55rem;
-    min-height: 1.9rem;
-    border: 1px solid var(--light-border);
-    color: var(--sage);
-    background: transparent;
+.test-only {
+    color: inherit;
+    font: italic 1rem var(--font-sans);
 }
+
+/* Show topics in the index, away from the instructions. */
+.topics { margin-top: 1.4rem; }
+.topics a, .entry-tags a { display: inline-block; padding-block: .35rem; }
+.prose .entry-tags { list-style: none; padding: 0; }
+
+/* The reader can change this sentence in the file named above it. */
+.sample {
+    margin-top: 1.4rem;
+    padding-left: 1.1rem;
+    border-left: .22rem solid var(--gold);
+    color: var(--paper);
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    line-height: 1.35;
+}
+
+.sample figcaption {
+    color: var(--sage);
+    font-size: 1.05rem;
+}
+
+.sample figcaption strong { display: inline-block; font: 600 .94rem var(--font-mono); }
+.sample p { margin: .25rem 0 0; color: inherit; }
+
+.prose ol li::marker {
+    font: 700 1rem var(--font-mono);
+}
+
+.prose ol li { padding-left: .5rem; margin-block: .7rem; }
+.prose ol li:last-child { margin-bottom: 0; }
+.prose ol li:first-child { margin-top: 0; }
 
 /* --------------------------------------------------------------------------
    Sections
@@ -761,9 +782,6 @@ section.video video {
     font-weight: 600;
 }
 
-aside.entry-tags { margin-top: 1.4rem; }
-.prose a.tag, .tag { color: var(--sage); text-decoration: none; }
-.prose a.tag:hover, a.tag:hover { border-color: var(--accent); color: var(--accent); }
 .navigation-link[aria-current] { font-weight: 700; text-decoration: underline; }
 .navigation-list .navigation-list { overflow-wrap: anywhere; }
 .navigation-title { font-weight: 700; }
@@ -774,133 +792,154 @@ aside.entry-tags { margin-top: 1.4rem; }
 .prev-next {
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
+    align-items: center;
     gap: var(--gutter);
-    margin-top: 2rem;
+    margin-top: 1.5rem;
 }
 
 .prev-next a {
-    padding-block: .5rem;
+    padding-block: .6rem;
     font: 600 1rem/1.45 var(--font-mono);
     text-decoration: none;
 }
 
+.prev-next a span { color: inherit; }
 .prev-next-link.next {
     margin-left: auto;
     text-align: right;
 }
 
-/* Markdown "button" links */
-/* Main frame and text */
-a.webt-md.button {
+.lesson .prev { font-size: .9rem; color: var(--sage); }
+.lesson .next {
+    padding: .68rem 1.2rem .75rem;
+    background: var(--sage);
+    border-radius: .2rem;
+    box-shadow: inset 0 1px #fff8, inset 0 -3px #0003, 0 2px 3px #0007;
+    color: var(--text);
+    text-align: left;
+}
+
+.next-label {
     display: block;
-    width: fit-content;
-    max-width: 100%;
-    margin: 1.9rem auto .5rem;
-    --accent: #c52e27;
-    background:
-        radial-gradient(83% 60% at 50% -40%, var(--accent), hsla(0, 0%, 0%, 0)),
-        radial-gradient(83% 60% at 50% 140%, var(--accent), hsla(0, 0%, 0%, 0)),
-        radial-gradient(13% 58% at 0 100%, hsla(0, 0%, 0%, 0.68), hsla(0, 0%, 0%, 0)),
-        radial-gradient(23% 108% at 0% 0%, hsla(0, 0%, 0%, 0.68), hsla(0, 0%, 0%, 0)),
-        radial-gradient(13% 38% at 98% 10%, hsla(0, 0%, 100%, 0.21), hsla(0, 0%, 0%, 0)),
-        radial-gradient(13% 38% at 98% 90%, hsla(0, 0%, 100%, 0.2), hsla(0, 0%, 0%, 0)),
-        linear-gradient(var(--accent));
-    color: white;
-    text-decoration: none;
-    font: 700 1.08rem/1.4 var(--font-mono);
+    font: 500 1rem var(--font-sans);
+    margin-bottom: .12rem;
+}
+
+.lesson .next:focus-visible { outline-color: var(--sage); }
+.lesson .next:hover { background: var(--paper); }
+.lesson .next:active { transform: translateY(2px); }
+
+/* A fixed cutout, with the key and its legend moving as one piece. */
+.home .prose > p:has(> .button:only-child) {
     position: relative;
-    padding: .95rem 1.95rem 1rem;
-    border-radius: 0.2rem;
-    z-index: 3;
-    box-shadow:
-        0 0 0 0.2rem hsla(0, 0%, 0%, 0.68),
-        0 0.1em 0.1rem 0.3rem color-mix(in hsl shorter hue, var(--accent) 8.3%, hsla(50, 0%, 100%, 0.12) 5%),
-        0 -0.1rem 0.1rem 0.3rem hsla(0, 0%, 0%, 0.35),
-        inset -1px 0px 1px 0px hsla(0, 0%, 0%, 0.45);
-    text-shadow: 1px -1px 1px #00000030;
-    filter: saturate(1.05);
-    transition:
-        box-shadow 0.1s ease-out,
-        color 0.1s ease-out,
-        filter 0.1s ease-out;
+    overflow: clip;
+    width: 14.625rem;
+    max-width: 100%;
+    margin: .5rem;
+    border: 4px solid #0e0f0d;
+    background: linear-gradient(#070806, #46352e 16%, #090906);
+    border-radius: .5rem;
+    box-shadow: 0 0 0 2px #0005, 0 5px 1px -1px #fff3, 0 6px 10px #0006;
 }
 
-/* Squircle */
-a.button.webt-md::before {
-    content: ' ';
-    position: absolute;
-    --gradient01: color-mix(in hsl shorter hue, var(--accent) 10%, hsla(0, 0%, 100%, 0.35) 80%);
-    --gradient02: color-mix(in hsl shorter hue, var(--accent) 15%, hsla(0, 0%, 100%, 0.25) 60%);
+.home .prose > p:has(> .button:focus-visible) {
+    outline: 3px solid white;
+    outline-offset: 6px;
+}
+
+a.webt-md.button {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    --lip: radial-gradient(60% 13% at 50% 93%, #ffad56e2, #ff6634c8 59%, transparent);
+    --diffuser:
+        radial-gradient(23% 78% at 81% 51%, #ffda7e, #ff8125ef 22%, #ff520ead 47%, transparent),
+        radial-gradient(78% 96% at 52% 47%, #ff4c29d4, #ff2c16be 63%, #fc211b65 81%, #ec291520);
+    /* Keep the top edge clickable when the key is held down. */
+    --travel: 7px;
+    margin-top: calc(-1 * var(--travel));
+    padding: 18px 16px 23px;
+    border-top: var(--travel) solid transparent;
+    border-radius: 4px / 11px 11px 4px 4px;
     background:
-        radial-gradient(30% 60% at 36% 50%, var(--accent), hsla(0, 0%, 0%, 0)),
-        radial-gradient(183% 130% at 130% 50%, hsla(0, 0%, 0%, 0.38), hsla(0, 0%, 0%, 0)),
-        radial-gradient(80% 72% at -30% 50%, var(--gradient01), var(--gradient02), hsla(0, 0%, 0%, 0)),
-        linear-gradient(var(--accent));
-    clip-path:
-        shape(from 0 var(--squircle-displacement),
-            curve to var(--squircle-displacement) 0 with 0 0 / 0 0,
-            hline to calc(100% - var(--squircle-displacement)),
-            curve to 100% var(--squircle-displacement) with 100% 0 / 100% 0,
-            vline to calc(100% - var(--squircle-displacement)),
-            curve to calc(100% - var(--squircle-displacement)) 100% with 100% 100% / 100% 100%,
-            hline to var(--squircle-displacement),
-            curve to 0 calc(100% - var(--squircle-displacement)) with 0 100% / 0 100%, close);
-    --squircle-displacement: 3rem;
-    top: 0;
-    left: 0;
-    margin: 0.3rem;
-    width: calc(100% - 0.6rem);
-    height: calc(100% - 0.6rem);
-    z-index: -1;
-}
-
-/* Squircle borders */
-a.button.webt-md::after {
-    content: ' ';
-    position: absolute;
-    --gradient03: color-mix(in hsl shorter hue, var(--accent) 10%, hsla(0, 0%, 100%, 0.6) 15%);
-    background: linear-gradient(0.25turn, hsla(0, 0%, 0%, 0.15), var(--gradient03));
-    clip-path:
-        shape(from 0 var(--squircle-displacement),
-            curve to var(--squircle-displacement) 0 with 0 0 / 0 0,
-            hline to calc(100% - var(--squircle-displacement)),
-            curve to 100% var(--squircle-displacement) with 100% 0 / 100% 0,
-            vline to calc(100% - var(--squircle-displacement)),
-            curve to calc(100% - var(--squircle-displacement)) 100% with 100% 100% / 100% 100%,
-            hline to var(--squircle-displacement),
-            curve to 0 calc(100% - var(--squircle-displacement)) with 0 100% / 0 100%, close);
-    --squircle-displacement: 3rem;
-    top: 0;
-    left: 0;
-    margin: 0.2rem;
-    width: calc(100% - 0.4rem);
-    height: calc(100% - 0.4rem);
-    z-index: -2;
-}
-
-a.webt-md.button:hover {
-    box-shadow:
-        0 0 0 0.2rem hsla(0, 0%, 0%, 0.68),
-        inset 0 0 1px hsla(0, 0%, 0%, 1),
-        0 0.1em 0.1rem 0.3rem color-mix(in hsl shorter hue, var(--accent) 1%, hsla(50, 0%, 100%, 0.12) 30%),
-        0 -0.1rem 0.1rem 0.3rem hsla(0, 0%, 0%, 0.35),
-        inset -2px 0px 1px 1px hsla(0, 0%, 0%, 0.65);
+        var(--front, none),
+        radial-gradient(23% 86% at 0% 85%, #670a05a8, transparent),
+        radial-gradient(14% 82% at 99% 64%, #ffb09d48, transparent),
+        linear-gradient(90deg, #2d000049, transparent 18%, transparent 87%, #ffb09d48),
+        linear-gradient(#ff8172, #eb3527 22%, #d3281f 85%, #841f15);
+    background-clip: padding-box;
     color: white;
-    filter: saturate(1.1) brightness(1.03);
+    font: 700 1.35rem/1.35 var(--font-mono);
+    text-shadow: 0 1px 1px #7f110d99;
+    text-decoration: none;
+    user-select: none;
+    transition: transform 120ms cubic-bezier(.23, 1, .32, 1);
 }
 
-a.webt-md.button:hover::before {
-    --gradient01: color-mix(in hsl shorter hue, var(--accent) 10%, hsla(0, 0%, 100%, 0.2) 80%);
-    --gradient02: color-mix(in hsl shorter hue, var(--accent) 15%, hsla(0, 0%, 100%, 0.2) 60%);
+a.webt-md.button::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 4px 6px 10px;
+    border-radius: 1.75rem / 1.6rem;
     background:
-        radial-gradient(30% 60% at 36% 50%, var(--accent), hsla(0, 0%, 0%, 0)),
-        radial-gradient(183% 130% at 130% 50%, hsla(0, 0%, 0%, 0.38), hsla(0, 0%, 0%, 0)),
-        radial-gradient(80% 72% at -30% 50%, var(--gradient01), var(--gradient02), hsla(0, 0%, 0%, 0)),
-        linear-gradient(var(--accent));
+        var(--light, none),
+        radial-gradient(32% 115% at -9% 50%, #ffc1af88, transparent),
+        radial-gradient(65% 125% at 112% 70%, #94100666, transparent),
+        linear-gradient(#ff6957, #f33d31 40%, #ea352b 79%, #f34532);
+    box-shadow: inset 0 2px 1px #ffa08dcf, inset 0 -1px 1px #a71a16a1, 0 2px 2px #72080567;
 }
 
-a.webt-md.button:active { transform: translateY(2px); }
+.home .prose > p > .button:only-child:focus-visible { outline: none; }
+
+a.webt-md.button::after {
+    content: "";
+    color: inherit;
+    border: .4em solid transparent;
+    border-right: 0;
+    border-left: .61em solid currentColor;
+    filter: drop-shadow(0 1px 1px #7f110d85);
+}
+
+@media (forced-colors: active) {
+    a.webt-md.button::after { forced-color-adjust: none; color: LinkText; }
+}
+
+/* Light passes through the face and the shallower front edge. */
+a.webt-md.button:is(:focus-visible, :active) {
+    --light: var(--diffuser);
+    --front: var(--lip);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    a.webt-md.button:hover {
+        --light: var(--diffuser);
+        --front: var(--lip);
+    }
+}
+
+.home .prose > p:has(> .button:only-child)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    box-shadow: inset 0 8px 10px #1c0906ee, inset 0 -2px 5px #1c0906cc;
+    opacity: 0;
+    transition: opacity 120ms ease;
+}
+
+.home .prose > p:has(> .button:active)::after { opacity: 1; transition-duration: 0s; }
+
+@media (prefers-reduced-motion: no-preference) {
+    a.webt-md.button:active { transform: translateY(var(--travel)); transition-duration: 0s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lesson .next:active { transform: none; }
+}
 
 .prev-next a:hover { text-decoration: underline; }
 
@@ -918,6 +957,10 @@ a.webt-md.button:active { transform: translateY(2px); }
 .site-footer p { margin: 0; color: var(--light-text); }
 .site-footer a { display: inline-block; padding-block: .2rem; color: inherit; text-underline-offset: .15em; }
 .site-footer time { white-space: nowrap; }
+
+@media (max-width: 52rem) {
+    .home .prose > p:has(> .button:only-child) { margin: 1.9rem auto .5rem; }
+}
 
 @media (max-width: 48rem) {
     .site-page { padding: 0 var(--gutter) 1rem; }
@@ -939,7 +982,9 @@ a.webt-md.button:active { transform: translateY(2px); }
     .prose li { margin-block: .65rem; }
     .home h1 + p { font-size: 1.2rem; }
     .image-hero { padding: min(2rem, 4vh) 0; }
-    .webette-logo-welcome { width: min(54%, 12rem, 35vh); }
+    .webette-logo-welcome { width: min(54%, 12rem, 25vh); }
+    a.webt-md.button { font-size: 1.25rem; padding-block: 14px 19px; }
+    .sample { padding-left: .8rem; }
     .prev-next { flex-wrap: wrap; margin-top: 1.3rem; }
     .navigation-list .navigation-list { padding-left: .8rem; }
     .navigation-link, .navigation-label { flex-wrap: wrap; padding-block: .32rem; row-gap: 0; }
@@ -949,4 +994,17 @@ a.webt-md.button:active { transform: translateY(2px); }
 @media (max-width: 29rem) {
     .top-menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .6rem; }
     .top-menu-tab { padding-inline: .08rem; }
+    .lesson .prev-next { flex-direction: column; align-items: flex-start; gap: .3rem; }
+    .lesson .next { width: 100%; }
+}
+
+/* Leave the start key in view when the console and browser share a screen. */
+@media (max-width: 52rem) and (max-height: 46rem) {
+    .image-hero { grid-auto-flow: column; justify-content: center; align-items: center; padding: 1rem; }
+    .webette-logo-welcome { width: min(7rem, 17vh); margin: 0; }
+    .home .prose { padding: 1rem max(1rem, 4vw); line-height: 1.4; }
+    .home .prose > * + * { margin-top: .55rem; }
+    .home .prose h1 { margin-bottom: .5rem; }
+    .home .prose p { margin-bottom: 0; }
+    .home .prose > p:has(> .button:only-child) { margin: 1.15rem auto .3rem; }
 }

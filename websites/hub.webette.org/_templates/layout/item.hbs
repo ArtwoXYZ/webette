@@ -5,7 +5,8 @@
     <p>{{entry.description}}</p>
     {{#if (eq (sectionId collection) "starters")}}
       <a class="download" href="{{asset 'downloads'}}/starter-{{entry.slug}}.zip" download>{{say "Download ZIP" "Télécharger le ZIP"}} <span aria-hidden="true">↓</span></a>
-      <p class="install">{{#unless (eq entry.slug "carnet")}}{{say "" "Le site fourni est en anglais. "}}{{/unless}}{{say "In webette, choose" "Dans webette, choisissez"}} <strong>{{say "Folder → Insert a cartridge" "Dossier → Insérer une cartouche"}}</strong>. {{say "You can also unzip the site and open its folder." "Vous pouvez aussi décompresser le ZIP et ouvrir son dossier."}}</p>
+      <p class="install">{{#unless (eq entry.slug "carnet")}}{{say "" "Le site fourni est en anglais. "}}{{/unless}}{{say "In webette, choose" "Dans webette, choisissez"}} <strong>{{say "Folder → Insert a cartridge" "Dossier → Insérer une cartouche"}}</strong>. {{say "Open the ZIP, press the cartridge and name your new folder." "Ouvrez le ZIP, appuyez sur la cartouche et nommez le nouveau dossier."}}</p>
+      <p class="install">{{say "You can also unzip the site and open its folder." "Vous pouvez aussi décompresser le ZIP et ouvrir son dossier."}}</p>
     {{else}}
       <a class="download" href="{{asset 'downloads'}}/plugin-{{entry.slug}}.zip" download>{{say "Download ZIP" "Télécharger le ZIP"}} <span aria-hidden="true">↓</span></a>
       <p class="install">{{say "Extract the ZIP into" "Décompressez le ZIP dans"}} <code>_plugins</code>. {{say "Read the README and check the code before running it." "Lisez le README et vérifiez le code avant de l’exécuter."}}</p>
@@ -14,7 +15,13 @@
   <div class="detail">
     {{#if (eq (sectionId collection) "starters")}}
       <a class="picture" href="{{asset 'previews'}}/{{entry.slug}}.png">
-        <img width="880" height="580" src="{{asset 'previews'}}/{{entry.slug}}.png" alt="{{#with (firstBlockOfType blocks 'text')}}{{content.raw}}{{/with}}">
+        <span class="cartridge-slot loaded">
+          <span class="cartridge"><span class="sticker">
+            <img width="880" height="580" src="{{asset 'previews'}}/{{entry.slug}}.png" alt="{{#with (firstBlockOfType blocks 'text')}}{{content.raw}}{{/with}}">
+            <strong>{{displayName entry}}</strong>
+          </span></span>
+          <span class="socket-front"></span>
+        </span>
         <span>{{say "Open the full image" "Voir l’image en grand"}} <span aria-hidden="true">↗</span></span>
       </a>
     {{else}}

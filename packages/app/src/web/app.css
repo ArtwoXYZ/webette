@@ -17,6 +17,9 @@ body {
     overflow: hidden;
 }
 
+/* The compact bezel's preferred aspect ratio can exceed a narrow Linux window. */
+#console-bezel { max-width: 100%; }
+
 /* ── Frameless shell (Windows, macOS) ─────────────────────────── */
 
 html.window-frameless,
@@ -300,21 +303,8 @@ body.booting .screen-btn>button::after {
 
 /* ── Disabled buttons: subtle, still clickable (error feedback) ── */
 
-.btn-container button.btn-disabled {
+.btn-container button.btn-disabled .btn-clip {
     filter: saturate(0.35) brightness(0.82);
-}
-
-.btn-container button.btn-disabled:hover {
-    /* No press-down feedback when disabled. */
-    --shadow-btn-depth-dark: 0 -1cqmin 1cqmin 0 rgba(0, 0, 0, 0.4);
-    box-shadow:
-        var(--shadow-btn-depth), var(--shadow-btn-depth-dark),
-        var(--hlight-btn-in);
-    margin-bottom: 0;
-}
-
-.btn-container button.btn-disabled:hover::after {
-    visibility: hidden;
 }
 
 .screen-btn>button.btn-disabled {
@@ -324,25 +314,23 @@ body.booting .screen-btn>button::after {
 /* Only lit indicators carry information. Their places stay reserved on the LCD. */
 #screen-infos span.lcd-item:not(.lcd-active) { visibility: hidden; }
 
-.btn-container button:not(.btn-disabled):hover { filter: brightness(1.09); }
-.btn-container button:not(.btn-disabled):active { filter: brightness(0.94); }
-@media (prefers-reduced-motion: no-preference) {
-    .btn-container button { transition: filter 100ms ease-out, margin-bottom 90ms ease-out; }
-}
-
 .screen-btn button[aria-busy] { cursor: progress; }
 
-/* ── Test button glow while the server runs ───────────────────── */
-
-.btn-container button.btn-glow {
-    --hlight-btn-in: 0 1cqmin 0cqmin 0 inset #FFF5D5;
-    box-shadow:
-        var(--shadow-btn-depth), var(--shadow-btn-depth-dark),
-        var(--hlight-btn-in),
-        0 0 6cqmin 1cqmin color-mix(in srgb, var(--color-btn-01) 70%, #FFF5D5);
+/* Warm ivory shines through the face and the thin front edge. */
+.btn-big.btn-glow .btn-clip {
+    --lamp:
+        radial-gradient(52% 12% at 50% 93%, #fffce5, #ffe8b7ec 55%, transparent),
+        linear-gradient(transparent 77%, #9e795182 83%, #6548279e),
+        radial-gradient(70% 85% at 50% 42%, #fff 3%, #fffffa 15%, #fffce9 39%, #fff0cd 64%, #eec68b 83%, #c79052);
+    border-color: #654c36;
+    box-shadow: 0 0 calc(var(--depth) * 1.4) #ffe6aca1;
 }
 
-/* Only the next action gets the console's two sparks or its backlight. */
+.btn-small.btn-glow .btn-clip {
+    --cap: #b8944d;
+}
+
+/* Only the next action gets the two sparks or a short pulse. */
 .screen-btn > button.next-action::before,
 .screen-btn > button.next-action::after {
     opacity: 1;
@@ -383,13 +371,21 @@ body:not(.booting) .next-action {
     pointer-events: none;
 }
 
-#reaction:not(:empty) {
+#reaction:not(:empty, [data-state="first"]) {
     padding: 0.14em 0.52em;
     border: 0.12em solid;
 }
 
 #reaction[data-state="failure"] { border-style: double; border-width: 0.25em; }
 #reaction[data-state="new"] { left: 52%; }
+/* The three poses celebrate together. Keep the announcement off the LCD. */
+#reaction[data-state="first"] {
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
 #screen-bebettes:has([data-state="first"]) > div.lcd-item { opacity: 0.86; }
 
 #console-bezel :focus-visible {
@@ -404,15 +400,25 @@ body:not(.booting) .next-action {
     }
 }
 
-/* The clip on a physical key also clips its shadows. Light its socket. */
-.btn-container:has(.next-action) {
-    border-radius: var(--unit-radius);
-    box-shadow: 0 0 0 0.26em #fff5d5, 0 0 0.8em 0.38em #fff5d590;
+#version .nightly { white-space: nowrap; }
+#version .nightly::before { content: "Nightly "; }
+
+/* In a shallow window the name and edition share one line under the LCD. */
+@media (aspect-ratio > 85/75) and (max-width: 561px),
+       (min-aspect-ratio: 210/120) and (max-width: 720px) {
+    #console-main:has(.nightly) {
+        grid-template:
+            "screen screen screen screen" minmax(0, 1fr)
+            ". header version ." auto
+            / minmax(0, 1fr) auto auto minmax(0, 1fr);
+    }
+    #version .nightly::before { content: "N "; }
+    #version .nightly { font-size: clamp(9px, 2.2vw, var(--font-size-small)); }
 }
 
-#console-bezel .btn-container:has(:focus-visible) {
-    outline: 2px solid var(--black);
-    outline-offset: 4px;
+@media (aspect-ratio > 85/75) and (max-width: 320px) {
+    #console-main:has(.nightly) header h1 { font-size: 10px; }
+    #version .nightly { padding-inline: 0.1em; letter-spacing: -0.03em; }
 }
 
 /* Compact landscape windows have a power switch just above Mute. */

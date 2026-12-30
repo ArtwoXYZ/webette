@@ -18,9 +18,12 @@ import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
 import { ARTIFACT_FOLDER, distributableFor } from "./app-artifacts";
+import { NIGHTLY } from "../packages/app/src/shared/nightly";
 
 const root = path.resolve(import.meta.dir, "..");
-const IDENTIFIER = "org.webette.desktop";
+const nightly = process.env.WEBETTE_NIGHTLY;
+const IDENTIFIER = nightly ? NIGHTLY.identifier : "org.webette.desktop";
+const appName = nightly ? NIGHTLY.name : "Webette";
 const TIMEOUT_MS = 5 * 60_000;
 const SCREENSHOT = path.join(root, "packages", "app", "build", "screenshot.png");
 
@@ -70,10 +73,9 @@ function installedApp(): string {
   return path.join(appData, IDENTIFIER, "stable", "app");
 }
 
-// Windows Setup can leave a confirmation window open after reporting
-// success. The test machine has nobody to dismiss it. Wait for the
-// installer itself to confirm completion before closing that window.
-async function installOnWindows(setup: string) {
+// A confirmation window can keep the installer running on Windows and Mac.
+// Wait for the installer itself to report success before dismissing it.
+async function finishSetup(setup: string) {
   const child = Bun.spawn([setup], { cwd: path.dirname(setup), stdout: "pipe", stderr: "pipe" });
   let confirmed = false;
   async function forward(stream: ReadableStream<Uint8Array>) {
@@ -104,23 +106,31 @@ async function install(installer: string, workDir: string): Promise<string> {
   if (process.platform === "darwin") {
     // The disk image holds the app: copy it out, as people drag it out.
     const mount = path.join(workDir, "volume");
+    const app = path.join(workDir, `${appName}.app`);
     run(["hdiutil", "attach", "-nobrowse", "-readonly", "-mountpoint", mount, installer], workDir);
     try {
-      run(["cp", "-R", path.join(mount, "Webette.app"), workDir], workDir);
+      const bundle = fs.readdirSync(mount).find(name =>
+        name.replaceAll(" ", "") === `${appName.replaceAll(" ", "")}.app`);
+      if (!bundle) throw new Error(`Missing ${appName} on the disk image.`);
+      run(["cp", "-R", path.join(mount, bundle), app], workDir);
     } finally {
       run(["hdiutil", "detach", mount], workDir);
     }
     // A bundle whose signature does not hold is reported as "damaged" once
     // downloaded, with no way to open it: refuse it here.
-    run(["codesign", "--verify", "--deep", "--strict", "--verbose=2", path.join(workDir, "Webette.app")], workDir);
-    return path.join(workDir, "Webette.app", "Contents", "MacOS", "launcher");
+    run(["codesign", "--verify", "--deep", "--strict", "--verbose=2", app], workDir);
+    const launcher = path.join(app, "Contents", "MacOS", "launcher");
+    // The first launch replaces the wrapper. Its completion dialog holds
+    // the installation lock until someone clicks Close.
+    if (process.env.WEBETTE_CHECK_UPDATE === "1") await finishSetup(launcher);
+    return launcher;
   }
 
   // Linux and Windows: unpack the download, run the setup program it holds.
   run(["tar", "-xf", installer, "-C", workDir], workDir);
-  const setup = findFile(workDir, process.platform === "win32" ? "Webette-Setup.exe" : "installer");
+  const setup = findFile(workDir, process.platform === "win32" ? `${appName}-Setup.exe` : "installer");
   if (!setup) throw new Error(`No setup program in ${path.basename(installer)}.`);
-  if (process.platform === "win32") await installOnWindows(setup);
+  if (process.platform === "win32") await finishSetup(setup);
   else run([setup], path.dirname(setup));
 
   const launcher = path.join(
@@ -137,11 +147,37 @@ async function install(installer: string, workDir: string): Promise<string> {
   return launcher;
 }
 
+/** Only the relaunched app can acknowledge the completed transaction. */
+async function checkUpdate(resultFile: string) {
+  const deadline = Date.now() + TIMEOUT_MS;
+  const target = Bun.file(resultFile + ".update");
+  while (Date.now() < deadline) {
+    await Bun.sleep(1000);
+    if (fs.existsSync(resultFile)) {
+      const { error, status } = await Bun.file(resultFile).json();
+      if (error) throw new Error([error, status].filter(Boolean).join(" "));
+    }
+    if (!(await target.exists())) continue;
+    const { folder, hash, version } = await target.json();
+    const observed = Bun.file(path.join(folder, ".electrobun-observed-update-result.json"));
+    if (!(await observed.exists())) continue;
+    const { transaction_id } = await observed.json();
+    const outcome = await Bun.file(path.join(folder, `.electrobun-update-${transaction_id}.result.json`)).json();
+    if (!outcome.success || outcome.identifier !== NIGHTLY.identifier ||
+        outcome.version !== version || outcome.hash !== hash) {
+      throw new Error(`Unexpected update result: ${JSON.stringify(outcome)}`);
+    }
+    console.log(`Webette Nightly restarted on ${version} (${hash}).`);
+    return;
+  }
+  throw new Error("The new Nightly did not confirm the update in time.");
+}
+
 try {
   const { version } = (await Bun.file(path.join(root, "packages", "app", "package.json")).json()) as {
     version: string;
   };
-  const { published } = distributableFor(version, process.platform, process.arch);
+  const { published } = distributableFor(version, process.platform, process.arch, !!nightly);
   const installer = path.join(root, ARTIFACT_FOLDER, published);
   if (!fs.existsSync(installer)) {
     throw new Error(`No ${published}: run "bun run package:app" first.`);
@@ -149,7 +185,16 @@ try {
 
   const workDir = fs.mkdtempSync(path.join(os.tmpdir(), "webette-check-"));
   const launcher = await install(installer, workDir);
+  fs.copyFileSync(
+    path.join(root, "websites/hub.webette.org/_templates/assets/downloads/starter-carnet.zip"),
+    path.join(workDir, "starter-carnet.zip")
+  );
   const resultFile = path.join(workDir, "result.json");
+  // The console should find this older copy in French only. Both languages
+  // must still open the current lessons from the installed package.
+  const profile = path.join(workDir, "profile");
+  const earlier = path.join(profile, "tutorial-fr", "01 Playground", "01 Introduction", "00 intro.md");
+  await Bun.write(earlier, "Bonjour, moi c’est Camille.");
   console.log(`Starting ${launcher}`);
 
   const app = Bun.spawn([launcher], {
@@ -157,6 +202,11 @@ try {
     env: { ...process.env, WEBETTE_APP_SELF_CHECK: resultFile },
     stdio: ["ignore", "inherit", "inherit"],
   });
+
+  if (process.env.WEBETTE_CHECK_UPDATE === "1") {
+    await checkUpdate(resultFile);
+    process.exit(0);
+  }
 
   // On its first launch the macOS app unpacks itself and starts again as a
   // new process, leaving with code 0: only a failure ends the wait early.
@@ -184,6 +234,7 @@ try {
     );
   }
   const result = JSON.parse(resultText) as {
+    nightly?: string;
     uiLoaded?: boolean;
     fitsDisplay?: boolean;
     console?: { ok: boolean; error?: string };
@@ -195,7 +246,20 @@ try {
   };
   console.log(JSON.stringify(result, null, 2));
   if (!result.uiLoaded) throw new Error("The window did not load the interface.");
+  if (result.nightly !== (nightly || undefined)) {
+    throw new Error("The installed edition does not match the requested build.");
+  }
   if (!result.console?.ok) throw new Error(result.console?.error ?? "The console did not respond.");
+  if (await Bun.file(earlier).text() !== "Bonjour, moi c’est Camille.") {
+    throw new Error("The new tutorial replaced earlier edits.");
+  }
+  for (const [folder, lesson] of [
+    ["tutorial", "01 Change a word/01 Hello.md"],
+    ["tutorial-fr", "01 Changer un mot/01 Bonjour.md"],
+  ] as const) {
+    const file = Bun.file(path.join(profile, "Playground", folder, "01 Playground", lesson));
+    if (!(await file.text()).includes("Bebette")) throw new Error(`Missing first lesson in ${folder}.`);
+  }
   if (!result.fitsDisplay) throw new Error("The console does not fit in the desktop work area.");
   if (!result.previewOpened) throw new Error("Website did not open the preview.");
   if (!result.folderOpened) throw new Error("Folder did not request the active site folder.");

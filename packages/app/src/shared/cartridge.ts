@@ -55,8 +55,12 @@ export function starterConfig({ title, lang }: Pick<StarterManifest, "title" | "
 /** Sorted names and a constant ZIP timestamp keep identical builds byte-identical. */
 export function packFiles(files: Record<string, Uint8Array>) {
   const names = Object.keys(files).sort();
+  // Some versions of unzip still read UTF-8 filenames as a DOS code page
+  // when the archive reports MS-DOS as its source.
+  const unicode = names.some(name => /[^\x00-\x7f]/.test(name));
   return zipSync(Object.fromEntries(names.map(name => [name, files[name]!])), {
     level: 6, mtime: new Date(2026, 0, 1),
+    ...(unicode ? { os: 3, attrs: 0o100644 << 16 } : {}),
   });
 }
 

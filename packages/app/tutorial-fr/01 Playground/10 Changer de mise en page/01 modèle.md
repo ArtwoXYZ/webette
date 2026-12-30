@@ -10,6 +10,4 @@ Ajoutez `//` au début de cette ligne et enregistrez. L’étiquette disparaît.
 
 ## Ouvrez le modèle
 
-Le fichier `_templates/layout/playground-custom-entry.hbs` reprend le modèle des autres exercices et lui donne aussi le texte d’une étiquette. Modifiez le texte entre guillemets. Seule cette page change.
-
-Vous venez de changer la présentation d’une page sans toucher à son contenu.
+Dans le dossier `_templates`, ouvrez `layout`, puis `playground-custom-entry.hbs`. Remplacez « Mise en page sur mesure » par « Mon modèle » et enregistrez. Seule l’étiquette de cette page change.

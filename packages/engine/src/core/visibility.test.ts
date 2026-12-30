@@ -66,7 +66,8 @@ test("distinct tags with similar spellings keep their own pages, including comma
     "Posts/Two/Page.md": "Two",
     "Posts/Two/tag.webt": "C++",
   });
-  await site.build();
+  // Two entries, two indexes and two sets of four tag pages.
+  expect((await site.build()).pages).toBe(12);
   for (const prefix of ["", "posts/"]) {
     const index = site.read(prefix + "tag/index.html");
     for (const [label, name] of [["C#", "one"], ["C++", "two"], ["Hello, world", "one"]] as const) {

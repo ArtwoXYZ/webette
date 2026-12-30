@@ -1,35 +1,36 @@
 <main id="main">
   <article>
     <section class="prose">
-      <h1>{{#if collection}}{{displayName collection}}{{else}}{{site.title}}{{/if}}</h1>
+      <h1>{{#if (eq collection.slug "playground")}}Playground lessons{{else if collection}}{{displayName collection}}{{else}}{{site.title}}{{/if}}</h1>
       {{#if collection.description}}<p>{{collection.description}}</p>{{/if}}
       {{#each blocks}}
         {{#if (eq type "markdown")}}{{{content.html}}}{{else}}{{> block}}{{/if}}
       {{/each}}
     </section>
     <section class="navigation">
-      {{#menu}}
-        {{#if collection}}
-          <h2 class="navigation-title">In this folder</h2>
-          {{#if currentCollectionItem.children}}
-            {{> navigation-items items=currentCollectionItem.children}}
+      {{#if (eq collection.slug "playground")}}
+        <h2 class="navigation-title">Choose a lesson</h2>
+        {{> lesson-list}}
+      {{else}}
+        {{#menu}}
+          {{#if collection}}
+            <h2 class="navigation-title">In this folder</h2>
+            {{#if currentCollectionItem.children}}
+              {{> navigation-items items=currentCollectionItem.children}}
+            {{else}}
+              <p>This collection has no listed pages yet.</p>
+            {{/if}}
           {{else}}
-            <p>This collection has no listed pages yet.</p>
+            <h2 class="navigation-title">In this site</h2>
+            {{> navigation-items items=items}}
           {{/if}}
-        {{else}}
-          <h2 class="navigation-title">In this site</h2>
-          {{> navigation-items items=items}}
-        {{/if}}
-      {{/menu}}
+        {{/menu}}
+      {{/if}}
     </section>
   </article>
-  {{#if collection}}
-    {{#if tagPagesEnabled}}
-      {{#with (getCollectionTags collection)}}
-        <aside class="entry-tags" aria-label="Topics in this folder">
-          {{#each this}}<a class="tag" href="{{tagRoute this @root.collection}}">{{this}}</a>{{/each}}
-        </aside>
-      {{/with}}
+  {{#if tagPagesEnabled}}
+    {{#if (getCollectionTags collection)}}
+      <aside class="topics"><a href="{{collection.route}}tag/">Browse this folder by topic</a></aside>
     {{/if}}
   {{/if}}
 </main>

@@ -1,1 +1,1 @@
-This page has room for your own words. Open `04 My page/01 Hello.md` in a text editor. Write one sentence, save it and see it here. Look at the word count beside the title. A small plugin updates it with each edit.
+On my desk there’s a lamp, a notebook and a little red console.
