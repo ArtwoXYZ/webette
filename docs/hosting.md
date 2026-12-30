@@ -72,6 +72,12 @@ sites/example.org/
 identifiers, relative paths and SHA-256 file hashes. It is an inventory
 of the uploaded copy, so never edit a version in place.
 
+On macOS and Linux, webette prepares the visitor files with mode `0644`
+and their directories with `0755` inside a private temporary directory.
+The source files keep their permissions. The SFTP server can restrict
+those modes further. Check that the web server can read the uploaded
+files and traverse their parent directories.
+
 The public sitemap keeps the last change recorded by a local build
 for unchanged pages and respects an author's `updated.webt` date.
 Preparing a copy does not save a new model. If the only time known

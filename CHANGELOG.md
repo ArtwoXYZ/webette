@@ -124,6 +124,10 @@ The format and the release steps are described in
   Missing templates and template errors now lead to the folder menu
   or the relevant log.
 
+- SFTP uploads from macOS and Linux keep public pages and images readable
+  by the web server even when the originals are private on your computer.
+  The originals keep their permissions.
+
 - The command line follows the terminal language unless you set one.
   French help, errors and messages use the same words as the console.
   During a preview, each save gets one confirmation. The complete steps

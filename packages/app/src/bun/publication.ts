@@ -1,7 +1,7 @@
 /** Keep the reviewed files until the author confirms or discards this one version. */
 import { createHash } from "node:crypto";
 import { createReadStream, rmSync } from "node:fs";
-import { mkdtemp, readdir, rm } from "node:fs/promises";
+import { chmod, mkdtemp, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { buildPublic, type Logger } from "webette";
@@ -49,14 +49,19 @@ async function readManifest(file: string): Promise<Manifest> {
   return data;
 }
 
-async function inventory(root: string) {
+async function inventory(root: string, step: "prepare" | "verify") {
   const entries: [string, string][] = [];
+  // OpenSSH copies local modes. Only the new visitor tree inside the
+  // private staging folder needs to be readable by the web server.
+  const setModes = step === "prepare" && process.platform !== "win32";
   async function visit(dir: string, prefix: string) {
+    if (setModes) await chmod(dir, 0o755);
     for (const file of await readdir(dir, { withFileTypes: true })) {
       const path = join(dir, file.name);
       const name = prefix + file.name;
       if (file.isDirectory()) await visit(path, name + "/");
       else if (file.isFile()) {
+        if (setModes) await chmod(path, 0o644);
         const hash = createHash("sha256");
         for await (const chunk of createReadStream(path)) hash.update(chunk);
         entries.push([name, hash.digest("hex")]);
@@ -127,7 +132,7 @@ export function publisher(logger: Logger, open = connect) {
         reason = "build";
         const site = join(dir, "site");
         await buildPublic(root, site, logger);
-        after = { version: 1, id: crypto.randomUUID(), previous: before.id, files: await inventory(site) };
+        after = { version: 1, id: crypto.randomUUID(), previous: before.id, files: await inventory(site, "prepare") };
         const path = join(dir, "manifest.json");
         await Bun.write(path, JSON.stringify(after));
         await readManifest(path);
@@ -160,7 +165,7 @@ export function publisher(logger: Logger, open = connect) {
     try {
       const release = "releases/" + after.id;
       if (action === "publish") {
-        const diff = changes(after, { ...after, files: await inventory(join(dir, "site")) });
+        const diff = changes(after, { ...after, files: await inventory(join(dir, "site"), "verify") });
         if (diff.examples.length) return { ok: false, reason };
         await Bun.write(join(dir, "manifest.json"), JSON.stringify(after));
       }

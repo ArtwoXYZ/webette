@@ -1,6 +1,6 @@
 /** The desktop can prepare a copy without an account. No test ever connects to a network host. */
 import { expect, test } from "bun:test";
-import { existsSync, mkdtempSync, readFileSync, readdirSync, readlinkSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdtempSync, readFileSync, readdirSync, readlinkSync, realpathSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
 import { testLogger, testSite } from "../../../engine/src/core/test-site";
@@ -50,6 +50,31 @@ test("a server response cannot supply the next batch command", async () => {
   const result = await host.review({ ...target, root: "", action: "restore" });
   expect(result).toEqual({ ok: false, reason: "connect" });
   expect(commands).toEqual(["get current/manifest.json active.json"]);
+});
+
+test.skipIf(process.platform === "win32")("only the staged visitor files get public read permissions", async () => {
+  const asset = "assets/Photos/portrait.jpg";
+  using site = testSite({ ["_templates/" + asset]: "Portrait" });
+  site.configure({ templates: { root: "_templates", assets: { dir: "assets", publicBase: "/assets" } } });
+  const source = join(site.root, "_templates", asset);
+  chmodSync(source, 0o600);
+  let dir = "";
+  const host = publisher(testLogger, async (_, cwd) => async () => {
+    dir = cwd;
+    await Bun.write(join(cwd, "active.json"), JSON.stringify(initial));
+  });
+  const mode = (file: string) => statSync(file).mode & 0o777;
+  try {
+    const result = await host.review({ ...target, root: site.root, action: "publish" });
+    expect(result.ok).toBeTrue();
+    expect(mode(dir)).toBe(0o700);
+    expect(mode(join(dir, "site"))).toBe(0o755);
+    expect(mode(join(dir, "site/assets/Photos"))).toBe(0o755);
+    expect(mode(join(dir, "site", asset))).toBe(0o644);
+    expect(mode(source)).toBe(0o600);
+  } finally {
+    host.discard();
+  }
 });
 
 test("confirmation is single-use, checks both versions again and only releases our own lock", async () => {
