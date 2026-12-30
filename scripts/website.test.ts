@@ -4,9 +4,18 @@ import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { getLocale, setLocale, t } from "../packages/app/src/web/i18n";
 import { checkProjectLink } from "./check-sites";
+import { showcase, showcaseAssets } from "./package-showcase";
 
 const root = resolve(import.meta.dir, "..");
 const read = (file: string) => Bun.file(resolve(root, file)).text();
+
+test("the showcase uses the console’s cartridges and four-part score", async () => {
+  for (const [file, contents] of await showcaseAssets()) {
+    const saved = await Bun.file(resolve(showcase, file)).bytes();
+    expect(Buffer.compare(saved, contents), file + " has changed. Run bun run package:showcase.").toBe(0);
+    if (file.endsWith(".js")) expect(new TextDecoder().decode(saved)).not.toContain(".mp3");
+  }
+});
 
 test("links to another webette site keep the reader’s language and reach a public file", () => {
   const sites = new Map([

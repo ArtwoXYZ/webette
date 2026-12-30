@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 396">
+  <!-- The cartridge rests at (20, 80). Leave room for its shoulders. -->
+  <path d="M29 73H331Q349 73 349 91V345H336V371H24V345H11V91Q11 73 29 73Z"
+    fill="#1c1d19" stroke="#89887e" stroke-width="5"/>
+  <rect x="64" y="326" width="232" height="24" rx="5" fill="#0c0d0a"/>
+  <rect x="0" y="148" width="23" height="24" rx="3" fill="#10110e"/>
+  <rect x="337" y="148" width="23" height="24" rx="3" fill="#10110e"/>
+</svg>

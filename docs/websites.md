@@ -5,6 +5,12 @@ Publish an approved commit on `main` whenever a site changes. Each host
 can be updated or restored independently. Record the commit and the host
 so the next person knows what visitors see.
 
+The home site includes a copy of the console's cartridge artwork, three
+starter labels and Artwo's four MIDI parts with their synthesizer. After
+editing these sources, run `bun run package:showcase` and commit the updated
+assets. The site works on its own, even outside the repository. The music
+module loads only when a visitor enters the Konami code.
+
 ## Choose the source
 
 1. Merge the reviewed change into `dev` on Tangled. Check the commits

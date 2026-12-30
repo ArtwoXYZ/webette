@@ -1,17 +1,17 @@
-## Le contenu d’une page
+## Les médias
 
-### Une photo après le texte
+### Une page faite de fichiers
 
-Dans un dossier nommé `Hall de l’hôtel`, mettez un fichier `01 Visite.txt` et une photo `02 Hall.jpg`. Le nom du dossier donne le titre de la page. Le texte apparaît en premier, la photo juste en dessous. Chacun de ces fichiers forme un **bloc**.
+Un entretien peut réunir un portrait, un enregistrement et sa transcription. Chaque fichier forme un bloc sur la page. L’ordre des fichiers dans le dossier donne l’ordre de lecture.
 
-### La même photo entre deux paragraphes
+### Du texte brut au Markdown
 
-Renommez le fichier texte en `01 Visite.md` pour écrire en Markdown. À l’endroit où vous voulez voir la photo, ajoutez `![Le tapis rouge du hall](block: 02 Hall.jpg)`. [Voir l’exemple avec une légende](https://doc.webette.org/fr/features/images/).
+Un simple fichier texte suffit pour écrire. Le Markdown ajoute les titres, les liens, les listes et la possibilité de glisser une image entre deux paragraphes.
 
-### Une photo plus légère sur mobile
+### Des photos adaptées à chaque écran
 
-Gardez l’original dans le dossier. webette peut en préparer plusieurs tailles, y compris au format WebP. Le navigateur choisit celle qui convient à l’écran.
+webette peut préparer plusieurs tailles d’une même photo, y compris en WebP. Le navigateur choisit celle qui convient à l’écran. Vous gardez l’original.
 
-### Du son, de la vidéo
+### Musique et vidéo
 
-Ajoutez `03 Rue.mp3` pour faire entendre le bruit de la rue. Un modèle qui prend en charge [le son et la vidéo](https://doc.webette.org/fr/features/audio-and-video/) affiche un lecteur à la suite de la photo.
+Un morceau s’écoute dans la page. Un film peut avoir son affiche et sa durée grâce à l’extension vidéo. Les fichiers sont hébergés avec le reste du site.

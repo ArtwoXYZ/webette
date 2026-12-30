@@ -1,13 +1,13 @@
-## Le lien qu’on partage
+## Les liens et le partage
 
-### Changer le titre sans casser le lien
+### Des adresses qui durent
 
-Votre billet s’appelle **Le fournil** et quelqu’un a déjà partagé son adresse, `/billets/le-fournil/`. Écrivez « Avant l’aube au fournil » dans `name.webt`. Le titre change, l’adresse reste la même.
+Les numéros qui servent à classer les pages disparaissent de leur adresse. Vous pouvez réorganiser une série ou changer le titre d’une page sans casser les liens déjà partagés.
 
-### Choisir le texte qui accompagne le lien
+### Un aperçu dans les messages
 
-Écrivez « À cinq heures, l’odeur du pain chaud m’a réveillé. » dans `description.webt`. Les messageries peuvent afficher cette phrase sous le titre du billet lorsque vous partagez son adresse.
+Chaque page peut avoir sa propre image, son titre et sa description. C’est ce que vos lecteurs retrouvent lorsqu’ils partagent un lien dans une messagerie compatible.
 
-### L’icône dans l’onglet
+### Une icône pour le site
 
-Vous voyez la petite araignée dans l’onglet ? C’est Bebette. À partir de ce seul dessin, webette crée les icônes pour les navigateurs et les écrans d’accueil des téléphones.
+À partir d’un dessin, webette prépare les icônes des onglets, des favoris et de l’écran d’accueil des téléphones.

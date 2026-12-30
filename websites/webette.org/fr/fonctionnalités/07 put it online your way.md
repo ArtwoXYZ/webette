@@ -1,13 +1,13 @@
 ## La mise en ligne
 
-### Voir les fichiers du site
+### Le choix de l’hébergeur
 
-Appuyez sur **Générer**. Ouvrez le dossier `_public`. À chaque page correspond un fichier `index.html`. Le fichier `sitemap.xml` rassemble les adresses des pages pour les moteurs de recherche.
+webette produit des pages HTML, des styles et des médias. Ce site statique fonctionne sans base de données. Il peut changer d’hébergeur avec tous ses fichiers.
 
-### Envoyer le site à un hébergeur
+### Plan du site et page 404
 
-Arrêtez l’aperçu. Dans **Publier**, choisissez **Préparer une copie…**. Envoyez le contenu de ce nouveau dossier à votre hébergeur. Les brouillons et les fichiers de travail restent sur votre ordinateur.
+webette crée le plan du site pour les moteurs de recherche. Même la page d’erreur peut reprendre vos couleurs et indiquer le chemin du retour.
 
-### Publier depuis la console
+### La publication depuis la console
 
-Si votre serveur est [configuré pour webette](https://doc.webette.org/fr/cookbook/publish-a-folder/), choisissez **Publier par SFTP…**. Vérifiez le domaine et les changements avant de confirmer l’envoi. En cas d’erreur, **Version précédente…** permet de remettre en ligne le site tel qu’il était avant l’envoi.
+La console prépare une copie prête à envoyer. Sur un serveur configuré pour webette, elle peut aussi publier directement par SFTP. Vous voyez les changements avant l’envoi et pouvez rétablir la version précédente.

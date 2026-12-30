@@ -1,3 +1,5 @@
-## Editing your site
+## Build and publish without coding
 
-Press **Test**, then **Website**. Keep the browser next to your text editor. Each time you save a file, the preview shows your changes.
+You write and edit photos in the apps you already use. The webette console takes care of previews and publishing.
+
+[Media](#media) · [Site structure](#site-structure) · [Sharing](#sharing) · [Live preview](#live-preview) · [Publishing](#publishing)

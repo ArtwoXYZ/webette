@@ -1,13 +1,13 @@
 ## Plugins
 
-### A table of contents for a long page
+### A colour for each project
 
-In the Playground, find a page with several headings. Add an empty file called `toc.webt` to its folder. The plugin in `_plugins/toc` turns those headings into a list of links. Add a heading and a new link appears.
+In the Mica portfolio, each project’s background takes its colour from the main image. A plugin works out the average colour when the site is built, so the browser can display it straight away.
 
-### Let readers subscribe to your blog
+### Ready-made plugins
 
-[The RSS plugin](https://hub.webette.org/plugins/rss/) writes a file called `feed.xml`. Readers can subscribe to it to get new posts in a feed reader.
+The [plugin catalogue](https://hub.webette.org/plugins/) includes an RSS feed for a blog, posters for videos and publication dates for articles.
 
-### Write your own plugin
+### Your own plugins
 
-The `shout` function in this example turns “Hello” into “HELLO”. Put the JavaScript in `_plugins/shout/shout.js` to use it in a template. [Find out where to put the file and how to enable your plugin](https://doc.webette.org/reference/write-a-plugin/). Plugins run on your computer. Only install ones you trust.
+A single JavaScript file can add support for a new file format, extend your templates or produce an extra file with every build.

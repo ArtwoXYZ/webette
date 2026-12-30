@@ -1,17 +1,13 @@
-## The order of your projects
+## Site structure
 
-### One page per project
+### A place for every project
 
-Look inside [the Mica portfolio](https://tangled.org/artwo.xyz/webette/tree/main/starters/mica/Projets). The folder called `Projets` holds one folder per project. In webette, that makes it a **collection**. Each project is an **entry**.
+Each project can have its own page and appear in several series thanks to tags. The order of your folders can even determine which piece opens an exhibition.
 
-### Pick the opening project
+### Collections your readers can browse
 
-To show **Lisière** first, rename `02 Lisière` to `00 Lisière`. It now comes before **Ondes**. Its web address stays the same.
+The posts on a blog, recipes in a cookbook or episodes of a podcast make up a collection. With each new entry, webette updates the index and links to neighbouring pages.
 
-### List a project in more than one category
+### A menu of your own
 
-Write one tag per line in `tag.webt`. In Mica, choosing **Animation** brings up **Écho** and **Escales**. You’ll also find **Écho** under **Identité visuelle**.
-
-### Keep the menu short
-
-You can publish thirty projects and put just **Work** and **About** in the menu. If your template supports it, [choose the menu links](https://doc.webette.org/features/navigation-and-indexes/) in `navigation.webt`.
+A portfolio of a hundred projects might need just two links in the menu, “Work” and “About”. The gallery leads to the rest.

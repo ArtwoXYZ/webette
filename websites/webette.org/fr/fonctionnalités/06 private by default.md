@@ -1,13 +1,13 @@
-## Avant de publier
+## L’aperçu en direct
 
-### Garder un billet en brouillon
+### Votre site sur votre ordinateur
 
-Créez un fichier vide nommé `draft.webt` dans le dossier du billet. Vous pouvez le relire dans l’aperçu et publier le reste du site. Retirez le fichier quand le billet est prêt.
+La console fonctionne sur Mac, Windows et Linux, sans compte et même hors connexion. Chaque fois que vous enregistrez un fichier, l’aperçu s’actualise dans votre navigateur.
 
-### Relire sur un téléphone
+### Les brouillons en contexte
 
-Par défaut, l’aperçu reste sur votre ordinateur. Sur un réseau de confiance, lancez `webette serve --share --no-include-drafts` dans le terminal. Les autres appareils du réseau pourront ouvrir le site sans voir les brouillons.
+Un article en cours de rédaction apparaît à sa place, entre les autres billets. Vous pouvez relire l’ensemble et publier le reste du journal en gardant cet article pour plus tard.
 
-### Continuer sur un autre ordinateur
+### Plusieurs sites dans un dépôt Git
 
-Si votre site est dans Git, envoyez vos modifications avec votre outil Git habituel. Sur l’autre machine, [ouvrez le dépôt dans webette](https://doc.webette.org/fr/cookbook/open-from-git/). Une seule copie suffit pour tous les sites du dépôt.
+Un dossier ordinaire suffit. Si vous travaillez à plusieurs, la console peut aussi ouvrir un dépôt Git, y retrouver plusieurs sites et montrer les changements avant de les récupérer.

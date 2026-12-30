@@ -1,13 +1,13 @@
-## Publishing your site
+## Publishing
 
-### See the finished files
+### Your choice of host
 
-Press **Build** and open `_public`. There’s an `index.html` file for each page. The `sitemap.xml` file lists the page addresses for search engines.
+webette builds a static site out of HTML, stylesheets and media files. It runs without a database. All the files can move with you if you change hosts.
 
-### Upload a copy to a web host
+### A sitemap and a custom 404
 
-Stop the preview. Choose **Host → Prepare a copy…** and upload the contents of that new folder to your host. Drafts and working files stay on your computer.
+webette builds a sitemap for search engines. Even the page that greets visitors at a broken link can look like your site and point the way home.
 
-### Publish from the console
+### Straight from the console
 
-On a [server set up for webette](https://doc.webette.org/cookbook/publish-a-folder/), choose **Publish via SFTP…**. Check the domain and the changes before confirming the upload. If you spot a mistake, **Previous version…** restores the site as it was before the upload.
+The console prepares a copy ready to upload. With a server set up for webette, you can publish directly over SFTP, review the changes before sending them and restore the previous version.

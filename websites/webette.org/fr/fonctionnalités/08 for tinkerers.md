@@ -1,3 +1,5 @@
-## Créer sa propre mise en page
+## Et si vous aimez coder ?
 
-Vous pouvez partir d’une [cartouche du catalogue](https://hub.webette.org/fr/starters/). Elle contient un site complet. Vous y trouverez les images et le texte de chaque page, ainsi que le code qui les met en forme.
+Les modèles, les styles et les extensions font partie du dossier du site. Vous pouvez les modifier et partager votre propre création sous forme de cartouche.
+
+[Modèles](#la-mise-en-page) · [Extensions](#les-extensions) · [API et automatisation](#api-et-automatisation)

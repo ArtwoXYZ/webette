@@ -1,13 +1,11 @@
-## Travailler avec d’autres outils
+## API et automatisation
 
-### Ajouter une recherche
+### Le contenu en JSON
 
-Après **Générer**, ouvrez `_public/_model`. Chaque page y a son fichier JSON. Pour créer un index de recherche, votre script peut y lire les titres et les adresses. Gardez le dossier `_model` sur votre ordinateur.
+webette fournit aussi les données de chaque page en JSON. Elles peuvent alimenter une recherche sur le site, un index d’œuvres ou une autre application.
 
-### Lancer une génération depuis un script
+### En ligne de commande
 
-Dans le dossier du site, lancez `webette build` pour générer les pages. Pour piloter aussi l’aperçu, `webette api` lance le service local qu’utilise la console.
+La ligne de commande permet de générer le site dans un script. L’API locale donne accès au moteur qu’utilise la console, y compris pour piloter l’aperçu.
 
-### Retrouver la cause d’une erreur
-
-Ouvrez **Réglages → Journal** dans la console. Un script peut lire les mêmes événements dans `.webette/logs.jsonl`, à raison d’un événement par ligne.
+[Explorer le manuel de webette](https://doc.webette.org/fr/)

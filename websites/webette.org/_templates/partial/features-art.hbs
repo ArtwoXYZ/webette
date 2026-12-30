@@ -1,8 +1,7 @@
 {{!--
   One drawing per group of the features page, picked by the group's block
   slug (`group`). Same mini windows as the home page; the icons come from
-  partial/symbols.hbs. The code shown is real: a working plugin, and the
-  shape of an entry in `_public/_model`.
+  partial/symbols.hbs.
 --}}
 {{#if (eq group "write-the-way-you-like")}}
   <figure class="page-art" aria-hidden="true">
@@ -20,7 +19,7 @@
 {{#if (eq group "organize-as-your-site-grows")}}
   <figure class="page-art" aria-hidden="true">
     <div class="mini">
-      <p class="mini-bar"><span class="win-dots"><i></i><i></i><i></i></span>Projets</p>
+      <p class="mini-bar"><span class="win-dots"><i></i><i></i><i></i></span>{{say "Work" "Projets"}}</p>
       <div class="mini-body">
         <p class="mini-row"><svg><use href="#icon-folder" /></svg>01 Ondes</p>
         <p class="mini-row"><svg><use href="#icon-folder" /></svg>02 Lisière</p>
@@ -53,20 +52,13 @@
         <p class="mini-row"><svg><use href="#icon-file" /></svg>index.html</p>
         <p class="mini-row"><svg><use href="#icon-file" /></svg>404.html</p>
         <p class="mini-row"><svg><use href="#icon-file" /></svg>sitemap.xml</p>
-        <p class="mini-row"><svg><use href="#icon-gear" /></svg>.htaccess</p>
-        <p class="mini-row"><svg><use href="#icon-gear" /></svg>nginx.conf</p>
       </div>
     </div>
   </figure>
 {{/if}}
 {{#if (eq group "private-by-default")}}
   <figure class="page-art" aria-hidden="true">
-    <div class="mini mini--terminal">
-      <p class="mini-bar"><span class="win-dots"><i></i><i></i><i></i></span>Terminal</p>
-      <pre class="mini-body"><span class="t-prompt">~ $</span> webette serve {{say "my-site" "mon-site"}}
-<span class="t-info">ℹ</span> 🌐 {{say "Open the preview at" "Ouvrez l’aperçu sur"}} http://localhost:4173
-<span class="t-info">ℹ</span> {{say "Press Ctrl+C to close the preview." "Appuyez sur Ctrl+C pour fermer l’aperçu."}}</pre>
-    </div>
+    <img class="mini" src="{{asset (say 'images/app-test.jpg' 'images/app-test-fr.jpg')}}" loading="lazy" width="1080" height="730" alt="" />
   </figure>
 {{/if}}
 {{#if (eq group "make-your-own-themes")}}
@@ -86,16 +78,11 @@
   </figure>
 {{/if}}
 {{#if (eq group "write-plugins")}}
+  {{!-- The colours computed by Mica's image-color plugin for these two projects. --}}
   <figure class="page-art" aria-hidden="true">
-    <div class="mini mini--code">
-      <p class="mini-bar"><span class="win-dots"><i></i><i></i><i></i></span>_plugins/shout/shout.js</p>
-      <pre class="mini-body"><span class="c-key">export default</span> {
-  pluginId: <span class="c-str">"shout"</span>,
-  <span class="c-fn">extendTemplates</span>(handlebars) {
-    handlebars.<span class="c-fn">registerHelper</span>(<span class="c-str">"shout"</span>,
-      (text) =&gt; <span class="c-fn">String</span>(text).<span class="c-fn">toUpperCase</span>());
-  },
-};</pre>
+    <div class="mini mini--mica">
+      <div style="background: #e97450"><img src="{{asset 'images/ondes.webp'}}" alt="" loading="lazy" />Ondes</div>
+      <div style="background: #acaba9"><img src="{{asset 'images/lisiere.webp'}}" alt="" loading="lazy" />Lisière</div>
     </div>
   </figure>
 {{/if}}
