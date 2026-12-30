@@ -113,8 +113,8 @@ choice would otherwise be re-debated; remove one when it stops being true.
   Electrobun builds for the system it runs on, and Tangled pipelines run on
   Linux only; a Tangled release artifact is also capped at 50 MiB, which the
   app already nearly fills. The project stays on Tangled (code, issues, pull
-  requests, checks); the mirror only runs `.github/workflows/release.yml` on
-  version tags and holds the downloads in its releases.
+  requests and checks). The mirror follows `main`, runs desktop builds
+  on version tags or manual requests and holds the downloads.
 - **The builds are not signed.** Reason: signing needs paid certificates on
   macOS and Windows, and tooling Electrobun only has for macOS. macOS and
   Windows therefore warn before the first launch of each downloaded version.
@@ -169,6 +169,13 @@ choice would otherwise be re-debated; remove one when it stops being true.
   to publish stay out of site folders and starter ZIPs. See [hosting](hosting.md).
 
 ## Websites
+
+- **Publish each site from an approved commit on `main`.** Website edits
+  can reach visitors independently of an engine or app release. Both
+  repositories open on `main`. Pull requests target `dev`. Branch checks
+  build the sites, and the maintainer chooses when to upload each one.
+  Tags, installers and release notes belong to the software. See
+  [Publishing the project websites](websites.md).
 
 - **Keep an existing web server.** The [Caddy example](../websites/webette.caddy)
   adds three independent static hosts to one server. It reads a directory

@@ -4,6 +4,7 @@
   "workspaces": ["packages/*"],
   "scripts": {
     "typecheck": "bun run --filter '*' typecheck && tsc -p scripts/tsconfig.json",
+    "test:release": "bun test --path-ignore-patterns '**/scripts/{website,documentation}.test.ts'",
     "build:tutorial": "bun run packages/engine/src/cli.ts build packages/app/tutorial",
     "check:tutorial": "bun run scripts/check-tutorial.ts",
     "serve:tutorial": "bun run packages/engine/src/cli.ts serve packages/app/tutorial",

@@ -35,16 +35,19 @@ The repository lives on Tangled (`tangled.org/artwo.xyz/webette`), not GitHub.
 Use the `tg` CLI where you would use `gh`.
 
 - Work items are Tangled issues: `tg issue list`, `tg issue view <key>`.
-- Branch from `dev`. `main` only moves at release time.
+- Branch from `dev`. Both repositories open on `main`. Advance it to
+  reviewed commits for site publication or software releases.
 - Open pull requests against `dev`: `tg pr create --base dev`.
 - After pushing more commits to a branch that has an open pull request, run
   `tg pr update <key>`: the pull request does not follow the branch by itself.
 - CI runs on every pull request round and on pushes to `dev` and `main`:
   `tg pipeline list`.
 - Update the issue when its criteria are met; do not leave it stale.
-- A GitHub mirror (`github.com/ArtwoXYZ/webette`) builds the desktop app at
-  release time and holds the downloads. Nothing else happens there: no issues,
-  no pull requests. See "Desktop App Builds" in `docs/versioning.md`.
+- Mirror `main` on GitHub (`github.com/ArtwoXYZ/webette`). GitHub builds
+  desktop downloads on version tags and manual runs. Keep issues and
+  pull requests on Tangled.
+- Write public repository text in English, including Nightly release notes.
+  Keep translations separate from the English text.
 
 ## Commits
 
@@ -80,7 +83,10 @@ the reference with your change.
   `bun run preview:app`. Native-only features (folder picker, frameless
   window) are stubbed there and must be checked in the native app.
 
-## Releases
+## Publishing
 
-Read `docs/versioning.md` before preparing a release. `CHANGELOG.md` is the
-single source for release notes.
+- For webette.org, the catalogue and manual, read `docs/websites.md`.
+  Run `bun run check:sites` and use an approved commit on `main`. Website
+  changes need no tag, package version, changelog entry or desktop build.
+- For engine and desktop releases, read `docs/versioning.md`.
+  `CHANGELOG.md` is the single source for software release notes.

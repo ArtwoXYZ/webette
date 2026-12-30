@@ -8,7 +8,7 @@ import { cartridgeSlot, packFiles, starterConfig, type StarterManifest } from ".
 
 const bytes = (text: string) => new TextEncoder().encode(text);
 const image = new Uint8Array(await Bun.file(join(import.meta.dir,
-  "../../../../websites/webette.org/_templates/assets/images/bebette-pixel.png")).arrayBuffer());
+  "../../icons/icon.iconset/icon_128x128.png")).arrayBuffer());
 
 function fixture() {
   const parent = mkdtempSync(join(tmpdir(), "webette-starter-"));

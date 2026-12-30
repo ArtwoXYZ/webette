@@ -21,8 +21,12 @@ Unless you request otherwise, your contribution may be credited through the Git 
 webette is hosted on Tangled: <https://tangled.org/artwo.xyz/webette>.
 
 - Work items are Tangled issues.
-- `dev` is the working branch; `main` only moves at release time.
+- Work on `dev`. Both repositories open on `main`. Reviewed commits can
+  reach `main` for [site publication](docs/websites.md) independently of a
+  software release.
 - Pull requests target `dev`.
+- Use English for the default README, issues, pull requests and release
+  notes on Tangled and GitHub. Keep translations in their own files.
 
 ## 4) Issues
 
@@ -50,8 +54,9 @@ feat(sorting): date sorting, sorting centralized in build
 
 A pull request uses the same title format. Explain the problem, the resulting
 behavior, the checks you ran and what remains. Reference the issues it covers.
-Add a proposed changelog line for each change a user would notice, or say that
-the work is internal.
+Propose a changelog line for each user-facing change to the engine or app.
+For a website change, list the pages and checks in the pull request.
+For internal work, say so.
 
 Commits, pull requests and issues carry no AI attribution (no `Co-Authored-By`
 trailer, no "generated with" line).
@@ -70,7 +75,8 @@ record the new reference with `bun run check:tutorial --accept` and commit it.
 
 ## 6) Changelog
 
-`CHANGELOG.md` is the single source for release notes. Pending changes go
+`CHANGELOG.md` covers the engine and desktop app, including the bundled
+Playground. Website changes live in their Git history. Pending software changes go
 under `## Unreleased`; a release renames that section. The format and the
 release steps are described in [docs/versioning.md](docs/versioning.md).
 

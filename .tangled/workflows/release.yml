@@ -25,20 +25,16 @@ steps:
       bun run typecheck
 
   # sharp needs the C++ runtime, which the image keeps out of the library path.
-  - name: test
+  # The project websites are checked on branches and pull requests.
+  - name: test the software
     command: |
       export LD_LIBRARY_PATH="$(dirname "$(ls /nix/store/*/lib/libstdc++.so.6 | head -n 1)")"
-      bun test
+      bun run test:release
 
   - name: check the tutorial output
     command: |
       export LD_LIBRARY_PATH="$(dirname "$(ls /nix/store/*/lib/libstdc++.so.6 | head -n 1)")"
       bun run check:tutorial
-
-  - name: check the websites, starters and downloads
-    command: |
-      export LD_LIBRARY_PATH="$(dirname "$(ls /nix/store/*/lib/libstdc++.so.6 | head -n 1)")"
-      bun run check:sites
 
   - name: check the release notes
     command: bun run release:notes "$TANGLED_REF_NAME"

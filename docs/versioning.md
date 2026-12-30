@@ -1,16 +1,9 @@
 # **webette Versioning Guide**
 
-webette versions are dates. A version says when it came out, nothing more:
+The engine and the desktop app share a date-based version.
+The [project websites](websites.md) are published separately from `main`.
 
-```
-<YYYY>.<M>.<increment>
-```
-
-Example:
-
-```
-2026.10.0
-```
+Use `<YYYY>.<M>.<increment>`, for example `2026.10.0`.
 
 ---
 
@@ -77,7 +70,7 @@ release being prepared.
 ## **5. Preparing a Release**
 
 `CHANGELOG.md` is the single source for release notes. During development,
-each pull request adds its user-facing entries under `## Unreleased`,
+record changes to the engine and desktop app under `## Unreleased`,
 following the conventions in [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 1. Choose the version: the current month, with the next free increment.
@@ -86,10 +79,10 @@ following the conventions in [CONTRIBUTING.md](../CONTRIBUTING.md).
    (`## v2026.10.0`) and add a new empty `## Unreleased` above it. Review the
    entries against the previous release: drop fixes for problems that never
    shipped, merge duplicates.
-4. Run `bun run typecheck`, `bun test`, `bun run check:tutorial` and
-   `bun run check:sites`. Check the release notes with
+4. Run `bun run typecheck`, `bun run test:release` and
+   `bun run check:tutorial`. Check the release notes with
    `bun run release:notes v2026.10.0`, substituting the chosen version.
-5. Merge these changes into `dev`, then merge `dev` into `main`.
+5. Merge these changes into `dev`, then fast-forward `main` to the reviewed commit.
 6. From `main`, create an annotated tag whose message is the release notes,
    and push it:
 
@@ -115,13 +108,10 @@ following the conventions in [CONTRIBUTING.md](../CONTRIBUTING.md).
    builds its tutorial site (`bun run check:app`): a release only appears if
    all three pass.
 
-For the first official release, check the landing pages on both hosts.
-During development, Tangled opens on `dev` and GitHub on
-`t3/webette-nightly` so people can try the same examples from the README.
-Once the release is available on both hosts, make `main` the default on
-each host. Keep targeting `dev` for contributions. Verify the French and
-English links on both landing pages and open a fresh copy from Git without
-specifying a branch.
+Both hosts open on `main`. The branch can move between releases.
+An ordinary push to `main` leaves the installers and the Nightly feed alone.
+On the mirror, a `v*` tag triggers the official build. Nightly builds are
+started manually.
 
 Never move a tag or reuse a version that was published.
 
@@ -207,6 +197,12 @@ with `stable-` are internal to its [update protocol](https://docs.electrobun.dev
 Keep these filenames intact. The three `webette-nightly-*` installers
 are the files for people to download.
 
+Write the release title and notes in English, including the installation
+steps and menu labels. Put the three installer links first. Link to the
+[manual](https://doc.webette.org/) for longer instructions. For Git
+examples, leave **Branch** empty to use `main`. A wording fix only needs
+an edit to the existing release description. Keep its assets and tag intact.
+
 Only publish after all three installer checks pass for the same commit.
 Use the fixed `nightly` prerelease on the mirror. Keep its tag in place,
 record the source commit and run in the notes and retain the previous
@@ -214,91 +210,3 @@ artifacts for recovery. Only promote the next edition for the current
 day. Upload the update archives and checksums before
 the matching `*-update.json` files. Never mark this prerelease as latest.
 A fix for a bad build gets a new edition.
-
-## 7. Project websites
-
-The site folders in `websites/` can be built and checked on any branch.
-Only use an approved commit on `main` for a public upload. For webette.org,
-record Artwo's review of the home page before publishing it.
-
-To preview the same sources on a desktop, open the repository with
-**Folder → Choose a folder…** or [open it from Git](../websites/documentation/04%20Cookbook/06%20Open%20from%20Git/01%20Guide.md).
-Select `websites`, then `webette.org`, `hub.webette.org` or `documentation`.
-Stop the preview before changing sites. Check the branch and revision
-under **Folder → Git repository** before publishing. The repository
-must stay on the reviewed revision for all three transfers.
-
-From a clean checkout of that revision, run the following commands.
-
-```sh
-bun install --frozen-lockfile
-bun run package:sites
-```
-
-The second command checks the site links, builds and tries the starters,
-compares all hub downloads with their sources and writes three ZIPs
-in `dist/sites/`. It makes no network requests to the hosts.
-The project sites start without a local model. Their sitemaps omit
-the packaging time so a second run from the same sources can reproduce
-the archives. You can compare the ZIP checksums before staging them.
-
-| ZIP | Document root | Check after upload |
-| --- | --- | --- |
-| `webette.org.zip` | `webette.org` | `/`, `/fr/` and the language link on `/features/` |
-| `hub.webette.org.zip` | `hub.webette.org` | Open a starter and download its ZIP |
-| `doc.webette.org.zip` | `doc.webette.org` | Follow a recipe from the home page |
-
-Choose the archive for the host being released. Extract it to a new empty
-directory on the server. Its `index.html` goes at the top level, with
-`assets/` beside it. Keep the previous directory for rollback. Never copy
-the whole checkout, the original ZIP or the working `_public/` folder to
-the new document root.
-
-Serve the directory as a static website. Use `index.html` for directory
-requests and `/404.html` with HTTP status 404 for missing pages. Disable
-directory listing. Each host needs working DNS and a certificate. No Bun
-process runs on the host.
-
-Check the staged directory and switch the document root to it in one step.
-Read the home page and `/sitemap.xml` over HTTPS. Request a missing page
-and `/_model/site.json` and check that neither returns 200. Follow the
-host-specific checks above. If a check fails, point the document root
-back at the previous directory. Record the commit and host for the next
-release.
-
-For a host managed through the desktop [SFTP setup](hosting.md), use
-**Host** from the approved checkout and verify the same public routes.
-The app manages the version directories and the link. Keep a ZIP as a
-separate backup. Avoid mixing a manual link change with SFTP uploads.
-
-### Serving with Caddy
-
-[webette.caddy](../websites/webette.caddy) is an optional Caddy 2 fragment.
-It assumes a directory per hostname below `/srv/webette`. Each `current`
-is a relative link to one complete version, and only its `site/` directory
-is public. For example, the server reads `/srv/webette/webette.org/current/site/index.html`.
-
-When using Docker Compose, add the following two mounts to the existing
-Caddy service. Keep its original configuration, certificate storage and
-ports. The left side of each mount is a path on the host. The server
-administrator owns the configuration file, separately from the account
-that uploads sites.
-
-```yaml
-volumes:
-  - /srv/webette/sites:/srv/webette:ro
-  - /etc/webette/webette.caddy:/etc/caddy/webette.caddy:ro
-```
-
-Add `import /etc/caddy/webette.caddy` outside the existing site blocks
-in the main Caddyfile. Only include hostnames with a prepared first
-version and working DNS. Validate the combined configuration with
-`caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile` in the
-same environment. Changing mounts requires recreating the Caddy service.
-Plan that initial change with the operator and test the existing sites
-afterwards. Later uploads only change a link **inside** the parent mount.
-
-See [Caddy's static file server](https://caddyserver.com/docs/caddyfile/directives/file_server),
-[custom errors](https://caddyserver.com/docs/caddyfile/directives/handle_errors),
-[automatic HTTPS](https://caddyserver.com/docs/automatic-https) and
-[Docker bind mounts](https://docs.docker.com/engine/storage/bind-mounts/).

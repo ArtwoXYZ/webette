@@ -50,7 +50,7 @@ Host webette
    exactly this copy. A review expires after ten minutes. If you have
    edited your site again, start another review to include those edits.
 6. Have your administrator serve only `sites/example.org/current/site/`
-   over HTTPS. A [Caddy example](versioning.md#serving-with-caddy) uses a
+   over HTTPS. A [Caddy example](websites.md#serving-with-caddy) uses a
    read-only mount of the parent directory. Verify the live home page,
    a link, a picture and a missing page. Check that `/_model/site.json`
    and the private manifest are inaccessible.
