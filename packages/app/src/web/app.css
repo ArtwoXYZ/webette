@@ -303,21 +303,8 @@ body.booting .screen-btn>button::after {
 
 /* ── Disabled buttons: subtle, still clickable (error feedback) ── */
 
-.btn-container button.btn-disabled {
+.btn-container button.btn-disabled .btn-clip {
     filter: saturate(0.35) brightness(0.82);
-}
-
-.btn-container button.btn-disabled:hover {
-    /* No press-down feedback when disabled. */
-    --shadow-btn-depth-dark: 0 -1cqmin 1cqmin 0 rgba(0, 0, 0, 0.4);
-    box-shadow:
-        var(--shadow-btn-depth), var(--shadow-btn-depth-dark),
-        var(--hlight-btn-in);
-    margin-bottom: 0;
-}
-
-.btn-container button.btn-disabled:hover::after {
-    visibility: hidden;
 }
 
 .screen-btn>button.btn-disabled {
@@ -327,25 +314,23 @@ body.booting .screen-btn>button::after {
 /* Only lit indicators carry information. Their places stay reserved on the LCD. */
 #screen-infos span.lcd-item:not(.lcd-active) { visibility: hidden; }
 
-.btn-container button:not(.btn-disabled):hover { filter: brightness(1.09); }
-.btn-container button:not(.btn-disabled):active { filter: brightness(0.94); }
-@media (prefers-reduced-motion: no-preference) {
-    .btn-container button { transition: filter 100ms ease-out, margin-bottom 90ms ease-out; }
-}
-
 .screen-btn button[aria-busy] { cursor: progress; }
 
-/* ── Test button glow while the server runs ───────────────────── */
-
-.btn-container button.btn-glow {
-    --hlight-btn-in: 0 1cqmin 0cqmin 0 inset #FFF5D5;
-    box-shadow:
-        var(--shadow-btn-depth), var(--shadow-btn-depth-dark),
-        var(--hlight-btn-in),
-        0 0 6cqmin 1cqmin color-mix(in srgb, var(--color-btn-01) 70%, #FFF5D5);
+/* The Test lamp sits behind the white plastic, underneath its reflections. */
+.btn-big.btn-glow .btn-clip {
+    --lamp:
+        radial-gradient(52% 12% at 50% 93%, #d4ffbe, #7dffa1ec 55%, transparent),
+        linear-gradient(transparent 77%, #16623682 83%, #0b481e9e),
+        radial-gradient(70% 85% at 50% 42%, #fff 3%, #e5ffe2 15%, #baffb5 39%, #78f79a 64%, #42c478 83%, #338b52);
+    border-color: #194a2c;
+    box-shadow: 0 0 calc(var(--depth) * 1.4) #80ff9da1;
 }
 
-/* Only the next action gets the console's two sparks or its backlight. */
+.btn-small.btn-glow .btn-clip {
+    --cap: #b8944d;
+}
+
+/* Only the next action gets the two sparks or a short pulse. */
 .screen-btn > button.next-action::before,
 .screen-btn > button.next-action::after {
     opacity: 1;
@@ -386,13 +371,21 @@ body:not(.booting) .next-action {
     pointer-events: none;
 }
 
-#reaction:not(:empty) {
+#reaction:not(:empty, [data-state="first"]) {
     padding: 0.14em 0.52em;
     border: 0.12em solid;
 }
 
 #reaction[data-state="failure"] { border-style: double; border-width: 0.25em; }
 #reaction[data-state="new"] { left: 52%; }
+/* The three poses celebrate together. Keep the announcement off the LCD. */
+#reaction[data-state="first"] {
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
 #screen-bebettes:has([data-state="first"]) > div.lcd-item { opacity: 0.86; }
 
 #console-bezel :focus-visible {
@@ -405,17 +398,6 @@ body:not(.booting) .next-action {
         animation: none !important;
         transition: none !important;
     }
-}
-
-/* The clip on a physical key also clips its shadows. Light its socket. */
-.btn-container:has(.next-action) {
-    border-radius: var(--unit-radius);
-    box-shadow: 0 0 0 0.26em #fff5d5, 0 0 0.8em 0.38em #fff5d590;
-}
-
-#console-bezel .btn-container:has(:focus-visible) {
-    outline: 2px solid var(--black);
-    outline-offset: 4px;
 }
 
 #version .nightly { white-space: nowrap; }

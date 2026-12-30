@@ -220,9 +220,9 @@ function render(): void {
   els.website.title = ui === "serving" ? t("hint.openWebsite") : "";
   els.folder.title = ui === "serving" ? t("hint.openFolder") : "";
 
-  // Test button label + glow.
+  // The cue invites a press. The light stays on while Test is running.
   els.testLabel.textContent = ` ${t(ui === "serving" ? "label.stop" : "label.test")} `;
-  els.test.classList.toggle("btn-glow", ui === "mounted");
+  els.test.classList.toggle("btn-glow", ui === "serving");
   const next = ui === "idle" ? els.folder : ui === "mounted" ? els.test : ui === "serving" ? els.website : null;
   for (const button of [els.folder, els.test, els.website]) {
     button.classList.toggle("next-action", button === next);
@@ -489,6 +489,21 @@ async function stopServe(): Promise<void> {
 }
 
 // ── Button wiring ───────────────────────────────────────────────
+
+// Firefox activates a button on Space without holding its :active style.
+// Let the browser click once. Holding Enter must not toggle Test or Mute again.
+for (const button of document.querySelectorAll<HTMLButtonElement>(".btn-container button")) {
+  const release = () => button.classList.remove("key-held");
+  button.addEventListener("keydown", event => {
+    if (event.key !== " " && event.key !== "Enter") return;
+    if (event.repeat) return event.preventDefault();
+    button.classList.add("key-held");
+  });
+  button.addEventListener("keyup", event => {
+    if (event.key === " " || event.key === "Enter") release();
+  });
+  button.addEventListener("blur", release);
+}
 
 // Keep a transfer or a native folder picker from racing another menu.
 for (const button of [els.test, els.build, els.host, els.folder, els.website, els.settings, els.power]) {

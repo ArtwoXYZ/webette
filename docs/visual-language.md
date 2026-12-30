@@ -45,6 +45,18 @@ authors.
 - Keep the original Bebette drawings. Shrink or hide decoration before
   shrinking the words. A long path must still identify the right folder.
 
+## Keys
+
+The frame stays fixed. Make the whole frame clickable and let the key
+travel into it. The white plastic catches the light along its edges.
+The small rubber keys are matte and travel less. On the Playground key,
+the lettering and triangle move with the red plastic.
+
+Light the face and the thin front edge from within. The red key warms
+on hover or keyboard focus. The green light belongs to a running preview.
+Keep the Stop label readable without colour. With reduced motion, keep
+the change in light and shadow and leave the keys in place.
+
 ## Soft focus
 
 Keep the menu and its type at full resolution. The casing underneath is

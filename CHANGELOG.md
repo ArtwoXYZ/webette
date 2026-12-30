@@ -101,6 +101,15 @@ The format and the release steps are described in
   going or browse by topic from the lesson list. If you have an older
   copy, **Folder → Previous tutorial** reopens it with your edits intact.
 
+- The Playground’s red key lights up on hover and keyboard focus. Open
+  **Folder → Tutorial** to get the new key in a Nightly 2026.12.30.1
+  Playground. webette updates only the original, unedited stylesheet
+  and saves a backup beside the tutorial folder.
+
+- You can press the console keys right up to the edge of their frames.
+  **Test** lights up green while your preview runs. On the first preview,
+  the three Bebettes appear together beside a single **Ready** indicator.
+
 - Saving text in **Test** no longer makes webette resize the same photos
   and icons on every pass. The preview keeps recent conversions in memory
   and checks the contents of the files again when you save.

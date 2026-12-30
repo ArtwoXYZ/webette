@@ -422,7 +422,6 @@ section.video video { max-width: 100%; height: auto; }
 .prose pre code { font-family: inherit; }
 .prose .webette-toc a { font-weight: 500; }
 .prose a:hover, .webette-toc a:hover, .site-footer a:hover { text-decoration-thickness: 2px; }
-.prose .button:focus-visible { outline-color: #fff; outline-offset: .65rem; }
 .text pre { color: var(--text); max-width: 90ch; }
 
 /* Vertical webette mark */
@@ -506,7 +505,6 @@ section.video video { max-width: 100%; height: auto; }
 
     .home .prose:has(.button) > * { grid-column: 1; margin: 0; }
     .home .prose > p:has(.button) { grid-column: 2; grid-row: 1 / 4; }
-    .home .prose .button { margin: .5rem; }
 }
 
 /* The menu stays in the header. Each section opens its own folder tree. */
@@ -831,43 +829,71 @@ section.video video {
 .lesson .next:hover { background: var(--paper); }
 .lesson .next:active { transform: translateY(2px); }
 
-/* A red key in a recessed frame, like the console. */
+/* A fixed cutout, with the key and its legend moving as one piece. */
+.home .prose > p:has(> .button:only-child) {
+    position: relative;
+    overflow: clip;
+    width: 14.625rem;
+    max-width: 100%;
+    margin: .5rem;
+    border: 4px solid #0e0f0d;
+    background: linear-gradient(#070806, #46352e 16%, #090906);
+    border-radius: .5rem;
+    box-shadow: 0 0 0 2px #0005, 0 5px 1px -1px #fff3, 0 6px 10px #0006;
+}
+
+.home .prose > p:has(> .button:focus-visible) {
+    outline: 3px solid white;
+    outline-offset: 6px;
+}
+
 a.webt-md.button {
+    position: relative;
+    isolation: isolate;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 1rem;
-    width: fit-content;
-    min-width: min(100%, 14.5rem);
-    max-width: 100%;
-    margin: 1.9rem auto .5rem;
-    padding: 1.2rem 2rem 1.3rem;
-    position: relative;
-    isolation: isolate;
-    border-radius: .22rem;
+    --lip: radial-gradient(60% 13% at 50% 93%, #ffad56e2, #ff6634c8 59%, transparent);
+    --diffuser:
+        radial-gradient(23% 78% at 81% 51%, #ffda7e, #ff8125ef 22%, #ff520ead 47%, transparent),
+        radial-gradient(78% 96% at 52% 47%, #ff4c29d4, #ff2c16be 63%, #fc211b65 81%, #ec291520);
+    /* Keep the top edge clickable when the key is held down. */
+    --travel: 7px;
+    margin-top: calc(-1 * var(--travel));
+    padding: 18px 16px 23px;
+    border-top: var(--travel) solid transparent;
+    border-radius: 4px / 11px 11px 4px 4px;
     background:
-        linear-gradient(90deg, #0006, transparent 12%, transparent 85%, #ffb09d7a),
+        var(--front, none),
+        radial-gradient(23% 86% at 0% 85%, #670a05a8, transparent),
+        radial-gradient(14% 82% at 99% 64%, #ffb09d48, transparent),
+        linear-gradient(90deg, #2d000049, transparent 18%, transparent 87%, #ffb09d48),
         linear-gradient(#ff8172, #eb3527 22%, #d3281f 85%, #841f15);
-    box-shadow: 0 0 0 4px #0e0f0d, 0 0 0 6px #0005, 0 5px 1px 3px #fff3, 0 9px 10px #0006;
+    background-clip: padding-box;
     color: white;
     font: 700 1.35rem/1.35 var(--font-mono);
-    text-decoration: none;
     text-shadow: 0 1px 1px #7f110d99;
-    transition: transform .08s ease-out;
+    text-decoration: none;
+    user-select: none;
+    transition: transform 120ms cubic-bezier(.23, 1, .32, 1);
 }
 
 a.webt-md.button::before {
     content: "";
     position: absolute;
-    inset: .28rem .32rem .42rem;
     z-index: -1;
-    border-radius: 1.35rem / 1.05rem;
+    inset: 4px 6px 10px;
+    border-radius: 1.75rem / 1.6rem;
     background:
-        radial-gradient(32% 115% at -9% 50%, #ffc1af9c, transparent),
+        var(--light, none),
+        radial-gradient(32% 115% at -9% 50%, #ffc1af88, transparent),
         radial-gradient(65% 125% at 112% 70%, #94100666, transparent),
-        linear-gradient(#ff624e, #f74133 32%, #ea352b);
-    box-shadow: inset 0 2px 1px #ff9a89, inset 0 -1px 1px #a71a16a1, 0 2px 2px #720805a3;
+        linear-gradient(#ff6957, #f33d31 40%, #ea352b 79%, #f34532);
+    box-shadow: inset 0 2px 1px #ffa08dcf, inset 0 -1px 1px #a71a16a1, 0 2px 2px #72080567;
 }
+
+.home .prose > p > .button:only-child:focus-visible { outline: none; }
 
 a.webt-md.button::after {
     content: "";
@@ -875,15 +901,44 @@ a.webt-md.button::after {
     border: .4em solid transparent;
     border-right: 0;
     border-left: .61em solid currentColor;
+    filter: drop-shadow(0 1px 1px #7f110d85);
 }
 
-a.webt-md.button:hover { transform: translateY(-2px); }
-a.webt-md.button:active { transform: translateY(2px); }
-a.webt-md.button:active::before { inset: .42rem .32rem .28rem; }
+@media (forced-colors: active) {
+    a.webt-md.button::after { forced-color-adjust: none; color: LinkText; }
+}
+
+/* Light passes through the face and the shallower front edge. */
+a.webt-md.button:is(:focus-visible, :active) {
+    --light: var(--diffuser);
+    --front: var(--lip);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    a.webt-md.button:hover {
+        --light: var(--diffuser);
+        --front: var(--lip);
+    }
+}
+
+.home .prose > p:has(> .button:only-child)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    box-shadow: inset 0 8px 10px #1c0906ee, inset 0 -2px 5px #1c0906cc;
+    opacity: 0;
+    transition: opacity 120ms ease;
+}
+
+.home .prose > p:has(> .button:active)::after { opacity: 1; transition-duration: 0s; }
+
+@media (prefers-reduced-motion: no-preference) {
+    a.webt-md.button:active { transform: translateY(var(--travel)); transition-duration: 0s; }
+}
 
 @media (prefers-reduced-motion: reduce) {
-    a.webt-md.button { transition: none; }
-    a.webt-md.button:is(:hover, :active), .lesson .next:active { transform: none; }
+    .lesson .next:active { transform: none; }
 }
 
 .prev-next a:hover { text-decoration: underline; }
@@ -902,6 +957,10 @@ a.webt-md.button:active::before { inset: .42rem .32rem .28rem; }
 .site-footer p { margin: 0; color: var(--light-text); }
 .site-footer a { display: inline-block; padding-block: .2rem; color: inherit; text-underline-offset: .15em; }
 .site-footer time { white-space: nowrap; }
+
+@media (max-width: 52rem) {
+    .home .prose > p:has(> .button:only-child) { margin: 1.9rem auto .5rem; }
+}
 
 @media (max-width: 48rem) {
     .site-page { padding: 0 var(--gutter) 1rem; }
@@ -924,7 +983,7 @@ a.webt-md.button:active::before { inset: .42rem .32rem .28rem; }
     .home h1 + p { font-size: 1.2rem; }
     .image-hero { padding: min(2rem, 4vh) 0; }
     .webette-logo-welcome { width: min(54%, 12rem, 25vh); }
-    a.webt-md.button { font-size: 1.25rem; padding: 1.05rem 1.6rem 1.15rem; }
+    a.webt-md.button { font-size: 1.25rem; padding-block: 14px 19px; }
     .sample { padding-left: .8rem; }
     .prev-next { flex-wrap: wrap; margin-top: 1.3rem; }
     .navigation-list .navigation-list { padding-left: .8rem; }
@@ -943,9 +1002,9 @@ a.webt-md.button:active::before { inset: .42rem .32rem .28rem; }
 @media (max-width: 52rem) and (max-height: 46rem) {
     .image-hero { grid-auto-flow: column; justify-content: center; align-items: center; padding: 1rem; }
     .webette-logo-welcome { width: min(7rem, 17vh); margin: 0; }
-    .home .prose { padding-block: 1rem; line-height: 1.4; }
+    .home .prose { padding: 1rem max(1rem, 4vw); line-height: 1.4; }
     .home .prose > * + * { margin-top: .55rem; }
     .home .prose h1 { margin-bottom: .5rem; }
     .home .prose p { margin-bottom: 0; }
-    .home .prose .button { margin: 1.15rem auto .3rem; }
+    .home .prose > p:has(> .button:only-child) { margin: 1.15rem auto .3rem; }
 }

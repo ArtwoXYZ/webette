@@ -1,4 +1,5 @@
 /** The two editable Playgrounds share artwork only inside the installer. */
+import { createHash } from "node:crypto";
 import * as fs from "node:fs";
 import * as path from "node:path";
 import type { Locale } from "./locale";
@@ -43,6 +44,41 @@ async function assembleFrench(root: string, temp: string) {
   await fs.promises.cp(path.join(root, "tutorial-fr"), temp, { recursive: true });
 }
 
+// Only the untouched stylesheet from the first edition of these lessons qualifies.
+// Leave the backup beside the site. Restoring it by hand must stick on the next open.
+const originalStyle = "3ff802fcd76226eb404d1819dc1fe5e804a7e2460fe3c89e726e86202423acb2";
+
+function refreshStyle(root: string, profile: string, name: string) {
+  const parent = path.join(profile, "Playground");
+  const backup = path.join(parent, `${name}.2026.12.30.1.css`);
+  const relative = path.join("_templates", "assets", "css", "style.css");
+  const file = path.join(parent, name, relative);
+  try {
+    let dir = profile;
+    for (const part of ["Playground", name, "_templates", "assets", "css"]) {
+      dir = path.join(dir, part);
+      if (!fs.lstatSync(dir).isDirectory()) return;
+    }
+    const stat = fs.lstatSync(file);
+    if (!stat.isFile() || stat.nlink !== 1 || stat.size > 32_768 || fs.existsSync(backup)) return;
+    const before = fs.readFileSync(file, "utf8");
+    if (createHash("sha256").update(before.replaceAll("\r\n", "\n")).digest("hex") !== originalStyle) return;
+
+    fs.accessSync(file, fs.constants.W_OK);
+    const temp = fs.mkdtempSync(path.join(parent, ".style-"));
+    try {
+      const next = path.join(temp, "style.css");
+      fs.copyFileSync(path.join(root, "tutorial", relative), next);
+      fs.writeFileSync(backup, before, { flag: "wx" });
+      if (fs.readFileSync(file, "utf8") === before) fs.renameSync(next, file);
+    } finally {
+      fs.rmSync(temp, { recursive: true, force: true });
+    }
+  } catch {
+    // Missing, moved or read-only files must never prevent opening a lesson.
+  }
+}
+
 /** Keep this set of exercises separate from earlier edits. The path stays
  * the same across builds, even if two windows request the first copy. */
 export async function openTutorial(root: string, locale: Locale, userData?: string): Promise<string> {
@@ -50,7 +86,10 @@ export async function openTutorial(root: string, locale: Locale, userData?: stri
   if (!userData && locale === "en") return path.join(root, name);
   const parent = path.join(userData ?? path.join(root, ".cache"), "Playground");
   const copy = path.join(parent, name);
-  if (fs.statSync(copy, { throwIfNoEntry: false })?.isDirectory()) return copy;
+  if (fs.statSync(copy, { throwIfNoEntry: false })?.isDirectory()) {
+    if (userData) refreshStyle(root, userData, name);
+    return copy;
+  }
   await fs.promises.mkdir(parent, { recursive: true });
   const temp = await fs.promises.mkdtemp(path.join(parent, ".tutorial-"));
   try {

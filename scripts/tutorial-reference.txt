@@ -31,7 +31,7 @@ _model/root-entries/off-the-list.json  744f5e5cc83666c1
 _model/site.json  d150b4d4517b6ed2
 assets/audio/index.html  98038ec93bde0f88
 assets/css/init.css  61260233a01f0c8e
-assets/css/style.css  3ff802fcd76226eb
+assets/css/style.css  65f48824ff956e9a
 assets/fonts/DraftingMono/DraftingMono.css  23d2872dd234d7ef
 assets/fonts/DraftingMono/LICENSE.md  7bf76d3ad6bd58b8
 assets/fonts/DraftingMono/README.md  d2cffeb4d1ff56ef

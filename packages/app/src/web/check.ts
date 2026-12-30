@@ -19,13 +19,26 @@ export async function checkConsole(frameless: boolean) {
     throw new Error(`Waiting for ${name}. ${message ?? ""}`);
   }
 
-  const click = async (selector: string) => {
+  const available = async (selector: string) => {
     const control = await waitFor(selector, () => element(selector));
     if (!control.getClientRects().length || control.closest("[inert], [hidden], [aria-disabled=true]")) {
       throw new Error(`Unavailable control: ${selector}`);
     }
-    control.click();
+    return control;
   };
+  const click = async (selector: string) => (await available(selector)).click();
+
+  // The lower lip is where a pointer can miss the moving part of a key.
+  async function pressTest(running: boolean) {
+    const key = await available(running ? "#dev" : "#dev.next-action");
+    if (key.classList.contains("btn-glow") !== running) throw new Error("Incorrect Test light");
+    const rim = key.getBoundingClientRect();
+    const cap = key.querySelector(".btn-clip")!.getBoundingClientRect();
+    const hit = document.elementFromPoint(rim.left + rim.width / 2, (cap.bottom + rim.bottom) / 2);
+    if (cap.bottom >= rim.bottom || hit !== key) throw new Error("Unreachable Test key edge");
+    key.click();
+  }
+
   const action = async (key: MessageKey) => {
     const button = await waitFor(key, () =>
       [...document.querySelectorAll<HTMLButtonElement>("#screen-popup:not([hidden]) button")]
@@ -140,7 +153,7 @@ export async function checkConsole(frameless: boolean) {
     await action("common.back");
     await action("common.close");
 
-    await click("#dev.next-action");
+    await pressTest(false);
     await click("#open-website.next-action");
     await waitFor("browser", () => element("#open-website:not([aria-busy])"));
     await click("#open-folder");
@@ -150,8 +163,9 @@ export async function checkConsole(frameless: boolean) {
     await waitFor("live activity", () => element(".journal ol li"));
     await action("common.back");
     await action("common.close");
-    await click("#dev");
+    await pressTest(true);
     await waitFor("stopped preview", () => element("#dev.next-action"));
+    if (element("#dev.btn-glow")) throw new Error("Test light stayed on after Stop");
     async function checkOutput() {
       const counts = await waitFor("page count", () => element(".output-counts"));
       if (!Number.parseInt(counts.textContent ?? "")) throw new Error("Missing tutorial pages");

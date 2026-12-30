@@ -137,6 +137,12 @@ choice would otherwise be re-debated; remove one when it stops being true.
   at the top level and have their own Previous tutorial menu item. Never
   copy from another editable example or overwrite changes on install,
   language switch or restart. A new Nightly uses the same editable copies.
+- **Opening Tutorial can refresh the original 2026.12.30.1 stylesheet once.**
+  Existing Playgrounds would otherwise keep the old start key. Check the
+  entire file against the original, allowing for Windows line endings.
+  Leave a backup beside the site, e.g. `Playground/tutorial-fr.2026.12.30.1.css`.
+  Skip missing, linked or edited files. Keep the backup after restoring a
+  copy by hand so the console leaves it alone on the next open.
 - **Each build is started before it is published**: the app has a self-check
   mode (`WEBETTE_APP_SELF_CHECK`) that loads the window, builds the tutorial,
   writes the result to a file and quits. Reason: a package can build fine and

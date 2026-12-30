@@ -59,6 +59,24 @@ test("an upgrade leaves earlier lessons and plugins in place, accessible in thei
   }
 }, 15000);
 
+test("reopening a Playground respects a changed or removed stylesheet", async () => {
+  const profile = mkdtempSync(join(tmpdir(), "webette-styles-"));
+  try {
+    const file = "_templates/assets/css/style.css";
+    const local = join(profile, "Playground", "tutorial-fr", file);
+    const css = await Bun.file(join(app, "tutorial", file)).text() + "\n/* Camille */\n";
+    await Bun.write(local, css);
+    await openTutorial(app, "fr", profile);
+    expect(await Bun.file(local).text()).toBe(css);
+    rmSync(local);
+    await openTutorial(app, "fr", profile);
+    expect(await Bun.file(local).exists()).toBe(false);
+    expect(readdirSync(join(profile, "Playground"))).toEqual(["tutorial-fr"]);
+  } finally {
+    rmSync(profile, { recursive: true, force: true });
+  }
+});
+
 test("an interrupted first copy leaves no partial site and can be retried", async () => {
   const root = mkdtempSync(join(tmpdir(), "webette-tutorial-"));
   try {
