@@ -59,9 +59,8 @@ function gitExecutable() {
 }
 
 async function git(root: string, args: string[], problem: GitProblem = "local", signal?: AbortSignal) {
-  console.log("Starting", root, args[0], gitExecutable());
   const child = Bun.spawn([gitExecutable(), ...options, "-C", root, ...args], {
-    stdin: "ignore", stdout: "pipe", stderr: "inherit", signal, timeout: 240_000,
+    stdin: "ignore", stdout: "pipe", stderr: "ignore", signal, timeout: 240_000,
     env: {
       ...process.env,
       GIT_DIR: undefined, GIT_WORK_TREE: undefined, GIT_INDEX_FILE: undefined,
@@ -85,7 +84,6 @@ async function git(root: string, args: string[], problem: GitProblem = "local", 
       throw new GitError("large");
     }
   }
-  console.log("Answer",await child.exited, JSON.stringify(output));
   if (await child.exited !== 0) throw new GitError(problem);
   return (output + decoder.decode()).replace(/\r?\n$/, "");
 }
@@ -96,12 +94,19 @@ async function revision(root: string) {
   return { branch: head.startsWith("refs/heads/") ? head.slice(11) : "", revision };
 }
 
-async function inspect(folder: string): Promise<Repository> {
+async function checkoutRoot(folder: string) {
   const found = repositoryRoot(folder);
   if (!found) throw new GitError("local");
   const root = realpathSync(found);
-  const top = await git(root, ["rev-parse", "--show-toplevel"]);
-  if (relative(root, realpathSync(top))) throw new GitError("local");
+  // Windows can give the picker a short name and Git the long name of
+  // the same folder. Ask Git whether there is a prefix inside the worktree.
+  const position = await git(root, ["rev-parse", "--is-inside-work-tree", "--show-prefix"]);
+  if (position.trimEnd() !== "true") throw new GitError("local");
+  return root;
+}
+
+async function inspect(folder: string): Promise<Repository> {
+  const root = await checkoutRoot(folder);
   const tracked = await git(root, ["ls-files", "-z", "--", ":(glob)**/webette.config.ts"]);
   const sites: Repository["sites"] = [];
   for (const file of new Set(tracked.split("\0"))) {
@@ -157,7 +162,6 @@ export function gitSites(pickFolder: () => Promise<string | null>, serving: () =
       const data = await work(task.signal);
       return { ok: true, data };
     } catch (error) {
-      console.log("Failure",error);
       if (task.signal.aborted) return { ok: false, reason: "cancelled" };
       if (error instanceof GitError && error.files) return { ok: false, reason: error.reason, files: error.files };
       return { ok: false, reason: error instanceof GitError ? error.reason : "local" };
@@ -199,9 +203,8 @@ export function gitSites(pickFolder: () => Promise<string | null>, serving: () =
     }),
     review: (folder: string) => run<GitReview>(async signal => {
       pending = undefined;
-      const root = repositoryRoot(folder);
-      if (!root) throw new GitError("local");
-      const source = await checkout(realpathSync(root));
+      const root = await checkoutRoot(folder);
+      const source = await checkout(root);
       const { head, branch, host, remote, ref, tracking } = source;
       // Fetch just the tracked branch. No implicit prune, tag or submodule updates.
       await git(root, ["fetch", "--quiet", "--no-tags", "--no-prune", "--no-recurse-submodules",
@@ -228,6 +231,7 @@ export function gitSites(pickFolder: () => Promise<string | null>, serving: () =
       if (!request || request.token !== token) throw new GitError("changed");
       const { source, to } = request;
       const { root } = source;
+      if (root !== await checkoutRoot(root)) throw new GitError("changed");
       const now = await checkout(root);
       if (now.head !== source.head || now.branch !== source.branch || now.url !== source.url ||
           now.tracking !== source.tracking || now.ref !== source.ref ||
