@@ -35,7 +35,7 @@ export function explain(problem: SiteProblem) {
       hint: t("problem.chooseRoute", { source: problem.source }),
     };
     case "busyPort": return {
-      title: t("problem.busyPort", { port: problem.port }), hint: t("problem.changePort"),
+      title: t("problem.busyPort", { port: problem.port }), hint: t("problem.temporaryPort"),
     };
     case "template": return {
       title: t("problem.template"),
@@ -54,8 +54,7 @@ export function describe(entry: Entry) {
       line: typeof params.line === "number" ? params.line : undefined }).hint;
   }
   if (entry.messageKey === "serve.portInUse" && typeof params.port === "number") {
-    const { title, hint } = explain({ kind: "busyPort", port: params.port });
-    return `${title}. ${hint}`;
+    return `${t("problem.busyPort", { port: params.port })}. ${t("problem.changePort")}`;
   }
   if (entry.messageKey === "build.success") return t("logs.pages", { count: Number(params.pages) });
   if (entry.messageKey === "build.exportModel.success") return t("logs.model");

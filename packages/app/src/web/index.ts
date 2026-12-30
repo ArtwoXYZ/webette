@@ -165,12 +165,17 @@ function showJournal(back?: () => void) {
 
 function showProblem(title: string, problem: SiteProblem | undefined, detail: string) {
   if (isPopupOpen()) return;
-  const root = state.siteDir;
   let action: PopupAction = { label: t("settings.logs"), onClick: showJournal };
   if (problem?.kind === "missingTemplates") {
     action = { label: t("label.folder"), onClick: () => openFolderPopup() };
-  } else if (problem?.kind === "busyPort" && root) {
-    action = { label: t("settings.site"), onClick: () => openSiteSettings(api, root, () => openSettings(t("settings.site"))) };
+  } else if (problem?.kind === "busyPort" && state.siteDir) {
+    action = {
+      label: t("problem.freePort"), quiet: true,
+      onClick: () => {
+        hidePopup();
+        return startServe(0);
+      },
+    };
   }
   const info = problem && explain(problem);
   showPopup(title, [action, { label: t("common.close") }],
@@ -468,7 +473,7 @@ function stopAlternation(): void {
   alternateTimer = null;
 }
 
-async function startServe(): Promise<void> {
+async function startServe(port?: number): Promise<void> {
   if (!state.siteDir) return;
   playClick();
   clearReaction();
@@ -477,7 +482,7 @@ async function startServe(): Promise<void> {
   startProgress();
   startAlternation();
 
-  const result = await api.serve(state.siteDir);
+  const result = await api.serve(state.siteDir, port);
   stopAlternation();
 
   if (!result.ok) {
