@@ -3,7 +3,7 @@
 Open a terminal in the webette repository. If you already have the source and its dependencies, skip to **Preview a site**. Otherwise install [Bun](https://bun.sh/) and Git, then run these three commands.
 
 ```sh
-git clone --branch dev https://tangled.org/artwo.xyz/webette
+git clone https://tangled.org/artwo.xyz/webette
 cd webette
 bun install --frozen-lockfile
 ```
@@ -37,4 +37,4 @@ Two inspection options work with `build`. Both leave existing pages in place, so
 
 Add `-v` or `--verbose` to see debug messages. Use `help` for the installed options and `--version` for the exact version.
 
-The `api` command starts a separate local control service. It can change files and start builds. You do not need it to publish or preview a site. See [the local API guide](https://tangled.org/artwo.xyz/webette/blob/dev/docs/local-api.md) before writing a client.
+The `api` command starts a separate local control service. It can change files and start builds. You do not need it to publish or preview a site. See [the local API guide](https://tangled.org/artwo.xyz/webette/blob/main/docs/local-api.md) before writing a client.

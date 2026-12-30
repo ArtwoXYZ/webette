@@ -15,9 +15,9 @@ Only use repositories you trust. webette looks for files named `webette.config.t
 
 For a private repository, set up access with your usual Git client first. For SSH, check the host key and make sure your key is available to the SSH agent. Keep passwords and tokens out of the address.
 
-## Try a repository with more than one site
+## Open the three webette sites
 
-Use `https://tangled.org/artwo.xyz/webette` and the branch `dev` to try the development version of the examples. Choose **websites**. Open **webette.org** for the home page, **hub.webette.org** for the catalogue, or **documentation** for this manual.
+Paste `https://tangled.org/artwo.xyz/webette` and leave **Branch** empty. The default branch, `main`, holds the files used to publish the sites. Choose **websites**. Open **webette.org** for the home page, **hub.webette.org** for the catalogue, or **documentation** for this manual.
 
 Press **Stop** before switching. Choose **Folder → Git repository → Choose another site**. You only need one copy of the repository. **Folder → Recent folders** remembers the individual sites.
 

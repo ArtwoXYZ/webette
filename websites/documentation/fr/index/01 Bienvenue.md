@@ -4,7 +4,7 @@ Ouvrez un carnet de voyage dans webette. Modifiez le texte d’une carte postale
 
 ## Votre première carte
 
-1. Téléchargez le [carnet de voyage au format ZIP](https://tangled.org/artwo.xyz/webette/raw/dev/websites/hub.webette.org/_templates/assets/downloads/starter-carnet.zip).
+1. Téléchargez le [carnet de voyage au format ZIP](https://hub.webette.org/assets/downloads/starter-carnet.zip).
 2. Dans webette, choisissez **Dossier → Insérer une cartouche**. Ouvrez le ZIP, puis appuyez sur **Insérer**. Donnez un nom au nouveau dossier et choisissez où le ranger.
 3. Cliquez sur **Test**, puis sur **Site web**. Dans **Notes**, ouvrez **Vol de nuit**. C’est une carte encore en brouillon.
 4. Cliquez sur **Dossier** dans la console. Ouvrez `02 Notes/03 Vol de nuit/02 Carte.md` avec un éditeur de texte. Écrivez une phrase et enregistrez. Retournez dans le navigateur pour la lire.

@@ -12,4 +12,4 @@ Remplacez `01 Bonjour.md` par `02 Consignes.md` et enregistrez. Les consignes du
 
 La carte postale et le film viennent aussi d’autres pages. Leurs noms se trouvent dans les deux autres fichiers de référence de ce dossier.
 
-[Réutiliser un bloc dans le manuel](https://tangled.org/artwo.xyz/webette/blob/dev/websites/documentation/fr/02%20Features/08%20Reuse%20a%20block/01%20Guide.md)
+[Réutiliser un bloc dans le manuel](https://doc.webette.org/fr/features/reuse-a-block/)

@@ -20,4 +20,4 @@ Include the version, what you tried, the first relevant error and the smallest f
 
 ## For plugin authors
 
-The logger exposes `debug`, `info`, `warn` and `error`, with a message key and optional values. A child logger keeps the same configuration and log file. The [local API](https://tangled.org/artwo.xyz/webette/blob/dev/docs/local-api.md) also offers a log stream for clients.
+The logger exposes `debug`, `info`, `warn` and `error`, with a message key and optional values. A child logger keeps the same configuration and log file. The [local API](https://tangled.org/artwo.xyz/webette/blob/main/docs/local-api.md) also offers a log stream for clients.

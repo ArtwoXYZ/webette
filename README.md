@@ -2,7 +2,7 @@
 
 **Your folders already know what your website wants to be.**
 
-[Download Nightly](https://github.com/ArtwoXYZ/webette/releases/tag/nightly) · [Manual](docs/README.md) · [Lire en français](README.fr.md)
+[Download Nightly](https://github.com/ArtwoXYZ/webette/releases/tag/nightly) · [Website](https://webette.org/) · [Catalogue](https://hub.webette.org/) · [Manual](https://doc.webette.org/) · [French README](README.fr.md)
 
 Put a photo and a text file in a folder called `02 Reception room`.
 A page called **Reception room** appears next to **Hotel lobby**.
@@ -43,10 +43,10 @@ to fix if a page fails to build.
 - **On another computer** — Once you’ve sent your edits from your Git
   client, use **Folder → Git repository → Check for changes** here.
   Review the files before updating. This affects the whole checkout,
-  including its other sites. [How Git works in webette](websites/documentation/04%20Cookbook/06%20Open%20from%20Git/01%20Guide.md).
+  including its other sites. [How Git works in webette](https://doc.webette.org/cookbook/open-from-git/).
 
 **Build** writes the finished pages to `_public/`. **Host** prepares
-[a copy for visitors](websites/documentation/04%20Cookbook/05%20Publish%20a%20folder/01%20Guide.md)
+[a copy for visitors](https://doc.webette.org/cookbook/publish-a-folder/)
 or [publishes via SFTP](docs/hosting.md). Git updates and publishing are
 separate actions.
 
@@ -72,7 +72,7 @@ and open **Mica** with **Folder → Choose a folder…**. Follow the
 [first exercise](starters/mica/_guide/en/01%20The%20first%20poster.md)
 to change the cover and background together.
 
-[Download the starters and plugins](websites/documentation/01%20Concept/04%20Learn%20more/01%20Guide.md)
+[Download the starters and plugins](https://hub.webette.org/)
 or [look through their source](plugins). Open site folders and install
 plugins from people you trust. Templates and plugins can run local code.
 See [privacy and sharing](docs/privacy.md).
@@ -95,20 +95,19 @@ my-site/
 Each file in an entry is a block. The numbers put the photo above the
 story. A template decides how those blocks look on the page.
 
-Read [the manual](docs/README.md) or explore
-[the home page](websites/webette.org). The home page,
+webette also builds [the home page](websites/webette.org),
 [the catalogue](websites/hub.webette.org) and
-[the documentation](websites/documentation) are webette folders too.
+[the documentation](websites/documentation). Each is a site folder you can open.
 
 ## Run from source
 
 The project lives on [Tangled](https://tangled.org/artwo.xyz/webette).
 The [GitHub mirror](https://github.com/ArtwoXYZ/webette) builds the desktop
-app and hosts the downloads. Use the development branch and [Bun](https://bun.sh/)
-to try the source.
+app and hosts the downloads. Both repositories open on `main`. Use
+[Bun](https://bun.sh/) to run the project from source.
 
 ```sh
-git clone --branch dev https://tangled.org/artwo.xyz/webette
+git clone https://tangled.org/artwo.xyz/webette
 cd webette
 bun install --frozen-lockfile
 bun run serve:tutorial
@@ -116,13 +115,16 @@ bun run serve:tutorial
 
 Open the address in the terminal. Press `Ctrl+C` to stop. Run
 `bun run dev:app` in a desktop session to launch the console.
-See [Contributing](CONTRIBUTING.md) for checks and pull requests.
+To open the project sites in the console, choose **Folder → Open from Git…**
+and paste the same address. Leave **Branch** empty, then choose **websites**.
+[Publish a site](docs/websites.md) directly from a reviewed commit on
+`main`. [Contributions](CONTRIBUTING.md) target `dev`.
 
 ## A spider with a cap
 
 Bebette has eight legs and a strong opinion on folder hierarchies.
 [Artwo](https://bsky.app/profile/artwo.xyz) drew her, built the first
-engine and [writes about how webette is made](websites/webette.org/how%20webette%20is%20made).
+engine and [writes about how webette is made](https://webette.org/how-webette-is-made/).
 
 [Report a problem](https://tangled.org/artwo.xyz/webette/issues) on Tangled.
 See the [changelog](CHANGELOG.md) for recent changes and the

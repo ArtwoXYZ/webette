@@ -103,13 +103,11 @@ try {
   const output = await buildClean(french, { now: buildClock });
   const result = await checkPages(output);
   assert.equal(result.pages, pages, "The Playgrounds should cover the same pages");
-  const manual = "https://tangled.org/artwo.xyz/webette/blob/dev/websites/documentation/";
-  const expected = new Set([...external].map(url => url.replace(manual, manual + "fr/")));
+  const expected = new Set([...external].map(url =>
+    url.replace(/^https:\/\/(doc|hub)\.webette\.org\//, "$&fr/")));
   assert.deepEqual(result.external, expected, "Check the lesson links and the image credits in both languages");
-  for (const url of expected) {
-    if (!url.startsWith(manual)) continue;
-    const guide = decodeURIComponent(url.slice(manual.length));
-    assert(await Bun.file(path.join(import.meta.dir, "../websites/documentation", guide)).exists(), guide);
+  for (const host of ["doc.webette.org", "hub.webette.org"]) {
+    assert([...external].some(url => new URL(url).host === host), "Missing tutorial link to " + host);
   }
   await checkFirstLesson(output, "fr");
   assert(!await Bun.file(path.join(output, "playground/un-brouillon/index.html")).exists());

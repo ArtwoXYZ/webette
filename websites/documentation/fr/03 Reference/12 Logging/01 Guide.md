@@ -20,4 +20,4 @@ Indiquez la version, ce que vous avez essayé, la première erreur utile et le m
 
 ## Depuis une extension
 
-Le journal accepte `debug`, `info`, `warn` et `error` avec une clé de message et des valeurs facultatives. Un journal enfant conserve la même configuration et le même fichier. L’[API locale](https://tangled.org/artwo.xyz/webette/blob/dev/docs/local-api.md) propose également un flux de messages pour les applications clientes.
+Le journal accepte `debug`, `info`, `warn` et `error` avec une clé de message et des valeurs facultatives. Un journal enfant conserve la même configuration et le même fichier. L’[API locale](https://tangled.org/artwo.xyz/webette/blob/main/docs/local-api.md) propose également un flux de messages pour les applications clientes.

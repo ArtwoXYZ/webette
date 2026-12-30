@@ -17,11 +17,11 @@ plugins: ["_plugins/entry-dates/entry-dates.js"],
 
 ## Téléchargements
 
-- [Dates des pages](https://tangled.org/artwo.xyz/webette/raw/dev/websites/hub.webette.org/_templates/assets/downloads/plugin-entry-dates.zip) lit la date de publication et la date de révision dans deux petits fichiers.
-- [Flux RSS](https://tangled.org/artwo.xyz/webette/raw/dev/websites/hub.webette.org/_templates/assets/downloads/plugin-rss.zip) prépare un fichier `feed.xml` avec les collections de votre choix.
-- [Vidéo](https://tangled.org/artwo.xyz/webette/raw/dev/websites/hub.webette.org/_templates/assets/downloads/plugin-video.zip) utilise FFmpeg pour créer une affiche, décrire la vidéo et, si vous le souhaitez, produire une copie MP4.
-- [Standard.site](https://tangled.org/artwo.xyz/webette/raw/dev/websites/hub.webette.org/_templates/assets/downloads/plugin-standard-site.zip) prépare les données pour un compte AT Protocol. Relisez `.webette/plugins/standard-site.json` avant tout envoi.
-- [Wayback Machine](https://tangled.org/artwo.xyz/webette/raw/dev/websites/hub.webette.org/_templates/assets/downloads/plugin-wayback.zip) prépare les demandes d’archivage des pages publiques du plan du site. Vérifiez `.webette/plugins/wayback.json` après la génération.
+- [Dates des pages](https://hub.webette.org/assets/downloads/plugin-entry-dates.zip) lit la date de publication et la date de révision dans deux petits fichiers.
+- [Flux RSS](https://hub.webette.org/assets/downloads/plugin-rss.zip) prépare un fichier `feed.xml` avec les collections de votre choix.
+- [Vidéo](https://hub.webette.org/assets/downloads/plugin-video.zip) utilise FFmpeg pour créer une affiche, décrire la vidéo et, si vous le souhaitez, produire une copie MP4.
+- [Standard.site](https://hub.webette.org/assets/downloads/plugin-standard-site.zip) prépare les données pour un compte AT Protocol. Relisez `.webette/plugins/standard-site.json` avant tout envoi.
+- [Wayback Machine](https://hub.webette.org/assets/downloads/plugin-wayback.zip) prépare les demandes d’archivage des pages publiques du plan du site. Vérifiez `.webette/plugins/wayback.json` après la génération.
 
 Avec les réglages par défaut, tout reste sur votre ordinateur. Pour les deux dernières extensions, le README explique comment autoriser un envoi. Vérifiez d’abord la destination et la liste des pages. Conservez vos identifiants en dehors du dossier du site.
 

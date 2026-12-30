@@ -4,4 +4,4 @@ Webette Nightly is the test version for Mac, Windows and Linux. Choose **Folder*
 
 [Choose a download](url: https://github.com/ArtwoXYZ/webette/releases/tag/nightly, class: button)
 
-[Code on Tangled](https://tangled.org/artwo.xyz/webette/tree/dev) · [News on Bluesky](https://bsky.app/profile/artwo.xyz)
+[Code on Tangled](https://tangled.org/artwo.xyz/webette/tree/main) · [News on Bluesky](https://bsky.app/profile/artwo.xyz)

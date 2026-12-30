@@ -13,7 +13,7 @@ The copy comes from a fresh build. Your preview can include drafts and a reload 
 
 ## Publish from the desktop app
 
-If your host supports the [webette SFTP setup](https://tangled.org/artwo.xyz/webette/blob/dev/docs/hosting.md), choose **Host → Publish via SFTP…**. Enter the SSH alias and domain your administrator gave you. Choose **Check changes** to see how many files will appear, change or disappear.
+If your host supports the [webette SFTP setup](https://tangled.org/artwo.xyz/webette/blob/main/docs/hosting.md), choose **Host → Publish via SFTP…**. Enter the SSH alias and domain your administrator gave you. Choose **Check changes** to see how many files will appear, change or disappear.
 
 Check the domain before choosing **Publish**. The app sends the copy you just reviewed. If you edit a file in the meantime, cancel and check again to include the edit. To go back, choose **Host → Previous version…**, check the changes and select **Restore**.
 

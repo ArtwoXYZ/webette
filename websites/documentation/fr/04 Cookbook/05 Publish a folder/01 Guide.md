@@ -13,7 +13,7 @@ webette génère la copie à neuf. L’aperçu peut contenir des brouillons et u
 
 ## Envoyez le site depuis la console
 
-Si votre hébergeur propose un [accès SFTP configuré pour webette](https://tangled.org/artwo.xyz/webette/blob/dev/docs/hosting.md), choisissez **Publier → Publier par SFTP…**. Saisissez l’alias SSH et le domaine convenus avec l’administrateur. Cliquez sur **Voir les changements** pour connaître le nombre de fichiers ajoutés, modifiés ou retirés.
+Si votre hébergeur propose un [accès SFTP configuré pour webette](https://tangled.org/artwo.xyz/webette/blob/main/docs/hosting.md), choisissez **Publier → Publier par SFTP…**. Saisissez l’alias SSH et le domaine convenus avec l’administrateur. Cliquez sur **Voir les changements** pour connaître le nombre de fichiers ajoutés, modifiés ou retirés.
 
 Vérifiez le domaine avant de cliquer sur **Publier**. webette envoie la copie que vous venez de vérifier. Si vous modifiez entre-temps une page que vous voulez inclure, annulez et relancez la vérification. Pour revenir en arrière, choisissez **Publier → Version précédente…**, relisez les changements et cliquez sur **Rétablir**.
 

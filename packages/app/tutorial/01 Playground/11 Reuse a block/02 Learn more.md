@@ -12,4 +12,4 @@ Replace `01 Hello.md` with `02 Instructions.md` and save. The instructions from 
 
 The postcard and the film come from other pages too. The other two references in this folder tell webette where to find them.
 
-[Read the guide to reused blocks](https://tangled.org/artwo.xyz/webette/blob/dev/websites/documentation/02%20Features/08%20Reuse%20a%20block/01%20Guide.md)
+[Read the guide to reused blocks](https://doc.webette.org/features/reuse-a-block/)

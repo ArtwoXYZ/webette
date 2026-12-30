@@ -2,7 +2,7 @@
 
 **Ce sont vos dossiers qui organisent votre site web.**
 
-[Télécharger Nightly](https://github.com/ArtwoXYZ/webette/releases/tag/nightly) · [Manuel](docs/README.md) · [Read in English](README.md)
+[Télécharger Nightly](https://github.com/ArtwoXYZ/webette/releases/tag/nightly) · [Site](https://webette.org/fr/) · [Catalogue](https://hub.webette.org/fr/) · [Manuel](https://doc.webette.org/fr/) · [Read in English](README.md)
 
 Un dossier par projet pour un portfolio, un dossier par billet pour un blog.
 Glissez une photo et un texte dans un nouveau dossier et une page apparaît.
@@ -43,16 +43,16 @@ ouvrez **Réglages → Mises à jour** et choisissez **Vérifier**.
 - **Sur plusieurs ordinateurs** — Envoyez vos modifications avec votre outil
   Git habituel. Sur l’autre machine, choisissez **Dossier → Dépôt Git →
   Voir les changements**. Vérifiez la liste avant de mettre à jour le dossier.
-  [Le guide Git](websites/documentation/fr/04%20Cookbook/06%20Open%20from%20Git/01%20Guide.md)
+  [Le guide Git](https://doc.webette.org/fr/cookbook/open-from-git/)
   explique le cas des dépôts qui contiennent plusieurs sites.
 
 **Générer** écrit le site dans `_public/`. **Publier** prépare
-[une copie pour votre hébergeur](websites/documentation/fr/04%20Cookbook/05%20Publish%20a%20folder/01%20Guide.md)
+[une copie pour votre hébergeur](https://doc.webette.org/fr/cookbook/publish-a-folder/)
 ou l’envoie [par SFTP](docs/hosting.md). Une mise à jour Git laisse le site en ligne intact.
 
 ## Partez d’un exemple
 
-[Choisissez une cartouche](websites/documentation/fr/01%20Concept/04%20Learn%20more/01%20Guide.md).
+[Choisissez une cartouche](https://hub.webette.org/fr/starters/).
 Ouvrez **Dossier → Insérer une cartouche…**, sélectionnez le ZIP et
 glissez la cartouche dans la fente. Nommez le dossier, puis choisissez
 où le créer.
@@ -80,11 +80,11 @@ La configuration et les extensions peuvent exécuter du code sur votre ordinateu
 Le projet et les [tickets](https://tangled.org/artwo.xyz/webette/issues)
 sont sur [Tangled](https://tangled.org/artwo.xyz/webette).
 Le [miroir GitHub](https://github.com/ArtwoXYZ/webette) sert à fabriquer et
-à distribuer l’application. Avec [Bun](https://bun.sh/) et Git, vous pouvez
-essayer la branche de développement.
+à distribuer l’application. Les deux dépôts s’ouvrent sur `main`.
+Avec [Bun](https://bun.sh/) et Git, lancez le projet depuis ses sources.
 
 ```sh
-git clone --branch dev https://tangled.org/artwo.xyz/webette
+git clone https://tangled.org/artwo.xyz/webette
 cd webette
 bun install --frozen-lockfile
 bun run dev:app
@@ -92,10 +92,15 @@ bun run dev:app
 
 La [vitrine](websites/webette.org), le [catalogue](websites/hub.webette.org)
 et le [manuel](websites/documentation) sont eux-mêmes des dossiers webette.
-[Artwo](https://bsky.app/profile/artwo.xyz) a dessiné Bebette et raconte
-[la fabrication de webette](websites/webette.org/fr/fabrication).
+Dans **Dossier → Ouvrir depuis Git…**, collez la même adresse, laissez
+**Branche** vide et choisissez **websites**. Chaque site se
+[publie depuis `main`](docs/websites.md) dès que ses changements sont validés.
+Les contributions passent par `dev`.
 
-[Contribuer](CONTRIBUTING.md) · [Nouveautés](CHANGELOG.md) · [Préparer une version](docs/versioning.md)
+[Artwo](https://bsky.app/profile/artwo.xyz) a dessiné Bebette et raconte
+[la fabrication de webette](https://webette.org/fr/fabrication/).
+
+[Contribuer](CONTRIBUTING.md) · [Nouveautés](CHANGELOG.md) · [Préparer une version de l’application](docs/versioning.md)
 
 Le [code](LICENSE) est sous licence Apache 2.0. Les textes et les illustrations
 sont sous [CC BY 4.0](LICENSES/CC-BY-4.0.txt), sauf mention contraire.
