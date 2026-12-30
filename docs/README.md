@@ -6,8 +6,10 @@ Choose [English](../websites/documentation/index/01%20Welcome.md) or
 [français](../websites/documentation/fr/index/01%20Bienvenue.md).
 Each article has a folder and a Markdown file. The two editions use the
 same folder names. In French, `name.webt` supplies the title. To read the
-[manual](../websites/documentation) with working navigation, run this
-command from the repository root and follow the address in the terminal.
+[manual](../websites/documentation) with working navigation, open
+`websites/documentation` in the desktop app and choose **Test → Website**.
+You can also run this command from the repository root and follow the
+address in the terminal.
 
 ```sh
 bun run packages/engine/src/cli.ts serve websites/documentation --port 0
@@ -67,6 +69,7 @@ bun run packages/engine/src/cli.ts serve websites/documentation --port 0
 | [Make a reading list](../websites/documentation/04%20Cookbook/03%20Make%20a%20reading%20list/01%20Guide.md) | [Faire une liste de lecture](../websites/documentation/fr/04%20Cookbook/03%20Make%20a%20reading%20list/01%20Guide.md) |
 | [Offer an RSS feed](../websites/documentation/04%20Cookbook/04%20Offer%20an%20RSS%20feed/01%20Guide.md) | [Proposer un flux RSS](../websites/documentation/fr/04%20Cookbook/04%20Offer%20an%20RSS%20feed/01%20Guide.md) |
 | [Publish a folder](../websites/documentation/04%20Cookbook/05%20Publish%20a%20folder/01%20Guide.md) | [Mettre le site en ligne](../websites/documentation/fr/04%20Cookbook/05%20Publish%20a%20folder/01%20Guide.md) |
+| [Open from Git](../websites/documentation/04%20Cookbook/06%20Open%20from%20Git/01%20Guide.md) | [Ouvrir un site depuis Git](../websites/documentation/fr/04%20Cookbook/06%20Open%20from%20Git/01%20Guide.md) |
 
 ## For contributors
 

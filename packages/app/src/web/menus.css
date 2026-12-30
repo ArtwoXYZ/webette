@@ -386,7 +386,7 @@ body:not(.powered-off) #console-panel[inert] .fx-blink::after {
 .about img { width: 30%; filter: invert(88%) sepia(9%) saturate(554%) hue-rotate(52deg); }
 
 
-#site-settings, .starter-details, .hosting {
+#site-settings, .starter-details, .hosting, .git-source, .git-review {
     display: grid;
     gap: 0.85em;
     padding: 0.3em;
@@ -427,6 +427,22 @@ body:not(.powered-off) #console-panel[inert] .fx-blink::after {
 }
 .popup-frame input:not([type="checkbox"]) { cursor: text; }
 .popup-frame input::placeholder { color: #b7b7ad; }
+.git-source { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1em 1.15em; }
+.git-source label { grid-template-columns: minmax(0, 1fr); gap: 0.4em; }
+.git-source :is(label:has([name="url"]), p) { grid-column: 1 / -1; }
+.git-source p, .git-review p { line-height: 1.4; max-width: 62ch; text-wrap: pretty; }
+.git-source [role="alert"] { color: var(--gold); }
+.git-source [aria-invalid] { border-color: var(--gold); }
+.git-review strong { color: var(--sage); font: bold 1em/1.35 var(--font-main); }
+.git-review summary { cursor: pointer; list-style: disclosure-closed inside; display: list-item; padding-block: 0.3em; }
+.git-review details[open] summary { list-style-type: disclosure-open; }
+.git-review summary:is(:hover, :focus-visible) { color: var(--gold); }
+.git-files { font: 400 max(13px, 0.82em)/1.6 var(--font-main); user-select: text; -webkit-user-select: text; }
+.git-files li { border-top: 1px dotted var(--rule); padding: 0.22em 0; }
+.git-review li::first-letter { color: var(--gold); }
+@container (max-width: 480px) {
+    .git-source { grid-template-columns: minmax(0, 1fr); }
+}
 .popup-frame input[type="checkbox"] {
     display: grid;
     place-items: center;

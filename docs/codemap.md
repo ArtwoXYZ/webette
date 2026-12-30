@@ -58,6 +58,7 @@ webette/
 - CLI + config: `packages/engine/src/cli.ts`, `packages/engine/src/config/env.ts`, `packages/engine/src/config/site.ts`, `packages/engine/webette.tool.ts`
 - Local API: `packages/engine/src/core/api.ts` (webette api server); public entrypoint: `packages/engine/src/index.ts`
 - Desktop app: `packages/app/src/bun/` (main process: in-process API, UI HTTP server, RPC bridge), `packages/app/src/web/` (console design, UI state machine, API client, 8-bit sounds)
+- Desktop Git: `packages/app/src/bun/git.ts` (local client, site discovery, review and confirmation), `packages/app/src/web/git.ts` (Folder menu), `packages/app/src/shared/git.ts` (shared message types)
 - Scan + routes: `packages/engine/src/core/scan/**`, `packages/engine/src/core/routes.ts`, `packages/engine/src/core/targets.ts`
 - Resolve + block types: `packages/engine/src/core/resolve/**`, `packages/engine/src/core/block-types/**`
 - Build + render: `packages/engine/src/core/build/**`, `packages/engine/src/core/templates/engine.ts`, `packages/engine/src/core/templates/**`

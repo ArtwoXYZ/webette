@@ -2,57 +2,53 @@
 
 **Your folders already know what your website wants to be.**
 
+[Download Nightly](https://github.com/ArtwoXYZ/webette/releases/tag/nightly) · [Manual](docs/README.md) · [Lire en français](README.fr.md)
+
 Put a photo and a text file in a folder called `02 Reception room`.
 A page called **Reception room** appears next to **Hotel lobby**.
 Change the number to move the page. Add `draft.webt` to keep it for later.
 
 ![Two folders in Notes become two illustrated pages on a website, with Bebette between the windows.](.tangled/assets/desk.png)
 
-webette is for people who want a little place of their own on the web.
-Give each project in your portfolio a folder, or make one per blog post.
-The editor is your file explorer. Your writing, pictures and templates
-live together on your computer. Copy the folder and you have the whole project.
+webette turns a folder into a static website. Give each project in your
+portfolio a folder, or make one per blog post. Your writing, pictures and
+templates live together on your computer. Copy the folder and you have the
+whole site.
 
-## Take it for a spin
+## Try the desktop app
 
-The desktop app is in alpha. [Download Webette Nightly](https://github.com/ArtwoXYZ/webette/releases/tag/nightly)
-for Mac (Apple Silicon), Windows (x64) or Linux (x64). Open **Folder → Tutorial**
-to try it out. **Folder → Previous tutorial** reopens any earlier exercises
-you worked on. Use a copy when trying your own site. In **Settings → Updates**,
-you can check for a new edition, download it and restart when you’re ready.
+[Webette Nightly](https://github.com/ArtwoXYZ/webette/releases/tag/nightly) is
+the test edition for Mac (Apple Silicon), Windows x64 and Linux x64.
+It has its own settings and keeps a separate Playground in each language.
 
-To try the tutorial from [`dev` on Tangled](https://tangled.org/artwo.xyz/webette/tree/dev)
-with [Bun](https://bun.sh/), run these commands.
+1. Choose **Folder → Tutorial**. Press **Test**, then **Website**.
+2. Choose **Let’s go!** in the browser. Back in the console, press **Folder**
+   while the preview is running.
+3. Open [01 Hello.md](packages/app/tutorial/01%20Playground/01%20Change%20a%20word/01%20Hello.md)
+   in a text editor. Replace “Bebette” with your name and save. Look at
+   the same page in the browser.
 
-```sh
-git clone --branch dev https://tangled.org/artwo.xyz/webette
-cd webette
-bun install --frozen-lockfile
-bun run serve:tutorial
-```
+Press **Stop** to end the preview. **Settings → Updates** checks for a new
+Nightly when you ask. **Settings → Activity log** helps you find the file
+to fix if a page fails to build.
 
-Open the address printed in the terminal and choose **Let’s go!**.
-Replace “Bebette” with your name in
-[01 Hello.md](packages/app/tutorial/01%20Playground/01%20Change%20a%20word/01%20Hello.md).
-Save the file to see your name on the page. Press `Ctrl+C` in the terminal
-when you are done.
+## Open your own site
 
-For the desktop console, run `bun run dev:app` in a desktop session.
-Choose **Folder**, open the tutorial or a site folder, press **Test**,
-then **Website**. **Build** writes the finished pages to `_public/`.
-**Host → Prepare a copy…** creates a folder you can upload to
-[any static host](websites/documentation/04%20Cookbook/05%20Publish%20a%20folder/01%20Guide.md).
-The desktop app can also [publish and restore versions over SFTP](docs/hosting.md)
-on a server prepared for webette.
+- **On this computer** — Choose **Folder → Choose a folder…** and select
+  the folder that holds your site.
+- **In Git** — With [Git](https://git-scm.com/downloads) installed, choose
+  **Folder → Open from Git…**. Paste an HTTPS or SSH clone address, choose
+  where to keep the copy and select a site. You can reopen it offline from
+  **Recent folders**.
+- **On another computer** — Once you’ve sent your edits from your Git
+  client, use **Folder → Git repository → Check for changes** here.
+  Review the files before updating. This affects the whole checkout,
+  including its other sites. [How Git works in webette](websites/documentation/04%20Cookbook/06%20Open%20from%20Git/01%20Guide.md).
 
-Menus open over the console. Use the mouse or the arrow keys and Enter.
-Escape goes back one screen. **Settings → Activity log** shows what
-changed while you worked. Filter the log to find a warning or the file
-and line to check when a template breaks.
-
-In **Settings → Music**, choose the console theme, Artwo’s lo-fi mix or
-no music. The volume slider changes the music. **Mute** turns off all
-sounds, including button clicks.
+**Build** writes the finished pages to `_public/`. **Host** prepares
+[a copy for visitors](websites/documentation/04%20Cookbook/05%20Publish%20a%20folder/01%20Guide.md)
+or [publishes via SFTP](docs/hosting.md). Git updates and publishing are
+separate actions.
 
 ## Make something of your own
 
@@ -104,14 +100,32 @@ Read [the manual](docs/README.md) or explore
 [the catalogue](websites/hub.webette.org) and
 [the documentation](websites/documentation) are webette folders too.
 
+## Run from source
+
+The project lives on [Tangled](https://tangled.org/artwo.xyz/webette).
+The [GitHub mirror](https://github.com/ArtwoXYZ/webette) builds the desktop
+app and hosts the downloads. Use the development branch and [Bun](https://bun.sh/)
+to try the source.
+
+```sh
+git clone --branch dev https://tangled.org/artwo.xyz/webette
+cd webette
+bun install --frozen-lockfile
+bun run serve:tutorial
+```
+
+Open the address in the terminal. Press `Ctrl+C` to stop. Run
+`bun run dev:app` in a desktop session to launch the console.
+See [Contributing](CONTRIBUTING.md) for checks and pull requests.
+
 ## A spider with a cap
 
 Bebette has eight legs and a strong opinion on folder hierarchies.
 [Artwo](https://bsky.app/profile/artwo.xyz) drew her, built the first
 engine and [writes about how webette is made](websites/webette.org/how%20webette%20is%20made).
 
-[Issues and pull requests](CONTRIBUTING.md) live on Tangled. Work starts
-on `dev`. See the [changelog](CHANGELOG.md) for recent changes and the
+[Report a problem](https://tangled.org/artwo.xyz/webette/issues) on Tangled.
+See the [changelog](CHANGELOG.md) for recent changes and the
 [release guide](docs/versioning.md) for desktop builds.
 
 The [source code](LICENSE) is under Apache 2.0. The documentation and

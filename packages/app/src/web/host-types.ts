@@ -15,6 +15,7 @@ import type { AudioSettings } from "../shared/audio-settings";
 import type { Locale } from "./i18n";
 import type { WindowFrame } from "../shared/window-frame";
 import type { UpdateAction, UpdateResult } from "../shared/nightly";
+import type { GitResult, GitReview, GitSource, Repository } from "../shared/git";
 
 export type HostRequests = {
   apiFetch: {
@@ -29,6 +30,7 @@ export type HostRequests = {
       events: string;
       selfCheck?: boolean;
       nightly?: string;
+      git?: boolean;
       hosting: "desktop" | "copy" | "off";
       recentFolders: string[];
       locale: Locale | null;
@@ -52,7 +54,15 @@ export type HostRequests = {
   confirmPublication: { params: { token: string }; response: PublicationResult<{ unlocked: boolean }> };
   cancelPublication: { params: { token: string }; response: boolean };
   pickFolder: { params: undefined; response: string | null };
-  rememberRecentFolder: { params: { path: string }; response: string[] };
+  rememberRecentFolder: {
+    params: { path: string };
+    response: { folders: string[]; repository?: string; browse?: Repository };
+  };
+  gitClone: { params: GitSource; response: GitResult<Repository> };
+  gitOpen: { params: { folder: string }; response: GitResult<Repository> };
+  gitReview: { params: { folder: string }; response: GitResult<GitReview> };
+  gitApply: { params: { token: string }; response: GitResult<Repository> };
+  gitCancel: { params: undefined; response: boolean };
   setAudio: { params: AudioSettings; response: AudioSettings };
   setLocale: { params: { locale: Locale }; response: Locale };
   openExternal: { params: { url: string }; response: boolean };

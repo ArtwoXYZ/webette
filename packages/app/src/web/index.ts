@@ -1,4 +1,6 @@
 import { openHosting } from "./publish";
+import { openGit } from "./git";
+import type { Repository } from "../shared/git";
 import { showNightly } from "./nightly";
 import { insertStarter } from "./cartridge";
 import { checkConsole } from "./check";
@@ -107,6 +109,8 @@ interface AppState {
   ui: UiState;
   nightly?: string;
   hosting: "desktop" | "copy" | "off";
+  git: boolean;
+  repository?: string;
   siteDir: string | null;
   hasTutorial: boolean;
   previousTutorials: Partial<Record<Locale, string>>;
@@ -118,6 +122,7 @@ interface AppState {
 const state: AppState = {
   ui: "booting",
   hosting: "off",
+  git: false,
   siteDir: null,
   hasTutorial: false,
   previousTutorials: {},
@@ -288,10 +293,12 @@ function rejectAction(message: string): void {
 }
 
 async function mountSite(dir: string, remember = false): Promise<void> {
+  let repository: string | undefined;
   if (remember) {
-    state.recentFolders = await host.rememberRecentFolder({
-      path: dir,
-    });
+    const selection = await host.rememberRecentFolder({ path: dir });
+    repository = selection.repository;
+    if (selection.browse) return gitMenu(selection.browse);
+    state.recentFolders = selection.folders;
     if (!state.recentFolders.includes(dir)) {
       playError();
       showPopup(t("folder.unavailable"), [
@@ -301,6 +308,7 @@ async function mountSite(dir: string, remember = false): Promise<void> {
     }
   }
   if (state.siteDir !== dir) { activity.clear(); clearReaction(); }
+  state.repository = repository;
   state.siteDir = dir;
   state.ui = "mounted";
   playSuccess();
@@ -343,6 +351,21 @@ function openRecentFolders() {
   showMenu(t("folder.recent"), items, { paths: true, back: () => openFolderPopup(t("folder.recent")) });
 }
 
+function gitMenu(browse?: Repository) {
+  return openGit({
+    repository: state.repository, browse, current: state.siteDir,
+    mount: folder => mountSite(folder, true),
+    forget: () => {
+      state.siteDir = null;
+      state.repository = undefined;
+      state.ui = "idle";
+      activity.clear();
+      clearReaction();
+    },
+    back: () => openFolderPopup(t(browse ? "folder.choose" : state.repository ? "git.title" : "git.open")),
+  });
+}
+
 function openFolderPopup(focus?: string): void {
   const { hasTutorial, recentFolders } = state;
   const items: PopupAction[] = [{
@@ -370,6 +393,10 @@ function openFolderPopup(focus?: string): void {
   items.push({
     label: t("starter.insert"),
     onClick: () => insertStarter(dir => mountSite(dir, true), () => openFolderPopup(t("starter.insert"))),
+  });
+  if (state.git) items.push({
+    label: t(state.repository ? "git.title" : "git.open"),
+    onClick: () => gitMenu(),
   });
   showMenu(t(state.siteDir ? "folder.replacePrompt" : "folder.mountPrompt"), items, { pose: "magic", focus });
 }
@@ -723,6 +750,7 @@ async function prepareApp(): Promise<void> {
   if (bootstrap.selfCheck) void appReady.then(() => checkConsole(isFrameless));
   activity.connect(bootstrap.events);
   state.hosting = bootstrap.hosting;
+  state.git = !!bootstrap.git;
   state.nightly = bootstrap.nightly;
   state.hasTutorial = bootstrap.hasTutorial;
   state.previousTutorials = bootstrap.previousTutorials;

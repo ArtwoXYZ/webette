@@ -2,6 +2,7 @@ import "./env";
 import { hasTutorial, openTutorial, previousTutorials } from "../shared/tutorial";
 import { audioSettings, type AudioSettings } from "../shared/audio-settings";
 import { publisher } from "./publication";
+import { gitSites, repositoryRoot } from "./git";
 import { nightlyUpdates } from "./nightly";
 import { saveCopy } from "../shared/site-copy";
 import { MAX_RECENT_FOLDERS, rememberFolder } from "../shared/recent-folders";
@@ -152,10 +153,17 @@ function updateAppState(patch: Partial<AppState>) {
   );
 }
 
-function rememberRecentFolder(folder: string): string[] {
+async function rememberRecentFolder(folder: string) {
+  const repository = repositoryRoot(folder);
+  if (repository === folder && !fs.existsSync(path.join(folder, "webette.config.ts"))) {
+    // A site can rely entirely on engine defaults. Only intercept a repository
+    // folder if there really are other sites inside it to choose from.
+    const listing = await repos.open(folder);
+    if (listing.ok && listing.data.sites.length) return { folders: loadAppState().recentFolders, browse: listing.data };
+  }
   const recentFolders = rememberFolder(loadAppState().recentFolders, folder);
   updateAppState({ recentFolders });
-  return recentFolders;
+  return { folders: recentFolders, repository };
 }
 
 // ── Actions outside the app ─────────────────────────────────────
@@ -209,6 +217,7 @@ const windowRequests: string[] = [];
 
 const slot = cartridgeSlot();
 const publications = publisher(logger);
+const repos = gitSites(pickFolder, async () => !!(await apiStatus()).serve);
 let copyPath: string | undefined;
 
 async function pickFolder() {
@@ -236,7 +245,7 @@ const rpc = defineElectrobunRPC<AppRPC>("bun", {
         return {
           hasTutorial: !!tutorialRoot,
           previousTutorials: tutorialRoot ? previousTutorials(tutorialRoot, installed ? userData : undefined) : {},
-          events: bridge.events, hosting: "desktop", selfCheck: !!selfCheckFile, nightly: nightly?.edition, ...state,
+          events: bridge.events, hosting: "desktop", git: true, selfCheck: !!selfCheckFile, nightly: nightly?.edition, ...state,
         };
       },
       updateNightly: async (params: unknown) => {
@@ -259,7 +268,12 @@ const rpc = defineElectrobunRPC<AppRPC>("bun", {
         checkResult = params as HostRequests["reportCheck"]["params"];
         return true;
       },
-      pickFolder,
+      pickFolder: selfCheckFile ? () => path.join(path.dirname(selfCheckFile), "sites") : pickFolder,
+      gitClone: (params: unknown) => repos.clone(params as HostRequests["gitClone"]["params"]),
+      gitOpen: (params: unknown) => repos.open((params as { folder: string }).folder),
+      gitReview: (params: unknown) => repos.review((params as { folder: string }).folder),
+      gitApply: (params: unknown) => repos.apply((params as { token: string }).token),
+      gitCancel: () => repos.cancel(),
       prepareCopy: async (params: unknown) => {
         const { root } = params as HostRequests["prepareCopy"]["params"];
         const parent = selfCheckFile ? path.dirname(selfCheckFile) : await pickFolder();
@@ -363,6 +377,7 @@ setWindowFrame = ({ x, y, width, height }) =>
 // Graceful shutdown: stop an active serve + the API before the
 // default exit-on-last-window-closed kicks in.
 win.on("close", () => {
+  repos.cancel();
   publications.discard();
   uiServer.stop(true);
   void api.stop();

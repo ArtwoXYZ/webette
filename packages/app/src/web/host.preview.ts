@@ -43,6 +43,12 @@ export const host: Host = {
   reviewPublication: async () => ({ ok: false, reason: "client" }),
   confirmPublication: async () => ({ ok: false, reason: "client" }),
   cancelPublication: async () => false,
+  // Git addresses and repository access stay in the native console.
+  gitClone: async () => ({ ok: false, reason: "missing" }),
+  gitOpen: async () => ({ ok: false, reason: "missing" }),
+  gitReview: async () => ({ ok: false, reason: "missing" }),
+  gitApply: async () => ({ ok: false, reason: "missing" }),
+  gitCancel: async () => false,
   insertStarter: async () => {
     const archive = window.prompt("Absolute path to the starter ZIP on the preview machine")?.trim();
     return archive ? ask("insertStarter", { archive }) : null;

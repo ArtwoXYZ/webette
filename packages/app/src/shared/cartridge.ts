@@ -1,4 +1,5 @@
 /** A starter is a small, ready-to-open site with a label. Never run code to inspect it. */
+import { portableName } from "./portable-name";
 import * as path from "node:path";
 import { lstat, mkdir, readFile, rmdir, unlink, writeFile } from "node:fs/promises";
 import { unzipSync, zipSync } from "fflate";
@@ -27,12 +28,6 @@ export interface StarterManifest {
 export type Cartridge = StarterManifest & { picture: string; token: string };
 export type StarterResult<T> = { ok: true; data: T } |
   { ok: false; reason: "invalid" | "version" | "name" | "exists" | "write" | "changed" };
-
-export function portableName(name: string) {
-  return typeof name === "string" && name.length <= 96 && !!name && !name.startsWith(".") &&
-    !/[<>:"/\\|?*\x00-\x1f]|[. ]$/.test(name) && name === name.trim() &&
-    !/^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(name);
-}
 
 // Use one reproducible, data-only configuration for every starter. Existing
 // sites and personal edits still use the full TypeScript loader as usual.

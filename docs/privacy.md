@@ -72,6 +72,29 @@ starter you did not write. The media folders and template assets use
 relative destinations inside the output. The live journal passes through a
 local, per-launch URL. The console keeps the latest 200 entries in memory.
 
+## Open from Git
+
+The desktop app uses your installed Git client. Use repositories you
+trust. **Open from Git** creates a new local folder and its Git history.
+Git records the address in the checkout. webette keeps the chosen site
+folder in Recent folders. Use an HTTPS address without credentials or SSH
+with a verified host and a key already available on this computer.
+
+To find sites, webette reads tracked filenames without loading the site's
+configuration. If you choose a repository folder with no configuration
+at the top, it also looks for sites inside. Reopening an ordinary site
+does not check for updates. Git commands use your local Git setup, including
+credential helpers and any configured file filters. The console disables
+Git hooks and does not request submodules.
+
+**Check for changes** contacts the tracked remote for the branch. This
+can download Git objects and refresh the remote-tracking reference, even
+if you cancel. Only **Update folder** advances the working files. It
+applies to the entire checkout, including sibling sites. Read changes to
+settings and plugins before using the updated site. The app does not
+commit, push, stash, reset or publish as part of this operation. The
+browser preview and control API have no Git commands.
+
 ## Optional publishing plugins
 
 The Wayback and Standard.site plugins create local plans and receipts in
