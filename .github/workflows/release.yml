@@ -75,6 +75,8 @@ jobs:
       - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
+      # Use the runner's real temp directory, including Windows short names.
+      - run: bun test packages/app/src/bun/git.test.ts
       - run: bun run package:app
 
       # The libraries the Linux app asks of the system, a screen, and a way

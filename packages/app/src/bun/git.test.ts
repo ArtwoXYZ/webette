@@ -115,6 +115,18 @@ test("recognize linked worktrees and list tracked regular configurations without
   }
 });
 
+test("require Git to confirm the working folder, including below a short Windows temp path", async () => {
+  using fixture = project();
+  const { service, remote } = fixture;
+  const opened = success(await service.open(join(remote, home)));
+  expect(opened.root).toBe(remote);
+  expect(opened.sites.map(site => site.relative)).toEqual([manual, home]);
+  // The marker is still here, but Git now considers its parent the root.
+  git(remote, "config", "core.worktree", "../..");
+  expect(await service.open(remote)).toEqual({ ok: false, reason: "local" });
+  expect(await service.review(remote)).toEqual({ ok: false, reason: "local" });
+});
+
 test("reserve a fresh folder even if the existing destination is empty", async () => {
   using fixture = project();
   mkdirSync(fixture.root);
