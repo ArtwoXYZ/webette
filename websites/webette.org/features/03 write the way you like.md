@@ -1,17 +1,17 @@
-## A night at the hotel
+## What goes on a page
 
-### Start with a few lines
+### A photo below the text
 
-Write about your arrival in `01 Arrival.txt`. For headings, links or a list of places to eat, try a Markdown file like `01 Arrival.md`.
+Put `01 Visit.txt` and `02 Lobby.jpg` in a folder called `Hotel lobby`. The folder gives the page its title. The text comes first, with the photo just below it. Each file is a **block**.
 
-### Put the photo where it belongs
+### The same photo between paragraphs
 
-Add `02 Lobby.jpg` to put it after the text. If you’d like it in the middle of the story, write `![The lobby](block: 02 Lobby.jpg)` where you want it in the Markdown file.
+Rename the text file to `01 Visit.md` to use Markdown. Type `![The red carpet in the lobby](block: 02 Lobby.jpg)` where you want the photo to appear. [See how to add a caption](https://doc.webette.org/features/images/).
 
-### A smaller photo for a smaller screen
+### Smaller images for phones
 
-Keep the original photo. webette can make copies in a range of sizes and formats, including WebP. The browser picks a size that fits the reader’s screen.
+Keep the original in your folder. webette can make copies in several sizes and formats, including WebP. The browser picks a size that fits the screen.
 
-### The sound of the street
+### Sound and video
 
-Put a recording or a film in the same folder. A template that supports audio or video will show a player on the page.
+Add `03 Street.mp3` so visitors can hear the street outside. A template that supports [audio and video](https://doc.webette.org/features/audio-and-video/) puts a player below the photo.

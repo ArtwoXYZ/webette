@@ -1,3 +1,3 @@
-## Under the hood
+## Designing your own site
 
-The journal already has a design. Here are the files to open if you want to make another one or teach webette a new trick.
+Start with a [cartridge from the catalogue](https://hub.webette.org/starters/). Inside you’ll find a complete site, including the text and images on each page and the code that arranges them.

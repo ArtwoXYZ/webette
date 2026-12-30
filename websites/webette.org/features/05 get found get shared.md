@@ -1,17 +1,13 @@
-## Sending a link
+## Sharing a link
 
-### A glimpse of the story
+### Change a title and keep the link
 
-A link shared in a chat can show the title, a picture and a short description. Choose them yourself or let webette use the opening lines of the story as the description.
+Someone has already shared your blog post **The bakery** at `/posts/the-bakery/`. Write “Before dawn at the bakery” in `name.webt`. The folder keeps its name and the link still works.
 
-### A familiar icon
+### Choose the text that goes with it
 
-Give webette one image and it can make the icons for browser tabs and phone home screens.
+Write “At five the smell of warm bread woke me.” in `description.webt`. Messaging apps can show that line below the title when you share the link.
 
-### A map for search engines
+### Give the tab an icon
 
-The file `sitemap.xml` lists the addresses of the pages on your site. webette updates it each time you build.
-
-### An old address
-
-Someone may still have the link to a page you renamed. Make a 404 page that helps them find their way back to the journal.
+Look at the tab for this page. That’s Bebette, our spider. We gave webette one drawing to make icons for browser tabs and phone home screens.

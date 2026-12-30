@@ -1,13 +1,13 @@
-## Écrire une extension
+## Les extensions
 
-### Où mettre le code ?
+### Un sommaire pour les textes longs
 
-Créez un dossier dans `_plugins`. Placez-y votre script JavaScript et un README avec le nom de l’extension, sa version, sa licence et son auteur. Les extensions exécutent du code sur votre ordinateur. Installez uniquement celles qui viennent de sources de confiance.
+Dans le Playground, ajoutez un fichier vide nommé `toc.webt` au dossier d’une page qui contient des sous-titres. L’extension `_plugins/toc` en fait un sommaire. Ajoutez un sous-titre et un lien de plus apparaît.
 
-### Un sommaire pour les longs récits
+### Un abonnement au blog
 
-Une extension peut lire les titres d’une page et en faire un sommaire. Le tutoriel utilise celle du dossier `_plugins/toc`. Vous pouvez y lire son code.
+[L’extension RSS](https://hub.webette.org/fr/plugins/rss/) crée le fichier `feed.xml`. Vos lecteurs peuvent s’y abonner pour recevoir les nouveaux billets dans leur lecteur de flux.
 
-### Un flux pour les lecteurs
+### Votre propre extension
 
-À chaque génération, une extension peut créer des fichiers en plus des pages. L’extension RSS le fait pour que vos lecteurs puissent suivre les nouvelles étapes du voyage.
+La fonction `shout` de l’exemple transforme « Bonjour » en « BONJOUR ». Écrivez-la en JavaScript dans `_plugins/shout/shout.js` pour l’utiliser dans vos modèles. [Le manuel explique où placer le fichier et comment activer l’extension](https://doc.webette.org/fr/reference/write-a-plugin/). Les extensions s’exécutent sur votre ordinateur. Choisissez des sources de confiance.

@@ -1,17 +1,17 @@
-## Finding your way around
+## The order of your projects
 
-### A map at the front
+### One page per project
 
-A collection normally lists its entries. Give it an `index` folder to make an opening page with a map and a few words about the trip.
+Look inside [the Mica portfolio](https://tangled.org/artwo.xyz/webette/tree/main/starters/mica/Projets). The folder called `Projets` holds one folder per project. In webette, that makes it a **collection**. Each project is an **entry**.
 
-### A shorter menu
+### Pick the opening project
 
-When your template supports it, a file called `navigation.webt` lets you choose which links to show and in what order.
+To show **Lisière** first, rename `02 Lisière` to `00 Lisière`. It now comes before **Ondes**. Its web address stays the same.
 
-### The latest stop first
+### List a project in more than one category
 
-Sort entries by name, by the date you made them or by the date you last changed them. webette remembers those dates between builds.
+Write one tag per line in `tag.webt`. In Mica, choosing **Animation** brings up **Écho** and **Escales**. You’ll also find **Écho** under **Identité visuelle**.
 
-### Every hotel on the trip
+### Keep the menu short
 
-Add a file called `tag.webt` and write one tag per line. Give several entries the tag `hotel` and webette can collect them on a single page.
+You can publish thirty projects and put just **Work** and **About** in the menu. If your template supports it, [choose the menu links](https://doc.webette.org/features/navigation-and-indexes/) in `navigation.webt`.

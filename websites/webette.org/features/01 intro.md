@@ -1,3 +1,3 @@
-# What can I make with webette?
+# How do files become pages?
 
-Let’s go back to the travel journal. How do you put a photo between paragraphs, find every hotel on the trip or show a page to a friend before it goes online?
+You’re reading [01 intro.md](https://tangled.org/artwo.xyz/webette/blob/main/websites/webette.org/features/01%20intro.md). Open [the folder behind this page](https://tangled.org/artwo.xyz/webette/tree/main/websites/webette.org/features) and you’ll find a file for each section. The first two digits put them in reading order.

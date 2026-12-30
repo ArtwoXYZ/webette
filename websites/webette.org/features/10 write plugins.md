@@ -1,13 +1,13 @@
-## Writing a plugin
+## Plugins
 
-### Where does the code go?
+### A table of contents for a long page
 
-Make a folder in `_plugins` for your JavaScript file and a README with the plugin’s name, version, licence and author. Plugins run code on your computer, so only install ones you trust.
+In the Playground, find a page with several headings. Add an empty file called `toc.webt` to its folder. The plugin in `_plugins/toc` turns those headings into a list of links. Add a heading and a new link appears.
 
-### A contents list for longer stories
+### Let readers subscribe to your blog
 
-A plugin can read the headings on a page and turn them into a table of contents. The tutorial uses the plugin in `_plugins/toc`. Open that folder to see how it works.
+[The RSS plugin](https://hub.webette.org/plugins/rss/) writes a file called `feed.xml`. Readers can subscribe to it to get new posts in a feed reader.
 
-### A feed for readers
+### Write your own plugin
 
-Plugins can write extra files when you build. The RSS plugin does this so readers can follow the journal in a feed reader.
+The `shout` function in this example turns “Hello” into “HELLO”. Put the JavaScript in `_plugins/shout/shout.js` to use it in a template. [Find out where to put the file and how to enable your plugin](https://doc.webette.org/reference/write-a-plugin/). Plugins run on your computer. Only install ones you trust.

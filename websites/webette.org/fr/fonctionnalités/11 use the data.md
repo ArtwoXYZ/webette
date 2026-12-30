@@ -1,13 +1,13 @@
-## Utiliser le carnet ailleurs
+## Travailler avec d’autres outils
 
-### Dans un autre programme
+### Ajouter une recherche
 
-Après la génération, `_public/_model` contient une description du site au format JSON. Vous pouvez vous en servir pour créer un moteur de recherche. Gardez ces fichiers hors du site public.
+Après **Générer**, ouvrez `_public/_model`. Chaque page y a son fichier JSON. Pour créer un index de recherche, votre script peut y lire les titres et les adresses. Gardez le dossier `_model` sur votre ordinateur.
 
-### Dans votre propre interface
+### Lancer une génération depuis un script
 
-La commande `webette api` lance l’API locale qu’utilise la console. Vous pouvez lui demander de générer un site, de lancer l’aperçu ou de l’arrêter.
+Dans le dossier du site, lancez `webette build` pour générer les pages. Pour piloter aussi l’aperçu, `webette api` lance le service local qu’utilise la console.
 
-### Dans un script
+### Retrouver la cause d’une erreur
 
-Le journal de la console est disponible en français et en anglais. Pour suivre les mêmes événements dans un script, lisez `.webette/logs.jsonl`. Chaque ligne décrit un événement.
+Ouvrez **Réglages → Journal** dans la console. Un script peut lire les mêmes événements dans `.webette/logs.jsonl`, à raison d’un événement par ligne.

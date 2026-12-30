@@ -1,17 +1,17 @@
-## Raconter une étape
+## Le contenu d’une page
 
-### Quelques lignes sur le hall de l’hôtel
+### Une photo après le texte
 
-Écrivez votre récit dans `01 Arrivée.txt`. Si vous voulez des titres, des liens ou une liste de bonnes adresses, utilisez un fichier Markdown comme `01 Arrivée.md`.
+Dans un dossier nommé `Hall de l’hôtel`, mettez un fichier `01 Visite.txt` et une photo `02 Hall.jpg`. Le nom du dossier donne le titre de la page. Le texte apparaît en premier, la photo juste en dessous. Chacun de ces fichiers forme un **bloc**.
 
-### La photo au bon endroit
+### La même photo entre deux paragraphes
 
-Placez `02 Hall.jpg` après le texte. Pour insérer la photo au milieu du récit, écrivez `![Le hall](block: 02 Hall.jpg)` à l’endroit voulu dans le fichier Markdown.
+Renommez le fichier texte en `01 Visite.md` pour écrire en Markdown. À l’endroit où vous voulez voir la photo, ajoutez `![Le tapis rouge du hall](block: 02 Hall.jpg)`. [Voir l’exemple avec une légende](https://doc.webette.org/fr/features/images/).
 
-### Une image à la taille de l’écran
+### Une photo plus légère sur mobile
 
-Gardez la photo originale. webette peut en faire plusieurs copies, par exemple en WebP. Le navigateur choisit celle qui convient à l’écran du visiteur.
+Gardez l’original dans le dossier. webette peut en préparer plusieurs tailles, y compris au format WebP. Le navigateur choisit celle qui convient à l’écran.
 
-### Le bruit de la rue
+### Du son, de la vidéo
 
-Ajoutez un enregistrement ou un film dans le même dossier. Un modèle qui prend en charge ce type de fichier affiche le lecteur sur la page.
+Ajoutez `03 Rue.mp3` pour faire entendre le bruit de la rue. Un modèle qui prend en charge [le son et la vidéo](https://doc.webette.org/fr/features/audio-and-video/) affiche un lecteur à la suite de la photo.

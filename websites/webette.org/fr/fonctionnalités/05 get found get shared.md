@@ -1,17 +1,13 @@
-## Partager une adresse
+## Le lien qu’on partage
 
-### Un lien dans un message
+### Changer le titre sans casser le lien
 
-Quand vous envoyez une page, son titre, son résumé et une photo peuvent accompagner le lien. Vous choisissez ces éléments. Le début du récit peut aussi servir de résumé.
+Votre billet s’appelle **Le fournil** et quelqu’un a déjà partagé son adresse, `/billets/le-fournil/`. Écrivez « Avant l’aube au fournil » dans `name.webt`. Le titre change, l’adresse reste la même.
 
-### Une icône reconnaissable
+### Choisir le texte qui accompagne le lien
 
-À partir d’une seule image, webette crée les icônes de l’onglet du navigateur et de l’écran d’accueil du téléphone.
+Écrivez « À cinq heures, l’odeur du pain chaud m’a réveillé. » dans `description.webt`. Les messageries peuvent afficher cette phrase sous le titre du billet lorsque vous partagez son adresse.
 
-### Un plan pour les moteurs de recherche
+### L’icône dans l’onglet
 
-Le fichier `sitemap.xml` répertorie les pages du site et leurs adresses. webette le met à jour à chaque génération.
-
-### Une ancienne adresse
-
-Vous avez renommé une page ? Les anciens liens peuvent mener à une erreur 404. Prévoyez une page qui explique ce qui s’est passé et propose un chemin pour retrouver le carnet.
+Vous voyez la petite araignée dans l’onglet ? C’est Bebette. À partir de ce seul dessin, webette crée les icônes pour les navigateurs et les écrans d’accueil des téléphones.
