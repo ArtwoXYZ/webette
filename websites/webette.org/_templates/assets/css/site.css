@@ -2559,25 +2559,27 @@ a.webt-md.button:hover::before {
   justify-self: center;
 }
 
-.page-cartridges .cartridge {
+/* Keep the link under the pointer while the plastic moves. */
+.page-cartridges a {
   --tilt: 0deg;
+  position: relative;
   width: 160%;
   margin-left: -30%;
   transform: rotate(var(--tilt));
   text-decoration: none;
-  filter: drop-shadow(0 0.6rem 0.5rem #0008);
 }
 
-.page-cartridges .cartridge:first-child { --tilt: -13deg; --sage: var(--tomato); }
-.page-cartridges .cartridge:nth-child(2) { --sage: var(--gold); z-index: 1; bottom: 13%; }
-.page-cartridges .cartridge:last-child { --tilt: 13deg; }
-.page-cartridges .cartridge:last-child strong { text-align: end; }
-.page-cartridges .cartridge:is(:hover, :focus-visible) { z-index: 2; }
+.page-cartridges .cartridge { filter: drop-shadow(0 0.6rem 0.5rem #0008); }
+.page-cartridges a:first-child { --tilt: -13deg; --sage: var(--tomato); }
+.page-cartridges a:nth-child(2) { --sage: var(--gold); z-index: 1; bottom: 13%; }
+.page-cartridges a:last-child { --tilt: 13deg; }
+.page-cartridges a:last-child strong { text-align: end; }
+.page-cartridges a:is(:hover, :focus-visible) { z-index: 2; }
 
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .page-cartridges .cartridge { transition: transform 180ms var(--ease); }
-  .page-cartridges .cartridge:is(:hover, :focus-visible) {
-    transform: translateY(-7%) rotate(calc(var(--tilt) / 2));
+  .page-cartridges a:hover .cartridge {
+    transform: rotate(calc(var(--tilt) / -2)) translateY(-7%);
   }
 }
 

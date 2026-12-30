@@ -1,5 +1,5 @@
 ## Like to code?
 
-The templates, styles and plugins live in your site folder. You can change them all and share your own design as a cartridge.
+Every cartridge includes the site’s templates and styles. You can adapt them, design your own and add JavaScript plugins to your project.
 
 [Layouts](#page-layouts) · [Plugins](#plugins) · [API and automation](#api-and-automation)

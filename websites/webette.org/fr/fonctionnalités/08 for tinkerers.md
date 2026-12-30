@@ -1,5 +1,5 @@
 ## Et si vous aimez coder ?
 
-Les modèles, les styles et les extensions font partie du dossier du site. Vous pouvez les modifier et partager votre propre création sous forme de cartouche.
+Chaque cartouche contient les modèles et les styles du site. Vous pouvez les adapter, créer les vôtres et ajouter des extensions JavaScript à votre projet.
 
 [Modèles](#la-mise-en-page) · [Extensions](#les-extensions) · [API et automatisation](#api-et-automatisation)
