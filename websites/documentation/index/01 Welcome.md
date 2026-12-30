@@ -9,4 +9,4 @@ Start with a working folder. Put a text file in it, add a picture, then see the 
 3. Inside `Posts`, make a folder called `01 My first post`. Save a few lines in `01 Hello.txt` inside it.
 4. Press **Test**, then **Website**. Open the first post. Edit the file and save it again to see the page change.
 
-Working from the repository? Follow the [command line guide](/reference/command-line/). To see how the folders fit together, start with [Everything is a folder](/concept/everything-is-a-folder/).
+Already have a site? [Open it from Git](/cookbook/open-from-git/) or use the [command line](/reference/command-line/). To see how the folders fit together, start with [Everything is a folder](/concept/everything-is-a-folder/).

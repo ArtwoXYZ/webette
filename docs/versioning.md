@@ -140,7 +140,9 @@ Each release carries one installer per system:
   `packages/app/artifacts/`, then `bun run check:app` installs it as a person
   would. With a temporary profile, the installed console opens its tutorial,
   sets a free port, starts a preview, reads the activity log, stops, builds and prepares a clean public copy.
-  The check fetches the page requested by Website and checks the path passed
+  The build machine needs Git. The check opens a temporary repository
+  and switches between two sites in the installed app, offline.
+  It fetches the page requested by Website and checks the path passed
   by Folder. It leaves the external browser and file manager closed.
   The workflow runs both commands on each system. Use a build machine,
   as the installer itself writes into the current user's folders.
@@ -208,6 +210,13 @@ A fix for a bad build gets a new edition.
 The site folders in `websites/` can be built and checked on any branch.
 Only use an approved commit on `main` for a public upload. For webette.org,
 record Artwo's review of the home page before publishing it.
+
+To preview the same sources on a desktop, open the repository with
+**Folder → Choose a folder…** or [open it from Git](../websites/documentation/04%20Cookbook/06%20Open%20from%20Git/01%20Guide.md).
+Select `websites`, then `webette.org`, `hub.webette.org` or `documentation`.
+Stop the preview before changing sites. Check the branch and revision
+under **Folder → Git repository** before publishing. The repository
+must stay on the reviewed revision for all three transfers.
 
 From a clean checkout of that revision, run the following commands.
 

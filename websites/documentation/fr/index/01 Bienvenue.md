@@ -11,4 +11,4 @@ Ouvrez un carnet de voyage dans webette. Modifiez le texte d’une carte postale
 
 Pour ajouter cette carte à la version publique, retirez `draft.webt` de son dossier, cliquez sur **Stop**, puis sur **Générer**. Votre site reste sur votre ordinateur.
 
-Découvrez [le rôle de chaque dossier](/fr/concept/everything-is-a-folder/) ou [essayez un autre modèle](/fr/concept/learn-more/). Si vous utilisez le terminal, consultez les [commandes](/fr/reference/command-line/).
+Découvrez [le rôle de chaque dossier](/fr/concept/everything-is-a-folder/) ou [essayez un autre modèle](/fr/concept/learn-more/). Vous avez déjà un site ? [Ouvrez-le depuis Git](/fr/cookbook/open-from-git/) ou utilisez le [terminal](/fr/reference/command-line/).

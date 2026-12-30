@@ -1,0 +1,107 @@
+# webette
+
+**Ce sont vos dossiers qui organisent votre site web.**
+
+[Télécharger Nightly](https://github.com/ArtwoXYZ/webette/releases/tag/nightly) · [Manuel](docs/README.md) · [Read in English](README.md)
+
+Un dossier par projet pour un portfolio, un dossier par billet pour un blog.
+Glissez une photo et un texte dans un nouveau dossier et une page apparaît.
+Changez le numéro du dossier pour déplacer la page. Ajoutez un fichier vide
+nommé `draft.webt` pour la garder au brouillon.
+
+![À gauche, deux dossiers dans Notes. À droite, les deux pages illustrées du site, avec Bebette entre les fenêtres.](.tangled/assets/desk.png)
+
+webette crée un site statique à partir des fichiers de votre ordinateur.
+Vos textes, vos images et vos modèles restent ensemble. Pour emporter tout le
+projet, copiez le dossier.
+
+## Essayez avec votre prénom
+
+[Webette Nightly](https://github.com/ArtwoXYZ/webette/releases/tag/nightly) est
+la version de test pour Mac avec puce Apple, Windows x64 et Linux x64.
+Elle garde vos exercices en français et en anglais dans deux dossiers distincts.
+
+1. Dans la console, choisissez **Dossier → Tutoriel**. Appuyez sur **Test**,
+   puis sur **Site web**.
+2. Dans le navigateur, cliquez sur **Commencer**. Revenez dans la console
+   et appuyez sur **Dossier** pendant que l’aperçu tourne.
+3. Ouvrez `01 Playground`, puis `01 Changer un mot`. Avec un éditeur de texte,
+   remplacez « Bebette » par votre prénom dans
+   [01 Bonjour.md](packages/app/tutorial-fr/01%20Playground/01%20Changer%20un%20mot/01%20Bonjour.md).
+   Enregistrez et regardez la page dans le navigateur.
+
+**Stop** arrête l’aperçu. Pour installer la prochaine édition de Nightly,
+ouvrez **Réglages → Mises à jour** et choisissez **Vérifier**.
+
+## Ouvrez votre site
+
+- **Sur cet ordinateur** — Choisissez **Dossier → Choisir un dossier…**.
+- **Dans un dépôt Git** — Avec [Git](https://git-scm.com/downloads) installé,
+  choisissez **Dossier → Ouvrir depuis Git…**. Collez l’adresse HTTPS ou SSH,
+  choisissez où garder la copie, puis sélectionnez le site. Vous pourrez le
+  rouvrir hors ligne depuis **Dossiers récents**.
+- **Sur plusieurs ordinateurs** — Envoyez vos modifications avec votre outil
+  Git habituel. Sur l’autre machine, choisissez **Dossier → Dépôt Git →
+  Voir les changements**. Vérifiez la liste avant de mettre à jour le dossier.
+  [Le guide Git](websites/documentation/fr/04%20Cookbook/06%20Open%20from%20Git/01%20Guide.md)
+  explique le cas des dépôts qui contiennent plusieurs sites.
+
+**Générer** écrit le site dans `_public/`. **Publier** prépare
+[une copie pour votre hébergeur](websites/documentation/fr/04%20Cookbook/05%20Publish%20a%20folder/01%20Guide.md)
+ou l’envoie [par SFTP](docs/hosting.md). Une mise à jour Git laisse le site en ligne intact.
+
+## Partez d’un exemple
+
+[Choisissez une cartouche](websites/documentation/fr/01%20Concept/04%20Learn%20more/01%20Guide.md).
+Ouvrez **Dossier → Insérer une cartouche…**, sélectionnez le ZIP et
+glissez la cartouche dans la fente. Nommez le dossier, puis choisissez
+où le créer.
+
+| Cartouche | Premier essai |
+| --- | --- |
+| [Carnet de voyage](starters/carnet) | Terminez la carte postale en brouillon. |
+| [Blog](starters/blog) | Écrivez un billet dans un fichier texte. |
+| [Portfolio](starters/portfolio) | Ajoutez un projet et ses images. |
+| [Mur d’images](starters/feed) | Accrochez une photo. |
+| [Manuel](starters/guide) | Ajoutez un chapitre au sommaire. |
+| [Jeu textuel](starters/game) | Cherchez les trois fins de l’histoire. |
+
+Pour essayer le portfolio présenté sur webette.org, [téléchargez Mica](https://github.com/ArtwoXYZ/webette/releases/download/nightly/mica-projet.zip).
+Décompressez l’archive et ouvrez **Mica** avec **Choisir un dossier…**.
+Le [premier exercice](starters/mica/_guide/fr/01%20La%20premi%C3%A8re%20affiche.md)
+montre comment changer une affiche et la couleur de fond qui l’accompagne.
+
+Mica contient quatre extensions locales. N’ouvrez que des projets de confiance.
+La configuration et les extensions peuvent exécuter du code sur votre ordinateur.
+[Ce que fait webette sur votre machine](docs/privacy.md).
+
+## Lancez le projet depuis le code
+
+Le projet et les [tickets](https://tangled.org/artwo.xyz/webette/issues)
+sont sur [Tangled](https://tangled.org/artwo.xyz/webette).
+Le [miroir GitHub](https://github.com/ArtwoXYZ/webette) sert à fabriquer et
+à distribuer l’application. Avec [Bun](https://bun.sh/) et Git, vous pouvez
+essayer la branche de développement.
+
+```sh
+git clone --branch dev https://tangled.org/artwo.xyz/webette
+cd webette
+bun install --frozen-lockfile
+bun run dev:app
+```
+
+La [vitrine](websites/webette.org), le [catalogue](websites/hub.webette.org)
+et le [manuel](websites/documentation) sont eux-mêmes des dossiers webette.
+[Artwo](https://bsky.app/profile/artwo.xyz) a dessiné Bebette et raconte
+[la fabrication de webette](websites/webette.org/fr/fabrication).
+
+[Contribuer](CONTRIBUTING.md) · [Nouveautés](CHANGELOG.md) · [Préparer une version](docs/versioning.md)
+
+Le [code](LICENSE) est sous licence Apache 2.0. Les textes et les illustrations
+sont sous [CC BY 4.0](LICENSES/CC-BY-4.0.txt), sauf mention contraire.
+La photo du [hall](https://commons.wikimedia.org/wiki/File:Imperial_Hotel_Interior_Lobby.jpg)
+provient de la National Gallery of Art Library. Artwo l’a recolorée sous
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+La [salle de réception](https://commons.wikimedia.org/wiki/File:Rissh%C5%8D_K%C5%8Dsei_Kai_Temple_-_Reception_Room.jpg)
+est dans le domaine public. Voir les [licences](LICENSING.md) et les
+[marques](TRADEMARKS.md).
