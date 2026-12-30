@@ -45,7 +45,7 @@ export async function checkPages(output: string, host = "local.test") {
     .map(file => file.replaceAll("\\", "/")).filter(publicPath));
   const pages = new Map<string, Set<string>>();
   const links: { from: string; url: string }[] = [];
-  const external = new Set<string>();
+  const outgoing: { from: string; target: URL }[] = [];
   assert(files.has("index.html") && files.has("404.html"), "Missing home or error page");
   for (const file of files) {
     if (file.endsWith(".css")) {
@@ -97,7 +97,7 @@ export async function checkPages(output: string, host = "local.test") {
     const target = new URL(url, origin + "/" + from);
     assert(["https:", "http:"].includes(target.protocol), `Unresolved link: ${message}`);
     if (target.host !== host) {
-      external.add(target.href);
+      outgoing.push({ from, target });
       continue;
     }
     let file = decodeURIComponent(target.pathname.slice(1));
@@ -111,7 +111,8 @@ export async function checkPages(output: string, host = "local.test") {
   // webette puts a directory guard at assets/index.html and in each media folder.
   const routes = [...pages.keys()].filter(file => !file.startsWith("assets/") && /(^|\/)index\.html$/.test(file))
     .map(file => "/" + file.slice(0, -"index.html".length));
-  return { pages: pages.size, links: links.length, external, routes };
+  const external = new Set(outgoing.map(link => link.target.href));
+  return { pages: pages.size, links: links.length, external, routes, outgoing, files };
 }
 
 /** Check folder order, page addresses and drafts on a real starter. */
@@ -287,13 +288,13 @@ async function checkHub(output: string) {
   }
 }
 
-export async function checkWebsite(temp: string, folder: string, host: string) {
+async function checkWebsite(temp: string, folder: string, host: string) {
   const root = join(temp, host);
   await mkdir(root, { recursive: true });
   await copySite(resolve(import.meta.dir, "../websites", folder), root);
   // Use the same public copy as the desktop console.
   const output = await buildClean(root, { destination: join(temp, host + "-public") });
-  const { pages, links, routes } = await checkPages(output, host);
+  const { pages, links, routes, outgoing, files: paths } = await checkPages(output, host);
   console.log(`${host}: ${pages} pages, ${links} references`);
   await checkLanguages(output, host, routes);
   if (host === "hub.webette.org") await checkHub(output);
@@ -304,25 +305,66 @@ export async function checkWebsite(temp: string, folder: string, host: string) {
       assert(!Buffer.from(bytes).includes(root), "Local path in " + host + "/" + file);
     }
   }
-  return packFiles(files);
+  return { archive: packFiles(files), outgoing, paths };
+}
+
+// Check destinations against the new builds, even before the sites go live.
+export function checkProjectLink(sites: Map<string, { paths: Set<string> }>, from: string, target: URL, fr: boolean) {
+  const message = from + " → " + target.href;
+  assert(!/^https?:\/\/tangled\.org\/artwo\.xyz\/webette\/(tree|blob|raw)\/dev\b/.test(target.href),
+    "Link to the development branch: " + message);
+  if (!/(^|\.)webette\.org$/.test(target.hostname)) return;
+  const site = sites.get(target.host);
+  assert(site && target.protocol === "https:", "Unexpected website: " + message);
+  let path = decodeURIComponent(target.pathname.slice(1));
+  if (target.pathname.endsWith("/")) path += "index.html";
+  assert(site.paths.has(path), "Missing destination: " + message);
+  if (path.endsWith(".html")) {
+    assert.equal(path.startsWith("fr/"), fr, "Wrong language: " + message);
+  }
+}
+
+async function checkProjectLinks(sites: Map<string, Awaited<ReturnType<typeof checkWebsite>>>) {
+  for (const [host, { outgoing }] of sites) {
+    for (const { from, target } of outgoing) {
+      checkProjectLink(sites, host + "/" + from, target, from.startsWith("fr/"));
+    }
+    for (const home of ["index.html", "fr/index.html"]) {
+      for (const other of sites.keys()) {
+        if (other !== host) assert(outgoing.some(link => link.from === home && link.target.host === other),
+          `${host}/${home} should link to ${other}`);
+      }
+    }
+  }
+
+  // The Playground and READMEs link to the public manual and downloads too.
+  const root = resolve(import.meta.dir, "..");
+  const lessons = new Bun.Glob("packages/app/{tutorial,tutorial-fr}/01 Playground/**/*.md");
+  for (const file of ["README.md", "README.fr.md", ...lessons.scanSync({ cwd: root })]) {
+    const text = await Bun.file(join(root, file)).text();
+    for (const [, href] of text.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)) {
+      checkProjectLink(sites, file, new URL(href!), file.includes("tutorial-fr") || file === "README.fr.md");
+    }
+  }
 }
 
 if (import.meta.main) {
   const temp = await mkdtemp(join(tmpdir(), "webette-sites-"));
   try {
     await downloads(temp);
-    const packages = new Map<string, Uint8Array>();
+    const sites = new Map<string, Awaited<ReturnType<typeof checkWebsite>>>();
     for (const [folder, host] of [
       ["webette.org", "webette.org"],
       ["documentation", "doc.webette.org"],
       ["hub.webette.org", "hub.webette.org"],
     ] as const) {
-      packages.set(host, await checkWebsite(temp, folder, host));
+      sites.set(host, await checkWebsite(temp, folder, host));
     }
+    await checkProjectLinks(sites);
     if (process.argv.includes("--package")) {
       const dir = resolve(import.meta.dir, "../dist/sites");
       await mkdir(dir, { recursive: true });
-      for (const [host, archive] of packages) {
+      for (const [host, { archive }] of sites) {
         const name = join(dir, host + ".zip");
         await Bun.write(name, archive);
         console.log("Wrote " + name);

@@ -14,7 +14,7 @@ changing them. Keep this file in sync when the structure moves.
 - Reference check: `bun run check:tutorial` (rebuilds the tutorial and compares `_public/` with `scripts/tutorial-reference.txt`; `--accept` records an intended change)
 - Desktop app: `bun run dev:app` (native window), `bun run preview:app` (UI in a browser)
 - Home site: `bun run packages/engine/src/cli.ts serve websites/webette.org` (copy in `index/`, look in `_templates/`)
-- Update catalogue archives and labels with `bun run package:hub`. Check the packaged sites, hub and manual with `bun run check:sites`. Run `bun test scripts/documentation.test.ts` for examples copied from the manual.
+- Update catalogue archives and labels with `bun run package:hub`. Check the [three project websites](websites.md) with `bun run check:sites`. Run `bun test scripts/documentation.test.ts` for examples copied from the manual.
 - Convenience scripts (root): `bun run serve:tutorial`, `bun run release:notes`
 - Desktop app build: `bun run package:app` (installer for the current system, in `packages/app/artifacts/`), `bun run check:app` (installs it, starts it, builds its tutorial); the three systems are built on the GitHub mirror (see `docs/versioning.md`)
 
@@ -46,7 +46,7 @@ webette/
 ├── websites/
 │   ├── hub.webette.org/ (starter and plugin catalogue)
 │   ├── webette.org/     (home site, built by engine)
-│   └── documentation/   (webette doc site, built by engine; future doc.webette.org)
+│   └── documentation/   (manual at doc.webette.org)
 ├── scripts/             (repository tooling: release notes, tutorial reference check, desktop app packaging)
 ├── .tangled/workflows/  (CI and release pipelines)
 ├── .github/workflows/   (desktop app builds, on the GitHub mirror)

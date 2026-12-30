@@ -1,3 +1,3 @@
-## Au fil du voyage
+## Modifier son site
 
-Pour ajouter une page, créez un dossier à côté des autres. Son nom lui servira de titre et vos textes, photos ou vidéos apparaîtront sur la page.
+Dans la console, appuyez sur **Test**, puis sur **Site web**. Gardez le navigateur ouvert à côté de votre éditeur. À chaque enregistrement, l’aperçu s’actualise.

@@ -9,4 +9,4 @@ I’d like to make a site about **my postcards**.
 
 Save the file. The words between the stars appear in **bold** at the top of this page.
 
-Leave just one star on each side and save again. The same words appear in *italics*. This way of formatting text is called [Markdown](https://tangled.org/artwo.xyz/webette/blob/dev/websites/documentation/02%20Features/01%20Augmented%20Markdown/01%20Guide.md).
+Leave just one star on each side and save again. The same words appear in *italics*. This way of formatting text is called [Markdown](https://doc.webette.org/features/augmented-markdown/).

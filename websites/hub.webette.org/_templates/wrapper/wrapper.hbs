@@ -25,7 +25,7 @@
       {{#each (sections)}}
         <a href="{{route}}"{{#if (eq route @root.collection.route)}} aria-current="{{#if (eq route @root.entry.route)}}page{{else}}true{{/if}}"{{/if}}>{{displayName this}}</a>
       {{/each}}
-      <a href="https://tangled.org/artwo.xyz/webette/tree/dev">{{say "Source" "Code source"}} <span aria-hidden="true">↗</span></a>
+      <a href="https://tangled.org/artwo.xyz/webette/tree/main">{{say "Source" "Code source"}} <span aria-hidden="true">↗</span></a>
     </nav>
     {{#unless (eq layoutName "lost")}}
       <a class="language" lang="{{say 'fr' 'en'}}" hreflang="{{say 'fr' 'en'}}" href="{{address (say 'fr' 'en')}}">{{say "Français" "English"}}</a>
@@ -36,7 +36,8 @@
   </main>
   <footer>
     <a href="{{say '/' '/fr/'}}">{{say "webette hub" "Catalogue webette"}}</a>
-    <p>{{say "Made with" "Fait avec"}} <a href="https://tangled.org/artwo.xyz/webette">webette</a> {{say "by" "par"}} <a href="https://artwo.xyz/">Artwo</a>. {{say "Each ZIP includes its own credits and licence." "Chaque ZIP contient ses crédits et sa licence."}}</p>
+    <a href="{{say 'https://doc.webette.org/' 'https://doc.webette.org/fr/'}}">{{say "Manual" "Manuel"}}</a>
+    <p>{{say "Made with" "Fait avec"}} <a href="{{say 'https://webette.org/' 'https://webette.org/fr/'}}">webette</a> {{say "by" "par"}} <a href="https://artwo.xyz/">Artwo</a>. {{say "Each ZIP includes its own credits and licence." "Chaque ZIP contient ses crédits et sa licence."}}</p>
   </footer>
   {{{liveReloadScript}}}
 </body>

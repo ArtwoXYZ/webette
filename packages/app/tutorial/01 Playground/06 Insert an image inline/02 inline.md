@@ -14,4 +14,4 @@ Replace the same line with this version.
 
 The text between the brackets describes the image. The caption is printed below it. Change `small` back to `medium` to request a larger copy.
 
-[Read about image sizes](https://tangled.org/artwo.xyz/webette/blob/dev/websites/documentation/03%20Reference/09%20Media%20settings/01%20Guide.md)
+[Read about image sizes](https://doc.webette.org/reference/media-settings/)

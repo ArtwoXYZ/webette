@@ -2,11 +2,10 @@
 
 Your folders already know what your website wants to be.
 
-Choose [English](../websites/documentation/index/01%20Welcome.md) or
-[français](../websites/documentation/fr/index/01%20Bienvenue.md).
+Read the manual in [English](https://doc.webette.org/) or
+[français](https://doc.webette.org/fr/). The links below open the source files.
 Each article has a folder and a Markdown file. The two editions use the
-same folder names. In French, `name.webt` supplies the title. To read the
-[manual](../websites/documentation) with working navigation, open
+same folder names. In French, `name.webt` supplies the title. To preview your edits, open
 `websites/documentation` in the desktop app and choose **Test → Website**.
 You can also run this command from the repository root and follow the
 address in the terminal.
@@ -77,6 +76,7 @@ bun run packages/engine/src/cli.ts serve websites/documentation --port 0
 - [Repository map](codemap.md), [build pipeline and hooks](build-pipeline-and-hooks.md) and [Markdown internals](architecture-markdown.md)
 - [Local control API](local-api.md) and [what webette opens and writes](privacy.md)
 - [Publishing a copy and preparing an SFTP server](hosting.md)
+- [Publishing webette.org, the catalogue and the manual](websites.md)
 - [Starter distribution](starters.md), [console artwork](console-art.md) and [visual language](visual-language.md)
 - [Contributing](../CONTRIBUTING.md), [commit scopes](commit-scopes.md) and [releases](versioning.md)
 

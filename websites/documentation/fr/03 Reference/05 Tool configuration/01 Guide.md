@@ -46,4 +46,4 @@ Les extensions peuvent ajouter des fichiers à la liste. Ne gardez jamais votre 
 
 ## Quelles valeurs s’appliquent ?
 
-Sans configuration, le moteur choisit le port `4174` et `replace-all`. Le [fichier du dépôt](https://tangled.org/artwo.xyz/webette/blob/dev/packages/engine/webette.tool.ts) choisit le port `4173`, `replace-files` et la création des deux fichiers de serveur. Dans les deux cas, la langue du journal suit celle du terminal sauf indication contraire. Les réglages de la console peuvent remplacer des valeurs pour un site. Les options de la commande ont priorité pendant son exécution.
+Sans configuration, le moteur choisit le port `4174` et `replace-all`. Le [fichier du dépôt](https://tangled.org/artwo.xyz/webette/blob/main/packages/engine/webette.tool.ts) choisit le port `4173`, `replace-files` et la création des deux fichiers de serveur. Dans les deux cas, la langue du journal suit celle du terminal sauf indication contraire. Les réglages de la console peuvent remplacer des valeurs pour un site. Les options de la commande ont priorité pendant son exécution.

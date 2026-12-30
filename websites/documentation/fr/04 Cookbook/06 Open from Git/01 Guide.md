@@ -15,9 +15,9 @@ N’ouvrez que des dépôts de confiance. Pour repérer les sites, webette reche
 
 Pour un dépôt privé, configurez l’accès avec votre outil Git habituel. En SSH, vérifiez l’identité du serveur et chargez votre clé dans l’agent SSH. Gardez les mots de passe et les jetons hors de l’adresse.
 
-## Essayez avec les trois sites de webette
+## Ouvrez les trois sites de webette
 
-Collez `https://tangled.org/artwo.xyz/webette` et indiquez la branche `dev` pour essayer les exemples en cours de développement. Ouvrez **websites**. Choisissez **webette.org** pour la vitrine, **hub.webette.org** pour le catalogue ou **documentation** pour ce manuel.
+Collez `https://tangled.org/artwo.xyz/webette` et laissez **Branche** vide. La branche par défaut, `main`, contient les fichiers qui servent à publier les sites. Ouvrez **websites**. Choisissez **webette.org** pour la vitrine, **hub.webette.org** pour le catalogue ou **documentation** pour ce manuel.
 
 Pour passer de l’un à l’autre, appuyez sur **Stop**, puis choisissez **Dossier → Dépôt Git → Changer de site**. Une seule copie du dépôt suffit. **Dossier → Dossiers récents** vous ramène directement à chaque site.
 

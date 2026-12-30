@@ -1,6 +1,6 @@
 # Proposer un flux RSS
 
-L’extension RSS travaille sur votre ordinateur. Elle crée un fichier XML à côté des pages. Partez de la [cartouche Blog](/fr/concept/learn-more/) et téléchargez l’[extension RSS au format ZIP](https://tangled.org/artwo.xyz/webette/raw/dev/websites/hub.webette.org/_templates/assets/downloads/plugin-rss.zip).
+L’extension RSS travaille sur votre ordinateur. Elle crée un fichier XML à côté des pages. Partez de la [cartouche Blog](/fr/concept/learn-more/) et téléchargez l’[extension RSS au format ZIP](https://hub.webette.org/assets/downloads/plugin-rss.zip).
 
 ## Installez l’extension
 

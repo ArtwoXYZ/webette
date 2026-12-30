@@ -1,6 +1,6 @@
 # Changelog
 
-What changes for the people who use webette, release after release.
+Changes to the webette engine and desktop app.
 The format and the release steps are described in
 [docs/versioning.md](docs/versioning.md).
 
@@ -27,11 +27,6 @@ The format and the release steps are described in
   Drop a symbol or a complete logo in `_logo`, or leave it empty to sign
   with your name. The editable folder includes a guide in English and French.
 
-- Read the manual in English or French. Search its contents by topic,
-  switch languages on the current page and follow the Playground links
-  to examples in your language. The French edition starts with the travel
-  journal and its unpublished postcard.
-
 - Open **Folder → Tutorial** in English or French. The Playground follows
   the console language and keeps your edits in a separate folder for each.
 
@@ -50,16 +45,6 @@ The format and the release steps are described in
   it left out. Open the folder, reveal its location or go straight to
   the hosting choices. The report counts home pages, collection indexes,
   tags and pages rendered by plugins.
-
-- Switch between a portfolio, a blog and a travel journal on the home
-  page. Try moving a menu item, renaming a post or publishing a draft
-  right on the page. Pause the demonstration at any point, or follow it
-  as a still picture with reduced motion. Press a console key to see the
-  app in action. Switching languages keeps you on the same page.
-
-- Browse the hub in English or French. Open a cartridge to read the first
-  steps, or download the ZIP directly from the catalogue. Both languages
-  point to the same six starters and five plugins.
 
 - Six starter sites are available as separate ZIPs. Start a blog or a travel
   journal, show a portfolio, pin images, write a handbook or play a text adventure.
@@ -105,6 +90,7 @@ The format and the release steps are described in
   to open and where your edit will appear. Follow **Next lesson** to keep
   going or browse by topic from the lesson list. If you have an older
   copy, **Folder → Previous tutorial** reopens it with your edits intact.
+  Lesson links open the manual and catalogue in the language you chose.
 
 - The Playground’s red key lights up on hover and keyboard focus. Open
   **Folder → Tutorial** to get the new key in a Nightly 2026.12.30.1
@@ -138,9 +124,6 @@ The format and the release steps are described in
   full paths. Filter the activity log to see warnings and errors.
   When a template breaks, the log points to the file and, when
   available, the line to check.
-
-- `bun run package:sites` prepares separate archives for webette.org,
-  the hub and the manual. Local models and server settings stay out.
 
 - The Playground now shows the folder names beside the lessons on
   wide screens. Try adding your own page, changing its address and
@@ -251,10 +234,6 @@ The format and the release steps are described in
   change when the content does.
 
 ### Docs
-
-- The manual now walks through a first site, explains the file conventions
-  and includes working examples for a reading list, home page and RSS feed.
-  Find the command line, settings, templates and plugin reference there too.
 
 - **What webette exposes on your machine**: `docs/privacy.md` lists the local
   servers, what is written where, and what the app opens outside its window.

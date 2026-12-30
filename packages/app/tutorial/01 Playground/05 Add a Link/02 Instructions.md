@@ -16,6 +16,6 @@ The words inside the square brackets are the text of the link. The name after `e
 [Travel notes](collection: Example, entry: Travel notes)
 ```
 
-For an external link, use its full address. For example, [the webette repository](https://tangled.org/artwo.xyz/webette/tree/dev) lives on Tangled.
+For an external link, use its full address. For example, [the webette repository](https://tangled.org/artwo.xyz/webette/tree/main) lives on Tangled.
 
-[Read about internal links and headings](https://tangled.org/artwo.xyz/webette/blob/dev/websites/documentation/02%20Features/01%20Augmented%20Markdown/01%20Guide.md)
+[Read about internal links and headings](https://doc.webette.org/features/augmented-markdown/)

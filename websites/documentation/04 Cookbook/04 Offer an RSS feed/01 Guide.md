@@ -1,6 +1,6 @@
 # Offer an RSS feed
 
-The RSS plugin runs locally. It writes one XML file alongside your pages. Start with the [Blog starter](/concept/learn-more/) and download the [RSS plugin ZIP](https://tangled.org/artwo.xyz/webette/raw/dev/websites/hub.webette.org/_templates/assets/downloads/plugin-rss.zip).
+The RSS plugin runs locally. It writes one XML file alongside your pages. Start with the [Blog starter](/concept/learn-more/) and download the [RSS plugin ZIP](https://hub.webette.org/assets/downloads/plugin-rss.zip).
 
 ## Install the plugin
 

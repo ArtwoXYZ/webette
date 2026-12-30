@@ -1,3 +1,3 @@
-## Sous le capot
+## Créer sa propre mise en page
 
-Le carnet a déjà sa mise en page. Si vous souhaitez en dessiner une autre ou ajouter une fonction à webette, voici les fichiers à ouvrir.
+Vous pouvez partir d’une [cartouche du catalogue](https://hub.webette.org/fr/starters/). Elle contient un site complet. Vous y trouverez les images et le texte de chaque page, ainsi que le code qui les met en forme.

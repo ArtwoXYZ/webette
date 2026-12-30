@@ -1,13 +1,13 @@
-## Using the journal elsewhere
+## Working with other tools
 
-### In another program
+### Add search to a site
 
-After a build, `_public/_model` contains a description of the site in JSON. You can use it to build a search index. Keep these files off the public site.
+Press **Build** and open `_public/_model`. Each page has a JSON file. Your script can read the titles and addresses to build a search index. Keep `_model` on your computer.
 
-### In your own interface
+### Build from a script
 
-Run `webette api` to start the local API that powers the console. Ask it to build a site, start a preview or stop one.
+Run `webette build` in the site folder. To control the preview as well, run `webette api` to start the local service the console uses.
 
-### In a script
+### Find out why a build failed
 
-Read the activity log in English or French in the console. A script can follow the same events in `.webette/logs.jsonl`, one per line.
+Open **Settings → Activity log** in the console. A script can read the same events in `.webette/logs.jsonl`, one per line.

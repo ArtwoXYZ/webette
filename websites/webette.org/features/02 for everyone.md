@@ -1,3 +1,3 @@
-## Keeping a journal
+## Editing your site
 
-Add a folder alongside the others to make a new page. The folder gives the page its title. The text, images and recordings inside appear on the page.
+Press **Test**, then **Website**. Keep the browser next to your text editor. Each time you save a file, the preview shows your changes.

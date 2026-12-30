@@ -3,7 +3,7 @@
 Ouvrez un terminal à la racine du dépôt webette. Si vous avez déjà installé le projet et ses dépendances, passez à **Lancer un aperçu**. Sinon, installez [Bun](https://bun.sh/) et Git, puis exécutez ces trois commandes.
 
 ```sh
-git clone --branch dev https://tangled.org/artwo.xyz/webette
+git clone https://tangled.org/artwo.xyz/webette
 cd webette
 bun install --frozen-lockfile
 ```
@@ -37,4 +37,4 @@ Deux options de `build` servent à examiner le site. Elles laissent les pages ex
 
 Ajoutez `-v` ou `--verbose` pour obtenir le détail des opérations. La commande `help` indique les options disponibles et `--version` la version installée.
 
-La commande `api` démarre un service local capable de modifier des fichiers et de lancer des générations. Vous pouvez tester et publier votre site sans démarrer ce service. Avant d’écrire un client, consultez le [guide de l’API locale](https://tangled.org/artwo.xyz/webette/blob/dev/docs/local-api.md).
+La commande `api` démarre un service local capable de modifier des fichiers et de lancer des générations. Vous pouvez tester et publier votre site sans démarrer ce service. Avant d’écrire un client, consultez le [guide de l’API locale](https://tangled.org/artwo.xyz/webette/blob/main/docs/local-api.md).

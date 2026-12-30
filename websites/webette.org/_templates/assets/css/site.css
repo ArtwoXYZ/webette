@@ -2729,8 +2729,12 @@ a.webt-md.button:hover::before {
 }
 
 .mini--share img {
+  width: 100%;
   height: 100%;
-  object-fit: cover;
+  padding: 0.8rem;
+  object-fit: contain;
+  image-rendering: pixelated;
+  background: var(--window);
 }
 
 .mini--share p {

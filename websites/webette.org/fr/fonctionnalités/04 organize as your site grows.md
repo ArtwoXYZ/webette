@@ -1,17 +1,17 @@
-## Retrouver ses pages
+## L’ordre des projets
 
-### Une carte en tête du carnet
+### Une page par projet
 
-Par défaut, la page d’une rubrique en liste les entrées. Pour y mettre votre propre introduction et une carte, créez un dossier `index` dans la rubrique.
+Ouvrez [le portfolio Mica](https://tangled.org/artwo.xyz/webette/tree/main/starters/mica/Projets). Dans `Projets`, vous trouverez un dossier pour chaque projet. C’est ce que webette appelle une **collection**. Chaque projet est une **entrée**.
+
+### Choisir le premier projet
+
+Pour ouvrir le portfolio sur **Lisière**, renommez `02 Lisière` en `00 Lisière`. Le projet passe avant **Ondes**. Son adresse reste la même.
+
+### Un projet, plusieurs catégories
+
+Dans `tag.webt`, écrivez un mot-clé par ligne. Dans Mica, le filtre **Animation** fait apparaître **Écho** et **Escales**. **Écho** figure aussi dans **Identité visuelle**.
 
 ### Un menu plus court
 
-Dans un modèle qui le prévoit, un fichier `navigation.webt` permet de choisir les liens du menu et de les ranger dans l’ordre voulu.
-
-### La dernière étape en premier
-
-Vous pouvez classer les pages par nom, par date de création ou par date de modification. webette conserve ces dates quand vous générez à nouveau le site.
-
-### Tous les hôtels du voyage
-
-Dans `tag.webt`, écrivez un mot-clé par ligne. Ajoutez `hôtel` à plusieurs pages et webette pourra les réunir sur une seule.
+Vous pouvez publier trente projets et n’afficher que **Projets** et **À propos** dans le menu. Si votre modèle le prévoit, [choisissez les liens du menu](https://doc.webette.org/fr/features/navigation-and-indexes/) dans `navigation.webt`.
