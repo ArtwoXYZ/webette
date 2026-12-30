@@ -8,6 +8,11 @@ The format and the release steps are described in
 
 ### Added
 
+- Open a site with **Folder → Open from Git…**. One local checkout can
+  hold several sites. With Git installed, check changes in the entire
+  checkout and choose when to update it. Your edits stay on your computer
+  until you send them with your Git client.
+
 - Install **Webette Nightly** alongside webette to try upcoming changes.
   In **Settings → Updates**, check for a new build, download it and
   restart when you’re ready. Nightly keeps its own settings and editable

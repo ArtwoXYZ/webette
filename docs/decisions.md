@@ -72,6 +72,13 @@ choice would otherwise be re-debated; remove one when it stops being true.
 
 ## Desktop app
 
+- **Git brings an ordinary folder to the console.** Use the desktop's
+  Git client for HTTPS and SSH. A single checkout can supply several
+  site folders. Keep each one in Recent folders and use Git's own
+  branch tracking to check for changes on request. Only advance a clean
+  checkout to the exact commit the person reviewed. Choosing when to
+  commit and push stays with the author. Publishing remains a separate
+  action. This keeps the engine and the browser preview independent of Git.
 - **The console saves overrides in `webette.settings.json`** at the root of
   the site. This keeps imports, comments and computed values in
   `webette.config.ts` intact. Only fields the user changes are stored.

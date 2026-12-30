@@ -83,6 +83,21 @@ export async function checkConsole(frameless: boolean) {
     await waitFor("loaded cartridge", () => element(".cartridge-slot.loaded:not(.reading)"));
     await waitFor("starter folder name", () => element(".starter-details input"));
     await action("starter.eject");
+    // Both ways in must find the same checkout. No network or desktop picker.
+    await action("git.open");
+    await action("git.existing");
+    await waitFor("two Git sites", () => document.querySelectorAll(".menu-list button").length === 2);
+    await click(".menu-list button");
+    await waitFor("first Git site", () => element("#site-name:not([hidden])")?.textContent === "atelier");
+    await click("#open-folder");
+    await action("git.title");
+    await action("git.switch");
+    await click(".menu-list button:nth-child(2)");
+    await waitFor("second Git site", () => element("#site-name:not([hidden])")?.textContent === "journal");
+    await click("#open-folder");
+    await action("folder.choose");
+    await waitFor("selected Git folder", () => element(".menu-list button[aria-current]")?.textContent?.startsWith("journal"));
+    await action("common.back");
     const { nightly, previousTutorials } = await host.getBootstrap();
     async function openTutorial() {
       const previous = previousTutorials[getLocale()];

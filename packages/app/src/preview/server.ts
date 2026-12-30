@@ -105,7 +105,7 @@ const hostRequests: Record<string, (params: unknown) => unknown> = {
   rememberRecentFolder: (params) => {
     const folder = (params as { path: string }).path;
     recentFolders = rememberFolder(recentFolders, folder);
-    return recentFolders;
+    return { folders: recentFolders };
   },
   setAudio: (params) => {
     audio = audioSettings(params);

@@ -190,6 +190,15 @@ try {
     path.join(workDir, "starter-carnet.zip")
   );
   const resultFile = path.join(workDir, "result.json");
+  // The installed console should discover both sites without loading their code.
+  const sites = path.join(workDir, "sites");
+  for (const name of ["atelier", "journal"]) {
+    await Bun.write(path.join(sites, name, "webette.config.ts"), 'throw new Error("Not a build")');
+  }
+  run(["git", "init", "-q", "--template=", "-b", "dev"], sites);
+  run(["git", "add", "."], sites);
+  run(["git", "-c", "user.name=webette", "-c", "user.email=check@example.org",
+    "-c", "commit.gpgSign=false", "-c", "core.hooksPath=/dev/null", "commit", "-qm", "Two sites"], sites);
   // The console should find this older copy in French only. Both languages
   // must still open the current lessons from the installed package.
   const profile = path.join(workDir, "profile");

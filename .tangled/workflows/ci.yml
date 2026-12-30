@@ -9,6 +9,7 @@ engine: nixery
 dependencies:
   nixpkgs/nixpkgs-unstable:
     - bun
+    - git
     - gcc-unwrapped
 
 steps:
