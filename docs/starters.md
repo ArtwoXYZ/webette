@@ -102,7 +102,8 @@ starting with a letter. For example, `"plugins": ["image-color"]` requires
 The [configuration](../starters/portfolio/webette.config.ts) must match
 `starterConfig(manifest)`, including the image sizes and the plugin paths.
 Browser scripts belong in `_templates/assets/`. The ZIP can also contain
-MP4 and WebM files and a `logo.svg`, `symbole.svg` or `icone.svg` in `_logo`.
+MP4 and WebM video, MP3, WAV, Ogg, FLAC, M4A and AAC audio, and a
+`logo.svg`, `symbole.svg` or `icone.svg` in `_logo`.
 The console compares the manifest, paths and configuration before showing
 the list of plugins. The person inserting the cartridge can accept the
 complete project or eject it.
