@@ -4,7 +4,9 @@
 
 ## Ouvrir la cartouche Portfolio
 
-Téléchargez la [cartouche Portfolio](https://hub.webette.org/fr/starters/portfolio/) et [insérez le ZIP](/fr/concept/learn-more/#inserer-le-zip). Nommez le dossier `mon-portfolio`. La console signale quatre plugins, utilisés pour les dates, les fonds, les vidéos et le logo. Acceptez-les uniquement si vous faites confiance à la cartouche.
+Téléchargez la [cartouche Portfolio](https://hub.webette.org/fr/starters/portfolio/) et [insérez le ZIP](/fr/concept/learn-more/#inserer-le-zip). Nommez le dossier `mon-portfolio`.
+
+La console signale quatre [plugins](/fr/reference/glossary/#plugin), utilisés pour les dates, les fonds, les vidéos et le logo. Acceptez-les uniquement si vous faites confiance à la [cartouche](/fr/reference/glossary/#cartouche).
 
 Choisissez **Test → Site web**. Ici, tous les chemins partent de `mon-portfolio`. Vous retrouverez aussi les exercices dans **Réglages → Guide du site**.
 
@@ -21,7 +23,9 @@ Projets/
     └── 02 Porte jaune.jpg
 ```
 
-Pour essayer l’autre fond, remplacez `02` par `00` dans le nom de la porte. Après le build, elle passe devant la façade. Le [plugin de couleur](https://hub.webette.org/fr/plugins/image-color/) a déjà calculé le nouveau fond quand le navigateur reçoit la page. Rétablissez `02`.
+Pour essayer l’autre fond, remplacez `02` par `00` dans le nom de la porte. Après le build, elle passe devant la façade.
+
+Le [plugin de couleur](https://hub.webette.org/fr/plugins/image-color/) a déjà calculé le nouveau fond quand le navigateur reçoit la page. Rétablissez `02`.
 
 ## Remplir la fiche
 
@@ -34,7 +38,9 @@ Dans `Projets/00 Mon projet`, ajoutez un fichier pour chaque information à affi
 | `created.webt` | Une date comme `2025-07-10`. |
 | `01 Crédits.md` | Des liens et crédits en [Markdown](/fr/features/augmented-markdown/#ecrire-du-texte). |
 
-Appuyez sur **I** ou cliquez sur **Infos**. Le titre vient du dossier. Renommez-le `00 En chemin` pour vérifier. Fermez la fiche avec **Échap**. Cliquez sur un tag pour filtrer les projets, puis à nouveau pour retirer le filtre. **M** ouvre le menu.
+Appuyez sur **I** ou cliquez sur **Infos**. Le titre vient du dossier. Renommez-le `00 En chemin` pour vérifier.
+
+Fermez la fiche avec **Échap**. Cliquez sur un tag pour filtrer les projets, puis à nouveau pour retirer le filtre. **M** ouvre le menu.
 
 ## Ajouter un film et sa couverture
 
@@ -51,6 +57,8 @@ Dans [les informations du site](/fr/reference/site-settings/#titre-et-adresse), 
 - Ajoutez `logo.svg` pour remplacer la signature entière. Le logo a priorité sur le symbole.
 - Ajoutez `icone.png` pour choisir séparément l’icône de l’onglet.
 
-Modifiez `01 À propos/01 Collection.md` et `02 Contact/01 Adresse.md`. Remplacez les deux occurrences de l’adresse d’exemple, dans le texte et après `mailto:`. Retirez la note en italique. Ouvrez **Contact** depuis le menu et vérifiez le destinataire du lien.
+Modifiez `01 À propos/01 Collection.md` et `02 Contact/01 Adresse.md`. Remplacez les deux occurrences de l’adresse d’exemple, dans le texte et après `mailto:`.
+
+Retirez la note en italique. Ouvrez **Contact** depuis le menu et vérifiez le destinataire du lien.
 
 Avant de [préparer une copie publique](/fr/cookbook/publish-a-folder/#preparer-une-copie), déplacez hors de `Projets` les exemples que vous ne souhaitez pas garder. Conservez les crédits nécessaires aux œuvres utilisées.

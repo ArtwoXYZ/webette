@@ -1,6 +1,8 @@
 # Create a top-level entry
 
-A contact page can have its own link in the menu beside **My collection**. To create it, add a **top-level entry** directly in the site folder. We’ll call it **My page** in this example.
+A contact page can have its own link in the menu beside **My collection**.
+
+To create it, add a **top-level entry** directly in the site folder. We’ll call it **My page** in this example.
 
 Reopen [the sample site](/concept/start/#come-back-tomorrow). If the preview has stopped, press **Test**, then **Website**.
 
@@ -17,7 +19,9 @@ You can reach me at hello@example.org.
 > [!NOTE]
 > `01 Text.txt` works too. By default, webette reads `.txt` files as [Markdown](/features/augmented-markdown/#write-text).
 
-Open **My page** from the home page. The folder gives the entry its title. The file supplies its first **block**, the one with your contact details. The address in the browser ends in `/my-page/`.
+Open **My page** from the home page.
+
+The folder gives the [entry](/reference/glossary/#entry) its title. The file supplies its first **[block](/reference/glossary/#block)**, the one with your contact details. The address in the browser ends in `/my-page/`.
 
 ## Check the file name
 
@@ -29,7 +33,9 @@ To see the full file name, right-click the file and choose **Properties** or **G
 
 ## Read a path
 
-`My page/01 Text.md` tells you how to find the block. Start in the **site folder**, the one containing `webette.config.ts`. Open `My page`, then `01 Text.md`. Here are the files we’re working with in `my-site`.
+The [path](/reference/glossary/#path) `My page/01 Text.md` tells you where to find the block.
+
+Start in the **[site folder](/reference/glossary/#site-folder)**, the one containing `webette.config.ts`. Open `My page`, then `01 Text.md`. Here are the files we’re working with in `my-site`.
 
 ```text
 my-site/

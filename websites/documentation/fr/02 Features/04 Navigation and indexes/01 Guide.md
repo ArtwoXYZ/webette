@@ -1,6 +1,6 @@
 # Organiser le menu et les index
 
-Ouvrez [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel). Dans le **menu** de l’accueil, cliquez sur **Ma collection**. Son **index** liste les entrées de la collection. Ajoutez une entrée et son lien apparaîtra dans cette liste.
+Ouvrez [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel). Dans le **menu** de l’accueil, cliquez sur **Ma collection**. Son **[index](/fr/reference/glossary/#index)** liste les [entrées](/fr/reference/glossary/#entree) de la collection. Ajoutez une entrée et son lien apparaîtra dans cette liste.
 
 ## Présenter une collection
 
@@ -22,7 +22,11 @@ Ma collection/
     └── 01 Texte.md
 ```
 
-Si la liste disparaît, vérifiez l’emplacement du fichier. Du texte directement dans `Ma collection` peut transformer cette collection en **entrée**. Les dossiers qu’elle contient deviennent alors des groupes de blocs. Placez le texte de présentation dans `Ma collection/index` pour retrouver la liste.
+Si la liste disparaît, vérifiez l’emplacement du fichier.
+
+Du texte directement dans `Ma collection` peut transformer cette collection en **entrée**. Les dossiers qu’elle contient deviennent alors des groupes de blocs.
+
+Placez le texte de présentation dans `Ma collection/index` pour retrouver la liste.
 
 ## Choisir les liens du menu
 

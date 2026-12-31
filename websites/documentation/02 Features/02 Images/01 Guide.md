@@ -1,6 +1,8 @@
 # Add a photo
 
-In the [My site cartridge](/concept/start/#open-the-sample-cartridge), copy a JPEG photo into `My collection/01 My entry`. For this example, name it `02 Photo.jpg`. Under **Test → Website → My collection → My entry**, it appears after the text in `01 Text.md`.
+In the [My site cartridge](/concept/start/#open-the-sample-cartridge), copy a JPEG photo into `My collection/01 My entry`. For this example, name it `02 Photo.jpg`.
+
+The photo becomes the second [block](/reference/glossary/#block) in the entry. Under **Test → Website → My collection → My entry**, it appears after the text in `01 Text.md`.
 
 ## Place the photo in the text
 
@@ -40,7 +42,9 @@ images: {
 
 ## If the photo appears twice
 
-The template needs to check whether Markdown has placed the image already. In [the blocks partial](/developers/templates/#create-a-partial), the condition on `content.meta.renderedInline` prevents a second appearance. Here is the full loop for a layout that only displays pictures.
+The template needs to check whether Markdown has placed the image already. In [the blocks partial](/developers/templates/#create-a-partial), the condition on `content.meta.renderedInline` prevents a second appearance.
+
+Here is the full loop for a layout that only displays pictures.
 
 ```hbs
 {{#each blocks}}

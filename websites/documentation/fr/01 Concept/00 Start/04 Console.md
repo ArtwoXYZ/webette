@@ -3,7 +3,7 @@ Vous allez ouvrir ce site dans la **console**, l’application de bureau de webe
 ## Ouvrir la cartouche du manuel
 
 1. [Installez Webette Nightly](/fr/features/console/#installer-webette-nightly) ou ouvrez la console et choisissez **Réglages → Mises à jour** pour la mettre à jour.
-2. Téléchargez [Mon site (ZIP)](/assets/downloads/mon-site.zip). Gardez le ZIP tel quel. C’est une **cartouche**, un site complet que webette va copier dans un nouveau dossier.
+2. Téléchargez [Mon site (ZIP)](/assets/downloads/mon-site.zip). Gardez le ZIP tel quel. C’est une **[cartouche](/fr/reference/glossary/#cartouche)**, un site complet que webette va copier dans un nouveau dossier.
 3. Si l’écran est éteint, cliquez sur le bouton rouge en haut à droite. Dans **Dossier → Insérer une cartouche…**, sélectionnez le ZIP. Quand vous voyez **Mon site**, cliquez sur **Insérer**.
 4. Nommez le dossier `mon-site`. Cliquez sur **Choisir l’emplacement…** et sélectionnez un endroit où vous saurez le retrouver, par exemple Documents.
 
@@ -17,7 +17,7 @@ Le dossier `mon-site` est votre **dossier du site**. Vous pouvez ranger le ZIP.
 2. Cliquez sur **Ma collection**. Vous êtes sur l’**index de la collection**, la page qui liste ses entrées.
 3. Ouvrez **Mon entrée**. Vous voyez le titre de l’entrée et son bloc de texte sur les semis. Cliquez sur **Mon site** pour revenir à l’accueil.
 
-Pour l’instant, cet aperçu est visible seulement sur votre ordinateur.
+Pour l’instant, cet [aperçu](/fr/reference/glossary/#apercu) est visible seulement sur votre ordinateur.
 
 ## Changer une phrase
 

@@ -8,7 +8,7 @@ Modifiez la première phrase de `index/01 Accueil.md`. Dans **Test → Site web*
 
 ## Créer un layout
 
-Créez `_templates/layout/home.hbs`. Ce template utilise le [partial `blocks`](/fr/developers/templates/#creer-un-partial) du thème. Les lignes dans `{{#each collections}}` se répètent pour chaque collection du site.
+Créez `_templates/layout/home.hbs`. Ce [template](/fr/reference/glossary/#template) utilise le [partial `blocks`](/fr/developers/templates/#creer-un-partial) du thème. Les lignes dans `{{#each collections}}` se répètent pour chaque collection du site.
 
 ```hbs
 <h1>{{site.title}}</h1>

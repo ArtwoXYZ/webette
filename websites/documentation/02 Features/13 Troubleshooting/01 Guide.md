@@ -1,6 +1,6 @@
 # Troubleshoot a site
 
-If the console reports several errors, open [Settings → Activity log](/reference/logging/#read-the-latest-operation). Find the most recent preview or build and start with its first error.
+If the console reports several errors, open [Settings → Activity log](/reference/logging/#read-the-latest-operation). Find the most recent [preview](/reference/glossary/#preview) or build and start with its first error.
 
 ## The page has not changed
 
@@ -11,7 +11,9 @@ If the console reports several errors, open [Settings → Activity log](/referen
 
 ## The port is busy
 
-If the console reports that port 4173 is in use, press **Use a free port**, then **Website**. The next preview uses your usual setting. To let webette choose every time, [set the port to 0](/reference/site-settings/#preview).
+If the console reports that port 4173 is in use, press **Use a free port**, then **Website**. The next preview uses your usual setting.
+
+To let webette choose every time, [set the port to 0](/reference/site-settings/#preview).
 
 ## A page is missing from the menu
 
@@ -21,11 +23,15 @@ Try the address of the page. If it opens, your theme may use a [manual list of l
 
 ## Several entries appear on one page
 
-Check for a content file directly inside the collection, next to the entry folders. It can cause webette to read the whole collection as one entry. For example, move `My collection/01 Introduction.md` to `My collection/index/01 Introduction.md`. [Look for the list below the introduction](/features/navigation-and-indexes/#introduce-a-collection).
+Check for a content file directly inside the collection, next to the entry folders. It can cause webette to read the whole collection as one entry.
+
+For example, move `My collection/01 Introduction.md` to `My collection/index/01 Introduction.md`. [Look for the list below the introduction](/features/navigation-and-indexes/#introduce-a-collection).
 
 ## A template is missing
 
-Select the folder containing `webette.config.ts`. Check capitalization and file extensions. With `root: "_templates"` and `layout: "layout/entry.hbs"` the full path is `_templates/layout/entry.hbs`. [Compare the five paths](/developers/first-site/#tell-webette-where-to-find-the-templates).
+Select the folder containing `webette.config.ts`. Check capitalization and file extensions.
+
+With `root: "_templates"` and `layout: "layout/entry.hbs"` the full path is `_templates/layout/entry.hbs`. [Compare the five paths](/developers/first-site/#tell-webette-where-to-find-the-templates).
 
 If the file exists, check the [template settings in the console](/reference/site-settings/#page-layout) too. They can override a configuration path.
 
@@ -41,6 +47,8 @@ Choose the original ZIP without extracting or repacking it inside an extra folde
 
 ## The published site lost its styles
 
-For the theme in the manual, open `/assets/style.css` on the domain. If the server responds with 404, check that `assets` sits beside `index.html` and the site sits at the root of the domain. [Check the files you uploaded](/cookbook/publish-a-folder/#upload-to-a-web-host).
+For the theme in the manual, open `/assets/style.css` on the domain.
+
+If the server responds with 404, check that `assets` sits beside `index.html` and the site sits at the root of the domain. [Check the files you uploaded](/cookbook/publish-a-folder/#upload-to-a-web-host).
 
 Still stuck? [Prepare a minimal example to report the problem](/reference/logging/#report-a-problem).

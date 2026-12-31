@@ -29,6 +29,23 @@
    permalink next to the heading after a build.
 5. Run `bun run check:sites` and open the new topic on a small screen.
 
+## Introduce a term
+
+Use the [project vocabulary](../../../../docs/glossary.md). A folder can
+represent an entry, and the page that displays it is one possible output.
+Call it an article or a project when describing that particular example.
+
+Explain a new term where it first helps the reader. Link that occurrence
+to its heading in `03 Reference/14 Glossary` in the reader’s language.
+For example, link “entry” to `/reference/glossary/#entry` and “entrée”
+to `/fr/reference/glossary/#entree`. The dotted underline marks a
+definition. Keep links to tasks and examples next to the relevant step.
+
+Before showing a complete template, introduce any unfamiliar notation
+with a small expression and its output. Identify what Handlebars provides
+and which data or helpers webette supplies. Start a new paragraph when
+you move from an instruction to what the reader should see.
+
 ## Add a note
 
 Put the marker on its own line. Keep the action in the lesson and the

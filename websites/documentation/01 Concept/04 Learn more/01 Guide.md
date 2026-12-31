@@ -1,6 +1,8 @@
 # Start with a cartridge
 
-A **cartridge** is a complete site in a ZIP. It contains files to edit, a theme and, depending on the site, plugins and a guide. Once inserted, you work in your own folder. The same ZIP can start another independent site.
+A **[cartridge](/reference/glossary/#cartridge)** is a complete site in a ZIP. It contains files to edit, a [theme](/reference/glossary/#theme) and, depending on the site, plugins and a guide.
+
+Once inserted, you work in your own folder. The same ZIP can start another independent site.
 
 ## Choose a cartridge
 
@@ -15,7 +17,9 @@ To learn the basics without picking a theme, [open My site](/concept/start/#open
 | Tell a travel story | [Travel journal](https://hub.webette.org/starters/carnet/) · The postcards from the webette demo. |
 | Group lessons around a table of contents | [Documentation](https://hub.webette.org/starters/guide/) · A collection for each set of lessons. |
 
-The game supports both languages. Mica and the travel journal have French copy. The blog, image feed and documentation starter have English copy. Changing the console language leaves the site content in its original language.
+The game supports both languages. Mica and the travel journal have French copy. The blog, image feed and documentation starter have English copy.
+
+Changing the console language leaves the site content in its original language.
 
 ## Insert the ZIP
 

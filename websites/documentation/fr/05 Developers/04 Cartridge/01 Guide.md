@@ -1,6 +1,6 @@
 # Créer une cartouche
 
-Une cartouche donne à quelqu’un **le site à modifier**. On y met les textes, le thème et les plugins dont le thème a besoin. Pour donner à lire le résultat en ligne, utilisez plutôt [la copie pour un hébergeur](/fr/cookbook/publish-a-folder/#preparer-une-copie).
+Une [cartouche](/fr/reference/glossary/#cartouche) donne à quelqu’un **le site à modifier**. On y met les textes, le [thème](/fr/reference/glossary/#theme) et les plugins dont le thème a besoin. Pour donner à lire le résultat en ligne, utilisez plutôt [la copie pour un hébergeur](/fr/cookbook/publish-a-folder/#preparer-une-copie).
 
 ## Préparer le dossier
 
@@ -28,7 +28,9 @@ mon-site/
 
 Créez `_starter`. Enregistrez [l’étiquette de l’exemple](/assets/downloads/label-fr.png) dans ce dossier sous le nom `label.png`. Pour la vôtre, prenez une capture de votre site, idéalement de 880 × 580 pixels.
 
-Le **manifeste** décrit la cartouche. La console affiche `name` sur l’étiquette. Le site conserve son propre titre, `title`. Ici, le site utilise le plugin `reading-time`. On choisit donc le format 2 et on inscrit cet identifiant dans `plugins`.
+Le **[manifeste](/fr/reference/glossary/#manifeste)** décrit la cartouche. La console affiche `name` sur l’étiquette. Le site conserve son propre titre, `title`.
+
+Ici, le site utilise le plugin `reading-time`. On choisit donc le format 2 et on inscrit cet identifiant dans `plugins`.
 
 **`_starter/manifest.json`**
 
@@ -110,7 +112,11 @@ Vous pouvez choisir [vos noms de templates, vos réglages d’images et vos opti
 bun run scripts/pack-cartridge.ts ../mon-site ../mon-site.zip
 ```
 
-Cette commande vérifie la configuration et l’[en-tête du README de chaque plugin](/fr/developers/plugin/#decrire-le-plugin). Elle teste ensuite le ZIP avec le lecteur de la console, sans lancer les plugins. Si la cartouche est acceptée, elle écrit `mon-site.zip` à côté de `mon-site`. Si le fichier existe, donnez un autre nom au ZIP. [Diagnostiquer une cartouche refusée](/fr/reference/cartridge-format/#zip-refuse).
+Cette commande vérifie la configuration et l’[en-tête du README de chaque plugin](/fr/developers/plugin/#decrire-le-plugin). Elle teste ensuite le ZIP avec le lecteur de la console, sans lancer les plugins.
+
+Si la cartouche est acceptée, elle écrit `mon-site.zip` à côté de `mon-site`. Si le fichier existe, donnez un autre nom au ZIP.
+
+[Diagnostiquer une cartouche refusée](/fr/reference/cartridge-format/#zip-refuse).
 
 ## Tester comme un destinataire
 

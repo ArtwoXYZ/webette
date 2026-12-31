@@ -1,6 +1,8 @@
 # Modèle de données et historique
 
-Le build écrit une description du site dans `_public/_model`. Utilisez-la pour savoir ce que le moteur a lu et ce qu’un plugin a ajouté. Modifiez les sources du site pour corriger le résultat. Le prochain build remplacera le JSON.
+Le [build](/fr/reference/glossary/#build) écrit une description du site dans `_public/_model`. Utilisez-la pour savoir ce que le moteur a lu et ce qu’un plugin a ajouté.
+
+Modifiez les sources du site pour corriger le résultat. Le prochain build remplacera le JSON.
 
 ## Retrouver les entrées et les index
 
@@ -8,13 +10,15 @@ Depuis [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel), lancez **G�
 
 | Dans `_model` | Ce qu’on y trouve |
 | --- | --- |
-| `site.json` | Vue d’ensemble, configuration, structure, collections, résumés d’entrées et plugins chargés. |
+| `site.json` | Vue d’ensemble, configuration, structure, collections, résumés d’[entrées](/fr/reference/glossary/#entree) et plugins chargés. |
 | `entries/ma-collection/mon-entree.json` | Données détaillées de `Ma collection/01 Mon entrée`. |
 | `indexes/root.json` | Introduction écrite dans `index`. |
 | `root-entries/ma-page.json` | Après avoir [créé Ma page](/fr/concept/everything-is-a-folder/#creer-ma-page) à la racine. |
 | `indexes/collections/ma-collection.json` | Après avoir [ajouté une introduction](/fr/features/navigation-and-indexes/#presenter-une-collection) dans `Ma collection/index`. |
 
-Ouvrez `mon-entree.json`. `route` correspond à `/ma-collection/mon-entree/`. Sur la version avec [le plugin du cours](/fr/developers/plugin/#choisir-un-hook), `readingMinutes` figure au même niveau que `route`. Une valeur peut être disponible dans le détail sans apparaître dans le résumé de `site.json`.
+Ouvrez `mon-entree.json`. `route` correspond à `/ma-collection/mon-entree/`.
+
+Sur la version avec [le plugin du cours](/fr/developers/plugin/#choisir-un-hook), `readingMinutes` figure au même niveau que `route`. Une valeur peut être disponible dans le détail sans apparaître dans le résumé de `site.json`.
 
 ## Blocs
 
@@ -36,7 +40,9 @@ Si le contenu est dans le JSON mais manque dans la page, examinez [le contexte d
 2. Relancez le build sans modifier les sources. Ces valeurs doivent rester stables.
 3. Modifiez une phrase de `01 Texte.md`, enregistrez et relancez le build. L’empreinte `fingerprint` et la date `updatedAt` changent. La première date `createdAt` reste la même.
 
-webette relit l’état précédent. Une entrée est retrouvée à partir de l’adresse de sa collection et de son slug. Un déménagement, un nouveau slug ou la suppression des données peut faire repartir l’historique. Ces informations ne permettent pas de restaurer un ancien texte. Gardez une sauvegarde de vos sources.
+webette relit l’état précédent. Une entrée est retrouvée à partir de l’adresse de sa collection et de son slug. Un déménagement, un nouveau slug ou la suppression des données peut faire repartir l’historique.
+
+Ces informations ne permettent pas de restaurer un ancien texte. Gardez une sauvegarde de vos sources.
 
 ## Conserver une date de publication
 

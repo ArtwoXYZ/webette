@@ -1,0 +1,151 @@
+# webette glossary
+
+A dotted underline in the manual links a term to its definition. Use your browser’s Back button to pick up where you left off.
+
+## Site content
+
+### Site folder
+
+The folder that holds everything you need to rebuild your site. In the course it’s `my-site`. It contains `webette.config.ts`, your content and the theme. [Find the folder to keep](/concept/build-and-test/#which-folder-should-i-keep).
+
+### Collection
+
+A group of entries in one folder. A portfolio might keep its work in `Projects`. The course uses the name `My collection`. [See the sample folders](/concept/start/#how-webette-reads-your-folders).
+
+### Entry
+
+One item such as a project, a blog post or a contact sheet. Its folder holds its blocks. An entry can also [sit outside a collection](/concept/everything-is-a-folder/#create-my-page).
+
+### Block
+
+One piece of content in an entry or an index. The file `01 Text.md` provides a text block. Put `02 Photo.jpg` next to it and you have two blocks. [Follow a block into the HTML](/concept/the-webette-model/#follow-a-block).
+
+### Index
+
+An overview of a site or a collection. webette creates these indexes automatically. Use an `index` folder to [add blocks of your own](/features/navigation-and-indexes/#introduce-a-collection).
+
+### Page
+
+What opens at an address in a browser. A page can show an entry or an index. In the first site, [one entry and two indexes](/developers/first-site/#one-entry-and-two-indexes) produce three HTML pages.
+
+### Markdown
+
+A way to format plain text with familiar punctuation. Write `**three pots**` in `01 Text.md` to display **three pots**. [Write a text block](/features/augmented-markdown/#write-text).
+
+### .webt file
+
+A file that gives webette an instruction. For example, [`name.webt`](/features/names-and-descriptions/#change-the-title) sets the title to display. Other files such as [`draft.webt`](/features/draft-ignore-and-unlisted/#keep-a-draft) take effect just by being there.
+
+### Tag
+
+A label for finding entries about the same subject. For example, two entries in different collections can both have the tag `seedlings`. [Tag an entry](/features/tags-and-dates/#tag-an-entry).
+
+## Names and addresses
+
+### Path
+
+The location of a file or folder. In the course, read `My collection/01 My entry/01 Text.md` starting in the site folder. [Read a path](/concept/everything-is-a-folder/#read-a-path).
+
+### Slug
+
+The short form of a name used in an address. For `01 My entry`, webette produces `my-entry`. [See how slugs work](/reference/names-and-addresses/#how-slugs-work).
+
+### Route
+
+The public path from the top of a site. The route for **My entry** is `/my-collection/my-entry/`. Use the [`route` field](/reference/names-and-addresses/#which-field-to-use) to write a link in a template.
+
+## Themes and templates
+
+### Theme
+
+The files that give a site its look. The course theme keeps its templates, CSS and other assets under `_templates`. [Edit a theme](/features/templates-and-layouts/#find-the-right-template).
+
+### Template
+
+A file that describes how to display data. For example, `entry.hbs` tells webette where to put the title and blocks of each entry. [Read a line of a template](/developers/first-site/#read-a-line-of-handlebars).
+
+### Handlebars
+
+The language of `.hbs` templates. It interprets expressions inside braces such as `{{site.title}}`. [Read Handlebars expressions](/reference/handlebars/).
+
+### Context
+
+The data available to an expression at a particular point in a template. The loop `{{#each entries}}` takes a list. Inside it, `this` refers to a single entry. [Explore a page’s context](/reference/template-context/#shared-context).
+
+### Helper
+
+A function you call in a template. Handlebars provides `each` to loop over a list. webette adds [`displayName`](/reference/template-helpers/#names-and-values) to get a title.
+
+### Wrapper
+
+The template around the content of each page. In the [course wrapper](/developers/first-site/#write-the-shared-html), the home link stays in place when the contents of `<main>` change.
+
+### Layout
+
+The template that arranges the content of one kind of page. In our theme, `index.hbs` displays indexes and `entry.hbs` displays an entry. The configuration [matches layouts to pages](/reference/template-context/#layout-selection).
+
+### Partial
+
+A template you can insert into another one. For example, `{{> blocks}}` inserts `partial/blocks.hbs` in both places where the course theme displays blocks.
+
+webette also registers layouts as partials. That’s how the wrapper can [insert the layout chosen for the page](/reference/handlebars/#select-the-partial-for-the-page).
+
+### Asset
+
+A file a theme needs, such as a font, an image or a style sheet. In the course, `{{asset 'style.css'}}` gives the address `/assets/style.css`. [Configure asset paths](/reference/site-configuration/#templates-and-assets).
+
+## On your computer and online
+
+### Console
+
+The webette desktop app. Choose a site folder to preview, build or publish it. [Open a site in the console](/features/console/#open-a-site).
+
+### Engine
+
+The part of webette that reads the site folder, prepares the data and generates files. The console and the [command line](/reference/command-line/) share the same engine.
+
+### CLI
+
+Short for command-line interface. From a terminal, [`serve`](/reference/command-line/#start-a-preview) starts a preview just like the **Test** button on the console.
+
+### Site configuration
+
+The settings for a particular site. The author writes them in [`webette.config.ts`](/reference/site-configuration/#minimal-file). The console saves [your choices](/reference/site-settings/#where-are-my-choices-saved) in `webette.settings.json`.
+
+### Preview
+
+The version of the site you open on your computer with **Test**. You can [read a draft](/concept/build-and-test/#preview-a-draft) there before publishing it.
+
+### Build
+
+The process of generating site files. In the course, **Build** writes the result to `_public`. [Check the result](/concept/build-and-test/#check-the-generated-files).
+
+### Publishing
+
+Sending the files meant for visitors to your web host. You can [prepare a copy](/cookbook/publish-a-folder/#prepare-a-copy) or publish directly from the console.
+
+### SFTP
+
+A protocol for transferring files over SSH. The console uses it to [publish to a server you’ve set up](/cookbook/publish-a-folder/#publish-via-sftp).
+
+## Plugins and cartridges
+
+### Data model
+
+The description of the site that the engine builds from the folders. It brings together collections, entries, indexes and their blocks. [Explore the JSON files](/reference/model-and-history/#find-entries-and-indexes).
+
+### Plugin
+
+A code module that adds a feature to webette. The [course plugin](/developers/plugin/#calculate-reading-time) calculates the reading time for each entry.
+
+### Hook
+
+A function in a plugin that webette calls at a particular point in the build. For example, [`transformEntry`](/reference/write-a-plugin/#transformentry) lets you add a field to an entry before the template reads it.
+
+### Cartridge
+
+A complete site distributed as a ZIP file. It includes the content, theme, configuration and any plugins the site needs. [Open a cartridge](/concept/start/#open-the-sample-cartridge) or [create your own](/developers/cartridge/#prepare-the-folder).
+
+### Manifest
+
+The `_starter/manifest.json` file that describes a cartridge for the console. It specifies the name, label and any plugins included. [Read the manifest fields](/reference/cartridge-format/#manifest).

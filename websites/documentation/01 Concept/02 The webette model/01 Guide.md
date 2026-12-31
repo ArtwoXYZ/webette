@@ -6,20 +6,22 @@ Why does a link say “My entry” when the file is called `01 Text.md`? Leave [
 
 Open the two [layouts from the first lesson](/developers/first-site/#render-the-indexes-and-the-entry). The same folder contributes to two different views.
 
-- At `/my-collection/`, `layout/index.hbs` loops through `entries`. It creates a link for each entry in the collection. The folder `01 My entry` gives the link its label, **My entry**.
-- At `/my-collection/my-entry/`, `layout/entry.hbs` loops through `blocks`. The block `01 Text.md` supplies the paragraph about seedlings.
+- At `/my-collection/`, `layout/index.hbs` loops through `entries`. It creates a link for each [entry](/reference/glossary/#entry) in the collection. The folder `01 My entry` gives the link its label, **My entry**.
+- At `/my-collection/my-entry/`, `layout/entry.hbs` loops through `blocks`. The [block](/reference/glossary/#block) `01 Text.md` supplies the paragraph about seedlings.
 
 The folder name determines the link text and address. The text block determines what you read when you follow the link.
 
 ## Rename the folder
 
-Rename `My collection/01 My entry` to `My collection/01 My renamed entry`. The **My collection** index refreshes. The link now reads **My renamed entry** and leads to `/my-collection/my-renamed-entry/`. The paragraph about seedlings hasn’t changed.
+Rename `My collection/01 My entry` to `My collection/01 My renamed entry`.
+
+The **My collection** index refreshes. The link now reads **My renamed entry** and leads to `/my-collection/my-renamed-entry/`. The paragraph about seedlings hasn’t changed.
 
 Return to the list and restore the name `01 My entry`. The link goes back to its original address. Follow it.
 
 ## Open the entry data
 
-At each build, webette describes the site before it produces HTML. This description is the **data model**. Open `_public/_model/entries/my-collection/my-entry.json` in your editor.
+At each build, webette describes the site before it produces HTML. This description is the **[data model](/reference/glossary/#data-model)**. Open `_public/_model/entries/my-collection/my-entry.json` in your editor.
 
 | Field | Value and purpose |
 | --- | --- |
@@ -29,7 +31,9 @@ At each build, webette describes the site before it produces HTML. This descript
 | `slug` | `my-entry`, the short identifier of the entry |
 | `route` | `/my-collection/my-entry/`, the address to use in links |
 
-The file `_public/_model/site.json` gives you [an overview of the site](/reference/model-and-history/#find-entries-and-indexes). Files under `entries` describe the entries in collections. Look under `indexes` for the home page blocks. Keep `_model` on your computer because these files may reveal local paths.
+The file `_public/_model/site.json` gives you [an overview of the site](/reference/model-and-history/#find-entries-and-indexes). Files under `entries` describe the entries in collections. Look under `indexes` for the home page blocks.
+
+Keep `_model` on your computer because these files may reveal local paths.
 
 ## Follow a block
 

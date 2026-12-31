@@ -1,10 +1,21 @@
-# Helpers Handlebars
+# Helpers de webette
 
-Un **helper** est une fonction que vous appelez dans un template. `{{displayName entry}}` transmet l’objet `entry` à `displayName` et insère le titre obtenu. Entre parenthèses, un appel peut aussi servir d’argument à un autre helper, comme dans `{{#if (eq type "image")}}`.
+Un [helper](/fr/reference/glossary/#helper) est une fonction que vous appelez dans un [template](/fr/reference/glossary/#template). webette en fournit pour afficher un titre, choisir une image ou formater une date.
 
-Les objets disponibles dépendent du [contexte de la page](/fr/reference/template-context/#contexte-commun). Les helpers de cette page s’ajoutent aux [helpers intégrés de Handlebars](https://handlebarsjs.com/guide/builtin-helpers.html).
+Dans `{{displayName entry}}`, `displayName` est le nom du helper et `entry` son argument. La valeur renvoyée prend la place de l’expression dans le HTML.
+
+## Helpers Handlebars
+
+Dans `{{#if (eq type "image")}}`, deux helpers travaillent ensemble.
+
+- `eq` vient de webette. Il compare le champ `type` du bloc à `"image"` et renvoie `true` ou `false`.
+- `if` vient de Handlebars. Il reçoit cette réponse grâce aux [parenthèses](/fr/reference/handlebars/#passer-le-resultat-a-un-autre-helper) et affiche la suite si la réponse est `true`.
+
+Le [guide de Handlebars](https://handlebarsjs.com/guide/builtin-helpers.html) décrit les helpers intégrés, dont `each`, `if`, `unless` et `lookup`. Les tableaux qui suivent présentent ceux de webette.
 
 ## Noms et valeurs
+
+Les arguments disponibles dépendent du [contexte de la page](/fr/reference/template-context/#contexte-commun).
 
 | Appel | Résultat |
 | --- | --- |
@@ -16,7 +27,9 @@ Les objets disponibles dépendent du [contexte de la page](/fr/reference/templat
 
 ## Entrées et collections
 
-`withEntry` et `withCollection` recherchent une cible par slug, identifiant ou adresse. À l’intérieur du bloc, `this` désigne le résultat. Si deux entrées ont le même slug, donnez l’adresse complète. Si la recherche échoue, le bloc reste vide.
+`withEntry` et `withCollection` recherchent une cible par slug, identifiant ou adresse. À l’intérieur du bloc, `this` désigne le résultat.
+
+Si deux entrées ont le même slug, donnez l’adresse complète. Si la recherche échoue, le bloc reste vide.
 
 Sur l’accueil de [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel), ce code produit un lien « Mon entrée » suivi de « · Ma collection ». Dans `withEntry`, `@collection` désigne la collection de l’entrée trouvée.
 
@@ -38,7 +51,9 @@ Pour construire plusieurs niveaux de liens, consultez [`menu` et ses options](/f
 
 ## Dates et calculs
 
-`formatDate` utilise la langue du site, sauf si vous passez `locale`. `dateStyle` et `timeStyle` acceptent `short`, `medium`, `long` ou `full`. `fromNow` calcule une durée relative au moment du build. Un « hier » restera donc « hier » jusqu’au prochain build.
+`formatDate` utilise la langue du site, sauf si vous passez `locale`. `dateStyle` et `timeStyle` acceptent `short`, `medium`, `long` ou `full`.
+
+`fromNow` calcule une durée relative au moment du build. Un « hier » restera donc « hier » jusqu’au prochain build.
 
 ```hbs
 {{formatDate entry.createdAt dateStyle="long"}}
@@ -58,7 +73,9 @@ Dans `layout/index.hbs`, à l’intérieur de `{{#if collection}}`, cette boucle
 {{/each}}
 ```
 
-`filterByTag` accepte un tableau ou une liste de tags séparés par des virgules. Avec `mode="or"`, valeur par défaut, un seul tag suffit. Pour filtrer tout le site, passez `(collectAllEntries collections)` à la place de `entries`.
+`filterByTag` accepte un tableau ou une liste de tags séparés par des virgules. Avec `mode="or"`, valeur par défaut, un seul tag suffit.
+
+Pour filtrer tout le site, passez `(collectAllEntries collections)` à la place de `entries`.
 
 `getSiteTags` et `getCollectionTags collection` donnent les listes de tags. `slugifyTag` renvoie le slug, `tagRoute` l’adresse. [Activez les pages de tags](/fr/features/tags-and-dates/#creer-les-pages-de-tags) avant de les lier.
 
@@ -78,6 +95,8 @@ Dans `layout/index.hbs`, à l’intérieur de `{{#if collection}}`, cette boucle
 
 ## Document HTML
 
-`{{renderLayout layoutName}}` rend un partial avec le contexte racine. Le [wrapper du cours](/fr/reference/template-context/#wrapper) utilise la syntaxe dynamique de Handlebars pour ce même emplacement.
+`{{renderLayout layoutName}}` rend un [partial](/fr/reference/glossary/#partial) avec le contexte racine. Le [wrapper du cours](/fr/reference/template-context/#wrapper) utilise la syntaxe dynamique de Handlebars pour ce même emplacement.
 
-Dans `<head>`, `{{renderSocialHead}}` fournit les balises de partage Open Graph et Twitter si `site.social` est configuré. Par exemple, ajoutez `social: { defaultDescription: "Mes semis au fil des saisons" }` **dans** `site`. Avec `injectHead: false`, le helper ne produit rien.
+Dans `<head>`, `{{renderSocialHead}}` fournit les balises de partage Open Graph et Twitter si `site.social` est configuré.
+
+Par exemple, ajoutez `social: { defaultDescription: "Mes semis au fil des saisons" }` **dans** `site`. Avec `injectHead: false`, le helper ne produit rien.

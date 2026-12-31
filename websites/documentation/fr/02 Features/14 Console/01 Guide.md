@@ -38,6 +38,6 @@ Pour découvrir l’application avec les exercices intégrés, choisissez **Doss
 
 1. Dans **Réglages → Mises à jour**, cliquez sur **Vérifier**.
 2. Si une nouvelle édition est disponible, cliquez sur **Télécharger**.
-3. Enregistrez votre travail. Si **Stop** apparaît à la place de **Test**, arrêtez l’aperçu. Revenez dans **Mises à jour** et cliquez sur **Installer et redémarrer**.
+3. Enregistrez votre travail. Si **Stop** apparaît à la place de **Test**, arrêtez l’[aperçu](/fr/reference/glossary/#apercu). Revenez dans **Mises à jour** et cliquez sur **Installer et redémarrer**.
 
 Après le redémarrage, la date et le numéro de l’édition figurent sous l’écran. Retrouvez votre site dans **Dossier → Dossiers récents**.

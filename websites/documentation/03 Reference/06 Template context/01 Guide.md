@@ -1,25 +1,49 @@
 # Template context
 
-The **context** is the object webette passes to Handlebars to produce an HTML page. On the index at `/my-collection/`, `entries` lists the entries. At `/my-collection/my-entry/`, `entry` represents **My entry** and `blocks` holds its blocks.
+The [context](/reference/glossary/#context) is the data webette passes to Handlebars to render a page. Which fields you can read depends on the page and where you are in the template.
+
+- At `/my-collection/`, `entries` lists the entries in **My collection**.
+- At `/my-collection/my-entry/`, `entry` is **My entry** and `blocks` holds its blocks.
+
+To read expressions like `{{#each entries}}` or `{{> blocks}}`, see [Handlebars syntax in webette](/reference/handlebars/).
 
 ## Shared context
 
-| Expression | Data |
+| Field | What it holds |
 | --- | --- |
 | `site` | The configured `site` fields plus `createdAt`, `updatedAt` and `fingerprint`. |
 | `entry` | The entry or index being rendered. An automatic index may only have a `name` and a `route`. |
-| `collections` | Site collections. The home page gets a filtered list. |
-| `model` | [Full model](/reference/model-and-history/#find-entries-and-indexes), including unlisted entries. Prefer [`menu`](/reference/navigation-plans/#automatic-menu) for public links. |
-| `layoutName`, `buildTime` | Name of the selected layout partial and time of the build. |
-| `templates.assetsBase` | Public base path for theme assets, when configured. |
-| `iconsHead`, `liveReloadScript` | Icon links and the script that reloads the preview. |
-| `tagPagesEnabled`, `tagScopeByCollection` | Whether tag pages are enabled and whether links use the collection scope. |
+| `collections` | The site’s collections. The home page gets a filtered list. |
+| `model` | The [full model](/reference/model-and-history/#find-entries-and-indexes), including unlisted entries. Prefer [`menu`](/reference/navigation-plans/#automatic-menu) for public links. |
+| `layoutName` | The name of the [partial](/reference/glossary/#partial) selected as the layout. For `layout/entry.hbs` this is `entry`. |
+| `buildTime` | The date and time of the [build](/reference/glossary/#build). Use [`{{formatDate buildTime}}`](/reference/template-helpers/#dates-and-calculations) to display the date. |
+| `templates.assetsBase` | The public path to theme assets, for example `/assets`. |
+| `iconsHead` | The icon links to insert in `<head>`. |
+| `liveReloadScript` | The script that refreshes the preview. This field is empty when you build the site for publication. |
+| `tagPagesEnabled` | Whether webette generates tag pages. |
+| `tagScopeByCollection` | Whether links to tags depend on the collection. |
 
-Inside `{{#each blocks}}`, `this` is the block, `../entry` goes up a level and `@root.site.title` starts from the original context. A partial receives the current context. Use `{{> blocks blocks=entry.blocks}}` to pass a different list explicitly.
+### Read data inside a loop
+
+Inside `{{#each blocks}}`, the context changes to the current block. When you start this loop in an entry layout, you have three starting points.
+
+| Expression | Starting point |
+| --- | --- |
+| `{{this.type}}` | The current block, for example a `markdown` block. |
+| `{{../entry.name}}` | The context around the loop, where you can find the entry. |
+| `{{@root.site.title}}` | The original page context, even inside several nested loops. |
+
+For the first block of **My entry**, these expressions give you `markdown`, **My entry** and **My site**, in that order.
+
+A partial receives the context where you call it. In the [course theme](/developers/templates/#create-a-partial), `{{> blocks}}` inserts `blocks.hbs`. The `{{#each blocks}}` loop inside that file reads the list.
+
+To pass a different list, specify it in the call, for example `{{> blocks blocks=entry.blocks}}`.
 
 ## Wrapper
 
-`_templates/wrapper/wrapper.hbs` surrounds each page. Here `lookup` reads the name of the selected layout and `>` inserts that partial into `<main>`.
+The [wrapper](/reference/glossary/#wrapper) surrounds each page. Inside `<main>`, `lookup` reads the name of the layout webette chose. The `>` sign inserts the corresponding partial.
+
+[Read this expression from the inside out](/reference/handlebars/#select-the-partial-for-the-page).
 
 ```hbs
 <!doctype html>
@@ -27,7 +51,12 @@ Inside `{{#each blocks}}`, `this` is the block, `../entry` goes up a level and `
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{#unless (eq entry.route "/")}}{{displayName entry}} · {{/unless}}{{site.title}}</title>
+  <title>
+    {{#unless (eq entry.route "/")}}
+      {{displayName entry}} ·
+    {{/unless}}
+    {{site.title}}
+  </title>
   {{{iconsHead}}}
   <link rel="stylesheet" href="{{asset 'style.css'}}">
 </head>
@@ -38,13 +67,17 @@ Inside `{{#each blocks}}`, `this` is the block, `../entry` goes up a level and `
 </html>
 ```
 
-Double braces escape text. Triple braces insert raw HTML. Reserve them for markup you control. [Create a theme](/developers/templates/#link-the-css-in-the-wrapper) shows how to share a header and CSS.
+[Triple braces](/reference/handlebars/#insert-html) insert the markup webette prepares for icons and the preview. The [theme lesson](/developers/templates/#link-the-css-in-the-wrapper) shows how to add the header and CSS.
 
 ## Entry
 
-`entry` includes fields such as `name`, `description`, `tags`, `route` and any fields added by plugins. `collection` is present if the entry belongs to a collection. The `blocks` list excludes blocks marked `skipRender`. `entry.blocks` retains the data the usual rendering loop skips.
+`entry` includes fields such as `name`, `description`, `tags`, `route` and any fields added by plugins. `collection` is present if the entry belongs to a collection.
 
-`prevEntry` and `nextEntry` follow the order of listed entries. The first has no previous entry and the last has no next entry. Try this snippet after `{{> blocks}}` in `layout/entry.hbs` with [two entries](/cookbook/write-a-first-post/#create-a-second-entry).
+The `blocks` list excludes blocks marked `skipRender`. `entry.blocks` retains the data the usual rendering loop skips.
+
+`prevEntry` and `nextEntry` follow the order of listed entries. The first has no previous entry and the last has no next entry.
+
+Try this snippet after `{{> blocks}}` in `layout/entry.hbs` with [two entries](/cookbook/write-a-first-post/#create-a-second-entry).
 
 ```hbs
 <nav aria-label="More entries">
@@ -86,4 +119,4 @@ custom: {
 | `/my-collection/my-entry/` | `custom.entry["my-collection/my-entry"]` then `default.layout` |
 | Top-level `/my-page/` | `default.layout` |
 
-Collection and entry keys are slugs. Entry keys combine both slugs with no leading or trailing `/`. To try one rule, [change the home page layout](/cookbook/change-the-home-page/#assign-the-layout-to-the-home-page).
+Collection and entry keys use [slugs](/reference/glossary/#slug). Entry keys combine both slugs with no leading or trailing `/`. To try one rule, [change the home page layout](/cookbook/change-the-home-page/#assign-the-layout-to-the-home-page).

@@ -1,6 +1,8 @@
 # Menus et navigation.webt
 
-Il y a deux sources possibles pour les liens d’un thème. Avec `{{#menu}}`, le développeur construit le menu à partir des dossiers du site. Avec `navigation.webt`, l’auteur de la page choisit aussi les liens, l’ordre et les niveaux. Les deux fournissent un tableau `items` que le [même partial](#rendu-des-liens) peut afficher.
+Il y a deux sources possibles pour les liens d’un [thème](/fr/reference/glossary/#theme).
+
+Avec `{{#menu}}`, le développeur construit le menu à partir des dossiers du site. Avec `navigation.webt`, l’auteur de la page choisit aussi les liens, l’ordre et les niveaux. Les deux fournissent un tableau `items` que le [même partial](#rendu-des-liens) peut afficher.
 
 Pour une simple sélection de liens sans toucher au thème, [écrivez une liste de lecture](/fr/cookbook/make-a-reading-list/#choisir-les-liens).
 
@@ -14,9 +16,11 @@ Une fois le partial créé, placez ce bloc dans le wrapper pour obtenir un menu 
 {{/menu}}
 ```
 
-Le helper fournit `items`, la page courante (`entry`, `collection`, `current`) et, si elle existe dans le menu, `currentCollectionItem`. Sur chaque élément, `isCurrent` marque la page ouverte et `isActive` sa branche.
+Le [helper](/fr/reference/glossary/#helper) fournit `items`, les données de navigation (`entry`, `collection`, `current`) et, si elle existe dans le menu, `currentCollectionItem`. Sur chaque élément, `isCurrent` marque la page ouverte et `isActive` sa branche.
 
-**Ordre.** Avec un [tri par nom](/fr/reference/site-configuration/#tri) dans le même sens, les dossiers numérotés d’un niveau partagent le même ordre. `01 Ma collection` passe avant `02 Ma page`. Sans numéro, avec des sens différents ou avec un tri par date, les entrées précèdent les collections.
+**Ordre.** Avec un [tri par nom](/fr/reference/site-configuration/#tri) dans le même sens, les dossiers numérotés d’un niveau partagent le même ordre. `01 Ma collection` passe avant `02 Ma page`.
+
+Sans numéro, avec des sens différents ou avec un tri par date, les entrées précèdent les collections.
 
 ## Liste manuelle
 
@@ -29,11 +33,15 @@ name: À lire
     - title: Préparer les pots, entry: Mon entrée
 ```
 
-Commencez à la marge. Un tiret ouvre un élément. Deux espaces de plus créent un niveau. `title` seul est un intitulé sans lien. `collection` et `entry` acceptent le nom ou le slug. Une entrée hérite de la collection la plus proche. L’ordre est celui des lignes.
+Commencez à la marge. Un tiret ouvre un élément. Deux espaces de plus créent un niveau.
+
+`title` seul est un intitulé sans lien. `collection` et `entry` acceptent le nom ou le slug. Une entrée hérite de la collection la plus proche. L’ordre est celui des lignes.
 
 ## Options et filtres
 
-Au début du fichier, la première valeur `name:` non vide donne `content.data.name`. Un fichier vide ou un simple nom produit le menu automatique du site. Pour limiter la liste automatique à la collection courante, placez ce contenu dans le même fichier à la place du précédent.
+Au début du fichier, la première valeur `name:` non vide donne `content.data.name`. Un fichier vide ou un simple nom produit le menu automatique du site.
+
+Pour limiter la liste automatique à la collection courante, placez ce contenu dans le même fichier à la place du précédent.
 
 ```text
 name: Dans cette collection
@@ -78,7 +86,9 @@ Chaque élément a un titre ou une cible, parfois des enfants dans `children`. C
 
 ## Afficher un bloc navigation
 
-Dans `_templates/layout/entry.hbs`, placez cette boucle après `{{> blocks}}`. Elle ne s’occupe que des blocs `navigation`. Avec la liste manuelle ci-dessus, ouvrez **Mon entrée** et vérifiez que **Préparer les pots** mène à `/ma-collection/mon-entree/`.
+Dans `_templates/layout/entry.hbs`, placez cette boucle après `{{> blocks}}`. Elle ne s’occupe que des blocs `navigation`.
+
+Avec la liste manuelle ci-dessus, ouvrez **Mon entrée** et vérifiez que **Préparer les pots** mène à `/ma-collection/mon-entree/`.
 
 ```hbs
 {{#each blocks}}

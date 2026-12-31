@@ -1,25 +1,49 @@
 # Contexte des templates
 
-Le **contexte** est l’objet que le moteur passe à Handlebars pour produire une page HTML. Sur l’index `/ma-collection/`, `entries` contient la liste des entrées. Sur `/ma-collection/mon-entree/`, `entry` désigne l’entrée **Mon entrée** et `blocks` contient ses blocs.
+Le [contexte](/fr/reference/glossary/#contexte) est l’ensemble des données que webette transmet à Handlebars pour afficher une page. Les champs disponibles dépendent de la page, puis de l’endroit où vous vous trouvez dans le template.
+
+- Sur `/ma-collection/`, `entries` contient la liste des entrées de **Ma collection**.
+- Sur `/ma-collection/mon-entree/`, `entry` désigne **Mon entrée** et `blocks` contient ses blocs.
+
+Pour lire les signes dans `{{#each entries}}` ou `{{> blocks}}`, consultez [la syntaxe de Handlebars dans webette](/fr/reference/handlebars/).
 
 ## Contexte commun
 
-| Expression | Données |
+| Champ | Ce qu’il contient |
 | --- | --- |
-| `site` | Champs de `site` dans la configuration, plus `createdAt`, `updatedAt` et `fingerprint`. |
+| `site` | Les champs de `site` dans la configuration, plus `createdAt`, `updatedAt` et `fingerprint`. |
 | `entry` | L’entrée ou l’index en cours de rendu. Pour un index automatique, cet objet peut se limiter à `name` et `route`. |
-| `collections` | Collections du site. La liste de l’accueil est filtrée. |
-| `model` | [Modèle complet](/fr/reference/model-and-history/#retrouver-les-entrees-et-les-index), y compris les entrées hors menu. Pour les liens publics, préférez [`menu`](/fr/reference/navigation-plans/#menu-automatique). |
-| `layoutName`, `buildTime` | Nom du partial choisi pour la page et date du build. |
-| `templates.assetsBase` | Base publique des ressources du thème, si elle existe. |
-| `iconsHead`, `liveReloadScript` | Balises des icônes et script qui recharge l’aperçu. |
-| `tagPagesEnabled`, `tagScopeByCollection` | Génération des pages de tags et portée des liens. |
+| `collections` | Les collections du site. La liste de l’accueil est filtrée. |
+| `model` | Le [modèle complet](/fr/reference/model-and-history/#retrouver-les-entrees-et-les-index), y compris les entrées hors menu. Pour les liens publics, préférez [`menu`](/fr/reference/navigation-plans/#menu-automatique). |
+| `layoutName` | Le nom du [partial](/fr/reference/glossary/#partial) choisi comme layout. Pour `layout/entry.hbs`, c’est `entry`. |
+| `buildTime` | La date et l’heure du [build](/fr/reference/glossary/#build). Pour afficher la date, utilisez [`{{formatDate buildTime}}`](/fr/reference/template-helpers/#dates-et-calculs). |
+| `templates.assetsBase` | Le chemin public des ressources du thème, par exemple `/assets`. |
+| `iconsHead` | Les balises des icônes à insérer dans `<head>`. |
+| `liveReloadScript` | Le script qui actualise l’aperçu. Ce champ est vide quand vous générez le site à publier. |
+| `tagPagesEnabled` | Indique si la génération des pages de tags est activée. |
+| `tagScopeByCollection` | Indique si les liens des tags dépendent de la collection. |
 
-Dans `{{#each blocks}}`, `this` désigne le bloc, `../entry` remonte d’un niveau et `@root.site.title` repart du contexte initial. Un partial reçoit le contexte courant. Avec `{{> blocks blocks=entry.blocks}}`, vous lui passez explicitement une autre liste.
+### Lire les données dans une boucle
+
+À l’intérieur de `{{#each blocks}}`, le contexte devient le bloc en cours. Si vous ouvrez cette boucle dans le layout d’une entrée, vous avez trois points de départ.
+
+| Expression | Point de départ |
+| --- | --- |
+| `{{this.type}}` | Le bloc actuel, par exemple un bloc de type `markdown`. |
+| `{{../entry.name}}` | Le contexte qui entoure la boucle, où se trouve l’entrée. |
+| `{{@root.site.title}}` | Le contexte initial de la page, même après plusieurs boucles. |
+
+Pour le premier bloc de **Mon entrée**, ces trois expressions donnent `markdown`, **Mon entrée** et **Mon site**.
+
+Un partial reçoit le contexte de l’endroit où vous l’appelez. Dans le [thème du cours](/fr/developers/templates/#creer-un-partial), `{{> blocks}}` insère le fichier `blocks.hbs`. C’est la boucle `{{#each blocks}}` écrite dans ce fichier qui lit la liste.
+
+Pour lui passer explicitement une autre liste, précisez-la dans l’appel, par exemple `{{> blocks blocks=entry.blocks}}`.
 
 ## Wrapper
 
-`_templates/wrapper/wrapper.hbs` entoure chaque page. Ici `lookup` lit le nom du layout que webette a choisi, puis `>` insère ce partial dans `<main>`.
+Le [wrapper](/fr/reference/glossary/#wrapper) entoure chaque page. Dans `<main>`, `lookup` lit le nom du layout que webette a choisi. Le signe `>` insère le partial correspondant.
+
+[Lire cette expression de l’intérieur vers l’extérieur](/fr/reference/handlebars/#choisir-le-partial-selon-la-page).
 
 ```hbs
 <!doctype html>
@@ -27,7 +51,12 @@ Dans `{{#each blocks}}`, `this` désigne le bloc, `../entry` remonte d’un nive
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{#unless (eq entry.route "/")}}{{displayName entry}} · {{/unless}}{{site.title}}</title>
+  <title>
+    {{#unless (eq entry.route "/")}}
+      {{displayName entry}} ·
+    {{/unless}}
+    {{site.title}}
+  </title>
   {{{iconsHead}}}
   <link rel="stylesheet" href="{{asset 'style.css'}}">
 </head>
@@ -38,13 +67,17 @@ Dans `{{#each blocks}}`, `this` désigne le bloc, `../entry` remonte d’un nive
 </html>
 ```
 
-Les doubles accolades échappent le texte. Les triples insèrent du HTML tel quel. Réservez-les aux balises dont vous maîtrisez la provenance. [Créer un thème](/fr/developers/templates/#relier-le-css-au-wrapper) montre comment partager le bandeau et le CSS.
+Les [triples accolades](/fr/reference/handlebars/#inserer-du-html) insèrent les balises que webette prépare pour les icônes et l’aperçu. Le [cours sur les thèmes](/fr/developers/templates/#relier-le-css-au-wrapper) montre comment ajouter le bandeau et le CSS.
 
 ## Entrée
 
-`entry` donne notamment `name`, `description`, `tags`, `route` et les champs ajoutés par les plugins. `collection` existe si l’entrée appartient à une collection. La liste `blocks` écarte les blocs marqués `skipRender`. `entry.blocks` conserve les données que la boucle habituelle laisse de côté.
+`entry` donne notamment `name`, `description`, `tags`, `route` et les champs ajoutés par les plugins. `collection` existe si l’entrée appartient à une collection.
 
-`prevEntry` et `nextEntry` reprennent l’ordre des entrées visibles. La première n’a pas d’entrée précédente, la dernière n’a pas d’entrée suivante. Essayez ce bloc après `{{> blocks}}` dans `layout/entry.hbs` avec [deux entrées](/fr/cookbook/write-a-first-post/#creer-une-deuxieme-entree).
+La liste `blocks` écarte les blocs marqués `skipRender`. `entry.blocks` conserve les données que la boucle habituelle laisse de côté.
+
+`prevEntry` et `nextEntry` reprennent l’ordre des entrées visibles. La première n’a pas d’entrée précédente, la dernière n’a pas d’entrée suivante.
+
+Essayez cet extrait après `{{> blocks}}` dans `layout/entry.hbs` avec [deux entrées](/fr/cookbook/write-a-first-post/#creer-une-deuxieme-entree).
 
 ```hbs
 <nav aria-label="Autres entrées">
@@ -86,4 +119,4 @@ custom: {
 | `/ma-collection/mon-entree/` | `custom.entry["ma-collection/mon-entree"]` puis `default.layout` |
 | `/ma-page/` à la racine | `default.layout` |
 
-Les clés de collection et d’entrée sont des slugs. La clé d’entrée combine les deux slugs, sans `/` au début ou à la fin. Pour essayer une seule règle, [changez le layout de l’accueil](/fr/cookbook/change-the-home-page/#affecter-le-layout-a-l-accueil).
+Les clés de collection et d’entrée utilisent des [slugs](/fr/reference/glossary/#slug). La clé d’entrée combine les deux slugs, sans `/` au début ou à la fin. Pour essayer une seule règle, [changez le layout de l’accueil](/fr/cookbook/change-the-home-page/#affecter-le-layout-a-l-accueil).

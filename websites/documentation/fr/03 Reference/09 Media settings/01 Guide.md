@@ -4,7 +4,9 @@ Dans `webette.config.ts`, `images`, `audio` et `video` sont au [même niveau que
 
 ## Images
 
-Les extensions reconnues sont `.jpg`, `.jpeg`, `.png`, `.gif`, `.webp`, `.avif`, `.svg`, `.ico` et `.apng`. Par défaut webette copie la source dans `assets/images`. Le bloc contient sa taille, son type et, si disponibles, ses dimensions dans `content.meta`.
+Les extensions reconnues sont `.jpg`, `.jpeg`, `.png`, `.gif`, `.webp`, `.avif`, `.svg`, `.ico` et `.apng`. Par défaut webette copie la source dans `assets/images`.
+
+Le [bloc](/fr/reference/glossary/#bloc) contient sa taille, son type et, si disponibles, ses dimensions dans `content.meta`.
 
 Voici les valeurs par défaut, avec un seul changement. `requiresImageEngine: true` active la création de variantes avec Sharp.
 
@@ -31,7 +33,9 @@ images: {
 
 ## Choisir une variante
 
-Pour la photo `02 Photo.jpg`, vérifiez le tableau `content.variants` du [bloc image](/fr/reference/model-and-history/#blocs). Chaque élément indique `name`, `route` et les dimensions disponibles. Dans la boucle sur les blocs, demandez la variante explicitement.
+Pour la photo `02 Photo.jpg`, vérifiez le tableau `content.variants` du [bloc image](/fr/reference/model-and-history/#blocs). Chaque élément indique `name`, `route` et les dimensions disponibles.
+
+Dans la boucle sur les blocs, demandez la variante explicitement.
 
 ```hbs
 {{#if (eq type "image")}}
@@ -39,18 +43,26 @@ Pour la photo `02 Photo.jpg`, vérifiez le tableau `content.variants` du [bloc i
 {{/if}}
 ```
 
-Le helper propose les autres largeurs dans `srcset`. Le navigateur choisit le fichier à télécharger. Pour obtenir seulement l’adresse de la variante, utilisez [`imageSrc`](/fr/reference/template-helpers/#images-et-assets). Définir `images.defaultVariant` dans la configuration ne suffit pas à changer le `src` de ces helpers.
+Le helper propose les autres largeurs dans `srcset`. Le navigateur choisit le fichier à télécharger.
 
-Si plusieurs variantes ont la même adresse, regardez `aliasOf` et `reason`. Une petite source (`source-too-small`), des dimensions inconnues (`dimensions-unknown`), l’absence de Sharp (`sharp-missing`) ou une conversion impossible (`generation-failed`) peuvent renvoyer à `default`.
+Pour obtenir seulement l’adresse de la variante, utilisez [`imageSrc`](/fr/reference/template-helpers/#images-et-assets). Définir `images.defaultVariant` dans la configuration ne suffit pas à changer le `src` de ces helpers.
+
+Si plusieurs variantes ont la même adresse, regardez `aliasOf` et `reason`.
+
+Une petite source (`source-too-small`), des dimensions inconnues (`dimensions-unknown`), l’absence de Sharp (`sharp-missing`) ou une conversion impossible (`generation-failed`) peuvent renvoyer à `default`.
 
 Pour placer la photo dans le texte, suivez [Ajouter une photo](/fr/features/images/#placer-la-photo-dans-le-texte).
 
 ## Audio
 
-`audio: { outputDir: "assets/audio" }` copie les originaux `.mp3`, `.wav`, `.ogg`, `.flac`, `.m4a` et `.aac` à cet emplacement par défaut. `content.meta` donne la taille et le type. Selon le fichier, on obtient aussi la durée, le débit, la fréquence d’échantillonnage, les canaux, le codec, le titre, l’artiste, l’album, l’année et les genres.
+`audio: { outputDir: "assets/audio" }` copie les originaux `.mp3`, `.wav`, `.ogg`, `.flac`, `.m4a` et `.aac` à cet emplacement par défaut.
+
+`content.meta` donne la taille et le type. Selon le fichier, on obtient aussi la durée, le débit, la fréquence d’échantillonnage, les canaux, le codec, le titre, l’artiste, l’album, l’année et les genres.
 
 ## Vidéo
 
 `video: { outputDir: "assets/video" }` copie les originaux `.mp4`, `.mov`, `.webm`, `.m4v`, `.mkv` et `.avi`. Pour obtenir une affiche ou une version MP4, [ajoutez le plugin Vidéo](/fr/features/audio-and-video/#creer-une-affiche-de-video).
 
-**Avant publication**, essayez le lecteur sur vos appareils. Un format reconnu peut contenir un codec que le navigateur ne lit pas. Vérifiez aussi les métadonnées des originaux copiés, notamment la position GPS des photos.
+**Avant publication**, essayez le lecteur sur vos appareils. Un format reconnu peut contenir un codec que le navigateur ne lit pas.
+
+Vérifiez aussi les métadonnées des originaux copiés, notamment la position GPS des photos.

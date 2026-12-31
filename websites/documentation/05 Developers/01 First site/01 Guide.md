@@ -1,3 +1,5 @@
 # Build a site from scratch
 
-You’ll create a **collection** with one **entry** and write the templates that display its **blocks**. The result is three HTML pages, one for the home page, one for the list of entries and one for the entry itself.
+You’ll create a **[collection](/reference/glossary/#collection)** with one **[entry](/reference/glossary/#entry)** and write the templates that display its **[blocks](/reference/glossary/#block)**.
+
+You’ll get three HTML pages. From the home page you’ll be able to open the list of entries, then the page for **My entry**.

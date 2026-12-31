@@ -4,11 +4,14 @@ import { directory } from "./contents.js";
 
 // Readers also search with different words for the same task.
 const aliases = {
-  start: { fr: "collection entrée bloc vocabulaire glossaire débuter démarrer commencer premiers pas sans code éditer une page éditer l’accueil", en: "collection entry block vocabulary glossary start getting started first steps no code edit a page" },
+  start: { fr: "collection entrée bloc débuter démarrer commencer premiers pas sans code éditer une page éditer l’accueil", en: "collection entry block start getting started first steps no code edit a page" },
+  glossary: { fr: "vocabulaire glossaire définitions", en: "vocabulary definitions terminology" },
+  handlebars: { fr: "syntaxe hbs accolades", en: "syntax hbs braces" },
   console: { fr: "installation installer webette application Nightly mise à jour macOS télécharger", en: "installation install the app Nightly update macOS download" },
   images: { fr: "image", en: "image" },
   "audio-and-video": { fr: "son vidéo", en: "sound video" },
   "build-and-test": { fr: "tester mon site aperçu local", en: "test my site local preview" },
+  "draft-ignore-and-unlisted": { fr: "draft.webt ignore.webt unlisted.webt", en: "draft.webt ignore.webt unlisted.webt" },
   "names-and-descriptions": { fr: "name.webt description.webt", en: "name.webt description.webt" },
   "site-settings": { fr: "webette.settings.json", en: "webette.settings.json" },
   "write-a-plugin": { fr: "pluginConfig", en: "pluginConfig" },

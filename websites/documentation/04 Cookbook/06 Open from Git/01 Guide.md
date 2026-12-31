@@ -1,12 +1,16 @@
 # Open a site from Git
 
-A Git repository holds project files and their history. The console can copy a repository to your computer and fetch changes later. You can close webette and keep editing your files offline.
+A Git repository holds project files and their history. The [console](/reference/glossary/#console) can copy a repository to your computer and fetch changes later.
+
+You can close webette and keep editing your files offline.
 
 If you already have a folder and just want to see the site, choose **Folder → Choose a folder…**. To follow repository changes in the console, [install Git](https://git-scm.com/install/) and restart webette.
 
 ## Open a local copy
 
-In **Folder → Open from Git…**, choose **Local repository…**. Select your copy of the repository. If webette finds several sites, select the folder for the one you want. You keep your files and current branch.
+In **Folder → Open from Git…**, choose **Local repository…**. Select your copy of the repository.
+
+If webette finds several sites, select the folder for the one you want. You keep your files and current branch.
 
 ## Clone a repository
 

@@ -1,10 +1,14 @@
 # Écrire un jeu narratif
 
-[Jouez à La Ligne de nuit](https://hub.webette.org/assets/game/) jusqu’au premier choix. Sur le quai, on peut consulter le tableau des départs ou parler à Ada. Vous allez proposer une troisième option, acheter le journal. Ce détour changera une phrase de la scène suivante.
+[Jouez à La Ligne de nuit](https://hub.webette.org/assets/game/) jusqu’au premier choix. Sur le quai, on peut consulter le tableau des départs ou parler à Ada.
+
+Vous allez proposer une troisième option, acheter le journal. Ce détour changera une phrase de la scène suivante.
 
 ## Se repérer dans le scénario
 
-Téléchargez la [cartouche Jeu narratif](https://hub.webette.org/fr/starters/game/) et [insérez le ZIP](/fr/concept/learn-more/#inserer-le-zip). Elle inclut le plugin `visual-novel`. Le scénario de cet exercice se trouve dans `index/fr`. Les noms comme « Le quai » désignent les scènes de ce jeu. Vous pourrez choisir d’autres noms dans le vôtre.
+Téléchargez la [cartouche Jeu narratif](https://hub.webette.org/fr/starters/game/) et [insérez le ZIP](/fr/concept/learn-more/#inserer-le-zip). Elle inclut le [plugin](/fr/reference/glossary/#plugin) `visual-novel`.
+
+Le scénario de cet exercice se trouve dans `index/fr`. Les noms comme « Le quai » désignent les scènes de ce jeu. Vous pourrez choisir d’autres noms dans le vôtre.
 
 1. Appuyez sur **Test → Site web**. Choisissez **FR** et commencez une partie.
 2. Appuyez sur **M** pour ouvrir le **Plan**. Au-dessus du dessin, lisez le chemin du fichier et le numéro de la réplique. Sélectionnez **Le quai** pour repartir du début de la scène.
@@ -27,7 +31,11 @@ C’est l’édition de demain. En première page, une photo de nous deux, sur c
 -> Le tableau
 ```
 
-Les quatre premières lignes installent le décor, la musique, Malo et un son de cloche. Les crochets indiquent qui parle. Une ligne sans nom est lue comme une narration. La flèche envoie le lecteur vers la scène **Le tableau**. Utilisez le nom du dossier sans son numéro.
+Les quatre premières lignes installent le décor, la musique, Malo et un son de cloche.
+
+Les crochets indiquent qui parle. Une ligne sans nom est lue comme une narration.
+
+La flèche envoie le lecteur vers la scène **Le tableau**. Utilisez le nom du dossier sans son numéro.
 
 Enregistrez. Dans **Plan**, le kiosque apparaît isolé. Vous pouvez déjà le sélectionner pour lire la scène. Il reste à le relier au quai.
 
@@ -53,11 +61,17 @@ Sur la photo du journal, la clé est déjà dans ma main.
 @endif
 ```
 
-Repartez du quai. Consultez le tableau directement. Revenez au choix avec **Retour** ou **Historique**, puis passez par le kiosque. La phrase apparaît uniquement sur ce second chemin. `@if` vérifie si le lecteur est passé par la scène indiquée sur son parcours actuel.
+Repartez du quai. Consultez le tableau directement.
+
+Revenez au choix avec **Retour** ou **Historique**, puis passez par le kiosque. La phrase apparaît uniquement sur ce second chemin.
+
+`@if` vérifie si le lecteur est passé par la scène indiquée sur son parcours actuel.
 
 ## Images, sons et mouvements
 
-Rangez les fichiers dans `_media`. Donnez des noms distincts aux images et vidéos. Vous pouvez déplacer `malo.webp` dans un sous-dossier et conserver `@left malo`. Placez les indications avant la réplique à laquelle elles s’appliquent.
+Rangez les fichiers dans `_media`. Donnez des noms distincts aux images et vidéos.
+
+Vous pouvez déplacer `malo.webp` dans un sous-dossier et conserver `@left malo`. Placez les indications avant la réplique à laquelle elles s’appliquent.
 
 | Indication | Effet dans ce jeu |
 | --- | --- |
@@ -67,7 +81,9 @@ Rangez les fichiers dans `_media`. Donnez des noms distincts aux images et vidé
 | `@sound cloche` | Joue un son une fois. |
 | `@music minuit` | Lance une boucle. Répétez son nom pour la garder entre deux scènes. `@music -` l’arrête. |
 
-Pour montrer une image seule, écrivez `@full billet | Le billet porte la date de demain.` Le texte après la barre décrit l’image. Rétablissez ensuite le décor et les personnages. Le [README du plugin](https://tangled.org/artwo.xyz/webette/blob/main/starters/game/_plugins/visual-novel/README.md) réunit les autres commandes.
+Pour montrer une image seule, écrivez `@full billet | Le billet porte la date de demain.` Le texte après la barre décrit l’image. Rétablissez ensuite le décor et les personnages.
+
+Le [README du plugin](https://tangled.org/artwo.xyz/webette/blob/main/starters/game/_plugins/visual-novel/README.md) réunit les autres commandes.
 
 ## Préparer son propre jeu
 
@@ -81,4 +97,6 @@ Utilisez **Sauvegarder**, changez de scène, puis **Charger**. Les parties reste
 
 Arrêtez **Test** puis cliquez sur **Générer**. Le build signale les scènes isolées et les boucles dont aucune branche ne mène à une fin. Une boucle avec une sortie est possible.
 
-[Publiez le jeu](/fr/cookbook/publish-a-folder/#preparer-une-copie) à la racine du domaine. Les lecteurs gardent la même adresse du début à la fin. Le plan, le guide et les chemins des sources restent chez vous. Le scénario entier fait partie de la page, y compris les fins encore à découvrir.
+[Publiez le jeu](/fr/cookbook/publish-a-folder/#preparer-une-copie) à la racine du domaine. Les lecteurs gardent la même adresse du début à la fin.
+
+Le plan, le guide et les chemins des sources restent chez vous. Le scénario entier fait partie de la page, y compris les fins encore à découvrir.

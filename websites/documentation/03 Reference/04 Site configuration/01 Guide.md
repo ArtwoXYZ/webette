@@ -1,10 +1,12 @@
 # webette.config.ts
 
-This TypeScript file at the top level of the site exports one default object. webette reloads it at build time. It can execute code on your computer, so read it before previewing someone else’s site.
+This TypeScript file at the top level of the site exports one default object. webette reloads it at [build](/reference/glossary/#build) time. It can execute code on your computer, so read it before previewing someone else’s site.
 
 ## Minimal file
 
-This configuration works in a folder that already contains the [course theme](/developers/templates/#check-the-theme). It declares all five templates so the build completes without warnings. If your folder is empty, [create the site files first](/developers/first-site/#install-the-engine).
+This configuration works in a folder that already contains the [course theme](/developers/templates/#check-the-theme). It declares all five templates so the build completes without warnings.
+
+If your folder is empty, [create the site files first](/developers/first-site/#install-the-engine).
 
 ```ts
 export default {
@@ -48,7 +50,9 @@ collections: {
 
 ## Sorting
 
-`sorting.type` accepts `"name"`, `"created"` or `"updated"`. `sorting.order` takes `"asc"` or `"desc"`. The default is ascending name order, including numeric prefixes. Use `sorting.collections`, `sorting.entries` and `sorting.blocks` to set each level separately.
+`sorting.type` accepts `"name"`, `"created"` or `"updated"`. `sorting.order` takes `"asc"` or `"desc"`.
+
+The default is ascending name order, including numeric prefixes. Use `sorting.collections`, `sorting.entries` and `sorting.blocks` to set each level separately.
 
 To show the most recently revised entries first without reversing their paragraphs, use this rule on the original site. Here `my-collection` is the collection slug.
 
@@ -64,7 +68,9 @@ An `entries.custom` rule targets a collection. A `blocks.custom` rule can also t
 
 ## Templates and assets
 
-Paths in `default` start at `templates.root`. Without a site override, the default template folder is `templates`. The [minimal file](#minimal-file) uses `_templates`. Its `wrapper` provides the HTML document, `layout` renders entries, and `index` renders lists. `notFound` handles missing pages and `accessForbidden` handles denied access.
+Paths in `default` start at `templates.root`. Without a site override, the default template folder is `templates`.
+
+The [minimal file](#minimal-file) uses `_templates`. Its `wrapper` provides the HTML document, `layout` renders entries, and `index` renders lists. `notFound` handles missing pages and `accessForbidden` handles denied access.
 
 `templates.assets` copies the contents of `_templates/assets`. The [`asset` helper](/reference/template-helpers/#images-and-assets) uses `publicBase` to build URLs. Use `templates.custom` to [assign a layout to an index or entry](/reference/template-context/#layout-selection).
 
@@ -82,7 +88,9 @@ Paths in `default` start at `templates.root`. Without a site override, the defau
 
 With `tags.generatePages: false`, entries still carry tags. Tag page generation is on by default in the engine. [Create both layouts](/features/tags-and-dates/#generate-tag-pages) before enabling it in the course theme.
 
-`tags.pages` accepts `siteIndex` and `siteTag` for the site, `collectionIndex` and `collectionTag` for each collection. Each is a boolean. `tags.scopedLinks: false` favors site-wide pages for implicit links. Check that you generate the matching destinations.
+`tags.pages` accepts `siteIndex` and `siteTag` for the site, `collectionIndex` and `collectionTag` for each collection. Each is a boolean.
+
+`tags.scopedLinks: false` favors site-wide pages for implicit links. Check that you generate the matching destinations.
 
 ## Plugins
 
@@ -90,4 +98,6 @@ With `tags.generatePages: false`, entries still carry tags. Tag page generation 
 
 ## Setting precedence
 
-An absent file leaves defaults in place. A syntax error or invalid export stops the build. If a change seems to have no effect, check [settings saved by the console](/reference/site-settings/#where-are-my-choices-saved). For the port or output folder, see the [tool configuration](/reference/tool-configuration/#which-file-loads).
+An absent file leaves defaults in place. A syntax error or invalid export stops the build.
+
+If a change seems to have no effect, check [settings saved by the console](/reference/site-settings/#where-are-my-choices-saved). For the port or output folder, see the [tool configuration](/reference/tool-configuration/#which-file-loads).

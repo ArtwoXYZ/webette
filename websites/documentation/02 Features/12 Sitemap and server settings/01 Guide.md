@@ -18,7 +18,9 @@ If the URL starts directly with `/my-collection/`, the public address is missing
 
 Check that a published entry is in the sitemap and a [draft or unlisted entry](/features/draft-ignore-and-unlisted/#choose-a-file) is absent. Unlisted pages remain accessible at their URLs.
 
-`lastmod` gives the last known modification date. Unchanged pages retain the date recorded by the last build, including in the hosting copy. With the dates plugin, [`updated.webt`](/features/tags-and-dates/#set-a-date) takes precedence. If the date is unknown, the sitemap contains only the address.
+`lastmod` gives the last known modification date. Unchanged pages retain the date recorded by the last [build](/reference/glossary/#build), including in the hosting copy.
+
+With the dates plugin, [`updated.webt`](/features/tags-and-dates/#set-a-date) takes precedence. If the date is unknown, the sitemap contains only the address.
 
 ## Server files
 
@@ -33,6 +35,10 @@ On managed static hosting, check the host’s own settings for error pages and f
 
 ## Test a 404
 
-webette builds `404.html` from the sample site’s `layout/not-found.hbs` template. After [publishing the site](/cookbook/publish-a-folder/#upload-to-a-web-host), open `/this-page-does-not-exist/` on your domain. You should see the error page and a link back home.
+webette builds `404.html` from the sample site’s `layout/not-found.hbs` template.
 
-In the browser developer tools, open **Network** and reload this address. Check the first document for HTTP status **404**. If it returns **200** or redirects to the home page, check the host’s rule for missing pages.
+After [publishing the site](/cookbook/publish-a-folder/#upload-to-a-web-host), open `/this-page-does-not-exist/` on your domain. You should see the error page and a link back home.
+
+In the browser developer tools, open **Network** and reload this address. Check the first document for HTTP status **404**.
+
+If it returns **200** or redirects to the home page, check the host’s rule for missing pages.

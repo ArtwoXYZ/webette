@@ -1,6 +1,8 @@
 # Ajouter un plugin
 
-Un **plugin** est un module JavaScript que webette appelle pendant le build. Par exemple, il peut fixer la date d’une entrée avant de classer les entrées ou écrire un flux RSS. Il s’exécute sur votre ordinateur et peut accéder à vos fichiers. Lisez son code et son README avant de l’activer.
+Un **[plugin](/fr/reference/glossary/#plugin)** est un module JavaScript que webette appelle pendant le [build](/fr/reference/glossary/#build). Par exemple, il peut fixer la date d’une entrée avant de classer les entrées ou écrire un flux RSS.
+
+Il s’exécute sur votre ordinateur et peut accéder à vos fichiers. Lisez son code et son README avant de l’activer.
 
 Une [cartouche complète](/fr/concept/learn-more/#choisir-une-cartouche) contient déjà ses plugins. Si vous ouvrez un site existant, installez seulement ce qu’il vous faut.
 
@@ -10,7 +12,7 @@ Pour donner une date de publication à **Mon entrée**, partez de [Mon site](/fr
 
 1. Téléchargez le [ZIP du plugin de dates](https://hub.webette.org/assets/downloads/plugin-entry-dates.zip). Décompressez l’archive.
 2. À côté de `webette.config.ts`, créez `_plugins` s’il manque. Glissez-y le dossier `entry-dates`. Vérifiez le chemin exact du fichier `.js`.
-3. Ouvrez `README.md` et `entry-dates.js`. Si vous faites confiance au plugin, activez-le dans la configuration.
+3. Ouvrez `README.md` et `entry-dates.js`. Si vous faites confiance au plugin, activez-le dans la [configuration du site](/fr/reference/glossary/#configuration-du-site).
 
 ```text
 mon-site/
@@ -23,7 +25,9 @@ mon-site/
         └── NOTICE.txt
 ```
 
-Ajoutez ce champ juste après `export default {` dans `webette.config.ts`. Conservez les autres champs. Si `plugins` est déjà un tableau, ajoutez le chemin à ce tableau. Si `plugins` vaut `{ dir: "_plugins" }`, tous les plugins du dossier sont déjà détectés. [Comprendre l’ordre de chargement](/fr/reference/write-a-plugin/#charger-un-plugin).
+Ajoutez ce champ juste après `export default {` dans `webette.config.ts`. Conservez les autres champs.
+
+Si `plugins` est déjà un tableau, ajoutez le chemin à ce tableau. Si `plugins` vaut `{ dir: "_plugins" }`, tous les plugins du dossier sont déjà détectés. [Comprendre l’ordre de chargement](/fr/reference/write-a-plugin/#charger-un-plugin).
 
 ```ts
 plugins: ["_plugins/entry-dates/entry-dates.js"],
@@ -31,7 +35,9 @@ plugins: ["_plugins/entry-dates/entry-dates.js"],
 
 ## Vérifier et retirer le plugin
 
-[Fixez la date de l’entrée](/fr/features/tags-and-dates/#fixer-une-date). Cliquez sur **Générer**. Relisez **Réglages → Journal** puis vérifiez `createdAt` dans `_public/_model/entries/ma-collection/mon-entree.json`. Un thème peut omettre la date même si le plugin l’a bien changée.
+[Fixez la date de l’entrée](/fr/features/tags-and-dates/#fixer-une-date). Cliquez sur **Générer**.
+
+Relisez **Réglages → Journal** puis vérifiez `createdAt` dans `_public/_model/entries/ma-collection/mon-entree.json`. Un thème peut omettre la date même si le plugin l’a bien changée.
 
 En cas d’erreur, [vérifiez les fichiers du plugin](/fr/features/troubleshooting/#le-plugin-ne-fait-rien). Pour le désactiver, retirez son chemin du tableau. Si le site découvre tout le dossier, déplacez le plugin hors de `_plugins`. Relancez le build.
 

@@ -1,10 +1,12 @@
 # Écrire et faire des liens en Markdown
 
-Ouvrez `Ma collection/01 Mon entrée/01 Texte.md` dans [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel). Dans un fichier Markdown, quelques signes suffisent pour marquer un titre, une liste ou un lien. Enregistrez puis regardez le résultat dans **Test → Site web**.
+Ouvrez `Ma collection/01 Mon entrée/01 Texte.md` dans [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel).
+
+Dans un fichier [Markdown](/fr/reference/glossary/#markdown), quelques signes suffisent pour marquer un titre, une liste ou un lien. Enregistrez puis regardez le résultat dans **Test → Site web**.
 
 ## Écrire du texte
 
-Laissez une ligne vide entre deux paragraphes. Le thème affiche le nom du dossier comme titre principal. Utilisez `##` pour les parties de l’entrée, puis `###` pour les sous-parties.
+Laissez une ligne vide entre deux paragraphes. Le thème affiche le nom du dossier comme titre principal. Utilisez `##` pour les parties de l’[entrée](/fr/reference/glossary/#entree), puis `###` pour les sous-parties.
 
 ```md
 J’ai réservé un coin de la cuisine pour mes semis.
@@ -18,7 +20,9 @@ J’ai réservé un coin de la cuisine pour mes semis.
 Je garde le tout *près de la fenêtre*.
 ```
 
-Les astérisques simples donnent de l’italique, les doubles du gras. webette lit aussi les tableaux, notes de bas de page, cases à cocher et passages barrés. Pour déplacer une partie du texte, enregistrez-la dans `02 Suite.md` et changez son numéro.
+Les astérisques simples donnent de l’italique, les doubles du gras.
+
+webette lit aussi les tableaux, notes de bas de page, cases à cocher et passages barrés. Pour déplacer une partie du texte, enregistrez-la dans `02 Suite.md` et changez son numéro.
 
 > [!NOTE]
 > Par défaut, webette lit aussi les blocs `.txt` en Markdown. Pour conserver leur texte brut, décochez **Lire les .txt en Markdown** dans [les réglages du site](/fr/reference/site-settings/#mise-en-page). Vérifiez que le thème affiche les blocs `text`.

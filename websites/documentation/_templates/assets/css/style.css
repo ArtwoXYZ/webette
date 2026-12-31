@@ -214,7 +214,7 @@ details[open] > summary::before { content: "−"; }
 #hits a:focus-visible { outline-offset: -2px; }
 
 /* Prose and examples */
-.prose { color: #e4e1d8; font-size: 1.2rem; line-height: 1.55; }
+.prose { color: #e4e1d8; font-size: 1.2rem; line-height: 1.6; }
 h1, h2, h3 { font: 700 1.26rem/1.27 var(--mono); letter-spacing: -.025em; color: var(--paper); text-wrap: balance; }
 h1 { margin: 0; font-size: clamp(2.1rem, 3.2vw, 2.65rem); line-height: 1.18; letter-spacing: -.045em; }
 h1::before {
@@ -235,12 +235,22 @@ h3 { margin: 1.65em 0 .65em; color: var(--sage); }
   border-radius: .38rem;
   box-shadow: 0 0 0 1px var(--rule), 0 .45rem .8rem #0003;
 }
-.prose p { margin: .92em 0; text-wrap: pretty; }
+.prose p { margin: 1.05em 0; text-wrap: pretty; }
 .prose > h1 + p { color: var(--muted); font-size: clamp(1.26rem, 1.85vw, 1.44rem); }
 .prose > :last-child { margin-bottom: 0; }
 .prose strong { font-weight: 600; color: var(--paper); }
 .prose a, .chapters strong { color: var(--sage); }
 .prose a:hover, .chapters a:hover strong { color: var(--paper); }
+.trail .lexicon { margin-inline-start: auto; }
+.trail .lexicon, .prose a[href*="/reference/glossary/#"] {
+  color: var(--paper);
+  text-decoration: underline dotted var(--gold) .1em;
+  text-underline-offset: .21em;
+}
+.trail .lexicon:is(:hover, :focus-visible), .prose a[href*="/reference/glossary/#"]:is(:hover, :focus-visible) {
+  color: var(--gold);
+  text-decoration-style: solid;
+}
 .prose ul, .prose ol { padding-left: 1.45rem; }
 .prose li { margin-block: .62em; padding-left: .18em; }
 .prose li::marker { color: var(--sage); font-family: var(--mono); font-weight: 700; font-size: .92em; }
@@ -353,6 +363,8 @@ table { width: 100%; border-collapse: collapse; font-size: 1.14rem; }
 th, td { padding: .65rem .5rem; border-bottom: 1px solid var(--rule); vertical-align: top; text-align: left; }
 th { color: var(--sage); font-weight: 600; }
 td:first-child { width: 35%; }
+/* Leave room for fields such as templates.assetsBase beside the outline. */
+td:first-child:nth-last-child(2) { width: clamp(35%, 13rem, 42%); }
 .prose .permalink {
   display: inline-block;
   margin-left: .25em;

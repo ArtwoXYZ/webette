@@ -1,10 +1,21 @@
-# Handlebars helpers
+# webette helpers
 
-A **helper** is a function you call in a template. `{{displayName entry}}` passes the `entry` object to `displayName` and inserts the resulting title. A call in parentheses can also be an argument to another helper, as in `{{#if (eq type "image")}}`.
+A [helper](/reference/glossary/#helper) is a function you call in a [template](/reference/glossary/#template). webette provides helpers to display a title, choose an image or format a date.
 
-The available objects depend on the [page context](/reference/template-context/#shared-context). The helpers below work alongside the [built-in Handlebars helpers](https://handlebarsjs.com/guide/builtin-helpers.html).
+In `{{displayName entry}}`, `displayName` is the helper name and `entry` is its argument. The return value takes the place of the expression in the HTML.
+
+## Handlebars helpers
+
+Two helpers work together in `{{#if (eq type "image")}}`.
+
+- webette provides `eq`. It compares the block’s `type` with `"image"` and returns `true` or `false`.
+- Handlebars provides `if`. The [parentheses](/reference/handlebars/#pass-a-result-to-another-helper) pass that result to `if`, which renders the next section if it’s `true`.
+
+The [Handlebars guide](https://handlebarsjs.com/guide/builtin-helpers.html) covers built-in helpers such as `each`, `if`, `unless` and `lookup`. The tables below cover the helpers webette adds.
 
 ## Names and values
+
+The available arguments depend on the [page context](/reference/template-context/#shared-context).
 
 | Call | Result |
 | --- | --- |
@@ -16,7 +27,9 @@ The available objects depend on the [page context](/reference/template-context/#
 
 ## Entries and collections
 
-`withEntry` and `withCollection` look up a target by slug, ID or route. Inside the block, `this` is the result. If two entries have the same slug, supply the whole route. A missing target produces no output.
+`withEntry` and `withCollection` look up a target by slug, ID or route. Inside the block, `this` is the result.
+
+If two entries have the same slug, supply the whole route. A missing target produces no output.
 
 On the home page of [My site](/concept/start/#open-the-sample-cartridge), this code produces a “My entry” link followed by “· My collection”. Inside `withEntry`, `@collection` is the collection the entry belongs to.
 
@@ -38,7 +51,9 @@ For nested links, see [`menu` and its options](/reference/navigation-plans/#auto
 
 ## Dates and calculations
 
-`formatDate` uses the site language unless you pass `locale`. Both `dateStyle` and `timeStyle` accept `short`, `medium`, `long` or `full`. `fromNow` calculates a relative time during the build. “Yesterday” stays “yesterday” until you rebuild.
+`formatDate` uses the site language unless you pass `locale`. Both `dateStyle` and `timeStyle` accept `short`, `medium`, `long` or `full`.
+
+`fromNow` calculates a relative time during the build. “Yesterday” stays “yesterday” until you rebuild.
 
 ```hbs
 {{formatDate entry.createdAt dateStyle="long"}}
@@ -58,7 +73,9 @@ In `layout/index.hbs`, inside `{{#if collection}}`, this loop selects entries wi
 {{/each}}
 ```
 
-`filterByTag` takes an array or a comma-separated list of tags. With the default `mode="or"`, one match is enough. To filter the entire site, pass `(collectAllEntries collections)` in place of `entries`.
+`filterByTag` takes an array or a comma-separated list of tags. With the default `mode="or"`, one match is enough.
+
+To filter the entire site, pass `(collectAllEntries collections)` in place of `entries`.
 
 `getSiteTags` and `getCollectionTags collection` list tags. `slugifyTag` returns the slug and `tagRoute` the URL. [Enable tag pages](/features/tags-and-dates/#generate-tag-pages) before linking to them.
 
@@ -78,6 +95,8 @@ In `layout/index.hbs`, inside `{{#if collection}}`, this loop selects entries wi
 
 ## HTML document
 
-`{{renderLayout layoutName}}` renders a partial with the root context. The [course wrapper](/reference/template-context/#wrapper) uses Handlebars’ dynamic partial syntax in the same spot.
+`{{renderLayout layoutName}}` renders a [partial](/reference/glossary/#partial) with the root context. The [course wrapper](/reference/template-context/#wrapper) uses Handlebars’ dynamic partial syntax in the same spot.
 
-In `<head>`, `{{renderSocialHead}}` adds Open Graph and Twitter sharing metadata if `site.social` is configured. For instance, add `social: { defaultDescription: "A year of growing seedlings" }` **inside** `site`. With `injectHead: false` the helper returns nothing.
+In `<head>`, `{{renderSocialHead}}` adds Open Graph and Twitter sharing metadata if `site.social` is configured.
+
+For instance, add `social: { defaultDescription: "A year of growing seedlings" }` **inside** `site`. With `injectHead: false` the helper returns nothing.

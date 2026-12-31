@@ -1,12 +1,20 @@
 # Create the site theme
 
-On [the site from the first lesson](/developers/first-site/#run-a-build), `index.hbs` and `entry.hbs` use the same loop to display text. Supporting images would mean editing that loop twice. Let’s move it into a shared file.
+On [the site from the first lesson](/developers/first-site/#run-a-build), `index.hbs` and `entry.hbs` use the same loop to display text. Supporting images would mean editing that loop twice.
+
+Let’s move it into a shared file.
 
 If `serve` is running, stop it with **Ctrl+C**. Paths below start at `my-site`. Each snippet is a complete file.
 
 ## Create a partial
 
-A **partial** is a piece of a template you can call by name. Create the folder `partial`, singular, inside `_templates`. Put this file in it.
+A [partial](/reference/glossary/#partial) is a template you call by name. The [wrapper](/reference/glossary/#wrapper) already uses one to [insert the right layout](/developers/first-site/#insert-the-right-layout). This time both [layouts](/reference/glossary/#layout) will call the same file, `blocks.hbs`.
+
+How do you choose between a paragraph, an image and a media player? The `type` field tells you what the current block contains.
+
+In `{{#if (eq type "image")}}`, the `eq` helper compares that field with `"image"` and `if` uses the result.
+
+Create the folder `partial`, singular, inside `_templates`. Add the following file to it.
 
 **`_templates/partial/blocks.hbs`**
 
@@ -28,11 +36,15 @@ A **partial** is a piece of a template you can call by name. Create the folder `
 {{/each}}
 ```
 
-Each pass through the loop inspects one block. `eq` compares two values. For a picture, `image` produces the HTML tag. Both are [helpers](/reference/template-helpers/#images-and-assets) provided by webette. The `renderedInline` check avoids displaying a picture twice when the text already includes it.
+For an image, `unless` checks whether the text already displays it. If `content.meta.renderedInline` is `true`, the loop moves on.
+
+Otherwise, [webette’s `image` helper](/reference/template-helpers/#images-and-assets) creates the HTML tag. `this` passes the block to the helper and `alt=name` uses the image name as its alternative text.
 
 ## Share the partial between layouts
 
-Replace the next two files. In the entry layout, `{{> blocks}}` passes the entry’s blocks to the partial. The back link appears only when the entry belongs to a collection.
+In `{{> blocks}}`, `blocks` is the name of `partial/blocks.hbs` without its extension. The partial receives the [layout’s context](/reference/template-context/#read-data-inside-a-loop). Its `{{#each blocks}}` loop reads the list of blocks in that context.
+
+Replace both layouts. On the entry page, the back link appears only when the entry belongs to a collection.
 
 **`_templates/layout/entry.hbs`**
 
@@ -46,12 +58,20 @@ Replace the next two files. In the entry layout, `{{> blocks}}` passes the entry
 </article>
 ```
 
-On a collection index, `entries` holds the listed entries in that collection. On the home page, the [`menu` helper](/reference/navigation-plans/#automatic-menu) combines top-level entries and collections. Here we display only that first level.
+On a collection index, `entries` holds the listed entries in that collection.
+
+On the home page, the [`menu` helper](/reference/navigation-plans/#automatic-menu) combines top-level entries and collections. Here we display only that first level.
 
 **`_templates/layout/index.hbs`**
 
 ```hbs
-<h1>{{#if collection}}{{displayName collection}}{{else}}{{site.title}}{{/if}}</h1>
+<h1>
+  {{#if collection}}
+    {{displayName collection}}
+  {{else}}
+    {{site.title}}
+  {{/if}}
+</h1>
 {{> blocks}}
 {{#if collection}}
   {{#each entries}}
@@ -73,7 +93,9 @@ On a collection index, `entries` holds the listed entries in that collection. On
 
 ## Link the CSS in the wrapper
 
-Replace the wrapper to add the header and the link to the stylesheet. `{{asset 'style.css'}}` produces `/assets/style.css` using the [paths in the site configuration](/reference/site-configuration/#templates-and-assets).
+Keep the structure of the [wrapper from the first lesson](/developers/first-site/#put-the-wrapper-together). Add a header and a link to the style sheet.
+
+The style sheet is one of the theme’s [assets](/reference/glossary/#asset). The helper `{{asset 'style.css'}}` produces `/assets/style.css` using the [paths in the site configuration](/reference/site-configuration/#templates-and-assets).
 
 **`_templates/wrapper/wrapper.hbs`**
 
@@ -83,7 +105,12 @@ Replace the wrapper to add the header and the link to the stylesheet. `{{asset '
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{#unless (eq entry.route "/")}}{{displayName entry}} · {{/unless}}{{site.title}}</title>
+  <title>
+    {{#unless (eq entry.route "/")}}
+      {{displayName entry}} ·
+    {{/unless}}
+    {{site.title}}
+  </title>
   <link rel="stylesheet" href="{{asset 'style.css'}}">
 </head>
 <body>
@@ -163,4 +190,4 @@ bun run packages/engine/src/cli.ts serve ../my-site --port 0
 
 ![The entry after removing the photo, with the site header, My collection link, title and two paragraphs.](/assets/downloads/label-en.png)
 
-Compare your files with [My site (ZIP)](/assets/downloads/my-site.zip). It’s the same theme, ready to open in the console. Next, [calculate the reading time](/developers/plugin/#choose-a-hook) before rendering the entry.
+Compare your files with [My site (ZIP)](/assets/downloads/my-site.zip). It’s the same [theme](/reference/glossary/#theme), ready to open in the console. Next, [calculate the reading time](/developers/plugin/#choose-a-hook) before rendering the entry.

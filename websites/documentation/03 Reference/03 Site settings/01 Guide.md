@@ -1,6 +1,6 @@
 # Site settings
 
-Open your site. In the console choose **Settings → Site settings**. After each change, press **Save** and start **Test** or **Build** again.
+Open your site. In the [console](/reference/glossary/#console) choose **Settings → Site settings**. After each change, press **Save** and start **Test** or **Build** again.
 
 ## Title and address
 
@@ -10,7 +10,9 @@ In **Site details**, edit **Title**, **Author**, **Language** or **Website URL**
 
 ## Preview
 
-Under **Preview**, choose a port from 1 to 65,535 or use `0` to find a free one automatically. **Show drafts in previews** controls whether [unfinished pages](/features/draft-ignore-and-unlisted/#keep-a-draft) appear in **Test**. A normal build still leaves them out.
+Under **Preview**, choose a port from 1 to 65,535 or use `0` to find a free one automatically.
+
+**Show drafts in previews** controls whether [unfinished pages](/features/draft-ignore-and-unlisted/#keep-a-draft) appear in **Test**. A normal build still leaves them out.
 
 ## Page layout
 
@@ -30,7 +32,9 @@ The console saves your choices in `webette.settings.json` next to `webette.confi
 }
 ```
 
-These values take priority over the same fields in the site and tool configuration files. A [CLI flag](/reference/command-line/#start-a-preview) takes priority for a single command. Take `webette.settings.json` with your source folder to keep your choices elsewhere.
+These values take priority over the same fields in the site and tool configuration files. A [CLI flag](/reference/command-line/#start-a-preview) takes priority for a single command.
+
+Take `webette.settings.json` with your source folder to keep your choices elsewhere.
 
 ## Undo a change
 

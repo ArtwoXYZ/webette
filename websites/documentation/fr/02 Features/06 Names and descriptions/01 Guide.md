@@ -1,16 +1,18 @@
 # Changer un titre sans changer l’adresse
 
-Vous avez partagé `/ma-collection/mon-entree/`. Vous voulez maintenant afficher « Mes premiers semis » sur la page. Gardez le dossier `Ma collection/01 Mon entrée` de [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel) et son nom actuel.
+Vous avez partagé `/ma-collection/mon-entree/`. Vous voulez maintenant donner le titre « Mes premiers semis » à cette [entrée](/fr/reference/glossary/#entree). Gardez le dossier `Ma collection/01 Mon entrée` de [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel) et son nom actuel.
 
 ## Changer le titre
 
-Créez un fichier `name.webt` à côté de `01 Texte.md`. Écrivez le nouveau titre sur une ligne.
+Créez `name.webt` à côté de `01 Texte.md`. Dans ce [fichier .webt](/fr/reference/glossary/#fichier-webt), écrivez le nouveau titre sur une ligne.
 
 ```text
 Mes premiers semis
 ```
 
-Dans **Test → Site web → Ma collection**, suivez le lien **Mes premiers semis**. Vous devez retrouver le nouveau titre sur la page et la même adresse dans la barre du navigateur. Vous pouvez aussi placer un `name.webt` dans le dossier d’une collection.
+Dans **Test → Site web → Ma collection**, suivez le lien **Mes premiers semis**. Vous devez retrouver le nouveau titre sur la page et la même adresse dans la barre du navigateur.
+
+Vous pouvez aussi placer un `name.webt` dans le dossier d’une collection.
 
 ## Ajouter une description
 

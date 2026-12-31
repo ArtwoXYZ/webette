@@ -1,6 +1,6 @@
 # Plugins et hooks
 
-Cette page décrit ce que le moteur appelle pendant un build. Pour un premier plugin, suivez [l’exemple du temps de lecture](/fr/developers/plugin/#choisir-un-hook). Pour compléter un site avec un ZIP du catalogue, voyez [installer un plugin](/fr/features/plugins/#installer-un-plugin).
+Cette page décrit ce que le moteur appelle pendant un build. Pour un premier [plugin](/fr/reference/glossary/#plugin), suivez [l’exemple du temps de lecture](/fr/developers/plugin/#choisir-un-hook). Pour compléter un site avec un ZIP du catalogue, voyez [installer un plugin](/fr/features/plugins/#installer-un-plugin).
 
 ## Charger un plugin
 
@@ -9,13 +9,17 @@ Dans `webette.config.ts`, à côté de `site`, choisissez **une** des deux forme
 - `plugins: ["_plugins/credits/credits.js"]` charge les modules dans l’ordre du tableau. Utilisez cette forme pour expliciter une dépendance.
 - `plugins: { dir: "_plugins" }` inspecte les sous-dossiers par ordre alphabétique. Dans chacun, le chargeur cherche un fichier `.js` ou `.mjs` du même nom que le dossier, puis `index`, puis le premier module par nom.
 
-Placez un [README.md avec ses quatre champs](/fr/developers/plugin/#decrire-le-plugin) à côté du module. Sans README ou avec des champs manquants, webette signale un avertissement et ignore le plugin. Le module peut déjà avoir été importé lors du contrôle des champs. Vérifiez le code avant de l’activer.
+Placez un [README.md avec ses quatre champs](/fr/developers/plugin/#decrire-le-plugin) à côté du module. Sans README ou avec des champs manquants, webette signale un avertissement et ignore le plugin.
 
-Exportez un objet JavaScript par défaut. Donnez-lui un `pluginId` unique. À défaut, le moteur utilise le nom du fichier sans extension pour une liste explicite ou celui du dossier pour la découverte automatique. Deux identifiants identiques arrêtent le build.
+Le module peut déjà avoir été importé lors du contrôle des champs. Vérifiez le code avant de l’activer.
+
+Exportez un objet JavaScript par défaut. Donnez-lui un `pluginId` unique.
+
+À défaut, le moteur utilise le nom du fichier sans extension pour une liste explicite ou celui du dossier pour la découverte automatique. Deux identifiants identiques arrêtent le build.
 
 ## Ordre des hooks
 
-Chaque hook est facultatif et peut être asynchrone. Pour un même objet, webette attend chaque plugin avant de passer au suivant. Des blocs voisins peuvent être traités en parallèle.
+Chaque [hook](/fr/reference/glossary/#hook) est facultatif et peut être asynchrone. Pour un même objet, webette attend chaque plugin avant de passer au suivant. Des blocs voisins peuvent être traités en parallèle.
 
 | Quand intervenir | Hook |
 | --- | --- |
@@ -23,20 +27,26 @@ Chaque hook est facultatif et peut être asynchrone. Pour un même objet, webett
 | Sur l’arborescence et les premières adresses | [onScan](#onscan) |
 | Après lecture des contenus | [onResolved](#onresolved) |
 | Sur un bloc | [transformBlock](#transformblock) |
-| Sur une page et tous ses blocs | [transformEntry](#transformentry) |
+| Sur une entrée ou un index et ses blocs | [transformEntry](#transformentry) |
 | Avant la compilation des templates | [extendTemplates](#extendtemplates) |
 | Pour écrire des fichiers publics | [onGeneratePages](#ongeneratepages) |
 | Après un build local réussi | [onBuilt](#onbuilt) |
 
-`onScan`, `onResolved`, `transformBlock` et `transformEntry` acceptent deux styles. Modifiez le premier argument sur place sans rien retourner ou renvoyez l’objet **complet** qui le remplace. Une erreur remonte avec le nom du plugin et du hook. Avant l’installation du résultat, un échec laisse la génération précédente en place.
+`onScan`, `onResolved`, `transformBlock` et `transformEntry` acceptent deux styles. Modifiez le premier argument sur place sans rien retourner ou renvoyez l’objet **complet** qui le remplace.
+
+Une erreur remonte avec le nom du plugin et du hook. Avant l’installation du résultat, un échec laisse la génération précédente en place.
 
 ## onInit
 
-`onInit(ctx)` s’exécute après le chargement de la configuration. Appelez `ctx.addReservedRoute("credits")` pour réserver le premier segment de `/credits/`. En cas de conflit, webette adapte l’adresse du contenu et écrit un avertissement. La réservation reste possible dans `onScan` et `onResolved`.
+`onInit(ctx)` s’exécute après le chargement de la configuration. Appelez `ctx.addReservedRoute("credits")` pour réserver le premier segment de `/credits/`.
+
+En cas de conflit, webette adapte l’adresse du contenu et écrit un avertissement. La réservation reste possible dans `onScan` et `onResolved`.
 
 ## onScan
 
-`onScan(site, ctx)` reçoit les dossiers après le filtrage des brouillons, avant l’extraction des index et la lecture des fichiers. Utilisez les chemins et les noms bruts. Les adresses peuvent encore changer en cas de conflit.
+`onScan(site, ctx)` reçoit les dossiers après le filtrage des brouillons, avant l’extraction des index et la lecture des fichiers.
+
+Utilisez les chemins et les noms bruts. Les adresses peuvent encore changer en cas de conflit.
 
 ## onResolved
 
@@ -44,23 +54,31 @@ Chaque hook est facultatif et peut être asynchrone. Pour un même objet, webett
 
 ## transformBlock
 
-`transformBlock(block, ctx)` reçoit d’abord le bloc parent, puis webette descend dans ses `subBlocks`. `ctx.entry` désigne la page propriétaire et `ctx.collection` sa collection. Pour changer le Markdown avant son rendu final, travaillez sur `block.content.ast`. [Voir les données d’un bloc](/fr/reference/model-and-history/#blocs).
+`transformBlock(block, ctx)` reçoit d’abord le bloc parent, puis webette descend dans ses `subBlocks`.
+
+`ctx.entry` désigne l’entrée ou l’index qui contient ce bloc. `ctx.collection` désigne la collection correspondante.
+
+Pour changer le Markdown avant son rendu final, travaillez sur `block.content.ast`. [Voir les données d’un bloc](/fr/reference/model-and-history/#blocs).
 
 ## transformEntry
 
-`transformEntry(entry, ctx)` reçoit l’entrée une fois ses blocs transformés. Pour une entrée hors collection, `ctx.collection.id` vaut `"__root__"`. Les dossiers `index` passent aussi par ce hook. `entry.isIndex` permet de les reconnaître. [Ajouter un champ à l’entrée](/fr/developers/plugin/#calculer-la-duree).
+`transformEntry(entry, ctx)` reçoit l’entrée une fois ses blocs transformés. Pour une entrée hors collection, `ctx.collection.id` vaut `"__root__"`.
+
+Les dossiers `index` passent aussi par ce hook. `entry.isIndex` permet de les reconnaître. [Ajouter un champ à l’entrée](/fr/developers/plugin/#calculer-la-duree).
 
 Après ces hooks, webette finalise le Markdown, calcule l’historique, trie et exporte les données. Un [export du modèle seul](/fr/reference/command-line/#exporter-les-donnees) s’arrête ici.
 
 ## extendTemplates
 
-`extendTemplates(hb, ctx)` reçoit l’instance Handlebars du build. Utilisez `hb.registerHelper(nom, fonction)` ou `hb.registerPartial(nom, source)`. L’instance est recréée au build suivant. `await ctx.readState()` lit le dernier état local du plugin.
+`extendTemplates(hb, ctx)` reçoit l’instance [Handlebars](/fr/reference/glossary/#handlebars) du build. Utilisez `hb.registerHelper(nom, fonction)` ou `hb.registerPartial(nom, source)`.
+
+L’instance est recréée au build suivant. `await ctx.readState()` lit le dernier état local du plugin.
 
 ## onGeneratePages
 
 `onGeneratePages(site, ctx)` s’exécute après les pages ordinaires et les pages de tags, avant le sitemap. Les routes sont déjà attribuées.
 
-- `await ctx.renderPage({ route, layoutName, context })` place `index.html` à l’adresse choisie. `layoutName` est le nom du partial, par exemple `entry` pour `layout/entry.hbs`. Les champs facultatifs de `context` complètent le [contexte de base](/fr/reference/template-context/#contexte-commun). `layoutName` reste prioritaire.
+- `await ctx.renderPage({ route, layoutName, context })` place `index.html` à l’adresse choisie. `layoutName` est le nom du [partial](/fr/reference/glossary/#partial), par exemple `entry` pour `layout/entry.hbs`. Les champs facultatifs de `context` complètent le [contexte de base](/fr/reference/template-context/#contexte-commun). `layoutName` reste prioritaire.
 - `await ctx.writeOutput("credits.txt", texte)` écrit une chaîne ou des octets sous un chemin relatif. Les deux fonctions refusent une destination déjà occupée et déclarent leur résultat pour le nettoyage.
 
 ### Créer une page
@@ -96,15 +114,21 @@ plugins: ["_plugins/credits/credits.js"],
 pluginConfig: { credits: { title: "Crédits" } },
 ```
 
-Après un build, `_public/credits/index.html` contient le titre **Crédits** et `_public/credits.txt` contient **Mon site**. Ajoutez un lien vers `/credits/` dans votre wrapper. La nouvelle page n’est pas une entrée du menu automatique.
+Après un build, `_public/credits/index.html` contient le titre **Crédits** et `_public/credits.txt` contient **Mon site**.
+
+Ajoutez un lien vers `/credits/` dans votre wrapper. La nouvelle page n’est pas une entrée du menu automatique.
 
 Pour produire un fichier que le navigateur pourra lire, [créez la liste des entrées en JSON](/fr/cookbook/search-articles/#ecrire-la-liste-au-build).
 
 ## onBuilt
 
-`onBuilt(site, ctx)` s’exécute après l’installation sur disque d’un build local complet. **Test**, les exports de données, les copies de **Publier** et les rendus en échec ne l’appellent pas. Si ce hook échoue, le build signale l’erreur et les fichiers déjà installés restent en place.
+`onBuilt(site, ctx)` s’exécute après l’installation sur disque d’un build local complet. **Test**, les exports de données, les copies de **Publier** et les rendus en échec ne l’appellent pas.
 
-Son contexte se limite à `rootDir`, `logger`, `pluginId`, `thisPluginConfig`, `sitemap`, `readState` et `saveState`. Chaque élément de `sitemap` donne `loc`, `source` et éventuellement `lastmod`. `await ctx.readState()` renvoie les données JSON ou `undefined` au premier appel. `await ctx.saveState(valeur)` remplace l’état dans `.webette/plugins/credits.json` pour le plugin de l’exemple. Gardez les secrets ailleurs.
+Si ce hook échoue, le build signale l’erreur et les fichiers déjà installés restent en place.
+
+Son contexte se limite à `rootDir`, `logger`, `pluginId`, `thisPluginConfig`, `sitemap`, `readState` et `saveState`. Chaque élément de `sitemap` donne `loc`, `source` et éventuellement `lastmod`.
+
+`await ctx.readState()` renvoie les données JSON ou `undefined` au premier appel. `await ctx.saveState(valeur)` remplace l’état dans `.webette/plugins/credits.json` pour le plugin de l’exemple. Gardez les secrets ailleurs.
 
 ## Contexte des autres hooks
 
@@ -123,6 +147,8 @@ Utilisez [writeOutput](#ongeneratepages) pour viser le bon dossier temporaire. N
 
 ## Distribuer un plugin
 
-Regroupez le module, son README et sa licence dans un dossier portant l’identifiant du plugin. Compressez **le dossier** pour que le destinataire puisse l’extraire dans `_plugins`. Pour distribuer le site qui en dépend, [créez une cartouche de format 2](/fr/developers/cartridge/#decrire-la-cartouche).
+Regroupez le module, son README et sa licence dans un dossier portant l’identifiant du plugin. Compressez **le dossier** pour que le destinataire puisse l’extraire dans `_plugins`.
+
+Pour distribuer le site qui en dépend, [créez une cartouche de format 2](/fr/developers/cartridge/#decrire-la-cartouche).
 
 Les [types du moteur](https://tangled.org/artwo.xyz/webette/blob/main/packages/engine/src/plugins/types.ts) donnent les signatures TypeScript complètes.

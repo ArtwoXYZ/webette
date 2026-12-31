@@ -1,6 +1,6 @@
 # Organize menus and indexes
 
-Open [My site](/concept/start/#open-the-sample-cartridge). Click **My collection** in the **menu** on the home page. The **collection index** lists the entries in the collection. Add an entry and its link will appear here.
+Open [My site](/concept/start/#open-the-sample-cartridge). Click **My collection** in the **menu** on the home page. The **[collection index](/reference/glossary/#index)** lists the [entries](/reference/glossary/#entry) in the collection. Add an entry and its link will appear here.
 
 ## Introduce a collection
 
@@ -22,7 +22,11 @@ My collection/
     └── 01 Text.md
 ```
 
-If the list disappears, check the file location. A text file directly inside `My collection` can turn the collection into an **entry**. Its subfolders then become groups of blocks. Move the introduction into `My collection/index` to bring the list back.
+If the list disappears, check the file location.
+
+A text file directly inside `My collection` can turn the collection into an **entry**. Its subfolders then become groups of blocks.
+
+Move the introduction into `My collection/index` to bring the list back.
 
 ## Choose the menu links
 

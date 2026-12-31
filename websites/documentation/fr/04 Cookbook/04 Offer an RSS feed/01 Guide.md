@@ -1,11 +1,13 @@
 # Proposer un flux RSS
 
-Un flux RSS permet de suivre les nouvelles entrées dans un lecteur de flux. Dans [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel), le flux reprendra les douze dernières entrées de **Ma collection**. Les entrées hors collection, comme **Ma page**, en seront absentes.
+Un flux RSS permet de suivre les nouvelles [entrées](/fr/reference/glossary/#entree) dans un lecteur de flux.
+
+Dans [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel), le flux reprendra les douze dernières entrées de **Ma collection**. Les entrées hors collection, comme **Ma page**, en seront absentes.
 
 ## Préparer le site
 
 1. Renseignez [l’adresse publique du site](/fr/features/sitemap-and-server-settings/#adresse-publique). Pour un exercice local, utilisez `https://example.org` et pensez à la remplacer avant de publier.
-2. Ajoutez [un résumé à Mon entrée](/fr/features/names-and-descriptions/#ajouter-une-description). Le plugin lit `description.webt`.
+2. Ajoutez [un résumé à Mon entrée](/fr/features/names-and-descriptions/#ajouter-une-description). Le [plugin](/fr/reference/glossary/#plugin) lit `description.webt`.
 3. Décompressez le [ZIP du plugin RSS](https://hub.webette.org/assets/downloads/plugin-rss.zip) dans `_plugins`. Vous devez avoir `_plugins/rss/rss.js` et son `README.md`. [Vérifiez le plugin](/fr/features/plugins/#installer-un-plugin).
 
 ## Choisir les entrées du flux
@@ -17,7 +19,11 @@ plugins: ["_plugins/rss/rss.js"],
 pluginConfig: { rss: { collections: ["ma-collection"], limit: 12 } },
 ```
 
-`ma-collection` est le slug de la collection, celui qui figure dans `/ma-collection/`. Sans `collections`, le flux réunit toutes les collections et les entrées à la racine. Avec une sélection, `includeRoot: true` ajoute les entrées hors collection. `limit` va de 1 à 500 et vaut 20 par défaut.
+`ma-collection` est le [slug](/fr/reference/glossary/#slug) de la collection, celui qui figure dans `/ma-collection/`.
+
+Sans `collections`, le flux réunit toutes les collections et les entrées à la racine. Avec une sélection, `includeRoot: true` ajoute les entrées hors collection.
+
+`limit` va de 1 à 500 et vaut 20 par défaut.
 
 Dans `_templates/wrapper/wrapper.hbs`, placez cette ligne juste avant `</head>` pour que les lecteurs RSS repèrent le flux à partir de la page.
 
@@ -27,6 +33,8 @@ Dans `_templates/wrapper/wrapper.hbs`, placez cette ligne juste avant `</head>` 
 
 ## Vérifier le flux
 
-Cliquez sur **Générer** et ouvrez `_public/feed.xml` dans un éditeur de texte. Cherchez **Mon entrée**, son résumé et `https://example.org/ma-collection/mon-entree/` si vous avez gardé l’adresse d’exercice. L’adresse sert aussi d’identifiant permanent. Un changement d’adresse peut faire apparaître une entrée comme nouvelle.
+Cliquez sur **Générer** et ouvrez `_public/feed.xml` dans un éditeur de texte. Cherchez **Mon entrée**, son résumé et `https://example.org/ma-collection/mon-entree/` si vous avez gardé l’adresse d’exercice.
+
+L’adresse sert aussi d’identifiant permanent. Un changement d’adresse peut faire apparaître une entrée comme nouvelle.
 
 Les brouillons et les entrées hors menu sont exclus. Le plugin produit un fichier en local. Après [publication du site](/fr/cookbook/publish-a-folder/#preparer-une-copie), ouvrez `/feed.xml` sur votre domaine et ajoutez cette adresse à un lecteur RSS.

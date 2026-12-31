@@ -1,6 +1,8 @@
 # Partir d’une cartouche
 
-Une **cartouche** est un site complet dans un ZIP. Elle réunit les fichiers à modifier, le thème et, selon le site, ses plugins et son guide. Après insertion, vous travaillez dans votre propre dossier. Vous pouvez repartir du même ZIP pour créer un autre site.
+Une **[cartouche](/fr/reference/glossary/#cartouche)** est un site complet dans un ZIP. Elle réunit les fichiers à modifier, le [thème](/fr/reference/glossary/#theme) et, selon le site, ses plugins et son guide.
+
+Après insertion, vous travaillez dans votre propre dossier. Vous pouvez repartir du même ZIP pour créer un autre site.
 
 ## Choisir une cartouche
 
@@ -15,7 +17,9 @@ Pour apprendre les bases sans choisir de thème, [ouvrez Mon site](/fr/concept/s
 | Raconter un voyage | [Carnet de voyage](https://hub.webette.org/fr/starters/carnet/) · Les cartes postales de la démonstration de webette. |
 | Organiser des leçons avec un sommaire | [Manuel](https://hub.webette.org/fr/starters/guide/) · Une collection par série de leçons. |
 
-Le jeu propose les deux langues. Les textes de Mica et du carnet sont en français. Ceux du blog, du mur et du manuel sont en anglais. La langue de la console ne traduit pas le contenu du site.
+Le jeu propose les deux langues. Les textes de Mica et du carnet sont en français. Ceux du blog, du mur et du manuel sont en anglais.
+
+La langue de la console ne traduit pas le contenu du site.
 
 ## Insérer le ZIP
 

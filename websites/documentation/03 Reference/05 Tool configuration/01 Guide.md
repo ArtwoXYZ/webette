@@ -28,7 +28,9 @@ export default {
 
 ## Logging
 
-`logging.dirName` names the folder for [logs](/reference/logging/#log-file) inside each site. `level` sets the minimum severity, in ascending order `debug`, `info`, `warn`, `error`. The built-in level is `info`. `locale` accepts `en` or `fr` and otherwise follows the system language. `WEBETTE_LANG` takes priority.
+`logging.dirName` names the folder for [logs](/reference/logging/#log-file) inside each site. `level` sets the minimum severity, in ascending order `debug`, `info`, `warn`, `error`. The built-in level is `info`.
+
+`locale` accepts `en` or `fr` and otherwise follows the system language. `WEBETTE_LANG` takes priority.
 
 ## Serve
 
@@ -60,4 +62,6 @@ export default {
 
 ## Why is the port 4173?
 
-In a clone, [the repository’s tool file](https://tangled.org/artwo.xyz/webette/blob/main/packages/engine/webette.tool.ts) selects `4173`, a `300` ms delay for grouping edits and `replace-files`. It enables both server files. [Console settings](/reference/site-settings/#where-are-my-choices-saved) can override the corresponding values for one site. CLI flags take precedence for one command.
+In a clone, [the repository’s tool file](https://tangled.org/artwo.xyz/webette/blob/main/packages/engine/webette.tool.ts) selects `4173`, a `300` ms delay for grouping edits and `replace-files`. It enables both server files.
+
+[Console settings](/reference/site-settings/#where-are-my-choices-saved) can override the corresponding values for one site. [CLI](/reference/glossary/#cli) flags take precedence for one command.

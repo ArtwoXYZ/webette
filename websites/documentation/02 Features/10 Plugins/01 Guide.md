@@ -1,6 +1,8 @@
 # Add a plugin
 
-A **plugin** is a JavaScript module webette calls during the build. It can set an entry date before sorting the entries or write an RSS feed. It runs on your computer and can access your files. Read its code and README before enabling it.
+A **[plugin](/reference/glossary/#plugin)** is a JavaScript module webette calls during the [build](/reference/glossary/#build). It can set an entry date before sorting the entries or write an RSS feed.
+
+It runs on your computer and can access your files. Read its code and README before enabling it.
 
 A [complete cartridge](/concept/learn-more/#choose-a-cartridge) already includes its plugins. When working on an existing site, install just the ones you need.
 
@@ -10,7 +12,7 @@ To give **My entry** a publication date, start from [My site](/concept/start/#op
 
 1. Download the [entry dates plugin ZIP](https://hub.webette.org/assets/downloads/plugin-entry-dates.zip). Extract the archive.
 2. Create `_plugins` next to `webette.config.ts` if needed. Move the `entry-dates` folder into it. Check the exact path to the `.js` file.
-3. Open `README.md` and `entry-dates.js`. If you trust the plugin, enable it in the configuration.
+3. Open `README.md` and `entry-dates.js`. If you trust the plugin, enable it in the [site configuration](/reference/glossary/#site-configuration).
 
 ```text
 my-site/
@@ -23,7 +25,9 @@ my-site/
         └── NOTICE.txt
 ```
 
-Insert this field after `export default {` in `webette.config.ts`. Keep the existing fields. If `plugins` is already an array, add the path to the array. If `plugins` is `{ dir: "_plugins" }`, webette already discovers all the plugins inside that folder. [How loading order works](/reference/write-a-plugin/#load-a-plugin).
+Insert this field after `export default {` in `webette.config.ts`. Keep the existing fields.
+
+If `plugins` is already an array, add the path to the array. If `plugins` is `{ dir: "_plugins" }`, webette already discovers all the plugins inside that folder. [How loading order works](/reference/write-a-plugin/#load-a-plugin).
 
 ```ts
 plugins: ["_plugins/entry-dates/entry-dates.js"],
@@ -31,7 +35,9 @@ plugins: ["_plugins/entry-dates/entry-dates.js"],
 
 ## Check and remove the plugin
 
-[Set the entry date](/features/tags-and-dates/#set-a-date). Press **Build**. Read **Settings → Activity log**, then check `createdAt` in `_public/_model/entries/my-collection/my-entry.json`. The date can change even when the theme leaves it off the page.
+[Set the entry date](/features/tags-and-dates/#set-a-date). Press **Build**.
+
+Read **Settings → Activity log**, then check `createdAt` in `_public/_model/entries/my-collection/my-entry.json`. The date can change even when the theme leaves it off the page.
 
 In case of an error, [check the plugin files](/features/troubleshooting/#the-plugin-does-nothing). To disable the plugin, remove its path from the array. If the site scans the whole directory, move the plugin out of `_plugins`. Build again.
 

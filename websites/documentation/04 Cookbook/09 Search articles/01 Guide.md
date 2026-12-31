@@ -1,12 +1,14 @@
 # Add a title search
 
-Type “other” on the **My site** home page to find **My other entry**. The browser will filter titles without reloading the page. To make this work on a static host, prepare the list of titles at build time.
+Type “other” on the **My site** home page to find **My other entry**. The browser will filter titles without reloading the page.
+
+To make this work on a static host, prepare the list of titles at build time.
 
 Start with [the sample site](/concept/start/#open-the-sample-cartridge) and [add the second entry](/cookbook/write-a-first-post/#create-a-second-entry). Check that both titles appear under **My collection**. Stop the preview.
 
 ## Choose what to publish
 
-The plugin will create `entries.json` with two fields per entry. Here’s what you’ll see after the build.
+The [plugin](/reference/glossary/#plugin) will create `entries.json` with two fields per entry. Here’s what you’ll see after the build.
 
 ```json
 [
@@ -76,7 +78,9 @@ The field starts out hidden. Visitors can still use the menu if the browser can�
 
 ## Filter in the browser
 
-Add this file to your theme. It loads the list once when the page opens. Each keystroke calls `update` to rebuild the links. The `key` function lets “cafe” match “Café”. Using `textContent` keeps titles in plain text, even if they contain characters such as `<`.
+Add this file to your theme. It loads the list once when the page opens.
+
+Each keystroke calls `update` to rebuild the links. The `key` function lets “cafe” match “Café”. Using `textContent` keeps titles in plain text, even if they contain characters such as `<`.
 
 **`_templates/assets/search.js`**
 

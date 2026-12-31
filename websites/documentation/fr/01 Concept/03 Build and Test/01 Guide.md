@@ -1,6 +1,6 @@
 # Tester un brouillon et générer le site
 
-**Test** vous permet de relire une entrée en brouillon. **Générer** l’écarte du site destiné aux visiteurs. Avec **Publier**, vous pouvez préparer une copie pour votre hébergeur.
+**Test** vous permet de relire une [entrée](/fr/reference/glossary/#entree) en brouillon. **Générer** l’écarte du site destiné aux visiteurs. Avec **Publier**, vous pouvez préparer une copie pour votre hébergeur.
 
 ## Tester un brouillon
 
@@ -13,9 +13,15 @@
 
 ## Vérifier les fichiers générés
 
-Cliquez sur **Stop**, puis sur **Générer**. Une fois le site prêt, choisissez **Ouvrir le dossier**. Dans `_public/ma-collection`, vous devez trouver `mon-entree`. Le dossier `mon-autre-entree` doit être absent. Si vous le voyez encore, vérifiez que `draft.webt` se trouve bien à côté de `01 Texte.md` dans le dossier de l’entrée.
+Cliquez sur **Stop**, puis sur **Générer**. Une fois le site prêt, choisissez **Ouvrir le dossier**.
 
-Quand l’entrée est prête, retirez `draft.webt` de son dossier. Cliquez à nouveau sur **Générer**. Le second dossier apparaît et contient `index.html`, la page que lira le navigateur. Vous n’avez encore rien envoyé sur Internet.
+Dans `_public/ma-collection`, vous devez trouver `mon-entree`. Le dossier `mon-autre-entree` doit être absent.
+
+Si vous le voyez encore, vérifiez que `draft.webt` se trouve bien à côté de `01 Texte.md` dans le dossier de l’entrée.
+
+Quand l’entrée est prête, retirez `draft.webt` de son dossier. Cliquez à nouveau sur **Générer**.
+
+Le second dossier apparaît et contient `index.html`, la page que lira le navigateur. Vous n’avez encore rien envoyé sur Internet.
 
 ## Quel dossier garder ?
 

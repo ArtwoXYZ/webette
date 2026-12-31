@@ -18,7 +18,9 @@ Si la ligne commence directement par `/ma-collection/`, l’adresse publique man
 
 Vérifiez qu’une entrée publiée apparaît dans le sitemap et qu’un [brouillon ou une entrée hors menu](/fr/features/draft-ignore-and-unlisted/#choisir-un-fichier) en est absent. Une page hors menu reste accessible par son adresse.
 
-`lastmod` indique la dernière modification connue. Une page inchangée conserve la date enregistrée lors du build précédent, y compris dans une copie pour l’hébergeur. [`updated.webt`](/fr/features/tags-and-dates/#fixer-une-date) a priorité avec le plugin de dates. Si la date est inconnue, seule l’adresse figure dans le sitemap.
+`lastmod` indique la dernière modification connue. Une page inchangée conserve la date enregistrée lors du [build](/fr/reference/glossary/#build) précédent, y compris dans une copie pour l’hébergeur.
+
+[`updated.webt`](/fr/features/tags-and-dates/#fixer-une-date) a priorité avec le plugin de dates. Si la date est inconnue, seule l’adresse figure dans le sitemap.
 
 ## Fichiers pour le serveur
 
@@ -33,6 +35,10 @@ Sur un hébergement statique géré, vérifiez directement les options de l’h�
 
 ## Tester une erreur 404
 
-webette crée `404.html` à partir du template `layout/not-found.hbs` du site d’exemple. Une fois [le site en ligne](/fr/cookbook/publish-a-folder/#envoyer-les-fichiers-a-un-hebergeur), ouvrez `/cette-page-n-existe-pas/` sur votre domaine. Attendez-vous à voir la page d’erreur avec un lien vers l’accueil.
+webette crée `404.html` à partir du template `layout/not-found.hbs` du site d’exemple.
 
-Dans l’onglet **Réseau** des outils du navigateur, rechargez cette adresse. Le premier document doit répondre avec le statut HTTP **404**. Si vous obtenez **200** ou une redirection vers l’accueil, vérifiez la règle des pages introuvables chez l’hébergeur.
+Une fois [le site en ligne](/fr/cookbook/publish-a-folder/#envoyer-les-fichiers-a-un-hebergeur), ouvrez `/cette-page-n-existe-pas/` sur votre domaine. Attendez-vous à voir la page d’erreur avec un lien vers l’accueil.
+
+Dans l’onglet **Réseau** des outils du navigateur, rechargez cette adresse. Le premier document doit répondre avec le statut HTTP **404**.
+
+Si vous obtenez **200** ou une redirection vers l’accueil, vérifiez la règle des pages introuvables chez l’hébergeur.

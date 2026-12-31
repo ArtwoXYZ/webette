@@ -1,6 +1,8 @@
 # Format des cartouches
 
-Une cartouche est un ZIP dont le premier niveau est le dossier du site. Quand vous ouvrez l’archive, vous devez voir immédiatement `webette.config.ts`. Le [cours de création d’une cartouche](/fr/developers/cartridge/#preparer-le-dossier) fournit les fichiers à copier.
+Une [cartouche](/fr/reference/glossary/#cartouche) est un ZIP dont le premier niveau est le dossier du site. Quand vous ouvrez l’archive, vous devez voir immédiatement `webette.config.ts`.
+
+Le [cours de création d’une cartouche](/fr/developers/cartridge/#preparer-le-dossier) fournit les fichiers à copier.
 
 ## Choisir le format
 
@@ -9,11 +11,15 @@ Une cartouche est un ZIP dont le premier niveau est le dossier du site. Quand vo
 | [Format 1](/assets/downloads/mon-site.zip) | `"format": 1`. Omettez la clé `plugins`. Textes, images, polices, templates et CSS. |
 | [Format 2](/assets/downloads/mon-site-plugin.zip) | `"format": 2` et un tableau `plugins` non vide, sans doublons. La console présente la liste et demande une seule validation pour le projet entier à chaque insertion. |
 
-Le format 2 autorise aussi les scripts du navigateur dans le dossier défini par `templates.assets.dir` et les fichiers audio et vidéo. Les deux formats permettent un guide. Un ZIP de [plugin seul](/fr/reference/write-a-plugin/#distribuer-un-plugin) s’installe manuellement dans un site.
+Le format 2 autorise aussi les scripts du navigateur dans le dossier défini par `templates.assets.dir` et les fichiers audio et vidéo. Les deux formats permettent un guide.
+
+Un ZIP de [plugin seul](/fr/reference/write-a-plugin/#distribuer-un-plugin) s’installe manuellement dans un site.
 
 ## Manifeste
 
-Enregistrez `_starter/manifest.json` en UTF-8. Maximum 4 096 octets. Tous les champs ci-dessous sont requis, sauf `plugins` qui dépend du format. Les chaînes sont non vides et sans caractères de contrôle. [Exemple complet](/fr/developers/cartridge/#decrire-la-cartouche).
+Enregistrez le [manifeste](/fr/reference/glossary/#manifeste) dans `_starter/manifest.json`, en UTF-8. Sa taille maximale est de 4 096 octets.
+
+Tous les champs ci-dessous sont requis, sauf `plugins` qui dépend du format. Les chaînes sont non vides et sans caractères de contrôle. [Exemple complet](/fr/developers/cartridge/#decrire-la-cartouche).
 
 | Champ | Valeur |
 | --- | --- |
@@ -30,9 +36,13 @@ Le PNG de l’étiquette doit peser au plus 1 Mio et mesurer au plus 1 600 × 1 
 
 ## Configuration du site
 
-Dans une cartouche, `webette.config.ts` contient `export default` suivi d’un objet JSON. Le point-virgule final est facultatif. Utilisez des guillemets doubles pour les clés et les chaînes. L’ordre des clés et l’indentation sont libres.
+Dans une cartouche, `webette.config.ts` contient `export default` suivi d’un objet JSON. Le point-virgule final est facultatif.
 
-La console lit cet objet sans exécuter le fichier. Si votre configuration TypeScript contient des imports, des fonctions ou des calculs, remplacez-les par leurs valeurs dans la copie à distribuer. La [commande `--config`](/fr/developers/cartridge/#verifier-la-configuration) affiche un exemple.
+Utilisez des guillemets doubles pour les clés et les chaînes. L’ordre des clés et l’indentation sont libres.
+
+La console lit cet objet sans exécuter le fichier.
+
+Si votre configuration TypeScript contient des imports, des fonctions ou des calculs, remplacez-les par leurs valeurs dans la copie à distribuer. La [commande `--config`](/fr/developers/cartridge/#verifier-la-configuration) affiche un exemple.
 
 | Clé | Ce que vérifie webette |
 | --- | --- |
@@ -42,9 +52,11 @@ La console lit cet objet sans exécuter le fichier. Si votre configuration TypeS
 | `templates.custom` | Chaque [layout associé à un index ou à une entrée](/fr/reference/template-context/#choix-du-layout) existe aussi dans le thème. |
 | `plugins` | Les identifiants et leur ordre correspondent au manifeste. Chaque module a son `README.md`. |
 
-Les chemins des templates partent de `templates.root`. Le moteur charge les layouts placés directement dans `layout/`. Vous choisissez leurs noms. Avec `"root": "_theme"` et `"layout": "layout/project.hbs"`, incluez `_theme/layout/project.hbs`. Le wrapper peut se trouver ailleurs dans le thème.
+Les chemins des templates partent de `templates.root`. Le moteur charge les [layouts](/fr/reference/glossary/#layout) placés directement dans `layout/`. Vous choisissez leurs noms.
 
-Conservez vos [options de site](/fr/reference/site-configuration/#templates-et-assets), par exemple les tailles d’images, le tri ou `pluginConfig`. Gardez les scripts destinés au navigateur dans le dossier des assets, séparés des plugins.
+Avec `"root": "_theme"` et `"layout": "layout/project.hbs"`, incluez `_theme/layout/project.hbs`. Le wrapper peut se trouver ailleurs dans le thème.
+
+Conservez vos [options de site](/fr/reference/site-configuration/#templates-et-assets), par exemple les tailles d’images, le tri ou `pluginConfig`. Gardez les scripts destinés au navigateur dans le dossier des assets, séparés des [plugins](/fr/reference/glossary/#plugin).
 
 ### Identifiants des plugins
 
@@ -72,7 +84,9 @@ _templates/layout/access-forbidden.hbs
 
 La console cherche les fichiers Markdown dans `_guide/fr` si elle est en français, puis dans `_guide`, puis dans `_guide/en`. En anglais, elle inverse les deux langues. Elle s’arrête au premier dossier qui fournit des pages.
 
-Classez-les par numéro. La console lit les 32 premiers fichiers `.md` admissibles, avec un budget total de 64 Kio. Donnez à chaque page un titre `#` en première ligne et du texte en dessous. À défaut de titre, le nom du fichier sert de libellé. [Exemple de guide](/fr/developers/cartridge/#guider-la-premiere-modification).
+Classez-les par numéro. La console lit les 32 premiers fichiers `.md` admissibles, avec un budget total de 64 Kio.
+
+Donnez à chaque page un titre `#` en première ligne et du texte en dessous. À défaut de titre, le nom du fichier sert de libellé. [Exemple de guide](/fr/developers/cartridge/#guider-la-premiere-modification).
 
 ## ZIP refusé
 
@@ -92,7 +106,9 @@ Le chemin affiché part de la racine du site. Par exemple, pour `_templates/layo
 
 ### En-tête de plugin incomplet
 
-Dans le [README du plugin](/fr/developers/plugin/#decrire-le-plugin), regroupez les lignes `Name`, `Version`, `Author` et `License` sans laisser de ligne vide entre elles. La commande de création de webette vérifie ces quatre lignes. Avec un autre outil, la cartouche peut s’ouvrir et le moteur ignorer le plugin.
+Dans le [README du plugin](/fr/developers/plugin/#decrire-le-plugin), regroupez les lignes `Name`, `Version`, `Author` et `License` sans laisser de ligne vide entre elles.
+
+La commande de création de webette vérifie ces quatre lignes. Avec un autre outil, la cartouche peut s’ouvrir et le moteur ignorer le plugin.
 
 ### Autres causes de refus
 
