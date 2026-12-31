@@ -76,9 +76,25 @@ Number the pages in order. The console considers the first 32 eligible `.md` fil
 
 ## Rejected ZIP
 
-If a recent cartridge won’t open, check **Settings → Updates** in the console. Early Nightly builds recognized only the sample template names.
+### Missing or empty file
 
-If the [packaging command](/developers/cartridge/#create-the-zip) reports missing plugin header fields, check `Name`, `Version`, `Author` and `License` in the [plugin README](/developers/plugin/#describe-the-plugin). Keep the four lines together without blank lines. The script catches this before writing a ZIP. A cartridge made with other tools can still open in the console with the plugin missing from the build.
+The path starts at the top level of the site. For example, to find `_templates/layout/project.hbs`, open `_templates` in the ZIP and then `layout`.
+
+| Message | How to fix it |
+| --- | --- |
+| **File missing from the cartridge** | Add the file or correct its path in [the site configuration](#site-configuration). Check the capitalization. |
+| **Empty file in the cartridge** | Open the file in the site folder, restore its contents and save it. |
+
+[Rebuild the cartridge](/developers/cartridge/#create-the-zip), choose **Try again** and select the new ZIP.
+
+> [!TIP]
+> If the console asks you to choose a ZIP just after you picked one, [check for updates](/features/console/#update-the-console). Early Nightly builds required the example template names.
+
+### Incomplete plugin header
+
+In the [plugin README](/developers/plugin/#describe-the-plugin), keep `Name`, `Version`, `Author` and `License` together with no blank lines between them. The webette packaging command checks those four lines. If you use another tool, the cartridge may open but the engine may skip the plugin.
+
+### Other reasons for rejection
 
 1. Check the top level and [required files](#files-to-include). Keep out `_public`, `_model`, hidden files, symbolic links and dependency folders.
 2. Check names. Maximum 96 characters per component, 220 per path, 12 components. Two names differing only in case or the encoding of an accent will clash. Avoid [reserved names](/reference/names-and-addresses/#portable-names).

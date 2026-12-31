@@ -76,9 +76,25 @@ Classez-les par numéro. La console lit les 32 premiers fichiers `.md` admissibl
 
 ## ZIP refusé
 
-Si une cartouche récente est refusée, ouvrez **Réglages → Mises à jour** dans la console. Les premières Nightly ne reconnaissaient que les noms des templates fournis en exemple.
+### Fichier absent ou vide
 
-Si la [commande de création](/fr/developers/cartridge/#creer-le-zip) indique que l’en-tête du plugin est incomplet, vérifiez les lignes `Name`, `Version`, `Author` et `License` du [README](/fr/developers/plugin/#decrire-le-plugin). Placez-les ensemble, sans ligne vide entre elles. Le script détecte ce problème avant l’écriture du ZIP. Un fichier ZIP créé par un autre outil peut s’insérer et donner un site où ce plugin manque.
+Le chemin affiché part de la racine du site. Par exemple, pour `_templates/layout/project.hbs`, ouvrez le dossier `_templates` du ZIP, puis `layout`.
+
+| Message | Correction |
+| --- | --- |
+| **Fichier absent de la cartouche** | Ajoutez le fichier ou corrigez son chemin dans [la configuration](#configuration-du-site). Les majuscules comptent. |
+| **Fichier vide dans la cartouche** | Ouvrez le fichier dans le dossier du site, rétablissez son contenu et enregistrez-le. |
+
+[Recréez la cartouche](/fr/developers/cartridge/#creer-le-zip), cliquez sur **Réessayer** et choisissez le nouveau ZIP.
+
+> [!TIP]
+> Si la console vous demande de choisir un ZIP alors que vous venez de le faire, vérifiez les [mises à jour](/fr/features/console/#mettre-a-jour-la-console). Les premières Nightly exigeaient les noms de templates des exemples.
+
+### En-tête de plugin incomplet
+
+Dans le [README du plugin](/fr/developers/plugin/#decrire-le-plugin), regroupez les lignes `Name`, `Version`, `Author` et `License` sans laisser de ligne vide entre elles. La commande de création de webette vérifie ces quatre lignes. Avec un autre outil, la cartouche peut s’ouvrir et le moteur ignorer le plugin.
+
+### Autres causes de refus
 
 1. Vérifiez le premier niveau et les [fichiers imposés](#fichiers-a-inclure). Écartez `_public`, `_model`, les fichiers cachés, les liens symboliques et les dossiers de dépendances.
 2. Contrôlez les noms. Maximum 96 caractères par composant, 220 par chemin, 12 composants. Deux noms qui diffèrent seulement par la casse ou la représentation d’un accent entrent en conflit. Évitez les [noms réservés](/fr/reference/names-and-addresses/#noms-portables).

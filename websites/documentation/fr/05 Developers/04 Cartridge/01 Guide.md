@@ -115,7 +115,7 @@ Cette commande vérifie la configuration et l’[en-tête du README de chaque pl
 ## Tester comme un destinataire
 
 1. Dans Webette Nightly, choisissez **Dossier → Insérer une cartouche…**. Sélectionnez votre ZIP puis cliquez sur **Insérer**.
-2. Vérifiez que la liste contient `reading-time`. Les plugins s’exécutent sur votre ordinateur. Si vous connaissez et acceptez tout le code de la cartouche, cliquez sur **Faire confiance**. Sinon, choisissez **Éjecter**.
+2. Sous **Plugins inclus**, vérifiez que la liste contient `reading-time`. Les plugins s’exécutent sur votre ordinateur. Si vous connaissez et acceptez tout le code de la cartouche, cliquez sur **Faire confiance**. Sinon, choisissez **Éjecter**.
 3. Nommez le dossier `mon-site-copie` et cliquez sur **Choisir l’emplacement…**. Ouvrez **Réglages → Guide du site** et essayez la première modification.
 4. Dans **Test → Site web → Ma collection → Mon entrée**, vérifiez que le temps de lecture est présent. Vérifiez aussi que la phrase d’accueil de `mon-site` n’a pas changé.
 
