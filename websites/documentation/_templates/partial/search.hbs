@@ -1,0 +1,13 @@
+<search class="search" hidden>
+  <label>
+    <span class="sr-only">{{say "Search the manual" "Rechercher dans le manuel"}}</span>
+    <input type="search" placeholder="{{say 'Search the manual' 'Rechercher dans le manuel'}}" autocomplete="off" spellcheck="false" aria-controls="hits">
+    <kbd aria-hidden="true">/</kbd>
+  </label>
+  <div id="hits" hidden>
+    <p role="status" data-none="{{say 'No results. Try a file name or a shorter word.' 'Aucun résultat. Essayez un nom de fichier ou un mot plus court.'}}"
+       data-one="{{say '1 page' '1 page'}}" data-many="{{say 'pages' 'pages'}}"
+       data-error="{{say 'Search unavailable. Try again or use the contents.' 'Recherche indisponible. Réessayez ou utilisez le sommaire.'}}"></p>
+    <ol></ol>
+  </div>
+</search>

@@ -1,47 +1,53 @@
-# Les données dans un modèle
+# Contexte des templates
 
-Le fichier d’enveloppe contient le document HTML. Le modèle de mise en page place le contenu à l’intérieur. Un fragment peut servir dans plusieurs modèles. Les chemins qui suivent supposent que `templates.root` vaut `_templates`.
+Le **contexte** est l’objet que le moteur passe à Handlebars pour une page. Sur `/articles/`, `entries` est la liste des articles. Sur `/articles/mon-article/`, `entry` désigne l’article ouvert et `blocks` permet d’afficher son contenu.
 
-## L’enveloppe HTML
+## Contexte commun
 
-Enregistrez cet exemple dans `_templates/wrapper/wrapper.hbs`. webette choisit le nom du modèle de page avant de lire l’enveloppe.
+| Expression | Données |
+| --- | --- |
+| `site` | Champs de `site` dans la configuration, plus `createdAt`, `updatedAt` et `fingerprint`. |
+| `entry` | Page courante. Sur un index automatique, parfois seulement `name` et `route`. |
+| `collections` | Collections du site. La liste de l’accueil est filtrée. |
+| `model` | [Modèle complet](/fr/reference/model-and-history/#retrouver-une-page), y compris les pages hors menu. Pour les liens publics, préférez [`menu`](/fr/reference/navigation-plans/#menu-automatique). |
+| `layoutName`, `buildTime` | Nom du partial choisi pour la page et date du build. |
+| `templates.assetsBase` | Base publique des ressources du thème, si elle existe. |
+| `iconsHead`, `liveReloadScript` | Balises des icônes et script qui recharge l’aperçu. |
+| `tagPagesEnabled`, `tagScopeByCollection` | Génération des pages de tags et portée des liens. |
+
+Dans `{{#each blocks}}`, `this` désigne le bloc, `../entry` remonte d’un niveau et `@root.site.title` repart du contexte initial. Un partial reçoit le contexte courant. Avec `{{> blocks blocks=entry.blocks}}`, vous lui passez explicitement une autre liste.
+
+## Wrapper
+
+`_templates/wrapper/wrapper.hbs` entoure chaque page. Ici `lookup` lit le nom du layout que webette a choisi, puis `>` insère ce partial dans `<main>`.
 
 ```hbs
 <!doctype html>
 <html lang="{{site.lang}}">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{displayName entry}} · {{site.title}}</title>
-    {{{iconsHead}}}
-  </head>
-  <body>
-    <main>{{> (lookup . "layoutName")}}</main>
-    {{{liveReloadScript}}}
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{#unless (eq entry.route "/")}}{{displayName entry}} · {{/unless}}{{site.title}}</title>
+  {{{iconsHead}}}
+  <link rel="stylesheet" href="{{asset 'style.css'}}">
+</head>
+<body>
+  <main>{{> (lookup . "layoutName")}}</main>
+  {{{liveReloadScript}}}
+</body>
 </html>
 ```
 
-La variable `iconsHead` contient les liens vers les icônes et `liveReloadScript` le script de l’aperçu. Entourez le texte ordinaire de doubles accolades. Les triples accolades insèrent directement du HTML. Réservez-les aux éléments dont vous connaissez la provenance.
+Les doubles accolades échappent le texte. Les triples insèrent du HTML tel quel. Réservez-les aux balises dont vous maîtrisez la provenance. [Créer un thème](/fr/developers/templates/#relier-le-css-au-wrapper) montre comment partager le bandeau et le CSS.
 
-## Sur toutes les pages
+## Entrée
 
-- `model` contient les [données du site](/fr/reference/model-and-history/) au complet, y compris les éléments hors menu.
-- `site` contient les champs de votre site ainsi que `createdAt`, `updatedAt` et `fingerprint`.
-- `collections` réunit les collections. La page d’accueil en reçoit une liste filtrée pour son index.
-- `entry` désigne la page courante. Sur un index automatique, elle peut se limiter à un nom et à une adresse.
-- `layoutName` donne le nom du fragment choisi et `buildTime` la date de génération du site.
-- `templates.assetsBase` est défini si le modèle possède un dossier de ressources.
-- `tagPagesEnabled` et `tagScopeByCollection` indiquent les réglages des pages de mots-clés.
+`entry` donne notamment `name`, `description`, `tags`, `route` et les champs ajoutés par les plugins. `collection` existe si la page appartient à une rubrique. La liste `blocks` écarte les blocs marqués `skipRender`. `entry.blocks` conserve les données que la boucle habituelle laisse de côté.
 
-## Sur une entrée
-
-Parcourez `blocks` pour afficher le contenu dans l’ordre. webette écarte les blocs marqués `skipRender`. Pour éviter de répéter les images déjà insérées dans un texte Markdown, vous pouvez aussi écarter celles qui portent `content.meta.renderedInline`. L’objet `collection` existe si la page appartient à une collection. Une entrée à la racine n’en a pas.
-
-Les objets facultatifs `prevEntry` et `nextEntry` donnent accès aux pages voisines. Chacun possède un identifiant, un nom, une adresse et parfois un titre d’affichage. L’ordre suit la collection. Les entrées hors menu et les brouillons masqués restent exclus.
+`prevEntry` et `nextEntry` reprennent l’ordre des entrées visibles. Le premier article n’a pas de précédent, le dernier n’a pas de suivant. Essayez ce bloc après `{{> blocks}}` dans `layout/post.hbs` avec [deux articles](/fr/cookbook/write-a-first-post/#creer-un-deuxieme-article).
 
 ```hbs
-<nav aria-label="Poursuivre la lecture">
+<nav aria-label="Autres articles">
   {{#if prevEntry}}
     <a href="{{prevEntry.route}}">← {{displayName prevEntry}}</a>
   {{/if}}
@@ -51,25 +57,33 @@ Les objets facultatifs `prevEntry` et `nextEntry` donnent accès aux pages voisi
 </nav>
 ```
 
-## Sur un index
+## Index et tags
 
-L’accueil reçoit `rootEntries` et `collections`. L’index d’une collection reçoit `collection` et `entries`. Les deux peuvent aussi recevoir des `blocks` d’introduction venus d’un dossier `index`. Pour les listes destinées aux visiteurs, préférez les listes filtrées. Un [plan de navigation](/fr/reference/navigation-plans/) permet de préciser l’ordre.
+- L’accueil reçoit `rootEntries` et `collections`. Une boucle sur `collections` peut ensuite lire les `entries` de chaque collection.
+- L’index d’une rubrique reçoit `collection` et `entries`. Ces listes destinées aux lecteurs omettent les pages hors menu.
+- Les deux index reçoivent aussi `blocks` si l’auteur a créé un [dossier `index`](/fr/features/navigation-and-indexes/#introduire-une-rubrique).
+- L’index des tags reçoit `tags`. La page d’un tag reçoit `tag` et `entries`. [Voir les layouts de tags](/fr/features/tags-and-dates/#creer-les-pages-de-tags).
 
-## Choisir une mise en page
+## Choix du layout
 
-Ajoutez ce champ dans `templates`, à côté de `root` et `default`. Les fichiers de cet exemple se trouvent dans `_templates/layout`.
+Ajoutez ce champ à `templates` dans [`webette.config.ts`](/fr/reference/site-configuration/#templates-et-assets). Créez les fichiers référencés sous `_templates/layout` ou gardez seulement les règles qui vous intéressent.
 
 ```ts
 custom: {
   index: {
     root: "layout/home.hbs",
     collections: "layout/section.hbs",
-    collection: { posts: "layout/archive.hbs" },
+    collection: { articles: "layout/archive.hbs" },
   },
-  entry: { "posts/welcome": "layout/letter.hbs" },
+  entry: { "articles/mon-article": "layout/article.hbs" },
 },
 ```
 
-L’accueil essaie `custom.index.root` avant `default.index`. Une collection cherche d’abord une règle à son nom court, puis `custom.index.collections`, puis `default.index`. Pour une entrée de collection, la clé réunit le nom court de la collection et celui de l’entrée. Les pages à la racine utilisent `default.layout`.
+| Page | Ordre des règles dans `templates` |
+| --- | --- |
+| `/` | `custom.index.root` puis `default.index` |
+| `/articles/` | `custom.index.collection.articles`, `custom.index.collections` puis `default.index` |
+| `/articles/mon-article/` | `custom.entry["articles/mon-article"]` puis `default.layout` |
+| `/ma-page/` à la racine | `default.layout` |
 
-Pour réutiliser un même fragment, enregistrez par exemple `partial/byline.hbs` et ajoutez `{{> byline}}` à l’emplacement voulu. Les [fonctions de mise en page](/fr/reference/template-helpers/) vous aideront à présenter les textes, les images et les liens.
+Les clés de collection et d’entrée sont des slugs. La clé d’entrée combine les deux slugs, sans `/` au début ou à la fin. Pour essayer une seule règle, [changez le layout de l’accueil](/fr/cookbook/change-the-home-page/#affecter-le-layout-a-l-accueil).

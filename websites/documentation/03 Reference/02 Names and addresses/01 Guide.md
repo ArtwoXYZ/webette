@@ -1,29 +1,42 @@
-# Names and addresses
+# Names, slugs and addresses
 
-Your site keeps several versions of a name. Each has a different job. Take the folder `02 Un été à Dieppe` in the collection `01 Carnets`.
+The folder `Articles/01 My article` creates a page at `/articles/my-article/`. Changing the number reorders the list. Changing the words can affect the address. To change only the displayed title, use [name.webt](/features/names-and-descriptions/#change-the-title).
 
-- `rawName` is the name on disk, `02 Un été à Dieppe`.
-- `name` is the title without the sorting prefix, `Un été à Dieppe`.
-- `slug` is the part for the address, `un-ete-a-dieppe`.
-- `route` is the path from the site root, `/carnets/un-ete-a-dieppe/`.
-- `displayName` is an optional label from `name.webt`. It leaves the address alone.
+## Which field to use
 
-## Order
+| Task | Field and example |
+| --- | --- |
+| Find the folder on disk | `path` → `Articles/01 My article` |
+| Keep the sorting prefix | `rawName` → `01 My article` |
+| Read the name without its number | `name` → `My article` |
+| Read a custom title | `displayName` if `name.webt` exists |
+| Identify an entry in its collection | `slug` → `my-article` |
+| Write an HTML link | `route` → `/articles/my-article/` |
 
-An initial number sorts names numerically. Spaces, dots, underscores and dashes directly after the number leave the title too. `2. North` sorts before `10. South`. If a folder is called `2026`, the number stays as its title. To keep a date at the front of a longer title, set its display name separately.
+In a template, the [displayName helper](/reference/template-helpers/#names-and-values) chooses the custom title or ordinary name. Use `route` for links even when you know the slug.
 
-For blocks, the file extension tells webette how to read the file. The title leaves it out. `03 The pier.jpg` gives a block named **The pier**.
+## Reading order
 
-## Addresses
+With name sorting, `2. My page` comes before `10. My article`. To produce the title, webette removes an initial number and the spaces, dots, dashes and underscores that immediately follow it. A folder named just `2026` keeps its number as a title. Blocks also lose the extension. `03 My photo.jpg` gives **My photo**.
 
-webette removes combining accents, lowercases the name and replaces runs of characters outside `a–z` and `0–9` with a dash. It drops dashes at the edges. If nothing remains it uses `untitled`. You can give a folder a short Latin name on disk and keep the original spelling or script in `name.webt`.
+[Sorting by date](/reference/site-configuration/#sorting) can change the order while keeping the names.
 
-Names such as `Café` and `Cafe` can lead to the same address. webette adds a number within the same folder. If `Cafe-2` is also present, the second café gets `cafe-3`. A section keeps its address when a page beside it has the same name. Two explicit routes pointing to the same page stop the build.
+## How slugs work
 
-`Work/Photos` and `Personal/Photos` both end in `/photos/`. Use the full path to refer to the right album, for example `[A day off](collection: Personal/Photos, entry: Sunday)`. In templates, use `route` for links. The collection `slug` is unique across the site. Check the [model](/reference/model-and-history/) after a move or rename.
+webette removes combining accents, converts `ß`, `æ` and `œ` to `ss`, `ae` and `oe`, then lowercases the name. Runs of characters outside `a–z` and `0–9` turn into a dash. Dashes at the edges disappear. If nothing remains, the slug is `untitled`.
+
+`01 My café page` becomes `my-cafe-page`. For a title in another script, you can keep a short Latin name on disk and put the full title in `name.webt`.
+
+## Conflicts and nested folders
+
+Sibling folders `Café` and `Cafe` both request `cafe`. webette appends a number. If `Cafe-2` exists too, the second café receives `cafe-3`. A collection takes priority over an entry beside it. Two explicit routes targeting the same address stop the build.
+
+Collections `Projects/Photos` and `Archive/Photos` can both end in `/photos/`. Their `slug` values remain unique across the site. `routeSlug` holds the local segment when different. To [link to a page in Markdown](/features/augmented-markdown/#link-two-pages), supply the collection path, for example `[My photo](collection: Archive/Photos, entry: My photo)`.
 
 ## Special folders
 
-Use `index` for a page introduction. Keep `_templates` for the theme, `_assets` for [collection media](/features/collection-assets/) and `_public` for generated files. Hidden folders and names beginning with an underscore stay out of the ordinary page list.
+`index` provides an [introduction](/features/navigation-and-indexes/#introduce-a-section). Names starting with `.` or `_` stay out of the regular page list. Cartridges use `_templates` for the theme, `_plugins` for plugins and `_assets` for [collection media](/features/collection-assets/#prepare-the-folder). `_public` holds build output.
 
-See [Names and descriptions](/features/names-and-descriptions/) for a different title or a short introduction.
+## Portable names
+
+For a folder created by the console or a [cartridge file](/reference/cartridge-format/#rejected-zip), avoid leading and trailing spaces, leading and trailing dots, control characters and `< > : " / \ | ? *`. The Windows names `CON`, `PRN`, `AUX`, `NUL`, `COM1` to `COM9` and `LPT1` to `LPT9` are reserved even with an extension.

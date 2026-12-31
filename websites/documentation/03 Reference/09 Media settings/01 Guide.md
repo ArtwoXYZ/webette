@@ -1,6 +1,12 @@
 # Media settings
 
-Put these settings at the top level of `webette.config.ts`, next to `site` and `templates`. Each `outputDir` is relative to the generated folder. Use a URL path in your template, never a path from your computer.
+In `webette.config.ts`, `images`, `audio` and `video` sit [alongside `site`](/reference/site-configuration/#minimal-file). In templates, use `route` for public links. The `path` field refers to a file on the build machine.
+
+## Images
+
+webette recognizes `.jpg`, `.jpeg`, `.png`, `.gif`, `.webp`, `.avif`, `.svg`, `.ico` and `.apng`. By default it copies the source into `assets/images`. The block stores the file size, type and available dimensions in `content.meta`.
+
+This example keeps all the defaults except one. Setting `requiresImageEngine: true` generates variants using Sharp.
 
 ```ts
 images: {
@@ -11,33 +17,40 @@ images: {
   fit: "cover",
   outputDir: "assets/images",
   reencodeDefault: false,
-  defaultVariant: "medium",
 },
-audio: { outputDir: "assets/audio" },
-video: { outputDir: "assets/video" },
 ```
 
-## Images
+| Key | Effect |
+| --- | --- |
+| `sizes` | Give each size a width in pixels or an object such as `{ width: 320, height: 240 }`. The maximum is 4,000 px per dimension. |
+| `format` | `webp`, `jpeg`, `png` or `avif` for converted images. |
+| `quality` | From 1 to 100. The result depends on the encoder. |
+| `fit` | `cover` crops, `contain` adds padding, `fill` stretches. `inside` and `outside` preserve the aspect ratio and adjust the dimensions. |
+| `outputDir` | The image directory inside the build output. |
+| `reencodeDefault` | Set to `true` to convert the `default` copy at its original size too. |
 
-Image blocks accept `.jpg`, `.jpeg`, `.png`, `.gif`, `.webp`, `.avif`, `.svg`, `.ico` and `.apng`. By default the original is copied. The block has a public `route`, a source `path` and a `content.meta` object with its size, type and dimensions when available.
+## Choose a variant
 
-Turn on `requiresImageEngine` to generate variants with Sharp. The example uses the standard widths. You can also give both dimensions, for example `small: { width: 320, height: 240 }`. The maximum setting is 4000 pixels per dimension.
+For `02 Photo.jpg`, look at the [image block](/reference/model-and-history/#blocks) and its `content.variants` array. Each item lists a `name`, a `route` and any available dimensions. Inside the block loop, request a variant explicitly.
 
-- `format` accepts `jpeg`, `png`, `webp` or `avif`. The default is `webp`.
-- `fit` accepts `cover`, `contain`, `fill`, `inside` or `outside`.
-- `reencodeDefault` converts the default version without resizing it. Leave it off to copy the source as the default.
-- `defaultVariant` chooses the preferred version for [image helpers](/reference/template-helpers/). The default choice is `default`. This example asks for `medium`.
+```hbs
+{{#if (eq type "image")}}
+  {{image this variant="medium" alt="Three pots by the window"}}
+{{/if}}
+```
 
-Look in `content.variants` for each variant's `name`, `route` and dimensions. A file might be called `pier@small.webp`. When the source is too small, dimensions are missing or conversion fails, a variant can point to the default. Check `aliasOf` and `reason` before counting separate files.
+The helper lists the available widths in `srcset`. The browser chooses which file to download. To get just one URL, use [`imageSrc`](/reference/template-helpers/#images-and-assets). Setting `images.defaultVariant` in the config alone does not change the `src` these helpers return.
+
+If two variants share a URL, check `aliasOf` and `reason`. A small source (`source-too-small`), missing dimensions (`dimensions-unknown`), missing Sharp (`sharp-missing`) or a conversion error (`generation-failed`) can all result in an alias of `default`.
+
+To place the photo in your text, see [Add a photo](/features/images/#place-the-photo-in-the-text).
 
 ## Audio
 
-Audio blocks accept `.mp3`, `.wav`, `.ogg`, `.flac`, `.m4a` and `.aac`. The original goes to `assets/audio` by default. You can read the byte size and media type from `content.meta`. The metadata reader can also supply duration, bitrate, sample rate, channel count, codec, title, artist, album, year and genres.
+`audio: { outputDir: "assets/audio" }` copies `.mp3`, `.wav`, `.ogg`, `.flac`, `.m4a` and `.aac` originals to this default location. `content.meta` includes size and type. Depending on the file, you can also get duration, bitrate, sample rate, channels, codec, title, artist, album, year and genres.
 
 ## Video
 
-Video blocks accept `.mp4`, `.mov`, `.webm`, `.m4v`, `.mkv` and `.avi`. The original goes to `assets/video` by default. Use the [Video plugin](/features/plugins/) to add a poster or an MP4 copy.
+`video: { outputDir: "assets/video" }` copies `.mp4`, `.mov`, `.webm`, `.m4v`, `.mkv` and `.avi` originals. To get a poster or an MP4 copy, [add the Video plugin](/features/audio-and-video/#make-a-video-poster).
 
-## Before publishing
-
-A browser may support only some of these formats and codecs. Test [audio and video](/features/audio-and-video/) on the devices your readers use. Original files can include camera location or other personal metadata. Check or remove those details before adding media to a public page.
+**Before publishing**, test playback on your devices. A supported file can use a codec the browser cannot decode. Also check the metadata of the original files you are sharing, especially location data on photos.

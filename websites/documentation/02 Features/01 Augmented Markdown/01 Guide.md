@@ -1,46 +1,61 @@
-# Augmented Markdown
+# Write and link with Markdown
 
-Save your text as `01 Story.md` inside an entry. Each Markdown file is a block. Add another numbered file when you want to move a whole section without cutting and pasting text.
+Open `Articles/01 My article/01 Text.md` in [My site](/concept/start/#open-the-sample-cartridge). In a Markdown file, a few characters mark a heading, list or link. Save and check the page under **Test → Website**.
 
-## Format a paragraph
+## Write text
 
-```md
-## On the pier
-
-We watched the **first** boat come in.
-
-- A long rope
-- A blue coat
-- Three gulls
-```
-
-webette reads headings, emphasis, links and lists. You can also use tables, footnotes, checklists and strikethrough. Files ending in `.markdown` or `.mdown` work too. A starter that already prints the entry title usually needs `##` for sections.
-
-The main text of a `.txt` file is treated as Markdown by default. To keep it plain, turn off **Read .txt as Markdown** in the Markdown settings and use a template that displays text blocks.
-
-## Link to an entry
-
-In these examples, the site contains a collection named `Posts`, a page called `First light` in it, and an `About` page at the top level.
+Leave a blank line between paragraphs. The theme uses the folder name as the main heading. Use `##` for sections and `###` for subsections.
 
 ```md
-[All the letters](collection: Posts)
-[First light](entry: First light)
-[The pier](collection: Posts, entry: First light#On the pier)
-[About me](collection: root, entry: About)
+I’ve saved a corner of the kitchen for my seedlings.
+
+## Supplies
+
+- A packet of seeds
+- Some soil
+- **Three pots**
+
+I keep everything *by the window*.
 ```
 
-You can omit the collection when linking to another entry in the same one. Include it when you cross into a different section. An automatic heading link uses lowercase words with dashes. Repeated headings on one page receive distinct links, such as `#notes` and `#notes-2`.
+Single asterisks give italics and double ones give bold. webette also reads tables, footnotes, checklists and strikethrough. To move part of a text, save it in `02 More.md` and change the number.
 
-## Place a picture
+## Link two pages
+
+In `index/01 Welcome.md` put each link in a separate paragraph. The first opens a section. The second opens a page in that section.
 
 ```md
-![Blue railings on the pier](block: 02 The pier.jpg, variant: medium)
+[All my articles](collection: Articles)
+
+[Read my article](collection: Articles, entry: My article)
 ```
 
-The filename is the one inside the entry. The words in square brackets describe the image. For a picture from another page, add `collection` and `entry` before `block`. See [Images](/features/images/) for sizing and captions.
+Use folder names without numbers even if you changed the [displayed title](/features/names-and-descriptions/#change-the-title). Between two pages in the same section, `[Read the first one](entry: My article)` is enough. For a [top-level page](/concept/everything-is-a-folder/#create-my-page), use `[Contact me](collection: root, entry: My page)`.
 
-## When a link looks wrong
+## Link to a heading
 
-Check the activity log for unresolved links. Match the names on disk, including the file extension when linking to a block. A renamed entry or an excluded draft can leave a link with no destination.
+To jump straight to the supplies, add the heading after `#` in the link destination. Put this link on the home page.
 
-The special syntax stays literal inside code spans and fenced code blocks. Only include Markdown and raw HTML from people you trust.
+```md
+[See the supplies](collection: Articles, entry: My article#Supplies)
+```
+
+Follow it. The address ends in `/articles/my-article/#supplies`. On the page itself use `[Supplies](#supplies)`. A second identical heading gets the suffix `-2`.
+
+## Insert an image
+
+If you put `02 Photo.jpg` next to the text, use its full name. The exclamation mark displays the picture inline. Leave it out to make a link that opens the picture.
+
+```md
+![Three pots by the window](block: 02 Photo.jpg)
+```
+
+You can also [write a caption](/features/images/#add-a-caption) and [reuse a picture from another article](/features/reuse-a-block/#in-text).
+
+## If a link fails
+
+Check [the log](/reference/logging/#read-the-latest-operation). Verify the collection, entry and file extension. A link can work in a preview and break in a public build if it points to a draft.
+
+Sites accept `.md`, `.markdown` and `.mdown`. Use `.md` for a cartridge. By default, webette also reads `.txt` as Markdown. To keep plain text, turn off **Read .txt as Markdown** in [site settings](/reference/site-settings/#page-layout). Check that the theme displays `text` blocks.
+
+Examples inside backticks and code blocks stay literal. Raw HTML can appear in the rendered page. Check the source of text you add.

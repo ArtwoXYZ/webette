@@ -1,40 +1,55 @@
-# Ligne de commande
+# Ligne de commande (CLI)
 
-Ouvrez un terminal à la racine du dépôt webette. Si vous avez déjà installé le projet et ses dépendances, passez à **Lancer un aperçu**. Sinon, installez [Bun](https://bun.sh/) et Git, puis exécutez ces trois commandes.
+La console et la CLI utilisent le même moteur. **Test** correspond à `serve`, **Générer** à `build`. Les exemples ci-dessous utilisent la CLI du dépôt, que vous pouvez lancer sans installer l’application.
 
-```sh
-git clone https://tangled.org/artwo.xyz/webette
-cd webette
-bun install --frozen-lockfile
-```
+## Choisir le dossier
+
+[Installez Git et Bun et récupérez le dépôt](/fr/developers/first-site/#installer-le-moteur). Placez le terminal dans `webette`. Pour avoir un site prêt à tester, décompressez [Mon site (ZIP)](/assets/downloads/mon-site.zip) dans `mon-site` à côté de `webette`. Vous devez avoir `../mon-site/webette.config.ts`.
+
+Remplacez `../mon-site` par le chemin de votre dossier pour travailler sur un autre site. Si le chemin comporte des espaces, entourez-le de guillemets. Sans chemin, `serve` et `build` utilisent le dossier courant.
 
 ## Lancer un aperçu
 
 ```sh
-bun run packages/engine/src/cli.ts serve starters/blog --port 0
+bun run packages/engine/src/cli.ts serve ../mon-site --port 0
 ```
 
-Ouvrez l’adresse indiquée dans le terminal. Changez une phrase dans un billet puis enregistrez le fichier. La page s’actualise dans le navigateur. Pour arrêter le serveur, revenez au terminal et appuyez sur **Ctrl+C**. Vous pouvez aussi essayer `bun run serve:tutorial` à la racine du dépôt.
+Ouvrez l’adresse affichée. Enregistrez une modification pour actualiser la page. **Ctrl+C** arrête le serveur.
 
-- `--port 0` laisse votre ordinateur choisir un port libre. Pour en demander un en particulier, indiquez un numéro de 1 à 65 535.
-- `--include-drafts` inclut les brouillons dans l’aperçu. `--no-include-drafts` les masque. Choisissez une seule de ces options.
-- `--share` permet aux autres appareils de votre réseau d’ouvrir l’aperçu. Réservez cette option à un réseau de confiance et ajoutez `--no-include-drafts` pour éviter de partager les brouillons. Les pages hors menu restent accessibles par leur adresse.
+| Option de `serve` | Effet |
+| --- | --- |
+| `--port 0` | Cherche un port libre. Un numéro de 1 à 65 535 demande ce port précis. |
+| `--include-drafts` | Inclut les brouillons, comme dans l’aperçu par défaut. |
+| `--no-include-drafts` | Masque les brouillons. Ne combinez pas les deux options. |
+| `--share` | Ouvre l’aperçu aux autres appareils du réseau. Par défaut, seul cet ordinateur y accède. |
 
-## Générer les fichiers
+Sur un réseau de confiance, combinez `--share` et `--no-include-drafts` pour montrer un travail en cours. Les [pages hors menu](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse) restent accessibles par leur adresse.
+
+## Générer le site
 
 ```sh
-bun run packages/engine/src/cli.ts build starters/blog
+bun run packages/engine/src/cli.ts build ../mon-site
 ```
 
-Remplacez `starters/blog` par le chemin du dossier de votre site. Entourez-le de guillemets s’il contient des espaces. Sans chemin, la commande utilise le dossier courant. Une génération complète exclut les brouillons et écrit par défaut dans `_public`. Lisez [Mettre le site en ligne](/fr/cookbook/publish-a-folder/) avant de transférer les fichiers.
+Le build complet écrit par défaut dans `../mon-site/_public`, exclut les brouillons et appelle [onBuilt](/fr/reference/write-a-plugin/#onbuilt) si un plugin le définit. Lisez [quels fichiers envoyer](/fr/cookbook/publish-a-folder/#verifier-la-mise-en-ligne) avant de copier le résultat sur un serveur.
 
-Deux options de `build` servent à examiner le site. Elles laissent les pages existantes en place. Faites toujours une génération complète avant la publication.
+## Exporter les données
 
-- `--export-model-only` actualise les données dans `_public/_model` sans réécrire les pages.
-- `--skip-content` exporte uniquement la structure. Vous pouvez ainsi vérifier comment webette a interprété vos dossiers.
+```sh
+bun run packages/engine/src/cli.ts build ../mon-site --export-model-only
+```
 
-## Comprendre une erreur
+`--export-model-only` remplace [les données de _model](/fr/reference/model-and-history/#retrouver-une-page) et laisse les pages HTML précédentes en place. Remplacez cette option par `--skip-content` pour exporter la structure sans lire le contenu des blocs. Relancez un build complet pour actualiser le site.
 
-Ajoutez `-v` ou `--verbose` pour obtenir le détail des opérations. La commande `help` indique les options disponibles et `--version` la version installée.
+## Aide et diagnostic
 
-La commande `api` démarre un service local capable de modifier des fichiers et de lancer des générations. Vous pouvez tester et publier votre site sans démarrer ce service. Avant d’écrire un client, consultez le [guide de l’API locale](https://tangled.org/artwo.xyz/webette/blob/main/docs/local-api.md).
+```sh
+bun run packages/engine/src/cli.ts help
+bun run packages/engine/src/cli.ts --version
+```
+
+`-h` et `--help` affichent aussi l’aide. Ajoutez `-v` ou `--verbose` à la commande qui échoue pour obtenir [le détail du journal](/fr/reference/logging/#terminal).
+
+## API locale
+
+`api --port 0` démarre le service de contrôle local. Il peut lancer des builds et modifier des fichiers. Les commandes précédentes fonctionnent seules. Pour écrire un client, consultez [le protocole de l’API locale](https://tangled.org/artwo.xyz/webette/blob/main/docs/local-api.md).

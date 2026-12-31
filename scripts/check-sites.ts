@@ -8,6 +8,8 @@ import { siteGuide } from "../packages/app/src/shared/site-guide";
 import { Journey } from "../starters/game/_templates/assets/journey.js";
 import { buildClean, copySite, publicPath } from "./site-build";
 import { t } from "../packages/engine/src/logging/i18n";
+import { makeSearch } from "../websites/documentation/_templates/assets/js/search.js";
+import { lessonDownloads } from "./package-manual";
 import { assets, buildDownloads, demos, folderContents, plugins, starters } from "./package-hub";
 
 export async function checkPages(output: string, host = "local.test") {
@@ -342,6 +344,84 @@ async function checkHub(output: string) {
   }
 }
 
+/** Check what a reader can reach by search, by lesson and by switching languages. */
+async function checkManual(output: string, routes: string[]) {
+  const page = (route: string) => Bun.file(join(output, route, "index.html")).text();
+  const topics = routes.filter(route => /^\/(?!fr\/)[^/]+\/[^/]+\/$/.test(route));
+  for (const locale of ["en", "fr"] as const) {
+    const fr = locale === "fr";
+    const prefix = fr ? "/fr" : "";
+    const data = await Bun.file(join(output, "assets/search-" + locale + ".json")).json();
+    const ids = new Map<string, string[]>();
+    for (const topic of data) {
+      assert(topic.description && topic.title && topic.passages.length > 1, topic.route);
+      assert(!ids.has(topic.route), "Duplicate topic " + topic.route);
+      ids.set(topic.route, topic.passages.slice(1).map((part: { id: string }) => part.id));
+    }
+    assert.deepEqual([...ids.keys()].sort(), topics.map(route => prefix + route).sort(), "Search must cover the manual");
+    const courses: string[][] = [];
+    new HTMLRewriter()
+      .on(".paths section", { element() { courses.push([]); } })
+      .on(".paths li a", { element(el) { courses.at(-1)!.push(el.getAttribute("href")!); } })
+      .transform(await page(prefix + "/"));
+    assert.equal(courses.length, 2, "Expected both courses on the home page");
+    for (const course of courses) {
+      assert(course.length > 1, "Missing lessons on the home page");
+      for (const [i, url] of course.entries()) {
+        assert(ids.has(url), "Lesson missing from search " + url);
+        const steps = new Map<string, string>();
+        new HTMLRewriter().on(".steps a[rel]", { element(el) {
+          steps.set(el.getAttribute("rel")!, el.getAttribute("href")!);
+        } }).transform(await page(url));
+        assert.equal(steps.get("prev"), course[i - 1], "Previous lesson from " + url);
+        assert.equal(steps.get("next"), course[i + 1], "Next lesson from " + url);
+      }
+    }
+    for (const route of [...topics, "/features/", "/reference/"]) {
+      const current = prefix + route;
+      const anchors: string[] = [];
+      const targets: string[] = [];
+      const other = await page((fr ? "" : "/fr") + route);
+      new HTMLRewriter().on(".outline a", { element(el) {
+        anchors.push(el.getAttribute("href")!.slice(1));
+        targets.push(el.getAttribute("data-other")!);
+      } }).transform(await page(current));
+      if (ids.has(current)) assert.deepEqual(anchors, ids.get(current), "Missing section in search or outline " + current);
+      for (const [i, id] of targets.entries()) {
+        assert(id && other.includes(`href="#${id}" data-other="${anchors[i]}"`),
+          `Missing two-way translation for ${current}#${anchors[i]}`);
+      }
+    }
+    const search = makeSearch(data);
+    for (const [query, expected] of [
+      [fr ? "dossier vide" : "empty folder", "/developers/first-site/"],
+      [fr ? "par où commencer" : "where to start", "/concept/start/"],
+      [fr ? "créer une page" : "create a page", "/concept/everything-is-a-folder/#"],
+      [fr ? "comment modifier le menu" : "change the menu", "/features/navigation-and-indexes/"],
+      [fr ? "tester mon site" : "test my site", "/concept/build-and-test/"],
+      [fr ? "arborescence" : "folder structure", "/concept/the-webette-model/"],
+      ["image", "/features/images/"],
+      [fr ? "creer un plugin" : "write a plugin", "/developers/plugin/"],
+      [fr ? "installer un plugin" : "install a plugin", "/features/plugins/#"],
+      [fr ? "créer une cartouche" : "create a cartridge", "/developers/cartridge/"],
+      ["installation", "/features/console/"],
+      ["port", "/features/troubleshooting/#"],
+      ["draft.webt", "/features/draft-ignore-and-unlisted/"],
+      ["transformEntry", "/reference/write-a-plugin/#transformentry"],
+      ["onGeneratePages", "/reference/write-a-plugin/#ongeneratepages"],
+    ] as const) {
+      const hit = search(query)[0];
+      assert(hit, "No results for " + query);
+      const target = hit.page.route + (hit.passage.id ? "#" + hit.passage.id : "");
+      assert(target.startsWith(prefix + expected), `${query} led to ${target}`);
+    }
+    for (const [file, bytes] of Object.entries(await lessonDownloads(locale))) {
+      const published = await Bun.file(join(output, "assets/downloads", file)).bytes();
+      assert(Buffer.from(bytes).equals(published), `Stale ${file}. Run bun run package:manual`);
+    }
+  }
+}
+
 async function checkWebsite(temp: string, folder: string, host: string) {
   const root = join(temp, host);
   await mkdir(root, { recursive: true });
@@ -352,6 +432,7 @@ async function checkWebsite(temp: string, folder: string, host: string) {
   console.log(`${host}: ${pages} pages, ${links} references`);
   await checkLanguages(output, host, routes);
   if (host === "hub.webette.org") await checkHub(output);
+  if (host === "doc.webette.org") await checkManual(output, routes);
   const files = await folderContents(output);
   for (const [file, bytes] of Object.entries(files)) {
     assert(publicPath(file) && !file.endsWith(".log"), "Private build file in " + host + "/" + file);

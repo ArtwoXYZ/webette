@@ -51,6 +51,23 @@ cartridge and the public copy to `dist/game`. Use `la-ligne-de-nuit-site.zip`
 for hosting. Every path is inside the published page, even though the
 scene map and the guide stay in the project.
 
+## Package a site from a folder
+
+The [cartridge lesson](https://doc.webette.org/developers/cartridge/) walks
+through the manifest, picture, site guide and trust prompt. From this
+repository, with the site in a separate folder beside it, run these commands.
+
+```sh
+bun run scripts/pack-cartridge.ts ../my-site --config
+bun run scripts/pack-cartridge.ts ../my-site ../my-site.zip
+```
+
+The first command prints the required `webette.config.ts`. Compare it with
+your copy before packaging. The second checks the plugin headers and the
+console's ZIP rules without running the site. It writes a new file outside
+the project. Remove private notes, settings and drafts from the copy first.
+Test the ZIP by inserting it into a fresh folder and building the site.
+
 ## Distribution
 
 The source lives in [starters](../starters). The hub serves a copy of
@@ -112,8 +129,10 @@ and add a non-empty `plugins` array to the
 [manifest](../starters/portfolio/_starter/manifest.json). List each plugin
 once, in the order it runs. Use lowercase letters, digits and hyphens,
 starting with a letter. For example, `"plugins": ["image-color"]` requires
-`_plugins/image-color/image-color.js`. Each plugin folder can also include
-`README.md`, `LICENSE.txt` and `NOTICE.txt`.
+`_plugins/image-color/image-color.js`. The engine requires a
+[README header](https://doc.webette.org/developers/plugin/#describe-the-plugin)
+in each plugin folder. The ZIP can also contain `LICENSE.txt` and `NOTICE.txt`
+beside the module and its `README.md`.
 
 The [configuration](../starters/portfolio/webette.config.ts) must match
 `starterConfig(manifest)`, including the image sizes and the plugin paths.

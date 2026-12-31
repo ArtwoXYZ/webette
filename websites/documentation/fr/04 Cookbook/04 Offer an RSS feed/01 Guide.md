@@ -1,28 +1,32 @@
 # Proposer un flux RSS
 
-L’extension RSS travaille sur votre ordinateur. Elle crée un fichier XML à côté des pages. Partez de la [cartouche Blog](/fr/concept/learn-more/) et téléchargez l’[extension RSS au format ZIP](https://hub.webette.org/assets/downloads/plugin-rss.zip).
+Un flux RSS permet à une personne de suivre les nouveaux articles depuis son lecteur de flux. Dans [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel), on va proposer les douze derniers articles en laissant les pages comme **Ma page** hors du flux.
 
-## Installez l’extension
+## Préparer le site
 
-Décompressez l’archive dans le dossier `_plugins` du site. Vous devez retrouver `_plugins/rss/rss.js` et `_plugins/rss/README.md`. Lisez-les avant d’activer l’extension.
+1. Renseignez [l’adresse publique du site](/fr/features/sitemap-and-server-settings/#adresse-publique). Pour un exercice local, utilisez `https://example.org` et pensez à la remplacer avant de publier.
+2. Ajoutez [un résumé à Mon article](/fr/features/names-and-descriptions/#ajouter-une-description). Le plugin lit `description.webt`.
+3. Décompressez le [ZIP du plugin RSS](https://hub.webette.org/assets/downloads/plugin-rss.zip) dans `_plugins`. Vous devez avoir `_plugins/rss/rss.js` et son `README.md`. [Vérifiez le plugin](/fr/features/plugins/#installer-un-plugin).
 
-Dans **Réglages → Réglages du site → Informations du site**, indiquez l’adresse publique complète. C’est elle qui permettra d’ouvrir les liens dans un lecteur de flux.
+## Choisir les articles du flux
 
-## Choisissez les billets
-
-Ajoutez ces lignes juste après `export default {` dans `webette.config.ts`. Conservez les autres champs. Si vous utilisez déjà des extensions, complétez la liste existante.
+Ajoutez ces deux champs dans `webette.config.ts` après `export default {`. Si le site charge déjà des plugins, complétez les clés existantes.
 
 ```ts
 plugins: ["_plugins/rss/rss.js"],
-pluginConfig: { rss: { collections: ["posts"], limit: 12 } },
+pluginConfig: { rss: { collections: ["articles"], limit: 12 } },
 ```
 
-Pour que les lecteurs de flux repèrent le fichier, placez cette ligne juste avant `</head>` dans `_templates/wrapper/wrapper.hbs`.
+`articles` est le slug de la collection, celui qui figure dans `/articles/`. Sans `collections`, le flux réunit toutes les collections et les entrées à la racine. Avec une sélection, `includeRoot: true` ajoute les pages à la racine. `limit` va de 1 à 500 et vaut 20 par défaut.
+
+Dans `_templates/wrapper/wrapper.hbs`, placez cette ligne juste avant `</head>` pour que les lecteurs RSS repèrent le flux à partir de la page.
 
 ```html
 <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="RSS">
 ```
 
-## Vérifiez le flux
+## Vérifier le flux
 
-Générez le site et ouvrez `_public/feed.xml` dans un éditeur de texte. Retrouvez un billet récent et vérifiez que son lien commence par l’adresse publique. Cherchez son résumé tiré de `description.webt`. La page **About**, les brouillons et les billets hors menu ne doivent pas apparaître. Emportez `feed.xml` avec le reste du site quand vous [le mettrez en ligne](/fr/cookbook/publish-a-folder/).
+Cliquez sur **Générer** et ouvrez `_public/feed.xml` dans un éditeur de texte. Cherchez **Mon article**, son résumé et `https://example.org/articles/mon-article/` si vous avez gardé l’adresse d’exercice. L’adresse sert aussi d’identifiant permanent. Un changement d’adresse peut faire apparaître un article comme nouveau.
+
+Les brouillons et les entrées hors menu sont exclus. Le plugin produit un fichier en local. Après [publication du site](/fr/cookbook/publish-a-folder/#preparer-une-copie), ouvrez `/feed.xml` sur votre domaine et ajoutez cette adresse à un lecteur RSS.

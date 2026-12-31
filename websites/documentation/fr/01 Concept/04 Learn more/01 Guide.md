@@ -1,25 +1,33 @@
-# Choisir un modèle
+# Partir d’une cartouche
 
-Dans webette, choisissez **Dossier → Insérer une cartouche**, ouvrez le ZIP et glissez la cartouche dans la fente. Si elle contient des extensions, la console les affiche avant de créer le dossier. Elles s’exécutent sur votre ordinateur. Acceptez la cartouche uniquement si vous avez confiance en sa provenance.
+Une **cartouche** est un site complet dans un ZIP. Elle réunit les fichiers à modifier, le thème et, selon le site, ses plugins et son guide. Après insertion, vous travaillez dans votre propre dossier. Vous pouvez repartir du même ZIP pour créer un autre site.
 
-## Six sites à modifier
+## Choisir une cartouche
 
-- [Carnet de voyage](https://hub.webette.org/assets/downloads/starter-carnet.zip) reprend les cartes postales de webette.org, en français.
-- [Blog](https://hub.webette.org/assets/downloads/starter-blog.zip) présente vos lettres, vos photos et vos notes dans l’ordre des dossiers.
-- [Portfolio](https://hub.webette.org/assets/downloads/starter-portfolio.zip) présente vos images et vos films. [Visitez Mica](https://hub.webette.org/assets/portfolio/) avant de télécharger la cartouche.
-- [Mur d’images](https://hub.webette.org/assets/downloads/starter-feed.zip) permet de juxtaposer photos et courts textes.
-- [Manuel](https://hub.webette.org/assets/downloads/starter-guide.zip) rassemble des leçons autour d’un sommaire.
-- [Jeu narratif](https://hub.webette.org/assets/downloads/starter-game.zip) fait de chaque dossier une scène. [Jouez à La Ligne de nuit](https://hub.webette.org/assets/game/) ou [écrivez une nouvelle scène](/fr/cookbook/write-a-visual-novel/).
+Pour apprendre les bases sans choisir de thème, [ouvrez Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel). Cette petite cartouche du manuel contient un accueil et un article en français.
 
-La Ligne de nuit est disponible en français et en anglais. Mica et le carnet de voyage sont en français, les trois autres sites en anglais. Dans la dernière version de Webette Nightly, Mica et La Ligne de nuit ont une notice en deux langues dans **Réglages → Guide du site**.
+| Ce que vous voulez faire | Point de départ |
+| --- | --- |
+| Présenter des projets en plein écran | [Portfolio](https://hub.webette.org/fr/starters/portfolio/) · [Voir Mica](https://hub.webette.org/assets/portfolio/) puis [ajouter vos images](/fr/cookbook/customize-a-portfolio/#ajouter-un-projet). |
+| Raconter une histoire à choix | [Jeu narratif](https://hub.webette.org/fr/starters/game/) · [Jouer à La Ligne de nuit](https://hub.webette.org/assets/game/) puis [écrire une scène](/fr/cookbook/write-a-visual-novel/#creer-la-scene). |
+| Publier des notes au fil du temps | [Blog](https://hub.webette.org/fr/starters/blog/) · Une liste de billets et une page par billet. |
+| Réunir des photos et de courtes légendes | [Mur d’images](https://hub.webette.org/fr/starters/feed/) · Plusieurs publications sur une page. |
+| Raconter un voyage | [Carnet de voyage](https://hub.webette.org/fr/starters/carnet/) · Les cartes postales de la démonstration de webette. |
+| Organiser des leçons avec un sommaire | [Manuel](https://hub.webette.org/fr/starters/guide/) · Une rubrique pour chaque série de pages. |
 
-## Comment ces sites sont faits
+Le jeu propose les deux langues. Les textes de Mica et du carnet sont en français. Ceux du blog, du mur et du manuel sont en anglais. La langue de la console ne traduit pas le contenu du site.
 
-- Ouvrez **Dossier → Tutoriel** dans la console pour faire les exercices du Playground. Les [textes en français](https://tangled.org/artwo.xyz/webette/tree/main/packages/app/tutorial-fr) utilisent les images du [dossier d’origine](https://tangled.org/artwo.xyz/webette/tree/main/packages/app/tutorial).
-- [webette.org](https://tangled.org/artwo.xyz/webette/tree/main/websites/webette.org) mêle du Markdown, des illustrations et une démonstration interactive.
-- Le [catalogue](https://tangled.org/artwo.xyz/webette/tree/main/websites/hub.webette.org/fr) consacre une entrée à chaque téléchargement.
-- Ce [manuel](https://tangled.org/artwo.xyz/webette/tree/main/websites/documentation/fr) tire son sommaire des dossiers qui contiennent les articles.
+## Insérer le ZIP
 
-## Pour la suite
+1. Sur la fiche de la cartouche, téléchargez le ZIP. Gardez-le fermé.
+2. Dans **Dossier → Insérer une cartouche…**, ouvrez le ZIP puis cliquez sur **Insérer**. Si la console liste des plugins, ils peuvent exécuter du code sur votre ordinateur. Cliquez sur **Faire confiance** seulement si vous acceptez le projet entier. Sinon, choisissez **Éjecter**.
+3. Donnez un nom à votre nouveau dossier et cliquez sur **Choisir l’emplacement…**. Sélectionnez le dossier qui l’accueillera.
+4. Cliquez sur **Test → Site web**. Dans la console, **Dossier** ouvre les fichiers à modifier. **Réglages → Guide du site** affiche la notice si l’auteur en a fourni une.
 
-Les [fonctionnalités](/fr/features/) expliquent le rôle des fichiers. Les [extensions](/fr/features/plugins/) ajoutent par exemple des dates ou un flux RSS. Consultez la [référence](/fr/reference/) pour les options et les modèles de page, ou les [guides pratiques](/fr/cookbook/) pour essayer une modification pas à pas.
+Une fois le site créé, retrouvez-le dans **Dossier → Dossiers récents**. [Une cartouche est refusée ?](/fr/reference/cartridge-format/#zip-refuse)
+
+## Explorer les sources
+
+Dans la console, **Dossier → Tutoriel** ouvre le Playground, un site d’exercices que vous pouvez modifier. Pour voir comment la vitrine, le catalogue et ce manuel sont construits, [ouvrez leurs sources depuis Git](/fr/cookbook/open-from-git/#ouvrir-les-sites-de-webette).
+
+Pour fabriquer votre propre cartouche, suivez le [parcours développement](/fr/developers/) ou passez directement à [la préparation du ZIP](/fr/developers/cartridge/#preparer-le-dossier) si votre site est prêt.

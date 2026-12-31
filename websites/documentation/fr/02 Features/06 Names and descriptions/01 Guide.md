@@ -1,17 +1,28 @@
-# Titres et descriptions
+# Changer un titre sans changer l’adresse
 
-Le titre vient habituellement du nom du dossier. Pour afficher un titre plus long, écrivez-le sur une ligne dans `name.webt`, à l’intérieur de l’entrée ou de la collection.
+Vous avez partagé `/articles/mon-article/`. Vous voulez maintenant afficher « Mes premiers semis » sur la page. Gardez le dossier `Articles/01 Mon article` de [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel) et son nom actuel.
+
+## Changer le titre
+
+Créez un fichier `name.webt` à côté de `01 Texte.md`. Écrivez le nouveau titre sur une ligne.
 
 ```text
-Lettres/01 Au petit jour/
-├── name.webt
-├── description.webt
-└── 01 Récit.md
+Mes premiers semis
 ```
 
-Essayez **Au petit jour sur le fleuve** dans `name.webt` et **En route pour le bac avant le petit déjeuner.** dans `description.webt`. L’adresse reste `/lettres/au-petit-jour/`.
+Dans **Test → Site web → Articles**, suivez le lien **Mes premiers semis**. Vous devez retrouver le nouveau titre sur la page et la même adresse dans la barre du navigateur. Vous pouvez aussi placer un `name.webt` dans le dossier d’une rubrique.
 
-## Affichez les deux dans un modèle
+## Ajouter une description
+
+Créez `description.webt` dans ce même dossier. Écrivez une phrase en texte brut. Dans la cartouche du manuel, elle apparaît sous le lien dans la liste.
+
+```text
+Le matériel pour faire pousser trois plants sur une étagère.
+```
+
+## Utiliser les deux champs dans un template
+
+Si votre thème continue à afficher « Mon article », cherchez `{{entry.name}}` dans le [layout de la page](/fr/reference/template-context/#entree). Pour montrer le titre personnalisé et ajouter le résumé au-dessus du texte, remplacez le titre par ce bloc.
 
 ```hbs
 <h1>{{displayName entry}}</h1>
@@ -20,6 +31,4 @@ Essayez **Au petit jour sur le fleuve** dans `name.webt` et **En route pour le b
 {{/if}}
 ```
 
-La fonction `displayName` utilise le titre choisi ou, à défaut, le nom ordinaire. Pour une collection, écrivez `{{displayName collection}}`. La description est du texte brut. Vous pouvez la placer sous le titre dans une liste.
-
-Pour modifier l’adresse de la page, consultez [Noms et adresses](/fr/reference/names-and-addresses/).
+Pour une collection, utilisez `{{displayName collection}}`. Pour changer aussi l’adresse, consultez [le calcul du slug](/fr/reference/names-and-addresses/#calcul-du-slug) avant de renommer le dossier.

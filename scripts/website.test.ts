@@ -60,7 +60,10 @@ test("the English and French introductions agree with the console", async () => 
 });
 
 test("local README links lead to the files shown on Tangled", async () => {
-  for (const document of ["README.md", "README.fr.md", "docs/README.md", "docs/websites.md", "docs/versioning.md"]) {
+  for (const document of [
+    "README.md", "README.fr.md", "docs/README.md", "docs/websites.md", "docs/versioning.md",
+    "docs/build-pipeline-and-hooks.md", "docs/starters.md", "websites/documentation/_plugins/languages/README.md",
+  ]) {
     for (const [, href] of (await read(document)).matchAll(/\]\(([^)]+)\)/g)) {
       if (!href || href.startsWith("#") || href.startsWith("https:")) continue;
       const path = resolve(root, document, "..", decodeURIComponent(href.split("#")[0]!));

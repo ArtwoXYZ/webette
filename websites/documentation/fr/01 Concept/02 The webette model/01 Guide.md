@@ -1,31 +1,56 @@
-# Comment webette lit le site
+# Du dossier au HTML
 
-Quand webette lit vos dossiers, il en fait une description structurée. C’est le **modèle de données** du site. Les modèles de page s’en servent pour produire le HTML. Une extension peut y puiser les dernières publications pour composer un flux RSS.
+Pourquoi le lien affiche-t-il « Mon article » alors que le texte s’appelle `01 Texte.md` ? Gardez [l’aperçu du premier site](/fr/developers/first-site/#parcourir-le-site) ouvert sur **Articles**. On va changer une seule chose à la fois.
 
-## Du nom du dossier au lien
+## Lire le dossier
 
-Voici les informations que webette conserve pour le dossier `Lettres/01 Au petit jour`.
+Suivez le chemin `Articles/01 Mon article/01 Texte.md` de gauche à droite.
 
-| Champ | Valeur |
+| Sur le disque | Ce que webette en fait |
 | --- | --- |
-| `rawName` | `01 Au petit jour` |
-| `name` | Au petit jour |
-| `path` | `Lettres/01 Au petit jour` |
-| `slug` | `au-petit-jour` |
-| `route` | `/lettres/au-petit-jour/` |
+| `Articles` | Une **collection** regroupe les pages d’une rubrique. Son **index** les liste sur `/articles/`. |
+| `01 Mon article` | Une **entrée** est une page de contenu. Elle a un titre et une adresse. |
+| `01 Texte.md` | Un **bloc** fournit une partie de la page. Deux fichiers dans cette entrée donneraient deux blocs sur la même page. |
 
-Le chemin `path` situe le dossier sur votre ordinateur. L’adresse `route` permet aux lecteurs d’ouvrir la page. Pour créer un lien, utilisez cette adresse complète. Le nom court `slug` sert à identifier l’entrée.
+Dans les [templates de la première leçon](/fr/developers/first-site/#afficher-la-liste-et-l-article), repérez `{{#each entries}}` et `{{#each blocks}}`. La première boucle crée un lien par entrée. La seconde affiche le contenu des blocs d’une seule entrée.
 
-## Retrouvez le contenu
+## Changer le nom du dossier
 
-Le modèle réunit les réglages, les collections, les entrées à la racine et les index personnalisés. Chaque entrée contient des blocs dans l’ordre de lecture. Un bloc indique son type, son chemin et son contenu. Une image peut préciser ses dimensions. Un bloc Markdown fournit le texte d’origine et le HTML.
+Renommez `Articles/01 Mon article` en `Articles/01 Mon nouvel article`. La page **Articles** se rafraîchit. Le lien affiche maintenant **Mon nouvel article** et mène à `/articles/mon-nouvel-article/`. Le paragraphe sur les semis est resté intact.
 
-La clé `structure` reproduit l’arborescence. Les listes `collections` et `rootEntries` facilitent les parcours. Dans un modèle de page, utilisez `entry` pour l’entrée, `blocks` pour ses blocs et `collection` pour la collection éventuelle. La variable `model` donne accès à l’ensemble du site.
+Revenez à la liste et rendez au dossier son nom `01 Mon article`. Le lien retrouve son adresse initiale. Cliquez dessus.
 
-## Regardez le résultat
+## Ouvrir les données de la page
 
-Ouvrez `_public/_model/site.json` avec un éditeur de texte et cherchez l’adresse d’une page que vous connaissez. Dans `_model/entries`, retrouvez le fichier qui décrit ses blocs. Les entrées à la racine sont dans `_model/root-entries` et les index personnalisés dans `_model/indexes`.
+À chaque build, webette décrit le site avant de produire le HTML. Cette description s’appelle le **modèle de données**. Ouvrez `_public/_model/entries/articles/mon-article.json` dans votre éditeur.
 
-Ces fichiers contiennent des informations locales, dont des chemins et l’historique des dates. Gardez-les sur votre ordinateur. Pour corriger une page, modifiez le fichier d’origine. webette réécrit les données à la prochaine génération.
+| Champ | Valeur et rôle |
+| --- | --- |
+| `rawName` | `01 Mon article`, le nom sur le disque |
+| `path` | `Articles/01 Mon article`, le chemin de l’entrée depuis la racine du site |
+| `name` | `Mon article`, le nom sans numéro |
+| `slug` | `mon-article`, l’identifiant court de l’entrée |
+| `route` | `/articles/mon-article/`, l’adresse que les liens utilisent |
 
-Voir [Les données et l’historique](/fr/reference/model-and-history/).
+Le fichier `_public/_model/site.json` donne une [vue d’ensemble du site](/fr/reference/model-and-history/#retrouver-une-page). Les fichiers sous `entries` détaillent chaque page. Ils peuvent révéler des chemins locaux. Gardez `_model` sur votre ordinateur.
+
+## Suivre un bloc
+
+Dans `01 Texte.md`, remplacez `**trois pots**` par `**quatre pots**`. Enregistrez et comparez ces trois endroits.
+
+1. Dans le JSON de l’article, `blocks[0].content.raw` contient les astérisques tels que vous les avez saisis.
+2. Dans `blocks[0].content.html`, le même texte est entouré de balises `<strong>`. webette a converti le Markdown.
+3. Dans `_public/articles/mon-article/index.html`, vous retrouvez ce HTML à l’endroit de la boucle `{{#each blocks}}` du [layout d’article](/fr/developers/first-site/#afficher-la-liste-et-l-article).
+
+Rétablissez « trois pots ». Une modification dans `_public` serait perdue au prochain build. Modifiez toujours le fichier d’origine.
+
+## Choisir où intervenir
+
+| Ce que vous voulez changer | Où intervenir |
+| --- | --- |
+| Le lien dans la liste | `layout/index.hbs` boucle sur `entries` et utilise `route`. |
+| Le titre sans toucher au lien | [name.webt](/fr/features/names-and-descriptions/#changer-le-titre) fournit une valeur à `displayName`. |
+| La présentation d’un bloc | Un [partial](/fr/developers/templates/#creer-un-partial) peut être partagé par les layouts. |
+| Une valeur calculée avant le rendu | Un [hook de plugin](/fr/developers/plugin/#choisir-un-hook) peut compléter les données d’une entrée. |
+
+Arrêtez l’aperçu avec **Ctrl+C** dans le terminal. On va maintenant [réunir les deux boucles de rendu](/fr/developers/templates/#creer-un-partial).

@@ -1,31 +1,37 @@
 # Site settings
 
-Open your site folder and choose **Settings → Site settings**. Save a change, then run **Test** or **Build** to see it. The language of the app has its own setting. Choosing French for the controls leaves your pages in their original language.
+Open your site. In the console choose **Settings → Site settings**. After each change, press **Save** and start **Test** or **Build** again.
 
-## Six groups
+## Title and address
 
-- **Site details** holds the title, author, language and public URL. Use a language code such as `en` or `fr-CA`. Leave the URL empty for a local project.
-- **Templates** lets you choose layouts for entries and indexes from the layouts in the site. Specific page layouts can still take priority.
-- **Build** controls automatic indexes, HTML formatting, asset directory listings and the Apache and Nginx files.
-- **Preview** controls the port and whether Test includes drafts. Use `0` to find a free port.
-- **Markdown** controls plain text and heading levels. A shift of `1` turns a first-level heading into a second-level heading. The range is −5 to 5.
-- **Images** controls format, quality from 1 to 100 and conversion of the default version. Keep your original files in the site folder.
+In **Site details**, edit **Title**, **Author**, **Language** or **Website URL**. In [My site](/concept/start/#open-the-sample-cartridge), change the title to “My articles”. You’ll see that name in the header and in the browser tab.
 
-## What changes on disk
+`en` or `en-GB` identifies the language of the content. The console buttons and the words on the pages stay as they are. Leave the address blank for local work. For publication, supply a [full public address](/features/sitemap-and-server-settings/#public-address).
 
-The console saves just your choices in `webette.settings.json` at the top of the site folder. A change to the title and preview port might look like this.
+## Preview
+
+Under **Preview**, choose a port from 1 to 65,535 or use `0` to find a free one automatically. **Show drafts in previews** controls whether [unfinished pages](/features/draft-ignore-and-unlisted/#keep-a-draft) appear in **Test**. A normal build still leaves them out.
+
+## Page layout
+
+- **Templates** selects layouts for entries and collections. A [more specific template rule](/reference/template-context/#layout-selection) can still apply.
+- **Build** controls automatic indexes, HTML formatting, asset directory listings and [files for Apache and Nginx](/features/sitemap-and-server-settings/#server-files).
+- **Markdown** controls how to read `.txt` and shift heading levels from −5 to 5. With a shift of `1`, `#` produces a level 2 heading.
+- **Images** sets the format, quality from 1 to 100 and conversion of the default version. [See media settings](/reference/media-settings/#images).
+
+## Where are my choices saved?
+
+The console saves your choices in `webette.settings.json` next to `webette.config.ts`. A title and port change might produce this file.
 
 ```json
 {
-  "site": { "title": "At the pier" },
+  "site": { "title": "My articles" },
   "serve": { "port": 0 }
 }
 ```
 
-These values take priority over the corresponding defaults in the [site configuration](/reference/site-configuration/) and [tool configuration](/reference/tool-configuration/). A command line option such as `--port` takes priority for that one run.
+These values take priority over the same fields in the site and tool configuration files. A [CLI flag](/reference/command-line/#start-a-preview) takes priority for a single command. Take `webette.settings.json` with your source folder to keep your choices elsewhere.
 
-## Revert a choice
+## Undo a change
 
-Use **Undo last change** to return to the previous settings saved in `.webette/settings.previous.json`. This restores one save. **Use defaults** removes the overrides for the settings you are editing. The original `webette.config.ts` stays intact.
-
-Copy `webette.settings.json` along with your source folder if you want to keep those choices on another computer. Keep the hidden backup and activity logs private.
+**Undo last change** restores the last save available in `.webette/settings.previous.json`. **Use defaults** removes your choices for the current group. Both actions leave `webette.config.ts` intact.

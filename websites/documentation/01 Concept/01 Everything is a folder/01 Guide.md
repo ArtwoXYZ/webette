@@ -1,39 +1,50 @@
-# Everything is a folder
+# Add a page to the menu
 
-Open your site in the file manager. The folder that holds `webette.config.ts` is the **site folder**. It has room for your writing, your pictures and the templates that put them together.
+Keep the `my-site` folder from the [first lesson](/concept/start/#open-the-sample-cartridge). If the preview has stopped, press **Test**, then **Website**. The home page already has a link to **Articles**. Let’s add **My page** beside it.
 
-```text
-My journal/
-├── webette.config.ts
-├── _templates/
-├── index/
-│   └── 01 Welcome.md
-├── About/
-│   └── 01 Hello.txt
-└── Posts/
-    ├── 01 First light/
-    │   ├── 01 Story.md
-    │   └── 02 The pier.jpg
-    └── 02 On the water/
-        └── 01 Letter.md
+## Create My page
+
+1. Press **Folder** while Test is running. Create a folder called `My page` next to `Articles` and `index`.
+2. In your text editor, create a file and write the sentence below.
+3. Save it as `01 Text.md` inside `My page`. If the editor asks for a file type, choose **All files** to keep it from adding `.txt`.
+
+```md
+You can reach me at hello@example.org.
 ```
 
-## Read this folder
+Open **My page** from the home page. The folder supplies the title. The file supplies the sentence. The address in the browser ends in `/my-page/`. This cartridge builds its menu from the folders automatically.
 
-**About** contains a text file. It is an **entry**, a folder that becomes one page. Its address is `/about/`.
+## Check the file name
 
-**Posts** contains other entries. It is a **collection**, a section of the site. Its index at `/posts/` can list First light and On the water. Give it any name that suits you.
+The full name matters. In `01 Text.md`, the `01` sets the order, a space separates the number from the name, and `.md` tells webette to read [Markdown](/features/augmented-markdown/#write-text).
 
-**First light** contains two **blocks**, a story and an image. Both appear on the same page, at `/posts/first-light/`. The leading numbers set the order. The page title and address leave the numbers out.
+If you see `01 Text.md.txt`, remove the final `.txt`. In TextEdit, switch to plain text before saving. If your computer hides the end of the name, check the file’s properties. The same rule applies to `description.webt` and `draft.webt` in the next lessons.
 
-## Make another page
+## Read a path
 
-Create `03 The return` next to `02 On the water`. Save a file called `01 Text.txt` in it. Click **Test** and open the new page. Move the folder to the top level and its address changes from `/posts/the-return/` to `/the-return/`.
+In this manual, `My page/01 Text.md` means “open the My page folder, then open 01 Text.md”. Always start at the **site folder**, the one containing `webette.config.ts`.
 
-## When a folder changes meaning
+```text
+my-site/
+├── index/
+│   └── 01 Welcome.md
+├── My page/
+│   └── 01 Text.md
+├── Articles/
+│   └── 01 My article/
+│       └── 01 Text.md
+├── _templates/
+└── webette.config.ts
+```
 
-A collection can contain more collections. Once a folder contains a content file, webette treats it as an entry. Its subfolders become groups of blocks on that page. To give a collection an introduction, put the text in a separate `index` folder inside it.
+This view leaves out the packaging files. Both files called `01 Text.md` belong to the page that holds them.
 
-The site folder itself is special. Files directly inside it do not make a page. The `index` folder holds your home page content. Names starting with `.` or `_` are set aside for the tool and the template.
+## One page or a section?
 
-See [Names and addresses](/reference/names-and-addresses/) for the full rules.
+- **My page** contains text directly. It’s an **entry**, a page with its own address. Put a second file called `02 More.md` in it. The text appears below the first paragraph on the same page. Each file forms a **block**.
+- **Articles** contains folders of pages. It’s a **collection**. The address `/articles/` lists its pages.
+- **index** holds the text on the home page. To add an introduction above the list of articles, [create an index inside Articles](/features/navigation-and-indexes/#introduce-a-section).
+
+> If a text file lands directly in `Articles`, the section becomes a page. Its subfolders appear together on that page. [Restore the list of articles](/features/troubleshooting/#all-articles-appear-on-one-page).
+
+Now [add a second article](/cookbook/write-a-first-post/#create-a-second-article) inside the existing section.

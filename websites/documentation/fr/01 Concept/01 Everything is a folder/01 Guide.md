@@ -1,39 +1,50 @@
-# Le rôle de chaque dossier
+# Ajouter une page au menu
 
-Ouvrez votre site dans l’explorateur de fichiers. Le dossier qui contient `webette.config.ts` est le **dossier du site**. Il réunit vos textes, vos images et les modèles qui les mettent en page.
+Gardez le dossier `mon-site` de la [première leçon](/fr/concept/start/#ouvrir-la-cartouche-du-manuel). Si l’aperçu est arrêté, cliquez sur **Test**, puis sur **Site web**. Sur l’accueil, vous voyez le lien **Articles**. On va ajouter **Ma page** à côté.
 
-```text
-Mon journal/
-├── webette.config.ts
-├── _templates/
-├── index/
-│   └── 01 Bienvenue.md
-├── À propos/
-│   └── 01 Présentation.txt
-└── Lettres/
-    ├── 01 Au petit jour/
-    │   ├── 01 Récit.md
-    │   └── 02 La jetée.jpg
-    └── 02 Sur l’eau/
-        └── 01 Lettre.md
+## Créer Ma page
+
+1. Cliquez sur **Dossier** pendant le test. Créez un dossier `Ma page` à côté de `Articles` et de `index`.
+2. Dans votre éditeur, créez un fichier texte et écrivez la phrase ci-dessous.
+3. Enregistrez-le dans `Ma page` sous le nom `01 Texte.md`. Si l’éditeur propose un type de fichier, choisissez **Tous les fichiers** pour éviter qu’il ajoute `.txt`.
+
+```md
+Vous pouvez me joindre à bonjour@example.org.
 ```
 
-## Repérez les pages
+Ouvrez **Ma page** depuis l’accueil. Le titre vient du dossier, la phrase vient du fichier. Dans la barre d’adresse, le chemin se termine par `/ma-page/`. Le menu de cette cartouche reprend les noms des dossiers automatiquement.
 
-**À propos** contient un texte. Ce dossier devient une page à l’adresse `/a-propos/`. Dans webette, on appelle ce type de dossier une **entrée**.
+## Enregistrer le bon fichier
 
-**Lettres** regroupe deux entrées. C’est une **collection**. Sa page d’index, à l’adresse `/lettres/`, peut présenter *Au petit jour* et *Sur l’eau*.
+Le nom complet compte. Dans `01 Texte.md`, le `01` donne l’ordre, l’espace sépare le numéro du nom et `.md` indique à webette que vous écrivez en [Markdown](/fr/features/augmented-markdown/#ecrire-du-texte).
 
-**Au petit jour** contient deux **blocs**, le récit et la photo. Ils se suivent sur la même page, à l’adresse `/lettres/au-petit-jour/`. Le numéro en début de nom indique l’ordre. Il disparaît du titre et de l’adresse.
+Si vous voyez `01 Texte.md.txt`, retirez le `.txt` final. Avec TextEdit, passez en texte brut avant d’enregistrer. Si votre ordinateur masque la fin du nom, consultez les propriétés du fichier. Gardez cette règle pour `description.webt` et `draft.webt` dans les leçons suivantes.
 
-## Ajoutez une page
+## Lire un chemin
 
-À côté de `02 Sur l’eau`, créez un dossier `03 Le retour` et enregistrez-y un fichier `01 Texte.txt`. Cliquez sur **Test**, puis sur **Site web**. La nouvelle page a pour adresse `/lettres/le-retour/`. Déplacez son dossier à côté de `Lettres` et son adresse devient `/le-retour/`.
+Dans le manuel, `Ma page/01 Texte.md` signifie « ouvrez le dossier Ma page, puis le fichier 01 Texte.md ». On part toujours du **dossier du site**, celui qui contient `webette.config.ts`.
 
-## Quand un dossier change de rôle
+```text
+mon-site/
+├── index/
+│   └── 01 Accueil.md
+├── Ma page/
+│   └── 01 Texte.md
+├── Articles/
+│   └── 01 Mon article/
+│       └── 01 Texte.md
+├── _templates/
+└── webette.config.ts
+```
 
-Une collection peut en contenir d’autres. Si vous déposez un fichier de contenu directement dans la collection, webette la traite comme une entrée. Ses sous-dossiers deviennent des groupes de blocs sur la même page. Pour présenter une collection tout en gardant ses pages distinctes, écrivez votre introduction dans un sous-dossier nommé `index`.
+Cette vue laisse de côté les fichiers de la cartouche. Les deux fichiers `01 Texte.md` ont le même nom. Chacun appartient à la page qui le contient.
 
-À la racine du site, les fichiers de contenu ne créent aucune page. Mettez votre texte d’accueil dans `index`. Les noms qui commencent par `.` ou `_` sont réservés à webette et aux modèles.
+## Une page ou une rubrique ?
 
-Consultez [Noms et adresses](/fr/reference/names-and-addresses/) pour connaître les règles de classement.
+- **Ma page** contient directement du texte. C’est une **entrée**, une page avec sa propre adresse. Ajoutez-y un fichier `02 Suite.md`. Son texte vient sous le premier, sur la même page. Chaque fichier forme un **bloc**.
+- **Articles** contient des dossiers de pages. C’est une **collection**. L’adresse `/articles/` en donne la liste.
+- **index** contient le texte de l’accueil. Pour ajouter une introduction au-dessus de la liste des articles, [créez un index dans Articles](/fr/features/navigation-and-indexes/#introduire-une-rubrique).
+
+> Si un fichier texte se retrouve directement dans `Articles`, la rubrique devient une page et ses sous-dossiers sont regroupés sur cette page. [Rétablir la liste des articles](/fr/features/troubleshooting/#les-articles-sont-sur-une-seule-page).
+
+Vous pouvez maintenant [ajouter un deuxième article](/fr/cookbook/write-a-first-post/#creer-un-deuxieme-article) dans la rubrique existante.

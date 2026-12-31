@@ -3,72 +3,48 @@
 Your folders already know what your website wants to be.
 
 Read the manual in [English](https://doc.webette.org/) or
-[français](https://doc.webette.org/fr/). The links below open the source files.
-Each article has a folder and a Markdown file. The two editions use the
-same folder names. In French, `name.webt` supplies the title. To preview your edits, open
-`websites/documentation` in the desktop app and choose **Test → Website**.
-You can also run this command from the repository root and follow the
-address in the terminal.
+[French](https://doc.webette.org/fr/). The two courses use the same small
+site. Open the ready-made cartridge to work with the content or start from
+an empty folder to see how the engine builds it.
+
+## Learn by building one site
+
+| In the console | From source |
+| --- | --- |
+| [Edit your first page](https://doc.webette.org/concept/start/) | [Build a site from scratch](https://doc.webette.org/developers/first-site/) |
+| [Add a page to the menu](https://doc.webette.org/concept/everything-is-a-folder/) | [Follow a file into the HTML](https://doc.webette.org/concept/the-webette-model/) |
+| [Write an article](https://doc.webette.org/cookbook/write-a-first-post/) | [Create a theme and menu](https://doc.webette.org/developers/templates/) |
+| [Preview a draft and build the site](https://doc.webette.org/concept/build-and-test/) | [Write a reading time plugin](https://doc.webette.org/developers/plugin/) |
+| [Publish the site](https://doc.webette.org/cookbook/publish-a-folder/) | [Package the site as a cartridge](https://doc.webette.org/developers/cartridge/) |
+
+## Find an answer
+
+- [Task guides](https://doc.webette.org/features/) cover content, media, Git, hosting and troubleshooting.
+- [Worked examples](https://doc.webette.org/cookbook/) include a portfolio, a visual novel and a feed.
+- [Reference](https://doc.webette.org/reference/) covers the console, CLI, configuration, templates, [plugin hooks](https://doc.webette.org/reference/write-a-plugin/#hook-order) and [cartridge format](https://doc.webette.org/reference/cartridge-format/).
+
+## Edit the manual
+
+The [manual](../websites/documentation) is a webette site. Each article
+has an English folder and the same path under [fr](../websites/documentation/fr).
+Edit both editions together. Keep the public path when moving the article
+in the [contents](../websites/documentation/_plugins/languages/contents.js).
+The [language plugin](../websites/documentation/_plugins/languages/README.md)
+explains headings, cross-references, the search index and lesson downloads.
+
+In the desktop app, open `websites/documentation` and choose **Test → Website**.
+From a terminal, run the following command at the repository root and open
+the printed address.
 
 ```sh
 bun run packages/engine/src/cli.ts serve websites/documentation --port 0
 ```
 
-## For site authors · Manuel
-
-### Concept · Principes
-
-| English | Français |
-| --- | --- |
-| [Everything is a folder](../websites/documentation/01%20Concept/01%20Everything%20is%20a%20folder/01%20Guide.md) | [Le rôle de chaque dossier](../websites/documentation/fr/01%20Concept/01%20Everything%20is%20a%20folder/01%20Guide.md) |
-| [The webette model](../websites/documentation/01%20Concept/02%20The%20webette%20model/01%20Guide.md) | [Comment webette lit le site](../websites/documentation/fr/01%20Concept/02%20The%20webette%20model/01%20Guide.md) |
-| [Build and Test](../websites/documentation/01%20Concept/03%20Build%20and%20Test/01%20Guide.md) | [Tester et générer](../websites/documentation/fr/01%20Concept/03%20Build%20and%20Test/01%20Guide.md) |
-| [Learn more](../websites/documentation/01%20Concept/04%20Learn%20more/01%20Guide.md) | [Choisir un modèle](../websites/documentation/fr/01%20Concept/04%20Learn%20more/01%20Guide.md) |
-
-### Features · Fonctionnalités
-
-| English | Français |
-| --- | --- |
-| [Augmented Markdown](../websites/documentation/02%20Features/01%20Augmented%20Markdown/01%20Guide.md) | [Le Markdown de webette](../websites/documentation/fr/02%20Features/01%20Augmented%20Markdown/01%20Guide.md) |
-| [Images](../websites/documentation/02%20Features/02%20Images/01%20Guide.md) | [Images](../websites/documentation/fr/02%20Features/02%20Images/01%20Guide.md) |
-| [Audio and video](../websites/documentation/02%20Features/03%20Audio%20and%20video/01%20Guide.md) | [Son et vidéo](../websites/documentation/fr/02%20Features/03%20Audio%20and%20video/01%20Guide.md) |
-| [Navigation and indexes](../websites/documentation/02%20Features/04%20Navigation%20and%20indexes/01%20Guide.md) | [Menus et index](../websites/documentation/fr/02%20Features/04%20Navigation%20and%20indexes/01%20Guide.md) |
-| [Draft ignore and unlisted](../websites/documentation/02%20Features/05%20Draft%20ignore%20and%20unlisted/01%20Guide.md) | [Brouillons et pages hors menu](../websites/documentation/fr/02%20Features/05%20Draft%20ignore%20and%20unlisted/01%20Guide.md) |
-| [Names and descriptions](../websites/documentation/02%20Features/06%20Names%20and%20descriptions/01%20Guide.md) | [Titres et descriptions](../websites/documentation/fr/02%20Features/06%20Names%20and%20descriptions/01%20Guide.md) |
-| [Collection assets](../websites/documentation/02%20Features/07%20Collection%20assets/01%20Guide.md) | [Médias d’une collection](../websites/documentation/fr/02%20Features/07%20Collection%20assets/01%20Guide.md) |
-| [Reuse a block](../websites/documentation/02%20Features/08%20Reuse%20a%20block/01%20Guide.md) | [Réutiliser un bloc](../websites/documentation/fr/02%20Features/08%20Reuse%20a%20block/01%20Guide.md) |
-| [Templates and layouts](../websites/documentation/02%20Features/09%20Templates%20and%20layouts/01%20Guide.md) | [Modèles et mise en page](../websites/documentation/fr/02%20Features/09%20Templates%20and%20layouts/01%20Guide.md) |
-| [Plugins](../websites/documentation/02%20Features/10%20Plugins/01%20Guide.md) | [Extensions](../websites/documentation/fr/02%20Features/10%20Plugins/01%20Guide.md) |
-| [Tags and dates](../websites/documentation/02%20Features/11%20Tags%20and%20dates/01%20Guide.md) | [Mots-clés et dates](../websites/documentation/fr/02%20Features/11%20Tags%20and%20dates/01%20Guide.md) |
-| [Sitemap and server settings](../websites/documentation/02%20Features/12%20Sitemap%20and%20server%20settings/01%20Guide.md) | [Plan du site et serveur](../websites/documentation/fr/02%20Features/12%20Sitemap%20and%20server%20settings/01%20Guide.md) |
-
-### Reference · Référence
-
-| English | Français |
-| --- | --- |
-| [Command line](../websites/documentation/03%20Reference/01%20Command%20line/01%20Guide.md) | [Ligne de commande](../websites/documentation/fr/03%20Reference/01%20Command%20line/01%20Guide.md) |
-| [Names and addresses](../websites/documentation/03%20Reference/02%20Names%20and%20addresses/01%20Guide.md) | [Noms et adresses](../websites/documentation/fr/03%20Reference/02%20Names%20and%20addresses/01%20Guide.md) |
-| [Site settings](../websites/documentation/03%20Reference/03%20Site%20settings/01%20Guide.md) | [Réglages du site](../websites/documentation/fr/03%20Reference/03%20Site%20settings/01%20Guide.md) |
-| [Site configuration](../websites/documentation/03%20Reference/04%20Site%20configuration/01%20Guide.md) | [Configuration du site](../websites/documentation/fr/03%20Reference/04%20Site%20configuration/01%20Guide.md) |
-| [Tool configuration](../websites/documentation/03%20Reference/05%20Tool%20configuration/01%20Guide.md) | [Configuration de webette](../websites/documentation/fr/03%20Reference/05%20Tool%20configuration/01%20Guide.md) |
-| [Template context](../websites/documentation/03%20Reference/06%20Template%20context/01%20Guide.md) | [Les données dans un modèle](../websites/documentation/fr/03%20Reference/06%20Template%20context/01%20Guide.md) |
-| [Template helpers](../websites/documentation/03%20Reference/07%20Template%20helpers/01%20Guide.md) | [Fonctions de mise en page](../websites/documentation/fr/03%20Reference/07%20Template%20helpers/01%20Guide.md) |
-| [Navigation plans](../websites/documentation/03%20Reference/08%20Navigation%20plans/01%20Guide.md) | [Plans de navigation](../websites/documentation/fr/03%20Reference/08%20Navigation%20plans/01%20Guide.md) |
-| [Media settings](../websites/documentation/03%20Reference/09%20Media%20settings/01%20Guide.md) | [Réglages des médias](../websites/documentation/fr/03%20Reference/09%20Media%20settings/01%20Guide.md) |
-| [Write a plugin](../websites/documentation/03%20Reference/10%20Write%20a%20plugin/01%20Guide.md) | [Écrire une extension](../websites/documentation/fr/03%20Reference/10%20Write%20a%20plugin/01%20Guide.md) |
-| [Model and history](../websites/documentation/03%20Reference/11%20Model%20and%20history/01%20Guide.md) | [Les données et l’historique](../websites/documentation/fr/03%20Reference/11%20Model%20and%20history/01%20Guide.md) |
-| [Logging](../websites/documentation/03%20Reference/12%20Logging/01%20Guide.md) | [Journal](../websites/documentation/fr/03%20Reference/12%20Logging/01%20Guide.md) |
-
-### Cookbook · Guides pratiques
-
-| English | Français |
-| --- | --- |
-| [Write a first post](../websites/documentation/04%20Cookbook/01%20Write%20a%20first%20post/01%20Guide.md) | [Écrire un premier billet](../websites/documentation/fr/04%20Cookbook/01%20Write%20a%20first%20post/01%20Guide.md) |
-| [Change the home page](../websites/documentation/04%20Cookbook/02%20Change%20the%20home%20page/01%20Guide.md) | [Changer la page d’accueil](../websites/documentation/fr/04%20Cookbook/02%20Change%20the%20home%20page/01%20Guide.md) |
-| [Make a reading list](../websites/documentation/04%20Cookbook/03%20Make%20a%20reading%20list/01%20Guide.md) | [Faire une liste de lecture](../websites/documentation/fr/04%20Cookbook/03%20Make%20a%20reading%20list/01%20Guide.md) |
-| [Offer an RSS feed](../websites/documentation/04%20Cookbook/04%20Offer%20an%20RSS%20feed/01%20Guide.md) | [Proposer un flux RSS](../websites/documentation/fr/04%20Cookbook/04%20Offer%20an%20RSS%20feed/01%20Guide.md) |
-| [Publish a folder](../websites/documentation/04%20Cookbook/05%20Publish%20a%20folder/01%20Guide.md) | [Mettre le site en ligne](../websites/documentation/fr/04%20Cookbook/05%20Publish%20a%20folder/01%20Guide.md) |
-| [Open from Git](../websites/documentation/04%20Cookbook/06%20Open%20from%20Git/01%20Guide.md) | [Ouvrir un site depuis Git](../websites/documentation/fr/04%20Cookbook/06%20Open%20from%20Git/01%20Guide.md) |
+Run `bun run package:manual` when the course files change. Commit the
+[downloads](../websites/documentation/_templates/assets/downloads) with
+the lessons. `bun test scripts/documentation.test.ts` follows the examples
+in both languages. `bun run check:sites` checks links, translations, search
+and downloads in the generated sites.
 
 ## For contributors
 
@@ -79,8 +55,3 @@ bun run packages/engine/src/cli.ts serve websites/documentation --port 0
 - [Publishing webette.org, the catalogue and the manual](websites.md)
 - [Starter distribution](starters.md), [console artwork](console-art.md) and [visual language](visual-language.md)
 - [Contributing](../CONTRIBUTING.md), [commit scopes](commit-scopes.md) and [releases](versioning.md)
-
-Edit both editions when a feature changes. Keep engineering notes and
-decisions here. Run `bun test scripts/documentation.test.ts` to exercise
-the examples in both languages and `bun run check:sites` to build the
-manual, verify its links and check the language switch on each page.

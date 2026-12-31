@@ -1,18 +1,20 @@
 # Écrire un jeu narratif
 
-[Jouez à La Ligne de nuit](https://hub.webette.org/assets/game/) jusqu’au premier choix. Sur le quai, vous pouvez consulter le tableau des départs ou poser une question à Ada. Vous allez ouvrir un kiosque et proposer une troisième possibilité.
+[Jouez à La Ligne de nuit](https://hub.webette.org/assets/game/) jusqu’au premier choix. Sur le quai, on peut consulter le tableau des départs ou parler à Ada. Vous allez proposer une troisième option, acheter le journal. Ce détour changera une phrase de la scène suivante.
 
-## Retrouvez le quai
+## Se repérer dans le scénario
 
-Téléchargez la [cartouche Jeu narratif](https://hub.webette.org/fr/starters/game/). Dans la dernière version de Webette Nightly, choisissez **Dossier → Insérer une cartouche** et ouvrez le ZIP. La console vous indique que l’extension `visual-novel` va s’exécuter sur votre ordinateur. Si vous faites confiance à la source du ZIP, acceptez la cartouche et créez votre dossier.
+Téléchargez la [cartouche Jeu narratif](https://hub.webette.org/fr/starters/game/) et [insérez le ZIP](/fr/concept/learn-more/#inserer-le-zip). Elle inclut le plugin `visual-novel`. Le scénario de cet exercice se trouve dans `index/fr`. Les noms comme « Le quai » désignent les scènes de ce jeu. Vous pourrez choisir d’autres noms dans le vôtre.
 
-Appuyez sur **Test**, puis sur **Site web**. Choisissez **FR** et commencez une partie. Appuyez sur **M** pour ouvrir le **Plan**. Au-dessus du dessin, vous voyez le nom du fichier et le numéro de la ligne affichée. Sélectionnez **Le quai** pour rejouer la scène.
+1. Appuyez sur **Test → Site web**. Choisissez **FR** et commencez une partie.
+2. Appuyez sur **M** pour ouvrir le **Plan**. Au-dessus du dessin, lisez le chemin du fichier et le numéro de la réplique. Sélectionnez **Le quai** pour repartir du début de la scène.
+3. Dans votre dossier, ouvrez `index/fr/01 Le quai`. Le jeu lit d’abord `01 Le billet.txt` puis `02 Minuit.txt`. Les deux dernières lignes du second fichier correspondent aux deux choix à l’écran.
 
-Dans `index/fr/01 Le quai`, le jeu lit `01 Le billet.txt` puis `02 Minuit.txt`. Chaque ligne de texte correspond à un clic. Le nom entre crochets indique qui parle. Les deux dernières lignes du second fichier proposent les choix.
+Un dossier numéroté forme une scène. Vous pouvez répartir ses répliques sur plusieurs fichiers numérotés. La fin du dernier fichier détermine la suite.
 
-## Ouvrez le kiosque
+## Créer la scène
 
-Dans `index/fr`, créez un dossier `09 Le kiosque`. Ajoutez un fichier texte `01 Journal.txt` et copiez ces lignes.
+Dans `index/fr`, créez un dossier `09 Le kiosque`. À l’intérieur, créez `01 Journal.txt` et copiez ces lignes.
 
 ```text
 @bg quai
@@ -25,29 +27,25 @@ C’est l’édition de demain. En première page, une photo de nous deux, sur c
 -> Le tableau
 ```
 
-Enregistrez. Le plan signale que le kiosque est isolé. Vous pouvez déjà cliquer dessus pour le lire. Pour que les joueurs puissent y aller, ajoutez cette ligne à la fin de `index/fr/01 Le quai/02 Minuit.txt`.
+Les quatre premières lignes installent le décor, la musique, Malo et un son de cloche. Les crochets indiquent qui parle. Une ligne sans nom est lue comme une narration. La flèche envoie le lecteur vers la scène **Le tableau**. Utilisez le nom du dossier sans son numéro.
+
+Enregistrez. Dans **Plan**, le kiosque apparaît isolé. Vous pouvez déjà le sélectionner pour lire la scène. Il reste à le relier au quai.
+
+## Ajouter le troisième choix
+
+À la fin de `index/fr/01 Le quai/02 Minuit.txt`, ajoutez cette ligne après les deux autres choix.
 
 ```text
 - Acheter le journal -> Le kiosque
 ```
 
-Choisissez **Le quai** dans le plan. Avancez jusqu’au troisième choix et achetez le journal. La flèche `-> Le tableau` vous ramène à la suite de l’histoire. Les destinations reprennent le nom des dossiers sans le numéro. Pour écrire votre propre fin, remplacez la flèche par `@end À la une`.
+Dans **Plan**, sélectionnez **Le quai**. Avancez jusqu’au choix, achetez le journal et vérifiez que le tableau s’affiche après le kiosque. Les pointillés du plan mènent à une scène déjà dessinée sur une autre branche.
 
-Le plan relie les scènes qui se rejoignent par des pointillés. En choisissant un de ces raccourcis, vous arrivez par la branche correspondante. **Retour** vous ramène au choix qui vous y a conduit.
+Chaque ligne de choix commence par `-`. Pour poursuivre sans choix, utilisez une flèche seule comme `-> Le tableau`. Pour terminer une partie, remplacez la flèche finale par `@end À la une`.
 
-## Mettez la scène en images
+## Tenir compte du chemin parcouru
 
-Rangez vos images, vidéos et sons dans `_media`. Donnez un nom distinct à chaque image ou vidéo. Vous pouvez déplacer `malo.webp` dans un sous-dossier et garder `@left malo`. Seuls les fichiers appelés par le jeu sont copiés à la publication.
-
-- `@bg quai` reprend le décor de la gare. Essayez `@bg #203144` pour un fond uni, ou `@bg traversee` pour la vidéo du trajet.
-- `@right ada` fait entrer Ada à droite. `@center malo` place Malo au milieu. `@left -` libère la gauche. `@clear` fait sortir tout le monde.
-- `@bounce left right` fait sursauter les deux personnages présents. `@shake screen` secoue l’image. Écrivez ces indications avant la réplique concernée.
-- `@sound cloche` joue un son une fois. `@music minuit` lance une boucle. Répétez son nom au début de la scène suivante pour la laisser jouer. `@music -` l’arrête.
-- `@full billet | Le billet porte la date de demain.` montre le billet seul. Le texte après la barre sert de description. Remettez ensuite le décor et les personnages de votre choix.
-
-## Tenez compte d’un choix passé
-
-Dans `02 Le tableau/01 Les lettres.txt`, ajoutez ces trois lignes juste avant `@shake screen`.
+Dans `index/fr/02 Le tableau/01 Les lettres.txt`, juste avant `@shake screen`, ajoutez ces trois lignes.
 
 ```text
 @if Le kiosque
@@ -55,14 +53,32 @@ Sur la photo du journal, la clé est déjà dans ma main.
 @endif
 ```
 
-Ouvrez le tableau directement depuis le quai, puis faites le détour par le kiosque. La phrase apparaît seulement la deuxième fois. **Historique** permet de repartir d’une réplique déjà lue.
+Repartez du quai. Consultez le tableau directement. Revenez au choix avec **Retour** ou **Historique**, puis passez par le kiosque. La phrase apparaît uniquement sur ce second chemin. `@if` vérifie si le lecteur est passé par la scène indiquée sur son parcours actuel.
 
-## Préparez votre propre jeu
+## Images, sons et mouvements
 
-- Changez le titre et l’affiche dans `index/fr/00 Titre.txt`. Pour ne garder que le français, retirez `index/en` de votre copie.
-- Dans `_templates/assets/theme.css`, `--gold` règle la couleur du billet, `--panel` celle des dialogues et `--dialogue` la police du texte. Modifiez les crédits dans `_templates/assets/labels.js`.
-- Dans le jeu, **Réglages** permet d’agrandir le texte, de l’afficher d’un coup, de régler séparément la musique et les sons ou de couper les animations.
+Rangez les fichiers dans `_media`. Donnez des noms distincts aux images et vidéos. Vous pouvez déplacer `malo.webp` dans un sous-dossier et conserver `@left malo`. Placez les indications avant la réplique à laquelle elles s’appliquent.
 
-Arrêtez **Test**, puis appuyez sur **Générer**. Si une scène reste isolée ou si une boucle n’a aucune sortie, webette indique le dossier à corriger. Une fois [le jeu en ligne](/fr/cookbook/publish-a-folder/), les lecteurs gardent la même adresse du début à la fin. Le plan et la notice restent dans votre copie. Le scénario entier est envoyé au navigateur, y compris les fins encore à découvrir.
+| Indication | Effet dans ce jeu |
+| --- | --- |
+| `@bg quai`, `@bg #203144`, `@bg traversee` | Affiche le décor, une couleur ou la vidéo du trajet. |
+| `@right ada`, `@center malo` | Place Ada à droite ou Malo au centre. `@left -` libère la gauche. `@clear` fait sortir tout le monde. |
+| `@bounce left right`, `@shake screen` | Fait sursauter les deux personnages présents ou trembler l’écran. |
+| `@sound cloche` | Joue un son une fois. |
+| `@music minuit` | Lance une boucle. Répétez son nom pour la garder entre deux scènes. `@music -` l’arrête. |
 
-Les parties sont enregistrées dans le navigateur, par langue et par adresse. Renommer une scène ou supprimer un passage peut rendre une ancienne sauvegarde inutilisable.
+Pour montrer une image seule, écrivez `@full billet | Le billet porte la date de demain.` Le texte après la barre décrit l’image. Rétablissez ensuite le décor et les personnages. Le [README du plugin](https://tangled.org/artwo.xyz/webette/blob/main/starters/game/_plugins/visual-novel/README.md) réunit les autres commandes.
+
+## Préparer son propre jeu
+
+- Dans `index/fr/00 Titre.txt`, changez l’affiche et le titre. L’histoire anglaise est indépendante. Pour ne garder que le français, retirez `index/en` de votre copie.
+- Dans `_templates/assets/theme.css`, `--gold` règle la couleur du billet, `--panel` celle des dialogues et `--dialogue` la police. Adaptez les crédits dans `_templates/assets/labels.js`.
+- Dans le jeu, **Réglages** permet d’agrandir le texte, de l’afficher immédiatement, de régler séparément les sons et la musique ou de couper les animations.
+
+## Tester avant de publier
+
+Utilisez **Sauvegarder**, changez de scène, puis **Charger**. Les parties restent dans le navigateur, par langue et par adresse. Renommer une scène ou changer un chemin peut invalider une sauvegarde.
+
+Arrêtez **Test** puis cliquez sur **Générer**. Le build signale les scènes isolées et les boucles dont aucune branche ne mène à une fin. Une boucle avec une sortie est possible.
+
+[Publiez le jeu](/fr/cookbook/publish-a-folder/#preparer-une-copie) à la racine du domaine. Les lecteurs gardent la même adresse du début à la fin. Le plan, le guide et les chemins des sources restent chez vous. Le scénario entier fait partie de la page, y compris les fins encore à découvrir.

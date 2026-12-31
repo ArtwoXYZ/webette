@@ -1,28 +1,45 @@
-# Model and history
+# Data model and history
 
-After a build, open `_public/_model` in a file manager. This is a working copy of the site data. Use it to debug a page or compare two builds. Edit your source files to change the site. webette replaces the exported files on the next run.
+Each build writes a description of the site in `_public/_model`. Use it to see what the engine read and what a plugin added. Edit the site sources to change the result. The next build replaces the JSON.
 
-## Find the page
+## Find a page
 
-- `site.json` describes the site and its collections.
-- `entries/posts/first-light.json` describes one entry inside the collection `posts`.
-- `root-entries/about.json` describes a page in the site folder.
-- `indexes/root.json` and `indexes/collections/posts.json` hold custom index content when those folders exist.
+Open [My site](/concept/start/#open-the-sample-cartridge) and press **Build**. Open the output folder in your file manager, then `_model`. The preview server blocks access to this folder.
 
-Look for an entry's `route`, then follow its `blocks`. A block has a `type`, an ID and a path. Depending on the type you may also find `content.html`, `content.meta`, `content.data`, `content.variants` or nested `subBlocks`. A template can skip a block even when it exists in the model.
+| Under `_model` | Contents |
+| --- | --- |
+| `site.json` | Overview, configuration, structure, collections, entry summaries and loaded plugins. |
+| `entries/articles/my-article.json` | Details for `Articles/01 My article`. |
+| `indexes/root.json` | Introduction written in `index`. |
+| `root-entries/my-page.json` | Present after you [create My page](/concept/everything-is-a-folder/#create-my-page) at the top level. |
+| `indexes/collections/articles.json` | Present after you [add an introduction](/features/navigation-and-indexes/#introduce-a-section) in `Articles/index`. |
 
-## Follow an edit
+Open `my-article.json`. Its `route` is `/articles/my-article/`. With [the course plugin](/developers/plugin/#choose-a-hook), `readingMinutes` appears at the same level as `route`. A value can be available in the detailed file without appearing in the `site.json` summary.
 
-1. Build the site and open an entry’s JSON file. Note `createdAt`, `updatedAt` and `fingerprint`.
-2. Run the same build again. Unchanged content keeps its dates.
-3. Edit a sentence and rebuild. The fingerprint changes and `updatedAt` moves forward. The entry keeps its original `createdAt`.
+## Blocks
 
-webette reads the previous model before writing the new one. It looks up entries by their collection’s full route and their own slug. Moving an entry or changing its slug can start a new history. Keep a backup of the model when moving your build to another computer if those dates matter.
+`blocks` lists the files in an entry in reading order. In the first block of the article, `rawName` is `01 Text.md`, `type` is `markdown` and `path` gives the path from the site folder.
 
-## Set a publication date
+| Field | Possible contents |
+| --- | --- |
+| `content.raw`, `content.ast`, `content.html` | Source text, Markdown tree and HTML ready for the template. |
+| `content.meta`, `content.variants` | Metadata and [image variants](/reference/media-settings/#choose-a-variant). |
+| `content.data` | Structured data such as the [items in a menu](/reference/navigation-plans/#manual-list). |
+| `subBlocks` | Blocks inside a subfolder. |
+| `skipRender` | Block excluded from the usual rendering loop. |
 
-For an article with a known publication date, use the [Entry dates plugin](/features/tags-and-dates/). Its markers take priority while present. The ordinary dates remain in `historyDates` so removing the markers can restore them.
+If content appears in JSON but is missing on the page, check the [layout context](/reference/template-context/#entry) and the conditions in the partial. If the file is absent from JSON, check its location and extension.
 
-## Keep the model local
+## Trace a change
 
-The export can contain paths, source content and configuration details. The local preview blocks access to `_model`. Leave it out when [publishing the site](/cookbook/publish-a-folder/). Choose a full build before publishing, especially if your last run was a preview or a structure-only scan.
+1. Note the `createdAt`, `updatedAt` and `fingerprint` values in the article JSON.
+2. Build again without changing the sources. The values should stay the same.
+3. Change a sentence in `01 Text.md`, save and rebuild. The `fingerprint` and `updatedAt` change. The original `createdAt` stays the same.
+
+webette reads the previous state. It matches entries by collection address and entry slug. Moving an entry, changing its slug or removing the data can reset its history. These values cannot restore earlier text. Back up your sources separately.
+
+## Preserve a publication date
+
+To set a date in the sources, [use the dates plugin](/features/tags-and-dates/#set-a-date). While its files are present, `historyDates` keeps the automatic dates.
+
+The model can include local paths, settings and original text. When publishing, [prepare a public copy](/cookbook/publish-a-folder/#prepare-a-copy) that leaves out `_model`.

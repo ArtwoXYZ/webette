@@ -1,40 +1,55 @@
-# Command line
+# Command line (CLI)
 
-Open a terminal in the webette repository. If you already have the source and its dependencies, skip to **Preview a site**. Otherwise install [Bun](https://bun.sh/) and Git, then run these three commands.
+The console and CLI use the same engine. **Test** corresponds to `serve` and **Build** to `build`. These commands use the CLI from the repository. You can run them without installing the desktop app.
 
-```sh
-git clone https://tangled.org/artwo.xyz/webette
-cd webette
-bun install --frozen-lockfile
-```
+## Choose the folder
 
-## Preview a site
+[Install Git and Bun and clone the repository](/developers/first-site/#install-the-engine). Keep your terminal in `webette`. For a working example, extract [My site (ZIP)](/assets/downloads/my-site.zip) into `my-site` next to `webette`. You should have `../my-site/webette.config.ts`.
 
-```sh
-bun run packages/engine/src/cli.ts serve starters/blog --port 0
-```
+To work on another site, replace `../my-site` with your site path. Put quotes around paths containing spaces. Without a path, `serve` and `build` use the current folder.
 
-Open the address in the terminal. Save a change in a post and watch the page reload. Press **Ctrl+C** in the terminal to stop the server. You can also try `bun run serve:tutorial` from the repository root.
-
-- `--port 0` lets your computer choose a free port. Use a number up to 65535 to request a particular one.
-- `--include-drafts` shows drafts in the preview. `--no-include-drafts` hides them. Pick one.
-- `--share` lets other devices on your network reach the preview. Use it on a trusted network and combine it with `--no-include-drafts` to keep drafts out. Unlisted pages remain reachable by address.
-
-## Build the files
+## Start a preview
 
 ```sh
-bun run packages/engine/src/cli.ts build starters/blog
+bun run packages/engine/src/cli.ts serve ../my-site --port 0
 ```
 
-Replace `starters/blog` with your site folder. Put quotes around paths with spaces. Omitting the path uses the current directory. A full build excludes drafts and writes to `_public` by default. See [Publish a folder](/cookbook/publish-a-folder/) before uploading anything.
+Open the address printed by the command. Save an edit to refresh the page. Press **Ctrl+C** to stop the server.
 
-Two inspection options work with `build`. Both leave existing pages in place, so always run a full build before publishing.
+| `serve` option | Effect |
+| --- | --- |
+| `--port 0` | Pick a free port. Use a number from 1 to 65,535 to request that specific port. |
+| `--include-drafts` | Include drafts, as the preview does by default. |
+| `--no-include-drafts` | Hide drafts. Only use one of the two draft options. |
+| `--share` | Allow other devices on your network to open the preview. By default only this computer can reach it. |
 
-- `--export-model-only` updates the files in `_public/_model` without writing pages.
-- `--skip-content` exports the structure alone. Use it to check how webette interpreted the folders.
+On a trusted network, combine `--share` and `--no-include-drafts` to show work in progress. [Unlisted pages](/features/draft-ignore-and-unlisted/#share-a-page-by-address) remain accessible by address.
 
-## Check a problem
+## Build the site
 
-Add `-v` or `--verbose` to see debug messages. Use `help` for the installed options and `--version` for the exact version.
+```sh
+bun run packages/engine/src/cli.ts build ../my-site
+```
 
-The `api` command starts a separate local control service. It can change files and start builds. You do not need it to publish or preview a site. See [the local API guide](https://tangled.org/artwo.xyz/webette/blob/main/docs/local-api.md) before writing a client.
+A full build writes to `../my-site/_public` by default, excludes drafts and calls [onBuilt](/reference/write-a-plugin/#onbuilt) if a plugin defines it. Check [which files to upload](/cookbook/publish-a-folder/#check-the-live-site) before copying anything to a server.
+
+## Export data
+
+```sh
+bun run packages/engine/src/cli.ts build ../my-site --export-model-only
+```
+
+`--export-model-only` replaces [the data in _model](/reference/model-and-history/#find-a-page) and leaves existing HTML pages in place. Replace that option with `--skip-content` to export the folder structure without reading block contents. Run a full build to refresh the site.
+
+## Help and diagnostics
+
+```sh
+bun run packages/engine/src/cli.ts help
+bun run packages/engine/src/cli.ts --version
+```
+
+`-h` and `--help` also show help. Add `-v` or `--verbose` to a failing command for [detailed logs](/reference/logging/#terminal).
+
+## Local API
+
+`api --port 0` starts the local control service. It can start builds and change files. The preceding commands work on their own. To write a client, see the [local API protocol](https://tangled.org/artwo.xyz/webette/blob/main/docs/local-api.md).

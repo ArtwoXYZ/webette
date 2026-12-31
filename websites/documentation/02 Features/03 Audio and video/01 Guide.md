@@ -1,10 +1,22 @@
-# Audio and video
+# Add sound or video
 
-Save a sound or video file next to the text of an entry. Use a number at the start of its name to place it between two blocks. webette copies the original into the output and gives the block a public route.
+In [My site](/concept/start/#open-the-sample-cartridge), open `Articles/01 My article`. Drop in an MP3 recording or an MP4 video. The sample theme already supports both.
 
-## Play it on the page
+## Position the player
 
-The standard browser controls let the reader play, pause and adjust the volume. In an entry layout, loop over the blocks.
+To alternate an introduction, player and transcript, number the three files in that order. For video, replace `02 My recording.mp3` with `02 My video.mp4`.
+
+```text
+01 Text.md
+02 My recording.mp3
+03 Transcript.md
+```
+
+Under **Test → Website → Articles → My article**, start playback and skip to the middle. Include a transcript for speech and captions for dialogue. Test the file in the browsers your visitors use.
+
+## Add controls to a theme
+
+If your own layout shows no player, find its loop over `blocks`. Here’s a complete loop limited to audio and video. If you have the [loop from the course](/developers/templates/#create-a-partial), keep it as it is.
 
 ```hbs
 {{#each blocks}}
@@ -16,12 +28,8 @@ The standard browser controls let the reader play, pause and adjust the volume. 
 {{/each}}
 ```
 
-Include a transcript in a text block and captions for speech in a video. Check playback in the browsers your visitors use. A player can recognise a filename and still lack support for its codec.
+The `route` field gives the address of the public copy. See [audio settings](/reference/media-settings/#audio) or [video settings](/reference/media-settings/#video) to locate the file. If you can see the player but playback won’t start, open that file in the browser to check that it can decode it.
 
-## See the details
+## Make a video poster
 
-When available, audio metadata includes duration, title, artist and album. Missing tags do not prevent the original file from being copied.
-
-The optional [Video plugin](/features/plugins/) can make a still image, read dimensions and duration, and generate an MP4 copy. It requires FFmpeg and ffprobe on the machine that builds the site. The plugin keeps the original too.
-
-See [Media settings](/reference/media-settings/) for the supported file extensions and paths.
+The [Video plugin](/features/plugins/#catalogue-plugins) can extract a poster, read duration and dimensions and produce an MP4 version. It uses FFmpeg and ffprobe on the build computer. [See the plugin options](https://tangled.org/artwo.xyz/webette/blob/main/plugins/video/README.md).

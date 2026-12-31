@@ -1,28 +1,33 @@
 # Make a reading list
 
-Use the [Blog starter](/concept/learn-more/) after [writing your first post](/cookbook/write-a-first-post/). This recipe adds a top-level page. The home page stays in place.
+Give readers three ways into [My site](/concept/start/#open-the-sample-cartridge). Link to the article, its list of supplies and the entire section. You can add other recommendations as you write.
 
-## Choose a few destinations
+## Choose your links
 
-Create `Reading list/01 Links.md` at the top of the site folder. Enter these lines.
-
-```md
-- [About this journal](collection: root, entry: About)
-- [A morning walk](collection: Posts, entry: First light)
-- [Go straight to the pier](collection: Posts, entry: First light#On the pier)
-- [All posts](collection: Posts)
-```
-
-## Give it a way in
-
-Open `index/01 Introduction.md` and add a blank line followed by this link.
+Create a `Reading list` folder next to `Articles`. Save these three lines as `01 Links.md` in that folder.
 
 ```md
-[Three places to start](collection: root, entry: Reading list)
+- [Read the first article](collection: Articles, entry: My article)
+- [Gather your supplies](collection: Articles, entry: My article#Supplies)
+- [Browse all articles](collection: Articles)
 ```
 
-## Try each link
+Readers see the words inside the square brackets. Inside the parentheses, `collection` names the section and `entry` names the page. After `#`, copy the [heading of the passage](/features/augmented-markdown/#link-to-a-heading).
 
-Open the home page and follow the new link. The list lives at `/reading-list/`. The third link leads to `/posts/first-light/#on-the-pier`. Add a paragraph above the heading in the post and follow the link again.
+## Invite readers from the home page
 
-A misspelled destination can leave you with an unresolved link. Read the log and compare the title after `#` with the heading in the original file. For a list that grows with the site, use a [navigation plan](/reference/navigation-plans/).
+The cartridge menu already includes **Reading list**. To suggest a starting point in the welcome text, add this paragraph to `index/01 Welcome.md`.
+
+```md
+New here? [Start with these articles](collection: root, entry: Reading list).
+```
+
+Here `root` means the `Reading list` folder is at the top level of the site.
+
+## Check the links
+
+In **Test → Website**, follow the link you just added. The address ends in `/reading-list/`. Try the three links, using the browser’s Back button to return to the list each time.
+
+The second link should end in `/articles/my-article/#supplies`. If the page is too short to scroll, check the address. To see the jump, add a few paragraphs above “Supplies” in `01 Text.md`.
+
+For a list that grows with each new article, [introduce the section on its index](/features/navigation-and-indexes/#introduce-a-section).

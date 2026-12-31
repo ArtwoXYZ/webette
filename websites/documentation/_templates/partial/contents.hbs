@@ -1,23 +1,24 @@
-<nav class="tree" aria-label="{{say 'All topics' 'Tous les articles'}}">
-  <label class="filter" hidden>
-    <input type="search" autocomplete="off" spellcheck="false"
-           aria-label="{{say 'Filter topics' 'Filtrer les articles'}}"
-           placeholder="{{say 'Find a topic' 'Trouver un article'}}">
-  </label>
-  <p class="result" role="status" data-none="{{say 'No matching topics.' 'Aucun article trouvé.'}}"
-     data-one="{{say '1 topic' '1 article'}}" data-many="{{say 'topics' 'articles'}}"></p>
-  <div class="directory">
-    <a class="start" href="{{say '/' '/fr/'}}"{{#if (home)}} aria-current="page"{{/if}}>{{say "Get started" "Premiers pas"}}</a>
-    {{#each (sections)}}
-      <details{{#if (eq route @root.collection.route)}} open{{else if @first}}{{#if (home)}} open{{/if}}{{/if}}>
-        <summary>{{displayName this}}</summary>
-        <ol>
-          <li class="overview"><a href="{{route}}"{{#if (eq route @root.entry.route)}} aria-current="page"{{/if}}>{{say "Overview" "Vue d’ensemble"}}<span class="sr-only"> · {{displayName this}}</span></a></li>
-          {{#each entries}}
-            <li data-summary="{{topicTerms this}}"><a href="{{route}}"{{#if (eq route @root.entry.route)}} aria-current="page"{{/if}}>{{displayName this}}</a></li>
-          {{/each}}
-        </ol>
-      </details>
-    {{/each}}
-  </div>
+<nav class="tree" aria-label="{{say 'All topics' 'Sommaire du manuel'}}">
+  <details class="directory" open>
+    <summary>{{say "Contents" "Sommaire"}}</summary>
+    <div class="shelf">
+      {{#each sections}}
+        <details{{#if (eq route ../section.route)}} open{{/if}}>
+          <summary>{{label}}</summary>
+          <div class="group">
+            <a class="overview" href="{{route}}"{{#if (eq route ../current)}} aria-current="page"{{/if}}>{{#if course}}{{title}}{{else}}{{say "All topics" "Toutes les pages"}} →{{/if}}</a>
+            {{#each groups}}
+              {{#if title}}<p>{{title}}</p>{{/if}}
+              <ol>
+                {{#each pages}}
+                  <li><a href="{{route}}"{{#if (eq route ../../../current)}} aria-current="page"{{/if}}>{{#if number}}<span aria-hidden="true">0{{number}}</span>{{/if}}{{displayName}}</a></li>
+                {{/each}}
+              </ol>
+            {{/each}}
+          </div>
+        </details>
+      {{/each}}
+      <a class="examples" href="{{say '/cookbook/' '/fr/cookbook/'}}"{{#if examples}} aria-current="page"{{/if}}>{{say "Worked examples" "Projets et exemples"}}</a>
+    </div>
+  </details>
 </nav>

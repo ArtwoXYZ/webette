@@ -1,17 +1,28 @@
-# Names and descriptions
+# Change a title and keep the address
 
-A folder name usually supplies the title. To show a longer title, save one line in `name.webt` inside the entry or collection. You can change the label while keeping the same folder and address.
+You’ve shared `/articles/my-article/`. Now you want the page to say “My first seedlings”. Keep the existing folder `Articles/01 My article` from [My site](/concept/start/#open-the-sample-cartridge) and its name.
+
+## Change the title
+
+Create `name.webt` beside `01 Text.md`. Write the new title on one line.
 
 ```text
-Posts/01 First light/
-├── name.webt
-├── description.webt
-└── 01 Story.md
+My first seedlings
 ```
 
-Try **First light on the river** in `name.webt` and **A walk to the ferry before breakfast.** in `description.webt`. The route stays `/posts/first-light/`.
+Under **Test → Website → Articles**, follow **My first seedlings**. You should see the new title on the page and the same address in the browser bar. You can also put a `name.webt` file in a section folder.
 
-## Show both in a layout
+## Add a description
+
+Create `description.webt` in the same folder. Write a plain text sentence. The sample cartridge shows it below the link in the list.
+
+```text
+What I needed to grow three plants on a shelf.
+```
+
+## Use both fields in a template
+
+If your theme still shows “My article”, look for `{{entry.name}}` in the [page layout](/reference/template-context/#entry). Replace the title with this block to show the custom title and add the summary above the body.
 
 ```hbs
 <h1>{{displayName entry}}</h1>
@@ -20,6 +31,4 @@ Try **First light on the river** in `name.webt` and **A walk to the ferry before
 {{/if}}
 ```
 
-The helper uses the label when supplied and the ordinary name otherwise. A collection uses `{{displayName collection}}`. The description is plain text. A listing can display it underneath the title.
-
-To change the address itself, read [Names and addresses](/reference/names-and-addresses/).
+For a collection, use `{{displayName collection}}`. To change the address too, check [how slugs work](/reference/names-and-addresses/#how-slugs-work) before renaming the folder.

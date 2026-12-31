@@ -1,26 +1,38 @@
-# Plan du site et serveur
+# Vérifier le sitemap et le serveur
 
-À chaque génération, webette crée un fichier `sitemap.xml` à la racine du dossier de sortie. Il recense les adresses des pages publiques. Les pages hors menu et celles exclues de la génération en sont absentes.
+Votre site fonctionne en local et vous connaissez son futur domaine. Avant d’envoyer les fichiers, contrôlez une adresse dans `sitemap.xml`. Ce fichier donne aux moteurs de recherche la liste des pages du site.
 
-Le champ `lastmod` indique quand la page a changé. Avec **Publier → Préparer une copie…**, une page inchangée garde la date enregistrée lors de la dernière génération. Si vous avez choisi une date avec `updated.webt` et l’extension de gestion des dates, elle a la priorité. Quand la date est inconnue, seule l’adresse figure dans le plan du site.
+## Adresse publique
 
-## Indiquez l’adresse publique
+1. Dans **Réglages → Réglages du site → Informations du site**, complétez **Adresse du site**. Pour cet exemple, prenez `https://example.org`. Pour publier, remplacez-le par votre vrai domaine avec `https://`.
+2. Cliquez sur **Enregistrer** puis **Générer**. Ouvrez `_public/sitemap.xml` dans un éditeur de texte.
+3. Pour [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel), cherchez la ligne de **Mon article**.
 
-Ouvrez **Réglages → Réglages du site → Informations du site**. Dans **Adresse du site**, entrez l’adresse que les lecteurs utiliseront, avec `https://`. Dès la prochaine génération, les liens du plan du site seront complets. Si vous laissez le champ vide, les chemins partiront de la racine du site.
+```xml
+<loc>https://example.org/articles/mon-article/</loc>
+```
 
-Ouvrez le fichier, cherchez une page que vous connaissez et vérifiez son domaine. Pensez aussi à renseigner cette adresse avant d’activer le flux RSS ou de préparer une publication externe.
+Si la ligne commence directement par `/articles/`, l’adresse publique manque. Elle sert aussi au [flux RSS](/fr/cookbook/offer-an-rss-feed/#preparer-le-site). La remplir dans la console ne réserve aucun domaine et ne transfère aucun fichier.
 
-## Vérifiez les fichiers du serveur
+## Pages et dates
 
-Dans **Génération**, deux options concernent l’hébergement.
+Vérifiez qu’un article publié apparaît dans le sitemap et qu’un [brouillon ou une entrée hors menu](/fr/features/draft-ignore-and-unlisted/#choisir-un-fichier) en est absent. Une page hors menu reste accessible par son adresse.
 
-- `.htaccess` contient des règles pour Apache. Elles ne s’appliquent que si l’hébergeur les autorise.
-- `nginx.conf` est un exemple destiné à la personne qui administre le serveur Nginx. Elle devra adapter le nom du site et le chemin de son dossier sur le serveur.
+`lastmod` indique la dernière modification connue. Une page inchangée conserve la date enregistrée lors du build précédent, y compris dans une copie pour l’hébergeur. [`updated.webt`](/fr/features/tags-and-dates/#fixer-une-date) a priorité avec le plugin de dates. Si la date est inconnue, seule l’adresse figure dans le sitemap.
 
-Selon votre hébergeur, vous n’aurez besoin d’aucun des deux. Gardez les données internes, les journaux et les exemples de configuration hors des fichiers publics. Une page hors menu reste accessible à toute personne qui en connaît le lien.
+## Fichiers pour le serveur
 
-## Essayez une adresse qui n’existe pas
+Dans **Réglages → Réglages du site → Génération**, deux options produisent des fichiers dans `_public`. La [copie pour l’hébergeur](/fr/cookbook/publish-a-folder/#preparer-une-copie) écarte les deux.
 
-webette crée `404.html` à partir du modèle d’erreur. Demandez à l’hébergeur de servir cette page avec le code HTTP 404 quand une adresse est introuvable. Après la mise en ligne, inventez une adresse sur le site. Vérifiez que le lien de la page d’erreur vous ramène à l’accueil.
+| Fichier | Quand s’en servir |
+| --- | --- |
+| `.htaccess` | Pour Apache, si l’hébergeur autorise ces directives. C’est un fichier caché. Comparez les règles à celles du serveur avant de le transférer à part. |
+| `nginx.conf` | Exemple pour la personne qui administre Nginx. Elle adapte le domaine et le dossier dans la configuration du serveur. Gardez-le hors des fichiers publics. |
 
-Le guide [Mettre le site en ligne](/fr/cookbook/publish-a-folder/) reprend les dernières vérifications.
+Sur un hébergement statique géré, vérifiez directement les options de l’hébergeur pour la page d’erreur et les adresses de dossiers.
+
+## Tester une erreur 404
+
+webette crée `404.html` à partir du template `layout/not-found.hbs` du site d’exemple. Une fois [le site en ligne](/fr/cookbook/publish-a-folder/#envoyer-les-fichiers-a-un-hebergeur), ouvrez `/cette-page-n-existe-pas/` sur votre domaine. Attendez-vous à voir la page d’erreur avec un lien vers l’accueil.
+
+Dans l’onglet **Réseau** des outils du navigateur, rechargez cette adresse. Le premier document doit répondre avec le statut HTTP **404**. Si vous obtenez **200** ou une redirection vers l’accueil, vérifiez la règle des pages introuvables chez l’hébergeur.

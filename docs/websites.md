@@ -17,6 +17,12 @@ and Artwo's four MIDI parts with their synthesizer. Commit the updated
 assets so each site works on its own, even outside the repository. The
 music module loads only when a visitor enters the Konami code.
 
+After changing the manual’s [course files](../websites/documentation/_plugins/languages/README.md#update-an-example),
+run `bun run package:manual`. The four exercise ZIPs contain the files
+copied from the English and French lessons, with and without the plugin.
+Commit the refreshed downloads. Test them with
+`bun test scripts/documentation.test.ts`.
+
 ## Choose the source
 
 1. Merge the reviewed change into `dev` on Tangled. Check the commits
@@ -47,7 +53,7 @@ Keep the same revision for related transfers.
 | Site folder | Domain | Check after upload |
 | --- | --- | --- |
 | `hub.webette.org` | `hub.webette.org` | Play The Night Line, browse Mica and download a cartridge |
-| `documentation` | `doc.webette.org` | Follow a recipe from the home page |
+| `documentation` | `doc.webette.org` | Open a lesson, search for `transformEntry` and download the sample |
 | `webette.org` | `webette.org` | Open `/`, `/fr/` and switch languages on `/features/` |
 
 For the first upload, prepare the destinations with the
@@ -65,7 +71,8 @@ bun run package:sites
 ```
 
 The second command checks the site links, builds and tries the starters,
-compares all hub downloads with their sources and writes three ZIPs
+compares hub and manual downloads with their sources, checks the manual’s
+outlines, translated headings and search results, and writes three ZIPs
 in `dist/sites/`. It makes no network requests to the hosts.
 The project sites start without a local model. Their sitemaps omit
 the packaging time so a second run from the same sources can reproduce
@@ -128,4 +135,4 @@ See [Caddy's static file server](https://caddyserver.com/docs/caddyfile/directiv
 The example asks caches to revalidate files when visitors return.
 `no-transform` keeps a proxy from rewriting content. For example,
 [Cloudflare's email protection](https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/)
-can mistake `jetee@small.webp` in the manual for an email address.
+can mistake an image variant such as `photo@small.webp` for an email address.

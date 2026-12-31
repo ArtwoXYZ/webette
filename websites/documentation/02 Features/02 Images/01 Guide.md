@@ -1,41 +1,46 @@
-# Images
+# Add a photo
 
-Put `02 A boat by the pier.jpg` next to your text. On a starter that displays image blocks it appears after `01 Story.md`. A descriptive filename also gives the template useful text for readers who cannot see the picture.
+In the [My site cartridge](/concept/start/#open-the-sample-cartridge), copy a JPEG photo into `Articles/01 My article`. For this example, name it `02 Photo.jpg`. Under **Test → Website → Articles → My article**, it appears after the text in `01 Text.md`.
 
-## Place a picture between two lines
+## Place the photo in the text
 
-```md
-The fog cleared a little.
-
-![A boat by the pier](block: 02 A boat by the pier.jpg)
-
-By noon we could see the other shore.
-```
-
-For a caption, ask for a figure.
+In `01 Text.md` add the line beginning with `!` where you want the photo. The brackets contain a description for readers who can’t see the photo. Replace it with a description of yours.
 
 ```md
-![A boat by the pier](block: 02 A boat by the pier.jpg, figure: true, caption: Low tide)
+I’ve saved a corner of the kitchen for my seedlings.
+
+![Three pots by the window](block: 02 Photo.jpg)
+
+## Supplies
 ```
 
-A picture placed inside Markdown is marked as `content.meta.renderedInline`. A template can use that flag to avoid showing it again as a separate block. The starters do this.
+The photo should now appear once, before “Supplies”. Use the file name including its number and extension.
 
-## Pick a size
+## Add a caption
 
-The original is copied when the image engine is off. To generate smaller copies, enable the image engine in your site configuration. The default widths are 480, 960 and 1440 pixels. A small source is never enlarged to meet a larger width.
+Replace the image line with this one. `figure: true` groups the photo and its caption. The description in brackets remains the alternative text.
+
+```md
+![Three pots by the window](block: 02 Photo.jpg, figure: true, caption: Day 1)
+```
+
+## Choose a size
+
+Add `variant: small`, `medium`, `large` or `default` inside the parentheses, after a comma following the file name. If a variant is missing, the site may show the original.
+
+To generate variants, add this property alongside `site` in `webette.config.ts` or update the existing `images` property. [Image settings](/reference/media-settings/#images) list the sizes and formats.
 
 ```ts
 images: {
   requiresImageEngine: true,
-  defaultVariant: "medium",
   format: "webp",
   quality: 80,
-}
+},
 ```
 
-Use `variant: small`, `medium`, `large` or `default` in a Markdown image. If a smaller copy cannot be made, the helper can use the original. Check the log for missing image support or an unreadable file.
+## If the photo appears twice
 
-## Use a template
+The template needs to check whether Markdown has placed the image already. In [the blocks partial](/developers/templates/#create-a-partial), the condition on `content.meta.renderedInline` prevents a second appearance. Here is the full loop for a layout that only displays pictures.
 
 ```hbs
 {{#each blocks}}
@@ -46,5 +51,3 @@ Use `variant: small`, `medium`, `large` or `default` in a Markdown image. If a s
   {{/if}}
 {{/each}}
 ```
-
-[Media settings](/reference/media-settings/) gives the output paths and fields available in templates.

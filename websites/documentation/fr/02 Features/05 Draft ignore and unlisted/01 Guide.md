@@ -1,33 +1,37 @@
-# Brouillons et pages hors menu
+# Garder un brouillon ou retirer un lien
 
-Placez le fichier qui correspond à votre choix dans le dossier concerné.
+Vous travaillez sur `Articles/01 Mon article` dans [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel). Placez le fichier choisi à côté de `01 Texte.md`. Retirez-le pour annuler son effet.
 
-| Fichier | Avec Test | Avec Générer |
+## Choisir un fichier
+
+| Votre objectif | Fichier à créer | Résultat de Générer |
 | --- | --- | --- |
-| `draft.webt` | Le brouillon apparaît par défaut | La page est exclue |
-| `ignore.webt` | Les blocs indiqués sont masqués dans la mise en page habituelle | Les mêmes blocs sont masqués |
-| `unlisted.webt` | La page disparaît des listes automatiques | La page disparaît des listes et du plan du site |
+| Finir l’article plus tard | `draft.webt` vide | La page est absente. |
+| Transmettre un lien direct sans l’annoncer | `unlisted.webt` vide | La page est publique, hors des listes automatiques. |
+| Enlever une photo du déroulé de la page | `ignore.webt` avec le nom de la photo | Le bloc est écarté de l’affichage habituel. |
 
-## Gardez une page en chantier
+**Gardez les fichiers privés en dehors du site.** Un média écarté de l’affichage peut être copié. Aucun de ces réglages ne demande de mot de passe aux lecteurs.
 
-Créez un fichier vide nommé `draft.webt` dans l’entrée. Retirez-le quand la page est prête. La commande `serve --no-include-drafts` permet de masquer les brouillons dans l’aperçu. La génération les exclut même si vous venez de les relire dans le navigateur.
+## Garder un brouillon
 
-Évitez de faire un lien vers un brouillon depuis une page publiée. La destination manquera à la mise en ligne. Relisez le journal avant l’envoi.
+Avec `draft.webt`, vous pouvez encore lire l’article dans **Test** si [les brouillons sont inclus](/fr/reference/site-settings/#apercu). **Générer** exclut l’article. Avec la CLI, `serve --no-include-drafts` le masque aussi en aperçu.
 
-## Masquez un ou plusieurs blocs
+Évitez les liens vers un brouillon depuis une page publiée. Quand le texte est prêt, supprimez `draft.webt` et [vérifiez les fichiers générés](/fr/concept/build-and-test/#verifier-les-fichiers-generes).
 
-Dans `ignore.webt`, écrivez un nom de fichier par ligne.
+## Partager une page par son adresse
+
+Avant d’ajouter `unlisted.webt`, copiez l’adresse de l’article. Retournez dans **Articles**. Le lien a disparu, mais `/articles/mon-article/` fonctionne toujours. Les listes de tags et le sitemap écartent aussi la page. Les liens que vous avez écrits à la main restent en place.
+
+Dans `Articles` lui-même, `unlisted.webt` retire toute la rubrique des listes automatiques. L’index signale que la liste est indisponible. Les liens directs vers les articles restent utilisables.
+
+## Écarter un bloc
+
+Dans `ignore.webt`, écrivez un nom de fichier par ligne, avec son numéro et son extension. Les lignes qui commencent par `#` servent de commentaires.
 
 ```text
-# À laisser de côté pour le moment
-02 Croquis.jpg
-03 Première fin.md
+# Photos à trier
+02 Photo.jpg
+03 Autre photo.jpg
 ```
 
-Reprenez les numéros, les espaces et les extensions à l’identique. L’astérisque ne remplace aucun caractère. Un bloc masqué peut encore être cité, réutilisé ou copié parmi les médias du site. **Gardez les fichiers privés en dehors du dossier du site.**
-
-## Partagez une page par son adresse
-
-Ajoutez un fichier vide `unlisted.webt` dans l’entrée. webette crée la page et toute personne qui connaît son adresse peut l’ouvrir. Dans une collection, ce fichier remplace l’index par un message indiquant que la liste est indisponible. Les entrées de cette collection disparaissent aussi des listes automatiques.
-
-Une page hors menu reste publique. Un lien ajouté à la main permet toujours d’y accéder.
+Le caractère `*` ne remplace aucun texte. Si une photo reste visible, vérifiez si vous l’avez [insérée dans le Markdown](/fr/features/images/#placer-la-photo-dans-le-texte) ou [réutilisée ailleurs](/fr/features/reuse-a-block/).

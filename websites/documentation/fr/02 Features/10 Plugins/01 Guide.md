@@ -1,31 +1,78 @@
-# Extensions
+# Ajouter un plugin
 
-Une extension travaille au moment où webette génère le site. Elle s’exécute sur votre ordinateur et peut accéder à vos fichiers. Installez uniquement des extensions de confiance.
+Un **plugin** est un module JavaScript que webette appelle pendant le build. Par exemple, il peut fixer la date d’un article avant de classer les pages ou écrire un flux RSS. Il s’exécute sur votre ordinateur et peut accéder à vos fichiers. Lisez son code et son README avant de l’activer.
 
-Les extensions d’une cartouche sont déjà à leur place. Par exemple, la cartouche [Portfolio](https://hub.webette.org/fr/starters/portfolio/) contient les quatre extensions nécessaires à Mica.
+Une [cartouche complète](/fr/concept/learn-more/#choisir-une-cartouche) contient déjà ses plugins. Si vous ouvrez un site existant, installez seulement ce qu’il vous faut.
 
-## Ajoutez une extension à un site existant
+## Installer un plugin
 
-1. Téléchargez l’un des ZIP ci-dessous. Décompressez-le dans un dossier `_plugins` à côté de `webette.config.ts`.
-2. Ouvrez le README du nouveau dossier. Vérifiez le code avant d’activer l’extension.
-3. Dans `webette.config.ts`, ajoutez son chemin à la liste `plugins`. Gardez les autres réglages du site et de ses modèles.
-4. Enregistrez, générez le site et consultez **Réglages → Journal**.
+Pour donner une date de publication à **Mon article**, partez de [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel). Arrêtez **Test** et faites une copie du dossier du site.
 
-Par exemple, l’extension **Dates des pages** doit se trouver dans `_plugins/entry-dates/entry-dates.js`. Si c’est la première, ajoutez la ligne suivante dans l’objet exporté par la configuration.
+1. Téléchargez le [ZIP du plugin de dates](https://hub.webette.org/assets/downloads/plugin-entry-dates.zip). Décompressez l’archive.
+2. À côté de `webette.config.ts`, créez `_plugins` s’il manque. Glissez-y le dossier `entry-dates`. Vérifiez le chemin exact du fichier `.js`.
+3. Ouvrez `README.md` et `entry-dates.js`. Si vous faites confiance au plugin, activez-le dans la configuration.
+
+```text
+mon-site/
+├── webette.config.ts
+└── _plugins/
+    └── entry-dates/
+        ├── README.md
+        ├── entry-dates.js
+        ├── LICENSE.txt
+        └── NOTICE.txt
+```
+
+Ajoutez ce champ juste après `export default {` dans `webette.config.ts`. Conservez les autres champs. Si `plugins` est déjà un tableau, ajoutez le chemin à ce tableau. Si `plugins` vaut `{ dir: "_plugins" }`, tous les plugins du dossier sont déjà détectés. [Comprendre l’ordre de chargement](/fr/reference/write-a-plugin/#charger-un-plugin).
 
 ```ts
 plugins: ["_plugins/entry-dates/entry-dates.js"],
 ```
 
-## Téléchargements
+## Vérifier et retirer le plugin
 
-- [Dates des pages](https://hub.webette.org/assets/downloads/plugin-entry-dates.zip) lit la date de publication et la date de révision dans deux petits fichiers.
-- [Couleur de l’image](https://hub.webette.org/assets/downloads/plugin-image-color.zip) fournit au modèle la couleur moyenne de la première image d’une page, comme dans Mica.
-- [Flux RSS](https://hub.webette.org/assets/downloads/plugin-rss.zip) prépare un fichier `feed.xml` avec les collections de votre choix.
-- [Vidéo](https://hub.webette.org/assets/downloads/plugin-video.zip) utilise FFmpeg pour créer une affiche, décrire la vidéo et, si vous le souhaitez, produire une copie MP4.
-- [Standard.site](https://hub.webette.org/assets/downloads/plugin-standard-site.zip) prépare les données pour un compte AT Protocol. Relisez `.webette/plugins/standard-site.json` avant tout envoi.
-- [Wayback Machine](https://hub.webette.org/assets/downloads/plugin-wayback.zip) prépare les demandes d’archivage des pages publiques du plan du site. Vérifiez `.webette/plugins/wayback.json` après la génération.
+[Fixez la date de l’article](/fr/features/tags-and-dates/#fixer-une-date). Cliquez sur **Générer**. Relisez **Réglages → Journal** puis vérifiez `createdAt` dans `_public/_model/entries/articles/mon-article.json`. Un thème peut omettre la date même si le plugin l’a bien changée.
 
-Avec les réglages par défaut, tout reste sur votre ordinateur. Pour les deux dernières extensions, le README explique comment autoriser un envoi. Vérifiez d’abord la destination et la liste des pages. Conservez vos identifiants en dehors du dossier du site.
+En cas d’erreur, [vérifiez les fichiers du plugin](/fr/features/troubleshooting/#le-plugin-ne-fait-rien). Pour le désactiver, retirez son chemin du tableau. Si le site découvre tout le dossier, déplacez le plugin hors de `_plugins`. Relancez le build.
 
-Le guide [Écrire une extension](/fr/reference/write-a-plugin/) explique à quelles étapes vous pouvez intervenir.
+## Plugins du catalogue
+
+| Besoin | Plugin et résultat |
+| --- | --- |
+| Reprendre la date d’un ancien billet | [Dates des pages](https://hub.webette.org/fr/plugins/entry-dates/) lit `created.webt` et `updated.webt`. |
+| Accorder le fond à la photo du projet | [Couleur de l’image](https://hub.webette.org/fr/plugins/image-color/) fournit au template la couleur moyenne de la première image. |
+| Permettre l’abonnement aux articles | [RSS](https://hub.webette.org/fr/plugins/rss/) produit [`feed.xml`](/fr/cookbook/offer-an-rss-feed/#verifier-le-flux). |
+| Créer une affiche de vidéo | [Vidéo](https://hub.webette.org/fr/plugins/video/) utilise FFmpeg et ffprobe pour extraire une image et, en option, créer une version MP4. |
+| Préparer des publications sur AT Protocol | [Standard.site](https://hub.webette.org/fr/plugins/standard-site/) prépare `.webette/plugins/standard-site.json`. |
+| Demander l’archivage des pages | [Wayback Machine](https://hub.webette.org/fr/plugins/wayback/) prépare `.webette/plugins/wayback.json` à partir du sitemap. |
+
+Par défaut, les deux derniers plugins préparent les données en local. Vérifiez les adresses et le contenu avant d’autoriser un envoi selon leur README. Gardez les identifiants hors du dossier du site.
+
+## Réagir à un clic dans le navigateur
+
+Pour agrandir le texte **après** l’ouverture de la page, le code doit partir avec le site. Dans le [wrapper du cours](/fr/reference/template-context/#wrapper), juste avant `<main>`, ajoutez ces deux lignes.
+
+```hbs
+<button hidden data-reading aria-pressed="false">Grands caractères</button>
+<script src="{{asset 'reading.js'}}" defer></script>
+```
+
+Enregistrez ce script dans `_templates/assets/reading.js`.
+
+```js
+const button = document.querySelector("[data-reading]")
+if (button) {
+  button.hidden = false
+  button.addEventListener("click", () => {
+    const large = button.getAttribute("aria-pressed") !== "true"
+    button.setAttribute("aria-pressed", String(large))
+    document.body.style.fontSize = large ? "1.5rem" : ""
+  })
+}
+```
+
+Ouvrez une page et cliquez deux fois sur **Grands caractères**. Le texte grossit puis reprend sa taille sans nouveau build. Si le script manque, le bouton reste caché et le texte reste lisible.
+
+Pour calculer une valeur **avant** que le navigateur reçoive le HTML, [écrivez votre premier plugin](/fr/developers/plugin/#choisir-un-hook).
+
+Pour associer un plugin à un script du thème, [ajoutez une recherche par titre](/fr/cookbook/search-articles/#choisir-les-donnees-publiques).

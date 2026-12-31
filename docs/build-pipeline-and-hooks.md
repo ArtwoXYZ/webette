@@ -1,6 +1,6 @@
 # Build pipeline and plugin hooks
 
-The entry point is [build/index.ts](../packages/engine/src/core/build/index.ts). The desktop app, local API and CLI run the same engine. The author-facing reference lives in the manual. See [Write a plugin](../websites/documentation/03%20Reference/10%20Write%20a%20plugin/01%20Guide.md), [Template context](../websites/documentation/03%20Reference/06%20Template%20context/01%20Guide.md) and [Template helpers](../websites/documentation/03%20Reference/07%20Template%20helpers/01%20Guide.md).
+The entry point is [build/index.ts](../packages/engine/src/core/build/index.ts). The desktop app, local API and CLI run the same engine. The author-facing reference lives in the manual. Follow [the reading time plugin lesson](../websites/documentation/05%20Developers/03%20Plugin/01%20Guide.md) or look up [Plugins and hooks](../websites/documentation/03%20Reference/10%20Write%20a%20plugin/01%20Guide.md), [Template context](../websites/documentation/03%20Reference/06%20Template%20context/01%20Guide.md) and [Template helpers](../websites/documentation/03%20Reference/07%20Template%20helpers/01%20Guide.md).
 
 ## 1. Read configuration
 

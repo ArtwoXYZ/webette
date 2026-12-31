@@ -5,7 +5,7 @@ export default {
     lang: "en",
     url: "https://doc.webette.org",
     author: "Artwo",
-    description: "Your folders already know what your website wants to be.",
+    description: "Create a site in the console or develop webette templates, plugins and cartridges.",
     icons: { source: "_templates/assets/images/bebette-pixel-1024.png", themeColor: "#1c1d19" },
   },
   plugins: { dir: "_plugins" },

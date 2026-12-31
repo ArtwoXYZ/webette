@@ -14,7 +14,7 @@ changing them. Keep this file in sync when the structure moves.
 - Reference check: `bun run check:tutorial` (rebuilds the tutorial and compares `_public/` with `scripts/tutorial-reference.txt`; `--accept` records an intended change)
 - Desktop app: `bun run dev:app` (native window), `bun run preview:app` (UI in a browser)
 - Home site: `bun run packages/engine/src/cli.ts serve websites/webette.org` (copy in `index/`, look in `_templates/`)
-- Update catalogue archives and labels with `bun run package:hub`. Check the [three project websites](websites.md) with `bun run check:sites`. Run `bun test scripts/documentation.test.ts` for examples copied from the manual.
+- Update catalogue archives and labels with `bun run package:hub`. Check the [three project websites](websites.md) with `bun run check:sites`. Run `bun run package:manual` after editing the course files. `bun test scripts/documentation.test.ts` runs the examples copied from the manual.
 - Convenience scripts (root): `bun run serve:tutorial`, `bun run release:notes`
 - Desktop app build: `bun run package:app` (installer for the current system, in `packages/app/artifacts/`), `bun run check:app` (installs it, starts it, builds its tutorial); the three systems are built on the GitHub mirror (see `docs/versioning.md`)
 

@@ -1,0 +1,56 @@
+# Customize a portfolio
+
+[Open Mica](https://hub.webette.org/assets/portfolio/) and use **←** and **→** to switch projects. Each project takes its background color from its first picture. You’ll add a project at the start of the series, edit its details and put your name on the site.
+
+## Open the Portfolio cartridge
+
+Download the [Portfolio cartridge](https://hub.webette.org/starters/portfolio/) and [insert the ZIP](/concept/learn-more/#insert-the-zip). Name the folder `my-portfolio`. The console lists four plugins for dates, backgrounds, video covers and the logo. Accept them only if you trust the cartridge.
+
+Choose **Test → Website**. Mica is a French site. The paths below start at `my-portfolio` and keep the original French folder names so you can find them. An English guide is also available under **Settings → Site guide**.
+
+## Add a project
+
+1. Press **Folder**, open `Projets` and create `00 My project`. The `00` prefix puts it before the examples.
+2. Drop in two pictures with very different colors. Name them after what they show, starting with a number. The rest of the name supplies a description for screen readers.
+3. Return to the portfolio home page. Open the first picture. The arrow keys now move between pictures in this project. **Escape** closes the viewer.
+
+```text
+Projets/
+└── 00 My project/
+    ├── 01 Blue house.jpg
+    └── 02 Yellow door.jpg
+```
+
+To try the other background, change `02` to `00` in the door’s file name. After the build it comes before the house. The [image color plugin](https://hub.webette.org/plugins/image-color/) has already calculated the new background by the time the browser receives the page. Restore `02`.
+
+## Edit the project details
+
+In `Projets/00 My project`, create any of these files you need.
+
+| File | What to write |
+| --- | --- |
+| `description.webt` | One paragraph, such as “Two colors on the way to the market.” |
+| `tag.webt` | One tag per line, such as `photography` and `architecture` on separate lines. |
+| `created.webt` | A date such as `2025-07-10`. |
+| `01 Credits.md` | Links and credits in [Markdown](/features/augmented-markdown/#write-text). |
+
+Press **I** or click **Infos**. The project title comes from the folder. Rename it `00 On the way` to see the change. Press **Escape** to close the panel. Select a tag to filter projects, then select it again to clear the filter. **M** opens the menu.
+
+## Add a film and its cover
+
+Put `03 My film.mp4` and `03 My film.jpg` beside your pictures. The two names must match up to the extension, including the number. The cover appears once and opens the film.
+
+For a public Vimeo film, keep the JPEG. Replace the MP4 with `03 My film.vimeo.txt` and put the URL alone on one line. The site contacts Vimeo when the viewer opens the film.
+
+## Change the name, logo and contact details
+
+In [Site details](/reference/site-settings/#title-and-address), replace **Mica** with your name. Find `_logo` next to `Projets`.
+
+- Leave `_logo` free of images to show the name alone.
+- Add `symbole.png` for an image next to the name.
+- Add `logo.svg` to replace the entire signature. A logo takes precedence over a symbol.
+- Add `icone.png` to set a separate browser tab icon.
+
+Edit `01 À propos/01 Collection.md` and `02 Contact/01 Adresse.md`. Replace the sample address twice, in the text and after `mailto:`. Remove the italic note. Open **Contact** from the menu and check the email recipient.
+
+Before you [prepare a public copy](/cookbook/publish-a-folder/#prepare-a-copy), move any unwanted examples out of `Projets`. Keep the credits required by works you use.

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{#unless (home)}}{{#if (eq entry.route collection.route)}}{{displayName collection}}{{else}}{{displayName entry}}{{/if}} · {{/unless}}{{say "webette documentation" "Manuel webette"}}</title>
-  <meta name="description" content="{{#if entry.description}}{{entry.description}}{{else if collection.description}}{{collection.description}}{{else}}{{say site.description 'Ce sont vos dossiers qui organisent votre site web.'}}{{/if}}">
+  <meta name="description" content="{{#if entry.description}}{{entry.description}}{{else if collection.description}}{{collection.description}}{{else}}{{say site.description 'Créer un site dans la console ou développer un thème, un plugin et une cartouche webette.'}}{{/if}}">
   {{#if (errorPage)}}
     <meta name="robots" content="noindex">
   {{else}}
@@ -22,28 +22,34 @@
   <header class="site-header">
     <a class="brand" href="{{say '/' '/fr/'}}"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">webette <span>{{say "docs" "manuel"}}</span></span></a>
     <nav class="site-nav" aria-label="{{say 'Sections' 'Rubriques'}}">
-      {{#each (sections)}}
-        <a href="{{route}}"{{#if (eq route @root.collection.route)}} aria-current="{{#if (eq route @root.entry.route)}}page{{else}}true{{/if}}"{{/if}}>{{displayName this}}</a>
-      {{/each}}
+      {{#with (manual)}}
+        {{#each sections}}
+          <a href="{{route}}"{{#if (eq route ../section.route)}} aria-current="{{#if (eq route ../current)}}page{{else}}true{{/if}}"{{/if}}>{{label}}</a>
+        {{/each}}
+      {{/with}}
     </nav>
     {{#unless (errorPage)}}
       <a class="language" lang="{{say 'fr' 'en'}}" hreflang="{{say 'fr' 'en'}}" href="{{address (say 'fr' 'en')}}">{{say "Français" "English"}}</a>
     {{/unless}}
   </header>
-  <div class="workspace">
-    <div class="desktop">{{> contents}}</div>
-    <details class="mobile">
-      <summary>{{say "Contents" "Sommaire"}}</summary>
-      {{> contents}}
-    </details>
-    <main id="main">
-      {{> (lookup . "layoutName")}}
-    </main>
-  </div>
+  {{#if (home)}}
+    <main id="main" tabindex="-1" class="home">{{> (lookup . "layoutName")}}</main>
+  {{else}}
+    {{#with (manual)}}
+      <div class="workspace{{#if headings}} with-outline{{/if}}">
+        <div class="library">
+          {{> search}}
+          {{> contents}}
+        </div>
+        {{#if headings}}{{> outline}}{{/if}}
+        <main id="main" tabindex="-1">{{> (lookup @root "layoutName") @root}}</main>
+      </div>
+    {{/with}}
+  {{/if}}
   <footer>
     <a href="{{say 'https://webette.org/' 'https://webette.org/fr/'}}">webette.org</a>
-    <a href="{{say 'https://hub.webette.org/' 'https://hub.webette.org/fr/'}}">{{say "Cartridges and plugins" "Cartouches et extensions"}}</a>
-    <a href="{{say '/' '/fr/'}}">{{say "webette documentation" "Manuel webette"}}</a>
+    <a href="{{say 'https://hub.webette.org/' 'https://hub.webette.org/fr/'}}">{{say "Cartridges and plugins" "Cartouches et plugins"}}</a>
+    <a href="{{say '/cookbook/' '/fr/cookbook/'}}">{{say "Worked examples" "Projets et exemples"}}</a>
     <a href="https://tangled.org/artwo.xyz/webette/tree/main/websites/documentation{{say '' '/fr'}}">{{say "Source on Tangled" "Source sur Tangled"}} <span aria-hidden="true">↗</span></a>
   </footer>
   {{{liveReloadScript}}}

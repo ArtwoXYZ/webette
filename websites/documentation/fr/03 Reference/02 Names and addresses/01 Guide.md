@@ -1,29 +1,42 @@
-# Noms et adresses
+# Noms, slugs et adresses
 
-Prenons le dossier `02 Un été à Dieppe` dans la collection `01 Carnets`. webette retient plusieurs formes du même nom.
+Le dossier `Articles/01 Mon article` donne une page à l’adresse `/articles/mon-article/`. Changer le numéro déplace la page dans la liste. Changer les mots du dossier peut modifier l’adresse. Pour corriger seulement le titre visible, utilisez [name.webt](/fr/features/names-and-descriptions/#changer-le-titre).
 
-- `rawName` reprend le nom du dossier sur le disque, `02 Un été à Dieppe`.
-- `name` enlève le numéro de classement et donne `Un été à Dieppe`.
-- `slug` donne la forme courte `un-ete-a-dieppe`.
-- `route` donne l’adresse depuis la racine du site, `/carnets/un-ete-a-dieppe/`.
-- `displayName` contient le titre facultatif inscrit dans `name.webt`. Il laisse l’adresse intacte.
+## Champs à utiliser
+
+| Besoin | Champ et exemple |
+| --- | --- |
+| Retrouver le dossier sur le disque | `path` → `Articles/01 Mon article` |
+| Garder le préfixe de tri | `rawName` → `01 Mon article` |
+| Lire le nom sans numéro | `name` → `Mon article` |
+| Lire le titre personnalisé | `displayName` si `name.webt` existe |
+| Identifier l’entrée dans sa collection | `slug` → `mon-article` |
+| Écrire un lien HTML | `route` → `/articles/mon-article/` |
+
+Dans un template, le [helper displayName](/fr/reference/template-helpers/#noms-et-valeurs) choisit le titre personnalisé ou le nom ordinaire. Utilisez `route` pour les liens, même si vous connaissez le slug.
 
 ## Ordre de lecture
 
-webette compare les nombres en début de nom. `2. Nord` précède donc `10. Sud`. Pour obtenir le titre, webette enlève le nombre ainsi que les espaces, points, tirets et traits de soulignement qui le suivent. Un dossier appelé simplement `2026` garde son numéro comme titre. Pour faire figurer une date au début d’un titre plus long, indiquez le titre dans `name.webt`.
+Avec le tri par nom, `2. Ma page` précède `10. Mon article`. Pour obtenir le titre, webette retire le numéro initial ainsi que les espaces, points, tirets et traits de soulignement qui le suivent. Un dossier appelé simplement `2026` garde son numéro comme titre. Pour un bloc, l’extension disparaît aussi. `03 Ma photo.jpg` donne **Ma photo**.
 
-Pour un bloc, l’extension permet à webette de choisir comment lire le fichier. Elle disparaît du titre. Le bloc `03 La jetée.jpg` s’appelle donc **La jetée**.
+Un [tri par date](/fr/reference/site-configuration/#tri) peut changer l’ordre sans toucher aux noms.
 
-## Adresse
+## Calcul du slug
 
-webette passe le nom en minuscules, enlève les accents décomposables et remplace chaque suite de caractères en dehors de `a–z` et `0–9` par un tiret. Il retire les tirets au début et à la fin. Si le résultat est vide, il utilise `untitled`. Vous pouvez choisir un nom court en alphabet latin pour le dossier et conserver la graphie d’origine dans `name.webt`.
+webette retire les accents décomposables, convertit `ß`, `æ` et `œ` en `ss`, `ae` et `oe`, puis passe en minuscules. Chaque suite de caractères autres que `a–z` et `0–9` devient un tiret. Les tirets aux extrémités disparaissent. Si rien ne reste, le slug vaut `untitled`.
 
-Deux dossiers voisins, `Café` et `Cafe`, donneraient la même adresse. webette ajoute alors un numéro. Si `Cafe-2` existe déjà, le deuxième café reçoit `cafe-3`. Une collection garde son adresse quand une entrée voisine porte le même nom. Si vous imposez deux fois la même adresse, webette arrête la génération et indique le conflit.
+`01 Ma page d’été` donne `ma-page-d-ete`. Pour un titre dans un autre alphabet, vous pouvez garder un nom court en alphabet latin sur le disque et mettre le titre complet dans `name.webt`.
 
-`Travail/Photos` et `Vacances/Photos` se terminent tous deux par `/photos/`. Indiquez le chemin complet pour viser le bon album, par exemple `[Un jour de repos](collection: Vacances/Photos, entry: Dimanche)`. Dans les modèles, utilisez `route` pour les liens. Le `slug` d’une collection est unique dans tout le site. Vous pouvez vérifier les [données du site](/fr/reference/model-and-history/) après un déplacement.
+## Conflits et sous-dossiers
+
+Deux dossiers voisins `Café` et `Cafe` demandent tous les deux `cafe`. webette ajoute un numéro. Si `Cafe-2` existe aussi, le second café reçoit `cafe-3`. Une collection garde la priorité sur une entrée voisine. Deux routes explicitement configurées à la même adresse arrêtent le build.
+
+Les collections `Projets/Photos` et `Archives/Photos` peuvent toutes deux finir par `/photos/`. Leur `slug` reste unique dans le site. `routeSlug` indique le segment local quand il diffère. Pour [lier une page en Markdown](/fr/features/augmented-markdown/#lier-deux-pages), précisez le chemin de la collection, par exemple `[Ma photo](collection: Archives/Photos, entry: Ma photo)`.
 
 ## Dossiers réservés
 
-Utilisez `index` pour un texte d’introduction, `_templates` pour les modèles, `_assets` pour les [médias d’une collection](/fr/features/collection-assets/) et `_public` pour les fichiers produits. Les dossiers cachés et les noms qui commencent par un trait de soulignement restent à l’écart des pages ordinaires.
+`index` fournit une [introduction](/fr/features/navigation-and-indexes/#introduire-une-rubrique). Les noms qui commencent par `.` ou `_` restent hors des pages ordinaires. Les cartouches utilisent notamment `_templates` pour le thème, `_plugins` pour les plugins et `_assets` pour les [médias d’une collection](/fr/features/collection-assets/#preparer-le-dossier). `_public` contient le résultat du build.
 
-Voir [Titres et descriptions](/fr/features/names-and-descriptions/) pour modifier ce que les lecteurs voient.
+## Noms portables
+
+Pour un dossier créé par la console ou un [fichier de cartouche](/fr/reference/cartridge-format/#zip-refuse), évitez les espaces aux extrémités, les noms commençant ou finissant par un point, les caractères de contrôle et `< > : " / \ | ? *`. Les noms Windows `CON`, `PRN`, `AUX`, `NUL`, `COM1` à `COM9` et `LPT1` à `LPT9` sont réservés, même avec une extension.

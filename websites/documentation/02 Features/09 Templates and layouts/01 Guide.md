@@ -1,10 +1,10 @@
-# Templates and layouts
+# Edit a theme
 
-Your entries supply the words and pictures. A template decides where they appear. You can write, rearrange and remove pages from a starter without editing its templates.
+In [My site](/concept/start/#open-the-sample-cartridge), every page shares the same header. Only article pages link back to **Articles**. That difference is a clue to which file to edit.
 
-## Open the template folder
+## Find the right template
 
-In a starter, open `_templates`. The wrapper holds the document around each page. A layout decides how to present an entry, an index or an error. A partial is a piece of a template you want to use more than once.
+Open `_templates`. A **template** is a `.hbs` file that webette fills with site data. Together these files, the CSS and other assets make up the theme.
 
 ```text
 _templates/
@@ -18,12 +18,26 @@ _templates/
 └── assets/style.css
 ```
 
-## Try a small change
+| I want to change… | File in this theme |
+| --- | --- |
+| The header on every page | `wrapper/wrapper.hbs`, the shared **wrapper** |
+| The article list or home page | `layout/index.hbs`, the **layout** for indexes |
+| The article heading and back link | `layout/post.hbs`, also used for top-level pages |
+| The audio player wherever it appears | `partial/blocks.hbs`, a **partial** both layouts reuse |
+| The link color | `assets/style.css`, the stylesheet |
 
-In the blog starter, open `layout/post.hbs`. Find `{{displayName entry}}` and add a word in front of it. Save the layout while Test is running. Look at two posts. Both titles should change, and the folder names should stay as they were.
+## Change article headings
 
-## Choose a different layout
+In `_templates/layout/post.hbs`, replace `<h1>{{displayName entry}}</h1>` with this line.
 
-Open **Settings → Site settings → Templates** to choose a default layout from the files already in your site. You can also give one page its own layout in `webette.config.ts`.
+```hbs
+<h1>{{#if collection}}Article · {{/if}}{{displayName entry}}</h1>
+```
 
-Use [Template context](/reference/template-context/) to see the fields available on each page. [Template helpers](/reference/template-helpers/) lists the ways to display them.
+Open **My article** in **Test → Website**. The heading now reads **Article · My article**. The prefix applies to pages in collections. If you added [My page](/concept/everything-is-a-folder/#create-my-page) at the top level, its title stays the same. The text between braces is Handlebars, the template language.
+
+## Change the link color
+
+In `_templates/assets/style.css`, replace `--accent: #ad3926;` with `--accent: #275b92;`. Save and check the **Articles** link on the home page. Other links that use the same color have changed too.
+
+To switch to a different file already in the site, open [Settings → Site settings → Templates](/reference/site-settings/#page-layout). To go further, [give the home page its own layout](/cookbook/change-the-home-page/#create-a-layout) or [create your own theme](/developers/templates/#create-a-partial).

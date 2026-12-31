@@ -1,31 +1,80 @@
-# Tags and dates
+# Add tags and a date
 
-Add `tag.webt` inside an entry. Write one tag per line. A post can belong to more than one topic.
+A tag groups articles from different sections without moving their folders. To try it, open `Articles/01 My article` in [My site](/concept/start/#open-the-sample-cartridge). The engine reads tags directly. To choose a publication date, we’ll use [a plugin](#set-a-date).
+
+## Label an article
+
+Save a `tag.webt` file next to `01 Text.md`. Write one tag per line.
 
 ```text
-photographs
-letters
-the river
+seedlings
+kitchen
 ```
 
-A template can read `entry.tags` and show those words as links. With tag pages enabled, readers can follow a tag across collections or inside one section. The tutorial includes working tag layouts in `_templates/layout`.
-
-Unlisted pages stay out of tag lists. Two tags with the same spelling in a URL, such as `C#` and `C++`, get distinct addresses. Use the `tagRoute` helper to link to the right one.
-
-## Show tags in a layout
+In `_templates/layout/post.hbs`, put this loop right after the closing `</h1>` tag.
 
 ```hbs
 {{#each entry.tags}}
-  <span>{{this}}</span>
+  <span>#{{this}}</span>
 {{/each}}
 ```
 
-The starter sites turn off tag page generation. Add the tag layouts and choose your settings before linking to those pages. Plain labels work without tag pages.
+In **Test → Website → Articles → My article**, you should see **#seedlings #kitchen**. Stop here if you just want labels. The course theme leaves tag pages disabled.
 
-## Keep the date of an old post
+## Generate tag pages
 
-webette remembers the first build of an entry and the last time its content changed. Install the [Entry dates plugin](/features/plugins/) if you want to set them yourself.
+Create these two files. The first lists all tags and the second lists the articles with a particular tag.
 
-Save `2026-10-14` in `created.webt` and the date of your revision in `updated.webt`. You can also give a time with its time zone, such as `2026-10-14T18:30:00+02:00`. The revision must be on or after publication.
+**`_templates/layout/tag-index.hbs`**
 
-These dates are available to templates, date sorting and the sitemap. Removing a marker restores the automatic date for that field.
+```hbs
+<h1>{{entry.name}}</h1>
+<ul>
+  {{#each tags}}
+    <li><a href="{{tagRoute this ../collection}}">{{this}}</a></li>
+  {{/each}}
+</ul>
+```
+
+**`_templates/layout/tag-page.hbs`**
+
+```hbs
+<h1>#{{tag}}</h1>
+<ul>
+  {{#each entries}}
+    <li><a href="{{route}}">{{displayName this}}</a></li>
+  {{/each}}
+</ul>
+```
+
+In `webette.config.ts`, change `"generatePages": false` to `"generatePages": true` under `tags`. In `layout/post.hbs`, replace the label loop with this one.
+
+```hbs
+{{#each entry.tags}}
+  {{#if @root.tagPagesEnabled}}
+    <a href="{{tagRoute this}}">#{{this}}</a>
+  {{else}}
+    <span>#{{this}}</span>
+  {{/if}}
+{{/each}}
+```
+
+Restart **Test** and click **#seedlings**. You land on `/articles/tag/seedlings/`, which lists articles in this section. For matches across all sections, open `/tag/seedlings/`. The indexes are at `/articles/tag/` and `/tag/`.
+
+`tagRoute` handles similar slugs such as those for `C#` and `C++`. Lists leave out [unlisted pages](/features/draft-ignore-and-unlisted/#share-a-page-by-address). To limit which pages you build, see [tag configuration](/reference/site-configuration/#tags).
+
+## Set a date
+
+The engine records the first build and the last change. To preserve the date of an older article, [install the dates plugin](/features/plugins/#install-a-plugin).
+
+1. Inside `Articles/01 My article`, create `created.webt` containing just `2025-03-08`.
+2. If you know the revision date, put it in `updated.webt`. You can include a time and offset, as in `2025-03-15T12:30:00+01:00`. The revision cannot predate publication.
+3. In `_templates/layout/post.hbs`, add this line below the heading and rebuild.
+
+```hbs
+<time datetime="{{entry.createdAt}}">{{formatDate entry.createdAt dateStyle="long"}}</time>
+```
+
+Check the date on the page and the `createdAt` value in [the article JSON](/reference/model-and-history/#find-a-page). A date with no time means midnight UTC. Depending on the build computer’s time zone, the displayed date may be a day earlier. For a precise local time, include the offset as in the revision example.
+
+Sorting and the sitemap use these dates. Remove the corresponding file to restore the automatic date.

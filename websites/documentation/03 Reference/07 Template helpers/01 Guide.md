@@ -1,68 +1,83 @@
-# Template helpers
+# Handlebars helpers
 
-webette adds helpers to the usual Handlebars set. Read [Template context](/reference/template-context/) to check which objects are available on a page.
+A **helper** is a function you call in a template. `{{displayName entry}}` passes the `entry` object to `displayName` and inserts the resulting title. A call in parentheses can also be an argument to another helper, as in `{{#if (eq type "image")}}`.
 
-## Find a value
+The available objects depend on the [page context](/reference/template-context/#shared-context). The helpers below work alongside the [built-in Handlebars helpers](https://handlebarsjs.com/guide/builtin-helpers.html).
 
-- `eq a b` and `neq a b` compare two values strictly. `in value list` checks membership of an array.
-- `first list` returns the first item. `firstBlockOfType blocks "image"` returns the first image block.
-- `withCollection` takes a collection slug, ID or route. `withEntry` accepts an entry slug, ID or route. Prefer a route if more than one entry has the same name.
-- `menu` builds a tree for the page. See [Navigation plans](/reference/navigation-plans/).
+## Names and values
+
+| Call | Result |
+| --- | --- |
+| `displayName entry` | Title from [`name.webt`](/features/names-and-descriptions/#change-the-title), falling back to `name`. With no argument, uses the current object. |
+| `eq a b`, `neq a b` | Strict equality or inequality. |
+| `in "seedlings" entry.tags` | True when the array contains `"seedlings"`. |
+| `first entries` | First item in an array. |
+| `firstBlockOfType blocks "image"` | First block of this type at the given level. |
+
+## Entries and collections
+
+`withEntry` and `withCollection` look up a target by slug, ID or route. Inside the block, `this` is the result. If two articles have the same slug, supply the whole route. A missing target produces no output.
+
+On the home page of [My site](/concept/start/#open-the-sample-cartridge), this code produces a “My article” link followed by “· Articles”. Inside `withEntry`, `@collection` is the section the entry belongs to.
 
 ```hbs
-{{#withEntry "/posts/welcome/"}}
+{{#withEntry "/articles/my-article/"}}
   <a href="{{route}}">{{displayName this}}</a>
   {{#if @collection}} · {{displayName @collection}}{{/if}}
 {{/withEntry}}
 ```
 
-## Display a name
+For nested links, see [`menu` and its options](/reference/navigation-plans/#automatic-menu).
 
-`displayName` prefers a label from `name.webt`, then the object's name. Use `upper`, `lower`, `capitalize` and `titleCase` for letter case. `truncate` cuts long text at a character limit and appends a dot. `match` returns a regular expression's first capture or the match itself.
+## Text and HTML
 
-```hbs
-{{displayName entry}}
-{{upper site.title}}
-{{truncate entry.description 90}}
-{{match "Issue 24" "([0-9]+)"}}
-```
-
-`nl2br` turns line breaks into HTML breaks. `safe` inserts raw HTML. Only use these helpers with trusted content. To keep plain text escaped and still show line breaks, use double braces and `white-space: pre-line` in your CSS.
+- `upper` and `lower` change the case of the whole string. `capitalize` uppercases the first letter. `titleCase` works word by word.
+- `{{truncate entry.description 90}}` keeps up to 90 characters and adds a period when it cuts text.
+- `{{match "Article 24" "([0-9]+)"}}` returns `24`. A third argument sets the regex flags. The result is the first captured group, the full match if there’s no group, or an empty string on failure.
+- `safe` inserts raw HTML. `nl2br` converts line breaks to `<br>` and passes through other HTML. Reserve both for trusted content. To keep line breaks in plain text, use `{{content.raw}}` and `white-space: pre-line` in CSS.
 
 ## Dates and calculations
 
-`formatDate` uses the site language unless you set `locale`. `fromNow` computes a phrase such as “yesterday” at build time. It stays that way until the next build.
+`formatDate` uses the site language unless you pass `locale`. Both `dateStyle` and `timeStyle` accept `short`, `medium`, `long` or `full`. `fromNow` calculates a relative time during the build. “Yesterday” stays “yesterday” until you rebuild.
 
 ```hbs
 {{formatDate entry.createdAt dateStyle="long"}}
-{{formatDate entry.updatedAt locale="fr" timeStyle="short"}}
+{{formatDate entry.updatedAt locale="en" timeStyle="short"}}
 {{fromNow entry.updatedAt}}
 ```
 
-Use `add`, `subtract`, `multiply` and `divide` for two numbers. `percent` takes a part, a total and an optional number of decimal places. `{{percent 1 3 2}}` gives `33.33`.
+`add`, `subtract`, `multiply` and `divide` take two numbers. `{{percent 1 3 2}}` returns `33.33`. The third argument sets the decimal places. Division by zero returns an empty string.
 
 ## Tags
 
-Use `getCollectionTags collection` or `getSiteTags` to collect topics. `collectAllEntries collections` gathers entries. `filterByTag` accepts `tags` and a `mode` of `"and"` or `"or"`. `slugifyTag` makes the slug and `tagRoute` builds the address. Enable [tag pages](/features/tags-and-dates/) before linking to them.
+In `layout/index.hbs`, inside `{{#if collection}}`, this loop selects entries with **both** tags.
 
 ```hbs
-{{#each entry.tags}}
-  <a href="{{tagRoute this}}">{{this}}</a>
+{{#each (filterByTag entries tags="seedlings,kitchen" mode="and")}}
+  <a href="{{route}}">{{displayName this}}</a>
 {{/each}}
 ```
 
-## Images and template assets
+`filterByTag` takes an array or a comma-separated list of tags. With the default `mode="or"`, one match is enough. To filter the entire site, pass `(collectAllEntries collections)` in place of `entries`.
 
-`imageSrc` gives you the URL of a variant. `image` writes an image element. Set `figure=true` for a figure with a caption. Other options include `alt`, `class`, `title`, `loading`, `sizes` and `figureClass`. The helper uses the available variants to build a source set.
+`getSiteTags` and `getCollectionTags collection` list tags. `slugifyTag` returns the slug and `tagRoute` the URL. [Enable tag pages](/features/tags-and-dates/#generate-tag-pages) before linking to them.
+
+## Images and assets
+
+`imageSrc` returns a URL and `image` outputs HTML. Pass `variant="medium"` to either for this [variant](/reference/media-settings/#choose-a-variant). Here `with` skips the block if the page has no photo.
 
 ```hbs
 {{#with (firstBlockOfType blocks "image")}}
-  {{image this variant="medium" alt="The pier at dawn" figure=true caption="6 am"}}
+  {{image this variant="medium" alt="Three pots by the window" figure=true caption="Planting day"}}
 {{/with}}
 ```
 
-`asset` joins a theme file to its public base. `renderLayout` renders a layout partial with the current context.
+`image` accepts `alt`, `class`, `id`, `title`, `loading`, `decoding`, `sizes` and `data-*` attributes. With `figure=true`, `caption` provides the caption and `figureClass` sets the container class.
 
-```hbs
-<link rel="stylesheet" href="{{asset 'css/style.css'}}">
-```
+`{{asset 'style.css'}}` gives `/assets/style.css` with the [course configuration](/reference/site-configuration/#templates-and-assets). With no public base the helper keeps its input string.
+
+## HTML document
+
+`{{renderLayout layoutName}}` renders a partial with the root context. The [course wrapper](/reference/template-context/#wrapper) uses Handlebars’ dynamic partial syntax in the same spot.
+
+In `<head>`, `{{renderSocialHead}}` adds Open Graph and Twitter sharing metadata if `site.social` is configured. For instance, add `social: { defaultDescription: "A year of growing seedlings" }` **inside** `site`. With `injectHead: false` the helper returns nothing.

@@ -1,19 +1,17 @@
-# Site configuration
+# webette.config.ts
 
-The file `webette.config.ts` lives in the site folder. It exports a single object. webette loads it again at each build. It can execute code, so review any copy you receive with a site or a plugin.
+This TypeScript file at the top level of the site exports one default object. webette reloads it at build time. It can execute code on your computer, so read it before previewing someone else’s site.
 
-Here is a complete example for a site with a folder called `Posts` and five template files. Adapt the file names to your theme.
+## Minimal file
+
+This configuration works in a folder that already contains the [course theme](/developers/templates/#check-the-theme). It declares all five templates so the build completes without warnings. If your folder is empty, [create the site files first](/developers/first-site/#install-the-engine).
 
 ```ts
 export default {
-  site: {
-    title: "At the pier",
-    lang: "en",
-    url: "https://example.org",
-    author: "Cam",
-  },
+  site: { title: "My site", lang: "en" },
   templates: {
     root: "_templates",
+    assets: { dir: "assets", publicBase: "/assets" },
     default: {
       wrapper: "wrapper/wrapper.hbs",
       layout: "layout/post.hbs",
@@ -22,46 +20,71 @@ export default {
       accessForbidden: "layout/access-forbidden.hbs",
     },
   },
-  sorting: { entries: { type: "updated", order: "desc" } },
-  markdown: { externalLinks: false },
   tags: { generatePages: false },
 };
 ```
 
+The remaining snippets are **fields inside this object**. Replace the corresponding field if it already exists. To distribute a cartridge, use the [configuration required by the format](/reference/cartridge-format/#site-configuration), including its exact formatting.
+
 ## Site and collections
 
-The `site` object reaches templates as `site`. webette supplies `My Webette site` and `en` when the title or language is missing. Extra fields are available to templates. Keep passwords and tokens out of these values and the exported model.
+| Key | Purpose |
+| --- | --- |
+| `site.title`, `site.lang` | Default to `"My Webette site"` and `"en"`. Use `{{site.title}}` and `{{site.lang}}` in templates. |
+| `site.url` | [Public site address](/features/sitemap-and-server-settings/#public-address), such as `"https://example.org"`. |
+| `site.author` and custom fields | Available to templates. Keep passwords and tokens out of the model. |
+| `collections` | Folder-specific rules. The key or its `path` field matches the relative path, including any numeric prefix. |
 
-`collections` lets you change a section without renaming its folder. Match the folder by its relative `path` or use the path as the key. A custom `name` affects the default slug. For a label alone, use [name.webt](/features/names-and-descriptions/).
+To serve the `Articles` folder at `/journal/`, give it an explicit name and slug. All its article URLs change too. To change only the label, use [`name.webt`](/features/names-and-descriptions/#change-the-title).
 
 ```ts
 collections: {
-  letters: { path: "01 Posts", name: "Letters", slug: "letters" },
+  journal: { path: "Articles", name: "Journal", slug: "journal" },
 },
 ```
 
-## Order and topics
+## Sorting
 
-Use `sorting.type` with `name`, `created` or `updated` and `sorting.order` with `asc` or `desc`. The default is ascending name order, with numeric prefixes first. You can apply an order just to `collections`, `entries` or `blocks`. For imported articles, see [Tags and dates](/features/tags-and-dates/).
+`sorting.type` accepts `"name"`, `"created"` or `"updated"`. `sorting.order` takes `"asc"` or `"desc"`. The default is ascending name order, including numeric prefixes. Use `sorting.collections`, `sorting.entries` and `sorting.blocks` to set each level separately.
 
-Set `tags.generatePages` to `false` to keep tags as metadata. When generating tag pages, `tags.pages` can enable or disable `siteIndex`, `siteTag`, `collectionIndex` and `collectionTag` individually. Match your links to the pages you generate.
+To show the most recently revised articles first without reversing their paragraphs, use this rule on the original site. Here `articles` is the collection slug.
+
+```ts
+sorting: {
+  entries: {
+    custom: [{ collection: "articles", type: "updated", order: "desc" }],
+  },
+},
+```
+
+An `entries.custom` rule targets a collection. A `blocks.custom` rule can also target an `entry`. To control the dates, [set the publication date](/features/tags-and-dates/#set-a-date).
 
 ## Templates and assets
 
-The paths in `templates.default` start inside `templates.root`. Add `templates.assets` to copy theme files. For example `{ dir: "assets", publicBase: "/assets" }` gives the [asset helper](/reference/template-helpers/) a public base. `templates.custom` selects more specific layouts. See [Template context](/reference/template-context/) and [Change the home page](/cookbook/change-the-home-page/).
+Paths in `default` start at `templates.root`. Without a site override, the default template folder is `templates`. The [minimal file](#minimal-file) uses `_templates`. Its `wrapper` provides the HTML document, `layout` renders entries, and `index` renders lists. `notFound` handles missing pages and `accessForbidden` handles denied access.
 
-## Text and media
+`templates.assets` copies the contents of `_templates/assets`. The [`asset` helper](/reference/template-helpers/#images-and-assets) uses `publicBase` to build URLs. Use `templates.custom` to [assign a layout to an index or entry](/reference/template-context/#layout-selection).
 
-- `markdown.treatTxtAsMarkdown` controls how to read `.txt` files.
-- `markdown.headingShift` adjusts heading levels. Read the resulting page outline after changing it.
-- `markdown.externalLinks` can be `false` to leave external links in the current tab.
-- `markdown.remarkPlugins` accepts extra remark plugins for the Markdown pass. Make the packages available to Bun before using them.
-- `images`, `audio` and `video` control [media files](/reference/media-settings/).
+## Markdown and media
+
+| Key | Purpose |
+| --- | --- |
+| `markdown.treatTxtAsMarkdown` | Set to `true` to process `.txt` files as Markdown too. |
+| `markdown.headingShift` | Adjusts heading levels. With `1`, `#` becomes `<h2>`. |
+| `markdown.externalLinks` | With `false`, external links open in the current tab. |
+| `markdown.remarkPlugins` | remark plugins for Markdown processing. Install the required packages in the build environment. |
+| `images`, `audio`, `video` | [Formats, sizes and output folders](/reference/media-settings/#images). |
+
+## Tags
+
+With `tags.generatePages: false`, entries still carry tags. Tag page generation is on by default in the engine. [Create both layouts](/features/tags-and-dates/#generate-tag-pages) before enabling it in the course theme.
+
+`tags.pages` accepts `siteIndex` and `siteTag` for the site, `collectionIndex` and `collectionTag` for each collection. Each is a boolean. `tags.scopedLinks: false` favors site-wide pages for implicit links. Check that you generate the matching destinations.
 
 ## Plugins
 
-Choose a folder with `plugins: { dir: "_plugins" }` or list the files explicitly. The keys under `pluginConfig` match plugin IDs. See [Write a plugin](/reference/write-a-plugin/) for working examples.
+`plugins` accepts an array of file paths or an object such as `{ dir: "_plugins" }`. Keys in `pluginConfig` match plugin IDs. See [Install a plugin](/features/plugins/#install-a-plugin) for how to choose and check this code.
 
-## If a build stops
+## Setting precedence
 
-An absent config uses defaults. A file that fails to load or lacks a default object stops the build. Fix the file and run the build again. If a valid value seems to have no effect, look for a more specific choice in [Site settings](/reference/site-settings/).
+An absent file leaves defaults in place. A syntax error or invalid export stops the build. If a change seems to have no effect, check [settings saved by the console](/reference/site-settings/#where-are-my-choices-saved). For the port or output folder, see the [tool configuration](/reference/tool-configuration/#which-file-loads).

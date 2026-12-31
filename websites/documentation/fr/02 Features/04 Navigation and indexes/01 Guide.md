@@ -1,34 +1,37 @@
-# Menus et index
+# Organiser le menu et les index
 
-webette peut créer un index à la racine `/` et à l’adresse de chaque collection. Le modèle choisit ce que l’on y voit. Un journal peut afficher le titre des billets, un portfolio la première photo de chaque projet.
+Ouvrez [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel). La page d’accueil affiche un **menu** avec un lien vers Articles. Cliquez dessus. La page qui réunit les articles est l’**index de la collection**. Sa liste se met à jour quand vous ajoutez un dossier d’article.
 
-## Ajoutez une introduction
+## Introduire une rubrique
 
-Créez un dossier `index` à la racine du site. Écrivez votre présentation dans `01 Bienvenue.md`. Le modèle de la page d’accueil reçoit ce texte dans `blocks`. Pour présenter une collection, placez le dossier `index` dans la collection concernée.
+1. Dans le dossier `Articles`, créez un dossier `index` à côté de `01 Mon article`.
+2. Enregistrez le texte ci-dessous dans `Articles/index/01 Introduction.md`.
+3. Dans **Test → Site web**, ouvrez **Articles**.
+
+```md
+Je raconte ici ce que je fais pousser dans ma cuisine.
+```
+
+La phrase apparaît entre le titre **Articles** et le premier lien de la liste. Il n’y a pas de lien « index » dans le menu.
 
 ```text
-Lettres/
+Articles/
 ├── index/
-│   └── 01 Présentation.md
-├── 01 Au petit jour/
-│   └── 01 Récit.md
-└── 02 Le retour/
-    └── 01 Récit.md
+│   └── 01 Introduction.md
+└── 01 Mon article/
+    └── 01 Texte.md
 ```
 
-Si vous déposez la présentation directement dans `Lettres`, la collection risque de devenir une entrée. Les deux lettres apparaîtront alors comme des groupes de blocs sur une seule page. Gardez bien l’introduction dans `index`.
+Si la liste a disparu, vérifiez l’emplacement du fichier. Du texte directement dans `Articles` peut en faire [une page avec des groupes de blocs](/fr/concept/everything-is-a-folder/#une-page-ou-une-rubrique). Le dossier `index` permet de présenter la rubrique sans changer son rôle.
 
-## Choisissez l’ordre de lecture
+## Choisir les liens du menu
 
-Une entrée peut contenir un fichier `navigation.webt`. Si le modèle sait afficher les blocs de navigation, il présentera les liens dans l’ordre de votre choix.
+- Pour [ajouter Ma page](/fr/concept/everything-is-a-folder/#creer-ma-page) à l’accueil, créez son dossier à côté de `Articles`.
+- Pour afficher **Mes textes** à la place de **Articles**, écrivez ce titre dans `Articles/name.webt`. L’adresse reste `/articles/`.
+- Pour changer l’ordre des articles, [numérotez les dossiers](/fr/cookbook/write-a-first-post/#changer-l-ordre). Pour retirer un article de la liste et garder son adresse, [ajoutez `unlisted.webt`](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse).
 
-```text
-name: Deux lettres
-- collection: Lettres
-  - entry: Le retour
-  - entry: Au petit jour
-```
+## Choisir soi-même l’ordre des liens
 
-Décalez chaque niveau de deux espaces. Laissez le fichier vide pour obtenir le menu de tout le site. Dans le modèle, la fonction `menu` peut également produire un menu qui suit l’évolution des dossiers.
+Pour proposer une sélection indépendante du menu, [écrivez une liste de lecture en Markdown](/fr/cookbook/make-a-reading-list/#choisir-les-liens).
 
-Consultez les [plans de navigation](/fr/reference/navigation-plans/) pour les filtres ou le guide [Changer la page d’accueil](/fr/cookbook/change-the-home-page/) pour choisir une autre mise en page.
+Vous développez un thème ? Le [helper `menu`](/fr/reference/navigation-plans/#menu-automatique) construit la liste à partir du site. Pour donner à l’auteur la main sur les intitulés et les niveaux, faites aussi afficher [les blocs `navigation.webt`](/fr/reference/navigation-plans/#liste-manuelle) dans le template.

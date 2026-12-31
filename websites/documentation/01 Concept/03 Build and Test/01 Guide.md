@@ -1,23 +1,27 @@
-# Build and Test
+# Preview a draft and build the site
 
-Use **Test** while you write. Use **Build** when you are ready to take a copy of the site elsewhere. Both use the same site folder.
+**Test**, **Build** and **Host** all start with the same folder. Use [the article about seedlings](/cookbook/write-a-first-post/#create-a-second-article) to see how they differ.
 
-## Test in the browser
+## Preview a draft
 
-1. Open a site folder. Press **Test**, then **Website**.
-2. Save an edit. webette rebuilds the preview and refreshes the browser when the update succeeds.
-3. Press **Folder** while the preview is running to open the source in your file manager. Press **Stop** to end the preview.
+1. If the preview has stopped, start **Test**. Press **Folder**.
+2. In `Articles/02 My other article`, [create an empty file](/concept/everything-is-a-folder/#check-the-file-name) named exactly `draft.webt`. Its presence marks the whole page as a draft.
+3. Under **Website → Articles**, open **My other article**. By default, you can still read both articles in the preview.
 
-The command line calls this mode `serve`. It includes drafts by default. It runs on your computer unless you explicitly share it. The preview has a small reload script and a local address. If an edit fails, read **Settings → Activity log**, fix the file and save it again.
+Has the article disappeared? Check whether [the preview includes drafts](/reference/site-settings/#preview). You can also switch drafts off to read the site as a visitor would.
 
-## Make the public version
+## Check the generated files
 
-Stop the preview. Press **Build**. The output folder, usually `_public`, contains HTML, styles and media. A normal build leaves out drafts and the reload script. Open the output folder from the confirmation on the screen.
+Press **Stop**, then **Build**. When the site is ready, choose **Open folder**. In `_public/articles`, you should see `my-article`. This build left out the `my-other-article` folder.
 
-Build once more after any preview before you copy files to a host. The preview and build use the same output folder. Copying a preview can expose a draft.
+Remove `draft.webt` from the original folder when you want to include the page. Press **Build** again. The second folder appears with an `index.html` file, the page a browser will read. Everything is still on your computer.
 
-## Protect your originals
+## Which folder should I keep?
 
-Keep your work outside `_public`. The default build replaces that folder. A file you add directly to it can disappear on the next successful build. Put custom styles in the template’s asset folder and pictures beside your text.
+| Folder | What to do with it |
+| --- | --- |
+| `my-site` | Keep it and back it up. Edit your text and pictures here. |
+| `my-site/_public` | Inspect the results of **Test** or **Build**. webette may replace this entire folder. |
+| The copy made by **Host** | Upload its contents to your web host. You can make another copy from the originals. |
 
-**Host** prepares a clean copy of the site or sends it to a server you have set up. [Publish a folder](/cookbook/publish-a-folder/) explains each option.
+Another preview may put drafts back in `_public`. This folder also holds local data. Use [a copy prepared for hosting](/cookbook/publish-a-folder/#prepare-a-copy) to put the site online.

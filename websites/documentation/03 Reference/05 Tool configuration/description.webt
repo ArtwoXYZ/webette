@@ -1,1 +1,1 @@
-Set logging, preview and output defaults for the command line.
+Set the preview server, logging and file replacement policy in webette.tool.ts.

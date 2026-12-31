@@ -1,33 +1,33 @@
 # Changer la page d’accueil
 
-Dans la [cartouche Blog](/fr/concept/learn-more/), un même modèle affiche l’accueil et la liste des billets à l’adresse `/posts/`. Vous pouvez séparer les deux.
+Dans [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel), `/` et `/articles/` utilisent tous les deux `_templates/layout/index.hbs`. On va afficher seulement le titre, une introduction et un lien sur l’accueil, tout en gardant la rubrique Articles telle quelle.
 
-## Changez d’abord le texte
+## Changer le texte seul
 
-Ouvrez `index/01 Introduction.md` dans le dossier du site. Remplacez le texte d’exemple par une phrase de présentation. Cliquez sur **Test** et vérifiez que seule l’introduction de la page d’accueil a changé.
+Modifiez la première phrase de `index/01 Accueil.md`. Dans **Test → Site web**, ouvrez l’accueil puis **Articles**. Seul l’accueil a changé. Si vous souhaitiez simplement y écrire, vous avez terminé.
 
-## Créez un modèle
+## Créer un layout
 
-Créez le fichier `_templates/layout/home.hbs` pour remplacer la liste des billets par un seul lien. Il reprend le fragment `blocks` fourni avec la cartouche.
+Créez `_templates/layout/home.hbs`. Ce template utilise le [partial `blocks`](/fr/developers/templates/#creer-un-partial) du thème. Les lignes dans `{{#each collections}}` se répètent pour chaque rubrique du site.
 
 ```hbs
-<main id="main">
-  <header class="intro">
-    <h1>{{site.title}}</h1>
-    {{> blocks}}
-  </header>
-  {{#each collections}}
-    <p><a href="{{route}}">Lire les billets →</a></p>
-  {{/each}}
-</main>
+<h1>{{site.title}}</h1>
+{{> blocks}}
+{{#each collections}}
+  <p><a href="{{route}}">Explorer · {{displayName this}} →</a></p>
+{{/each}}
 ```
 
-## Indiquez à webette où s’en servir
+Enregistrez le fichier. L’accueil reste identique pour l’instant, car il utilise encore `index.hbs`.
 
-Dans `webette.config.ts`, repérez `"templates": {` et insérez cette ligne juste en dessous. Conservez la virgule finale. Si vous avez déjà une section `custom`, ajoutez-y la nouvelle option.
+## Affecter le layout à l’accueil
+
+Dans `webette.config.ts`, repérez `"templates": {`. Ajoutez cette ligne juste en dessous, en gardant la virgule. Si la clé `custom` existe, complétez son objet `index` avec la clé `root`.
 
 ```ts
 custom: { index: { root: "layout/home.hbs" } },
 ```
 
-Rechargez l’accueil et cliquez sur **Lire les billets**. Vous retrouvez la liste complète à l’adresse `/posts/`. Pour revenir à l’accueil d’origine, retirez la ligne que vous venez d’ajouter.
+Relancez **Test** et cliquez sur **Explorer · Articles →**. L’adresse se termine par `/articles/` et la liste contient toujours **Mon article**. Le titre du bandeau ramène à l’accueil.
+
+Pour revenir en arrière, retirez la règle ajoutée. Pour cibler une seule collection ou un article, consultez [le choix du layout](/fr/reference/template-context/#choix-du-layout).

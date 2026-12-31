@@ -1,8 +1,15 @@
-<article class="prose">
-  <a class="folder" href="{{collection.route}}">← {{displayName collection}}</a>
-  {{> body}}
-</article>
-<nav class="steps" aria-label="{{say 'Related topics' 'Poursuivre la lecture'}}">
-  {{#if prevEntry}}<a href="{{prevEntry.route}}" rel="prev"><span>← {{say "Previous" "Précédent"}}</span>{{displayName prevEntry}}</a>{{/if}}
-  {{#if nextEntry}}<a href="{{nextEntry.route}}" rel="next"><span>{{say "Next" "Suivant"}} →</span>{{displayName nextEntry}}</a>{{else}}<a href="{{collection.route}}"><span>{{say "Back to" "Revenir à"}} ↑</span>{{displayName collection}}</a>{{/if}}
-</nav>
+{{#with (manual)}}
+  <div class="trail">
+    <a href="{{section.route}}">← {{section.label}}</a>
+    {{#if course}}<span>{{say "Lesson" "Leçon"}} {{number}} / {{total}}</span>{{/if}}
+  </div>
+{{/with}}
+<article class="prose">{{> body}}</article>
+{{#with (manual)}}
+  {{#if course}}
+    <nav class="steps" aria-label="{{say 'Course' 'Parcours'}}">
+      {{#if prev}}<a href="{{prev.route}}" rel="prev"><span>← {{say "Previous" "Précédent"}}</span>{{prev.displayName}}</a>{{/if}}
+      {{#if next}}<a href="{{next.route}}" rel="next"><span>{{say "Next" "Suivant"}} →</span>{{next.displayName}}</a>{{else}}<a href="{{section.route}}"><span>{{say "All lessons" "Toutes les leçons"}} ↑</span>{{section.title}}</a>{{/if}}
+    </nav>
+  {{/if}}
+{{/with}}
