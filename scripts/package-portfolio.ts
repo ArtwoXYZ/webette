@@ -4,15 +4,16 @@ import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { packFiles } from "../packages/app/src/shared/cartridge";
-import { buildClean, checkPages, copySite } from "./check-sites";
+import { checkPages } from "./check-sites";
+import { buildClean, copySite } from "./site-build";
 import { folderContents } from "./package-hub";
 
 const temp = await mkdtemp(join(tmpdir(), "webette-mica-"));
 try {
   const project = join(temp, "Mica");
   await mkdir(project);
-  await copySite(resolve(import.meta.dir, "../starters/mica"), project);
-  const files = await folderContents(project, "Mica/");
+  await copySite(resolve(import.meta.dir, "../starters/portfolio"), project);
+  const files = await folderContents(project);
   const output = await buildClean(project, { destination: join(temp, "public") });
   const { routes, links } = await checkPages(output);
   const site = await folderContents(output);

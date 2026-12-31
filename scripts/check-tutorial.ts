@@ -16,7 +16,8 @@ import { mkdtemp, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { openTutorial } from "../packages/app/src/shared/tutorial";
 import * as path from "node:path";
-import { buildClean, checkPages } from "./check-sites";
+import { checkPages } from "./check-sites";
+import { buildClean } from "./site-build";
 import { loadSharp } from "../packages/engine/src/core/block-types/image/sharp-loader";
 import { diffReference, formatReference, type OutputFile } from "./tutorial-reference";
 

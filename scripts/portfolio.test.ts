@@ -6,7 +6,7 @@ import { buildPublic, createPreviewBuilder } from "../packages/engine/src/core/b
 import { loadSharp } from "../packages/engine/src/core/block-types/image/sharp-loader";
 import { testLogger, testSite } from "../packages/engine/src/core/test-site";
 
-const mica = join(import.meta.dir, "../starters/mica");
+const mica = join(import.meta.dir, "../starters/portfolio");
 
 function portfolio(files: Record<string, string | Uint8Array>) {
   const site = testSite(files);
@@ -101,10 +101,27 @@ test("a film and its cover take one place, a film without a cover still opens", 
   }
 });
 
+test("a Vimeo link needs a matching local cover and an exact public video URL", async () => {
+  const cover = await png(145, 52, 16, 255);
+  using site = portfolio({
+    "Projets/Clip/01 Film.vimeo.txt": "https://vimeo.com/123456\n",
+    "Projets/Clip/01 Film.png": cover,
+    "Projets/Clip/02 Still.vimeo.txt": "https://vimeo.com.example/123456",
+    "Projets/Clip/02 Still.png": cover,
+    "Projets/Clip/03 Other.vimeo.txt": "https://vimeo.com/123457",
+  });
+  await site.build();
+  const home = site.read("index.html");
+  expect(home).toContain("--image: #913410");
+  expect(home.match(/class="work\b/g)).toHaveLength(2);
+  expect(home.match(/data-vimeo="\d+"/g)).toEqual(['data-vimeo="123456"']);
+  expect(home).not.toContain("player.vimeo.com");
+});
+
 test("an animation has a real still in the page before any script runs", async () => {
-  const examples = join(mica, "Projets/04 Escales");
+  const examples = join(mica, "Projets/05 Galop");
   const file = readdirSync(examples).find(name => name.endsWith(".gif"))!;
-  using site = portfolio({ "Projets/Vol/Avion.gif": readFileSync(join(examples, file)) });
+  using site = portfolio({ "Projets/Galop/Cheval.gif": readFileSync(join(examples, file)) });
   await site.build();
   const home = site.read("index.html");
   const still = home.match(/<img src="\/([^"]+)" data-motion="[^"]+\.gif"/)?.[1];
@@ -119,7 +136,7 @@ test("the signature follows the files, keeping the home link and tab title named
     "Projets/Print/Poster.png": await png(33, 85, 23, 255),
     "01 Contact/Address.md": "Rennes",
     "webette.settings.json": JSON.stringify({ site: { title: "Lune & Orme" } }),
-    "_logo/symbole.svg": readFileSync(join(mica, "_logo/symbole.svg")),
+    "_logo/symbole.svg": '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><circle cx="10" cy="10" r="8"/></svg>',
   });
   const preview = createPreviewBuilder(site.root, { verbose: false }, testLogger);
   const home = () => site.read("index.html");

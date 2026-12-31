@@ -942,7 +942,7 @@ a:hover {
 .work-shelf {
   margin-top: 1.25em;
   display: grid;
-  grid-template-columns: 1fr 1.41fr;
+  grid-template-columns: 1.1fr 1fr;
   align-items: end;
   gap: 1em;
 }
@@ -2889,7 +2889,7 @@ img.mini {
 }
 
 .mini--mica > div { padding: 14% 12% 9%; }
-.mini--mica img { width: 100%; aspect-ratio: 5 / 7; object-fit: cover; margin-bottom: 12%; }
+.mini--mica img { width: 100%; aspect-ratio: 5 / 7; object-fit: contain; margin-bottom: 12%; }
 
 @media (max-width: 46rem) {
   /* One column: the title, then its drawing, then the items. */

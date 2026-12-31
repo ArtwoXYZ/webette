@@ -9,6 +9,7 @@
           </span></span>
         </a>
         <p>{{description}}</p>
+        {{#if (eq slug "portfolio")}}<a class="visit" href="{{asset 'portfolio'}}/">{{say "Explore Mica" "Visiter Mica"}} <span aria-hidden="true">↗</span></a>{{/if}}
         <a class="download" href="{{asset 'downloads'}}/starter-{{slug}}.zip" download>{{say "Download ZIP" "Télécharger le ZIP"}}<span class="sr-only"> {{say "for" "de"}} {{displayName this}}</span> <span aria-hidden="true">↓</span></a>
       </li>
     {{/each}}

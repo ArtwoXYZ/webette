@@ -15,6 +15,9 @@ export async function showcaseAssets() {
   for (const id of ["portfolio", "blog", "game"]) {
     await copy("cartridge/" + id + ".png", "starters/" + id + "/_starter/label.png");
   }
+  const portfolio = "websites/hub.webette.org/_templates/assets/portfolio/assets/images/projets/";
+  await copy("images/grotte.webp", portfolio + "see-america/deux-visiteurs-dans-une-grotte-bleue@small.webp");
+  await copy("images/chat-noir.webp", portfolio + "chats/le-chat-noir-de-rodolphe-salis@small.webp");
 
   // Only the synth and Artwo's MIDI parts. The lo-fi recording stays in the app.
   const entry = resolve(root, "console-theme.ts");

@@ -1,17 +1,17 @@
 # Choisir un modèle
 
-Chaque lien télécharge un ZIP. Dans webette, choisissez **Dossier → Insérer une cartouche**, ouvrez le ZIP et glissez la cartouche dans la fente. Vous pouvez aussi le décompresser dans un dossier vide. Le fichier README de chaque modèle propose un premier essai.
+Dans webette, choisissez **Dossier → Insérer une cartouche**, ouvrez le ZIP et glissez la cartouche dans la fente. Si elle contient des extensions, la console les affiche avant de créer le dossier. Elles s’exécutent sur votre ordinateur. Acceptez la cartouche uniquement si vous avez confiance en sa provenance.
 
 ## Six sites à modifier
 
 - [Carnet de voyage](https://hub.webette.org/assets/downloads/starter-carnet.zip) reprend les cartes postales de webette.org, en français.
 - [Blog](https://hub.webette.org/assets/downloads/starter-blog.zip) présente vos lettres, vos photos et vos notes dans l’ordre des dossiers.
-- [Portfolio](https://hub.webette.org/assets/downloads/starter-portfolio.zip) consacre une page à chaque projet.
+- [Portfolio](https://hub.webette.org/assets/downloads/starter-portfolio.zip) présente vos images et vos films. [Visitez Mica](https://hub.webette.org/assets/portfolio/) avant de télécharger la cartouche.
 - [Mur d’images](https://hub.webette.org/assets/downloads/starter-feed.zip) permet de juxtaposer photos et courts textes.
 - [Manuel](https://hub.webette.org/assets/downloads/starter-guide.zip) rassemble des leçons autour d’un sommaire.
 - [Jeu textuel](https://hub.webette.org/assets/downloads/starter-game.zip) vous invite à écrire une histoire où les choix des lecteurs décident de la suite.
 
-Les cinq derniers exemples sont en anglais. Ouvrez une page dans le navigateur, gardez son dossier à côté et renommez un fichier pour voir ce qui change.
+Mica et le carnet de voyage sont en français. Les quatre autres sites sont en anglais. Dans la dernière version de Webette Nightly, la notice de Mica se trouve dans **Réglages → Guide du site**.
 
 ## Comment ces sites sont faits
 

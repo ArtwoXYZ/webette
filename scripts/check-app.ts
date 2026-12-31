@@ -185,10 +185,9 @@ try {
 
   const workDir = fs.mkdtempSync(path.join(os.tmpdir(), "webette-check-"));
   const launcher = await install(installer, workDir);
-  fs.copyFileSync(
-    path.join(root, "websites/hub.webette.org/_templates/assets/downloads/starter-carnet.zip"),
-    path.join(workDir, "starter-carnet.zip")
-  );
+  for (const file of ["starter-carnet.zip", "starter-portfolio.zip"]) {
+    fs.copyFileSync(path.join(root, "websites/hub.webette.org/_templates/assets/downloads", file), path.join(workDir, file));
+  }
   const resultFile = path.join(workDir, "result.json");
   // The installed console should discover both sites without loading their code.
   const sites = path.join(workDir, "sites");
@@ -259,6 +258,11 @@ try {
     throw new Error("The installed edition does not match the requested build.");
   }
   if (!result.console?.ok) throw new Error(result.console?.error ?? "The console did not respond.");
+  const portfolio = path.join(workDir, "portfolio", "_public");
+  const home = await Bun.file(path.join(portfolio, "index.html")).text();
+  if (!/--image: #[a-f\d]{6}/.test(home) || !home.includes("portfolio.js") || fs.existsSync(path.join(portfolio, "_plugins"))) {
+    throw new Error("The installed portfolio did not build with its plugins.");
+  }
   if (await Bun.file(earlier).text() !== "Bonjour, moi c’est Camille.") {
     throw new Error("The new tutorial replaced earlier edits.");
   }

@@ -3,7 +3,8 @@ import { expect, test } from "bun:test";
 import { mkdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { testSite } from "../packages/engine/src/core/test-site";
-import { buildClean, checkPages, copySite } from "./check-sites";
+import { checkPages } from "./check-sites";
+import { buildClean, copySite } from "./site-build";
 
 const root = join(import.meta.dir, "..");
 

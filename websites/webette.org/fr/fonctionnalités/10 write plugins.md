@@ -2,7 +2,7 @@
 
 ### Une couleur par projet
 
-Dans le portfolio Mica, le fond de chaque page prend la couleur moyenne de l’image principale. Une extension la calcule au moment de créer le site. Le navigateur n’a plus qu’à l’afficher.
+Dans [Mica](https://hub.webette.org/assets/portfolio/), le bleu de la grotte d’Alexander Dux laisse place à l’ocre du Chat noir de Steinlen. Une extension calcule la couleur moyenne de la première image de chaque série et l’inscrit dans la page à la génération.
 
 ### RSS, vidéo et dates
 
