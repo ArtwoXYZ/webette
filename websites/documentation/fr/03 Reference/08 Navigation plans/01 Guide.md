@@ -41,7 +41,7 @@ Commencez à la marge. Un tiret ouvre un élément. Deux espaces de plus créent
 
 ## Options et filtres
 
-Au début du fichier, la première valeur `name:` non vide donne `content.data.name`. Un fichier vide ou un simple nom produit le menu automatique du site.
+Un fichier vide ou un simple `name:` produit le menu automatique du site. La première valeur non vide de `name:` fournit `content.data.name`. Sans nom, ce champ est absent. Le template ci-dessous donne alors au menu le nom accessible « Navigation ».
 
 Pour limiter la liste automatique à la collection courante, placez ce contenu dans le même fichier à la place du précédent.
 
@@ -52,18 +52,22 @@ collection: current
 hide collections: true
 ```
 
-Vous pouvez remplacer `current` par `Ma collection`. Placez les options avant le premier élément. Dans le helper, passez-les ainsi, `{{#menu hideEntries=true}}`.
+Vous pouvez remplacer `current` par `Ma collection`. Placez les options avant le premier élément. Le helper accepte les mêmes options en camelCase. Par exemple, `{{#menu hideEntries=true}}` affiche uniquement les collections.
 
 | Dans `navigation.webt` | Dans `menu` | Effet |
 | --- | --- | --- |
 | `hide collections: true` | `hideCollections=true` | Remonte les entrées d’un niveau. |
 | `hide entries: true` | `hideEntries=true` | Conserve les collections seules. |
-| `collections link: false` | `collectionsLink=false` | Marque les collections avec `link: false`. |
-| `entries link: false` | `entriesLink=false` | Fait de même pour les entrées. |
+| `collections link: false` | `collectionsLink=false` | Le partial affiche le titre des collections sans lien. |
+| `entries link: false` | `entriesLink=false` | Le partial affiche le titre des entrées sans lien. |
 | `exclude collections: ma-collection` | `excludeCollections="ma-collection"` | Retire une collection. Séparez plusieurs slugs par des virgules. |
 | `exclude entries: ma-collection/mon-entree` | `excludeEntries="ma-collection/mon-entree"` | Retire cette entrée. Un slug sans collection vise toutes ses occurrences. |
-| `include drafts: false` | `includeDrafts=false` | Écarte les brouillons de l’aperçu. |
+| `include drafts: false` | `includeDrafts=false` | Retire les brouillons du menu en aperçu. |
 | `include unlisted: true` | `includeUnlisted=true` | Inclut les entrées marquées `unlisted.webt`. À réserver aux listes qui doivent les montrer. |
+
+Si l’entrée de l’exemple contient `unlisted.webt`, **Préparer les pots** disparaît du menu, même si vous avez écrit la ligne vous-même. Les filtres s’appliquent après la lecture du plan.
+
+Pour afficher ce lien volontairement, ajoutez `include unlisted: true` au début de `navigation.webt`. Cette option vaut pour le plan entier. Un lien saisi dans un paragraphe Markdown échappe à ces filtres.
 
 ## Rendu des liens
 
@@ -88,14 +92,16 @@ Chaque élément a un titre ou une cible, parfois des enfants dans `children`. C
 
 ## Afficher un bloc navigation
 
-Dans `_templates/layout/entry.hbs`, placez cette boucle après `{{> blocks}}`. Elle ne s’occupe que des blocs `navigation`.
+Le numéro d’un bloc fixe sa position dans les données. Le thème choisit où le placer sur la page.
+
+Dans `_templates/layout/entry.hbs`, placez la boucle suivante après `{{> blocks}}`. Ici, le partial du cours affiche d’abord les textes et les médias. La seconde boucle affiche ensuite les menus. Même `01 navigation.webt` apparaît donc après `02 Texte.md`.
 
 Avec la liste manuelle ci-dessus, ouvrez **Mon entrée** et vérifiez que **Préparer les pots** mène à `/ma-collection/mon-entree/`.
 
 ```hbs
 {{#each blocks}}
   {{#if (eq type "navigation")}}
-    <nav aria-label="{{content.data.name}}">
+    <nav aria-label="{{#if content.data.name}}{{content.data.name}}{{else}}Navigation{{/if}}">
       {{> navigation-items items=content.data.items}}
     </nav>
   {{/if}}

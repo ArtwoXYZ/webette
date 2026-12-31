@@ -26,10 +26,36 @@ I keep everything *by the window*.
 
 A dash starts a list item. One pair of asterisks gives you italics and two pairs give you bold text. For another level of heading, use `###`.
 
-webette also recognizes tables, footnotes, checkboxes and strikethrough.
-
 > [!NOTE]
 > By default, the same marks work in `.txt` files. You can [turn off Markdown for these files](/reference/site-settings/#page-layout) if your theme supports plain text blocks.
+
+## Add a table or a task list
+
+Vertical bars separate the columns. The row of dashes separates the headings from the data.
+
+```md
+| Seedlings | Pots |
+| --- | --- |
+| Basil | 2 |
+| Mint | 1 |
+```
+
+For a task list, write `[ ]` or `[x]` after the dash. Tick the boxes by editing the file. Put `~~` on either side of a word to cross it out.
+
+```md
+- [x] Fill the pots
+- [ ] Sow the ~~parsley~~ basil
+```
+
+## Add a footnote
+
+Put `[^1]` next to the words you want to annotate. Write the note on a separate line in the **same block**. Readers can jump from one to the other.
+
+```md
+The mint sprouted first.[^1]
+
+[^1]: Both pots of basil were in the shade.
+```
 
 ## Link two pages
 
@@ -61,6 +87,12 @@ The browser opens the entry page and moves to the heading. The end of the addres
 
 On the same page, `[Go to this section](#my-heading)` is enough. If you use the heading twice, the second anchor is `#my-heading-2`.
 
+To reach the second heading from another entry, use its full anchor.
+
+```md
+[See the second section](collection: My collection, entry: My entry#my-heading-2)
+```
+
 ## Insert an image
 
 Use `block:` to place another block inside the text. Here, `02 Photo.jpg` sits next to `01 Text.md`.
@@ -70,6 +102,8 @@ Use `block:` to place another block inside the text. Here, `02 Photo.jpg` sits n
 ```
 
 The `!` displays the picture. The words in brackets describe it. If you remove the `!`, those words become a link to the picture.
+
+The photo is still a block in the entry. The **My site** theme sees that the text already includes it and [avoids showing it twice](/features/images/#if-the-photo-appears-twice).
 
 ## If a link fails
 

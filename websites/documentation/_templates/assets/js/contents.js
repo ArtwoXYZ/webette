@@ -151,7 +151,7 @@ if (finder) {
         const a = document.createElement("a");
         a.href = page.route + (passage.id ? "#" + passage.id : "");
         const info = document.createElement("span");
-        info.textContent = page.section + (passage.heading ? " · " + page.title : "");
+        info.textContent = page.section + (passage.heading && passage.heading !== page.title ? " · " + page.title : "");
         a.append(info, passage.heading || page.title);
         li.append(a);
         list.append(li);

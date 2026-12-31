@@ -42,9 +42,30 @@ If content appears in JSON but is missing on the page, check the [layout context
 2. Build again without changing the sources. The values should stay the same.
 3. Change a sentence in `01 Text.md`, save and rebuild. The `fingerprint` and `updatedAt` change. The original `createdAt` stays the same.
 
-webette reads the previous state. It matches entries by collection address and entry slug. Moving an entry, changing its slug or removing the data can reset its history.
+To find an entry again, webette looks for its slug under its collection’s address in the previous model.
+
+| What changes | Effect on the entry’s automatic dates |
+| --- | --- |
+| The text, `name.webt` or `description.webt` | `updatedAt` changes. |
+| The folder number alone | The address stays the same. The path changed, so `updatedAt` changes. |
+| Only `tag.webt` | The tags are up to date. Both dates stay the same. |
+| The entry slug or its collection’s address | webette sees a new entry and sets both dates to the time of the build. |
+
+**Test** and **Build** both replace the local model. A draft included in **Test** already has a date. Run **Build** with `draft.webt` still in place and the new model omits that entry. It gets fresh dates when it next appears.
+
+**Host** reads this model to prepare the public copy and leaves it intact.
 
 These values cannot restore earlier text. Back up your sources separately.
+
+## Move to another computer
+
+A Git clone that excludes `_public` brings over the sources without the automatic dates. To keep the dates from the last model, do the following before the first **Test** or **Build** on the new machine.
+
+1. Stop the preview on the old computer. Make a private copy of the **entire** `_public/_model` folder. `site.json` alone lacks the details of entries and blocks.
+2. On the new computer, start with the same sources. Put that folder back inside `_public`. If the site [uses a different output folder](/reference/tool-configuration/), use that folder instead.
+3. Run **Build**. Compare `createdAt` in `entries/my-collection/my-entry.json` with your backup.
+
+When reporting a problem, share only the relevant fields. For example, `site.json` includes `rootDir`, the site path on your computer, and `content.raw` can reveal unpublished text.
 
 ## Preserve a publication date
 

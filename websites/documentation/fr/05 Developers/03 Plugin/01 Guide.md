@@ -12,7 +12,7 @@ Pour estimer la durée de lecture, il faut connaître tous les blocs de texte d�
 
 - `onScan` donne les chemins des fichiers. Le moteur n’a pas encore lu les textes.
 - `transformBlock` reçoit les blocs un par un.
-- [`transformEntry`](/fr/reference/write-a-plugin/#transformentry) reçoit l’entrée avec tous ses blocs déjà traités, avant le rendu du template. C’est le hook qui nous convient.
+- [`transformEntry`](/fr/reference/write-a-plugin/#transformentry) reçoit une entrée après le traitement de ses blocs. Nous pouvons alors compter les mots et ajouter une durée. Le template la lira plus tard, pendant le rendu.
 
 ## Décrire le plugin
 
@@ -33,7 +33,7 @@ Estime la durée de lecture des textes à 200 mots par minute.
 
 À côté du README, créez le module suivant. Son hook `transformEntry` reçoit deux arguments.
 
-- `entry` contient les données de l’entrée ou de l’index. On reconnaît un index à `entry.isIndex`.
+- `entry` contient les données de l’entrée. Le hook reçoit aussi les index qui ont un dossier `index`, reconnaissables à `entry.isIndex`. Un index automatique sans dossier n’est créé que pour le rendu et ne passe pas dans ce hook.
 - `ctx` décrit le build en cours. `ctx.readContent` indique si le moteur lit le contenu des fichiers.
 
 Le contexte du hook, `ctx`, sert au plugin pendant la génération. Plus tard, le template reçoit le [contexte de la page](/fr/concept/the-webette-model/#le-contexte-de-chaque-page). Pour que le temps de lecture y soit disponible, le plugin l’ajoute à l’objet `entry`.

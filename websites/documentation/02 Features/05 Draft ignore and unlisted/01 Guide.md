@@ -10,7 +10,7 @@ You’ve written an [entry](/reference/glossary/#entry). Is the page ready to pu
 | --- | --- |
 | Save the page for later | Create an empty `draft.webt` file. |
 | Publish the page without listing it | Create an empty `unlisted.webt` file. |
-| Remove a photo from the page while keeping the file | Write its name in `ignore.webt`. |
+| Hide the photo block but keep using the image elsewhere | List the file in [`ignore.webt`](#leave-out-a-block). An image embedded in text can still appear. |
 
 ## Keep a draft
 
@@ -23,7 +23,7 @@ Remove `draft.webt` when the entry is ready. Publish the site again to make the 
 
 ## Share a page by address
 
-Imagine a collection of two entries. You want to keep the second page online and remove its link from the listing.
+In this example, both entries are published. You want to keep the second page online and remove its link from the list.
 
 <figure class="example assembly">
   <label><input type="checkbox"> Add unlisted.webt to “My other entry”</label>
@@ -32,7 +32,7 @@ Imagine a collection of two entries. You want to keep the second page online and
   <figcaption aria-live="polite"><span class="listed">The list shows both entries.</span><span class="extra">The second link has disappeared.</span> You can still open “My other entry” either way.</figcaption>
 </figure>
 
-On your own site, open the entry in the preview and copy its address. Add an empty `unlisted.webt` file to the entry folder. The link disappears from the listing.
+Try this with an entry that’s already public. Open it in the preview and copy its address. Add an empty `unlisted.webt` file to the entry folder. The link disappears from the list.
 
 Paste the address into your browser. The page still opens. To put the link back in the listing, remove `unlisted.webt`.
 

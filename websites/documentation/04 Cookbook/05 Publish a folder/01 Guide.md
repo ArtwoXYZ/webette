@@ -1,4 +1,8 @@
-# Put the site online
+# Publish the site
+
+In the exercise, **My collection** contains two entries. The second still has a `draft.webt` file. You’ll check that only the first entry goes to your web host.
+
+Publishing your own site? Use one of your public entries and, if you have one, a draft for the same check.
 
 **Build** creates the pages on your computer. **Host** prepares the version you can send to a web host, the service that makes the pages available on the web.
 
@@ -6,9 +10,9 @@ You can prepare a copy before choosing a host. To [publish your site](/reference
 
 ## Prepare a copy
 
-1. If you know the public address of your site, enter it under **Settings → Site settings → Site details**. Give the full address, such as `https://example.org`. [What does this address do?](/features/sitemap-and-server-settings/#public-address)
-2. Press **Stop** to end the preview. Choose **Host → Prepare a copy…**.
-3. Choose a location **outside** the site folder. webette builds a fresh copy there. You can do this directly, even if you haven’t pressed **Build**.
+1. If the preview is running, press **Stop**. If you have a public address, enter it under **Settings → Site settings → Site details**. [What does this address do?](/features/sitemap-and-server-settings/#public-address)
+2. Choose **Host → Prepare a copy…**. The app builds a fresh copy from your originals, even if you haven’t pressed **Build**.
+3. Choose a folder outside `my-site`. The app creates a new folder inside it, with a name starting with `my-site-web-` and ending with the date and time. Existing files in the folder you chose stay in place.
 
 Open the copy. Look for `index.html`. It contains the home page you edited in the first lesson.
 
@@ -17,6 +21,8 @@ Open the copy. Look for `index.html`. It contains the home page you edited in th
   <div class="files"><b>In the copy</b><span>index.html</span><span class="folder">my-collection</span><span class="folder">my-page</span></div>
   <figcaption>The text from your blocks is now part of the HTML pages. Drafts and working files stay on your computer.</figcaption>
 </figure>
+
+**Before you upload anything**, open `my-collection` in this copy. Look for `index.html` and the `my-entry` folder. If you also see `my-other-entry`, [check the draft](/concept/build-and-test/#check-the-generated-files) in your originals and prepare a fresh copy.
 
 There are two ways to get the site online. If your host provides a file manager, upload this copy. If you have a server set up for webette, you can [publish via SFTP](#publish-via-sftp) directly from the app.
 
@@ -49,6 +55,8 @@ To undo the last transfer, choose **Host → Previous version…**, review the l
 
 Open the public address in a private window, follow a link to an entry and reload the page.
 
-A made-up address should return a [404 error](/features/sitemap-and-server-settings/#test-a-404). Check that `/_model/site.json` and the addresses of your drafts are inaccessible.
+In the exercise, `/my-collection/my-entry/` should show your text. On the same domain, try `/my-collection/my-other-entry/` and `/_model/site.json`. Both should return a [404 error](/features/sitemap-and-server-settings/#test-a-404).
+
+If the old entry still opens, check what’s left on the host. Adding `draft.webt` on your computer leaves any previously uploaded page online.
 
 For your next edit, go back to your originals in **my-site**. The copy you sent to the host stays online until you publish again.

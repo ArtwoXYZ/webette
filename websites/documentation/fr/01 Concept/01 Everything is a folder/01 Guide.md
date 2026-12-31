@@ -4,7 +4,7 @@ Ajoutons une page de contact. Elle aura son propre lien sur l’accueil, à côt
 
 ## Créer Ma page
 
-Dans l’application webette, **Dossier** ouvre `mon-site`. Créez-y un dossier nommé `Ma page`, au même niveau que `Ma collection`.
+Avec **Test** en marche, cliquez sur **Dossier** pour ouvrir `mon-site`. Créez-y un dossier nommé `Ma page`, au même niveau que `Ma collection`.
 
 <figure class="example">
   <div class="files"><b>mon-site</b><span class="folder">index</span><span class="folder">Ma collection</span><span class="folder new">Ma page</span></div>
@@ -32,7 +32,7 @@ Les blocs sont les éléments qu’on assemble pour composer une entrée. Si vou
 <figure class="example assembly">
   <label><input type="checkbox"> Ajouter un deuxième bloc dans cet exemple</label>
   <div class="files"><b>Ma page</b><span>01 Texte.md</span><span class="extra new">02 Suite.md</span></div>
-  <div class="paper" aria-live="polite"><b>Ma page</b><span>Vous pouvez me joindre à bonjour@example.org.</span><span class="extra">Je réponds le mercredi.</span></div>
+  <div class="paper" aria-live="polite"><b>Ma page</b><small>/ma-page/</small><span>Vous pouvez me joindre à bonjour@example.org.</span><span class="extra">Je réponds le mercredi.</span></div>
   <figcaption>Cochez la case pour ajouter une phrase à la page. Le titre et l’adresse restent les mêmes.</figcaption>
 </figure>
 

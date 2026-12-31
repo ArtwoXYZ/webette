@@ -89,6 +89,19 @@ function formatExamples(block, { entry }) {
   if (block.type !== "markdown") return;
   const lang = entry.route.startsWith("/fr/") ? "fr" : "en";
   for (const node of block.content?.ast?.children ?? []) {
+    if (node.type === "table") {
+      // A narrow table reads down each row. Keep its header next to each value.
+      const [head, ...rows] = node.children;
+      const labels = head.children.map(cell => cell.children.map(part => part.value).join("").trim());
+      node.data = { hProperties: { role: "table" } };
+      for (const row of rows) {
+        row.data = { hProperties: { role: "row" } };
+        row.children.forEach((cell, i) => {
+          cell.data = { hProperties: { role: "cell", dataLabel: labels[i] } };
+        });
+      }
+      continue;
+    }
     if (node.type === "code" && grammars.has(node.lang)) {
       const grammar = grammars.get(node.lang);
       const html = Prism.highlight(node.value, Prism.languages[grammar], grammar);
@@ -172,6 +185,9 @@ export default {
       }
       const result = {
         sections, section, current, headings,
+        terms: entry?.slug === "glossary"
+          ? headings.filter(h => h.sub).sort((a, b) => a.heading.localeCompare(b.heading, lang))
+          : undefined,
         course: group?.course, number: index + 1, total: pages.length,
         prev: pages[index - 1], next: index >= 0 ? pages[index + 1] : undefined,
       };

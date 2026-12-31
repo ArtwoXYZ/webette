@@ -12,7 +12,7 @@ We need all the text blocks in an entry to estimate reading time. When are they 
 
 - `onScan` gives us file paths. The engine has yet to read the text.
 - `transformBlock` receives one block at a time.
-- [`transformEntry`](/reference/write-a-plugin/#transformentry) gives us the entry with all its blocks processed, just before the template renders. We’ll use this hook.
+- [`transformEntry`](/reference/write-a-plugin/#transformentry) receives an entry after its blocks have been processed. We can count the words and add a duration here. The template reads it later, during rendering.
 
 ## Describe the plugin
 
@@ -33,7 +33,7 @@ Estimates reading time at 200 words per minute.
 
 Create this module next to the README. Its `transformEntry` hook takes two arguments.
 
-- `entry` holds the data for an entry or an index. Check `entry.isIndex` to tell them apart.
+- `entry` holds the entry data. The hook also receives indexes backed by an `index` folder, identified by `entry.isIndex`. An automatic index without a folder exists only at render time and never goes through this hook.
 - `ctx` describes the current build. Check `ctx.readContent` to see whether the engine reads file contents.
 
 The plugin uses the hook context, `ctx`, during the build. Later, the template receives the [page context](/concept/the-webette-model/#the-context-of-each-page). The plugin attaches the reading time to `entry` so the template can read it there.

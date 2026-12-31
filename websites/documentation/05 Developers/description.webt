@@ -1,1 +1,1 @@
-Trace an entry from its folder to HTML. Build a Handlebars theme, write a plugin and package the site as a cartridge.
+Start with basic HTML and a terminal. Follow an entry from its folder to the browser, then use Git and Bun to build a theme, write a plugin and package the site as a cartridge.

@@ -16,6 +16,10 @@ Mes premiers semis
   <figcaption>Un thème qui utilise le titre personnalisé affiche « Mes premiers semis ». L’adresse se termine toujours par /mon-entree/.</figcaption>
 </figure>
 
+Dans **Mon site**, vérifiez deux endroits. En haut de la page, vous lisez « Mes premiers semis ». Dans l’index de **Ma collection**, le lien porte aussi ce titre. Les deux reprennent la valeur de `name.webt`.
+
+Un lien que vous avez écrit vous-même dans un texte conserve ses propres mots.
+
 Le même principe s’applique à une collection. Placez `name.webt` dans le dossier de la collection pour lui donner un titre.
 
 ## Ajouter une description

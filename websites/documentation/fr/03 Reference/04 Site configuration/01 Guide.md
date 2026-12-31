@@ -51,6 +51,10 @@ collections: {
 },
 ```
 
+Pour choisir une autre adresse sans toucher au slug, ajoutez `route: "archives"` à la règle de `journal`. La collection garde le slug `journal` et passe à `/archives/`. Donner aussi `route: "archives"` à une autre collection au même niveau créerait un conflit.
+
+Pour une **entrée**, il n’existe pas de champ `route` à régler dans ce fichier. Son adresse suit celle de sa collection et le [slug de son dossier](/fr/reference/names-and-addresses/#calcul-du-slug). Ainsi `01 Mon entrée` est maintenant à `/archives/mon-entree/`.
+
 ## Tri
 
 `sorting.type` vaut `"name"`, `"created"` ou `"updated"`. `sorting.order` vaut `"asc"` ou `"desc"`.
@@ -83,17 +87,37 @@ Les chemins de `default` sont relatifs à `templates.root`. Sans configuration d
 | --- | --- |
 | `markdown.treatTxtAsMarkdown` | Avec `true`, traite aussi les fichiers `.txt` comme du Markdown. |
 | `markdown.headingShift` | Décale les niveaux de titre. Avec `1`, `#` donne `<h2>`. |
-| `markdown.externalLinks` | Avec `false`, les liens externes s’ouvrent dans l’onglet courant. |
-| `markdown.remarkPlugins` | Plugins remark pour le traitement du Markdown. Installez les paquets nécessaires dans l’environnement du build. |
+| `markdown.externalLinks` | `true` par défaut. Les liens externes s’ouvrent dans un nouvel onglet. Avec `false`, ils restent dans l’onglet courant. |
+| `markdown.remarkPlugins` | Tableau de plugins remark. Vide par défaut. |
 | `images`, `audio`, `video` | [Formats, tailles et dossiers de sortie](/fr/reference/media-settings/#images). |
+
+### Transformer le Markdown avec remark
+
+Un plugin remark modifie le texte au moment où webette le lit, avant le rendu du HTML. Par exemple, cette fonction ajoute une flèche au début de chaque intertitre de niveau 2 du bloc. Placez-la avant `export default` dans un site ordinaire.
+
+```ts
+function sectionTitles() {
+  return (tree: any) => {
+    for (const node of tree.children) {
+      if (node.type === "heading" && node.depth === 2) {
+        node.children.unshift({ type: "text", value: "→ " })
+      }
+    }
+  }
+}
+```
+
+Dans l’objet exporté, ajoutez `markdown: { remarkPlugins: [sectionTitles] }`. Si le champ `markdown` existe déjà, complétez-le. Avec `## Mon intertitre`, vous devez voir **→ Mon intertitre**. Le fichier source reste intact.
+
+Un plugin importé s’utilise de la même façon. Pour lui passer des options, fournissez une paire `[fonction, options]` dans le tableau. La configuration d’une [cartouche](/fr/reference/cartridge-format/#configuration-du-site) doit rester lisible comme du JSON. Elle ne peut contenir ni fonction ni import.
 
 ## Tags
 
 Par défaut, webette génère les pages de tags. Si votre thème ne fournit pas encore [les deux layouts de tags](/fr/developers/tags-in-templates/#creer-les-pages-de-tags), choisissez `tags.generatePages: false`. Les tags restent disponibles dans `entry.tags`.
 
-`tags.pages` accepte les booléens `siteIndex` et `siteTag` pour le site, `collectionIndex` et `collectionTag` pour chaque collection.
+Les quatre options de `tags.pages` valent `true` par défaut. `siteIndex` et `siteTag` contrôlent l’index global et la page de chaque tag. `collectionIndex` et `collectionTag` font de même dans chaque collection. `tags.enabled: false` ou `tags.generatePages: false` coupe l’ensemble de ces pages.
 
-`tags.scopedLinks: false` privilégie les pages du site pour les liens implicites. Vérifiez que vous générez les destinations correspondantes.
+Par défaut, `tagRoute` utilise la collection en cours quand `collectionTag` est actif. `tags.scopedLinks: false` ou `collectionTag: false` donne la priorité aux adresses globales. [Accordez le template aux pages générées](/fr/developers/tags-in-templates/#choisir-la-destination-des-liens).
 
 ## Plugins
 
@@ -104,3 +128,7 @@ Par défaut, webette génère les pages de tags. Si votre thème ne fournit pas 
 Un fichier absent laisse les valeurs par défaut. Une erreur de syntaxe ou un export invalide interrompt le build.
 
 Si un changement reste sans effet, vérifiez les [choix enregistrés par l’application](/fr/reference/site-settings/#ou-sont-enregistres-mes-choix). Pour le port ou le dossier de sortie, consultez la [configuration de l’outil](/fr/reference/tool-configuration/#quel-fichier-est-lu).
+
+Par exemple, `site.title` vaut « Mon site » ici et « Mes semis » dans `webette.settings.json`. Le template affiche **Mes semis**. Remettre le titre par défaut dans l’application lui rend la valeur **Mon site**.
+
+Pour le port, la première valeur vient de `webette.tool.ts`. S’il indique `4173` et que l’application a enregistré `4200`, **Test** demande `4200`. La commande `serve ../mon-site --port 4300` demande `4300` pour ce lancement. Le prochain **Test** demandera à nouveau `4200`.

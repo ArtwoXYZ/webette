@@ -23,7 +23,11 @@ Si vous développez le site, voyez [comment afficher les tags et générer les l
 
 ## Fixer une date
 
-Par défaut, webette retient la date de première génération et celle de la dernière modification. Pour donner à une ancienne entrée sa date de publication d’origine, il faut que votre site utilise le [plugin de dates](/fr/features/plugins/#installer-un-plugin).
+Par défaut, webette date l’entrée la première fois qu’elle apparaît dans une génération locale. **Test** compte aussi, même si l’entrée est en brouillon. Une correction dans le texte met à jour la date de modification. Changer seulement les tags la laisse intacte.
+
+La date de création peut donc précéder la mise en ligne. Elle peut aussi repartir de zéro [si le site perd son historique local](/fr/reference/model-and-history/#changer-d-ordinateur).
+
+Vous importez des archives ? Pour garder la date de publication de chaque entrée dans ses fichiers, utilisez le [plugin de dates](/fr/features/plugins/#installer-un-plugin).
 
 Dans ce cas, créez `created.webt` dans le dossier de l’entrée. Pour le 8 mars 2025, écrivez `2025-03-08`. Si vous connaissez la date de révision, indiquez-la dans `updated.webt`.
 

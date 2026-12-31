@@ -24,7 +24,9 @@ bun run packages/engine/src/cli.ts --version
 
 La dernière commande affiche la version du [moteur](/fr/reference/glossary/#moteur). Si vous avez déjà un clone à jour, ouvrez le terminal dans `webette` et reprenez à `bun install`.
 
-Gardez le terminal dans **webette** pour toutes les leçons. Avec votre explorateur de fichiers ou votre éditeur, créez **mon-site** à côté de **webette**. Le chemin `../mon-site` permet de passer du dépôt au site.
+Gardez le terminal dans **webette** pour toutes les leçons. Créez un dossier **mon-site** vide à côté du dépôt, dans le même dossier de travail. Depuis le dépôt, son chemin est `../mon-site`.
+
+Si vous avez déjà fait le parcours sans code, gardez votre premier site à part. Ici, on écrit aussi les fichiers que fournissait la cartouche.
 
 ```text
 atelier/
@@ -226,6 +228,10 @@ Lisez `{{#unless (eq entry.route "/")}}` en commençant par les [parenthèses](/
 
 Le nom du site vient après la condition. Il apparaît donc toujours.
 
+D’où vient `entry` sur un index ? À l’accueil, webette reprend l’entrée du dossier `index` et lui donne l’adresse `/` pour le rendu. Le test écarte donc son nom.
+
+**Ma collection** n’a pas de dossier `index`. Pour son index automatique, webette fournit au wrapper un objet `entry` avec le nom et l’adresse de la collection. L’onglet affiche **Ma collection · Mon site**.
+
 ### Assembler le wrapper
 
 Le dernier emplacement, `{{{liveReloadScript}}}`, permet à webette d’actualiser l’aperçu quand vous enregistrez un fichier.
@@ -285,7 +291,9 @@ Retrouvez les deux index et l’entrée dans `mon-site/_public`.
 | `ma-collection/index.html` | Index de la collection | `index.hbs` |
 | `ma-collection/mon-entree/index.html` | **Mon entrée** | `entry.hbs` |
 
-Chaque adresse a son propre fichier `index.html`. Pour savoir quel template produit le HTML, regardez le rôle du dossier source.
+Ces trois fichiers correspondent aux pages à parcourir. Vous trouverez aussi `404.html`. Ouvrez-le pour comparer le titre de la page, **Page introuvable**, écrit dans le layout, et celui de l’onglet, **Not found · Mon site**, écrit par le wrapper.
+
+Le nom anglais vient de l’objet `entry` que le moteur fournit pour cette erreur. [Voir aussi les données des pages d’erreur](/fr/reference/template-context/).
 
 ## Parcourir le site
 

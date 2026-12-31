@@ -7,7 +7,7 @@ Pour afficher une photo sur `/ma-collection/` au-dessus de la liste des entrées
 À l’intérieur de la collection, créez un dossier `_assets` et placez-y une photo. Ce nom réservé indique à webette de ranger l’image dans `collection.assets`. La liste `entries` garde uniquement les entrées de la collection.
 
 <figure class="example">
-  <div class="files"><b>Ma collection</b><span class="folder new">_assets</span><span class="inside">01 Ma couverture.jpg</span><span class="folder">01 Mon entrée</span></div>
+  <div class="files"><b>Ma collection</b><span class="folder new">_assets</span><span class="inside">01 Trois pots près de la fenêtre.jpg</span><span class="folder">01 Mon entrée</span></div>
   <div class="paper"><b>Ma collection</b><span class="photo" role="img" aria-label="Trois pots près de la fenêtre"></span><span class="sample-link">Mon entrée</span></div>
   <figcaption>La couverture appartient à la collection. Le layout de l’index lui donne une place entre le titre et la liste.</figcaption>
 </figure>
@@ -23,6 +23,8 @@ Dans [le layout d’index](/fr/developers/templates/#partager-le-rendu-entre-les
 ```
 
 Le helper `firstBlockOfType` choisit le premier bloc image de `collection.assets`. Si le dossier ne contient aucune photo, `{{#with}}` n’affiche rien.
+
+`alt=name` reprend le nom du bloc sans le numéro ni l’extension. Le fichier `01 Trois pots près de la fenêtre.jpg` fournit donc « Trois pots près de la fenêtre » comme texte de remplacement.
 
 Ouvrez **Ma collection**, puis **Mon entrée**. La couverture apparaît uniquement sur l’index de la collection.
 

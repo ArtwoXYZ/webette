@@ -42,9 +42,30 @@ Si le contenu est dans le JSON mais manque dans la page, examinez [le contexte d
 2. Relancez le build sans modifier les sources. Ces valeurs doivent rester stables.
 3. Modifiez une phrase de `01 Texte.md`, enregistrez et relancez le build. L’empreinte `fingerprint` et la date `updatedAt` changent. La première date `createdAt` reste la même.
 
-webette relit l’état précédent. Une entrée est retrouvée à partir de l’adresse de sa collection et de son slug. Un déménagement, un nouveau slug ou la suppression des données peut faire repartir l’historique.
+Pour retrouver une entrée, webette cherche son slug sous l’adresse de sa collection dans le modèle précédent.
+
+| Ce qui change | Effet sur les dates automatiques de l’entrée |
+| --- | --- |
+| Le texte, `name.webt` ou `description.webt` | `updatedAt` change. |
+| Le numéro du dossier seul | L’adresse reste la même. Le chemin a changé, donc `updatedAt` change. |
+| Seulement `tag.webt` | Les tags sont à jour. Les deux dates restent les mêmes. |
+| Le slug de l’entrée ou l’adresse de sa collection | webette voit une nouvelle entrée et attribue les deux dates du jour. |
+
+**Test** et **Générer** remplacent tous deux le modèle local. Un brouillon visible pendant **Test** a donc déjà une date. Si vous lancez ensuite **Générer** avec `draft.webt` en place, le modèle perd cette entrée. Sa prochaine apparition lui donnera de nouvelles dates.
+
+**Publier** lit ce modèle pour préparer la copie publique et le laisse intact.
 
 Ces informations ne permettent pas de restaurer un ancien texte. Gardez une sauvegarde de vos sources.
+
+## Changer d’ordinateur
+
+Un clone Git qui exclut `_public` apporte les sources, mais aucune date automatique. Pour conserver celles du dernier modèle, procédez avant le premier **Test** ou **Générer** sur la nouvelle machine.
+
+1. Sur l’ancien ordinateur, arrêtez l’aperçu. Faites une copie privée du dossier `_public/_model` **entier**. `site.json` seul ne contient pas le détail des entrées et des blocs.
+2. Sur le nouvel ordinateur, reprenez les mêmes sources. Replacez ce dossier à l’intérieur de `_public`. Si le site [utilise un autre dossier de sortie](/fr/reference/tool-configuration/), utilisez ce dossier à la place.
+3. Lancez **Générer**. Comparez `createdAt` dans `entries/ma-collection/mon-entree.json` avec votre sauvegarde.
+
+Pour signaler un problème, extrayez seulement les champs utiles. `site.json` contient par exemple `rootDir`, le chemin du site sur votre ordinateur, et `content.raw` peut dévoiler un texte en préparation.
 
 ## Conserver une date de publication
 

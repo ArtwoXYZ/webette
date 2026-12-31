@@ -66,6 +66,8 @@ To change Markdown before the final render, work on `block.content.ast`. [Inspec
 
 `transformEntry(entry, ctx)` receives the entry with all its transformed blocks. For a top-level entry, `ctx.collection.id` is `"__root__"`.
 
+At this point the engine still has to resolve Markdown links, compute automatic dates and sort entries. To use those results, read the model in [`onGeneratePages`](#ongeneratepages).
+
 Custom `index` folders pass through this hook too. Identify them with `entry.isIndex`. [Add a field to an entry](/developers/plugin/#calculate-reading-time).
 
 After these hooks, webette finalizes Markdown, computes history, sorts and exports the data. A [model-only build](/reference/command-line/#export-data) ends here.
@@ -122,7 +124,7 @@ pluginConfig: { credits: { title: "Site credits" } },
 
 After a build, `_public/credits/index.html` shows the heading **Site credits** and `_public/credits.txt` contains your site title (`site.title` in the configuration).
 
-Add a link to `/credits/` in your wrapper. The generated page isn’t an entry in the automatic menu.
+Link to `/credits/` from your wrapper. `renderPage` writes HTML without creating an entry in the model. The page stays out of the automatic menu and `sitemap.xml`. It has no `lastmod` in `ctx.sitemap` either.
 
 To produce a file for the browser to read, [write a list of entries as JSON](/cookbook/search-articles/#write-the-list-at-build-time).
 
@@ -150,6 +152,24 @@ Its context provides only `rootDir`, `logger`, `pluginId`, `thisPluginConfig`, `
 | `addExpectedOutput(path)`, `addExpectedDir(folder)` | Keep a file or directory during cleanup with `replace-files` |
 
 Use [writeOutput](#ongeneratepages) to target the right temporary folder. Avoid hard-coded paths to `_public`. Writing pages is forbidden when `modelOnly` is `true`.
+
+### Filter entries with ctx.tags
+
+In `onGeneratePages(site, ctx)`, consider an entry tagged `seedlings` and `kitchen` and another tagged only `kitchen`. We want just the first one for a public list.
+
+```js
+const collections = (site.collections ?? []).filter(c => !c.isUnlisted)
+const entries = ctx.tags.collect(collections, site.rootEntries)
+  .filter(e => !e.isUnlisted && !e.isDraft)
+const tags = ctx.tags.normalizeTags("seedlings, kitchen, seedlings")
+const matches = ctx.tags.filter(entries, { tags, mode: "and" })
+const labels = ctx.tags.collectAllTags(matches)
+```
+
+- `collect(collections, rootEntries)` gathers entries from collections and, if supplied, the site root. It retains unlisted items. That’s why the example filters both the collections and the entries.
+- `normalizeTags` accepts a comma-separated string or an array. It trims surrounding spaces and removes duplicates, returning `["seedlings", "kitchen"]` here.
+- `filter` returns entries with all the tags in `"and"` mode. The default `"or"` mode would keep both entries. An empty list of tags lets every entry through.
+- `collectAllTags` returns the distinct tags from the matching entries in sorted order. Here `labels` is `["kitchen", "seedlings"]`.
 
 ## Distribute a plugin
 

@@ -56,11 +56,14 @@ export default {
 
 [Plugins that create output](/reference/write-a-plugin/#ongeneratepages) must register their files to keep them through cleanup.
 
+These choices apply to local build output. In the app, [Prepare a copy](/cookbook/publish-a-folder/#prepare-a-copy) creates a new subfolder. The [`buildPublic` function](/reference/command-line/#prepare-a-public-copy-with-bun) requires a destination that doesn’t exist yet.
+
 ## Other build options
 
 - `generateIndex`, `prettyPrint` and `protectAssets` are on by default. They create indexes, format HTML and hide asset directory listings. A file remains accessible by its URL.
 - `writeHtaccess` and `writeNginxSample` are off in the built-in defaults. They produce [server configuration files](/features/sitemap-and-server-settings/#server-files).
-- `exportModel.only` defaults to `false` and `readContent` to `true`. With `exportModel.only: true` the build stops after the data export. With `readContent: false` it reads structure alone. Use these modes with [build](/reference/command-line/#export-data).
+- `includeDrafts` controls the preview. Even with `true`, a build outside preview mode leaves out drafts.
+- By default `exportModel.only` is `false` and `readContent` is `true`. With `exportModel.only: true` the build stops after exporting the model. Setting `readContent: false` also forces a model-only export, this time without block content. Both leave existing HTML in place. [Compare the CLI options](/reference/command-line/#export-data).
 
 ## Why is the port 4173?
 

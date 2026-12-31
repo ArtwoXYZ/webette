@@ -51,6 +51,10 @@ collections: {
 },
 ```
 
+To choose a different address while keeping the slug, add `route: "archive"` to the `journal` rule. The collection keeps the slug `journal` and moves to `/archive/`. Giving another collection at the same level `route: "archive"` too would create a conflict.
+
+There’s no `route` field to set for an **entry** in this file. Its address follows the collection address and the [slug of its folder](/reference/names-and-addresses/#how-slugs-work). So `01 My entry` now lives at `/archive/my-entry/`.
+
 ## Sorting
 
 `sorting.type` accepts `"name"`, `"created"` or `"updated"`. `sorting.order` takes `"asc"` or `"desc"`.
@@ -83,17 +87,37 @@ The [minimal file](#minimal-file) uses `_templates`. Its `wrapper` provides the 
 | --- | --- |
 | `markdown.treatTxtAsMarkdown` | Set to `true` to process `.txt` files as Markdown too. |
 | `markdown.headingShift` | Adjusts heading levels. With `1`, `#` becomes `<h2>`. |
-| `markdown.externalLinks` | With `false`, external links open in the current tab. |
-| `markdown.remarkPlugins` | remark plugins for Markdown processing. Install the required packages in the build environment. |
+| `markdown.externalLinks` | Defaults to `true`. External links open in a new tab. Use `false` to keep them in the current tab. |
+| `markdown.remarkPlugins` | Array of remark plugins. Empty by default. |
 | `images`, `audio`, `video` | [Formats, sizes and output folders](/reference/media-settings/#images). |
+
+### Transform Markdown with remark
+
+A remark plugin changes the text as webette reads it, before rendering HTML. This function adds an arrow to each level 2 heading at the top level in a block. Place it before `export default` on a regular site.
+
+```ts
+function sectionTitles() {
+  return (tree: any) => {
+    for (const node of tree.children) {
+      if (node.type === "heading" && node.depth === 2) {
+        node.children.unshift({ type: "text", value: "→ " })
+      }
+    }
+  }
+}
+```
+
+Add `markdown: { remarkPlugins: [sectionTitles] }` inside the exported object or extend your existing `markdown` field. You should see **→ My heading** for `## My heading`. The source file stays intact.
+
+An imported plugin works the same way. To pass options, put a `[function, options]` pair in the array. A [cartridge configuration](/reference/cartridge-format/#site-configuration) has to be readable as JSON, so it can’t contain functions or imports.
 
 ## Tags
 
 By default, webette generates tag pages. If your theme doesn’t yet have [both tag layouts](/developers/tags-in-templates/#generate-tag-pages), set `tags.generatePages: false`. You can still read the tags in `entry.tags`.
 
-`tags.pages` accepts `siteIndex` and `siteTag` for the site, `collectionIndex` and `collectionTag` for each collection. Each is a boolean.
+All four `tags.pages` options default to `true`. `siteIndex` and `siteTag` control the global index and individual tag pages. `collectionIndex` and `collectionTag` do the same inside each collection. Either `tags.enabled: false` or `tags.generatePages: false` turns off all these pages.
 
-`tags.scopedLinks: false` favors site-wide pages for implicit links. Check that you generate the matching destinations.
+By default, `tagRoute` uses the current collection when `collectionTag` is on. Either `tags.scopedLinks: false` or `collectionTag: false` selects site-wide addresses for implicit links. [Match the template to the pages you generate](/developers/tags-in-templates/#choose-where-tag-links-go).
 
 ## Plugins
 
@@ -104,3 +128,7 @@ By default, webette generates tag pages. If your theme doesn’t yet have [both 
 An absent file leaves defaults in place. A syntax error or invalid export stops the build.
 
 If a change seems to have no effect, check [settings saved by the app](/reference/site-settings/#where-are-my-choices-saved). For the port or output folder, see the [tool configuration](/reference/tool-configuration/#which-file-loads).
+
+For example, `site.title` says “My site” here and “My seedlings” in `webette.settings.json`. The template shows **My seedlings**. Reset the title in the app to get **My site** back.
+
+For the port, the first value comes from `webette.tool.ts`. If that file says `4173` and the app saved `4200`, **Test** requests `4200`. The command `serve ../my-site --port 4300` requests `4300` for that run. The next **Test** will request `4200` again.

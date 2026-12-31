@@ -8,6 +8,10 @@ Pour ajouter une photo à une [entrée](/fr/reference/glossary/#entree), placez 
   <figcaption>Le thème de cet exemple affiche les blocs dans l’ordre des fichiers. La photo arrive après le texte.</figcaption>
 </figure>
 
+Pour une photo qui s’affiche seule, le [thème](/fr/reference/glossary/#theme) choisit le texte de remplacement. Celui de **Mon site** reprend le nom du bloc. Avec `02 Trois pots près de la fenêtre.jpg`, il fournit « Trois pots près de la fenêtre » aux lecteurs d’écran.
+
+Pour choisir ce texte sans renommer `02 Photo.jpg`, placez l’image dans un bloc de texte.
+
 ## Placer la photo dans le texte
 
 Supposons que vous préfériez voir la photo entre deux paragraphes. Gardez les deux fichiers à leur place. Dans `01 Texte.md`, insérez une ligne qui commence par `!` à l’endroit voulu.
@@ -43,8 +47,10 @@ Le texte entre crochets sert de remplacement à l’image. Une légende, elle, e
 Si votre site produit plusieurs tailles d’image, vous pouvez demander une version plus petite dans le texte.
 
 ```md
-![Trois pots près de la fenêtre](block: 02 Photo.jpg, variant: small)
+![Trois pots près de la fenêtre](block: 02 Photo.jpg, variant: small, figure: true, caption: Jour 1, le matin)
 ```
+
+Ici, `variant: small` choisit la taille et la légende reste « Jour 1, le matin ». Une virgule sépare deux options seulement si elle est suivie d’un mot puis de `:`. Pour écrire « Jour 1, vue : face », utilisez `caption: Jour 1%2C vue : face`.
 
 Les tailles disponibles dépendent des [réglages des images](/fr/reference/media-settings/#images). Les noms prévus sont `small`, `medium`, `large` et `default`. Une taille manquante peut donner l’image d’origine.
 

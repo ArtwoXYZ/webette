@@ -47,11 +47,33 @@ Dans la boucle sur les blocs, demandez la variante explicitement.
 
 Le helper propose les autres largeurs dans `srcset`. Le navigateur choisit le fichier à télécharger.
 
-Pour obtenir seulement l’adresse de la variante, utilisez [`imageSrc`](/fr/reference/template-helpers/#images-et-assets). Définir `images.defaultVariant` dans la configuration ne suffit pas à changer le `src` de ces helpers.
+Pour obtenir seulement l’adresse, utilisez [`imageSrc`](/fr/reference/template-helpers/#images-et-assets). Sans `variant` explicite, les deux helpers consultent `site.images.defaultVariant`, puis utilisent `default` si aucune préférence n’est définie.
+
+### Choisir une taille pour le thème
+
+Ces deux réglages ont des rôles différents. Le champ `images` à la racine de `webette.config.ts` produit les fichiers. Le champ `images` à l’intérieur de `site` donne la préférence du thème.
+
+```ts
+site: {
+  title: "Mon site",
+  lang: "fr",
+  images: { defaultVariant: "small" }
+},
+images: { requiresImageEngine: true },
+```
+
+Pour une photo de 880 pixels de large, `{{imageSrc this}}` donne alors l’adresse de la variante `small` de 480 pixels. `{{imageSrc this variant="default"}}` redonne l’adresse de la version pleine taille. Si une variante demandée manque, le helper essaie la préférence du thème, puis l’adresse du bloc.
+
+### Comprendre un résultat inattendu
 
 Si plusieurs variantes ont la même adresse, regardez `aliasOf` et `reason`.
 
 Une petite source (`source-too-small`), des dimensions inconnues (`dimensions-unknown`), l’absence de Sharp (`sharp-missing`) ou une conversion impossible (`generation-failed`) peuvent renvoyer à `default`.
+
+Si vous lisez `sharp-missing`, le moteur n’a pas pu charger Sharp sur l’ordinateur qui génère le site.
+
+- Dans l’application, les composants natifs de Sharp accompagnent normalement le téléchargement. Vérifiez que vous avez la version complète pour votre système et votre processeur. Si le message persiste, [joignez l’avertissement du journal](/fr/reference/logging/#signaler-un-probleme) à votre signalement.
+- Avec la CLI du dépôt, relancez `bun install --frozen-lockfile` depuis `webette` sur la machine du build, puis redémarrez l’aperçu. Vérifiez `content.variants` avec une photo plus large que 960 pixels.
 
 Pour placer la photo dans le texte, suivez [Ajouter une photo](/fr/features/images/#placer-la-photo-dans-le-texte).
 
@@ -68,3 +90,6 @@ Pour placer la photo dans le texte, suivez [Ajouter une photo](/fr/features/imag
 **Avant publication**, essayez le lecteur sur vos appareils. Un format reconnu peut contenir un codec que le navigateur ne lit pas.
 
 Vérifiez aussi les métadonnées des originaux copiés, notamment la position GPS des photos.
+
+> [!NOTE]
+> Pour une [cartouche](/fr/reference/cartridge-format/#choisir-le-format), choisissez dès le départ des fichiers que le ZIP accepte. Le format 2 accepte les vidéos `.mp4` et `.webm`. Une vidéo `.mov` ou `.mkv` peut fonctionner dans le dossier du site et empêcher l’insertion du ZIP.

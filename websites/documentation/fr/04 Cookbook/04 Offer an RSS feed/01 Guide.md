@@ -2,17 +2,20 @@
 
 Un flux RSS permet à vos lecteurs de recevoir les nouvelles entrées dans leur lecteur de flux. Le plugin RSS de webette écrit le fichier `feed.xml` à chaque build.
 
-Dans cet exemple, le flux contient les douze dernières entrées de **Ma collection**. Adaptez ce nom et l’adresse du site à votre projet.
+Le flux de cet exemple contient les douze entrées les plus récentes de **Ma collection**. Le plugin les classe par date de création (`createdAt`), de la plus récente à la plus ancienne. À date égale, il les départage par adresse. Corriger le texte d’une ancienne entrée ne la fait donc pas remonter.
 
 ## Préparer le site
 
 1. Renseignez [l’adresse publique du site](/fr/features/sitemap-and-server-settings/#adresse-publique). Pour un exercice local, utilisez `https://example.org` et pensez à la remplacer avant de publier.
 2. Ajoutez [un résumé à Mon entrée](/fr/features/names-and-descriptions/#ajouter-une-description). Le [plugin](/fr/reference/glossary/#plugin) lit `description.webt`.
-3. Décompressez le [ZIP du plugin RSS](https://hub.webette.org/assets/downloads/plugin-rss.zip) dans `_plugins`. Vous devez avoir `_plugins/rss/rss.js` et son `README.md`. [Vérifiez le plugin](/fr/features/plugins/#installer-un-plugin).
+3. Arrêtez l’aperçu. Décompressez [le ZIP du plugin RSS](https://hub.webette.org/assets/downloads/plugin-rss.zip) **en dehors du site**. [Vérifiez la provenance, le README et le code](/fr/features/plugins/#installer-un-plugin).
+4. Si vous faites confiance au plugin, placez le dossier `rss` dans `_plugins`. Vous obtenez `_plugins/rss/rss.js` et son `README.md`. Si webette charge tout le dossier `_plugins`, cette étape suffit à activer le plugin au prochain build.
 
 ## Choisir les entrées du flux
 
-Ajoutez ces deux champs dans `webette.config.ts` après `export default {`. Si le site charge déjà des plugins, complétez les clés existantes.
+Voici les deux champs à ajouter après `export default {` dans `webette.config.ts` pour un site sans autre plugin.
+
+Si `plugins` est déjà une liste, ajoutez-y le chemin de RSS. Si webette détecte les plugins du dossier, conservez ce réglage. Dans les deux cas, ajoutez `rss` aux options de `pluginConfig`.
 
 ```ts
 plugins: ["_plugins/rss/rss.js"],
@@ -33,7 +36,7 @@ Dans `_templates/wrapper/wrapper.hbs`, placez cette ligne juste avant `</head>` 
 
 ## Vérifier le flux
 
-Cliquez sur **Générer** et ouvrez `_public/feed.xml` dans un éditeur de texte. Cherchez **Mon entrée**, son résumé et `https://example.org/ma-collection/mon-entree/` si vous avez gardé l’adresse d’exercice.
+Cliquez sur **Générer** et ouvrez `_public/feed.xml` dans un éditeur de texte. Sous `<item>`, repérez le titre de l’entrée et son adresse complète. Pour l’exercice, c’est `https://example.org/ma-collection/mon-entree/`. Vous retrouverez aussi le résumé sous `<description>` si l’entrée en possède un. Sinon, le plugin omet cette balise.
 
 L’adresse sert aussi d’identifiant permanent. Un changement d’adresse peut faire apparaître une entrée comme nouvelle.
 

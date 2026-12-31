@@ -20,7 +20,9 @@ The script for this exercise is under `index/en`. Names such as “Platform nine
   <figcaption>Platform nine spans two files. The new scene, The kiosk, fits in one. Both scene folders belong in the same language folder.</figcaption>
 </figure>
 
-In this cartridge, each numbered folder is a scene. File numbers set the reading order **within** the scene. The end of the last file or the player’s choice determines which scene comes next.
+Each numbered folder in `index/en` is one scene. Play starts in the **first folder** in numerical order, here `01 Platform nine`.
+
+File numbers set the reading order **within** the scene. The arrow or choices at the end of the last file determine which scene comes next. You can go from scene 01 to scene 09, then back to 02.
 
 ## Create the scene
 
@@ -55,7 +57,7 @@ At the end of `index/en/01 Platform nine/02 Midnight.txt`, add this line after t
 
 On the **Scene map**, select **Platform nine**. Play to the choice, buy the paper and check that the board appears after the kiosk. Dotted lines on the map lead to scenes already drawn on another branch.
 
-Each choice starts with `-`. To continue without a choice, use a single arrow such as `-> The board`. To finish a playthrough, replace the final arrow with `@end Front page`.
+Each choice starts with `-`. A single arrow such as `-> The board` continues directly to the next scene. Keep that line at the end of the kiosk scene for the next part of the exercise.
 
 ## Remember the reader’s path
 
@@ -72,6 +74,8 @@ Start from the platform. Go straight to the board.
 Use **Back** or **History** to return to the choice, then take the detour via the kiosk. The new line appears only on the second path.
 
 `@if` checks whether the reader has visited the named scene on the current path.
+
+**Optional ending.** To end the game when the player buys the paper, replace `-> The board` in the kiosk scene with `@end Front page`. You’ll see that ending instead of the board. Restore `-> The board` to bring both paths back.
 
 ## Images, sound and motion
 
@@ -93,7 +97,15 @@ The [plugin README](https://tangled.org/artwo.xyz/webette/blob/main/starters/gam
 
 ## Make the game your own
 
-- In `index/en/00 Title.txt`, change the cover and title. The French story is independent. To keep just English, remove `index/fr` from your copy.
+The first lines of `index/en/00 Title.txt` make up the title screen. A single line with your title is enough. To keep the example’s cover, include `@bg affiche` as well.
+
+```scene
+@bg affiche
+The Last Train
+```
+
+Without this file, the game uses the site title and the opening scene’s first backdrop. The French story is independent. To keep just English, remove `index/fr` from your copy.
+
 - In `_templates/assets/theme.css`, `--gold` sets the ticket color, `--panel` the dialogue panel color and `--dialogue` the typeface. Update credits in `_templates/assets/labels.js`.
 - In the game, **Settings** lets readers enlarge text, show lines instantly, set separate sound and music levels or turn off motion.
 

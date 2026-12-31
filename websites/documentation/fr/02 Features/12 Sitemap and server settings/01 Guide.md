@@ -18,6 +18,10 @@ Si la ligne commence directement par `/ma-collection/`, l’adresse publique man
 
 Vérifiez qu’une entrée publiée apparaît dans le sitemap et qu’un [brouillon ou une entrée marquée `unlisted.webt`](/fr/features/draft-ignore-and-unlisted/#choisir-un-fichier) en est absent. Une page marquée `unlisted.webt` reste accessible par son adresse.
 
+Si vous placez `unlisted.webt` dans **Ma collection**, cherchez aussi `/ma-collection/mon-entree/` dans le sitemap. Ni la collection ni ses entrées n’y figurent. Le lien direct vers l’entrée fonctionne toujours.
+
+À l’adresse de la collection, webette écrit le [layout `accessForbidden`](/fr/reference/template-context/#pages-d-erreur). Le message « Accès refusé » peut donc s’afficher avec le statut HTTP 200 d’une page ordinaire. Seul le serveur peut renvoyer un vrai statut 403 ou exiger une authentification.
+
 `lastmod` indique la dernière modification connue. Une page inchangée conserve la date enregistrée lors du [build](/fr/reference/glossary/#build) précédent, y compris dans une copie pour l’hébergeur.
 
 [`updated.webt`](/fr/features/tags-and-dates/#fixer-une-date) a priorité avec le plugin de dates. Si la date est inconnue, seule l’adresse figure dans le sitemap.

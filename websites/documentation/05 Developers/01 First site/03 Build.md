@@ -24,7 +24,9 @@ bun run packages/engine/src/cli.ts --version
 
 The last command prints the [engine](/reference/glossary/#engine) version. If you already have an up-to-date clone, open a terminal in `webette` and start at `bun install`.
 
-Keep the terminal in **webette** throughout the course. In your file manager or editor, create **my-site** next to **webette**. The path `../my-site` takes you from the repository to the site.
+Keep the terminal in **webette** throughout the course. Create an empty **my-site** folder alongside the repository in the same work folder. Its path from the repository is `../my-site`.
+
+If you’ve taken the no-code course, keep your first site separate. Here you’ll write the files that came with the cartridge too.
 
 ```text
 work/
@@ -226,6 +228,10 @@ Read `{{#unless (eq entry.route "/")}}` starting with the [parentheses](/referen
 
 The site title comes after the condition, so it always appears.
 
+Where does `entry` come from on an index? On the home page, webette uses the entry from the `index` folder and sets its route to `/` for rendering. The condition therefore skips its name.
+
+**My collection** has no `index` folder. For its automatic index, webette gives the wrapper an `entry` object with the collection name and address. The tab reads **My collection · My site**.
+
 ### Put the wrapper together
 
 The last expression, `{{{liveReloadScript}}}`, lets webette refresh the preview when you save a file.
@@ -285,7 +291,9 @@ Find both indexes and the entry in `my-site/_public`.
 | `my-collection/index.html` | Collection index | `index.hbs` |
 | `my-collection/my-entry/index.html` | **My entry** | `entry.hbs` |
 
-Each address gets its own `index.html`. To tell which template produced the HTML, look at the role of the source folder.
+These three files are the pages to visit. You’ll also find `404.html`. Open it to compare the page heading, **Page not found**, written in the layout, with the tab title, **Not found · My site**, written by the wrapper.
+
+The name “Not found” comes from the `entry` object the engine provides for this error. [See the data for error pages](/reference/template-context/).
 
 ## Browse the site
 

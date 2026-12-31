@@ -24,11 +24,27 @@ To run one command in English in a POSIX shell, put `WEBETTE_LANG=en` before `bu
 
 Each line of `.webette/logs.jsonl` is a JSON object. `level` gives severity, `scope` the component, `messageKey` the message and `params` the values.
 
-The app can translate the same event. Set the folder and minimum level under [logging](/reference/tool-configuration/#logging).
+For example, when the `credits` plugin has no README, the log contains this line.
+
+```json
+{"timestamp":"2026-12-31T18:29:34.377Z","level":"warn","scope":"webette.cli.build.build","messageKey":"build.pluginMissingReadme","params":{"folder":"credits"}}
+```
+
+The English message reads “Plugin 'credits' has no README.md and was skipped. A README.md is required for all plugins.” The key `build.pluginMissingReadme` identifies the problem in both languages. `params.folder` gives you the folder to check.
+
+[Choose the log directory and minimum level](/reference/tool-configuration/#logging).
 
 ## From a plugin
 
 Use `ctx.logger.debug`, `info`, `warn` or `error` with a message key and an optional object of parameters. A logger created with `ctx.logger.child("credits")` keeps the same file and settings.
+
+webette records custom keys even if it has no translation for them.
+
+```js
+ctx.logger.info("credits.count", { total: 3 })
+```
+
+The terminal shows `credits.count`. The app’s log adds the value after the key, `credits.count 3`. The JSONL file keeps the name `total` and the value in `params`.
 
 The [local API](https://tangled.org/artwo.xyz/webette/blob/main/docs/local-api.md) also offers a stream of log events.
 

@@ -12,7 +12,21 @@ For an interview, you could put an introduction, a recording and a transcript in
   <figcaption>The number 02 puts the player between the two text blocks.</figcaption>
 </figure>
 
-For a filmed interview, replace the recording with `02 Interview.mp4`. Include captions for the dialogue.
+For a filmed interview, replace the recording with `02 Interview.mp4`. The transcript stays below the film. To show captions as the interview plays, the theme needs to [connect a captions track to the player](/developers/media-in-templates/#add-captions-to-a-video).
+
+## Find the generated file
+
+After **Build**, open the output folder. With the default settings, the `assets` folder contains an `audio` folder for recordings or a `video` folder for films.
+
+For the interview in **My entry** under **My collection**, look there for one of these files.
+
+- Audio only → `audio/my-collection/my-entry/interview.mp3`
+- Film → `video/my-collection/my-entry/interview.mp4`
+
+To replace the recording, edit the original file in the entry. webette makes a fresh copy on each build.
+
+> [!NOTE]
+> You can publish the site with its recording or film. If you also want to distribute it as a [cartridge](/reference/cartridge-format/#share-a-site-without-plugins), only format 2 ZIPs accept audio and video files.
 
 ## If the player is missing or silent
 
@@ -24,4 +38,6 @@ If the player appears but playback fails, open the file on its own in the same b
 
 A poster is the picture readers see before they start a video. The [Video plugin](/features/plugins/#catalogue-plugins) can extract this image during the build. The theme can then display it in the player.
 
-[Plugin options and required software](https://tangled.org/artwo.xyz/webette/blob/main/plugins/video/README.md).
+The plugin needs FFmpeg and ffprobe on the computer that builds the site. By default, it takes a frame one second in, or halfway through a clip shorter than two seconds. The poster is up to 720 pixels wide.
+
+For theme authors, [set the poster size and show it in the player](https://tangled.org/artwo.xyz/webette/blob/main/plugins/video/README.md).

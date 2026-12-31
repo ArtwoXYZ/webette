@@ -43,17 +43,26 @@ export async function lessonDownloads(locale: "en" | "fr") {
     ...rest, format: 1, name: label.title,
     description: locale === "fr" ? "Le site du manuel, avec une collection et une entrée." : "The sample site with one collection and one entry.",
   };
+  const notice = await readFile(join(repo, "NOTICE"), "utf8");
   const shared = {
     ...site, ...theme, ...packaging,
-    "_starter/label.png": await readFile(join(downloads, "label-" + locale + ".png")),
     "LICENSE.txt": await readFile(join(repo, "LICENSE")),
-    "NOTICE.txt": await readFile(join(repo, "NOTICE")),
+    "NOTICE.txt": bytes(notice.trimEnd() + "\nhttps://tangled.org/artwo.xyz/webette/blob/main/LICENSING.md\n"),
   };
-  checkCartridgeConfig(shared, simple);
-  checkCartridgeConfig({ ...shared, ...plugin }, label);
+  const basic = {
+    ...shared,
+    [manifest]: bytes(JSON.stringify(simple, null, 2) + "\n"),
+    "_starter/label.png": await readFile(join(downloads, "label-" + locale + ".png")),
+  };
+  const withPlugin = {
+    ...shared, ...plugin,
+    "_starter/label.png": await readFile(join(downloads, "label-plugin-" + locale + ".png")),
+  };
+  checkCartridgeConfig(basic, simple);
+  checkCartridgeConfig(withPlugin, label);
   return {
-    [label.id + ".zip"]: packFiles({ ...shared, [manifest]: bytes(JSON.stringify(simple, null, 2) + "\n") }),
-    [label.id + "-plugin.zip"]: packFiles({ ...shared, ...plugin }),
+    [label.id + ".zip"]: packFiles(basic),
+    [label.id + "-plugin.zip"]: packFiles(withPlugin),
   };
 }
 

@@ -24,17 +24,24 @@ Dans cet exemple, `{{> blocks}}` affiche le texte de bienvenue. Si votre thème 
 {{#each collections}}
   <p><a href="{{route}}">Explorer · {{displayName this}} →</a></p>
 {{/each}}
+{{#each rootEntries}}
+  <p><a href="{{route}}">{{displayName this}}</a></p>
+{{/each}}
 ```
+
+La deuxième boucle garde les liens vers les entrées placées à la racine, par exemple la page de contact. Si le site n’en a aucune, elle n’affiche rien. Ce layout regroupe donc les collections avant les entrées indépendantes.
 
 Enregistrez le fichier. L’accueil reste identique pour l’instant, car il utilise encore `index.hbs`.
 
 ## Affecter le layout à l’accueil
 
-Dans `webette.config.ts`, ajoutez cette règle dans l’objet `templates`. La clé `index.root` désigne uniquement l’accueil. Si la clé `custom` existe, complétez son objet `index` avec la clé `root`.
+Dans `webette.config.ts`, la règle `templates.custom.index.root` désigne uniquement l’accueil. Si `templates` n’a pas encore de clé `custom`, ajoutez cette ligne juste après l’ouverture de l’objet `templates`, avant les autres champs.
 
 ```ts
-custom: { index: { root: "layout/home.hbs" } },
+"custom": { "index": { "root": "layout/home.hbs" } },
 ```
+
+Si `custom` contient déjà une règle, gardez-la. Ajoutez `"index": { "root": "layout/home.hbs" }` dans `custom` ou, si `index` existe aussi, seulement `"root": "layout/home.hbs"` dans `index`. Séparez les champs par une virgule. Pour une [cartouche](/fr/reference/cartridge-format/), gardez les guillemets doubles et laissez le dernier champ sans virgule.
 
 Relancez **Test** et cliquez sur **Explorer · Ma collection →**. L’adresse se termine par `/ma-collection/` et la liste contient toujours **Mon entrée**. Revenez à l’accueil pour vérifier le nouveau texte du lien.
 

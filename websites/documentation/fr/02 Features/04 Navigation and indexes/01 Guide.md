@@ -38,3 +38,5 @@ Avec un menu automatique, webette part de l’organisation du site. Le thème ch
 Par défaut, le numéro au début du nom d’un dossier fixe sa position dans la liste. Par exemple, `01 Mon entrée` précède `02 Mon autre entrée`.
 
 Si le thème propose un menu écrit à la main, c’est son [plan de navigation](/fr/reference/navigation-plans/) qui définit les liens et leur ordre. Une autre possibilité consiste à réunir quelques liens choisis dans un bloc de texte.
+
+Une entrée marquée `unlisted.webt` disparaît aussi d’un plan manuel, sauf si le plan [autorise les entrées non listées](/fr/reference/navigation-plans/#options-et-filtres). Les liens que vous écrivez dans un bloc de texte restent en place.

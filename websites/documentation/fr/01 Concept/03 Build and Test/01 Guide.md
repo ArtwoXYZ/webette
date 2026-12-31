@@ -8,7 +8,7 @@ Dans la collection, ouvrez le dossier `02 Mon autre entrée`. Créez-y un fichie
 
 <figure class="example">
   <div class="files"><b>02 Mon autre entrée</b><span>01 Texte.md</span><span>description.webt</span><span class="new">draft.webt</span></div>
-  <div class="paper"><b>Test</b><span class="sample-link">Mon entrée</span><span class="sample-link">Mon autre entrée</span></div>
+  <div class="paper"><b>Test</b><span class="sample-link">Mon entrée</span><span class="sample-link">Mon autre entrée</span><small>Des nouvelles de mes semis.</small></div>
   <figcaption>Par défaut, l’aperçu inclut les brouillons pour que vous puissiez les relire.</figcaption>
 </figure>
 
@@ -29,7 +29,10 @@ Ouvrez `ma-collection`. Il reste un seul dossier d’entrée, `mon-entree`. C’
   <figcaption>Dans la version générée, index.html contient la liste et mon-entree contient la première page. La seconde entrée reste dans vos originaux.</figcaption>
 </figure>
 
-Revenez à vos originaux avec **Dossier**. Retirez `draft.webt` de **Mon autre entrée**, puis cliquez à nouveau sur **Générer**. Vous retrouverez les deux dossiers d’entrée dans `ma-collection`.
+**Laissez `draft.webt` en place pour la prochaine leçon.** Vous publierez la seconde entrée le jour où vous retirerez ce fichier et enverrez une nouvelle version du site.
+
+> [!CHECK]
+> Les deux dossiers sont encore là après **Générer** ? Dans vos originaux, vérifiez que `draft.webt` est à côté de `01 Texte.md` dans `02 Mon autre entrée`. Corrigez son nom ou sa place, puis relancez **Générer**.
 
 ## Quel dossier garder ?
 

@@ -26,16 +26,20 @@ Dans une entrée, écrivez un tag par ligne. webette enlève les espaces au déb
 
 ## draft.webt
 
-Dans une entrée, ce fichier vide signale un brouillon. Une génération destinée aux visiteurs écarte l’entrée. L’aperçu peut [inclure les brouillons](/fr/reference/site-settings/#apercu).
+Pour garder deux entrées en brouillon, placez un fichier `draft.webt` dans **chacune**. Le mettre une seule fois dans le dossier de leur collection n’a aucun effet sur les entrées.
+
+Laissez le fichier vide. L’aperçu peut [inclure les brouillons](/fr/reference/site-settings/#apercu). **Générer** et **Publier** les écartent.
 
 ## unlisted.webt
 
 Ce fichier vide agit sur les listes. Son effet dépend du dossier où vous le placez.
 
 - **Dans une entrée**, la page reste accessible par son adresse. Elle disparaît de l’index automatique, des listes de tags et du sitemap.
-- **Dans une collection**, la collection disparaît des listes automatiques. Son adresse affiche le layout `accessForbidden` à la place de l’index. On peut toujours ouvrir les entrées publiées par leur adresse.
+- **Dans une collection**, le retrait des listes s’étend aux sous-collections et à leurs entrées. Les entrées publiées restent accessibles par leur adresse, mais disparaissent aussi des pages de tags et du sitemap.
 
-Un lien écrit à la main reste en place. [Voir un exemple sur une entrée](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse).
+À l’adresse d’une collection ainsi masquée, webette génère le layout `accessForbidden` au lieu de la liste. Le serveur peut très bien répondre `200` en servant cette page. Le nom du layout ne fixe aucun statut HTTP.
+
+Un lien [écrit dans un texte](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse) reste en place. Une entrée nommée dans `navigation.webt` passe par les [filtres du menu](/fr/reference/navigation-plans/#options-et-filtres).
 
 ## ignore.webt
 

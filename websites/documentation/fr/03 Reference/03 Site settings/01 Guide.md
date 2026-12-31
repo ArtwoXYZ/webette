@@ -24,6 +24,8 @@ Dans **Aperçu**, choisissez un port de 1 à 65 535 ou `0` pour en trouver un li
 - **Markdown** choisit comment lire les `.txt` et décaler les niveaux de titre, de −5 à 5. Avec `1`, `#` donne un titre de niveau 2.
 - **Images** règle le format, la qualité de 1 à 100 et la conversion de la version par défaut. [Voir les réglages des médias](/fr/reference/media-settings/#images).
 
+**Masquer la liste des médias** place une page dans les dossiers de médias. Sur un serveur qui affiche `index.html`, une visite à `/assets/images/` montre cette page à la place de la liste des photos. Toute personne qui connaît l’adresse d’une photo peut toujours l’ouvrir.
+
 ## Où sont enregistrés mes choix ?
 
 L’application écrit vos choix dans `webette.settings.json`, à côté de `webette.config.ts`. Un changement de titre et de port donne par exemple ce fichier.
@@ -41,4 +43,8 @@ Emportez `webette.settings.json` avec vos sources pour retrouver vos choix aille
 
 ## Revenir en arrière
 
-**Annuler la modification** rétablit le dernier enregistrement disponible dans `.webette/settings.previous.json`. **Par défaut** retire les choix de la rubrique en cours. Les deux actions laissent `webette.config.ts` intact.
+**Annuler la modification** rétablit tout le fichier `webette.settings.json` tel qu’il était juste avant le dernier enregistrement. Par exemple, enregistrez un nouveau titre, puis un nouveau port. Une annulation restaure l’ancien port et garde le nouveau titre.
+
+Il existe une seule sauvegarde, `.webette/settings.previous.json`. Une seconde annulation rétablit donc le nouveau port.
+
+**Par défaut** retire seulement vos choix pour la rubrique ouverte. Les deux actions laissent `webette.config.ts` intact.

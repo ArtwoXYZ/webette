@@ -39,7 +39,9 @@ plugins: ["_plugins/entry-dates/entry-dates.js"],
 
 Dans le [modèle de données](/fr/reference/model-and-history/), vérifiez la valeur de `createdAt` dans `_public/_model/entries/ma-collection/mon-entree.json`. Un thème peut omettre la date même si le plugin l’a bien changée.
 
-En cas d’erreur, [vérifiez les fichiers du plugin](/fr/features/troubleshooting/#le-plugin-ne-fait-rien). Pour le désactiver, retirez son chemin du tableau. Si le site découvre tout le dossier, déplacez le plugin hors de `_plugins`. Relancez le build.
+En cas d’erreur, [vérifiez les fichiers du plugin](/fr/features/troubleshooting/#le-plugin-ne-fait-rien).
+
+Pour désactiver le plugin, retirez son chemin du tableau `plugins`. Si le site détecte tout le dossier, il n’y a pas d’interrupteur par plugin. Déplacez le dossier `entry-dates` hors du site ou remplacez la détection automatique par la liste des plugins à charger. Relancez le build.
 
 ## Plugins du catalogue
 

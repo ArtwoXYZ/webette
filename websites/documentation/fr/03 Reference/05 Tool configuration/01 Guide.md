@@ -56,11 +56,14 @@ export default {
 
 Les [plugins qui produisent des fichiers](/fr/reference/write-a-plugin/#ongeneratepages) doivent les déclarer pour qu’ils soient conservés.
 
+Ces choix concernent la sortie locale du build. Dans l’application, [Préparer une copie](/fr/cookbook/publish-a-folder/#preparer-une-copie) crée un nouveau sous-dossier. La [fonction `buildPublic`](/fr/reference/command-line/#preparer-une-copie-publique-avec-bun) exige une destination qui n’existe pas encore.
+
 ## Autres options de build
 
 - `generateIndex`, `prettyPrint` et `protectAssets` sont activés par défaut. Ils créent les index, indentent le HTML et masquent les listes de fichiers des dossiers de médias. Un média reste accessible par son URL.
 - `writeHtaccess` et `writeNginxSample` sont désactivés dans les valeurs internes. Ils créent des [fichiers pour le serveur](/fr/features/sitemap-and-server-settings/#fichiers-pour-le-serveur).
-- `exportModel.only` vaut `false` et `readContent` vaut `true`. Avec `exportModel.only: true`, le build se limite aux données. Avec `readContent: false`, il ne lit que la structure. Réservez ces modes à [build](/fr/reference/command-line/#exporter-les-donnees).
+- `includeDrafts` règle l’aperçu. Même avec `true`, un build sans aperçu exclut les brouillons.
+- Par défaut, `exportModel.only` vaut `false` et `readContent` vaut `true`. `exportModel.only: true` limite la génération au modèle. `readContent: false` impose aussi cet export seul, sans le contenu des blocs. Dans les deux cas, les fichiers HTML existants restent en place. [Comparer les deux options de la CLI](/fr/reference/command-line/#exporter-les-donnees).
 
 ## Pourquoi le port est-il 4173 ?
 

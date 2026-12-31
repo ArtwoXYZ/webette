@@ -44,11 +44,13 @@ This updates your local copy. To update the site visitors see, [publish it](/coo
 
 ## If a site is missing or Git stops
 
-- **No site detected**. webette looks for tracked `webette.config.ts` files without running them. Check your branch and whether Git tracks the file. For a site without a config, choose **Use as site**.
-- **Local changes**. Review the files and save your work in Git. If the copies have diverged, reconcile their histories in your Git client. The app can update a branch when it can fast-forward.
+- **No site detected**. webette looks for tracked `webette.config.ts` files without running them. Check your branch and whether Git tracks the file. **Use as site** opens the selected folder as it stands. If there’s no configuration, the engine uses the [default paths](/reference/tool-configuration/). For example, it looks in `templates` for the theme. It won’t create the theme or the configuration.
+- **Local changes**. Save your changes in your Git client. The app can bring in new revisions if they follow directly from the one you have. If you changed both copies independently, combine the changes in your Git client first.
 - **Generated files in the list**. If you maintain the repository, add these lines to `.gitignore`. They apply to new files. You can track `webette.settings.json` to share the site settings between computers.
 
 ```text
 _public/
 .webette/
 ```
+
+webette’s automatic dates stay in `_public/_model` on the first computer. If you rely on them, [transfer the history privately](/reference/model-and-history/#move-to-another-computer) before the first **Test**.

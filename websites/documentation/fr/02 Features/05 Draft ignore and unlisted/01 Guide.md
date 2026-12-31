@@ -10,7 +10,7 @@ Les fichiers `draft.webt` et `unlisted.webt` agissent sur l’entrée entière. 
 | --- | --- |
 | Préparer la page pour plus tard | Créez un fichier vide `draft.webt`. |
 | Publier la page sans la proposer dans la liste | Créez un fichier vide `unlisted.webt`. |
-| Retirer une photo de la page en gardant son fichier | Écrivez son nom dans `ignore.webt`. |
+| Masquer le bloc photo, sans empêcher les autres usages de l’image | Inscrivez son nom dans [`ignore.webt`](#ecarter-un-bloc). La photo peut rester dans le texte. |
 
 ## Garder un brouillon
 
@@ -23,7 +23,7 @@ Retirez `draft.webt` quand l’entrée est prête. Publiez le site à nouveau po
 
 ## Partager une page par son adresse
 
-Imaginons une collection de deux entrées. Vous voulez garder la seconde en ligne et retirer son lien de la liste.
+Dans cet exemple, les deux entrées sont publiées. Vous voulez garder la seconde en ligne et retirer son lien de la liste.
 
 <figure class="example assembly">
   <label><input type="checkbox"> Ajouter unlisted.webt dans « Mon autre entrée »</label>
@@ -32,7 +32,7 @@ Imaginons une collection de deux entrées. Vous voulez garder la seconde en lign
   <figcaption aria-live="polite"><span class="listed">Les deux entrées sont dans la liste.</span><span class="extra">Le deuxième lien a disparu de la liste.</span> La page « Mon autre entrée » reste accessible dans les deux cas.</figcaption>
 </figure>
 
-Pour le vérifier sur votre site, ouvrez l’entrée dans l’aperçu et copiez son adresse. Ajoutez un fichier vide `unlisted.webt` dans le dossier de l’entrée. Le lien disparaît de la liste.
+Choisissez une entrée déjà publique pour l’essai. Ouvrez-la dans l’aperçu et copiez son adresse. Ajoutez un fichier vide `unlisted.webt` dans le dossier de l’entrée. Le lien disparaît de la liste.
 
 Collez l’adresse dans votre navigateur. Vous retrouvez la page. Pour rétablir son lien dans la liste, retirez `unlisted.webt`.
 

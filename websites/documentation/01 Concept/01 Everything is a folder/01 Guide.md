@@ -4,7 +4,7 @@ You want a contact page with its own link on the home page, alongside **My colle
 
 ## Create My page
 
-In the webette app, **Folder** opens `my-site`. Create a folder called `My page` next to `My collection`.
+With **Test** running, press **Folder** to open `my-site`. Create a folder called `My page` next to `My collection`.
 
 <figure class="example">
   <div class="files"><b>my-site</b><span class="folder">index</span><span class="folder">My collection</span><span class="folder new">My page</span></div>
@@ -32,7 +32,7 @@ Blocks are the parts you put together to make an entry. Add a photo and a record
 <figure class="example assembly">
   <label><input type="checkbox"> Add a second block to this example</label>
   <div class="files"><b>My page</b><span>01 Text.md</span><span class="extra new">02 More.md</span></div>
-  <div class="paper" aria-live="polite"><b>My page</b><span>You can reach me at hello@example.org.</span><span class="extra">I reply on Wednesdays.</span></div>
+  <div class="paper" aria-live="polite"><b>My page</b><small>/my-page/</small><span>You can reach me at hello@example.org.</span><span class="extra">I reply on Wednesdays.</span></div>
   <figcaption>Check the box to add a sentence to the page. The title and address stay the same.</figcaption>
 </figure>
 

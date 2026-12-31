@@ -66,6 +66,8 @@ Pour changer le Markdown avant son rendu final, travaillez sur `block.content.as
 
 `transformEntry(entry, ctx)` reçoit l’entrée une fois ses blocs transformés. Pour une entrée hors collection, `ctx.collection.id` vaut `"__root__"`.
 
+À ce stade, le moteur doit encore résoudre les liens du Markdown, calculer les dates automatiques et trier les entrées. Pour accéder à ces résultats, lisez le modèle dans [`onGeneratePages`](#ongeneratepages).
+
 Les dossiers `index` passent aussi par ce hook. `entry.isIndex` permet de les reconnaître. [Ajouter un champ à l’entrée](/fr/developers/plugin/#calculer-la-duree).
 
 Après ces hooks, webette finalise le Markdown, calcule l’historique, trie et exporte les données. Un [export du modèle seul](/fr/reference/command-line/#exporter-les-donnees) s’arrête ici.
@@ -122,7 +124,7 @@ pluginConfig: { credits: { title: "Crédits" } },
 
 Après un build, `_public/credits/index.html` contient le titre **Crédits** et `_public/credits.txt` contient le titre du site (`site.title` dans votre configuration).
 
-Ajoutez un lien vers `/credits/` dans votre wrapper. La nouvelle page n’est pas une entrée du menu automatique.
+Ajoutez un lien vers `/credits/` dans votre wrapper. `renderPage` écrit du HTML sans créer d’entrée dans le modèle. La page n’apparaît donc ni dans le menu automatique ni dans `sitemap.xml`. Elle n’a pas non plus de `lastmod` dans `ctx.sitemap`.
 
 Pour produire un fichier que le navigateur pourra lire, [créez la liste des entrées en JSON](/fr/cookbook/search-articles/#ecrire-la-liste-au-build).
 
@@ -150,6 +152,24 @@ Son contexte se limite à `rootDir`, `logger`, `pluginId`, `thisPluginConfig`, `
 | `addExpectedOutput(chemin)`, `addExpectedDir(dossier)` | Déclarent un fichier ou un dossier à conserver au nettoyage avec `replace-files` |
 
 Utilisez [writeOutput](#ongeneratepages) pour viser le bon dossier temporaire. Ne codez pas en dur un chemin vers `_public`. Écrire des pages est interdit quand `modelOnly` vaut `true`.
+
+### Filtrer des entrées avec ctx.tags
+
+Dans `onGeneratePages(site, ctx)`, prenons une entrée qui porte les tags `semis` et `cuisine` et une autre qui porte seulement `cuisine`. On veut retenir la première pour une liste publique.
+
+```js
+const collections = (site.collections ?? []).filter(c => !c.isUnlisted)
+const entries = ctx.tags.collect(collections, site.rootEntries)
+  .filter(e => !e.isUnlisted && !e.isDraft)
+const tags = ctx.tags.normalizeTags("semis, cuisine, semis")
+const matches = ctx.tags.filter(entries, { tags, mode: "and" })
+const labels = ctx.tags.collectAllTags(matches)
+```
+
+- `collect(collections, rootEntries)` rassemble les entrées des collections et, si vous les fournissez, celles de la racine. Il conserve les éléments non listés. D’où les deux filtres de visibilité dans l’exemple.
+- `normalizeTags` accepte une chaîne avec des virgules ou un tableau. Ici il renvoie `["semis", "cuisine"]` après suppression des espaces autour des mots et du doublon.
+- `filter` renvoie les entrées qui portent tous les tags en mode `"and"`. Le mode par défaut, `"or"`, garderait les deux entrées. Une liste de tags vide laisse passer toutes les entrées.
+- `collectAllTags` donne les tags distincts des entrées retenues, triés. Ici `labels` vaut `["cuisine", "semis"]`.
 
 ## Distribuer un plugin
 

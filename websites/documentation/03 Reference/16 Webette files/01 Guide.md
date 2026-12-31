@@ -26,16 +26,20 @@ Write `seedlings` for the tag “seedlings”. Here a `#` would become part of t
 
 ## draft.webt
 
-In an entry, this empty file marks a draft. A build for visitors leaves the entry out. A preview can [include drafts](/reference/site-settings/#preview).
+To keep two entries as drafts, put a `draft.webt` file in **each** entry folder. A single file in their collection has no effect on the entries.
+
+Leave the file empty. The preview can [include drafts](/reference/site-settings/#preview). **Build** and **Host** leave them out.
 
 ## unlisted.webt
 
 This empty file affects listings. What it does depends on where you put it.
 
 - **In an entry**, the page remains available at its address. It disappears from the automatic index, tag listings and sitemap.
-- **In a collection**, the collection disappears from automatic lists. Its address shows the `accessForbidden` layout in place of the index. Readers can still open published entries at their own addresses.
+- **In a collection**, the setting passes down to nested collections and their entries. Published entries still open at their addresses but also disappear from tag pages and the sitemap.
 
-Handwritten links stay in place. [See the example for an entry](/features/draft-ignore-and-unlisted/#share-a-page-by-address).
+At the address of an unlisted collection, webette renders the `accessForbidden` layout instead of the list. A server can return `200` when serving that page. The layout name does not set an HTTP status.
+
+A [link in your text](/features/draft-ignore-and-unlisted/#share-a-page-by-address) stays in place. A target named in `navigation.webt` goes through the [menu filters](/reference/navigation-plans/#options-and-filters).
 
 ## ignore.webt
 

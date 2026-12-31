@@ -46,7 +46,10 @@ Pour le premier bloc de **Mon entrée**, ces trois expressions donnent `markdown
 
 Un partial reçoit le contexte de l’endroit où vous l’appelez. Par exemple, dans le layout d’une entrée, `{{> blocks}}` donne au [partial `blocks.hbs`](/fr/developers/templates/#creer-un-partial) accès à la liste `blocks`. Dans ce fichier, une boucle `{{#each blocks}}` peut donc parcourir les blocs de l’entrée.
 
-Pour lui passer explicitement une autre liste, précisez-la dans l’appel, par exemple `{{> blocks blocks=entry.blocks}}`.
+Pour préciser la liste à passer depuis le layout, écrivez `{{> blocks blocks=blocks}}`. Ici, `{{> blocks}}` suffit. Les deux appels transmettent les blocs destinés à l’affichage.
+
+> [!WARNING]
+> `entry.blocks` contient aussi les blocs écartés par [`ignore.webt`](/fr/features/draft-ignore-and-unlisted/#ecarter-un-bloc). Avec le partial du cours, passer cette liste complète réafficherait ces blocs.
 
 ## Wrapper
 
@@ -105,6 +108,20 @@ Pour ajouter les liens en bas de chaque entrée, placez cet extrait dans le layo
 - L’index d’une collection reçoit `collection` et `entries`. Ces listes destinées aux lecteurs omettent les entrées marquées `unlisted.webt`.
 - Les deux index reçoivent aussi `blocks` si l’auteur a créé un [dossier `index`](/fr/features/navigation-and-indexes/#presenter-une-collection).
 - L’index des tags reçoit `tags`. La page d’un tag reçoit `tag` et `entries`. [Voir les layouts de tags](/fr/developers/tags-in-templates/#creer-les-pages-de-tags).
+
+Lorsqu’un dossier `index` existe, `entry` reprend ses données, avec l’adresse de la page pour `route`. Sans ce dossier, le moteur fournit seulement `name` et `route`. À l’accueil, ils valent `Index` et `/`. Pour **Ma collection**, ils valent `Ma collection` et `/ma-collection/`.
+
+## Pages d’erreur
+
+Dans le [wrapper du cours](/fr/developers/first-site/#donner-un-titre-a-l-onglet), l’onglet affiche le nom de `entry` suivi du titre du site, sauf si `entry.route` vaut `/`. Le titre dans le corps de la page vient du layout.
+
+| Page | `entry.name` et `entry.route` | Autres données |
+| --- | --- | --- |
+| `404.html` avec `notFound` | `Not found` et `/404` | Pas de `collection`. L’onglet affiche **Not found · Mon site**. |
+| Index d’une collection non listée avec `accessForbidden` | `Access forbidden` et l’adresse de la collection | `collection` contient encore les données de la collection. Le layout ne reçoit pas de liste `entries` à afficher. |
+| Dossier de médias protégé avec `accessForbidden` | `Access forbidden` et `/` | Contexte réduit, sans `collection` ni `model`. On dispose du titre et de la langue du site. L’onglet affiche **Mon site**. |
+
+Le même layout `accessForbidden` doit donc fonctionner sans collection. Le [serveur web](/fr/features/sitemap-and-server-settings/) détermine le statut HTTP.
 
 ## Choix du layout
 

@@ -39,7 +39,9 @@ plugins: ["_plugins/entry-dates/entry-dates.js"],
 
 In the [data model](/reference/model-and-history/), check `createdAt` in `_public/_model/entries/my-collection/my-entry.json`. The date can change even when the theme leaves it off the page.
 
-In case of an error, [check the plugin files](/features/troubleshooting/#the-plugin-does-nothing). To disable the plugin, remove its path from the array. If the site scans the whole directory, move the plugin out of `_plugins`. Build again.
+If something goes wrong, [check the plugin files](/features/troubleshooting/#the-plugin-does-nothing).
+
+To disable the plugin, remove its path from the `plugins` array. Directory discovery has no switch for individual plugins. Move the `entry-dates` folder outside the site or replace discovery with an explicit list of the plugins to load. Rebuild the site.
 
 ## Catalogue plugins
 

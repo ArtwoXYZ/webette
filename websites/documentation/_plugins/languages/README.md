@@ -79,8 +79,10 @@ The first two lessons with files supply the content and theme. Packaging
 adds the manifest, picture, legal files and guide. The plugin lesson supplies
 the extra files and configuration for format 2. Run `bun run package:manual`
 from the repository root, then `bun test scripts/documentation.test.ts`.
-If the sample entry looks different, refresh `label-en.png` and
-`label-fr.png` in `_templates/assets/downloads` and rebuild the ZIPs.
+If the sample entry looks different, refresh the two pairs of screenshots
+in `_templates/assets/downloads` and rebuild the ZIPs. Capture the basic
+theme for `label-en.png` and `label-fr.png`, then the entry with its reading
+time for `label-plugin-en.png` and `label-plugin-fr.png`.
 The insertion and trust screenshots also show those labels. Capture
 them with the new downloads for each language.
 

@@ -47,11 +47,33 @@ Inside the block loop, request a variant explicitly.
 
 The helper lists the available widths in `srcset`. The browser chooses which file to download.
 
-To get just one URL, use [`imageSrc`](/reference/template-helpers/#images-and-assets). Setting `images.defaultVariant` in the config alone does not change the `src` these helpers return.
+For just the URL, use [`imageSrc`](/reference/template-helpers/#images-and-assets). Without an explicit `variant`, both helpers look at `site.images.defaultVariant`. If there’s no preference they use `default`.
+
+### Choose a size for the theme
+
+Two settings have different jobs. The top-level `images` field in `webette.config.ts` produces the files. The `images` field inside `site` sets the theme’s preference.
+
+```ts
+site: {
+  title: "My site",
+  lang: "en",
+  images: { defaultVariant: "small" }
+},
+images: { requiresImageEngine: true },
+```
+
+For an 880-pixel-wide photo, `{{imageSrc this}}` now gives the URL of the 480-pixel `small` variant. `{{imageSrc this variant="default"}}` returns the full-size URL. If a requested variant is missing, the helper tries the theme’s preference, then the block URL.
+
+### Explain an unexpected result
 
 If two variants share a URL, check `aliasOf` and `reason`.
 
 A small source (`source-too-small`), missing dimensions (`dimensions-unknown`), missing Sharp (`sharp-missing`) or a conversion error (`generation-failed`) can all result in an alias of `default`.
+
+If you see `sharp-missing`, the engine couldn’t load Sharp on the computer building the site.
+
+- The desktop download normally includes Sharp’s native components. Check that you have the full package for your operating system and processor. If the warning persists, [include the warning from the log](/reference/logging/#report-a-problem) in your report.
+- With the repository CLI, run `bun install --frozen-lockfile` again from `webette` on the build computer and restart the preview. Check `content.variants` with a photo wider than 960 pixels.
 
 To place the photo in your text, see [Add a photo](/features/images/#place-the-photo-in-the-text).
 
@@ -68,3 +90,6 @@ To place the photo in your text, see [Add a photo](/features/images/#place-the-p
 **Before publishing**, test playback on your devices. A supported file can use a codec the browser cannot decode.
 
 Also check the metadata of the original files you are sharing, especially location data on photos.
+
+> [!NOTE]
+> For a [cartridge](/reference/cartridge-format/#choose-a-format), choose files that the ZIP accepts from the start. Format 2 allows `.mp4` and `.webm` videos. A `.mov` or `.mkv` file can work in the site folder and prevent insertion of the ZIP.

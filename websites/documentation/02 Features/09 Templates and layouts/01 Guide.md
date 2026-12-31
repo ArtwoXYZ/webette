@@ -75,4 +75,9 @@ if (button) {
 }
 ```
 
-Open a page and click **Large text** twice. The text grows and returns to its normal size without a new build. If the script is missing, the button stays hidden and the text remains readable.
+Click **Large text**. Paragraphs inherit the new `body` size. In the course theme, headings with sizes in `rem` stay the same. A second click restores the original size.
+
+The choice lasts for the current page. Follow a link to another page and the original size returns. If the script is missing, the button stays hidden.
+
+> [!NOTE]
+> `reading.js` runs in the browser. You can use it on a regular site without a plugin. To share the site, check [which files a cartridge ZIP accepts](/reference/cartridge-format/).

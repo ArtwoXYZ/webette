@@ -4,7 +4,7 @@ A static site can offer search by title. At build time, a plugin writes a file t
 
 The search field goes on the home page. Its results come from one collection. Here the `My collection` folder contains two entries, `01 My entry` and `02 My other entry`. Each has at least one text block.
 
-To use your own collection, replace `my-collection` in the plugin with its [slug](/reference/glossary/#slug).
+Both sample entries are public and use their folder names as titles. On your site, replace `my-collection` with your collection’s [slug](/reference/glossary/#slug). Keep your own titles and drafts as they are.
 
 ## Choose what to publish
 
@@ -126,6 +126,10 @@ if (area) startSearch(area).catch(() => { area.hidden = true })
 ```
 
 ## Check the results
+
+Start by opening `_public/entries.json`. The expected results depend on the titles **in that list**. If you renamed the first entry “My first seedlings” with `name.webt`, search for `seedlings` to find it. If the second entry is a draft, it should stay out of the list even during **Test**.
+
+With the two sample titles above, try these checks.
 
 1. Choose **Website** and return to the home page. Type `entry`. You should see two links.
 2. Replace the word with `other`. Only **My other entry** remains. Open it and go back.

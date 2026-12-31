@@ -10,11 +10,14 @@ Pour ces cinq leçons, utilisez **Mon site**. C’est une [cartouche](/fr/refere
 
 Donnez à votre copie le nom `mon-site`, puis cliquez sur **Choisir l’emplacement…**. C’est dans ce [dossier du site](/fr/reference/glossary/#dossier-du-site) que vous ferez toutes les modifications.
 
+> [!NOTE]
+> Si vous changez la langue du manuel, gardez les noms du ZIP que vous avez choisi. Le dossier `Ma collection` du site français s’appelle `My collection` dans le site anglais.
+
 ## Afficher le site
 
 Cliquez sur **Test** en bas à gauche. Quand le bouton indique **Stop**, cliquez sur **Site web**. L’[aperçu](/fr/reference/glossary/#apercu) s’ouvre dans votre navigateur. Vous êtes seul à voir vos changements.
 
-<figure class="walk">
+<figure class="walk visit">
   <ol>
     <li><b>Mon site</b>Accueil<small>Bienvenue sur mon site.</small></li>
     <li><b>Ma collection</b>Index de la collection<small>Un lien par entrée</small></li>
@@ -29,7 +32,7 @@ La page qui liste les entrées s’appelle l’**[index](/fr/reference/glossary/
 
 Cliquez sur **Mon site** pour revenir à l’accueil. D’où vient « Bienvenue sur mon site. » ? C’est un bloc de texte de l’index du site.
 
-Laissez **Test** en marche et cliquez sur **Dossier** dans webette. Ouvrez le dossier `index`, puis le fichier `01 Accueil.md`. Remplacez la phrase et enregistrez.
+Pendant **Test**, le bouton **Dossier** ouvre directement les fichiers du site. Cliquez dessus, puis ouvrez `index`. Dans un éditeur de texte, remplacez la phrase de `01 Accueil.md` par celle-ci et enregistrez.
 
 ```md
 Cette année, je fais pousser des tomates sur mon balcon.

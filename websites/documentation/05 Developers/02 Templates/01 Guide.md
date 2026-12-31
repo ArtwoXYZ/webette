@@ -121,7 +121,7 @@ The style sheet is one of the theme’s [assets](/reference/glossary/#asset). Th
 </html>
 ```
 
-Create the `assets` folder inside `_templates`. Look at the two colors near the top of the file. Changing `--accent` updates the links in one place.
+Create the `assets` folder inside `_templates`. In the file below, `--accent` colors the links in the content and the first stripe of the logo. The link in the header keeps the text color because of `header a { color: inherit; }`.
 
 **`_templates/assets/style.css`**
 
@@ -186,6 +186,6 @@ bun run packages/engine/src/cli.ts serve ../my-site --port 0
 
 1. On the cream home page, follow **My collection**, then **My entry**. The header should stay at the top of all three pages.
 2. Add a photo, for example `My collection/01 My entry/02 Photo.jpg`. Check that it appears below the text. To move it, [place it inside the Markdown](/features/images/#place-the-photo-in-the-text).
-3. Remove the test photo and press **Ctrl+C** to stop the server.
+3. If you inserted the picture in Markdown, remove the line you added. Then remove the test photo file and press **Ctrl+C** to stop the server.
 
 ![The entry after removing the photo, with the site header, My collection link, title and two paragraphs.](/assets/downloads/label-en.png)

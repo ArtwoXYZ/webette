@@ -75,9 +75,13 @@ In `layout/index.hbs`, inside `{{#if collection}}`, this loop selects entries wi
 
 `filterByTag` takes an array or a comma-separated list of tags. With the default `mode="or"`, one match is enough.
 
-To filter the entire site, pass `(collectAllEntries collections)` in place of `entries`.
+To filter site-wide, call `(collectAllEntries collections)` **in the page context** in place of `entries`. The helper collects entries from the supplied collections and adds top-level entries from `model.rootEntries`. It excludes unlisted entries and collections.
+
+Inside a loop, `this` changes. Build the list before entering the loop so the helper can still access the model. During **Test**, the list may include drafts.
 
 `getSiteTags` and `getCollectionTags collection` list tags. `slugifyTag` returns the slug and `tagRoute` the URL. [Enable tag pages](/developers/tags-in-templates/#generate-tag-pages) before linking to them.
+
+With `tags.pages.collectionTag` set to `false`, `{{tagRoute this}}` gives a global address like `/tag/seedlings/`. Passing a collection explicitly asks for a local address even when that page is missing. [Choose where tag links go](/developers/tags-in-templates/#choose-where-tag-links-go).
 
 ## Images and assets
 
@@ -91,6 +95,8 @@ To filter the entire site, pass `(collectAllEntries collections)` in place of `e
 
 `image` accepts `alt`, `class`, `id`, `title`, `loading`, `decoding`, `sizes` and `data-*` attributes. With `figure=true`, `caption` provides the caption and `figureClass` sets the container class.
 
+For a picture visible when the page opens, `{{image this alt=name loading="eager"}}` asks for immediate loading. Otherwise the helper uses `lazy`. For a missing block or an `audio` block, both `image` and `imageSrc` return an empty string.
+
 `{{asset 'style.css'}}` gives `/assets/style.css` when [`templates.assets.publicBase`](/reference/site-configuration/#templates-and-assets) is `"/assets"`. With no public base, the helper returns `style.css`.
 
 ## HTML document
@@ -99,4 +105,17 @@ To filter the entire site, pass `(collectAllEntries collections)` in place of `e
 
 In `<head>`, `{{renderSocialHead}}` adds Open Graph and Twitter sharing metadata if `site.social` is configured.
 
-For instance, add `social: { defaultDescription: "A year of growing seedlings" }` **inside** `site`. With `injectHead: false` the helper returns nothing.
+Extend `site` in `webette.config.ts`. The helper uses this default description when it can’t find a more specific one.
+
+```ts
+site: {
+  title: "My site",
+  lang: "en",
+  social: {
+    defaultDescription: "A year of growing seedlings",
+    injectHead: true
+  }
+},
+```
+
+To turn off the tags while keeping your settings, set `site.social.injectHead` to `false`. The call to `{{renderSocialHead}}` will no longer produce HTML.

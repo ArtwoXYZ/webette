@@ -27,6 +27,8 @@ Dans l’aperçu, ouvrez **Ma collection**, puis **Mon entrée**. Vous devez lir
 
 Créez ces deux fichiers. Le premier affiche la liste des tags, le second les entrées qui portent un tag donné.
 
+Pour ces pages, le moteur demande deux [partials](/fr/reference/glossary/#partial) par leur nom, `tag-index` et `tag-page`. Gardez ces noms de fichiers. Il n’y a aucun chemin à ajouter dans `templates.default`.
+
 **`_templates/layout/tag-index.hbs`**
 
 ```hbs
@@ -68,6 +70,22 @@ Relancez **Test** et cliquez sur **#semis**. Vous arrivez sur `/ma-collection/ta
 Pour réunir toutes les collections, ouvrez `/tag/semis/`. Les index sont `/ma-collection/tag/` et `/tag/`.
 
 `tagRoute` s’occupe des homonymes, par exemple `C#` et `C++`. Les [entrées marquées `unlisted.webt`](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse) restent absentes des listes. Pour limiter les pages générées, consultez [la configuration des tags](/fr/reference/site-configuration/#tags).
+
+## Choisir la destination des liens
+
+Avec les réglages par défaut, `{{tagRoute this}}` renvoie à la page du tag dans la collection en cours. Pour regrouper les résultats du site entier, gardez uniquement les pages globales. Dans `webette.config.ts`, remplacez le champ `tags` du cours par celui-ci.
+
+```ts
+"tags": {
+  "generatePages": true,
+  "pages": { "collectionIndex": false, "collectionTag": false }
+}
+```
+
+Le lien **#semis** pointe maintenant vers `/tag/semis/`. Désactiver `collectionTag` change aussi la destination implicite. En revanche, `{{tagRoute this ../collection}}` demande explicitement la page locale si la collection est fournie.
+
+> [!CHECK]
+> `@root.tagPagesEnabled` indique si la génération des pages de tags est activée. Il ne vérifie pas chaque adresse. Si vous ne gardez que les pages locales, une entrée à la racine n’aura aucune page de tag à lier. Affichez alors les tags en texte simple.
 
 ## Fixer une date
 

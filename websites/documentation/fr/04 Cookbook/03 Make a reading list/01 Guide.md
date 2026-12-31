@@ -17,7 +17,7 @@ Vous pouvez déjà pointer vers trois endroits différents. Créez une entrée `
 <figure class="example">
   <div class="files"><b>Liste de lecture</b><span>01 Liens.md</span></div>
   <div class="paper"><b>Liste de lecture</b><span class="sample-link">Lire la première entrée</span><span class="sample-link">Aller à la deuxième partie</span><span class="sample-link">Parcourir la collection</span></div>
-  <figcaption>Une entrée, un passage de cette entrée et l’index de la collection. Le texte entre crochets donne son intitulé à chaque lien.</figcaption>
+  <figcaption>Aperçu de la liste. Sur votre site, ces trois liens ouvrent l’entrée, son intertitre et l’index de la collection.</figcaption>
 </figure>
 
 Pour le deuxième lien, recopiez [l’intertitre du bloc](/fr/features/augmented-markdown/#viser-un-intertitre) après `#`. Si le texte de cet intertitre change, pensez à modifier aussi le lien.

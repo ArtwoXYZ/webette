@@ -17,13 +17,17 @@ The entry folder stays where it is. You can give the same tags to other entries,
 
 If **seedlings** is a link, follow it to see other entries with the same tag. The list may cover just the current collection or all collections.
 
-Some themes display tags without links or only use them for search.
+Some themes display plain text tags. Others use them to filter entries.
 
 If you’re building the site, see [how to display tags and generate the lists](/developers/tags-in-templates/#generate-tag-pages).
 
 ## Set a date
 
-By default, webette records the date of the first build and the last change. To give an older entry its original publication date, your site needs the [entry dates plugin](/features/plugins/#install-a-plugin).
+By default, webette dates an entry the first time it appears in a local build. **Test** counts too, even for a draft. Editing the text changes the modification date. Changing only the tags leaves the date unchanged.
+
+The creation date can therefore be earlier than publication. It can also reset [if you lose the local history](/reference/model-and-history/#move-to-another-computer).
+
+Importing an archive? Use the [entry dates plugin](/features/plugins/#install-a-plugin) to keep each publication date in the entry folder.
 
 With that plugin installed, create `created.webt` in the entry folder. For March 8, 2025, write `2025-03-08`. If you also know the revision date, put it in `updated.webt`.
 

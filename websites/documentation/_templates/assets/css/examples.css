@@ -90,7 +90,7 @@
 .paper ul { padding-left: 1.25rem; margin: 0; }
 .paper li { margin: .13rem 0; padding: 0; }
 .paper small { margin-top: -.42rem; font-size: .99rem; }
-.paper .sample-link { font-weight: bold; color: #ad3926; text-decoration: underline; text-underline-offset: .15em; }
+.paper .sample-link { font-weight: bold; color: #ad3926; }
 .paper .photo {
   background: url(../images/semis.svg) center / cover;
   aspect-ratio: 21 / 10;
@@ -185,6 +185,10 @@
 }
 .walk li:nth-child(2) { --ink: var(--gold); }
 .walk li:last-child { --ink: var(--sage); }
+/* Keep the folder diagram’s colors when following the same collection and entry. */
+.visit li:first-child { --ink: var(--paper); }
+.visit li:nth-child(2) { --ink: var(--tomato); }
+.visit li:last-child { --ink: var(--gold); }
 .walk b { color: var(--ink); font: 700 1rem/1.4 var(--mono); display: block; margin-bottom: .42rem; }
 .walk small { display: block; margin-top: .52rem; color: var(--muted); font: .9rem/1.45 var(--mono); }
 .walk li + li::before {
@@ -194,20 +198,22 @@
   font: 1.15rem/1 var(--mono);
   color: var(--muted);
 }
+.scope > div:only-of-type { grid-column: 1 / -1; }
 .scope div {
+  --ink: var(--gold);
   padding: .9rem;
   background: #11120f;
-  border-left: .24rem solid var(--gold);
+  border-left: .24rem solid var(--ink);
   line-height: 1.45;
 }
 .scope div div {
   margin: .82rem 0 0 .36rem;
   padding: .68rem .82rem;
   background: #242820;
-  border-color: var(--sage);
 }
-.scope b { font-size: 1.07rem; font-weight: 500; color: var(--gold); }
-.scope div div b { color: var(--sage); }
+.scope > div:first-child { --ink: var(--tomato); }
+.scope > div:nth-child(2) div { --ink: var(--sage); }
+.scope b { font-size: 1.07rem; font-weight: 500; color: var(--ink); }
 .scope code { display: block; margin-top: .24rem; color: var(--paper); font-size: .89rem; }
 
 @container article (max-width: 33rem) {

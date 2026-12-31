@@ -75,4 +75,9 @@ if (button) {
 }
 ```
 
-Ouvrez une page et cliquez deux fois sur **Grands caractères**. Le texte grossit puis reprend sa taille sans nouveau build. Si le script manque, le bouton reste caché et le texte reste lisible.
+Cliquez sur **Grands caractères**. Les paragraphes héritent de la nouvelle taille du `body`. Dans le thème du cours, les titres dont la taille est fixée en `rem` restent identiques. Un second clic rétablit la taille initiale.
+
+Ce choix dure le temps de la page. En suivant un lien vers une autre page, vous retrouvez la taille d’origine. Si le script manque, le bouton reste caché.
+
+> [!NOTE]
+> `reading.js` s’exécute dans le navigateur. Vous pouvez l’utiliser sur un site ordinaire sans plugin. Pour distribuer le site, vérifiez [quels fichiers le ZIP d’une cartouche accepte](/fr/reference/cartridge-format/).
