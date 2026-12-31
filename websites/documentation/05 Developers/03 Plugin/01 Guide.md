@@ -4,6 +4,8 @@ Let’s add “1 min read” to **My entry**. The build will do the calculation.
 
 Continue in `my-site` with [the theme you wrote](/developers/templates/). The plugin will calculate a value for each entry. The entry layout will decide where to show it.
 
+The module is written in JavaScript. To adapt it, you’ll need to be able to read a function and loop over an array. You can follow the calculation below using the text of **My entry**.
+
 ## Choose a hook
 
 A **[plugin](/reference/glossary/#plugin)** is a JavaScript module that webette loads during a build. A **[hook](/reference/glossary/#hook)** is a function the engine calls at a specific point in that build.
@@ -56,13 +58,20 @@ export default {
 }
 ```
 
-The plugin skips indexes and builds that skip reading file contents. It keeps Markdown and plain text blocks used for rendering.
+### Follow the calculation
 
-The last line [adds a field to the entry](/reference/write-a-plugin/#hook-order). It rounds the reading time up to whole minutes. For 200 words, `readingMinutes` is `1`. For 201 words, it’s `2`.
+The first condition stops the calculation for an index or when the engine skips file contents. For **My entry**, `entry.blocks` contains the block `01 Text.md`.
 
-This estimate counts runs of non-space characters in source text, including standalone Markdown punctuation. It only covers top-level blocks.
+| JavaScript | What happens to this block |
+| --- | --- |
+| `.filter(…)` | We keep the block because it contains Markdown and `skipRender` is off. A photo would drop out. |
+| `.map(…)` | We replace each block in the list with its source text. `?.` handles a missing `content` when we look up `raw`. Then `?? ""` supplies an empty string. |
+| `.join(" ")` | We join the texts with a space between them. Here we only have one. |
+| `text.match(/\S+/g)` | We find each run of non-whitespace characters. `##` counts as one run. Our block gives us **23**. |
 
-Adjust the rule for sites with code, captions or nested folders.
+`?.length ?? 0` gives the number of matches, or zero when there are none.
+
+`Math.ceil(23 / 200)` rounds up to the next whole minute. The plugin [adds a field to the entry](/reference/write-a-plugin/#hook-order) called `readingMinutes` with the value `1`. If there’s no text, the field stays absent.
 
 ## Enable the plugin
 
@@ -130,6 +139,33 @@ bun run packages/engine/src/cli.ts build ../my-site
 
 1. In `_public/_model/entries/my-collection/my-entry.json`, look for `"readingMinutes": 1`. The summary in `site.json` leaves out this field.
 2. In `_public/my-collection/my-entry/index.html`, look for `1 min read` below the title.
-3. To verify the calculation, temporarily replace `200` with `10` in the plugin. Build again. Reading time goes up. Restore `200` and build again.
+3. In the plugin, replace `200` with `10`. Build again. With the 23 groups in this example, the title is now followed by **3 min read**. Restore `200` and build again to get **1 min read**.
 
 If the field is missing from JSON, [check that the plugin loaded](/features/troubleshooting/#the-plugin-does-nothing). If only the HTML is missing the text, check the layout and `entry.readingMinutes`.
+
+## Count text in subfolders too
+
+The course plugin counts top-level blocks. Keep that version for the cartridge. If your own theme also displays text from a subfolder, here’s how to include it in the count.
+
+In `reading-time.js`, add this function before `export default`.
+
+```js
+function countWords(blocks) {
+  let total = 0
+  for (const block of blocks) {
+    if (block.skipRender) continue
+    if (block.type === "markdown" || block.type === "text") {
+      const text = block.content?.raw ?? ""
+      total += text.match(/\S+/g)?.length ?? 0
+    }
+    if (block.subBlocks) total += countWords(block.subBlocks)
+  }
+  return total
+}
+```
+
+Inside `transformEntry`, replace the lines from `const text = entry.blocks` through the calculation of `words` with one line, `const words = countWords(entry.blocks)`. Keep the initial condition and the `if (words) …` line.
+
+The function calls itself on the folder’s children in `subBlocks`. This counts each text once. If `skipRender` is set on a folder, the entire folder is skipped.
+
+With 200 words in a top-level block and one word inside a subfolder, you should get **2 min read**. Check the field in the entry’s JSON. The course theme itself only displays top-level blocks.

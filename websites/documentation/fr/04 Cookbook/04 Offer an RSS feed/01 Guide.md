@@ -2,7 +2,9 @@
 
 Un flux RSS permet à vos lecteurs de recevoir les nouvelles entrées dans leur lecteur de flux. Le plugin RSS de webette écrit le fichier `feed.xml` à chaque build.
 
-Le flux de cet exemple contient les douze entrées les plus récentes de **Ma collection**. Le plugin les classe par date de création (`createdAt`), de la plus récente à la plus ancienne. À date égale, il les départage par adresse. Corriger le texte d’une ancienne entrée ne la fait donc pas remonter.
+Le flux de cet exemple contient **jusqu’à douze entrées** de **Ma collection**. Si vous avez suivi le cours avec une seule entrée, le flux contiendra un seul élément.
+
+Le plugin classe les entrées par date de création (`createdAt`), de la plus récente à la plus ancienne. À date égale, il les départage par adresse. Corriger le texte d’une ancienne entrée ne la fait donc pas remonter.
 
 ## Préparer le site
 
@@ -18,8 +20,8 @@ Voici les deux champs à ajouter après `export default {` dans `webette.config.
 Si `plugins` est déjà une liste, ajoutez-y le chemin de RSS. Si webette détecte les plugins du dossier, conservez ce réglage. Dans les deux cas, ajoutez `rss` aux options de `pluginConfig`.
 
 ```ts
-plugins: ["_plugins/rss/rss.js"],
-pluginConfig: { rss: { collections: ["ma-collection"], limit: 12 } },
+"plugins": ["_plugins/rss/rss.js"],
+"pluginConfig": { "rss": { "collections": ["ma-collection"], "limit": 12 } },
 ```
 
 `ma-collection` est le [slug](/fr/reference/glossary/#slug) de la collection, celui qui figure dans `/ma-collection/`.
@@ -27,6 +29,9 @@ pluginConfig: { rss: { collections: ["ma-collection"], limit: 12 } },
 Sans `collections`, le flux réunit toutes les collections et les entrées à la racine. Avec une sélection, `includeRoot: true` ajoute les entrées hors collection.
 
 `limit` va de 1 à 500 et vaut 20 par défaut.
+
+> [!NOTE]
+> **Un brouillon publié aujourd’hui peut manquer au flux.** Si l’entrée a gardé sa date de janvier et que douze entrées plus récentes la précèdent, elle arrive trop loin dans la liste. Vérifiez sa [date de création dans le modèle local](/fr/reference/model-and-history/#suivre-une-modification). Pour la fixer au jour de la publication, utilisez le [plugin de dates](/fr/features/tags-and-dates/#fixer-une-date).
 
 Dans `_templates/wrapper/wrapper.hbs`, placez cette ligne juste avant `</head>` pour que les lecteurs RSS repèrent le flux à partir de la page.
 

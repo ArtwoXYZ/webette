@@ -12,6 +12,8 @@ If set, `WEBETTE_TOOL_CONFIG` selects the file. Give an absolute path or a path 
 2. The current working directory of the process.
 3. The engine package.
 
+If no file is found, the engine uses its defaults. Selecting a site in the webette console leaves the app’s working directory unchanged. The console doesn’t show the path to `webette.tool.ts`. To specify a particular file, set `WEBETTE_TOOL_CONFIG` to its absolute path before launching webette.
+
 The first file found must provide an object as its default export. Missing keys inherit the engine’s built-in defaults. This example selects a free port and English logs.
 
 ```ts

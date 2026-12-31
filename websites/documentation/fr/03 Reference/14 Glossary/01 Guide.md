@@ -4,6 +4,10 @@ Dans le manuel, les mots soulignés en pointillé mènent à leur définition. P
 
 ## Contenu du site
 
+### webette
+
+Un outil qui lit les dossiers d’un site et en génère les pages HTML. La [console webette](#console) et la [CLI](#cli) utilisent le même [moteur](#moteur). Une fois les pages en ligne, les visiteurs peuvent les lire sans installer webette.
+
 ### Dossier du site
 
 Le dossier qui contient tout ce qu’il faut pour refaire votre site. Dans le cours, c’est `mon-site`. Vous y trouverez `webette.config.ts`, les contenus et le thème. [Repérer le dossier à conserver](/fr/concept/build-and-test/#quel-dossier-garder).
@@ -35,6 +39,14 @@ Une façon de mettre en forme du texte avec des signes ordinaires. Dans `01 Text
 ### Fichier .webt
 
 Un fichier qui donne une indication à webette. [Chaque fichier .webt](/fr/reference/webette-files/) a son rôle. Par exemple, [`name.webt`](/fr/features/names-and-descriptions/#changer-le-titre) définit le titre affiché. D’autres fichiers comme [`draft.webt`](/fr/features/draft-ignore-and-unlisted/#garder-un-brouillon) agissent par leur seule présence.
+
+### Brouillon
+
+Une entrée que vous pouvez relire dans l’aperçu et qui sera absente de la prochaine copie à publier. [Placez `draft.webt` dans l’entrée](/fr/features/draft-ignore-and-unlisted/#garder-un-brouillon). Une cartouche peut encore transmettre ses fichiers.
+
+### Non listé
+
+Une entrée non listée garde sa page publique. Son lien disparaît des listes automatiques. [Voir l’effet de `unlisted.webt`](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse) sur une entrée ou une collection.
 
 ### Tag
 

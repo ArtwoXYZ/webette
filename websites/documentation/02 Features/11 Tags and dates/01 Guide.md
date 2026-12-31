@@ -31,4 +31,6 @@ Importing an archive? Use the [entry dates plugin](/features/plugins/#install-a-
 
 With that plugin installed, create `created.webt` in the entry folder. For March 8, 2025, write `2025-03-08`. If you also know the revision date, put it in `updated.webt`.
 
+A date without a time means midnight UTC. If the page shows the day before, [include a time and offset](/developers/tags-in-templates/#set-a-date).
+
 The [.webt file reference](/reference/webette-files/#files-read-by-plugins) distinguishes these files from the ones webette reads directly.

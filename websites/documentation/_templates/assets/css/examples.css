@@ -146,7 +146,10 @@
 .assembly:has(input:checked) .listed { display: none; }
 .assembly .paper { justify-content: start; min-height: 10.1rem; }
 .assembly .files { justify-content: start; }
-.assembly .paper .extra { border-left: .21rem solid #659364; padding-left: .6rem; }
+.assembly .paper .extra { color: #35613b; }
+.delivery .files { font-size: .88rem; }
+.delivery .private { color: var(--tomato); }
+.delivery .private::before { background: currentColor; }
 
 /* A path reads from the site folder towards the file. */
 .locations > div {
@@ -185,6 +188,11 @@
 }
 .walk li:nth-child(2) { --ink: var(--gold); }
 .walk li:last-child { --ink: var(--sage); }
+.walk.assembly label { margin-bottom: 1.4rem; }
+.walk.assembly li .extra { color: var(--sage); }
+@container article (min-width: 33.01rem) {
+  .walk:has(input:not(:checked)) ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 /* Keep the folder diagram’s colors when following the same collection and entry. */
 .visit li:first-child { --ink: var(--paper); }
 .visit li:nth-child(2) { --ink: var(--tomato); }

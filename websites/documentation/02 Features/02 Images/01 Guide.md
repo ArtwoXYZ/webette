@@ -54,6 +54,9 @@ Here, `variant: small` selects the size and the caption reads â€œDay 1, morningâ
 
 Available sizes depend on the [image settings](/reference/media-settings/#images). The size names are `small`, `medium`, `large` and `default`. If a size is missing, you may get the original.
 
+> [!NOTE]
+> Choosing a small image changes what you see. webette can still include the original in the site. If the camera recorded GPS coordinates you want to keep private, [remove them from the photo you use on the site](/reference/media-settings/#explain-an-unexpected-result) before publishing.
+
 ## If the photo appears twice
 
 If the photo appears between the paragraphs **and** after the text, the theme is rendering every block, including those you already placed in the text. The fix belongs in the [template that displays images](/developers/media-in-templates/#show-a-photo-once).

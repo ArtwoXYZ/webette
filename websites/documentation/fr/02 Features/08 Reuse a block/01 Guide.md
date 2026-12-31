@@ -47,6 +47,8 @@ Si l’aperçu est correct mais que la photo disparaît à la génération, vér
 
 Pour reprendre le texte de **Mon entrée**, remplacez `02 Photo.jpg` par `01 Texte.md` dans `03 reference.webt`.
 
+Une [entrée non listée](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse) reste une source possible. Si vous reprenez son texte dans une entrée publique, les visiteurs de cette page pourront le lire.
+
 Sur la page de **Mon autre entrée**, une adresse courte comme `block: 02 Photo.jpg` cherche la photo dans **Mon autre entrée**. Si les deux pages doivent garder la photo d’origine, écrivez sa provenance complète **dans le texte d’origine**.
 
 ```md

@@ -50,6 +50,9 @@ Both options below replace [`_model`](/reference/model-and-history/#find-entries
 | `--export-model-only` | `ctx.modelOnly` is `true` | Structure and block content with the usual settings. |
 | `--skip-content` | `ctx.modelOnly` is `true` and `ctx.readContent` is `false` | Structure alone. |
 
+> [!NOTE]
+> For an entry containing text, `--skip-content` can change `updatedAt` twice, once on export and again when the next build reads the text. To inspect structure alone while preserving [the site’s dates](/reference/model-and-history/#trace-a-change), work on a copy.
+
 webette still calls `onInit`, `onScan`, `onResolved`, `transformBlock` and `transformEntry` for the relevant items. A [plugin](/reference/write-a-plugin/#hook-order) should check `ctx.readContent` before reading a block’s text.
 
 The build stops after the JSON export. It skips `extendTemplates`, `onGeneratePages` and `onBuilt`.

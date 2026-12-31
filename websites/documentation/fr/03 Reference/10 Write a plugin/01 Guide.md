@@ -60,7 +60,7 @@ Utilisez les chemins et les noms bruts. Les adresses peuvent encore changer en c
 
 `ctx.entry` désigne l’entrée ou l’index qui contient ce bloc. `ctx.collection` désigne la collection correspondante.
 
-Pour changer le Markdown avant son rendu final, travaillez sur `block.content.ast`. [Voir les données d’un bloc](/fr/reference/model-and-history/#blocs).
+Pour changer le Markdown avant son rendu final, travaillez sur `block.content.ast`, l’[arbre du bloc](/fr/reference/model-and-history/#blocs). [Exemple avec un intertitre](/fr/reference/site-configuration/#transformer-les-titres-dans-une-cartouche).
 
 ## transformEntry
 
@@ -118,8 +118,8 @@ export default {
 Ajoutez les deux propriétés suivantes à l’objet exporté par `webette.config.ts`. Le second champ fournit la valeur de `ctx.thisPluginConfig.title`.
 
 ```ts
-plugins: ["_plugins/credits/credits.js"],
-pluginConfig: { credits: { title: "Crédits" } },
+"plugins": ["_plugins/credits/credits.js"],
+"pluginConfig": { "credits": { "title": "Crédits" } },
 ```
 
 Après un build, `_public/credits/index.html` contient le titre **Crédits** et `_public/credits.txt` contient le titre du site (`site.title` dans votre configuration).
@@ -166,7 +166,7 @@ const matches = ctx.tags.filter(entries, { tags, mode: "and" })
 const labels = ctx.tags.collectAllTags(matches)
 ```
 
-- `collect(collections, rootEntries)` rassemble les entrées des collections et, si vous les fournissez, celles de la racine. Il conserve les éléments non listés. D’où les deux filtres de visibilité dans l’exemple.
+- `collect(collections, rootEntries)` rassemble les entrées sans vérifier leur visibilité. Un `unlisted.webt` dans une collection marque aussi ses sous-collections et leurs entrées avec `isUnlisted`. Le premier filtre retire ces branches. Le second retire les entrées non listées individuellement, y compris à la racine, et les brouillons encore visibles dans l’aperçu.
 - `normalizeTags` accepte une chaîne avec des virgules ou un tableau. Ici il renvoie `["semis", "cuisine"]` après suppression des espaces autour des mots et du doublon.
 - `filter` renvoie les entrées qui portent tous les tags en mode `"and"`. Le mode par défaut, `"or"`, garderait les deux entrées. Une liste de tags vide laisse passer toutes les entrées.
 - `collectAllTags` donne les tags distincts des entrées retenues, triés. Ici `labels` vaut `["cuisine", "semis"]`.

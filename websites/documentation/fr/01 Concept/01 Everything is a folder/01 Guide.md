@@ -9,7 +9,7 @@ Avec **Test** en marche, cliquez sur **Dossier** pour ouvrir `mon-site`. Créez-
 <figure class="example">
   <div class="files"><b>mon-site</b><span class="folder">index</span><span class="folder">Ma collection</span><span class="folder new">Ma page</span></div>
   <div class="files"><b>Ma page</b><span class="new">01 Texte.md</span></div>
-  <figcaption>Ma page et Ma collection sont au même niveau. Le bloc 01 Texte.md appartient à Ma page.</figcaption>
+  <figcaption>Ce schéma ne montre que les dossiers de contenu. Ma page et Ma collection sont au même niveau. Le bloc 01 Texte.md appartient à Ma page.</figcaption>
 </figure>
 
 Dans `Ma page`, créez un fichier texte nommé `01 Texte.md`. Écrivez cette phrase et enregistrez.

@@ -13,14 +13,14 @@ The [block](/reference/glossary/#block) stores the file size, type and available
 This example keeps all the defaults except one. Setting `requiresImageEngine: true` generates variants using Sharp.
 
 ```ts
-images: {
-  requiresImageEngine: true,
-  sizes: { small: 480, medium: 960, large: 1440 },
-  format: "webp",
-  quality: 80,
-  fit: "cover",
-  outputDir: "assets/images",
-  reencodeDefault: false,
+"images": {
+  "requiresImageEngine": true,
+  "sizes": { "small": 480, "medium": 960, "large": 1440 },
+  "format": "webp",
+  "quality": 80,
+  "fit": "cover",
+  "outputDir": "assets/images",
+  "reencodeDefault": false
 },
 ```
 
@@ -54,12 +54,12 @@ For just the URL, use [`imageSrc`](/reference/template-helpers/#images-and-asset
 Two settings have different jobs. The top-level `images` field in `webette.config.ts` produces the files. The `images` field inside `site` sets the theme’s preference.
 
 ```ts
-site: {
-  title: "My site",
-  lang: "en",
-  images: { defaultVariant: "small" }
+"site": {
+  "title": "My site",
+  "lang": "en",
+  "images": { "defaultVariant": "small" }
 },
-images: { requiresImageEngine: true },
+"images": { "requiresImageEngine": true },
 ```
 
 For an 880-pixel-wide photo, `{{imageSrc this}}` now gives the URL of the 480-pixel `small` variant. `{{imageSrc this variant="default"}}` returns the full-size URL. If a requested variant is missing, the helper tries the theme’s preference, then the block URL.
@@ -77,6 +77,9 @@ If you see `sharp-missing`, the engine couldn’t load Sharp on the computer bui
 
 To place the photo in your text, see [Add a photo](/features/images/#place-the-photo-in-the-text).
 
+> [!WARNING]
+> Even when the theme displays a smaller image, the original in `assets/images` may still be accessible. Check its metadata, especially GPS coordinates. To keep them private, use a copy of the photo with that information removed before you build.
+
 ## Audio
 
 `audio: { outputDir: "assets/audio" }` copies `.mp3`, `.wav`, `.ogg`, `.flac`, `.m4a` and `.aac` originals to this default location.
@@ -88,8 +91,6 @@ To place the photo in your text, see [Add a photo](/features/images/#place-the-p
 `video: { outputDir: "assets/video" }` copies `.mp4`, `.mov`, `.webm`, `.m4v`, `.mkv` and `.avi` originals. To get a poster or an MP4 copy, [add the Video plugin](/features/audio-and-video/#make-a-video-poster).
 
 **Before publishing**, test playback on your devices. A supported file can use a codec the browser cannot decode.
-
-Also check the metadata of the original files you are sharing, especially location data on photos.
 
 > [!NOTE]
 > For a [cartridge](/reference/cartridge-format/#choose-a-format), choose files that the ZIP accepts from the start. Format 2 allows `.mp4` and `.webm` videos. A `.mov` or `.mkv` file can work in the site folder and prevent insertion of the ZIP.

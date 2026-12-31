@@ -49,6 +49,7 @@ To find an entry again, webette looks for its slug under its collection’s addr
 | The text, `name.webt` or `description.webt` | `updatedAt` changes. |
 | The folder number alone | The address stays the same. The path changed, so `updatedAt` changes. |
 | Only `tag.webt` | The tags are up to date. Both dates stay the same. |
+| [Exporting an entry without its text](/reference/command-line/#export-data) | `createdAt` stays the same. `updatedAt` changes when the text leaves the model and again when the next build reads it. |
 | The entry slug or its collection’s address | webette sees a new entry and sets both dates to the time of the build. |
 
 **Test** and **Build** both replace the local model. A draft included in **Test** already has a date. Run **Build** with `draft.webt` still in place and the new model omits that entry. It gets fresh dates when it next appears.

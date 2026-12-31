@@ -4,6 +4,9 @@ Une [cartouche](/fr/reference/glossary/#cartouche) est un ZIP dont le premier ni
 
 La [leçon de création d’une cartouche](/fr/developers/cartridge/) montre comment réunir les fichiers. Les deux ZIP ci-dessous sont des exemples complets que vous pouvez examiner.
 
+> [!WARNING]
+> Les fichiers d’une entrée marquée `draft.webt` ou `unlisted.webt` peuvent se retrouver dans une cartouche valide. [Préparez une copie à partager](/fr/developers/cartridge/#preparer-le-dossier) et retirez ce qui doit rester privé.
+
 ## Choisir le format
 
 | Version | Manifeste et contenu |
@@ -51,7 +54,7 @@ Utilisez des guillemets doubles pour les clés et les chaînes. L’ordre des cl
 
 L’application lit cet objet sans exécuter le fichier.
 
-Si votre configuration TypeScript contient des imports, des fonctions ou des calculs, remplacez-les par leurs valeurs dans la copie à distribuer. La [commande `--config`](/fr/developers/cartridge/#verifier-la-configuration) affiche un exemple.
+La [commande `--config`](/fr/developers/cartridge/#verifier-la-configuration) affiche un exemple à partir du manifeste. Elle ne convertit pas votre configuration. Remplacez les calculs par leurs résultats et retirez les imports dans la copie à distribuer. Pour modifier le Markdown avec du code, [placez la transformation dans un plugin](/fr/reference/site-configuration/#transformer-les-titres-dans-une-cartouche) et déclarez-le au format 2.
 
 | Clé | Ce que vérifie webette |
 | --- | --- |
@@ -97,7 +100,9 @@ _templates/layout/access-forbidden.hbs
 
 L’application cherche les fichiers Markdown dans `_guide/fr` si elle est en français, puis dans `_guide`, puis dans `_guide/en`. En anglais, elle inverse les deux langues. Elle s’arrête au premier dossier qui fournit des pages.
 
-Classez-les par numéro. L’application lit les 32 premiers fichiers `.md` admissibles, avec un budget total de 64 Kio.
+Numérotez les pages dans l’ordre voulu. La console webette examine les 32 premiers fichiers `.md` visibles. Elle dispose de 64 Kio au total. Si une page dépasse la place restante, elle la saute et essaie la suivante.
+
+Par exemple, après 50 Kio de texte, il reste 14 Kio. Une page de 16 Kio sera ignorée. La suivante, si elle pèse 8 Kio, pourra encore s’afficher.
 
 Donnez à chaque page un titre `#` en première ligne et du texte en dessous. À défaut de titre, le nom du fichier sert de libellé. [Exemple de guide](/fr/developers/cartridge/#guider-la-premiere-modification).
 
@@ -105,7 +110,7 @@ Donnez à chaque page un titre `#` en première ligne et du texte en dessous. À
 
 ### Fichier absent ou vide
 
-La vérification du contenu concerne les fichiers nécessaires à la cartouche. Les marqueurs [`draft.webt` et `unlisted.webt`](/fr/reference/webette-files/#draft-webt) peuvent rester vides. Un brouillon est tout de même transmis à la personne qui reçoit le ZIP.
+La vérification du contenu concerne les fichiers nécessaires à la cartouche. Les marqueurs [`draft.webt` et `unlisted.webt`](/fr/reference/webette-files/#draft-webt) peuvent rester vides.
 
 Le chemin affiché part de la racine du site. Par exemple, pour `_templates/layout/project.hbs`, ouvrez le dossier `_templates` du ZIP, puis `layout`.
 

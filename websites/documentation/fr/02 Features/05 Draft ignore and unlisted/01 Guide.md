@@ -12,6 +12,9 @@ Les fichiers `draft.webt` et `unlisted.webt` agissent sur l’entrée entière. 
 | Publier la page sans la proposer dans la liste | Créez un fichier vide `unlisted.webt`. |
 | Masquer le bloc photo, sans empêcher les autres usages de l’image | Inscrivez son nom dans [`ignore.webt`](#ecarter-un-bloc). La photo peut rester dans le texte. |
 
+> [!WARNING]
+> Pour garder toute une collection en brouillon, mettez `draft.webt` **dans chaque entrée**. Un seul fichier à la racine de la collection laisse ses entrées en ligne. L’index de la collection peut aussi avoir son propre contenu.
+
 ## Garder un brouillon
 
 Avec `draft.webt`, vous pouvez encore ouvrir l’entrée dans l’aperçu si [les brouillons sont inclus](/fr/reference/site-settings/#apercu). Quand vous cliquez sur **Générer**, webette laisse cette entrée de côté. Même avec son adresse, un visiteur ne pourra pas ouvrir sa page dans la nouvelle version du site.

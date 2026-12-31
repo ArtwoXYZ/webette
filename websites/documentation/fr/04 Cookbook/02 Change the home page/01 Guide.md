@@ -41,7 +41,7 @@ Dans `webette.config.ts`, la règle `templates.custom.index.root` désigne uniqu
 "custom": { "index": { "root": "layout/home.hbs" } },
 ```
 
-Si `custom` contient déjà une règle, gardez-la. Ajoutez `"index": { "root": "layout/home.hbs" }` dans `custom` ou, si `index` existe aussi, seulement `"root": "layout/home.hbs"` dans `index`. Séparez les champs par une virgule. Pour une [cartouche](/fr/reference/cartridge-format/), gardez les guillemets doubles et laissez le dernier champ sans virgule.
+Si `custom` ou `index` existe déjà, complétez la règle au niveau qui manque. Si `root` est déjà défini, notez son ancienne valeur pour pouvoir revenir en arrière, puis remplacez-la par `"layout/home.hbs"`. Gardez une seule clé `root` dans `index`.
 
 Relancez **Test** et cliquez sur **Explorer · Ma collection →**. L’adresse se termine par `/ma-collection/` et la liste contient toujours **Mon entrée**. Revenez à l’accueil pour vérifier le nouveau texte du lien.
 

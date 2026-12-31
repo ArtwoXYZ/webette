@@ -50,6 +50,9 @@ Les deux options suivantes remplacent [`_model`](/fr/reference/model-and-history
 | `--export-model-only` | `ctx.modelOnly` vaut `true` | Structure et contenu des blocs avec les réglages habituels. |
 | `--skip-content` | `ctx.modelOnly` vaut `true` et `ctx.readContent` vaut `false` | Structure seule. |
 
+> [!NOTE]
+> Sur une entrée qui contient du texte, `--skip-content` peut modifier `updatedAt` deux fois, à l’export puis au retour du texte lors du prochain build. Pour inspecter la structure seule en conservant [les dates du site](/fr/reference/model-and-history/#suivre-une-modification), travaillez sur une copie.
+
 webette appelle encore `onInit`, `onScan`, `onResolved`, `transformBlock` et `transformEntry` pour les éléments concernés. Le [plugin](/fr/reference/write-a-plugin/#ordre-des-hooks) doit vérifier `ctx.readContent` avant de lire le texte d’un bloc.
 
 La génération s’arrête après l’export JSON. Ni `extendTemplates`, ni `onGeneratePages`, ni `onBuilt` ne s’exécutent.

@@ -27,10 +27,10 @@ The marker applies within the current entry. If **My other entry** [uses a photo
 `variant="medium"` requests the medium version. To generate it, add this field alongside `site` in `webette.config.ts` or adapt your existing `images` field.
 
 ```ts
-images: {
-  requiresImageEngine: true,
-  format: "webp",
-  quality: 80,
+"images": {
+  "requiresImageEngine": true,
+  "format": "webp",
+  "quality": 80
 },
 ```
 
@@ -53,6 +53,18 @@ In the context of an audio or video block, `route` is the address of the file co
 To combine both examples, use a single loop over `blocks` with a branch for each type. You can share that loop across layouts with [a partial for the blocks](/developers/templates/#create-a-partial).
 
 If the player stays empty, open its address directly in the browser. Check the file format and paths in the [audio](/reference/media-settings/#audio) and [video](/reference/media-settings/#video) settings.
+
+## Show the video poster
+
+The [Video plugin](/features/audio-and-video/#make-a-video-poster) adds the poster URL to the video block as `content.meta.poster`. In the `video` branch, use it for the `poster` attribute. The condition keeps the player working when the block has no poster.
+
+```hbs
+<video controls preload="metadata" src="{{route}}" aria-label="{{name}}"
+       {{#if content.meta.poster}}poster="{{content.meta.poster}}"{{/if}}>
+</video>
+```
+
+The browser displays the image before playback. `route` still points to the original video. [Set the poster size or make an extra MP4](https://tangled.org/artwo.xyz/webette/blob/main/plugins/video/README.md).
 
 ## Add captions to a video
 
@@ -82,6 +94,23 @@ In the `video` branch of the loop, replace `<video>…</video>` with this player
 ```
 
 Play the film in the preview and pick **English** in the captions menu. The first line appears half a second in. Adjust the timings and video address to match your entry.
+
+### One track per video
+
+If **every video in the collection** has captions, you can drop the check on `route`. Choose a naming convention for the tracks. This example uses the collection, entry and block slugs.
+
+For the interview, move the file to `_templates/assets/captions/my-collection/my-entry/interview.en.vtt`. For a second film called `03 Visit.mp4` in the same entry, add `visit.en.vtt` next to it.
+
+Inside `<video>`, replace the previous condition and track with these lines.
+
+```hbs
+{{#if @root.collection}}
+  <track kind="captions" srclang="en" label="English" default
+         src="{{asset 'captions'}}/{{@root.collection.slug}}/{{@root.entry.slug}}/{{slug}}.en.vtt">
+{{/if}}
+```
+
+Inside the loop, `slug` refers to the video. [`@root`](/reference/template-context/#read-data-inside-a-loop) gives you the collection and entry. The browser requests that path even if the file is missing. If only a few films have captions, keep the condition on `route`.
 
 > [!NOTE]
 > A theme can serve this file on a regular site. The current [cartridge formats](/reference/cartridge-format/) do not allow `.vtt` files in the ZIP.

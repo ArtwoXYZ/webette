@@ -26,7 +26,9 @@ La langue de l’application ne traduit pas le contenu du site.
 1. Sur la fiche de la cartouche, téléchargez le ZIP. Gardez-le tel quel.
 2. Dans l’application webette, choisissez **Dossier → Insérer une cartouche…**, sélectionnez le ZIP puis cliquez sur **Insérer**.
 
-Avant de confirmer, vérifiez qui a publié le ZIP et d’où vient votre copie. Comparez les plugins annoncés par l’auteur à ceux que montre l’application. Un nom familier ne garantit pas le contenu du fichier. Si le ZIP vient d’un tiers ou contient un plugin inattendu, demandez l’original à l’auteur.
+Avant de confirmer, vérifiez qui a publié le ZIP et d’où vient votre copie. Comparez les identifiants de **Plugins inclus** à ceux qu’annonce l’auteur. La console webette affiche leurs noms. Elle ne montre pas leur code et ne garantit pas ce qu’ils font.
+
+Pour examiner un plugin avant de décider, ouvrez le ZIP avec votre lecteur d’archives. Dans `_plugins`, cherchez le dossier du plugin. Lisez son `README.md` et son fichier `.js` comme du texte. Un en-tête correct indique seulement que webette reconnaît le plugin.
 
 > [!WARNING]
 > Si la cartouche contient des [plugins](/fr/reference/glossary/#plugin), webette vous les présente avant de créer le site. Ils peuvent exécuter du code sur votre ordinateur. **Faire confiance** vaut pour la cartouche entière. En cas de doute, choisissez **Éjecter**.

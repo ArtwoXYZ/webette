@@ -29,6 +29,8 @@ Les arguments disponibles dépendent du [contexte de la page](/fr/reference/temp
 
 `withEntry` et `withCollection` recherchent une cible par slug, identifiant ou adresse. À l’intérieur du bloc, `this` désigne le résultat.
 
+Ces helpers cherchent dans le modèle complet. Ils retrouvent donc aussi une entrée ou une collection [non listée](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse). Deux collections peuvent contenir une entrée de même slug. Dans ce cas, `withEntry` retient la première correspondance. Donnez l’adresse complète pour lever l’ambiguïté.
+
 Si deux entrées ont le même slug, donnez l’adresse complète. Si la recherche échoue, le bloc reste vide.
 
 Si le dossier `Ma collection` contient `01 Mon entrée`, ce code affiche un lien « Mon entrée » suivi de « · Ma collection ». Dans `withEntry`, `@collection` désigne la collection de l’entrée trouvée.
@@ -40,12 +42,14 @@ Si le dossier `Ma collection` contient `01 Mon entrée`, ce code affiche un lien
 {{/withEntry}}
 ```
 
+Supposons que `Archives` contienne la collection `Photos` et son entrée `Mon entrée`. Si vous placez `unlisted.webt` dans **Archives**, le menu automatique écarte toute cette branche. `{{#withEntry "/archives/photos/mon-entree/"}}` retrouve encore l’entrée. Pour la retirer aussi de vos propres listes, [vérifiez sa visibilité](/fr/reference/write-a-plugin/#filtrer-des-entrees-avec-ctx-tags).
+
 Pour construire plusieurs niveaux de liens, consultez [`menu` et ses options](/fr/reference/navigation-plans/#menu-automatique).
 
 ## Texte et HTML
 
 - `upper` et `lower` changent la casse de toute la chaîne. `capitalize` met la première lettre en majuscule, `titleCase` applique la transformation mot par mot.
-- `{{truncate entry.description 90}}` garde au maximum 90 caractères et ajoute un point en cas de coupure.
+- `{{truncate entry.description 90}}` garde les 90 premiers caractères d’une description plus longue, puis ajoute un point. Le point vient **en plus**. Par exemple, `{{truncate "Semis" 3}}` donne `Sem.`. Un texte qui tient dans la limite reste intact.
 - `{{match "Entrée 24" "([0-9]+)"}}` renvoie `24`. Le troisième argument reçoit les flags de la regex. Le helper renvoie le premier groupe capturé, sinon la correspondance entière, ou une chaîne vide en cas d’échec.
 - `safe` insère du HTML brut. `nl2br` remplace les retours à la ligne par `<br>` et laisse passer le reste du HTML. Réservez ces deux helpers aux contenus de confiance. Pour préserver les retours à la ligne d’un texte ordinaire, combinez `{{content.raw}}` et `white-space: pre-line` en CSS.
 
@@ -108,14 +112,27 @@ Dans `<head>`, `{{renderSocialHead}}` fournit les balises de partage Open Graph 
 Dans `webette.config.ts`, complétez le champ `site`. Le helper reprend cette description par défaut lorsqu’il n’en trouve pas de plus précise.
 
 ```ts
-site: {
-  title: "Mon site",
-  lang: "fr",
-  social: {
-    defaultDescription: "Mes semis au fil des saisons",
-    injectHead: true
+"site": {
+  "title": "Mon site",
+  "lang": "fr",
+  "social": {
+    "defaultDescription": "Mes semis au fil des saisons",
+    "injectHead": true
   }
 },
 ```
+
+### Quelle description sera partagée ?
+
+Avec cet exemple, webette retient la première valeur disponible dans cet ordre.
+
+1. Le contenu de `description.webt` dans l’entrée.
+2. La description de sa collection.
+3. `site.social.defaultDescription`, ici « Mes semis au fil des saisons ».
+4. `site.description`.
+
+Pour proposer un extrait du premier bloc de texte avant la valeur par défaut, ajoutez `"excerptFromFirstTextBlock": true` à `site.social`. Si le modèle fournit une description dédiée au partage (`entry.social.description` ou, à défaut, `collection.social.description`), elle passe avant la description de l’entrée. Un `site.social.descriptionTemplate` qui produit du texte remplace le résultat final.
+
+Pour vérifier votre choix, cherchez `og:description` dans le HTML généré.
 
 Pour couper ces balises sans supprimer vos réglages, mettez `site.social.injectHead` à `false`. L’appel à `{{renderSocialHead}}` ne produira plus de HTML.

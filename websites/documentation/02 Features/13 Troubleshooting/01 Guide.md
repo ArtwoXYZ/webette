@@ -15,6 +15,12 @@ If the app reports that port 4173 is in use, press **Use a free port**, then **W
 
 To let webette choose every time, [set the port to 0](/reference/site-settings/#preview).
 
+## A page I marked as a draft is online
+
+Open the entry folder. Look for a file named exactly `draft.webt` alongside the blocks. Putting that file in the collection leaves its entries public. The `unlisted.webt` marker [removes the link from listings](/features/draft-ignore-and-unlisted/#share-a-page-by-address) and keeps the page accessible.
+
+Prepare a fresh copy and make sure it has no folder for that entry. If an earlier version is already online, [replace it on the host](/cookbook/publish-a-folder/#check-the-live-site) and check the old address.
+
 ## A page is missing from the menu
 
 Start with the entry folder. It needs at least one block, such as a text file or photo.

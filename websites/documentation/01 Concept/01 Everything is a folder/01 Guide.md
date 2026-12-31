@@ -9,7 +9,7 @@ With **Test** running, press **Folder** to open `my-site`. Create a folder calle
 <figure class="example">
   <div class="files"><b>my-site</b><span class="folder">index</span><span class="folder">My collection</span><span class="folder new">My page</span></div>
   <div class="files"><b>My page</b><span class="new">01 Text.md</span></div>
-  <figcaption>My page and My collection sit side by side. The 01 Text.md block belongs to My page.</figcaption>
+  <figcaption>Only the content folders are shown. My page and My collection sit side by side. The 01 Text.md block belongs to My page.</figcaption>
 </figure>
 
 Inside `My page`, create a text file called `01 Text.md`. Write this sentence and save.

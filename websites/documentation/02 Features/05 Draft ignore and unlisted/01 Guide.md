@@ -12,6 +12,9 @@ You’ve written an [entry](/reference/glossary/#entry). Is the page ready to pu
 | Publish the page without listing it | Create an empty `unlisted.webt` file. |
 | Hide the photo block but keep using the image elsewhere | List the file in [`ignore.webt`](#leave-out-a-block). An image embedded in text can still appear. |
 
+> [!WARNING]
+> To keep every entry in a collection in draft, put `draft.webt` **in each entry**. A single file at the top of the collection leaves its entries public. The collection index can also have content of its own.
+
 ## Keep a draft
 
 With `draft.webt`, you can still open the entry in the preview when [drafts are included](/reference/site-settings/#preview). When you press **Build**, webette leaves out the entry. Even with the address, a visitor won’t be able to open its page in the new version of the site.

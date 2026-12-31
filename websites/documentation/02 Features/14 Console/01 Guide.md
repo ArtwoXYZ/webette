@@ -43,6 +43,8 @@ Here from lesson one? [Return to the My site cartridge](/concept/start/#open-the
 
 ## Update the webette console
 
+You can skip Nightly editions. When you check for updates, the webette console offers the latest available edition.
+
 1. Open **Settings → Updates** and select **Check for updates**.
 2. If a new edition is available, choose **Download**.
 3. Save your work. If the **Test** button says **Stop**, press it to stop the [preview](/reference/glossary/#preview). Return to **Updates** and choose **Restart and install**.

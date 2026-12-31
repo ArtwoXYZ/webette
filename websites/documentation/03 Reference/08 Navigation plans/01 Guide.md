@@ -18,13 +18,17 @@ First create the [partial that renders the links](#render-links). Add this call 
 
 The [helper](/reference/glossary/#helper) provides `items`, navigation data (`entry`, `collection`, `current`) and, when present in the menu, `currentCollectionItem`. On each item, `isCurrent` marks the open page and `isActive` its branch.
 
-**Order.** With [name sorting](/reference/site-configuration/#sorting) in the same direction, numbered folders on one level share a single order. `01 My collection` comes before `02 My page`.
+**Order.** When both entries and collections are [sorted by name](/reference/site-configuration/#sorting) in the same direction, one numbered folder is enough to sort them together at that level.
 
-With no numbers, different directions or date sorting, entries come before collections.
+In ascending order, `01 My collection` comes before `02 My page`. Folders without numbers follow in alphabetical order. Descending order reverses this sequence.
+
+Entries come before collections when none of the folders at that level have numbers, when the sort directions differ or when either group is sorted by date.
 
 ## Manual list
 
-Take the folder `01 My entry` in `My collection`. Create `navigation.webt` inside it to add a menu to the entry. Check that the theme can [display a navigation block](#display-a-navigation-block).
+Let’s link from **My other entry** back to **My entry**. Both folders belong to **My collection**. If you only have `01 My entry`, create `02 My other entry` next to it with a text block named `01 Text.md`. Both entries should be visible.
+
+Put `navigation.webt` in **02 My other entry**. Check that the theme can [display a navigation block](#display-a-navigation-block).
 
 This menu has a group heading, a link to the collection and another link to the entry. Each link can have a label of its own.
 
@@ -37,7 +41,9 @@ name: Reading list
 
 Start at the left margin. A dash starts an item. Two more spaces add a level.
 
-A standalone `title` is a label without a link. `collection` and `entry` accept a name or slug. An entry inherits its closest parent collection. Line order determines the order of the links.
+A standalone `title` is a label without a link. `collection` and `entry` accept a name or slug. An entry inherits its closest parent collection. The links follow the order of the lines.
+
+What if you also have **My entry** at the site root? Append `- entry: My entry` at the left margin, below the last line. Without an explicit or inherited collection, webette looks for that entry at the site root.
 
 ## Options and filters
 
@@ -65,9 +71,11 @@ You can replace `current` with `My collection`. Place options before the first i
 | `include drafts: false` | `includeDrafts=false` | Omits drafts from the preview menu. |
 | `include unlisted: true` | `includeUnlisted=true` | Includes unlisted entries. Use only in lists meant to show them. |
 
-If the sample entry contains `unlisted.webt`, **Prepare the pots** disappears from the menu, even though you named the entry explicitly. webette applies the filters after reading the plan.
+To try the filters, restore the [manual list](#manual-list) in **My other entry**. Add `unlisted.webt` to **My entry**. The **Prepare the pots** link disappears from the page for **My other entry**, even though you wrote it yourself.
 
 To show the link deliberately, add `include unlisted: true` at the top of `navigation.webt`. This affects the whole plan. Links in Markdown paragraphs are outside these filters.
+
+Remove `unlisted.webt` and the `include unlisted` option after this check.
 
 ## Render links
 
@@ -96,7 +104,7 @@ A block’s number sets its position in the data. The theme decides where it app
 
 In `_templates/layout/entry.hbs`, add this loop after `{{> blocks}}`. The course partial renders text and media first. The second loop then renders the menus. Even `01 navigation.webt` will appear after `02 Text.md`.
 
-With the manual list above, open **My entry** and check that **Prepare the pots** links to `/my-collection/my-entry/`.
+With the manual list above, open **My other entry** and check that **Prepare the pots** links to `/my-collection/my-entry/`.
 
 ```hbs
 {{#each blocks}}

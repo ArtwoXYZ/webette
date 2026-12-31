@@ -49,6 +49,7 @@ Pour retrouver une entrée, webette cherche son slug sous l’adresse de sa coll
 | Le texte, `name.webt` ou `description.webt` | `updatedAt` change. |
 | Le numéro du dossier seul | L’adresse reste la même. Le chemin a changé, donc `updatedAt` change. |
 | Seulement `tag.webt` | Les tags sont à jour. Les deux dates restent les mêmes. |
+| [Export sans contenu](/fr/reference/command-line/#exporter-les-donnees) d’une entrée avec du texte | `createdAt` reste identique. `updatedAt` change quand le texte disparaît du modèle, puis quand il revient au build suivant. |
 | Le slug de l’entrée ou l’adresse de sa collection | webette voit une nouvelle entrée et attribue les deux dates du jour. |
 
 **Test** et **Générer** remplacent tous deux le modèle local. Un brouillon visible pendant **Test** a donc déjà une date. Si vous lancez ensuite **Générer** avec `draft.webt` en place, le modèle perd cette entrée. Sa prochaine apparition lui donnera de nouvelles dates.

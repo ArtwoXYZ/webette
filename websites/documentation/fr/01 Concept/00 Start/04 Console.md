@@ -2,7 +2,9 @@
 
 Pour ces cinq leçons, utilisez **Mon site**. C’est une [cartouche](/fr/reference/glossary/#cartouche), un site complet que vous pouvez modifier. Vous garderez votre copie d’une leçon à l’autre.
 
-1. Ouvrez [l’application webette](/fr/features/console/#installer-webette-nightly). Sa fenêtre ressemble à une petite console de jeu. C’est la **console webette**. Si l’écran est éteint, cliquez sur le bouton rouge en haut à droite.
+Si vous découvrez webette, commencez par [installer l’application](/fr/features/console/#installer-webette-nightly).
+
+1. Ouvrez Webette Nightly. Sa fenêtre ressemble à une petite console de jeu. C’est la **console webette**. Si l’écran est éteint, cliquez sur le bouton rouge en haut à droite.
 2. Téléchargez [Mon site (ZIP)](/assets/downloads/mon-site.zip). Dans l’application, choisissez **Dossier → Insérer une cartouche…** et sélectionnez le ZIP tel quel.
 3. Quand la cartouche **Mon site** apparaît, cliquez sur **Insérer**.
 
@@ -15,7 +17,7 @@ Donnez à votre copie le nom `mon-site`, puis cliquez sur **Choisir l’emplacem
 
 ## Afficher le site
 
-Cliquez sur **Test** en bas à gauche. Quand le bouton indique **Stop**, cliquez sur **Site web**. L’[aperçu](/fr/reference/glossary/#apercu) s’ouvre dans votre navigateur. Vous êtes seul à voir vos changements.
+Cliquez sur **Test** en bas à gauche. Quand le bouton indique **Stop**, cliquez sur **Site web**. L’[aperçu](/fr/reference/glossary/#apercu) s’ouvre dans votre navigateur. L’aperçu de la console est local. Vous pouvez essayer vos changements avant de les publier.
 
 <figure class="walk visit">
   <ol>

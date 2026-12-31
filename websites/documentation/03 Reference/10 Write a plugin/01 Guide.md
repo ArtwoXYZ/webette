@@ -60,7 +60,7 @@ Work with paths and raw names. Addresses can still change if there’s a conflic
 
 `ctx.entry` identifies the entry or index that contains this block. `ctx.collection` identifies the collection it belongs to.
 
-To change Markdown before the final render, work on `block.content.ast`. [Inspect block data](/reference/model-and-history/#blocks).
+To change Markdown before the final render, work on `block.content.ast`, the [block’s syntax tree](/reference/model-and-history/#blocks). [Example with a heading](/reference/site-configuration/#change-headings-in-a-cartridge).
 
 ## transformEntry
 
@@ -118,8 +118,8 @@ export default {
 Add the following properties to the object exported by `webette.config.ts`. The second property supplies `ctx.thisPluginConfig.title`.
 
 ```ts
-plugins: ["_plugins/credits/credits.js"],
-pluginConfig: { credits: { title: "Site credits" } },
+"plugins": ["_plugins/credits/credits.js"],
+"pluginConfig": { "credits": { "title": "Site credits" } },
 ```
 
 After a build, `_public/credits/index.html` shows the heading **Site credits** and `_public/credits.txt` contains your site title (`site.title` in the configuration).
@@ -166,7 +166,7 @@ const matches = ctx.tags.filter(entries, { tags, mode: "and" })
 const labels = ctx.tags.collectAllTags(matches)
 ```
 
-- `collect(collections, rootEntries)` gathers entries from collections and, if supplied, the site root. It retains unlisted items. That’s why the example filters both the collections and the entries.
+- `collect(collections, rootEntries)` gathers entries without checking visibility. A collection’s `unlisted.webt` also sets `isUnlisted` on nested collections and their entries. The first filter removes these branches. The second drops individually unlisted entries, including top-level ones, and drafts still visible in the preview.
 - `normalizeTags` accepts a comma-separated string or an array. It trims surrounding spaces and removes duplicates, returning `["seedlings", "kitchen"]` here.
 - `filter` returns entries with all the tags in `"and"` mode. The default `"or"` mode would keep both entries. An empty list of tags lets every entry through.
 - `collectAllTags` returns the distinct tags from the matching entries in sorted order. Here `labels` is `["kitchen", "seedlings"]`.

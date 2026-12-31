@@ -16,10 +16,12 @@ Vous pouvez déjà préparer une copie sans avoir choisi d’hébergeur. Pour la
 
 Ouvrez la copie. Le premier fichier à repérer est `index.html`. Il contient l’accueil que vous avez modifié dans la première leçon.
 
-<figure class="example">
-  <div class="files"><b>Vos originaux</b><span class="folder">index</span><span class="folder">Ma collection</span><span class="folder">Ma page</span></div>
-  <div class="files"><b>Dans la copie</b><span>index.html</span><span class="folder">ma-collection</span><span class="folder">ma-page</span></div>
-  <figcaption>Les textes de vos blocs font maintenant partie des pages HTML. Les fichiers de travail et les brouillons restent chez vous.</figcaption>
+<figure class="example assembly delivery">
+  <label><input type="checkbox"> Comparer la copie avec l’aperçu de Test</label>
+  <div class="files listed"><b>Vos originaux</b><span class="folder">index</span><span class="folder">_templates</span><span class="folder">Ma page</span><span class="folder">Ma collection</span><span class="folder inside">01 Mon entrée</span><span class="folder inside">02 Mon autre entrée</span></div>
+  <div class="files extra"><b>_public après Test</b><span>index.html</span><span class="folder">assets</span><span class="folder private">_model</span><span class="folder">ma-page</span><span class="folder">ma-collection</span><span class="folder inside">mon-entree</span><span class="folder inside private">mon-autre-entree</span></div>
+  <div class="files"><b class="new">Copie à envoyer</b><span>index.html</span><span class="folder">assets</span><span class="folder">ma-page</span><span class="folder">ma-collection</span><span class="folder inside">mon-entree</span></div>
+  <figcaption aria-live="polite"><span class="listed">Voici une partie des fichiers du site. La feuille de style de votre thème se trouve maintenant dans assets. Envoyez tout le contenu de la copie.</span><span class="extra">Après Test, _public peut contenir vos données de travail dans _model et la page du brouillon dans mon-autre-entree. La copie à envoyer ne contient ni l’un ni l’autre.</span></figcaption>
 </figure>
 
 **Avant d’envoyer quoi que ce soit**, ouvrez `ma-collection` dans cette copie. Vous devez y trouver `index.html` et le dossier `mon-entree`. Si le dossier `mon-autre-entree` est présent, [vérifiez le brouillon](/fr/concept/build-and-test/#verifier-les-fichiers-generes) dans vos originaux, puis préparez une nouvelle copie.
@@ -27,7 +29,9 @@ Ouvrez la copie. Le premier fichier à repérer est `index.html`. Il contient l�
 Vous avez deux façons d’envoyer le site. Si votre hébergeur fournit un gestionnaire de fichiers, utilisez cette copie. Si vous avez un serveur préparé pour webette, vous pouvez [publier par SFTP](#publier-par-sftp) directement depuis l’application.
 
 > [!WARNING]
-> Les pages [retirées des listes](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse) sont publiques. Vérifiez aussi les fichiers ajoutés par vos plugins, par exemple `feed.xml`.
+> Une [page retirée des listes](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse) reste publique. Vérifiez aussi les fichiers ajoutés par vos plugins, comme `feed.xml`. Ce qui figure dans ces fichiers sera lisible en ligne, même si aucune page du site ne le montre.
+
+Si vous publiez des photos, [vérifiez les données de localisation des originaux](/fr/features/images/#choisir-une-taille) avant l’envoi.
 
 ## Envoyer les fichiers à un hébergeur
 
@@ -35,7 +39,7 @@ Dans le gestionnaire de fichiers de votre hébergeur, ouvrez le dossier qui corr
 
 Transférez le **contenu** de la copie.
 
-Pour que `https://example.org/` fonctionne, `index.html` doit se trouver directement dans le dossier du domaine. Les liens de l’exemple commencent par `/` et supposent que le site occupe son propre domaine ou sous-domaine.
+Placez `index.html` directement dans le dossier du domaine. Les liens de l’exercice commencent par `/`. Sur `example.org/blog/`, le lien `/ma-collection/` ouvrirait donc `example.org/ma-collection/`. Pour utiliser le thème tel quel, publiez à la racine du domaine ou d’un sous-domaine comme `blog.example.org`.
 
 Pour publier une modification, refaites une copie, remplacez l’ancienne version et vérifiez que les pages supprimées ne sont plus accessibles.
 

@@ -27,7 +27,7 @@ Compare these two expressions on the page for **My entry**.
 
 In the second line, `displayName` is a [helper](/reference/glossary/#helper), a function webette adds to Handlebars. It takes the `entry` object as its argument.
 
-To see the difference, [give the entry a new title](/features/names-and-descriptions/#change-the-title) with `name.webt`. Only the second expression will show the new title.
+To see the difference, [give the entry a new title](/features/names-and-descriptions/#change-the-title) with `name.webt`. Only the second expression will show the new title. Remove the `name.webt` you just created to get **My entry** back for the next examples.
 
 ## `{{# }}` `{{/ }}` Loop over a list
 

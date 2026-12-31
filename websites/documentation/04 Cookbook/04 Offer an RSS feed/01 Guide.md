@@ -2,7 +2,9 @@
 
 Readers can subscribe to an RSS feed to follow new entries without visiting the site. The webette RSS plugin writes `feed.xml` on each build.
 
-The feed includes the twelve newest entries in **My collection**. The plugin sorts by creation date (`createdAt`), newest first, and breaks ties by address. Editing the text of an old entry keeps it in its original position.
+This feed includes **up to twelve entries** from **My collection**. If you followed the course with one entry, the feed will have just one item.
+
+The plugin sorts by creation date (`createdAt`), newest first, and breaks ties by address. Editing the text of an old entry keeps it in its original position.
 
 ## Prepare the site
 
@@ -18,8 +20,8 @@ For a site with no other plugins, add these two fields after `export default {` 
 If `plugins` is already a list, add the RSS path to it. If webette discovers plugins in a folder, keep that setting. In either case, add `rss` to the options in `pluginConfig`.
 
 ```ts
-plugins: ["_plugins/rss/rss.js"],
-pluginConfig: { rss: { collections: ["my-collection"], limit: 12 } },
+"plugins": ["_plugins/rss/rss.js"],
+"pluginConfig": { "rss": { "collections": ["my-collection"], "limit": 12 } },
 ```
 
 `my-collection` is the collection [slug](/reference/glossary/#slug) in `/my-collection/`.
@@ -27,6 +29,9 @@ pluginConfig: { rss: { collections: ["my-collection"], limit: 12 } },
 Without `collections`, the feed includes all collections and top-level entries. With a selection, `includeRoot: true` adds top-level entries.
 
 `limit` accepts 1 to 500 and defaults to 20.
+
+> [!NOTE]
+> **A draft you publish today might be missing from the feed.** If the entry kept its January date and twelve newer entries precede it, it falls outside the limit. Check its [creation date in the local model](/reference/model-and-history/#trace-a-change). To set it to the day of publication, use the [dates plugin](/features/tags-and-dates/#set-a-date).
 
 In `_templates/wrapper/wrapper.hbs`, add this line before `</head>` so feed readers can discover the feed from the page.
 

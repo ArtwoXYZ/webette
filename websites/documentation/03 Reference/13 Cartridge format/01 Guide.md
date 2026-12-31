@@ -4,6 +4,9 @@ A [cartridge](/reference/glossary/#cartridge) is a ZIP with the site files at th
 
 The [cartridge lesson](/developers/cartridge/) shows how to put the files together. Both ZIPs below are complete examples you can inspect.
 
+> [!WARNING]
+> A valid cartridge can contain the files of an entry marked `draft.webt` or `unlisted.webt`. [Prepare a copy for sharing](/developers/cartridge/#prepare-the-folder) and remove anything private.
+
 ## Choose a format
 
 | Version | Manifest and contents |
@@ -51,7 +54,7 @@ Use double quotes around keys and strings. Choose any indentation and key order.
 
 The app reads the object without executing the file.
 
-If your TypeScript configuration uses imports, functions or calculations, replace them with their values in the copy you intend to share. The [`--config` command](/developers/cartridge/#check-the-configuration) prints an example.
+The [`--config` command](/developers/cartridge/#check-the-configuration) prints an example based on the manifest. It doesn’t convert your configuration. Replace calculations with their results and remove imports in the copy you intend to share. To change Markdown with code, [move the transformation into a plugin](/reference/site-configuration/#change-headings-in-a-cartridge) and declare it in format 2.
 
 | Key | What webette checks |
 | --- | --- |
@@ -97,7 +100,9 @@ _templates/layout/access-forbidden.hbs
 
 In English, the app looks for Markdown files in `_guide/en`, then `_guide`, then `_guide/fr`. In French the languages are reversed. The first folder to supply pages wins.
 
-Number the pages in order. The app considers the first 32 eligible `.md` files with a combined budget of 64 KiB.
+Number the pages in reading order. The webette app considers the first 32 visible `.md` files. It has a total allowance of 64 KiB. If a page won’t fit in the remaining space, the app skips it and tries the next one.
+
+For example, after 50 KiB of text, 14 KiB remain. A 16 KiB page gets skipped. The next page can still appear if it’s 8 KiB.
 
 Give each page a `#` title on the first line and some text below it. Without a title the file name supplies the label. [Guide example](/developers/cartridge/#guide-the-first-edit).
 
@@ -105,7 +110,7 @@ Give each page a `#` title on the first line and some text below it. Without a t
 
 ### Missing or empty file
 
-The content check applies to files the cartridge requires. The [`draft.webt` and `unlisted.webt` markers](/reference/webette-files/#draft-webt) can stay empty. A draft still goes to anyone who receives the ZIP.
+The content check applies to files the cartridge requires. The [`draft.webt` and `unlisted.webt` markers](/reference/webette-files/#draft-webt) can stay empty.
 
 The path starts at the top level of the site. For example, to find `_templates/layout/project.hbs`, open `_templates` in the ZIP and then `layout`.
 

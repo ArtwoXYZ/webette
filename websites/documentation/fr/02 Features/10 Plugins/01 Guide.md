@@ -30,7 +30,7 @@ Ajoutez ce champ juste après `export default {` dans `webette.config.ts`. Conse
 Si `plugins` est déjà un tableau, ajoutez le chemin à ce tableau. Si `plugins` vaut `{ dir: "_plugins" }`, tous les plugins du dossier sont déjà détectés. [Comprendre l’ordre de chargement](/fr/reference/write-a-plugin/#charger-un-plugin).
 
 ```ts
-plugins: ["_plugins/entry-dates/entry-dates.js"],
+"plugins": ["_plugins/entry-dates/entry-dates.js"],
 ```
 
 ## Vérifier et retirer le plugin

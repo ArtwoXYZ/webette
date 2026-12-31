@@ -4,15 +4,26 @@ A [cartridge](/reference/glossary/#cartridge) gives someone **an editable site**
 
 ## Prepare the folder
 
-Start with `my-site` and its [reading time plugin](/developers/plugin/#test-the-plugin). Run the commands from the [webette repository](/developers/first-site/#install-the-engine) next to `my-site`.
+You’ve just [tested the reading time plugin](/developers/plugin/#test-the-plugin) in `my-site`. Keep this original. In `work`, duplicate the folder and name the copy **`my-site-share`**.
+
+<figure class="walk">
+  <ol>
+    <li><b>my-site</b>Your work<small>Keep this original</small></li>
+    <li><b>my-site-share</b>The copy you prepare<small>Source for the ZIP</small></li>
+    <li><b>my-site-copy</b>The recipient’s site<small>Created in the final test</small></li>
+  </ol>
+  <figcaption>The three folders sit side by side in work. Only my-site-share goes into the cartridge.</figcaption>
+</figure>
 
 > [!WARNING]
-> The ZIP can include drafts, private notes and photos that never appear on the site. Work on a copy and remove anything you want to keep private, including `webette.settings.json`.
+> The recipient will get **even your drafts**. In `my-site-share`, remove private entries with all their blocks, along with notes and photos you want to keep to yourself. Marking an entry as a draft leaves all its files in the ZIP.
 
-Leave your theme and plugin where they are. Add the following files.
+If you customized the site in the app, check [which settings to share](/reference/site-settings/#where-are-my-choices-saved). Remove `webette.settings.json` from the copy. Keep the theme and plugin in place.
+
+Add the following files to `my-site-share`. Make all further edits in this copy. Run both commands from the [`webette` repository](/developers/first-site/#install-the-engine) in `work`.
 
 ```text
-my-site/
+my-site-share/
 ├── _starter/
 │   ├── manifest.json
 │   └── label.png
@@ -59,7 +70,7 @@ For a site with just the text, pictures and theme from the templates lesson, use
 
 ## Guide the first edit
 
-The README is visible in the extracted folder. For this exercise, also copy `LICENSE` and `NOTICE` from the webette repository into `my-site`, renaming them `LICENSE.txt` and `NOTICE.txt`.
+The README is visible in the extracted folder. For this exercise, also copy `LICENSE` and `NOTICE` from the webette repository into `my-site-share`, renaming them `LICENSE.txt` and `NOTICE.txt`.
 
 Append the address of the referenced `LICENSING.md` file to `NOTICE.txt` so recipients can look up the licenses without a copy of the repository.
 
@@ -109,7 +120,7 @@ If you followed the [plugin lesson](/developers/plugin/#enable-the-plugin), your
 If you need a starting point, this command reads the manifest and prints a sample configuration. It leaves your files untouched.
 
 ```sh
-bun run scripts/pack-cartridge.ts ../my-site --config
+bun run scripts/pack-cartridge.ts ../my-site-share --config
 ```
 
 You can choose [your own template names, image sizes and plugin settings](/reference/cartridge-format/#site-configuration).
@@ -117,22 +128,26 @@ You can choose [your own template names, image sizes and plugin settings](/refer
 ## Create the ZIP
 
 ```sh
-bun run scripts/pack-cartridge.ts ../my-site ../my-site.zip
+bun run scripts/pack-cartridge.ts ../my-site-share ../my-site-share.zip
 ```
 
 The script checks your configuration and each [plugin README header](/developers/plugin/#describe-the-plugin). It then tests the ZIP with the app’s cartridge reader without running any plugins.
 
-If the cartridge passes, the script writes `my-site.zip` beside `my-site`. If the file exists, choose another name for the ZIP.
+The command creates `my-site-share.zip` in `work`. If that ZIP already exists, change the name in the last argument.
+
+The script skips `_public` folders, names starting with a dot and names ending in `.log`. It rejects `webette.settings.json` at the top level. If you chose a different output folder, remove it from the copy yourself.
+
+**Before sharing the ZIP**, open it and inspect its contents. Look for `_templates`, `_plugins/reading-time` and the blocks to edit. Check the files the theme never displays too.
 
 [Diagnose a rejected cartridge](/reference/cartridge-format/#rejected-zip).
 
 ## Test it as a recipient
 
-1. In Webette Nightly choose **Folder → Insert a cartridge…**. Select your ZIP and press **Insert**.
+1. In Webette Nightly choose **Folder → Insert a cartridge…**. Select `my-site-share.zip` and press **Insert**.
 2. Check that the list includes `reading-time`. Plugins run on your computer. If you know and trust all the code in the cartridge, choose **Trust cartridge**. Otherwise choose **Eject**.
 3. Name the folder `my-site-copy` and press **Choose location…**. Open **Settings → Site guide** and follow the instructions for the first edit.
 4. Under **Test → Website → My collection → My entry**, check that the reading time appears. Also check that the welcome message in `my-site` stayed the same.
 
 ![The confirmation screen lists the reading-time plugin and offers Eject and Trust cartridge.](block: 02 Trust.jpg)
 
-You now have two independent projects. Share the ZIP you checked to distribute the cartridge. To share the plugin alone, [package its folder separately](/reference/write-a-plugin/#distribute-a-plugin).
+Share the ZIP you checked to distribute the cartridge. To share the plugin alone, [package its folder separately](/reference/write-a-plugin/#distribute-a-plugin).

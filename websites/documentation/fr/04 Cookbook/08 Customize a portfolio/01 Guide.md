@@ -6,7 +6,16 @@
 
 Téléchargez la [cartouche Portfolio](https://hub.webette.org/fr/starters/portfolio/) et [insérez le ZIP](/fr/concept/learn-more/#inserer-le-zip). Nommez le dossier `mon-portfolio`.
 
-L’application signale quatre [plugins](/fr/reference/glossary/#plugin), utilisés pour les dates, les fonds, les vidéos et le logo. Acceptez-les uniquement si vous faites confiance à la [cartouche](/fr/reference/glossary/#cartouche).
+Avant de confirmer, comparez les noms dans **Plugins inclus** à ceux de cette cartouche.
+
+| [Plugin](/fr/reference/glossary/#plugin) | Rôle dans Portfolio |
+| --- | --- |
+| `entry-dates` | Lit la date de chaque projet. |
+| `image-color` | Calcule la couleur de fond à partir de la première image. |
+| `media-covers` | Associe chaque film à sa couverture. |
+| `site-logo` | Repère votre logo ou votre symbole. |
+
+N’acceptez la [cartouche](/fr/reference/glossary/#cartouche) que si vous faites confiance à sa provenance.
 
 Choisissez **Test → Site web**. Ici, tous les chemins partent de `mon-portfolio`. Vous retrouverez aussi les exercices dans **Réglages → Guide du site**.
 
@@ -35,7 +44,9 @@ Dans le dossier de votre projet, ajoutez un fichier pour chaque information à a
 | `description.webt` | Un paragraphe, par exemple « Deux couleurs sur le chemin du marché. » |
 | `tag.webt` | Un tag par ligne, par exemple `photo` et `architecture` sur deux lignes. |
 | `created.webt` | Une date comme `2025-07-10`. |
-| `01 Crédits.md` | Des liens et crédits en [Markdown](/fr/features/augmented-markdown/#ecrire-du-texte). |
+| `04 Crédits.md` | Des liens et crédits en [Markdown](/fr/features/augmented-markdown/#ecrire-du-texte). |
+
+Dans cet exemple, les numéros `01` et `02` servent aux photos et `03` au film. Portfolio regroupe les blocs de texte dans la fiche. Le numéro `04` classe les crédits parmi ces textes, sans ajouter une image à la série.
 
 Appuyez sur **I** ou cliquez sur **Infos**. Le titre vient du dossier. Renommez-le `00 En chemin` pour vérifier.
 

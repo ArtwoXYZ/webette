@@ -18,6 +18,8 @@ For the notation in `{{#each entries}}` or `{{> blocks}}`, see [Handlebars in we
 
 ## Shared context
 
+This table describes site pages. Protected media folders get a [smaller context](#error-pages).
+
 | Field | What it holds |
 | --- | --- |
 | `site` | The configured `site` fields plus `createdAt`, `updatedAt` and `fingerprint`. |
@@ -121,20 +123,32 @@ In the [course wrapper](/developers/first-site/#give-the-browser-tab-a-title), t
 | Unlisted collection index with `accessForbidden` | `Access forbidden` and the collection address | `collection` still contains the collection data. The layout gets no `entries` list to display. |
 | Protected media folder with `accessForbidden` | `Access forbidden` and `/` | Reduced context without `collection` or `model`. The site title and language are available. The tab reads **My site**. |
 
-The same `accessForbidden` layout therefore needs to work without a collection. The [web server](/features/sitemap-and-server-settings/) determines the HTTP status.
+For a media folder, the wrapper and layout receive only `site.title`, `site.lang`, `layoutName`, `entry.name`, `entry.route` and an empty `liveReloadScript`. They also get `templates.assetsBase` if the asset path is set. A link back to the home page can still use `site.title` here.
+
+The [web server](/features/sitemap-and-server-settings/) determines the HTTP status.
+
+### Customize the tab title
+
+In the course wrapper’s `<title>`, replace the line `{{displayName entry}} ·` with this one.
+
+```hbs
+{{#if (eq entry.route "/404")}}Page not found{{else}}{{displayName entry}}{{/if}} ·
+```
+
+The condition checks `entry.route`. After the build, the tab for `404.html` reads **Page not found · My site**. Other entries keep their titles.
 
 ## Layout selection
 
 Add this field to `templates` in [`webette.config.ts`](/reference/site-configuration/#templates-and-assets). Create the files under `_templates/layout` or keep just the rules you need.
 
 ```ts
-custom: {
-  index: {
-    root: "layout/home.hbs",
-    collections: "layout/section.hbs",
-    collection: { "my-collection": "layout/archive.hbs" },
+"custom": {
+  "index": {
+    "root": "layout/home.hbs",
+    "collections": "layout/section.hbs",
+    "collection": { "my-collection": "layout/archive.hbs" }
   },
-  entry: { "my-collection/my-entry": "layout/project.hbs" },
+  "entry": { "my-collection/my-entry": "layout/project.hbs" }
 },
 ```
 
@@ -146,3 +160,5 @@ custom: {
 | Top-level `/my-page/` | `default.layout` |
 
 Collection and entry keys use [slugs](/reference/glossary/#slug). Entry keys combine both slugs with no leading or trailing `/`. To try one rule, [change the home page layout](/cookbook/change-the-home-page/#assign-the-layout-to-the-home-page).
+
+`custom.entry` applies only to entries in a collection. To single out a top-level entry, check its address in the default layout with `{{#if (eq entry.route "/my-page/")}}…{{/if}}`.

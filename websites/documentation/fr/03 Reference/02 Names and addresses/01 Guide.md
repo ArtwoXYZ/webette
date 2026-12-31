@@ -49,7 +49,21 @@ Si rien ne reste, le slug vaut `untitled`.
 
 ## Conflits et sous-dossiers
 
-Deux dossiers voisins `Café` et `Cafe` demandent tous les deux `cafe`. webette ajoute un numéro. Si `Cafe-2` existe aussi, le second café reçoit `cafe-3`.
+Le calcul repart des dossiers présents à chaque build. Une adresse déjà publiée peut donc mener à une autre entrée.
+
+Prenons deux entrées de **Ma collection**. Une fois l’accent retiré, les deux noms donnent le même slug, `cafe`. Voici ce qui se passe si vous ajoutez ensuite une troisième entrée dont le nom contient déjà `-2`.
+
+| Dossier | Au départ | Après l’ajout de `03 Cafe-2` |
+| --- | --- | --- |
+| `01 Café` | `cafe` | `cafe` |
+| `02 Cafe` | `cafe-2` | `cafe-3` |
+| `03 Cafe-2` | absent | `cafe-2` |
+
+Le lien `/ma-collection/cafe-2/` ouvre maintenant **la troisième entrée**. webette réserve d’abord les noms demandés, puis attribue les suffixes dans l’ordre où il rencontre les dossiers. Inverser les numéros des deux premiers dossiers pourrait aussi changer celui qui reçoit `cafe`.
+
+Avant de partager un lien, choisissez des noms qui donnent des slugs distincts, par exemple `Café du port` et `Café du parc`. Vous pouvez afficher **Café** pour les deux avec [`name.webt`](/fr/features/names-and-descriptions/#changer-le-titre).
+
+### Collections voisines
 
 Une collection garde la priorité sur une entrée voisine. Si vous avez choisi la même [route](/fr/reference/glossary/#route) pour deux collections, la génération s’arrête. Donnez-leur des [adresses distinctes dans la configuration](/fr/reference/site-configuration/#site-et-collections) ou retirez l’une des règles.
 
