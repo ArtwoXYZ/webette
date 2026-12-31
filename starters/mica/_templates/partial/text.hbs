@@ -1,5 +1,0 @@
-{{#each blocks}}{{#unless skipRender}}
-  {{#if (eq type "markdown")}}{{{content.html}}}
-  {{else if (eq type "text")}}<p class="plain">{{content.raw}}</p>
-  {{/if}}
-{{/unless}}{{/each}}
