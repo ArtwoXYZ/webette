@@ -78,7 +78,8 @@ function allowedFile(name: string, plugins?: string[]) {
       (file === id + ".js" || file === "README.md" || file === "LICENSE.txt" || file === "NOTICE.txt");
   }
   if (plugins && (/^_templates\/assets\/.+\.js$/.test(name) ||
-      /^_logo\/(?:icone|logo|symbole)\.svg$/i.test(name) || /\.(?:mp4|webm)$/i.test(name))) return true;
+      /^_logo\/(?:icone|logo|symbole)\.svg$/i.test(name) ||
+      /\.(?:mp4|webm|mp3|wav|ogg|flac|m4a|aac)$/i.test(name))) return true;
   return name === "webette.config.ts" || name === manifestPath ||
     /\.(?:md|txt|webt|hbs|css|woff2|jpg|jpeg|png|webp|gif|avif|ico)$/i.test(name);
 }

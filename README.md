@@ -64,7 +64,7 @@ You can also unzip it yourself and open the resulting folder.
 | [Portfolio](starters/portfolio) | Add a project and its pictures. |
 | [Image feed](starters/feed) | Pin a photo to the wall. |
 | [Guide](starters/guide) | Add a chapter. |
-| [Game](starters/game) | Follow the paths to three endings. |
+| [Visual novel](starters/game) | Write a scene and give the reader a choice. |
 | [Carnet de voyage](starters/carnet) | Finish a draft postcard in the French travel journal. |
 
 [Explore Mica](https://hub.webette.org/assets/portfolio/) before you
@@ -72,6 +72,11 @@ You can also unzip it yourself and open the resulting folder.
 The arrow keys move between projects, then between pictures when you
 enlarge one. In Webette Nightly, **Settings → Site guide** shows how to
 change the cover and background, add a film and use your own logo.
+
+[Play The Night Line](https://hub.webette.org/assets/game/) in English or French.
+Each scene in the [cartridge](https://hub.webette.org/starters/game/) has a folder.
+In **Test**, press **M** in the game to see how the scenes connect and find
+the current line in your files. [Write a scene](https://doc.webette.org/cookbook/write-a-visual-novel/).
 
 [Download the starters and plugins](https://hub.webette.org/)
 or [look through their source](plugins). Open site folders and install

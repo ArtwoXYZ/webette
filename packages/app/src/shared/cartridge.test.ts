@@ -68,6 +68,26 @@ test("one decision covers the complete cartridge, without loading its code", asy
   expect(await f.slot.create(f.parent, "Again", token, true)).toEqual({ ok: false, reason: "changed" });
 });
 
+test("a complete cartridge can carry music and sound cues alongside its videos", async () => {
+  using f = fixture();
+  for (const ext of ["mp3", "wav", "ogg", "flac", "m4a", "aac"]) {
+    f.files["_media/Sounds/Bell." + ext] = bytes("A bell");
+  }
+  await f.save();
+  expect(await f.slot.insert(f.file)).toEqual({ ok: false, reason: "invalid" });
+  withPlugins(f);
+  await f.save();
+  const result = await f.slot.insert(f.file);
+  if (!result.ok) throw new Error(result.reason);
+  const site = await f.slot.create(f.parent, "Station", result.data.token, true);
+  if (!site.ok) throw new Error(site.reason);
+  expect(await Bun.file(join(site.data, "_media/Sounds/Bell.mp3")).text()).toBe("A bell");
+  for (const name of ["_plugins/first/theme.mp3", "_media/Sounds/Bell.mp3.js"]) {
+    await Bun.write(f.file, packFiles({ ...f.files, [name]: bytes("ignored") }));
+    expect(await f.slot.insert(f.file)).toEqual({ ok: false, reason: "invalid" });
+  }
+});
+
 test("ejecting, reopening or changing a plugin requires a new decision", async () => {
   using f = fixture();
   withPlugins(f);

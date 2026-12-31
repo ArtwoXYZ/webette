@@ -1,0 +1,19 @@
+@bg quai
+@right ada
+@music minuit
+[Ada] To the school at Basses-Eaux. I promised my sister I’d bring back the bell.
+
+She unfolds a road map. In the middle of the lake, someone has drawn the streets back in with a blue pencil.
+
+@full plan | A folded map with a village drawn by hand in the middle of the lake. Two crosses mark the school and the station.
+
+@bg quai
+@right ada-sourire
+[You] I went there too. I sat at the back, by the stove.
+
+[Ada] So you know what’s missing.
+
+Under a pile of raffle tickets on the counter sits a little brass bell.
+
+- Hand Ada the bell -> The echo
+- Ask to come along -> All aboard

@@ -35,6 +35,22 @@ in `mica-projet.zip` is identical to `starter-portfolio.zip`. Only
 `mica-site.zip` goes to a web host. The guides, templates and plugins
 stay in the editable project.
 
+## Writing a visual novel
+
+[Play The Night Line](https://hub.webette.org/assets/game/) or
+[get the cartridge](https://hub.webette.org/starters/game/).
+Use the latest Webette Nightly for cartridges with sound. The game has
+one address and one folder per scene. Edit a text file in
+[`index`](../starters/game/index) and press **M** in **Test** to see
+where each choice leads. The [writing guide](../starters/game/README.md)
+shows how to add a scene. The [plugin reference](../starters/game/_plugins/visual-novel/README.md)
+lists the cues for pictures, video, characters, sound and motion.
+
+Run `bun run package:game` to check the site and write the editable
+cartridge and the public copy to `dist/game`. Use `la-ligne-de-nuit-site.zip`
+for hosting. Every path is inside the published page, even though the
+scene map and the guide stay in the project.
+
 ## Distribution
 
 The source lives in [starters](../starters). The hub serves a copy of
@@ -102,7 +118,8 @@ starting with a letter. For example, `"plugins": ["image-color"]` requires
 The [configuration](../starters/portfolio/webette.config.ts) must match
 `starterConfig(manifest)`, including the image sizes and the plugin paths.
 Browser scripts belong in `_templates/assets/`. The ZIP can also contain
-MP4 and WebM files and a `logo.svg`, `symbole.svg` or `icone.svg` in `_logo`.
+MP4 and WebM video, MP3, WAV, Ogg, FLAC, M4A and AAC audio, and a
+`logo.svg`, `symbole.svg` or `icone.svg` in `_logo`.
 The console compares the manifest, paths and configuration before showing
 the list of plugins. The person inserting the cartridge can accept the
 complete project or eject it.

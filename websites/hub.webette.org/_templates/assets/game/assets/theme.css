@@ -1,0 +1,15 @@
+/* Change the colours, fonts and type size here. Use a dark panel with light text. */
+:root {
+  --night: #0c192c;
+  --panel: #101f35;
+  --paper: #fff3d4;
+  --gold: #ffca76;
+  --ribbon: #a52c22;
+  --muted: #c1ccda;
+  --trim: #ad8755;
+  --display: "Fraunces", Georgia, serif;
+  --dialogue: "DM Sans", system-ui, sans-serif;
+  --controls: "DM Sans", system-ui, sans-serif;
+  --text-size: clamp(1.16rem, 1rem + .55vw, 1.65rem);
+  --portrait-height: 89%;
+}

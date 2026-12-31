@@ -217,7 +217,8 @@ let setWindowFrame: (frame: WindowFrame) => void;
 const windowRequests: string[] = [];
 
 const slot = cartridgeSlot();
-let checkedPlainStarter = false;
+// The installed self-check ejects the first two cartridges before accepting one.
+const checkStarters = ["carnet", "portfolio", "portfolio", "game"];
 const publications = publisher(logger);
 const repos = gitSites(pickFolder, async () => !!(await apiStatus()).serve);
 let copyPath: string | undefined;
@@ -294,9 +295,9 @@ const rpc = defineElectrobunRPC<AppRPC>("bun", {
       siteGuide: (params: unknown) => siteGuide(params as HostRequests["siteGuide"]["params"]),
       insertStarter: async () => {
         if (selfCheckFile) {
-          const sample = checkedPlainStarter ? "starter-portfolio.zip" : "starter-carnet.zip";
-          checkedPlainStarter = true;
-          return slot.insert(path.join(path.dirname(selfCheckFile), sample));
+          const sample = checkStarters.shift();
+          if (!sample) throw new Error("Missing self-check cartridge");
+          return slot.insert(path.join(path.dirname(selfCheckFile), `starter-${sample}.zip`));
         }
         const downloads = Utils.paths.downloads;
         const picked = await Utils.openFileDialog({

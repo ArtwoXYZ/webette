@@ -13,4 +13,6 @@ stable when the wording changes. Add both files when you add a page.
 corresponding page in French. `{{#if (home)}}` matches either home page.
 `{{#each (sections)}}` lists the top-level collections in the current language.
 `{{sectionId this}}` gives the same section name in both languages.
+`{{demoLabel slug}}` gives the local link text for a playable demo or gallery.
+It returns nothing for a starter with only a picture.
 There is no browser script or saved language preference.

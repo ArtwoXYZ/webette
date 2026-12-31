@@ -1,0 +1,17 @@
+@bg autorail
+@right ada-sourire
+@music minuit
+[Ada] Keep the ticket, then. See you tomorrow!
+
+@clear
+The train pulls away so slowly I can see the little girl go back to her drawing.
+
+@bg aube
+@left malo
+[Malo] Wake up. We’ve had a delivery.
+
+I’ve been asleep on the bench. There’s a blue ticket in my pocket, still damp.
+
+@clear
+Two brand new rails run through the long grass, right down to the water.
+@end Back in service

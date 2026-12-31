@@ -18,6 +18,11 @@ choice would otherwise be re-debated; remove one when it stops being true.
   the whole cartridge keeps the author's site intact. The console checks
   the archive again before creating a folder. People adding a plugin to
   an existing site can still download it separately.
+- **A scene is a folder inside the home page.** The visual novel plugin
+  reads ordered text blocks in `index` and embeds the story in one page.
+  Readers can go back within the story without changing the address or
+  reloading the music. The scene map belongs to Test. Routing in the
+  engine stays the same for every site.
 - **`ignore.webt` takes explicit filenames only**, no glob patterns. Reason:
   keep the behavior obvious for people who are not developers.
 - **Standard.site (ATproto lexicon) support is a plugin**, not core. Reason:

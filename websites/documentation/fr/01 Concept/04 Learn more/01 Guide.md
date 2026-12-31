@@ -9,9 +9,9 @@ Dans webette, choisissez **Dossier → Insérer une cartouche**, ouvrez le ZIP e
 - [Portfolio](https://hub.webette.org/assets/downloads/starter-portfolio.zip) présente vos images et vos films. [Visitez Mica](https://hub.webette.org/assets/portfolio/) avant de télécharger la cartouche.
 - [Mur d’images](https://hub.webette.org/assets/downloads/starter-feed.zip) permet de juxtaposer photos et courts textes.
 - [Manuel](https://hub.webette.org/assets/downloads/starter-guide.zip) rassemble des leçons autour d’un sommaire.
-- [Jeu textuel](https://hub.webette.org/assets/downloads/starter-game.zip) vous invite à écrire une histoire où les choix des lecteurs décident de la suite.
+- [Jeu narratif](https://hub.webette.org/assets/downloads/starter-game.zip) fait de chaque dossier une scène. [Jouez à La Ligne de nuit](https://hub.webette.org/assets/game/) ou [écrivez une nouvelle scène](/fr/cookbook/write-a-visual-novel/).
 
-Mica et le carnet de voyage sont en français. Les quatre autres sites sont en anglais. Dans la dernière version de Webette Nightly, la notice de Mica se trouve dans **Réglages → Guide du site**.
+La Ligne de nuit est disponible en français et en anglais. Mica et le carnet de voyage sont en français, les trois autres sites en anglais. Dans la dernière version de Webette Nightly, Mica et La Ligne de nuit ont une notice en deux langues dans **Réglages → Guide du site**.
 
 ## Comment ces sites sont faits
 

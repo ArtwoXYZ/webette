@@ -1,0 +1,21 @@
+@bg quai
+@music minuit
+@left malo
+@right ada
+@sound tableau
+@bounce left right
+The letters flip over all at once, like a flock of sparrows taking flight.
+
+@full tableau | One train on the departure board. Basses-Eaux, 00:04, platform nine.
+
+@bg quai
+@left malo
+[Malo] Basses-Eaux? They put a whole lake on top of it when they built the dam.
+
+Below the board, a key sticks out of the old signal box.
+
+@shake screen
+Something heavy passes under my feet.
+
+- Turn the key -> All aboard
+- Wait for the sound to pass -> The long minute

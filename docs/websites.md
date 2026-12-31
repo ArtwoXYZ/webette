@@ -6,9 +6,10 @@ can be updated or restored independently. Record the commit and the host
 so the next person knows what visitors see.
 
 After editing a starter or plugin, run `bun run package:hub`. This builds
-the downloads and a standalone copy of [Mica](../starters/portfolio)
-under `/assets/portfolio/` in the catalogue. It uses the reviewed source
-folder. Building the catalogue itself needs only its static assets.
+the downloads and two demos from their reviewed source folders. The
+catalogue serves [Mica](../starters/portfolio) at `/assets/portfolio/`
+and [The Night Line](../starters/game) at `/assets/game/`. Building the
+catalogue itself needs only its static assets.
 
 Run `bun run package:showcase` next. The home site includes two pictures
 from Mica, a copy of the console's cartridge artwork, three starter labels
@@ -45,7 +46,7 @@ Keep the same revision for related transfers.
 
 | Site folder | Domain | Check after upload |
 | --- | --- | --- |
-| `hub.webette.org` | `hub.webette.org` | Open a cartridge and download its ZIP |
+| `hub.webette.org` | `hub.webette.org` | Play The Night Line, browse Mica and download a cartridge |
 | `documentation` | `doc.webette.org` | Follow a recipe from the home page |
 | `webette.org` | `webette.org` | Open `/`, `/fr/` and switch languages on `/features/` |
 

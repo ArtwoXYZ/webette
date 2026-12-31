@@ -1,13 +1,14 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "game",
-  "name": "Text adventure",
-  "description": "A branching railway story with three endings.",
+  "name": "Visual novel",
+  "description": "Un dernier train, un billet daté de demain et trois fins à découvrir. Écrivez les dialogues et les choix dans de simples fichiers texte.",
   "author": "webette",
-  "license": "Apache-2.0 + CC BY 4.0",
+  "license": "Apache-2.0 + CC BY 4.0 + OFL-1.1",
   "webette": "2026.10.0",
   "label": "_starter/label.png",
   "preview": "_starter/label.png",
-  "title": "The Night Line",
-  "lang": "en"
+  "title": "La Ligne de nuit",
+  "lang": "fr",
+  "plugins": ["visual-novel"]
 }

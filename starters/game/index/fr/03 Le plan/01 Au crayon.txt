@@ -1,0 +1,19 @@
+@bg quai
+@right ada
+@music minuit
+[Ada] À l’école de Basses-Eaux. J’ai promis à ma sœur de lui rapporter la cloche.
+
+Elle déplie une carte routière. Au milieu du lac, quelqu’un a redessiné les rues au crayon bleu.
+
+@full plan | Sur une carte pliée, un village dessiné à la main au milieu du lac. Deux petites croix indiquent l’école et la gare.
+
+@bg quai
+@right ada-sourire
+[Vous] C’était aussi mon école. J’étais au fond, contre le poêle.
+
+[Ada] Alors vous savez ce qui manque.
+
+Sur le comptoir, sous une couche de tickets de tombola, il y a une petite cloche en laiton.
+
+- Tendre la cloche à Ada -> L’écho
+- Demander à l’accompagner -> L’autorail

@@ -17,10 +17,10 @@ In webette, choose **Folder → Insert a cartridge**, select a starter ZIP and s
 - [Portfolio](https://hub.webette.org/assets/downloads/starter-portfolio.zip) for pictures and films. [Browse Mica](https://hub.webette.org/assets/portfolio/) before downloading.
 - [Image feed](https://hub.webette.org/assets/downloads/starter-feed.zip) for photographs and short observations.
 - [Documentation](https://hub.webette.org/assets/downloads/starter-guide.zip) for lessons with a shared table of contents.
-- [Text adventure](https://hub.webette.org/assets/downloads/starter-game.zip) for a story with choices.
+- [Visual novel](https://hub.webette.org/assets/downloads/starter-game.zip) for illustrated stories with choices. [Play The Night Line](https://hub.webette.org/assets/game/) or [write another scene](/cookbook/write-a-visual-novel/).
 - [Carnet de voyage](https://hub.webette.org/assets/downloads/starter-carnet.zip) for the French travel journal shown on webette.org.
 
-Mica and the travel journal are in French. The other four sites are in English. In the latest Webette Nightly, Mica includes a guide under **Settings → Site guide** in both languages.
+The Night Line is in English and French. Mica and the travel journal are in French. The blog, image feed and handbook are in English. In the latest Webette Nightly, both Mica and The Night Line include a guide in English and French under **Settings → Site guide**.
 
 ## Keep exploring
 

@@ -9,7 +9,7 @@ export const hub = path.resolve(import.meta.dir, "../websites/hub.webette.org");
 export const assets = path.join(hub, "_templates/assets");
 export const starters = ["blog", "portfolio", "feed", "guide", "game", "carnet"];
 export const plugins = ["entry-dates", "rss", "standard-site", "video", "wayback", "image-color"];
-export const demo = "/assets/portfolio";
+export const demos = ["portfolio", "game"];
 
 export async function folderContents(root: string, prefix = "") {
   const files: Record<string, Uint8Array> = {};
@@ -43,23 +43,24 @@ export async function buildDownloads(destination: string) {
     await file(`previews/${id}.png`, files["_starter/label.png"]!);
     await file(`downloads/starter-${id}.zip`, packFiles(files));
   }
-  // Build our reviewed source here. A visitor never downloads a ZIP to try
-  // the portfolio, and an ordinary hub build never executes cartridge code.
-  const temp = await mkdtemp(path.join(tmpdir(), "webette-demo-"));
-  try {
-    const root = path.join(temp, "site");
-    await mkdir(root);
-    await copySite(path.join(repo, "starters/portfolio"), root);
-    const output = await buildClean(root, { destination: path.join(temp, "public") });
-    const pages = await folderContents(output);
-    await rm(path.join(destination, "portfolio"), { recursive: true, force: true });
-    for (const [name, contents] of Object.entries(pages)) {
-      if (name === "sitemap.xml" || name === "404.html") continue;
-      const body = name.endsWith(".html") ? demoPage(contents) : contents;
-      await file("portfolio/" + name, body);
+  // Build the reviewed demos here. An ordinary hub build never runs cartridge code.
+  for (const id of demos) {
+    const temp = await mkdtemp(path.join(tmpdir(), "webette-demo-"));
+    try {
+      const root = path.join(temp, "site");
+      await mkdir(root);
+      await copySite(path.join(repo, "starters", id), root);
+      const output = await buildClean(root, { destination: path.join(temp, "public") });
+      const pages = await folderContents(output);
+      await rm(path.join(destination, id), { recursive: true, force: true });
+      for (const [name, contents] of Object.entries(pages)) {
+        if (name === "sitemap.xml" || name === "404.html") continue;
+        const body = name.endsWith(".html") ? demoPage(contents, "/assets/" + id) : contents;
+        await file(id + "/" + name, body);
+      }
+    } finally {
+      await rm(temp, { recursive: true, force: true });
     }
-  } finally {
-    await rm(temp, { recursive: true, force: true });
   }
   for (const id of plugins) {
     const source = id === "image-color" ? "starters/portfolio/_plugins" : "plugins";
@@ -72,7 +73,7 @@ export async function buildDownloads(destination: string) {
 
 // Only the embedded copy lives in a subdirectory. Keep all the site's own
 // links there, including the URLs used for keyboard navigation and animations.
-function demoPage(bytes: Uint8Array) {
+function demoPage(bytes: Uint8Array, demo: string) {
   const url = (value: string) => /^\/(?!\/)/.test(value) ? demo + value : value;
   // The engine emits quoted attributes. Rewrite them in noscript as well,
   // where an HTML parser treats the fallback menu as a text node.

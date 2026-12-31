@@ -1,11 +1,68 @@
-<main id="main" class="opening">
-  {{#if collection}}
-    <h1>{{displayName collection}}</h1>
-    <p>Scene list · Contains spoilers</p>
-    <ol>{{#each entries}}<li><a href="{{route}}">{{displayName}}</a></li>{{/each}}</ol>
-  {{else}}
-    <p class="signal" aria-hidden="true">● ────────── 23:59</p>
+{{> icons}}
+<main id="game" class="title-screen">
+  <div id="art" aria-hidden="true">
+    <div id="scenery"></div>
+    <div id="left" class="actor"></div>
+    <div id="center" class="actor"></div>
+    <div id="right" class="actor"></div>
+  </div>
+
+  <section id="title">
+    <svg class="wings" viewBox="0 0 180 38" fill="currentColor" aria-hidden="true">
+      <path d="M90 0Q91 18 105 19Q91 20 90 38Q89 20 75 19Q89 18 90 0M0 12H73L70 16H5ZM19 21H69L73 25H24ZM180 12H107L110 16H175ZM161 21H111L107 25H156Z"/>
+    </svg>
     <h1>{{site.title}}</h1>
-    {{> blocks}}
-  {{/if}}
+    <div class="start-options">
+      <button id="begin" class="ticket" data-action="begin"><span></span>{{> icon glyph="next"}}</button>
+      <button data-action="new" data-copy="new" hidden></button>
+      <button data-action="load" hidden>{{> icon glyph="load"}}<span data-copy="load"></span></button>
+      <button data-action="settings">{{> icon glyph="settings"}}<span data-copy="settings"></span></button>
+      <button data-action="credits">{{> icon glyph="info"}}<span data-copy="credits"></span></button>
+    </div>
+  </section>
+
+  <div id="play" hidden>
+    <button id="advance" data-action="advance" aria-describedby="spoken"></button>
+    <p id="spoken" class="sr" aria-live="polite" aria-atomic="true"></p>
+    <div id="console">
+      <div id="choices" role="group" hidden></div>
+      <div id="ending" hidden></div>
+      <div id="box">
+        <span id="speaker" aria-hidden="true"></span>
+        <div id="words" aria-hidden="true"></div>
+        <span id="arrow" aria-hidden="true">{{> icon glyph="next"}}</span>
+      </div>
+      <button id="continue" data-action="advance" hidden>{{> icon glyph="next"}}<span data-copy="advance"></span></button>
+      <div id="tools">
+        <button data-action="back">{{> icon glyph="back"}}<span data-copy="back"></span></button>
+        <button data-action="history">{{> icon glyph="time"}}<span data-copy="history"></span></button>
+        <button data-action="save">{{> icon glyph="save"}}<span data-copy="save"></span></button>
+        <button data-action="load">{{> icon glyph="load"}}<span data-copy="load"></span></button>
+        <button data-action="auto" aria-pressed="false">{{> icon glyph="skip"}}<span data-copy="auto"></span></button>
+        <button data-action="settings">{{> icon glyph="settings"}}<span data-copy="settings"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="rail">
+    {{#if liveReloadScript}}
+      <button data-action="map">{{> icon glyph="map"}}<span data-copy="map"></span></button>
+    {{/if}}
+    <div id="languages" hidden></div>
+    <div class="switches">
+      <button data-action="hide" hidden>{{> icon glyph="eye"}}</button>
+      <button data-action="sound">{{> icon glyph="sound"}}</button>
+      <button data-action="screen" hidden>{{> icon glyph="max"}}</button>
+      <button data-action="menu" hidden>{{> icon glyph="menu"}}</button>
+    </div>
+  </div>
+  <p id="notice" role="status"></p>
 </main>
+<dialog id="panel" aria-labelledby="heading">
+  <header><h2 id="heading"></h2><button data-action="close" autofocus>{{> icon glyph="close"}}</button></header>
+  <div id="pages"></div>
+</dialog>
+<noscript><p class="message">{{#if (eq site.lang "fr")}}Activez JavaScript pour jouer.{{else}}Enable JavaScript to play.{{/if}}</p></noscript>
+<script id="story" type="application/json">{{{entry.novel}}}</script>
+{{#if liveReloadScript}}{{> map}}{{/if}}
+<script type="module" src="{{asset 'reader.js'}}"></script>

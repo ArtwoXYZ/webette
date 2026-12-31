@@ -1,0 +1,20 @@
+@bg quai
+@music minuit
+@left malo
+[Malo] Tu vas rire. Ma montre vient de reculer.
+
+En une seconde, le quai se remplit. On secoue des parapluies, on emprunte le journal du voisin.
+
+@bg #193350
+@clear
+Quelqu’un glisse une petite cloche dans ma main.
+
+@bg quai
+@right ada
+@bounce right
+[Ada] Ah, la voilà !
+
+Il n’y a déjà plus personne derrière elle. La grande aiguille vient de bouger.
+
+- Faire sonner la cloche -> L’écho
+- Débloquer l’aiguillage -> L’autorail

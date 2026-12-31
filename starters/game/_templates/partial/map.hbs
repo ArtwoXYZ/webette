@@ -1,0 +1,152 @@
+<style>
+  #panel[data-page="map"] { width: min(68rem, 96vw); }
+  #panel[data-page="map"] #pages { padding-block: .75rem; }
+  #panel[data-page="map"] header { padding-block: .45rem; }
+  .tree, .tree ul { padding: 0; list-style: none; margin: 0; }
+  .tree ul { margin-left: clamp(.5rem, 2vw, 2rem); }
+  .tree li { position: relative; }
+  .tree ul li { padding: .8rem 0 0 .95rem; }
+  .tree ul li::before, .tree ul li::after {
+    content: ""; height: 100%; border-left: 1px solid var(--trim); position: absolute; left: 0; top: 0;
+  }
+  .tree ul li::after { top: 1.48rem; height: 0; width: .68rem; border-top: 1px solid var(--trim); }
+  .tree ul li:last-child::before { height: 1.48rem; }
+  .tree span { display: block; font-size: .92em; color: var(--gold); margin-bottom: .28rem; }
+  .tree small, .location { font: .85em/1.5 monospace; overflow-wrap: anywhere; color: var(--muted); }
+  .tree strong { display: block; color: #ffbfa2; }
+  #pages .location { border-left: 3px solid var(--gold); padding-left: .85em; margin: 0; }
+  .map-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6em; }
+  .map-tools .row { padding: .5em .9em; }
+  .diagram { overflow: auto; padding: 6px; }
+  .branches { position: relative; }
+  .branches svg { position: absolute; inset: 0; }
+  .branches button, .tree button {
+    text-align: left; width: fit-content; flex-direction: column; align-items: flex-start; gap: .15rem;
+    overflow-wrap: anywhere;
+  }
+  .branches button {
+    position: absolute; translate: 0 -50%; background-color: var(--panel); font-size: .95rem;
+    width: 18%; height: 62px; padding: .5rem .7rem;
+  }
+  .branches button:hover, .branches button:focus-visible { background: var(--night); color: var(--gold); }
+  .branches button b, .branches button small { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .branches small { color: var(--gold); }
+  .branches .join { border-style: dashed; color: var(--muted); height: 46px; }
+  .branches button[aria-current], .tree button[aria-current] { border-color: var(--gold); color: var(--gold); }
+  .branch-info { padding-top: .8rem; border-top: 1px solid #fff3d42e; min-height: 7em; }
+  .branch-info b { color: var(--gold); }
+  .branch-info p { font-size: .95em; color: var(--paper); }
+  .branch-info small { color: var(--muted); font: .86em/1.5 monospace; overflow-wrap: anywhere; }
+  .branch-info div, .branch-info b { overflow-wrap: anywhere; }
+</style>
+<script>
+  // Only Test gets this view. A join or a loop points back to an existing
+  // scene instead of drawing the same subtree over and over.
+  function showSceneMap(page, book, current, jump, fr) {
+    function add(parent, tag, text, cls) {
+      const node = document.createElement(tag);
+      if (text) node.textContent = text;
+      if (cls) node.className = cls;
+      parent.append(node);
+      return node;
+    }
+
+    const scenes = book.scenes, seen = new Set(), nodes = [];
+    let depth = 1, leaves = 0;
+    function branch(parent, index, label, route) {
+      const scene = scenes[index], repeat = seen.has(index);
+      const li = add(parent?.list || tree, "li");
+      if (label) add(li, "span", label);
+      const issue = scene.problem === "unreachable" ? (fr ? "Scène isolée" : "Unlinked scene") :
+        scene.problem ? (fr ? "Aucune fin accessible" : "No way to an ending") : "";
+      if (issue) add(li, "strong", issue);
+      const name = (repeat ? "↪ " : "") + scene.name;
+      const note = scene.ending ? (fr ? "Fin · " : "End · ") + scene.ending : issue;
+      const button = add(li, "button", "", "row");
+      const names = route.concat(scene.name);
+      const here = current?.here.index === index;
+      button.onclick = () => jump(names);
+      if (here) button.setAttribute("aria-current", "step");
+      add(button, "b", name + (note ? " · " + note : ""));
+      add(button, "small", scene.folder);
+      const node = { parent, scene, name, names, note, repeat, here, label, level: route.length };
+      nodes.push(node);
+      seen.add(index);
+      depth = Math.max(depth, names.length);
+      const row = leaves;
+      if (repeat || scene.ending) leaves++;
+      else {
+        node.list = add(li, "ul");
+        if (scene.next !== undefined) branch(node, scene.next, fr ? "Suite" : "Next", names);
+        for (const choice of scene.choices) branch(node, choice.to, choice.label, names);
+      }
+      node.middle = (leaves + row) / 2;
+    }
+
+    const tools = add(page, "div", "", "map-tools");
+    add(tools, "span", fr ? "Choisissez une scène pour la jouer." : "Choose a scene to play it.");
+    const toggle = add(tools, "button", "", "row");
+    if (current) add(page, "p", current.line.source, "location");
+    const tree = add(page, "ul", "", "tree");
+    scenes.forEach((s, i) => { if (!seen.has(i)) branch(null, i, "", []); });
+
+    const diagram = add(page, "div", "", "diagram");
+    const graph = add(diagram, "div", "", "branches");
+    const info = add(page, "div", "", "branch-info");
+    const width = Math.max(830, depth * 221), height = leaves * 74;
+    graph.style.minWidth = width + "px";
+    graph.style.height = height + "px";
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    line.setAttribute("width", "100%");
+    line.setAttribute("height", height);
+    line.setAttribute("viewBox", "0 0 " + width + " " + height);
+    line.setAttribute("preserveAspectRatio", "none");
+    line.setAttribute("aria-hidden", "true");
+    graph.append(line);
+
+    function explain(node) {
+      info.replaceChildren();
+      add(info, "b", node.scene.name + "  ");
+      add(info, "small", node.scene.folder);
+      if (node.label) add(info, "p", "↳ " + node.label);
+      for (const child of nodes.filter(n => n.parent === node)) {
+        add(info, "div", child.label + "  →  " + child.scene.name);
+      }
+    }
+    const column = width / Math.max(2, depth), box = column * .79;
+    for (const node of nodes) {
+      const { parent, name, label, names, note, middle, level, here, repeat } = node;
+      const x = level * column, y = middle * 74;
+      const button = add(graph, "button", "", "row" + (repeat ? " join" : ""));
+      button.style.left = 100 * x / width + "%";
+      button.style.top = y + "px";
+      button.style.width = 100 * box / width + "%";
+      button.title = [label, node.scene.name].filter(Boolean).join(" → ");
+      if (label) button.setAttribute("aria-description", label);
+      button.onfocus = button.onmouseenter = () => explain(node);
+      button.onclick = () => jump(names);
+      if (here) button.setAttribute("aria-current", "step");
+      add(button, "b", name);
+      if (note && !repeat) add(button, "small", note);
+      else if (!repeat) add(button, "small", node.scene.lines.length + (fr ? " passages" : " steps"));
+      if (!parent) continue;
+
+      const a = x - column + box, b = parent.middle * 74;
+      const path = document.createElementNS(line.namespaceURI, "path");
+      path.setAttribute("d", "M" + a + " " + b + " C" + (x - 10) + " " + b + " " + (a + 10) + " " + y + " " + x + " " + y);
+      path.setAttribute("fill", "none");
+      path.setAttribute("stroke", "var(--trim)");
+      path.setAttribute("stroke-width", 1.6);
+      if (repeat) path.setAttribute("stroke-dasharray", "4 3");
+      line.append(path);
+    }
+    explain(nodes.find(n => n.here) || nodes[0]);
+    function view(list) {
+      tree.hidden = !list;
+      diagram.hidden = info.hidden = list;
+      toggle.textContent = list ? (fr ? "Schéma" : "Diagram") : (fr ? "Liste" : "List");
+    }
+    toggle.onclick = () => view(tree.hidden);
+    view(innerWidth < 900);
+  }
+</script>

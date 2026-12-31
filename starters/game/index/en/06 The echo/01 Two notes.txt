@@ -1,0 +1,23 @@
+@bg rive
+@music minuit
+@right ada
+[Ada] When we were little, we had a trick for finding each other in the fog.
+
+@music -
+@sound cloche
+One clear note on this side of the lake.
+
+@clear
+@sound echo
+Another from the far shore. Just a little later than an echo ought to be.
+
+@right ada-sourire
+@bounce right
+[Ada] Took you long enough!
+
+@music minuit
+@clear
+She runs down the footpath.
+
+In the morning two sets of wet footprints lead back up to the station.
+@end The sisters

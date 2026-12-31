@@ -1,7 +1,7 @@
 export default {
   "site": {
-    "title": "The Night Line",
-    "lang": "en"
+    "title": "La Ligne de nuit",
+    "lang": "fr"
   },
   "templates": {
     "root": "_templates",
@@ -17,6 +17,18 @@ export default {
       "accessForbidden": "layout/access-forbidden.hbs"
     }
   },
+  "images": {
+    "requiresImageEngine": true,
+    "quality": 87,
+    "sizes": {
+      "small": 360,
+      "medium": 880,
+      "large": 1280
+    }
+  },
+  "plugins": [
+    "_plugins/visual-novel/visual-novel.js"
+  ],
   "tags": {
     "generatePages": false
   }

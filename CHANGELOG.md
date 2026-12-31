@@ -23,6 +23,11 @@ The format and the release steps are described in
   it creates the folder. Plugins run on your computer during a preview or
   build. Eject the cartridge if you are unsure where it came from.
 
+- Cartridges with plugins can now include music and sound effects. Play
+  [The Night Line](https://hub.webette.org/assets/game/) in a browser or
+  insert the [visual novel](https://hub.webette.org/starters/game/) to
+  write a different story.
+
 - Read a site's private guide in **Settings → Site guide**. Open the
   [Portfolio cartridge](https://hub.webette.org/starters/portfolio/)
   for five examples in English and French, from changing the first

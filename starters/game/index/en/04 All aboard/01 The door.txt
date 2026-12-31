@@ -1,0 +1,27 @@
+@bg quai
+@music minuit
+@sound arrivee
+@shake screen
+A lit window slides past me. Then another. The train comes to a stop in the grass.
+
+@full autorail | A red and cream railcar at a standstill. A small figure waves from one of the bright windows.
+
+@bg autorail
+@right ada
+[Ada] Coming?
+
+Through the window, over her shoulder, a little girl in a red coat is waving at me.
+
+@if The map
+I recognise the schoolyard. Even the mark my football left above the door.
+@endif
+
+@if The board
+The key turns of its own accord in my pocket. Once with every heartbeat.
+@endif
+
+@right ada-sourire
+[Ada] Make up your mind. It’s hardly a daily service.
+
+- Step inside -> The classroom
+- Stay on the platform -> Morning

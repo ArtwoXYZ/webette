@@ -1,0 +1,12 @@
+@bg quai
+@music minuit
+@right ada
+[Ada] Would you punch my ticket, please?
+
+There’s rain on her coat. Not a drop on the platform.
+
+[You] I can find you a ticket punch. A train might be trickier.
+
+The last one left forty years ago. These days we rent out the waiting room for weddings.
+
+@full billet | A third-class ticket to Basses-Eaux, platform nine. Departure on August 15 at four minutes past midnight. One corner is missing.

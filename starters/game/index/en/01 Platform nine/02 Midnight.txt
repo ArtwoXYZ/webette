@@ -1,0 +1,14 @@
+@bg quai
+@right ada-sourire
+[You] Besides, this ticket’s for tomorrow.
+
+[Ada] Give it two minutes.
+
+@left malo
+@right ada
+[Malo] Tell me something. Did we have a platform nine yesterday?
+
+My colleague has stopped sweeping. He’s staring at the grass between the paving stones.
+
+- Check the departure board -> The board
+- Ask Ada where she’s going -> The map
