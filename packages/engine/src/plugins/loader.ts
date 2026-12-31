@@ -44,28 +44,26 @@ async function importPlugin(modulePath: string, logger: Logger): Promise<Plugin>
   }
 }
 
-async function parsePluginMetadata(readmePath: string, logger: Logger): Promise<PluginMetadata> {
-  try {
-    const content = await fs.readFile(readmePath, "utf8");
-    const lines = content.split('\n');
-    const metadata: PluginMetadata = {};
-
-    for (const line of lines) {
-      for (const field of METADATA_FIELDS) {
-        const match = line.match(field.pattern);
-        if (match && match[1]) metadata[field.key] = match[1].trim();
-      }
-
-      // Stop after the header section (first empty line or ##)
-      if (line.startsWith('##') || (line.trim() === '' && Object.keys(metadata).length > 0)) {
-        break;
-      }
+// Cartridge authors can check the same header without importing the module.
+export function pluginHeader(content: string) {
+  const metadata: PluginMetadata = {};
+  for (const line of content.split("\n")) {
+    for (const field of METADATA_FIELDS) {
+      const match = line.match(field.pattern);
+      if (match?.[1]) metadata[field.key] = match[1].trim();
     }
+    if (line.startsWith("##") || (!line.trim() && Object.keys(metadata).length)) break;
+  }
+  const missing = REQUIRED_METADATA_FIELDS.filter(field => !metadata[field]);
+  return { metadata, missing };
+}
 
-    return metadata;
+async function parsePluginMetadata(readmePath: string, logger: Logger) {
+  try {
+    return pluginHeader(await fs.readFile(readmePath, "utf8"));
   } catch (err) {
     logger.warn("build.pluginReadmeParseError", { path: readmePath, error: String(err) });
-    return {};
+    return pluginHeader("");
   }
 }
 
@@ -166,9 +164,8 @@ export async function loadPlugins(options: {
   for (const desc of descriptors) {
     const plugin = await importPlugin(desc.pluginPath, logger);
 
-    const metadata = await parsePluginMetadata(desc.readmePath, logger);
+    const { metadata, missing } = await parsePluginMetadata(desc.readmePath, logger);
 
-    const missing = REQUIRED_METADATA_FIELDS.filter(f => !metadata[f]);
     if (missing.length > 0) {
       logger.warn("build.pluginMetadataIncomplete", {
         folder: desc.id,
