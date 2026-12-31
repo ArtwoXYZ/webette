@@ -14,6 +14,10 @@ For the full text of the Apache-2.0 license, see `LICENSE`.
 ## How to interpret this
 
 - If a file contains its **own** license notice or header, that notice applies to that file.
+- The [Portfolio credits](starters/portfolio/_starter/SOURCES.md) list the
+  public domain and CC0 sources of Mica's pictures and film. DM Sans uses
+  the [SIL Open Font License](starters/portfolio/_templates/assets/OFL-DM-Sans.txt).
+  These terms also apply to copies in the downloads, previews and websites.
 - Otherwise, use the categories above (code vs documentation vs artwork).
 
 ## Where to find the full license texts

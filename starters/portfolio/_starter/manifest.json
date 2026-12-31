@@ -1,0 +1,14 @@
+{
+  "format": 2,
+  "id": "portfolio",
+  "name": "Portfolio",
+  "description": "Mica réunit des affiches, des photographies et un film. La première image de chaque projet donne sa couleur au fond.",
+  "author": "webette",
+  "license": "Apache-2.0 + CC BY 4.0 + CC0 + public domain",
+  "webette": "2026.10.0",
+  "label": "_starter/label.png",
+  "preview": "_starter/label.png",
+  "title": "Mica",
+  "lang": "fr",
+  "plugins": ["entry-dates", "image-color", "media-covers", "site-logo"]
+}
