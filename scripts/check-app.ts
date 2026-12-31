@@ -185,7 +185,7 @@ try {
 
   const workDir = fs.mkdtempSync(path.join(os.tmpdir(), "webette-check-"));
   const launcher = await install(installer, workDir);
-  for (const file of ["starter-carnet.zip", "starter-portfolio.zip"]) {
+  for (const file of ["starter-carnet.zip", "starter-portfolio.zip", "starter-game.zip"]) {
     fs.copyFileSync(path.join(root, "websites/hub.webette.org/_templates/assets/downloads", file), path.join(workDir, file));
   }
   const resultFile = path.join(workDir, "result.json");
@@ -262,6 +262,13 @@ try {
   const home = await Bun.file(path.join(portfolio, "index.html")).text();
   if (!/--image: #[a-f\d]{6}/.test(home) || !home.includes("portfolio.js") || fs.existsSync(path.join(portfolio, "_plugins"))) {
     throw new Error("The installed portfolio did not build with its plugins.");
+  }
+  const game = path.join(workDir, "game", "_public");
+  const story = await Bun.file(path.join(game, "index.html")).text();
+  if (!story.includes("reader.js") || !story.includes('id="story"') || story.includes("showSceneMap") ||
+      !fs.existsSync(path.join(game, "assets/media/minuit.mp3")) ||
+      !fs.existsSync(path.join(game, "assets/media/traversee.webm"))) {
+    throw new Error("The installed visual novel did not build with its soundtrack and video.");
   }
   if (await Bun.file(earlier).text() !== "Bonjour, moi c’est Camille.") {
     throw new Error("The new tutorial replaced earlier edits.");

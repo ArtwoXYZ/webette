@@ -84,16 +84,18 @@ export async function checkConsole(frameless: boolean) {
     await waitFor("starter folder name", () => element(".starter-details input"));
     await action("starter.eject");
     // Review, decline, then insert the same ZIP again on each installed desktop.
-    async function reviewPortfolio() {
+    async function review(plugins: string[]) {
       await action("starter.insert");
       await action("starter.load");
       await waitFor("included plugins", () => element(".starter-plugins"));
-      if (element(".starter-details input") || document.querySelectorAll(".starter-plugins li").length !== 4 ||
+      const listed = [...document.querySelectorAll(".starter-plugins li")].map(item => item.textContent);
+      if (element(".starter-details input") || listed.join() !== plugins.join() ||
           document.activeElement?.textContent === t("starter.accept")) throw new Error("Incomplete plugin review");
     }
-    await reviewPortfolio();
+    const portfolio = ["entry-dates", "image-color", "media-covers", "site-logo"];
+    await review(portfolio);
     await action("starter.eject");
-    await reviewPortfolio();
+    await review(portfolio);
     await action("starter.accept");
     await action("starter.choose");
     await waitFor("installed portfolio", () => element("#site-name:not([hidden])")?.textContent === "portfolio");
@@ -108,6 +110,22 @@ export async function checkConsole(frameless: boolean) {
     await action("common.close");
     await click("#build");
     await waitFor("portfolio pages", () => element(".output-counts"));
+    await action("common.close");
+    await click("#open-folder");
+    await review(["visual-novel"]);
+    await action("starter.accept");
+    await action("starter.choose");
+    await waitFor("installed game", () => element("#site-name:not([hidden])")?.textContent === "game");
+    await click("#settings");
+    await action("guide.title");
+    await click(".menu-list button");
+    const ticket = getLocale() === "fr" ? "01 Le billet.txt" : "01 The ticket.txt";
+    await waitFor("game guide", () => element(".site-guide")?.textContent?.includes(ticket));
+    await action("common.back");
+    await action("common.back");
+    await action("common.close");
+    await click("#build");
+    await waitFor("game pages", () => element(".output-counts"));
     await action("common.close");
     await click("#open-folder");
     // Both ways in must find the same checkout. No network or desktop picker.
