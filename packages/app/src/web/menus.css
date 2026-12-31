@@ -314,6 +314,10 @@ body:not(.powered-off) #console-panel[inert] .fx-blink::after {
 #screen-popup.notice .popup-content { align-items: safe center; }
 #screen-popup.notice .popup-message { font-size: 1.32em; }
 #screen-popup .text-panel, .transfer-review { white-space: pre-wrap; }
+.site-guide { max-width: 62ch; line-height: 1.5; overflow-wrap: anywhere; }
+.site-guide p + p { margin-top: 0.9em; }
+.site-guide code { font: 0.83em var(--font-main); color: var(--gold); }
+.site-guide strong { color: var(--sage); }
 .transfer-review { font: 400 0.9em/1.53 var(--font-main); }
 .transfer-review::first-line { font-weight: 700; color: var(--sage); }
 
@@ -544,6 +548,17 @@ body:not(.powered-off) #console-panel[inert] .fx-blink::after {
 .starter-details { line-height: 1.42; gap: 0.55em; }
 .starter-details small { font-size: max(14px, 0.83em); color: var(--subtle); }
 .starter-details .starter-hint { color: var(--gold); font-weight: 600; margin-top: 0.7em; }
+.starter-plugins {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(13ch, 100%), 1fr));
+    gap: 0.25em 0.8em;
+    margin: 0 0 0.35em;
+    padding: 0;
+    list-style: none;
+    font: 0.84em/1.45 var(--font-main);
+    color: var(--gold);
+    overflow-wrap: anywhere;
+}
 .popup-frame .starter label { grid-template-columns: minmax(0, 1fr); gap: 0.55em; }
 .starter-details input { font-size: max(16px, 1em); }
 .starter-details [role="alert"] { font-size: 0.91em; }

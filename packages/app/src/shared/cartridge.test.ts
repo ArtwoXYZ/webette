@@ -37,6 +37,79 @@ function fixture() {
   };
 }
 
+function withPlugins(f: ReturnType<typeof fixture>) {
+  const manifest: StarterManifest = { ...f.manifest, format: 2, plugins: ["first", "second"] };
+  f.files["_starter/manifest.json"] = bytes(JSON.stringify(manifest));
+  f.files["webette.config.ts"] = bytes(starterConfig(manifest));
+  for (const id of manifest.plugins) {
+    f.files[`_plugins/${id}/${id}.js`] = bytes('throw new Error("Never run code during insertion")');
+  }
+  f.files["_templates/assets/portfolio.js"] = bytes("throw new Error()");
+  f.files["Films/01 Test.mp4"] = bytes("Film");
+  return manifest;
+}
+
+test("one decision covers the complete cartridge, without loading its code", async () => {
+  using f = fixture();
+  const manifest = withPlugins(f);
+  await f.save();
+  const result = await f.slot.insert(f.file);
+  if (!result.ok) throw new Error(result.reason);
+  const { token, plugins } = result.data;
+  expect(plugins).toEqual(manifest.plugins);
+  expect(await f.slot.create(f.parent, "Mica", token)).toEqual({ ok: false, reason: "untrusted" });
+  expect(await f.slot.create(f.parent, "Mica", token, false)).toEqual({ ok: false, reason: "untrusted" });
+  expect(readdirSync(f.parent)).toEqual(["demo.zip"]);
+  const folder = join(f.parent, "Mica");
+  expect(await f.slot.create(f.parent, "Mica", token, true)).toEqual({ ok: true, data: folder });
+  for (const [file, contents] of Object.entries(f.files)) {
+    expect(Buffer.from(await Bun.file(join(folder, file)).bytes()).equals(contents)).toBeTrue();
+  }
+  expect(await f.slot.create(f.parent, "Again", token, true)).toEqual({ ok: false, reason: "changed" });
+});
+
+test("ejecting, reopening or changing a plugin requires a new decision", async () => {
+  using f = fixture();
+  withPlugins(f);
+  await f.save();
+  async function insert() {
+    const result = await f.slot.insert(f.file);
+    if (!result.ok) throw new Error(result.reason);
+    return result.data.token;
+  }
+  const first = await insert();
+  f.slot.eject();
+  const next = await insert();
+  const changed = { ok: false, reason: "changed" } as const;
+  expect(await f.slot.create(f.parent, "Site", first, true)).toEqual(changed);
+  expect(await f.slot.create(f.parent, "Site", next)).toEqual({ ok: false, reason: "untrusted" });
+  f.files["_plugins/first/first.js"] = bytes("export default {}");
+  await f.save();
+  expect(await f.slot.create(f.parent, "Site", next, true)).toEqual(changed);
+  expect(readdirSync(f.parent)).toEqual(["demo.zip"]);
+});
+
+test("the plugin list must match the folder and the literal configuration", async () => {
+  using f = fixture();
+  const manifest = withPlugins(f);
+  const reject = async (overrides: Record<string, Uint8Array>) => {
+    await Bun.write(f.file, packFiles({ ...f.files, ...overrides }));
+    expect(await f.slot.insert(f.file)).toEqual({ ok: false, reason: "invalid" });
+  };
+  for (const file of ["_plugins/extra/extra.js", "_Plugins/second/extra.js", "_plugins/first/lib.js",
+    "_plugins/first/first.js/readme.md", "main.js", "Posts/a.js", "Posts/film.ts", "_logo/other.svg"]) {
+    await reject({ [file]: bytes("ignored") });
+  }
+  await reject({ "_plugins/first/first.js": bytes("") });
+  await reject({ "webette.config.ts": bytes(starterConfig(manifest) + "throw new Error()") });
+  await reject({ "webette.config.ts": bytes(starterConfig({ ...manifest, plugins: ["second", "first"] })) });
+  for (const plugins of [null, [], ["first"], ["../other"], ["first", "first"], ["first", "second", "unknown"]]) {
+    await reject({ "_starter/manifest.json": bytes(JSON.stringify({ ...manifest, plugins })) });
+  }
+  await reject({ "_starter/manifest.json": bytes(JSON.stringify({ ...manifest, format: 1 })) });
+  await reject({ "_starter/manifest.json": bytes(JSON.stringify(f.manifest)), "webette.config.ts": bytes(starterConfig(f.manifest)) });
+});
+
 test("a repeatable ZIP shows its label and creates a fresh, editable site only once", async () => {
   using f = fixture();
   await f.save();

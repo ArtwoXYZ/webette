@@ -24,6 +24,7 @@ import { audioSettings } from "../shared/audio-settings";
 import { saveCopy } from "../shared/site-copy";
 import { rememberFolder } from "../shared/recent-folders";
 import { cartridgeSlot } from "../shared/cartridge";
+import { siteGuide } from "../shared/site-guide";
 import { engineBridge, isConsoleRequest } from "../shared/engine-bridge";
 import type { HostRequests } from "../web/host-types";
 import * as path from "node:path";
@@ -93,10 +94,11 @@ const hostRequests: Record<string, (params: unknown) => unknown> = {
     return shared || !parent ? null : saveCopy(root, parent, logger);
   },
   insertStarter: (params) => shared ? null : slot.insert((params as { archive: string }).archive),
+  siteGuide: params => shared ? [] : siteGuide(params as HostRequests["siteGuide"]["params"]),
   createFromStarter: (params) => {
     if (shared) return null;
-    const { parent, name, token } = params as { parent: string; name: string; token: string };
-    return slot.create(parent, name, token);
+    const { parent, name, token, trusted } = params as HostRequests["createFromStarter"]["params"];
+    return parent ? slot.create(parent, name, token, trusted) : null;
   },
   ejectStarter: () => {
     slot.eject();

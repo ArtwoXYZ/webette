@@ -7,6 +7,7 @@ import { nightlyUpdates } from "./nightly";
 import { saveCopy } from "../shared/site-copy";
 import { MAX_RECENT_FOLDERS, rememberFolder } from "../shared/recent-folders";
 import { cartridgeSlot } from "../shared/cartridge";
+import { siteGuide } from "../shared/site-guide";
 import { fitsWorkArea, getInitialWindowFrame, getWorkArea, type WindowFrame } from "../shared/window-frame";
 import { engineBridge } from "../shared/engine-bridge";
 import type { HostRequests } from "../web/host-types";
@@ -216,6 +217,7 @@ let setWindowFrame: (frame: WindowFrame) => void;
 const windowRequests: string[] = [];
 
 const slot = cartridgeSlot();
+let checkedPlainStarter = false;
 const publications = publisher(logger);
 const repos = gitSites(pickFolder, async () => !!(await apiStatus()).serve);
 let copyPath: string | undefined;
@@ -289,8 +291,13 @@ const rpc = defineElectrobunRPC<AppRPC>("bun", {
         publications.discard((params as HostRequests["cancelPublication"]["params"]).token);
         return true;
       },
+      siteGuide: (params: unknown) => siteGuide(params as HostRequests["siteGuide"]["params"]),
       insertStarter: async () => {
-        if (selfCheckFile) return slot.insert(path.join(path.dirname(selfCheckFile), "starter-carnet.zip"));
+        if (selfCheckFile) {
+          const sample = checkedPlainStarter ? "starter-portfolio.zip" : "starter-carnet.zip";
+          checkedPlainStarter = true;
+          return slot.insert(path.join(path.dirname(selfCheckFile), sample));
+        }
         const downloads = Utils.paths.downloads;
         const picked = await Utils.openFileDialog({
           startingFolder: fs.statSync(downloads, { throwIfNoEntry: false })?.isDirectory() ? downloads : Utils.paths.home,
@@ -304,9 +311,9 @@ const rpc = defineElectrobunRPC<AppRPC>("bun", {
         return picked[0] ? slot.insert(picked[0]) : null;
       },
       createFromStarter: async (params: unknown) => {
-        const { name, token } = params as HostRequests["createFromStarter"]["params"];
-        const parent = await pickFolder();
-        return parent ? slot.create(parent, name, token) : null;
+        const { name, token, trusted } = params as HostRequests["createFromStarter"]["params"];
+        const parent = selfCheckFile ? path.dirname(selfCheckFile) : await pickFolder();
+        return parent ? slot.create(parent, name, token, trusted) : null;
       },
       ejectStarter: () => {
         slot.eject();

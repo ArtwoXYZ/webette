@@ -18,14 +18,15 @@ The format and the release steps are described in
   restart when you’re ready. Nightly keeps its own settings and editable
   Playground folders.
 
-- Try [Mica](starters/mica/README.md), a portfolio example included with
-  the [Nightly downloads](https://github.com/ArtwoXYZ/webette/releases/tag/nightly).
-  Extract the project and choose **Folder → Choose a folder…** to open
-  **Mica**. Give each project a folder. The first picture sets its
-  background when you build the site. Browse the projects with the arrow
-  keys or open a picture to step through that project's images and films.
-  Drop a symbol or a complete logo in `_logo`, or leave it empty to sign
-  with your name. The editable folder includes a guide in English and French.
+- Insert a cartridge that comes with its own plugins. The console lists
+  the plugins and asks once whether you trust the whole cartridge before
+  it creates the folder. Plugins run on your computer during a preview or
+  build. Eject the cartridge if you are unsure where it came from.
+
+- Read a site's private guide in **Settings → Site guide**. Open the
+  [Portfolio cartridge](https://hub.webette.org/starters/portfolio/)
+  for five examples in English and French, from changing the first
+  picture to adding a film and replacing the site name with your logo.
 
 - Open **Folder → Tutorial** in English or French. The Playground follows
   the console language and keeps your edits in a separate folder for each.

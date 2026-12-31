@@ -3,6 +3,8 @@ import { openGit } from "./git";
 import type { Repository } from "../shared/git";
 import { showNightly } from "./nightly";
 import { insertStarter } from "./cartridge";
+import { showGuide } from "./site-guide";
+import type { GuidePage } from "../shared/site-guide";
 import { checkConsole } from "./check";
 import { normalizeLocale } from "../shared/locale";
 import { audioSettings, musicChoices, type AudioSettings } from "../shared/audio-settings";
@@ -112,6 +114,7 @@ interface AppState {
   git: boolean;
   repository?: string;
   siteDir: string | null;
+  guide: GuidePage[];
   hasTutorial: boolean;
   previousTutorials: Partial<Record<Locale, string>>;
   recentFolders: string[];
@@ -124,6 +127,7 @@ const state: AppState = {
   hosting: "off",
   git: false,
   siteDir: null,
+  guide: [],
   hasTutorial: false,
   previousTutorials: {},
   recentFolders: [],
@@ -297,6 +301,10 @@ function rejectAction(message: string): void {
   showPopup(message);
 }
 
+function readGuide(root: string) {
+  return host.siteGuide({ root, locale: getLocale() }).catch(() => []);
+}
+
 async function mountSite(dir: string, remember = false): Promise<void> {
   let repository: string | undefined;
   if (remember) {
@@ -314,6 +322,7 @@ async function mountSite(dir: string, remember = false): Promise<void> {
   }
   if (state.siteDir !== dir) { activity.clear(); clearReaction(); }
   state.repository = repository;
+  state.guide = await readGuide(dir);
   state.siteDir = dir;
   state.ui = "mounted";
   playSuccess();
@@ -362,6 +371,7 @@ function gitMenu(browse?: Repository) {
     mount: folder => mountSite(folder, true),
     forget: () => {
       state.siteDir = null;
+      state.guide = [];
       state.repository = undefined;
       state.ui = "idle";
       activity.clear();
@@ -608,6 +618,9 @@ function openSettings(focus?: string, status?: string) {
   const audio = getAudio();
   showMenu(t("label.settings"), [
     ...(root ? [{ label: t("settings.site"), onClick: () => openSiteSettings(api, root, () => openSettings(t("settings.site"))) }] : []),
+    ...(state.guide.length ? [{
+      label: t("guide.title"), onClick: () => showGuide(state.guide, () => openSettings(t("guide.title"))),
+    }] : []),
     { label: t("settings.language"), detail: t(getLocale() === "fr" ? "settings.french" : "settings.english"), onClick: openLanguage },
     {
       label: t("settings.music"),
@@ -647,6 +660,7 @@ function openLanguage() {
 async function changeLocale(locale: Locale): Promise<void> {
   const persisted = await host.setLocale({ locale });
   setLocale(persisted);
+  if (state.siteDir) state.guide = await readGuide(state.siteDir);
   applyTranslations();
   openSettings(t("settings.language"), t("settings.languageChanged"));
 }
@@ -771,6 +785,7 @@ async function prepareApp(): Promise<void> {
     }
     if (status.data.serve && status.data.activeSite) {
       state.siteDir = status.data.activeSite;
+      state.guide = await readGuide(state.siteDir);
       state.servePort = status.data.serve.port;
     }
   }

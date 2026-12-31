@@ -26,7 +26,10 @@ in the documentation home page. Each word names something they can see.
 - **Build**: write the finished site into `_public/`. The app's button and
   the CLI command `build`.
 - **Host**: prepare a copy of the site for visitors, or publish it to a prepared server over SFTP.
-- **Starter**: a ready-made site folder to begin from.
+- A **starter** is a ready-made site folder to begin from. Its **cartridge**
+  is the ZIP you insert in the console, with a label, the site and any
+  plugins it needs. A **site guide** is a set of private instructions
+  you can read in Settings.
 
 In English, use “Your folders already know what your website wants to be.”
 In French, use “Ce sont vos dossiers qui organisent votre site web.”

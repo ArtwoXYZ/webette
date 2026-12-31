@@ -159,8 +159,18 @@ asking for a destination. Eject returns to the folder menu without
 writing. Create always makes a new directory. It refuses to merge into
 an existing folder, even an empty one.
 
-The check accepts only the files in the [starter format](starters.md).
-It does not run a configuration or plugin to show a label. A site can
-still contain HTML and templates from its author. Only open a starter
-from a source you trust. Once a site is on disk, its configuration and
-plugins are code that runs on your computer.
+Inspection checks the [starter format](starters.md) without loading a
+configuration or running a plugin. When a cartridge includes plugins,
+the console shows their names and asks whether you trust the entire
+cartridge. The decision applies to this insertion only. The app compares
+the ZIP with the one it showed you before creating the folder. A change
+to any file means you need to open and review the ZIP again.
+
+This check cannot verify the author's identity or what the code does.
+Open sites only from sources you trust. A preview or build runs the
+configuration and plugins with your account's permissions. Templates
+can include HTML and browser scripts. Extracting a ZIP by hand skips
+the console's review. The same code runs when you build the folder.
+
+The site guide reads local Markdown files in `_guide` as text. It loads
+no links, scripts or images. These pages stay out of the generated site.

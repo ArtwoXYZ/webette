@@ -13,6 +13,11 @@ choice would otherwise be re-debated; remove one when it stops being true.
   locally and the same files work after a manual extraction. The desktop
   app uses fflate because the packaged Bun version cannot read ZIPs with
   its built-in archive API. The engine has no ZIP dependency.
+- **Trust a complete cartridge once per insertion.** A template can depend
+  on every plugin in the folder. Showing the list and accepting or ejecting
+  the whole cartridge keeps the author's site intact. The console checks
+  the archive again before creating a folder. People adding a plugin to
+  an existing site can still download it separately.
 - **`ignore.webt` takes explicit filenames only**, no glob patterns. Reason:
   keep the behavior obvious for people who are not developers.
 - **Standard.site (ATproto lexicon) support is a plugin**, not core. Reason:
