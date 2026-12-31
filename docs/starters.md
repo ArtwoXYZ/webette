@@ -2,35 +2,38 @@
 
 Download a starter from the hub. In the console choose **Folder →
 Insert a cartridge…** and select the ZIP. Check the picture and author.
-Slide the cartridge down or press **Insert**. Name a new folder and
-choose where to save it. **Test**
-starts a preview. **Eject** returns to the folder menu and leaves the
-current site alone.
+Slide the cartridge down or press **Insert**. If it comes with plugins,
+read the list. Only accept the cartridge if you trust its source. Its
+plugins run on your computer. Name a new folder and choose where to save
+it. **Test** starts a preview. **Eject** returns to the folder menu and
+leaves the current site alone.
 
 Prefer a file manager? Extract the ZIP into a new empty folder. Open
-that folder in webette. The console uses the same files either way.
+that folder in webette. This skips the [cartridge check](privacy.md#starter-archives).
 Each starter has a README with a first edit to try. For the travel journal
 on webette.org, download [Carnet de voyage](../websites/hub.webette.org/_templates/assets/downloads/starter-carnet.zip).
 Its [instructions](../starters/carnet/README.md) and postcards are in French.
 
 ## Trying the Mica portfolio
 
-[Mica](../starters/mica/README.md) is a separate example with local plugins.
-Download [the project ZIP](https://github.com/ArtwoXYZ/webette/releases/download/nightly/mica-projet.zip)
-or run `bun run package:portfolio` to check the pages and links and build
-both archives in `dist/portfolio`. Extract `mica-projet.zip` and open its
-`Mica` folder with **Folder → Choose a folder…**. Its configuration and
-plugins run on your computer. Format 1 cartridges exclude that code, so
-Mica stays out of the hub downloads.
+[Browse Mica](https://hub.webette.org/assets/portfolio/) and
+[get the cartridge](https://hub.webette.org/starters/portfolio/).
+The gallery and the download use the [same folder](../starters/portfolio).
+Insert it in Webette Nightly, then choose **Settings → Site guide**.
+The first page shows how to move a poster to the front of the series
+and change the background in one edit.
 
 Set the site title in **Site settings → Site details**. To replace the
 entire header signature, drop `logo.png` in `_logo`. To keep the text,
-replace `symbole.svg` with your own symbol or remove it for text alone.
-See [Site logo](../starters/mica/_plugins/site-logo/README.md) for tab
-icons and image formats.
+use `symbole.svg` or leave the folder without an image.
+See [Site logo](../starters/portfolio/_plugins/site-logo/README.md)
+for tab icons and image formats.
 
-The second ZIP, `mica-site.zip`, contains the public files for a web host.
-The Markdown guides, templates and plugins stay in the editable project.
+From this repository, `bun run package:portfolio` checks the pages and
+links and writes two archives to `dist/portfolio`. The editable project
+in `mica-projet.zip` is identical to `starter-portfolio.zip`. Only
+`mica-site.zip` goes to a web host. The guides, templates and plugins
+stay in the editable project.
 
 ## Distribution
 
@@ -38,12 +41,11 @@ The source lives in [starters](../starters). The hub serves a copy of
 each ZIP from `/assets/downloads/starter-<id>.zip`. The same
 [downloads](../websites/hub.webette.org/_templates/assets/downloads)
 can be fetched directly from the repository. This keeps them available
-without an account, a running website or an app update. Only tagged
-releases of the desktop tool belong on the release mirror.
+without an account or a running website.
 
-Use `bun run package:hub` after an intended change. Commit the new
-files alongside the sources. The script sorts the paths and fixes
-the ZIP timestamps. It excludes generated output, logs, hidden files
+Use `bun run package:hub` and then `bun run package:showcase` after an
+intended change. Commit the new files alongside the sources. The script
+sorts the paths and fixes the ZIP timestamps. It excludes generated output, logs, hidden files
 and links. Plugin downloads are separate ZIPs with a top-level folder
 to put in `_plugins`. They cannot be inserted as starters.
 
@@ -86,3 +88,35 @@ extensions are `.md`, `.txt`, `.webt`, `.hbs`, `.css`, `.woff2`, `.jpg`,
 `.jpeg`, `.png`, `.webp`, `.gif`, `.avif`, and `.ico`, plus the exact
 manifest and configuration above. Leave out hidden files, `_public`,
 `_model` and `_plugins`. Include licences, notices and image credits.
+
+## Format 2 for sites with plugins
+
+Start with the same files and limits as format 1. Set `format` to `2`
+and add a non-empty `plugins` array to the
+[manifest](../starters/portfolio/_starter/manifest.json). List each plugin
+once, in the order it runs. Use lowercase letters, digits and hyphens,
+starting with a letter. For example, `"plugins": ["image-color"]` requires
+`_plugins/image-color/image-color.js`. Each plugin folder can also include
+`README.md`, `LICENSE.txt` and `NOTICE.txt`.
+
+The [configuration](../starters/portfolio/webette.config.ts) must match
+`starterConfig(manifest)`, including the image sizes and the plugin paths.
+Browser scripts belong in `_templates/assets/`. The ZIP can also contain
+MP4 and WebM files and a `logo.svg`, `symbole.svg` or `icone.svg` in `_logo`.
+The console compares the manifest, paths and configuration before showing
+the list of plugins. The person inserting the cartridge can accept the
+complete project or eject it.
+
+## Optional site guide
+
+Put a short Markdown file for each page in `_guide` and number the files
+in reading order. Use a first line like `# Add a picture`, then short
+paragraphs separated by blank lines. The console recognises **bold**
+text and inline code. HTML, links and image syntax appear as plain text.
+
+For translations, see the [English](../starters/portfolio/_guide/en) and
+[French](../starters/portfolio/_guide/fr) pages in Mica. The console
+looks for its language first, then the files directly in `_guide`, then
+the other language. Keep each version within 32 files and 64 KiB in
+total. **Settings → Site guide** appears only when there are pages to
+read. These files stay private when you publish from webette.

@@ -5,11 +5,16 @@ Publish an approved commit on `main` whenever a site changes. Each host
 can be updated or restored independently. Record the commit and the host
 so the next person knows what visitors see.
 
-The home site includes a copy of the console's cartridge artwork, three
-starter labels and Artwo's four MIDI parts with their synthesizer. After
-editing these sources, run `bun run package:showcase` and commit the updated
-assets. The site works on its own, even outside the repository. The music
-module loads only when a visitor enters the Konami code.
+After editing a starter or plugin, run `bun run package:hub`. This builds
+the downloads and a standalone copy of [Mica](../starters/portfolio)
+under `/assets/portfolio/` in the catalogue. It uses the reviewed source
+folder. Building the catalogue itself needs only its static assets.
+
+Run `bun run package:showcase` next. The home site includes two pictures
+from Mica, a copy of the console's cartridge artwork, three starter labels
+and Artwo's four MIDI parts with their synthesizer. Commit the updated
+assets so each site works on its own, even outside the repository. The
+music module loads only when a visitor enters the Konami code.
 
 ## Choose the source
 

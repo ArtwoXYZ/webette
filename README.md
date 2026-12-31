@@ -54,7 +54,8 @@ separate actions.
 
 Pick a starter. Each is a small working site with a first edit to try.
 In the console choose **Folder → Insert a cartridge…** and select its ZIP.
-Press the cartridge, name your new folder and choose where to save it.
+Press the cartridge. If it includes plugins, review the list and decide
+whether you trust the whole cartridge. Name a new folder and choose where to save it.
 You can also unzip it yourself and open the resulting folder.
 
 | Start with | First thing to try |
@@ -66,11 +67,11 @@ You can also unzip it yourself and open the resulting folder.
 | [Game](starters/game) | Follow the paths to three endings. |
 | [Carnet de voyage](starters/carnet) | Finish a draft postcard in the French travel journal. |
 
-For the portfolio in the webette.org demo, [download Mica](https://github.com/ArtwoXYZ/webette/releases/download/nightly/mica-projet.zip).
-It includes four local plugins that run on your computer. Extract this ZIP
-and open **Mica** with **Folder → Choose a folder…**. Follow the
-[first exercise](starters/mica/_guide/en/01%20The%20first%20poster.md)
-to change the cover and background together.
+[Explore Mica](https://hub.webette.org/assets/portfolio/) before you
+[download the Portfolio cartridge](https://hub.webette.org/starters/portfolio/).
+The arrow keys move between projects, then between pictures when you
+enlarge one. In Webette Nightly, **Settings → Site guide** shows how to
+change the cover and background, add a film and use your own logo.
 
 [Download the starters and plugins](https://hub.webette.org/)
 or [look through their source](plugins). Open site folders and install
