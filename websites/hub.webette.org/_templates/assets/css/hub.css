@@ -197,10 +197,10 @@ pre {
   text-decoration: none;
 }
 .item .download:hover, .item .visit:hover { background: #d3e6c6; text-decoration: underline; }
-.portfolio-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem 1.25rem; margin-top: 1.6rem; }
-.portfolio-links .visit, .portfolio-links .download { margin-top: 0; }
-.portfolio-links .download { color: var(--paper); background: transparent; padding-inline: 0; border: 0; text-decoration: underline; }
-.portfolio-links .download:hover { color: var(--gold); background: transparent; }
+.demo-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem 1.25rem; margin-top: 1.6rem; }
+.demo-links .visit, .demo-links .download { margin-top: 0; }
+.demo-links .download { color: var(--paper); background: transparent; padding-inline: 0; border: 0; text-decoration: underline; }
+.demo-links .download:hover { color: var(--gold); background: transparent; }
 .install { font-size: 1.08rem; max-width: 19em; }
 .detail h2 { font-size: 1.5rem; margin: 2.25rem 0 1rem; color: var(--gold); }
 .detail pre { padding: clamp(1rem, 3vw, 1.85rem); background: var(--deep); margin-bottom: 1.25rem; }

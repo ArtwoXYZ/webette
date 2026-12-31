@@ -4,9 +4,11 @@ import { mkdir, mkdtemp, rename, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { cartridgeSlot, packFiles } from "../packages/app/src/shared/cartridge";
+import { siteGuide } from "../packages/app/src/shared/site-guide";
+import { Journey } from "../starters/game/_templates/assets/journey.js";
 import { buildClean, copySite, publicPath } from "./site-build";
 import { t } from "../packages/engine/src/logging/i18n";
-import { assets, buildDownloads, demo, folderContents, plugins, starters } from "./package-hub";
+import { assets, buildDownloads, demos, folderContents, plugins, starters } from "./package-hub";
 
 export async function checkPages(output: string, host = "local.test") {
   const origin = "https://" + host;
@@ -108,11 +110,51 @@ async function checkJournal(root: string, out: string) {
   await checkPages(out);
 }
 
+/** Follow every choice in the shipped story with the reader's own navigation. */
+async function checkGame(root: string) {
+  const html = await Bun.file(join(root, "index.html")).text();
+  assert(!/showSceneMap|data-action="map"|\.txt:\d+|"_guide"/.test(html), "Author tools in the public game");
+  const script = html.match(/<script id="story" type="application\/json">([\s\S]+?)<\/script>/)?.[1];
+  assert(script, "Missing story");
+  const story = JSON.parse(script);
+  for (const [, file] of script.matchAll(/"(assets\/media\/[^"]+)"/g)) {
+    assert(await Bun.file(join(root, decodeURIComponent(file!))).exists(), "Missing game media: " + file);
+  }
+  for (const lang of ["en", "fr"]) {
+    const { scenes } = story[lang];
+    const endings = new Set<string>(), visited = new Set<string>();
+    let paths = 0;
+    function walk(reader: Journey) {
+      do {
+        assert(reader.visits.length <= scenes.length, "Unexpected loop in The Night Line");
+        visited.add(reader.here.scene.name);
+      } while (reader.advance());
+      if (reader.ending) {
+        endings.add(reader.ending);
+        paths++;
+        return;
+      }
+      assert(reader.choices.length, "Missing choice");
+      for (const i of reader.choices.keys()) {
+        const branch = Journey.restore(scenes, reader.bookmark())!;
+        assert(branch.advance(i));
+        walk(branch);
+      }
+    }
+    walk(new Journey(scenes));
+    assert.equal(visited.size, 8);
+    assert.equal(paths, 8);
+    assert.equal(endings.size, 3);
+  }
+}
+
 async function downloads(temp: string) {
   const generated = join(temp, "generated");
   await buildDownloads(generated);
-  const demoFiles = (root: string) => [...new Bun.Glob("portfolio/**/*").scanSync({ cwd: root, onlyFiles: true })].sort();
-  assert.deepEqual(demoFiles(assets), demoFiles(generated), "Stale portfolio demo. Run bun run package:hub");
+  for (const id of demos) {
+    const demoFiles = (root: string) => [...new Bun.Glob(id + "/**/*").scanSync({ cwd: root, onlyFiles: true })].sort();
+    assert.deepEqual(demoFiles(assets), demoFiles(generated), `Stale ${id} demo. Run bun run package:hub`);
+  }
   for (const file of new Bun.Glob("**/*").scanSync({ cwd: generated, onlyFiles: true })) {
     const bytes = await Bun.file(join(generated, file)).bytes();
     const published = await Bun.file(join(assets, file)).bytes();
@@ -123,11 +165,14 @@ async function downloads(temp: string) {
     const label = await slot.insert(join(assets, "downloads", `starter-${id}.zip`));
     if (!label.ok) throw new Error(`${id}: ${label.reason}`);
     assert.equal(label.data.id, id);
-    if (id === "portfolio") {
-      assert.deepEqual(label.data.plugins, ["entry-dates", "image-color", "media-covers", "site-logo"]);
+    if (id === "portfolio" || id === "game") {
+      assert.equal(label.data.format, 2);
+      assert(label.data.hasGuide);
+      assert.deepEqual(label.data.plugins, id === "game" ? ["visual-novel"] :
+        ["entry-dates", "image-color", "media-covers", "site-logo"]);
       assert.deepEqual(await slot.create(temp, id, label.data.token), { ok: false, reason: "untrusted" });
     } else assert.equal(label.data.format, 1);
-    const site = await slot.create(temp, id, label.data.token, id === "portfolio");
+    const site = await slot.create(temp, id, label.data.token, label.data.format === 2);
     if (!site.ok) throw new Error(`${id}: ${site.reason}`);
     const root = site.data;
     const out = await buildClean(root);
@@ -155,18 +200,10 @@ async function downloads(temp: string) {
       assert((await Bun.file(join(out, "posts/my-first-post/index.html")).text()).includes("My own first post."));
     }
     if (id === "game") {
-      // Prove all scenes and endings are reachable by playing from the first page.
-      const visited = new Set(["index.html"]);
-      const endings = new Set<string>();
-      for (const file of visited) {
-        const html = await Bun.file(join(out, file)).text();
-        for (const [, next] of html.matchAll(/href="\/(scenes\/[^/"]+\/)"/g)) visited.add(next + "index.html");
-        for (const [ending] of html.matchAll(/End [1-3] of 3/g)) endings.add(ending);
-      }
-      for (const scene of new Bun.Glob("scenes/*/index.html").scanSync({ cwd: out })) {
-        assert(visited.has(scene.replaceAll("\\", "/")), `Unreachable scene: ${scene}`);
-      }
-      assert.equal(endings.size, 3, "Unreachable ending");
+      assert.deepEqual(routes, ["/"]);
+      assert((await siteGuide({ root, locale: "fr" }))[0]?.body.includes("01 Le billet.txt"));
+      assert((await siteGuide({ root, locale: "en" }))[0]?.body.includes("01 The ticket.txt"));
+      await checkGame(out);
     }
   }
   for (const id of plugins) {
@@ -272,8 +309,9 @@ async function checkHub(output: string) {
           assert(shelf.includes(`src="/assets/previews/${id}.png"`), section);
           assert(html.includes('class="cartridge-slot loaded"'), path);
           assert(html.includes('class="socket-front"'), path);
-          if (id === "portfolio") {
-            assert(html.includes(`href="${demo}/"`) && shelf.includes(`href="${demo}/"`), path);
+          if (demos.includes(id)) {
+            const link = `href="/assets/${id}/"`;
+            assert(html.includes(link) && shelf.includes(link), path);
           } else assert(html.includes(`href="/assets/previews/${id}.png"`), path);
           assert.match(html, /<img [^>]+alt="[^"\s][^"]+"/, path);
         } else {
@@ -290,13 +328,16 @@ async function checkHub(output: string) {
     const zip = await Bun.file(join(assets, "downloads", file)).bytes();
     assert(Buffer.from(built).equals(zip), `Broken ZIP on the hub: ${file}`);
   }
-  const home = await page(demo);
-  assert(home.includes(`data-route="${demo}/projets/see-america/"`));
-  assert(home.includes('<meta name="robots" content="noindex">'));
-  for (const file of new Bun.Glob("**/index.html").scanSync({ cwd: join(output, demo) })) {
-    const html = await Bun.file(join(output, demo, file)).text();
-    for (const [, url] of html.matchAll(/(?:href|src|poster|data-motion|data-route)="(\/[^"]*)"/g)) {
-      assert(url!.startsWith(demo + "/"), `Link leaves portfolio demo: ${file} → ${url}`);
+  assert((await page("/assets/portfolio")).includes('data-route="/assets/portfolio/projets/see-america/"'));
+  await checkGame(join(output, "assets/game"));
+  for (const id of demos) {
+    const demo = "/assets/" + id;
+    assert((await page(demo)).includes('<meta name="robots" content="noindex">'));
+    for (const file of new Bun.Glob("**/index.html").scanSync({ cwd: join(output, demo) })) {
+      const html = await Bun.file(join(output, demo, file)).text();
+      for (const [, url] of html.matchAll(/(?:href|src|poster|data-motion|data-route)="(\/[^"]*)"/g)) {
+        assert(url!.startsWith(demo + "/"), `Link leaves ${id} demo: ${file} → ${url}`);
+      }
     }
   }
 }
@@ -332,7 +373,8 @@ export function checkProjectLink(sites: Map<string, { paths: Set<string> }>, fro
   let path = decodeURIComponent(target.pathname.slice(1));
   if (target.pathname.endsWith("/")) path += "index.html";
   assert(site.paths.has(path), "Missing destination: " + message);
-  if (path.endsWith(".html") && !(target.host === "hub.webette.org" && target.pathname === demo + "/")) {
+  const demo = target.host === "hub.webette.org" && demos.some(id => target.pathname === `/assets/${id}/`);
+  if (path.endsWith(".html") && !demo) {
     assert.equal(path.startsWith("fr/"), fr, "Wrong language: " + message);
   }
 }

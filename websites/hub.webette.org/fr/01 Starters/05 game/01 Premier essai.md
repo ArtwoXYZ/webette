@@ -1,11 +1,9 @@
-Dans *The Night Line*, un voyageur attend un train qui ne circule plus depuis quarante ans. Huit scènes mènent à trois fins possibles. L’histoire se joue sans JavaScript.
+À minuit, une voie apparaît entre les herbes. Allez-vous interroger Ada ou consulter le tableau des départs ? Vos choix mènent à trois fins. **Retour** permet d’essayer l’autre chemin.
 
-## Écrivez une nouvelle scène
+## Écrivez votre propre scène
 
-Dans `Scenes`, créez un dossier appelé `09 Le poste d’aiguillage`. Ajoutez un fichier Markdown avec un lien pour revenir au quai.
+Dans cette cartouche, chaque scène tient dans un dossier. Les répliques, les sons et les choix se lisent dans l’ordre des fichiers texte.
 
-```md
-- [Revenir sur le quai](entry: Platform nine)
-```
+Appuyez sur **Test**, puis sur **Site web**. Dans `index/fr/01 Le quai/01 Le billet.txt`, changez la première question d’Ada et enregistrez. Dans le jeu, le **Plan** permet de rejoindre n’importe quelle scène.
 
-Dans la scène *Platform nine*, ajoutez un choix qui mène à `entry: Le poste d’aiguillage`. Vérifiez les deux liens avant de publier.
+Ouvrez **Réglages → Guide du site** dans la console ou suivez le guide [Écrire un jeu narratif](https://doc.webette.org/fr/cookbook/write-a-visual-novel/) pour ajouter un troisième choix.

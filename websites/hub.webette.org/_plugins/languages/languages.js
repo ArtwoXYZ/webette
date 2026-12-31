@@ -10,6 +10,10 @@ export default {
       (language === "fr" ? "/fr" : "") + route(options).replace(/^\/fr\//, "/"));
     hb.registerHelper("home", options => ["/", "/fr/"].includes(route(options)));
     hb.registerHelper("sectionId", folder => folder.routeSlug ?? folder.slug);
+    hb.registerHelper("demoLabel", (slug, options) => {
+      if (slug === "portfolio") return french(options) ? "Visiter Mica" : "Explore Mica";
+      if (slug === "game") return french(options) ? "Jouer à La Ligne de nuit" : "Play The Night Line";
+    });
     hb.registerHelper("sections", options => {
       const match = french(options) ? /^\/fr\/[^/]+\/$/ : /^\/(?!fr\/)[^/]+\/$/;
       const root = options.data.root;

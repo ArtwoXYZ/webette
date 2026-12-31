@@ -4,14 +4,18 @@
     <h1>{{displayName entry}}</h1>
     <p>{{entry.description}}</p>
     {{#if (eq (sectionId collection) "starters")}}
-      {{#if (eq entry.slug "portfolio")}}
-        <div class="portfolio-links">
-          <a class="visit" href="{{asset 'portfolio'}}/">{{say "Explore Mica" "Visiter Mica"}} <span aria-hidden="true">↗</span></a>
-          <a class="download" href="{{asset 'downloads'}}/starter-portfolio.zip" download>{{say "Download ZIP" "Télécharger le ZIP"}} <span aria-hidden="true">↓</span></a>
+      {{#if (demoLabel entry.slug)}}
+        <div class="demo-links">
+          <a class="visit" href="{{asset entry.slug}}/">{{demoLabel entry.slug}} <span aria-hidden="true">↗</span></a>
+          <a class="download" href="{{asset 'downloads'}}/starter-{{entry.slug}}.zip" download>{{say "Download ZIP" "Télécharger le ZIP"}} <span aria-hidden="true">↓</span></a>
         </div>
-        <p class="install">{{say "The sample site is in French. It comes with a guide in English and French." "Le portfolio est en français. Sa notice est disponible en français et en anglais."}}</p>
+        {{#if (eq entry.slug "game")}}
+          <p class="install">{{say "Play in English or French in your browser. The ZIP contains the whole project, including the game and a writing guide." "Jouez en français ou en anglais dans votre navigateur. Le ZIP contient le projet complet et un guide d’écriture."}}</p>
+        {{else}}
+          <p class="install">{{say "The sample site is in French. It comes with a guide in English and French." "Le portfolio est en français. Sa notice est disponible en français et en anglais."}}</p>
+        {{/if}}
         <p class="install">{{say "In the latest version of" "Dans la dernière version de"}} <a href="https://github.com/ArtwoXYZ/webette/releases/tag/nightly">Webette Nightly</a>, {{say "choose" "choisissez"}} <strong>{{say "Folder → Insert a cartridge" "Dossier → Insérer une cartouche"}}</strong>. {{say "Select the ZIP and slide the cartridge into place." "Sélectionnez le ZIP et glissez la cartouche dans la fente."}}</p>
-        <p class="install">{{say "The console lists the four plugins that will run on your computer. Only accept the cartridge if you trust its source." "La console affiche les quatre extensions qui s’exécuteront sur votre ordinateur. En cas de doute sur la provenance du ZIP, éjectez la cartouche."}}</p>
+        <p class="install">{{#if (eq entry.slug "game")}}{{say "The visual-novel plugin runs on your computer to turn your script into a game." "L’extension visual-novel s’exécute sur votre ordinateur pour transformer le scénario en jeu."}}{{else}}{{say "The console lists the four plugins that will run on your computer." "La console affiche les quatre extensions qui s’exécuteront sur votre ordinateur."}}{{/if}} {{say "Only accept the cartridge if you trust its source." "En cas de doute sur la provenance du ZIP, éjectez la cartouche."}}</p>
       {{else}}
         <a class="download" href="{{asset 'downloads'}}/starter-{{entry.slug}}.zip" download>{{say "Download ZIP" "Télécharger le ZIP"}} <span aria-hidden="true">↓</span></a>
         <p class="install">{{#unless (eq entry.slug "carnet")}}{{say "" "Le site fourni est en anglais. "}}{{/unless}}{{say "In webette, choose" "Dans webette, choisissez"}} <strong>{{say "Folder → Insert a cartridge" "Dossier → Insérer une cartouche"}}</strong>. {{say "Open the ZIP, press the cartridge and name your new folder." "Ouvrez le ZIP, appuyez sur la cartouche et nommez le nouveau dossier."}}</p>
@@ -24,7 +28,7 @@
   </header>
   <div class="detail">
     {{#if (eq (sectionId collection) "starters")}}
-      <a class="picture" href="{{#if (eq entry.slug "portfolio")}}{{asset 'portfolio'}}/{{else}}{{asset 'previews'}}/{{entry.slug}}.png{{/if}}">
+      <a class="picture" href="{{#if (demoLabel entry.slug)}}{{asset entry.slug}}/{{else}}{{asset 'previews'}}/{{entry.slug}}.png{{/if}}">
         <span class="cartridge-slot loaded">
           <span class="cartridge"><span class="sticker">
             <img width="880" height="580" src="{{asset 'previews'}}/{{entry.slug}}.png" alt="{{#with (firstBlockOfType blocks 'text')}}{{content.raw}}{{/with}}">
@@ -32,7 +36,7 @@
           </span></span>
           <span class="socket-front"></span>
         </span>
-        <span>{{#if (eq entry.slug "portfolio")}}{{say "Explore the portfolio" "Parcourir le portfolio"}}{{else}}{{say "Open the full image" "Voir l’image en grand"}}{{/if}} <span aria-hidden="true">↗</span></span>
+        <span>{{#if (demoLabel entry.slug)}}{{demoLabel entry.slug}}{{else}}{{say "Open the full image" "Voir l’image en grand"}}{{/if}} <span aria-hidden="true">↗</span></span>
       </a>
     {{else}}
       {{#with (firstBlockOfType blocks "text")}}<pre>{{content.raw}}</pre>{{/with}}

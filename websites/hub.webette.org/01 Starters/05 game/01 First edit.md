@@ -1,11 +1,9 @@
-In The Night Line, a passenger has arrived for a train that stopped running forty years ago. Eight scenes lead to three possible endings. The story works without JavaScript.
+At midnight, a track appears in the grass. Do you ask Ada where she’s going or check the departure board? Your choices lead to three endings. Use **Back** to take the other path.
 
-## Write a new scene
+## Write a scene of your own
 
-Make a folder called `09 The signal box` in `Scenes`. Add a Markdown file with a way back.
+Each scene has a folder. The game reads the dialogue, sound cues and choices in the order of the text files.
 
-```md
-- [Return to the platform](entry: Platform nine)
-```
+Press **Test**, then **Website**. Change Ada’s opening question in `index/en/01 Platform nine/01 The ticket.txt` and save the file. Open **Scene map** in the game to jump to any scene.
 
-Add a choice in Platform nine that points to `entry: The signal box`. Test both directions before you publish.
+Choose **Settings → Site guide** in the console or follow [Write a visual novel](https://doc.webette.org/cookbook/write-a-visual-novel/) to add a third choice.
