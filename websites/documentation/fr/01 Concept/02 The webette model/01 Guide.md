@@ -106,4 +106,19 @@ Changer le numéro modifie l’ordre par défaut. Renommer le dossier en `01 Mon
 - **Le texte de l’entrée** se modifie dans son bloc Markdown.
 - **Les liens de la collection** se construisent dans le layout d’index, à partir de `entries`.
 - **Le rendu d’une photo** peut être partagé par plusieurs layouts dans un [partial](/fr/reference/glossary/#partial).
-- **Le temps de lecture** peut être calculé une fois par entrée dans un [hook](/fr/reference/glossary/#hook) de plugin, puis affiché dans les deux layouts.
+
+### Du plugin à la page
+
+Pour afficher un temps de lecture sous le titre, le [plugin de la quatrième leçon](/fr/developers/plugin/) compte les mots de l’entrée. Il prévoit 200 mots par minute et arrondit à la minute supérieure.
+
+Pendant le build, webette appelle une fonction du plugin, un [hook](/fr/reference/glossary/#hook). Elle reçoit l’entrée à modifier et un objet `ctx`, le **contexte du hook**. Le plugin peut y vérifier si le moteur a lu le contenu des fichiers avant de compter les mots.
+
+<figure class="walk">
+  <ol>
+    <li><b>Plugin</b>Le hook compte les mots et calcule la durée.<small>120 mots</small></li>
+    <li><b>Template</b>Le layout lit la durée ajoutée à l’entrée.<small>readingMinutes → 1</small></li>
+    <li><b>Navigateur</b>Le lecteur voit la durée sous le titre.<small>1 min de lecture</small></li>
+  </ol>
+</figure>
+
+Le **contexte du template** contient l’entrée avec son nouveau champ `readingMinutes`. Le plugin a déjà fait le calcul. Le template peut afficher la même durée sur la page de l’entrée et dans la liste de la collection.

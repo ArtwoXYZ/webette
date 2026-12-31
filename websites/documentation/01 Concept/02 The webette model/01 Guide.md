@@ -106,4 +106,19 @@ Changing the number changes the default order. Renaming the folder to `01 My ren
 - **The entry text** lives in its Markdown block.
 - **The collection links** come from the index layout, using `entries`.
 - **The markup for a photo** can live in a [partial](/reference/glossary/#partial) shared by several layouts.
-- **Reading time** can be calculated once per entry in a plugin [hook](/reference/glossary/#hook) and displayed in both layouts.
+
+### From a plugin to the page
+
+To show reading time below a title, the [plugin in lesson four](/developers/plugin/) counts the words in the entry. It assumes 200 words per minute and rounds up to the nearest whole minute.
+
+During the build, webette calls a plugin function called a [hook](/reference/glossary/#hook). The function receives the entry to update and a `ctx` object, the **hook context**. The plugin can check this object to see whether the engine has read the file contents before counting the words.
+
+<figure class="walk">
+  <ol>
+    <li><b>Plugin</b>The hook counts words and calculates reading time.<small>120 words</small></li>
+    <li><b>Template</b>The layout reads the duration added to the entry.<small>readingMinutes → 1</small></li>
+    <li><b>Browser</b>The reader sees the duration under the title.<small>1 min read</small></li>
+  </ol>
+</figure>
+
+The **template context** contains the entry with its new `readingMinutes` field. The plugin has already done the calculation. The template can show the same reading time on the entry page and in the collection listing.

@@ -70,7 +70,11 @@ The language of `.hbs` templates. It interprets expressions inside braces such a
 
 ### Context
 
-The data available to an expression at a particular point in a template. The loop `{{#each entries}}` takes a list. Inside it, `this` refers to a single entry. [Explore a page’s context](/reference/template-context/#shared-context).
+The data available at a particular point.
+
+In a [template](/reference/template-context/#shared-context), the loop `{{#each entries}}` takes a list. Inside it, `this` refers to a single entry.
+
+In a [plugin hook](/concept/the-webette-model/#from-a-plugin-to-the-page), the `ctx` object describes the current build.
 
 ### Helper
 

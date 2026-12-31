@@ -70,7 +70,11 @@ Le langage des templates `.hbs`. Il interprète les expressions entre accolades,
 
 ### Contexte
 
-Les données auxquelles une expression a accès à un endroit précis du template. La boucle `{{#each entries}}` reçoit une liste. À l’intérieur, `this` désigne une seule entrée. [Explorer le contexte d’une page](/fr/reference/template-context/#contexte-commun).
+Les données disponibles à un moment donné.
+
+Dans un [template](/fr/reference/template-context/#contexte-commun), la boucle `{{#each entries}}` reçoit une liste. À l’intérieur, `this` désigne une seule entrée.
+
+Dans un [hook de plugin](/fr/concept/the-webette-model/#du-plugin-a-la-page), l’objet `ctx` décrit la génération en cours.
 
 ### Helper
 
