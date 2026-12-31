@@ -1,15 +1,24 @@
 # Put the site online
 
-To [publish your site](/reference/glossary/#publishing), choose a web host that accepts HTML files.
+**Build** creates the pages on your computer. **Host** prepares the version you can send to a web host, the service that makes the pages available on the web.
 
-You can already prepare the copy and check its contents without a host. Your originals stay in `my-site`.
+You can prepare a copy before choosing a host. To [publish your site](/reference/glossary/#publishing), choose a host that lets you upload an HTML site.
 
 ## Prepare a copy
 
 1. If you know the public address of your site, enter it under **Settings → Site settings → Site details**. Give the full address, such as `https://example.org`. [What does this address do?](/features/sitemap-and-server-settings/#public-address)
 2. Press **Stop** to end the preview. Choose **Host → Prepare a copy…**.
 3. Choose a location **outside** the site folder. webette builds a fresh copy there. You can do this directly, even if you haven’t pressed **Build**.
-4. Open the copy. Look for `index.html` at the top level and `my-collection/my-entry/index.html` for the sample entry. Your source `.md` files, the `_model` folder and drafts stay on your computer.
+
+Open the copy. Look for `index.html`. It contains the home page you edited in the first lesson.
+
+<figure class="example">
+  <div class="files"><b>Your originals</b><span class="folder">index</span><span class="folder">My collection</span><span class="folder">My page</span></div>
+  <div class="files"><b>In the copy</b><span>index.html</span><span class="folder">my-collection</span><span class="folder">my-page</span></div>
+  <figcaption>The text from your blocks is now part of the HTML pages. Drafts and working files stay on your computer.</figcaption>
+</figure>
+
+There are two ways to get the site online. If your host provides a file manager, upload this copy. If you have a server set up for webette, you can [publish via SFTP](#publish-via-sftp) directly from the app.
 
 > [!WARNING]
 > [Unlisted pages](/features/draft-ignore-and-unlisted/#share-a-page-by-address) are public. Also check files that plugins add, such as `feed.xml`.
@@ -26,7 +35,7 @@ To publish a change, make a fresh copy, replace the previous version and check t
 
 ## Publish via SFTP
 
-With [SFTP](/reference/glossary/#sftp), the console sends files straight to your web host.
+With [SFTP](/reference/glossary/#sftp), the app sends files straight to your web host.
 
 This alternative requires a [server set up for webette](https://tangled.org/artwo.xyz/webette/blob/main/docs/hosting.md). Ask your administrator for the domain and the SSH alias that identifies the server on this computer.
 
@@ -42,4 +51,4 @@ Open the public address in a private window, follow a link to an entry and reloa
 
 A made-up address should return a [404 error](/features/sitemap-and-server-settings/#test-a-404). Check that `/_model/site.json` and the addresses of your drafts are inaccessible.
 
-Using a terminal? [Run a full build](/reference/command-line/#build-the-site) before uploading. Leave out `_model`, logs, settings and `nginx.conf`. Include `.htaccess` only after checking [the server settings](/features/sitemap-and-server-settings/#server-files).
+For your next edit, go back to your originals in **my-site**. The copy you sent to the host stays online until you publish again.

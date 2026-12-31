@@ -1,39 +1,27 @@
 # Add sound or video
 
-In [My site](/concept/start/#open-the-sample-cartridge), open `My collection/01 My entry`. Drop in an MP3 recording or an MP4 video. The sample theme already supports both.
+A recording and a video are both [blocks](/reference/glossary/#block). Put the audio or video file next to the other blocks in the entry. Your theme needs to include a player for that type of file.
 
 ## Position the player
 
-To alternate an introduction, player and transcript, number the three files in that order. For video, replace `02 My recording.mp3` with `02 My video.mp4`.
+For an interview, you could put an introduction, a recording and a transcript in the same entry.
 
-```text
-01 Text.md
-02 My recording.mp3
-03 Transcript.md
-```
+<figure class="example">
+  <div class="files"><b>01 My entry</b><span>01 Introduction.md</span><span class="new">02 Interview.mp3</span><span>03 Transcript.md</span></div>
+  <div class="paper"><b>My entry</b><span>Introducing the guest</span><span class="wave">Audio interview</span><span>Transcript</span></div>
+  <figcaption>The number 02 puts the player between the two text blocks.</figcaption>
+</figure>
 
-Under **Test → Website → My collection → My entry**, start playback and skip to the middle.
+For a filmed interview, replace the recording with `02 Interview.mp4`. Include captions for the dialogue.
 
-Include a transcript for speech and captions for dialogue. Test the file in the browsers your visitors use.
+## If the player is missing or silent
 
-## Add controls to a theme
+If you see only the two texts, check whether the theme [displays audio or video blocks](/developers/media-in-templates/#add-controls-to-a-theme).
 
-If your own [layout](/reference/glossary/#layout) shows no player, find its loop over `blocks`. Here’s a complete loop limited to audio and video. If you have the [loop from the course](/developers/templates/#create-a-partial), keep it as it is.
-
-```hbs
-{{#each blocks}}
-  {{#if (eq type "audio")}}
-    <audio controls preload="metadata" src="{{route}}" aria-label="{{name}}"></audio>
-  {{else if (eq type "video")}}
-    <video controls preload="metadata" src="{{route}}" aria-label="{{name}}"></video>
-  {{/if}}
-{{/each}}
-```
-
-The `route` field gives the address of the public copy.
-
-See [audio settings](/reference/media-settings/#audio) or [video settings](/reference/media-settings/#video) to locate the file. If you can see the player but playback won’t start, open that file in the browser to check that it can decode it.
+If the player appears but playback fails, open the file on its own in the same browser to see whether it can play the format.
 
 ## Make a video poster
 
-The [Video plugin](/features/plugins/#catalogue-plugins) can extract a poster, read duration and dimensions and produce an MP4 version. It uses FFmpeg and ffprobe on the build computer. [See the plugin options](https://tangled.org/artwo.xyz/webette/blob/main/plugins/video/README.md).
+A poster is the picture readers see before they start a video. The [Video plugin](/features/plugins/#catalogue-plugins) can extract this image during the build. The theme can then display it in the player.
+
+[Plugin options and required software](https://tangled.org/artwo.xyz/webette/blob/main/plugins/video/README.md).

@@ -1,18 +1,18 @@
 # Ajouter un plugin
 
-Un **[plugin](/fr/reference/glossary/#plugin)** est un module JavaScript que webette appelle pendant le [build](/fr/reference/glossary/#build). Par exemple, il peut fixer la date d’une entrée avant de classer les entrées ou écrire un flux RSS.
+Un [plugin](/fr/reference/glossary/#plugin) intervient pendant le [build](/fr/reference/glossary/#build). Le plugin de dates, par exemple, lit un fichier de chaque entrée avant que webette ne classe les entrées par date.
 
-Il s’exécute sur votre ordinateur et peut accéder à vos fichiers. Lisez son code et son README avant de l’activer.
-
-Une [cartouche complète](/fr/concept/learn-more/#choisir-une-cartouche) contient déjà ses plugins. Si vous ouvrez un site existant, installez seulement ce qu’il vous faut.
+Pour une interaction après l’ouverture de la page, comme un bouton qui agrandit le texte, utilisez plutôt [un script du thème](/fr/features/templates-and-layouts/#reagir-a-un-clic-dans-le-navigateur).
 
 ## Installer un plugin
 
-Pour donner une date de publication à **Mon entrée**, partez de [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel). Arrêtez **Test** et faites une copie du dossier du site.
+Prenons une collection `Ma collection` et une entrée `01 Mon entrée` à laquelle vous voulez donner une date de publication. Vérifiez d’abord si le site utilise déjà le plugin `entry-dates`. La liste figure dans le champ `plugins` de `webette.config.ts`.
 
-1. Téléchargez le [ZIP du plugin de dates](https://hub.webette.org/assets/downloads/plugin-entry-dates.zip). Décompressez l’archive.
-2. À côté de `webette.config.ts`, créez `_plugins` s’il manque. Glissez-y le dossier `entry-dates`. Vérifiez le chemin exact du fichier `.js`.
-3. Ouvrez `README.md` et `entry-dates.js`. Si vous faites confiance au plugin, activez-le dans la [configuration du site](/fr/reference/glossary/#configuration-du-site).
+> [!WARNING]
+> Le code d’un plugin s’exécute sur votre ordinateur avec accès à vos fichiers. Arrêtez l’aperçu avant l’installation. Vérifiez la provenance du plugin, son code et son README avant de le placer dans le site.
+
+1. Décompressez [l’archive du plugin de dates](https://hub.webette.org/assets/downloads/plugin-entry-dates.zip) en dehors de votre site. Ouvrez `README.md` et `entry-dates.js`.
+2. Si vous faites confiance au plugin, placez le dossier `entry-dates` dans `_plugins`, à côté de `webette.config.ts`. Voici l’emplacement que vous indiquerez à webette.
 
 ```text
 mon-site/
@@ -37,7 +37,7 @@ plugins: ["_plugins/entry-dates/entry-dates.js"],
 
 [Fixez la date de l’entrée](/fr/features/tags-and-dates/#fixer-une-date). Cliquez sur **Générer**.
 
-Relisez **Réglages → Journal** puis vérifiez `createdAt` dans `_public/_model/entries/ma-collection/mon-entree.json`. Un thème peut omettre la date même si le plugin l’a bien changée.
+Dans le [modèle de données](/fr/reference/model-and-history/), vérifiez la valeur de `createdAt` dans `_public/_model/entries/ma-collection/mon-entree.json`. Un thème peut omettre la date même si le plugin l’a bien changée.
 
 En cas d’erreur, [vérifiez les fichiers du plugin](/fr/features/troubleshooting/#le-plugin-ne-fait-rien). Pour le désactiver, retirez son chemin du tableau. Si le site découvre tout le dossier, déplacez le plugin hors de `_plugins`. Relancez le build.
 
@@ -53,32 +53,3 @@ En cas d’erreur, [vérifiez les fichiers du plugin](/fr/features/troubleshooti
 | Demander l’archivage des pages | [Wayback Machine](https://hub.webette.org/fr/plugins/wayback/) prépare `.webette/plugins/wayback.json` à partir du sitemap. |
 
 Par défaut, les deux derniers plugins préparent les données en local. Vérifiez les adresses et le contenu avant d’autoriser un envoi selon leur README. Gardez les identifiants hors du dossier du site.
-
-## Réagir à un clic dans le navigateur
-
-Pour agrandir le texte **après** l’ouverture de la page, le code doit partir avec le site. Dans le [wrapper du cours](/fr/reference/template-context/#wrapper), juste avant `<main>`, ajoutez ces deux lignes.
-
-```hbs
-<button hidden data-reading aria-pressed="false">Grands caractères</button>
-<script src="{{asset 'reading.js'}}" defer></script>
-```
-
-Enregistrez ce script dans `_templates/assets/reading.js`.
-
-```js
-const button = document.querySelector("[data-reading]")
-if (button) {
-  button.hidden = false
-  button.addEventListener("click", () => {
-    const large = button.getAttribute("aria-pressed") !== "true"
-    button.setAttribute("aria-pressed", String(large))
-    document.body.style.fontSize = large ? "1.5rem" : ""
-  })
-}
-```
-
-Ouvrez une page et cliquez deux fois sur **Grands caractères**. Le texte grossit puis reprend sa taille sans nouveau build. Si le script manque, le bouton reste caché et le texte reste lisible.
-
-Pour calculer une valeur **avant** que le navigateur reçoive le HTML, [écrivez votre premier plugin](/fr/developers/plugin/#choisir-un-hook).
-
-Pour associer un plugin à un script du thème, [ajoutez une recherche par titre](/fr/cookbook/search-articles/#choisir-les-donnees-publiques).

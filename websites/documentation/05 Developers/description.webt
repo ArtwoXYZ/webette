@@ -1,1 +1,1 @@
-Build the same site from an empty folder. Write templates to display entries and their blocks, add a plugin and share the site as a cartridge.
+Trace an entry from its folder to HTML. Build a Handlebars theme, write a plugin and package the site as a cartridge.

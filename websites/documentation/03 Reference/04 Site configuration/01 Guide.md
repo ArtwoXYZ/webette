@@ -1,12 +1,15 @@
 # webette.config.ts
 
-This TypeScript file at the top level of the site exports one default object. webette reloads it at [build](/reference/glossary/#build) time. It can execute code on your computer, so read it before previewing someone else’s site.
+`webette.config.ts` describes a site. It assigns templates to pages, enables plugins and controls how entries are sorted. This file lives at the top level of the site alongside the content folders.
+
+> [!WARNING]
+> The engine loads this TypeScript file on every [build](/reference/glossary/#build). It can run code on your computer. Read it before running a site you received from someone else.
 
 ## Minimal file
 
-This configuration works in a folder that already contains the [course theme](/developers/templates/#check-the-theme). It declares all five templates so the build completes without warnings.
+Use a default export for the configuration object. This example keeps the theme in `_templates`. Each path under `default` must match a file in your theme.
 
-If your folder is empty, [create the site files first](/developers/first-site/#install-the-engine).
+To create those files from scratch, follow [the second developer lesson](/developers/first-site/).
 
 ```ts
 export default {
@@ -29,7 +32,7 @@ export default {
 The remaining snippets are **fields inside this object**. Replace the corresponding field if it already exists.
 
 > [!NOTE]
-> To [share the site as a cartridge](/reference/cartridge-format/#site-configuration), use JSON after `export default`, with double quotes around keys and no trailing commas. The console can then check the paths without running the file.
+> To [share the site as a cartridge](/reference/cartridge-format/#site-configuration), use JSON after `export default`, with double quotes around keys and no trailing commas. The app can then check the paths without running the file.
 
 ## Site and collections
 
@@ -54,7 +57,7 @@ collections: {
 
 The default is ascending name order, including numeric prefixes. Use `sorting.collections`, `sorting.entries` and `sorting.blocks` to set each level separately.
 
-To show the most recently revised entries first without reversing their paragraphs, use this rule on the original site. Here `my-collection` is the collection slug.
+To show the most recently revised entries first, target just `entries`. The blocks in each entry will keep their order. The collection slug here is `my-collection`. If you chose `journal` above, use that slug here.
 
 ```ts
 sorting: {
@@ -86,7 +89,7 @@ The [minimal file](#minimal-file) uses `_templates`. Its `wrapper` provides the 
 
 ## Tags
 
-With `tags.generatePages: false`, entries still carry tags. Tag page generation is on by default in the engine. [Create both layouts](/features/tags-and-dates/#generate-tag-pages) before enabling it in the course theme.
+By default, webette generates tag pages. If your theme doesn’t yet have [both tag layouts](/developers/tags-in-templates/#generate-tag-pages), set `tags.generatePages: false`. You can still read the tags in `entry.tags`.
 
 `tags.pages` accepts `siteIndex` and `siteTag` for the site, `collectionIndex` and `collectionTag` for each collection. Each is a boolean.
 
@@ -100,4 +103,4 @@ With `tags.generatePages: false`, entries still carry tags. Tag page generation 
 
 An absent file leaves defaults in place. A syntax error or invalid export stops the build.
 
-If a change seems to have no effect, check [settings saved by the console](/reference/site-settings/#where-are-my-choices-saved). For the port or output folder, see the [tool configuration](/reference/tool-configuration/#which-file-loads).
+If a change seems to have no effect, check [settings saved by the app](/reference/site-settings/#where-are-my-choices-saved). For the port or output folder, see the [tool configuration](/reference/tool-configuration/#which-file-loads).

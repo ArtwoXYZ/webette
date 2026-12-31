@@ -11,9 +11,11 @@
         <p>{{description}}</p>
         <ol>
           {{#each groups}}
-            {{#each pages}}
-              <li><a href="{{route}}"><span aria-hidden="true">0{{number}}</span>{{displayName}}<span aria-hidden="true">→</span></a></li>
-            {{/each}}
+            {{#if course}}
+              {{#each pages}}
+                <li><a href="{{route}}"><span aria-hidden="true">0{{number}}</span>{{displayName}}<span aria-hidden="true">→</span></a></li>
+              {{/each}}
+            {{/if}}
           {{/each}}
         </ol>
       </section>
@@ -22,8 +24,21 @@
 </nav>
 <nav class="chapters" aria-label="{{say 'Find an answer' 'Trouver une réponse'}}">
   {{#each (lookup (manual) "sections")}}
-    {{#unless course}}
-      <a href="{{route}}"><strong>{{title}} →</strong><span>{{description}}</span></a>
+    {{#unless (eq path "concept")}}
+      <div>
+        <a href="{{route}}">{{#if course}}{{label}}{{else}}{{title}}{{/if}} →</a>
+        <ul>
+          {{#each groups}}
+            {{#unless course}}
+              {{#if title}}
+                <li><a href="{{../route}}#{{id}}">{{title}}</a></li>
+              {{else}}
+                {{#each pages}}<li><a href="{{route}}">{{displayName}}</a></li>{{/each}}
+              {{/if}}
+            {{/unless}}
+          {{/each}}
+        </ul>
+      </div>
     {{/unless}}
   {{/each}}
 </nav>

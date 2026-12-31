@@ -1,6 +1,8 @@
 # Plugins et hooks
 
-Cette page décrit ce que le moteur appelle pendant un build. Pour un premier [plugin](/fr/reference/glossary/#plugin), suivez [l’exemple du temps de lecture](/fr/developers/plugin/#choisir-un-hook). Pour compléter un site avec un ZIP du catalogue, voyez [installer un plugin](/fr/features/plugins/#installer-un-plugin).
+Un [plugin](/fr/reference/glossary/#plugin) peut intervenir à plusieurs moments du build. Chaque fonction que le moteur appelle à un moment donné est un [hook](/fr/reference/glossary/#hook). Le tableau [Ordre des hooks](#ordre-des-hooks) permet d’aller directement à sa signature.
+
+Pour créer un premier plugin, suivez [la leçon sur le temps de lecture](/fr/developers/plugin/). Pour un plugin existant, consultez [l’installation dans un site](/fr/features/plugins/).
 
 ## Charger un plugin
 
@@ -83,7 +85,11 @@ L’instance est recréée au build suivant. `await ctx.readState()` lit le dern
 
 ### Créer une page
 
-Dans une copie de [Mon site](/assets/downloads/mon-site.zip), créez `_plugins/credits/README.md` sur le [modèle du cours](/fr/developers/plugin/#decrire-le-plugin) en donnant au plugin le nom Crédits. Enregistrez le module dans `_plugins/credits/credits.js`.
+Ce plugin ajoute une page `/credits/` et un fichier `credits.txt` à un site existant. Il réserve l’adresse dans `onInit`, fournit le [partial](/fr/reference/glossary/#partial) de la page dans `extendTemplates`, puis écrit les deux fichiers dans `onGeneratePages`.
+
+Créez `_plugins/credits/README.md` avec les [quatre champs du plugin](/fr/developers/plugin/#decrire-le-plugin). Utilisez `Crédits` comme nom.
+
+**`_plugins/credits/credits.js`**
 
 ```js
 export default {
@@ -114,7 +120,7 @@ plugins: ["_plugins/credits/credits.js"],
 pluginConfig: { credits: { title: "Crédits" } },
 ```
 
-Après un build, `_public/credits/index.html` contient le titre **Crédits** et `_public/credits.txt` contient **Mon site**.
+Après un build, `_public/credits/index.html` contient le titre **Crédits** et `_public/credits.txt` contient le titre du site (`site.title` dans votre configuration).
 
 Ajoutez un lien vers `/credits/` dans votre wrapper. La nouvelle page n’est pas une entrée du menu automatique.
 
@@ -139,7 +145,7 @@ Son contexte se limite à `rootDir`, `logger`, `pluginId`, `thisPluginConfig`, `
 | `webetteConfig`, `siteConfig` | Configuration complète et section `site` |
 | `pluginId`, `pluginConfig`, `thisPluginConfig` | Identifiant, réglages de tous les plugins et de celui-ci |
 | `preview`, `modelOnly`, `readContent` | Aperçu actif, export seul, lecture des fichiers autorisée |
-| `tags` | `collect`, `filter`, `collectAllTags` et `normalizeTags`. Filtrez les contenus hors menu avant de les publier. |
+| `tags` | `collect`, `filter`, `collectAllTags` et `normalizeTags`. Filtrez les entrées et collections marquées `unlisted.webt` avant de les publier. |
 | `loadSharp()` | Renvoie une promesse pour la bibliothèque d’images ou `null` si elle manque |
 | `addExpectedOutput(chemin)`, `addExpectedDir(dossier)` | Déclarent un fichier ou un dossier à conserver au nettoyage avec `replace-files` |
 

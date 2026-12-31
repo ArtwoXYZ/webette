@@ -31,7 +31,7 @@ The available arguments depend on the [page context](/reference/template-context
 
 If two entries have the same slug, supply the whole route. A missing target produces no output.
 
-On the home page of [My site](/concept/start/#open-the-sample-cartridge), this code produces a “My entry” link followed by “· My collection”. Inside `withEntry`, `@collection` is the collection the entry belongs to.
+If `My collection` contains `01 My entry`, this code produces a “My entry” link followed by “· My collection”. Inside `withEntry`, `@collection` is the collection the entry belongs to.
 
 ```hbs
 {{#withEntry "/my-collection/my-entry/"}}
@@ -77,7 +77,7 @@ In `layout/index.hbs`, inside `{{#if collection}}`, this loop selects entries wi
 
 To filter the entire site, pass `(collectAllEntries collections)` in place of `entries`.
 
-`getSiteTags` and `getCollectionTags collection` list tags. `slugifyTag` returns the slug and `tagRoute` the URL. [Enable tag pages](/features/tags-and-dates/#generate-tag-pages) before linking to them.
+`getSiteTags` and `getCollectionTags collection` list tags. `slugifyTag` returns the slug and `tagRoute` the URL. [Enable tag pages](/developers/tags-in-templates/#generate-tag-pages) before linking to them.
 
 ## Images and assets
 
@@ -91,11 +91,11 @@ To filter the entire site, pass `(collectAllEntries collections)` in place of `e
 
 `image` accepts `alt`, `class`, `id`, `title`, `loading`, `decoding`, `sizes` and `data-*` attributes. With `figure=true`, `caption` provides the caption and `figureClass` sets the container class.
 
-`{{asset 'style.css'}}` gives `/assets/style.css` with the [course configuration](/reference/site-configuration/#templates-and-assets). With no public base the helper keeps its input string.
+`{{asset 'style.css'}}` gives `/assets/style.css` when [`templates.assets.publicBase`](/reference/site-configuration/#templates-and-assets) is `"/assets"`. With no public base, the helper returns `style.css`.
 
 ## HTML document
 
-`{{renderLayout layoutName}}` renders a [partial](/reference/glossary/#partial) with the root context. The [course wrapper](/reference/template-context/#wrapper) uses Handlebars’ dynamic partial syntax in the same spot.
+`{{renderLayout layoutName}}` renders a [partial](/reference/glossary/#partial) with the root context. In a [wrapper](/reference/template-context/#wrapper), you can also select the partial dynamically with `{{> (lookup . "layoutName")}}`.
 
 In `<head>`, `{{renderSocialHead}}` adds Open Graph and Twitter sharing metadata if `site.social` is configured.
 

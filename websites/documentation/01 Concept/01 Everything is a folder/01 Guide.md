@@ -1,62 +1,58 @@
-# Create a top-level entry
+# One entry, several blocks
 
-A contact page can have its own link in the menu beside **My collection**.
-
-To create it, add a **top-level entry** directly in the site folder. We’ll call it **My page** in this example.
-
-Reopen [the sample site](/concept/start/#come-back-tomorrow). If the preview has stopped, press **Test**, then **Website**.
+You want a contact page with its own link on the home page, alongside **My collection**. Give it an [entry](/reference/glossary/#entry) of its own, directly in the [site folder](/reference/glossary/#site-folder).
 
 ## Create My page
 
-1. Press **Folder** in the console. In `my-site`, create a folder called `My page` next to `My collection` and `index`.
-2. Write the sentence below in a plain text editor. In TextEdit, switch to plain text before typing.
-3. Save the file as `01 Text.md` inside `My page`. If the editor asks for a file type, choose **All files**.
+In the webette app, **Folder** opens `my-site`. Create a folder called `My page` next to `My collection`.
+
+<figure class="example">
+  <div class="files"><b>my-site</b><span class="folder">index</span><span class="folder">My collection</span><span class="folder new">My page</span></div>
+  <div class="files"><b>My page</b><span class="new">01 Text.md</span></div>
+  <figcaption>My page and My collection sit side by side. The 01 Text.md block belongs to My page.</figcaption>
+</figure>
+
+Inside `My page`, create a text file called `01 Text.md`. Write this sentence and save.
 
 ```md
 You can reach me at hello@example.org.
 ```
 
 > [!NOTE]
-> `01 Text.txt` works too. By default, webette reads `.txt` files as [Markdown](/features/augmented-markdown/#write-text).
+> `01 Text.txt` works too. By default, webette reads both `.txt` and `.md` files as [Markdown](/reference/glossary/#markdown).
 
-Open **My page** from the home page.
-
-The folder gives the [entry](/reference/glossary/#entry) its title. The file supplies its first **[block](/reference/glossary/#block)**, the one with your contact details. The address in the browser ends in `/my-page/`.
-
-## Check the file name
-
-Look at `01 Text.md`. The number `01` sets the block’s position. `Text` is its name. The ending, `.md`, is the file **extension**.
-
-Some editors add `.txt` to the name you typed. If you end up with `01 Text.md.txt`, the text will still appear. You can remove the final `.txt` to match the name used in this manual.
-
-To see the full file name, right-click the file and choose **Properties** or **Get Info**. This is especially useful for settings files whose names must end in `.webt`.
-
-## Read a path
-
-The [path](/reference/glossary/#path) `My page/01 Text.md` tells you where to find the block.
-
-Start in the **[site folder](/reference/glossary/#site-folder)**, the one containing `webette.config.ts`. Open `My page`, then `01 Text.md`. Here are the files we’re working with in `my-site`.
-
-```text
-my-site/
-├── index/
-│   └── 01 Welcome.md
-├── My page/
-│   └── 01 Text.md
-├── My collection/
-│   └── 01 My entry/
-│       └── 01 Text.md
-├── _templates/
-└── webette.config.ts
-```
-
-The two blocks called `01 Text.md` belong to different entries. Editing the block in **My page** leaves the one in **My entry** unchanged.
+Open the home page in the preview. The menu now includes **My page**. Follow the link to read your sentence. The folder supplied the page title and the file supplied the text.
 
 ## Add a block or an entry?
 
-In `My page`, create `02 More.md` and write “I reply on Wednesdays.” Save the file. The sentence appears below the first one at the same address. **My page** is now an entry with two blocks.
+You want to say when you reply. That belongs in the same entry. You could add a sentence to the first file or give it a second **[block](/reference/glossary/#block)**.
 
-To give another text its own address, give it a folder of its own. In `My collection`, you’ll [create a second entry](/cookbook/write-a-first-post/#create-a-second-entry) beside `01 My entry`.
+Blocks are the parts you put together to make an entry. Add a photo and a recording to your text and you have three blocks in the same entry.
 
-> [!TIP]
-> To write an introduction above the list of entries, put the block [in `My collection/index`](/features/navigation-and-indexes/#introduce-a-collection). A text block directly in `My collection` would turn the collection into an entry.
+<figure class="example assembly">
+  <label><input type="checkbox"> Add a second block to this example</label>
+  <div class="files"><b>My page</b><span>01 Text.md</span><span class="extra new">02 More.md</span></div>
+  <div class="paper" aria-live="polite"><b>My page</b><span>You can reach me at hello@example.org.</span><span class="extra">I reply on Wednesdays.</span></div>
+  <figcaption>Check the box to add a sentence to the page. The title and address stay the same.</figcaption>
+</figure>
+
+To do this on your site, add `02 More.md` in `My page` and write “I reply on Wednesdays.” The `02` places the reply after the first block.
+
+If you want another page at its own address, create another **entry**.
+
+## Two blocks with the same name
+
+Two entries can have a file with the same name. The folder that holds each block tells webette which entry it belongs to.
+
+<figure class="locations">
+  <div><span class="folder">My page</span><span>01 Text.md</span><em>Your contact address</em></div>
+  <div><span class="folder">My collection</span><span class="folder">01 My entry</span><span>01 Text.md</span><em>The text about seedlings</em></div>
+</figure>
+
+In the manual, we sometimes write the first line as `My page/01 Text.md`. This [path](/reference/glossary/#path) starts at the site folder. The `/` separates the folder from the file inside it.
+
+## Text or instructions?
+
+In `01 Text.md`, the number `01` sets the block’s position. The `.md` extension means you can format your text with [Markdown](/features/augmented-markdown/#write-text).
+
+A [.webt file](/reference/webette-files/) can give webette an instruction. For example, `description.webt` supplies an entry summary. If you name it `description.webt.txt`, webette reads it as an additional text block.

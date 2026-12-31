@@ -6,19 +6,21 @@ Modifiez les sources du site pour corriger le résultat. Le prochain build rempl
 
 ## Retrouver les entrées et les index
 
-Depuis [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel), lancez **Générer**. Ouvrez le dossier de sortie dans votre explorateur de fichiers, puis `_model`. Le serveur d’aperçu en bloque l’accès.
+Après **Générer** ou la commande [`build`](/fr/reference/command-line/#generer-le-site), ouvrez `_model` dans le dossier de sortie. Le serveur d’aperçu en bloque l’accès.
+
+Prenons un site qui réunit la collection `Ma collection`, son entrée `01 Mon entrée` et une entrée hors collection, `Ma page`. Les noms des fichiers JSON reprennent leurs [slugs](/fr/reference/glossary/#slug).
 
 | Dans `_model` | Ce qu’on y trouve |
 | --- | --- |
 | `site.json` | Vue d’ensemble, configuration, structure, collections, résumés d’[entrées](/fr/reference/glossary/#entree) et plugins chargés. |
 | `entries/ma-collection/mon-entree.json` | Données détaillées de `Ma collection/01 Mon entrée`. |
 | `indexes/root.json` | Introduction écrite dans `index`. |
-| `root-entries/ma-page.json` | Après avoir [créé Ma page](/fr/concept/everything-is-a-folder/#creer-ma-page) à la racine. |
+| `root-entries/ma-page.json` | Détail de l’entrée `Ma page` située à la racine du site. |
 | `indexes/collections/ma-collection.json` | Après avoir [ajouté une introduction](/fr/features/navigation-and-indexes/#presenter-une-collection) dans `Ma collection/index`. |
 
 Ouvrez `mon-entree.json`. `route` correspond à `/ma-collection/mon-entree/`.
 
-Sur la version avec [le plugin du cours](/fr/developers/plugin/#choisir-un-hook), `readingMinutes` figure au même niveau que `route`. Une valeur peut être disponible dans le détail sans apparaître dans le résumé de `site.json`.
+Avec [un plugin qui calcule le temps de lecture](/fr/developers/plugin/#choisir-un-hook), `readingMinutes` figure au même niveau que `route`. Une valeur peut être disponible dans le détail sans apparaître dans le résumé de `site.json`.
 
 ## Blocs
 

@@ -4,7 +4,7 @@ A [cartridge](/reference/glossary/#cartridge) gives someone **an editable site**
 
 ## Prepare the folder
 
-Start with `my-site` and its [reading time plugin](/developers/plugin/#test-the-plugin). You can also [download the finished cartridge](/assets/downloads/my-site-plugin.zip) to compare files. Run the commands from the [webette repository](/developers/first-site/#install-the-engine) next to `my-site`.
+Start with `my-site` and its [reading time plugin](/developers/plugin/#test-the-plugin). Run the commands from the [webette repository](/developers/first-site/#install-the-engine) next to `my-site`.
 
 > [!WARNING]
 > The ZIP can include drafts, private notes and photos that never appear on the site. Work on a copy and remove anything you want to keep private, including `webette.settings.json`.
@@ -28,7 +28,7 @@ my-site/
 
 Create `_starter`. Save [the sample label](/assets/downloads/label-en.png) in this folder as `label.png`. For your own label, take a screenshot of your site, ideally 880 × 580 pixels.
 
-The **[manifest](/reference/glossary/#manifest)** describes the cartridge. The console displays `name` on the label. The site keeps its own `title`.
+The **[manifest](/reference/glossary/#manifest)** describes the cartridge. The app displays `name` on the label. The site keeps its own `title`.
 
 This site uses the `reading-time` plugin, so choose format 2 and list its ID under `plugins`.
 
@@ -75,7 +75,7 @@ under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 [Manual](https://doc.webette.org/)
 ```
 
-The console displays each page in `_guide` under **Settings → Site guide**. The first heading names the page. Write the rest in plain text. The guide stays in the project when you publish your site.
+The app displays each page in `_guide` under **Settings → Site guide**. The first heading names the page. Write the rest in plain text. The guide stays in the project when you publish your site.
 
 **`_guide/en/01 Welcome.md`**
 
@@ -94,7 +94,7 @@ You can add [another page or a translation](/reference/cartridge-format/#site-gu
 
 If you followed the [plugin lesson](/developers/plugin/#enable-the-plugin), your `webette.config.ts` is ready. Check these three things before sharing another site.
 
-1. After `export default`, write a JSON object with double quotes around keys and strings. The console can then read the settings without executing the file.
+1. After `export default`, write a JSON object with double quotes around keys and strings. The app can then read the settings without executing the file.
 2. Match `site.title` and `site.lang` to the manifest. List the plugins in the same order. Here the configuration path `_plugins/reading-time/reading-time.js` corresponds to the ID `reading-time` in the manifest.
 3. Check your theme files. With `"root": "_templates"` and `"layout": "layout/entry.hbs"`, the ZIP must include `_templates/layout/entry.hbs`.
 
@@ -112,7 +112,7 @@ You can choose [your own template names, image sizes and plugin settings](/refer
 bun run scripts/pack-cartridge.ts ../my-site ../my-site.zip
 ```
 
-The script checks your configuration and each [plugin README header](/developers/plugin/#describe-the-plugin). It then tests the ZIP with the console’s cartridge reader without running any plugins.
+The script checks your configuration and each [plugin README header](/developers/plugin/#describe-the-plugin). It then tests the ZIP with the app’s cartridge reader without running any plugins.
 
 If the cartridge passes, the script writes `my-site.zip` beside `my-site`. If the file exists, choose another name for the ZIP.
 

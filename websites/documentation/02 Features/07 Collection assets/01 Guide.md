@@ -4,15 +4,13 @@ To display a picture above the list at `/my-collection/`, store it in the collec
 
 ## Prepare the folder
 
-In [My site](/concept/start/#open-the-sample-cartridge), create `_assets` inside `My collection` and place a photo in it. The name starts with an underscore. The picture belongs to the collection. It does not create another entry in the list.
+Inside the collection, create an `_assets` folder and put a photo in it. This reserved name tells webette to put the picture in `collection.assets`. The `entries` list still contains just the collection’s entries.
 
-```text
-My collection/
-├── _assets/
-│   └── 01 My cover.jpg
-└── 01 My entry/
-    └── 01 Text.md
-```
+<figure class="example">
+  <div class="files"><b>My collection</b><span class="folder new">_assets</span><span class="inside">01 My cover.jpg</span><span class="folder">01 My entry</span></div>
+  <div class="paper"><b>My collection</b><span class="photo" role="img" aria-label="Three pots by a window"></span><span class="sample-link">My entry</span></div>
+  <figcaption>The cover belongs to the collection. The index layout places it between the title and the list.</figcaption>
+</figure>
 
 ## Show the first picture
 

@@ -1,17 +1,15 @@
-# Write and link with Markdown
+# Text and links in Markdown
 
-Open `My collection/01 My entry/01 Text.md` in [My site](/concept/start/#open-the-sample-cartridge).
-
-In a [Markdown](/reference/glossary/#markdown) file, a few characters mark a heading, list or link. Save and check the page under **Test → Website**.
+A `.md` file supplies a text [block](/reference/glossary/#block). That one block can hold several paragraphs, headings, lists and links. [Markdown](/reference/glossary/#markdown) tells webette how to display them.
 
 ## Write text
 
-Leave a blank line between paragraphs. The theme uses the folder name as the main heading. Use `##` for sections and `###` for subsections.
+Take a file called `01 Text.md`. Leave a blank line between paragraphs. Start a heading with two hash signs followed by a space.
 
 ```md
-I’ve saved a corner of the kitchen for my seedlings.
+I’ve set aside a corner of the kitchen for my seedlings.
 
-## Supplies
+## My heading
 
 - A packet of seeds
 - Some soil
@@ -20,49 +18,61 @@ I’ve saved a corner of the kitchen for my seedlings.
 I keep everything *by the window*.
 ```
 
-Single asterisks give italics and double ones give bold.
+<figure class="example">
+  <div class="files"><b>01 My entry</b><span>01 Text.md</span></div>
+  <div class="paper"><b>My entry</b><span>I’ve set aside a corner of the kitchen for my seedlings.</span><strong>My heading</strong><ul><li>A packet of seeds</li><li>Some soil</li><li><strong>Three pots</strong></li></ul><span>I keep everything <em>by the window</em>.</span></div>
+  <figcaption>The theme displays the entry title. The heading, list and both paragraphs come from the same block.</figcaption>
+</figure>
 
-webette also reads tables, footnotes, checklists and strikethrough. To move part of a text, save it in `02 More.md` and change the number.
+A dash starts a list item. One pair of asterisks gives you italics and two pairs give you bold text. For another level of heading, use `###`.
+
+webette also recognizes tables, footnotes, checkboxes and strikethrough.
 
 > [!NOTE]
-> By default, webette also reads `.txt` blocks as Markdown. To keep them as plain text, turn off **Read .txt as Markdown** in [site settings](/reference/site-settings/#page-layout). Check that your theme displays `text` blocks.
-
-Use `.md` or `.txt` in a cartridge. A site opened directly from a folder also accepts `.markdown` and `.mdown`.
+> By default, the same marks work in `.txt` files. You can [turn off Markdown for these files](/reference/site-settings/#page-layout) if your theme supports plain text blocks.
 
 ## Link two pages
 
-Write these two links in separate paragraphs in `index/01 Welcome.md`. The first opens the collection index. The second takes you straight to the [entry](/reference/glossary/#entry).
+To open a page from a text block, put **the words readers can click** in brackets and **the destination** in parentheses.
 
 ```md
-[Browse the collection](collection: My collection)
+[See the collection](collection: My collection)
 
-[Read the first entry](collection: My collection, entry: My entry)
+[Read the entry](collection: My collection, entry: My entry)
 ```
 
-Use folder names without numbers, even if you changed the [display title](/features/names-and-descriptions/#change-the-title). Between two entries in the same collection, `[Read the first entry](entry: My entry)` is enough. For [a top-level entry](/concept/everything-is-a-folder/#create-my-page), use `[Contact me](collection: root, entry: My page)`.
+Here the `My collection` folder holds `01 My entry`. webette can find this entry with either `entry: 01 My entry` or `entry: My entry`. The shorter form lets you change the number without editing the link.
+
+If you change the [display title](/features/names-and-descriptions/#change-the-title) with `name.webt`, keep [the folder name in the destination](/reference/names-and-addresses/#which-name-goes-in-a-link). The words in brackets stay as you wrote them.
+
+- For another entry in the same collection, `[Read on](entry: My other entry)` is enough.
+- For an entry directly in the site folder, write `[Contact me](collection: root, entry: My page)`.
+- For another website, use its address, for example `[webette](https://webette.org/)`.
 
 ## Link to a heading
 
-To jump straight to the supplies, add the heading after `#` in the link destination. Put this link on the home page.
+Suppose you want to open **My entry** at the line `## My heading` in the block above. In the text that contains the link, add `#My heading` after the entry name.
 
 ```md
-[See the supplies](collection: My collection, entry: My entry#Supplies)
+[Go to this section](collection: My collection, entry: My entry#My heading)
 ```
 
-Follow it. The address ends in `/my-collection/my-entry/#supplies`. On the page itself use `[Supplies](#supplies)`. A second identical heading gets the suffix `-2`.
+The browser opens the entry page and moves to the heading. The end of the address, `#my-heading`, identifies that place on the page. It’s called an **anchor**.
+
+On the same page, `[Go to this section](#my-heading)` is enough. If you use the heading twice, the second anchor is `#my-heading-2`.
 
 ## Insert an image
 
-If you put `02 Photo.jpg` next to the text, use its full name. The exclamation mark displays the picture inline. Leave it out to make a link that opens the picture.
+Use `block:` to place another block inside the text. Here, `02 Photo.jpg` sits next to `01 Text.md`.
 
 ```md
 ![Three pots by the window](block: 02 Photo.jpg)
 ```
 
-You can also [write a caption](/features/images/#add-a-caption) and [reuse a picture from another entry](/features/reuse-a-block/#in-text).
+The `!` displays the picture. The words in brackets describe it. If you remove the `!`, those words become a link to the picture.
 
 ## If a link fails
 
-Check [the log](/reference/logging/#read-the-latest-operation). Verify the collection, entry and file extension. A link can work in a preview and break in a public build if it points to a draft.
-
-Examples inside backticks and code blocks stay literal. Raw HTML can appear in the rendered page. Check the source of text you add.
+- **The page doesn’t open.** Check the folder name in the destination. If it only works in the preview, check whether the entry is [a draft](/features/draft-ignore-and-unlisted/#keep-a-draft).
+- **The page opens at the top.** Check that the text after `#` matches the heading. On a short page the whole section may already be visible.
+- **You see the brackets and parentheses.** An example inside backticks appears as written. Put your link in the body text. The [log](/reference/logging/#read-the-latest-operation) can also tell you about missing destinations.

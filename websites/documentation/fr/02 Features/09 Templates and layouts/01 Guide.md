@@ -1,22 +1,10 @@
 # Modifier un thème
 
-Dans [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel), ouvrez **Ma collection**, puis **Mon entrée**. Le bandeau reste en place. Un lien de retour apparaît au-dessus du titre de l’entrée. Ces deux éléments viennent de templates différents.
+Ouvrez une entrée puis l’index de sa collection. Le bandeau du site est commun aux deux pages. Le titre et le contenu changent. Pour savoir où intervenir, commencez par repérer quelle partie du HTML vous voulez modifier.
 
 ## Trouver le bon template
 
-Ouvrez `_templates`. Un [template](/fr/reference/glossary/#template) est un fichier `.hbs` que webette remplit avec les données du site. L’ensemble de ces fichiers, du CSS et des autres ressources forme le [thème](/fr/reference/glossary/#theme).
-
-```text
-_templates/
-├── wrapper/wrapper.hbs
-├── layout/
-│   ├── index.hbs
-│   ├── entry.hbs
-│   ├── not-found.hbs
-│   └── access-forbidden.hbs
-├── partial/blocks.hbs
-└── assets/style.css
-```
+Dans [webette.config.ts](/fr/reference/site-configuration/#templates-et-assets), `templates.root` situe les fichiers du thème. Les chemins ci-dessous sont ceux du [cours](/fr/developers/templates/). Un [template](/fr/reference/glossary/#template) est un fichier `.hbs` que webette remplit avec les données du site. L’ensemble de ces fichiers, du CSS et des autres ressources forme le [thème](/fr/reference/glossary/#theme).
 
 | Je veux changer… | Fichier de ce thème |
 | --- | --- |
@@ -26,11 +14,24 @@ _templates/
 | Le lecteur audio partout où il apparaît | `partial/blocks.hbs`, un [partial](/fr/reference/glossary/#partial) réutilisé par les deux layouts |
 | La couleur des liens | `assets/style.css`, la feuille de style |
 
+## Titre et description
+
+Pour afficher le titre de [name.webt et le résumé de description.webt](/fr/features/names-and-descriptions/), remplacez le titre du layout d’entrée par cet extrait.
+
+```hbs
+<h1>{{displayName entry}}</h1>
+{{#if entry.description}}
+  <p>{{entry.description}}</p>
+{{/if}}
+```
+
+Le helper prend d’abord `entry.displayName`, puis `entry.name` si l’auteur n’a pas donné de titre. La condition évite de produire un paragraphe vide. Sur un index de collection, utilisez `{{displayName collection}}` pour le titre.
+
 ## Ajouter la collection au titre de l’entrée
 
-Le titre d’une entrée doit commencer par le nom de sa collection quand elle en a une. C’est le rôle de la [condition Handlebars](/fr/reference/handlebars/#choisir-entre-deux-cas) `{{#if collection}}`. Elle se termine à `{{/if}}`.
+Vous pouvez aussi faire précéder le titre de l’entrée du nom de sa collection. Pour limiter cet ajout aux entrées d’une collection, utilisez la [condition Handlebars](/fr/reference/handlebars/#choisir-entre-deux-cas) `{{#if collection}}`. Elle se termine à `{{/if}}`.
 
-Dans `_templates/layout/entry.hbs`, remplacez `<h1>{{displayName entry}}</h1>` par cet extrait.
+Dans `_templates/layout/entry.hbs`, remplacez le titre par cet extrait.
 
 ```hbs
 <h1>
@@ -39,9 +40,9 @@ Dans `_templates/layout/entry.hbs`, remplacez `<h1>{{displayName entry}}</h1>` p
 </h1>
 ```
 
-Dans **Test → Site web**, ouvrez **Mon entrée**. Le titre devient **Ma collection · Mon entrée**.
+Par exemple, une entrée nommée **Mon entrée** dans **Ma collection** aura pour titre **Ma collection · Mon entrée**.
 
-Ouvrez aussi [Ma page](/fr/concept/everything-is-a-folder/#creer-ma-page) si vous l’avez créée. Cette entrée se trouve hors collection, son titre reste donc **Ma page**.
+Pour une entrée hors collection, `collection` est absent. Le titre se limite au nom de l’entrée.
 
 ## Changer la couleur des liens
 
@@ -49,4 +50,29 @@ Dans `_templates/assets/style.css`, remplacez `--accent: #ad3926;` par `--accent
 
 Enregistrez et vérifiez le lien **Ma collection** sur l’accueil. Les autres liens qui emploient cette couleur ont changé en même temps.
 
-Pour utiliser un autre fichier déjà présent, ouvrez [Réglages → Réglages du site → Modèles](/fr/reference/site-settings/#mise-en-page). Pour aller plus loin, [donnez son propre layout à l’accueil](/fr/cookbook/change-the-home-page/#creer-un-layout) ou [créez votre thème](/fr/developers/templates/#creer-un-partial).
+## Réagir à un clic dans le navigateur
+
+Le build se termine avant que le lecteur ne visite le site. Pour lui proposer un bouton qui agrandit le texte, chargez un script sur la page elle-même.
+
+Dans le [wrapper](/fr/reference/template-context/#wrapper), juste avant `<main>`, ajoutez ces deux lignes.
+
+```hbs
+<button hidden data-reading aria-pressed="false">Grands caractères</button>
+<script src="{{asset 'reading.js'}}" defer></script>
+```
+
+Enregistrez ce script dans `_templates/assets/reading.js`.
+
+```js
+const button = document.querySelector("[data-reading]")
+if (button) {
+  button.hidden = false
+  button.addEventListener("click", () => {
+    const large = button.getAttribute("aria-pressed") !== "true"
+    button.setAttribute("aria-pressed", String(large))
+    document.body.style.fontSize = large ? "1.5rem" : ""
+  })
+}
+```
+
+Ouvrez une page et cliquez deux fois sur **Grands caractères**. Le texte grossit puis reprend sa taille sans nouveau build. Si le script manque, le bouton reste caché et le texte reste lisible.

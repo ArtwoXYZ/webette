@@ -1,57 +1,53 @@
 # Ajouter une photo
 
-Dans la cartouche [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel), copiez une photo JPEG dans `Ma collection/01 Mon entrée`. Pour suivre l’exemple, nommez-la `02 Photo.jpg`.
+Pour ajouter une photo à une [entrée](/fr/reference/glossary/#entree), placez le fichier image dans son dossier. Vous pouvez lui donner sa propre place parmi les blocs ou l’insérer au milieu d’un texte.
 
-La photo devient le deuxième [bloc](/fr/reference/glossary/#bloc) de l’entrée. Dans **Test → Site web → Ma collection → Mon entrée**, elle apparaît après le texte de `01 Texte.md`.
+<figure class="example">
+  <div class="files"><b>01 Mon entrée</b><span>01 Texte.md</span><span class="new">02 Photo.jpg</span></div>
+  <div class="paper"><b>Mon entrée</b><span>J’ai réservé un coin de la cuisine pour mes semis.</span><span class="photo" role="img" aria-label="Illustration de trois pots près de la fenêtre"></span></div>
+  <figcaption>Le thème de cet exemple affiche les blocs dans l’ordre des fichiers. La photo arrive après le texte.</figcaption>
+</figure>
 
 ## Placer la photo dans le texte
 
-Dans `01 Texte.md`, ajoutez la ligne qui commence par `!` à l’endroit voulu. Les crochets contiennent une description utile si la photo n’est pas visible. Remplacez-la par celle de votre photo.
+Supposons que vous préfériez voir la photo entre deux paragraphes. Gardez les deux fichiers à leur place. Dans `01 Texte.md`, insérez une ligne qui commence par `!` à l’endroit voulu.
 
 ```md
 J’ai réservé un coin de la cuisine pour mes semis.
 
 ![Trois pots près de la fenêtre](block: 02 Photo.jpg)
 
-## Le matériel
+La lumière y entre dès le matin.
 ```
 
-La photo doit maintenant apparaître une seule fois, avant « Le matériel ». Utilisez le nom du fichier avec son numéro et son extension.
+Entre crochets, décrivez ce que montre la photo pour les personnes qui ne la voient pas. Après `block:`, reprenez le nom du fichier de l’image, avec son numéro et son extension.
 
 ## Ajouter une légende
 
-Remplacez la ligne de l’image par celle-ci. `figure: true` regroupe la photo et sa légende. La description entre crochets reste le texte de remplacement.
+Le texte entre crochets sert de remplacement à l’image. Une légende, elle, est visible à côté de la photo. Remplacez la ligne de l’image par celle-ci.
 
 ```md
 ![Trois pots près de la fenêtre](block: 02 Photo.jpg, figure: true, caption: Jour 1)
 ```
 
+`figure: true` réunit la photo et la légende. Le texte après `caption:` s’affiche sous la photo dans un thème classique.
+
+<figure class="example">
+  <div class="files"><b>01 Mon entrée</b><span class="new">01 Texte.md</span><span>02 Photo.jpg</span></div>
+  <div class="paper"><b>Mon entrée</b><span>J’ai réservé un coin de la cuisine pour mes semis.</span><span class="photo" role="img" aria-label="Trois pots près de la fenêtre"></span><small>Jour 1</small><span>La lumière y entre dès le matin.</span></div>
+  <figcaption>Le fichier image n’a pas bougé. C’est le bloc de texte qui indique où placer la photo et quelle légende afficher.</figcaption>
+</figure>
+
 ## Choisir une taille
 
-Ajoutez `variant: small`, `medium`, `large` ou `default` dans les parenthèses après le nom du fichier, précédé d’une virgule. Si la variante manque, le site peut afficher l’original.
+Si votre site produit plusieurs tailles d’image, vous pouvez demander une version plus petite dans le texte.
 
-Pour produire les variantes, ajoutez ce champ à côté de `site` dans `webette.config.ts` ou adaptez le champ `images` existant. Les [réglages des images](/fr/reference/media-settings/#images) donnent les largeurs et formats disponibles.
-
-```ts
-images: {
-  requiresImageEngine: true,
-  format: "webp",
-  quality: 80,
-},
+```md
+![Trois pots près de la fenêtre](block: 02 Photo.jpg, variant: small)
 ```
+
+Les tailles disponibles dépendent des [réglages des images](/fr/reference/media-settings/#images). Les noms prévus sont `small`, `medium`, `large` et `default`. Une taille manquante peut donner l’image d’origine.
 
 ## Si la photo apparaît deux fois
 
-Le template doit vérifier si le Markdown a déjà placé l’image. Dans [le partial de blocs](/fr/developers/templates/#creer-un-partial), la condition sur `content.meta.renderedInline` empêche une seconde apparition.
-
-Pour un layout qui ne traite que les photos, voici la boucle complète.
-
-```hbs
-{{#each blocks}}
-  {{#if (eq type "image")}}
-    {{#unless content.meta.renderedInline}}
-      {{image this alt=name variant="medium"}}
-    {{/unless}}
-  {{/if}}
-{{/each}}
-```
+Si vous voyez la photo entre les paragraphes **et** après le texte, le thème affiche tous les blocs, y compris ceux que vous avez déjà intégrés au texte. La correction se fait dans le [template qui affiche les images](/fr/developers/media-in-templates/#afficher-une-photo-une-seule-fois).

@@ -1,22 +1,10 @@
 # Edit a theme
 
-In [My site](/concept/start/#open-the-sample-cartridge), open **My collection**, then **My entry**. The header stays in place. A back link appears above the entry title. The header and the link come from different templates.
+Open an entry and then its collection index. Both pages share a header, while their titles and content change. Start by identifying which part of the HTML you want to edit.
 
 ## Find the right template
 
-Open `_templates`. A [template](/reference/glossary/#template) is a `.hbs` file that webette fills with site data. Together these files, the CSS and other assets make up the [theme](/reference/glossary/#theme).
-
-```text
-_templates/
-├── wrapper/wrapper.hbs
-├── layout/
-│   ├── index.hbs
-│   ├── entry.hbs
-│   ├── not-found.hbs
-│   └── access-forbidden.hbs
-├── partial/blocks.hbs
-└── assets/style.css
-```
+In [webette.config.ts](/reference/site-configuration/#templates-and-assets), `templates.root` locates the theme files. The paths below come from the [course](/developers/templates/). A [template](/reference/glossary/#template) is a `.hbs` file that webette fills with site data. Together these files, the CSS and other assets make up the [theme](/reference/glossary/#theme).
 
 | I want to change… | File in this theme |
 | --- | --- |
@@ -26,11 +14,24 @@ _templates/
 | The audio player wherever it appears | `partial/blocks.hbs`, a [partial](/reference/glossary/#partial) both layouts reuse |
 | The link color | `assets/style.css`, the stylesheet |
 
+## Title and description
+
+To show the [title from name.webt and the summary from description.webt](/features/names-and-descriptions/), replace the heading in the entry layout with this snippet.
+
+```hbs
+<h1>{{displayName entry}}</h1>
+{{#if entry.description}}
+  <p>{{entry.description}}</p>
+{{/if}}
+```
+
+The helper uses `entry.displayName` first, then `entry.name` if the author gave no title. The condition avoids an empty paragraph. On a collection index, use `{{displayName collection}}` for the title.
+
 ## Add the collection name to an entry heading
 
 We want to show the collection name before the entry title whenever the entry belongs to one. The [Handlebars condition](/reference/handlebars/#choose-between-two-cases) `{{#if collection}}` does that. It ends at `{{/if}}`.
 
-In `_templates/layout/entry.hbs`, replace `<h1>{{displayName entry}}</h1>` with this snippet.
+In `_templates/layout/entry.hbs`, replace the heading with this snippet.
 
 ```hbs
 <h1>
@@ -39,9 +40,9 @@ In `_templates/layout/entry.hbs`, replace `<h1>{{displayName entry}}</h1>` with 
 </h1>
 ```
 
-Open **My entry** in **Test → Website**. The heading now reads **My collection · My entry**.
+For example, the heading for **My entry** inside **My collection** now reads **My collection · My entry**.
 
-If you created [My page](/concept/everything-is-a-folder/#create-my-page), open it too. This entry sits outside a collection, so its heading still reads **My page**.
+For a top-level entry, `collection` is absent. Only the entry title appears.
 
 ## Change the link color
 
@@ -49,4 +50,29 @@ In `_templates/assets/style.css`, replace `--accent: #ad3926;` with `--accent: #
 
 Save and check the **My collection** link on the home page. Other links that use the same color have changed too.
 
-To switch to a different file already in the site, open [Settings → Site settings → Templates](/reference/site-settings/#page-layout). To go further, [give the home page its own layout](/cookbook/change-the-home-page/#create-a-layout) or [create your own theme](/developers/templates/#create-a-partial).
+## Respond to a click in the browser
+
+The build finishes before a reader visits the site. To give readers a button that enlarges the text, load a script on the page itself.
+
+Add these two lines before `<main>` in the [wrapper](/reference/template-context/#wrapper).
+
+```hbs
+<button hidden data-reading aria-pressed="false">Large text</button>
+<script src="{{asset 'reading.js'}}" defer></script>
+```
+
+Save this script in `_templates/assets/reading.js`.
+
+```js
+const button = document.querySelector("[data-reading]")
+if (button) {
+  button.hidden = false
+  button.addEventListener("click", () => {
+    const large = button.getAttribute("aria-pressed") !== "true"
+    button.setAttribute("aria-pressed", String(large))
+    document.body.style.fontSize = large ? "1.5rem" : ""
+  })
+}
+```
+
+Open a page and click **Large text** twice. The text grows and returns to its normal size without a new build. If the script is missing, the button stays hidden and the text remains readable.

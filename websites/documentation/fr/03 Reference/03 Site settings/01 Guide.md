@@ -1,18 +1,21 @@
 # Réglages du site
 
-Ouvrez votre site. Dans la [console](/fr/reference/glossary/#console), choisissez **Réglages → Réglages du site**. Après chaque modification, cliquez sur **Enregistrer** et relancez **Test** ou **Générer**.
+Ouvrez votre site. Dans la [console webette](/fr/reference/glossary/#console), choisissez **Réglages → Réglages du site**. Après chaque modification, cliquez sur **Enregistrer** et relancez **Test** ou **Générer**.
 
 ## Titre et adresse
 
-Dans **Informations du site**, modifiez **Titre**, **Auteur**, **Langue du site** ou **Adresse du site**. Pour [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel), remplacez le titre par « Mes semis ». Vous verrez ce nom sur le bandeau et dans l’onglet du navigateur.
+**Informations du site** rassemble le titre, l’auteur, la langue et l’adresse du site. Ces quatre valeurs s’appliquent à l’ensemble du site.
 
-`fr` ou `fr-CA` indique la langue du contenu. Cela laisse les boutons de la console et les textes des pages tels quels. Laissez l’adresse vide en local. Pour publier, indiquez une [adresse publique complète](/fr/features/sitemap-and-server-settings/#adresse-publique).
+- **Titre** donne un nom au site. Selon le [thème](/fr/reference/glossary/#theme), vous le retrouverez dans le bandeau, dans l’onglet du navigateur ou aux deux endroits. Pour renommer une seule entrée, utilisez [name.webt](/fr/features/names-and-descriptions/#changer-le-titre).
+- **Auteur** indique qui signe le site. Le thème peut reprendre ce nom au bas des pages.
+- **Langue du site** décrit la langue du contenu, par exemple `fr` ou `fr-CA`. Vos textes restent tels quels. Pour changer la langue des menus de webette, choisissez **Réglages → Langue**.
+- **Adresse du site** peut rester vide pendant vos essais. Au moment de publier, indiquez [l’adresse publique complète](/fr/features/sitemap-and-server-settings/#adresse-publique).
 
 ## Aperçu
 
 Dans **Aperçu**, choisissez un port de 1 à 65 535 ou `0` pour en trouver un libre automatiquement.
 
-**Voir les brouillons dans l’aperçu** règle la présence des [pages en préparation](/fr/features/draft-ignore-and-unlisted/#garder-un-brouillon) pendant **Test**. Le build normal continue à les exclure.
+**Voir les brouillons dans l’aperçu** règle la présence des [pages en préparation](/fr/features/draft-ignore-and-unlisted/#garder-un-brouillon) pendant **Test**. **Générer** les exclut toujours.
 
 ## Mise en page
 
@@ -23,7 +26,7 @@ Dans **Aperçu**, choisissez un port de 1 à 65 535 ou `0` pour en trouver un li
 
 ## Où sont enregistrés mes choix ?
 
-La console écrit vos choix dans `webette.settings.json`, à côté de `webette.config.ts`. Un changement de titre et de port donne par exemple ce fichier.
+L’application écrit vos choix dans `webette.settings.json`, à côté de `webette.config.ts`. Un changement de titre et de port donne par exemple ce fichier.
 
 ```json
 {

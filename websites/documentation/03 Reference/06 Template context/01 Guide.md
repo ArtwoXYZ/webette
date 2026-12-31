@@ -2,10 +2,19 @@
 
 The [context](/reference/glossary/#context) is the data webette passes to Handlebars to render a page. Which fields you can read depends on the page and where you are in the template.
 
-- At `/my-collection/`, `entries` lists the entries in **My collection**.
-- At `/my-collection/my-entry/`, `entry` is **My entry** and `blocks` holds its blocks.
+Take a site titled **My site**. It contains **My collection** and an entry called **My entry** with a Markdown block first.
 
-To read expressions like `{{#each entries}}` or `{{> blocks}}`, see [Handlebars syntax in webette](/reference/handlebars/).
+<figure class="scope">
+  <div><b>Collection index</b><code>collection.name → My collection</code><code>entries → list of entries</code>
+    <div><b>Inside the entries loop</b><code>this.name → My entry</code></div>
+  </div>
+  <div><b>Entry page</b><code>entry.name → My entry</code><code>blocks → list of blocks</code>
+    <div><b>Inside the blocks loop</b><code>this.type → markdown</code></div>
+  </div>
+  <figcaption>On each pass, this refers to the current item. The page determines which lists you can loop over.</figcaption>
+</figure>
+
+For the notation in `{{#each entries}}` or `{{> blocks}}`, see [Handlebars in webette](/reference/handlebars/).
 
 ## Shared context
 
@@ -35,7 +44,7 @@ Inside `{{#each blocks}}`, the context changes to the current block. When you st
 
 For the first block of **My entry**, these expressions give you `markdown`, **My entry** and **My site**, in that order.
 
-A partial receives the context where you call it. In the [course theme](/developers/templates/#create-a-partial), `{{> blocks}}` inserts `blocks.hbs`. The `{{#each blocks}}` loop inside that file reads the list.
+A partial receives the context where you call it. For example, calling `{{> blocks}}` in an entry layout gives the [`blocks.hbs` partial](/developers/templates/#create-a-partial) access to the `blocks` list. A `{{#each blocks}}` loop in that file can then read the blocks in the entry.
 
 To pass a different list, specify it in the call, for example `{{> blocks blocks=entry.blocks}}`.
 
@@ -77,7 +86,7 @@ The `blocks` list excludes blocks marked `skipRender`. `entry.blocks` retains th
 
 `prevEntry` and `nextEntry` follow the order of listed entries. The first has no previous entry and the last has no next entry.
 
-Try this snippet after `{{> blocks}}` in `layout/entry.hbs` with [two entries](/cookbook/write-a-first-post/#create-a-second-entry).
+To add links at the foot of each entry, put this snippet after the list of blocks in the entry layout. You’ll need at least two listed entries in the collection to see a link.
 
 ```hbs
 <nav aria-label="More entries">
@@ -95,7 +104,7 @@ Try this snippet after `{{> blocks}}` in `layout/entry.hbs` with [two entries](/
 - The home page receives `rootEntries` and `collections`. Within a loop over `collections`, each collection provides its own `entries`.
 - A collection index receives `collection` and `entries`. These public lists omit unlisted entries.
 - Both indexes also receive `blocks` when the author creates an [`index` folder](/features/navigation-and-indexes/#introduce-a-collection).
-- A tag index receives `tags`. A single tag page receives `tag` and `entries`. [See the tag layouts](/features/tags-and-dates/#generate-tag-pages).
+- A tag index receives `tags`. A single tag page receives `tag` and `entries`. [See the tag layouts](/developers/tags-in-templates/#generate-tag-pages).
 
 ## Layout selection
 

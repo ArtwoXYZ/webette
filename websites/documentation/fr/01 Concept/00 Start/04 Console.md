@@ -1,43 +1,48 @@
-Vous allez ouvrir ce site dans la **console**, l’application de bureau de webette, puis modifier le texte de l’accueil.
-
 ## Ouvrir la cartouche du manuel
 
-1. [Installez Webette Nightly](/fr/features/console/#installer-webette-nightly) ou ouvrez la console et choisissez **Réglages → Mises à jour** pour la mettre à jour.
-2. Téléchargez [Mon site (ZIP)](/assets/downloads/mon-site.zip). Gardez le ZIP tel quel. C’est une **[cartouche](/fr/reference/glossary/#cartouche)**, un site complet que webette va copier dans un nouveau dossier.
-3. Si l’écran est éteint, cliquez sur le bouton rouge en haut à droite. Dans **Dossier → Insérer une cartouche…**, sélectionnez le ZIP. Quand vous voyez **Mon site**, cliquez sur **Insérer**.
-4. Nommez le dossier `mon-site`. Cliquez sur **Choisir l’emplacement…** et sélectionnez un endroit où vous saurez le retrouver, par exemple Documents.
+Pour ces cinq leçons, utilisez **Mon site**. C’est une [cartouche](/fr/reference/glossary/#cartouche), un site complet que vous pouvez modifier. Vous garderez votre copie d’une leçon à l’autre.
 
-![La cartouche Mon site et le bouton Insérer, en bas à droite.](block: 02 Insert.jpg)
+1. Ouvrez [l’application webette](/fr/features/console/#installer-webette-nightly). Sa fenêtre ressemble à une petite console de jeu. C’est la **console webette**. Si l’écran est éteint, cliquez sur le bouton rouge en haut à droite.
+2. Téléchargez [Mon site (ZIP)](/assets/downloads/mon-site.zip). Dans l’application, choisissez **Dossier → Insérer une cartouche…** et sélectionnez le ZIP tel quel.
+3. Quand la cartouche **Mon site** apparaît, cliquez sur **Insérer**.
 
-Le dossier `mon-site` est votre **dossier du site**. Vous pouvez ranger le ZIP.
+![La cartouche Mon site dans la console webette. Le bouton Insérer est en bas à droite.](block: 02 Insert.jpg)
+
+Donnez à votre copie le nom `mon-site`, puis cliquez sur **Choisir l’emplacement…**. C’est dans ce [dossier du site](/fr/reference/glossary/#dossier-du-site) que vous ferez toutes les modifications.
 
 ## Afficher le site
 
-1. Cliquez sur **Test** en bas à gauche. Quand le bouton indique **Stop**, cliquez sur **Site web**. Le navigateur ouvre l’accueil, aussi appelé **index du site**.
-2. Cliquez sur **Ma collection**. Vous êtes sur l’**index de la collection**, la page qui liste ses entrées.
-3. Ouvrez **Mon entrée**. Vous voyez le titre de l’entrée et son bloc de texte sur les semis. Cliquez sur **Mon site** pour revenir à l’accueil.
+Cliquez sur **Test** en bas à gauche. Quand le bouton indique **Stop**, cliquez sur **Site web**. L’[aperçu](/fr/reference/glossary/#apercu) s’ouvre dans votre navigateur. Vous êtes seul à voir vos changements.
 
-Pour l’instant, cet [aperçu](/fr/reference/glossary/#apercu) est visible seulement sur votre ordinateur.
+<figure class="walk">
+  <ol>
+    <li><b>Mon site</b>Accueil<small>Bienvenue sur mon site.</small></li>
+    <li><b>Ma collection</b>Index de la collection<small>Un lien par entrée</small></li>
+    <li><b>Mon entrée</b>Page de l’entrée<small>Le texte sur les semis</small></li>
+  </ol>
+  <figcaption>Depuis l’accueil, suivez le lien « Ma collection », puis « Mon entrée ».</figcaption>
+</figure>
+
+La page qui liste les entrées s’appelle l’**[index](/fr/reference/glossary/#index) de la collection**. L’accueil joue le même rôle pour le site entier.
 
 ## Changer une phrase
 
-L’accueil peut lui aussi contenir des blocs. Vous allez modifier celui qui affiche « Bienvenue sur mon site. ».
+Cliquez sur **Mon site** pour revenir à l’accueil. D’où vient « Bienvenue sur mon site. » ? C’est un bloc de texte de l’index du site.
 
-1. Laissez le test tourner. Cliquez sur **Dossier** dans la console.
-2. Dans `index`, ouvrez le bloc `01 Accueil.md` avec un éditeur de texte brut, par exemple le Bloc-notes ou TextEdit en mode texte.
-3. Remplacez la phrase par celle-ci et enregistrez le fichier.
+Laissez **Test** en marche et cliquez sur **Dossier** dans webette. Ouvrez le dossier `index`, puis le fichier `01 Accueil.md`. Remplacez la phrase et enregistrez.
 
 ```md
 Cette année, je fais pousser des tomates sur mon balcon.
 ```
 
-Revenez au navigateur. La nouvelle phrase doit déjà apparaître. Le titre **Mon site** vient des [informations du site](/fr/reference/site-settings/#titre-et-adresse), vous pouvez donc changer le texte sans toucher au titre.
+<figure class="example">
+  <div class="files"><b>index</b><span>01 Accueil.md</span></div>
+  <div class="paper"><b>Mon site</b><span>Cette année, je fais pousser des tomates sur mon balcon.</span><span class="sample-link">Ma collection</span></div>
+  <figcaption>Le contenu du bloc a changé. Le titre du site et le lien vers la collection sont restés en place.</figcaption>
+</figure>
 
-> [!TIP]
-> Si l’ancienne phrase est toujours là, vérifiez que vous avez modifié `mon-site/index/01 Accueil.md`. [Vérifier l’aperçu](/fr/features/troubleshooting/#la-page-ne-change-pas).
+Si l’ancienne phrase est toujours là, consultez [L’aperçu ne change pas](/fr/features/troubleshooting/#la-page-ne-change-pas).
 
 ## Reprendre demain
 
-Cliquez sur **Stop** quand vous avez fini. Au prochain lancement, retrouvez `mon-site` dans **Dossier → Dossiers récents** ou **Dossier → Choisir un dossier…**. Insérer à nouveau le ZIP créerait une autre copie.
-
-Gardez le dossier pour [créer une entrée qui apparaîtra dans le menu](/fr/concept/everything-is-a-folder/#creer-ma-page).
+**Stop** arrête l’aperçu. Pour retrouver votre travail plus tard, choisissez **Dossier → Dossiers récents → mon-site**, puis **Test**. Chaque insertion du ZIP crée une nouvelle copie.

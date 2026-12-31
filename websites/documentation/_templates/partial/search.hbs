@@ -1,7 +1,7 @@
 <search class="search" hidden>
   <label>
     <span class="sr-only">{{say "Search the manual" "Rechercher dans le manuel"}}</span>
-    <input type="search" placeholder="{{say 'Search the manual' 'Rechercher dans le manuel'}}" autocomplete="off" spellcheck="false" aria-controls="hits">
+    <input type="search" placeholder="{{#if (home)}}{{say 'Search the manual' 'Rechercher dans le manuel'}}{{else}}{{say 'Search' 'Rechercher'}}{{/if}}" autocomplete="off" spellcheck="false" aria-controls="hits">
     <kbd aria-hidden="true">/</kbd>
   </label>
   <div id="hits" hidden>

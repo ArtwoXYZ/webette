@@ -2,14 +2,14 @@
 
 A [cartridge](/reference/glossary/#cartridge) is a ZIP with the site files at the top level. You should see `webette.config.ts` as soon as you open the archive.
 
-The [cartridge lesson](/developers/cartridge/#prepare-the-folder) includes the files to copy.
+The [cartridge lesson](/developers/cartridge/) shows how to put the files together. Both ZIPs below are complete examples you can inspect.
 
 ## Choose a format
 
 | Version | Manifest and contents |
 | --- | --- |
-| [Format 1](/assets/downloads/my-site.zip) | `"format": 1`. Omit the `plugins` key. Text, pictures, fonts, templates and CSS. |
-| [Format 2](/assets/downloads/my-site-plugin.zip) | `"format": 2` and a nonempty `plugins` array with no duplicates. The console lists the [plugins](/reference/glossary/#plugin) and asks for approval once for the whole project on each insertion. |
+| [Format 1 · ZIP](/assets/downloads/my-site.zip) | `"format": 1`. Omit the `plugins` key. Text, pictures, fonts, templates and CSS. |
+| [Format 2 · ZIP](/assets/downloads/my-site-plugin.zip) | `"format": 2` and a nonempty `plugins` array with no duplicates. The app lists the [plugins](/reference/glossary/#plugin) and asks for approval once for the whole project on each insertion. |
 
 Format 2 also supports browser scripts in the folder set by `templates.assets.dir` and audio and video files. Both formats allow a guide.
 
@@ -40,7 +40,7 @@ In a cartridge, `webette.config.ts` contains `export default` followed by a JSON
 
 Use double quotes around keys and strings. Choose any indentation and key order.
 
-The console reads the object without executing the file.
+The app reads the object without executing the file.
 
 If your TypeScript configuration uses imports, functions or calculations, replace them with their values in the copy you intend to share. The [`--config` command](/developers/cartridge/#check-the-configuration) prints an example.
 
@@ -65,7 +65,7 @@ Keep your [site settings](/reference/site-configuration/#templates-and-assets), 
 
 ## Files to include
 
-Include a top-level `README.md`, the configuration, manifest, label and all declared templates. These files must be present and nonempty. Here are the paths used in the manual.
+Include a top-level `README.md`, the configuration, manifest, label and all declared templates. These files must be present and nonempty. This example uses `_templates` for the theme folder. The template names come from `webette.config.ts`.
 
 ```text
 README.md
@@ -82,9 +82,9 @@ _templates/layout/access-forbidden.hbs
 
 ## Site guide
 
-In English, the console looks for Markdown files in `_guide/en`, then `_guide`, then `_guide/fr`. In French the languages are reversed. The first folder to supply pages wins.
+In English, the app looks for Markdown files in `_guide/en`, then `_guide`, then `_guide/fr`. In French the languages are reversed. The first folder to supply pages wins.
 
-Number the pages in order. The console considers the first 32 eligible `.md` files with a combined budget of 64 KiB.
+Number the pages in order. The app considers the first 32 eligible `.md` files with a combined budget of 64 KiB.
 
 Give each page a `#` title on the first line and some text below it. Without a title the file name supplies the label. [Guide example](/developers/cartridge/#guide-the-first-edit).
 
@@ -101,8 +101,8 @@ The path starts at the top level of the site. For example, to find `_templates/l
 
 [Rebuild the cartridge](/developers/cartridge/#create-the-zip), choose **Try again** and select the new ZIP.
 
-> [!TIP]
-> If the console asks you to choose a ZIP just after you picked one, [check for updates](/features/console/#update-the-console). Early Nightly builds required the example template names.
+> [!CHECK]
+> If the app asks you to choose a ZIP just after you picked one, [check for updates](/features/console/#update-the-webette-console). Early Nightly builds required the example template names.
 
 ### Incomplete plugin header
 
@@ -115,6 +115,6 @@ The webette packaging command checks those four lines. If you use another tool, 
 1. Check the top level and [required files](#files-to-include). Keep out `_public`, `_model`, hidden files, symbolic links and dependency folders.
 2. Check names. Maximum 96 characters per component, 220 per path, 12 components. Two names differing only in case or the encoding of an accent will clash. Avoid [reserved names](/reference/names-and-addresses/#portable-names).
 3. Check the limits of 256 entries including folder records, 16 MiB compressed and 64 MiB uncompressed.
-4. Compare the [manifest](#manifest) with the [configuration](#site-configuration). If the console asks for an update, check the minimum engine version before inserting again.
+4. Compare the [manifest](#manifest) with the [configuration](#site-configuration). If the app asks for an update, check the minimum engine version before inserting again.
 
 Reading the label runs no plugins. Installation checks that the ZIP has stayed the same since the initial review. [Test the installed site](/developers/cartridge/#test-it-as-a-recipient) before distributing it.

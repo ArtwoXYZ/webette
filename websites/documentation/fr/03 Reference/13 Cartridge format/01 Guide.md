@@ -2,14 +2,14 @@
 
 Une [cartouche](/fr/reference/glossary/#cartouche) est un ZIP dont le premier niveau est le dossier du site. Quand vous ouvrez l’archive, vous devez voir immédiatement `webette.config.ts`.
 
-Le [cours de création d’une cartouche](/fr/developers/cartridge/#preparer-le-dossier) fournit les fichiers à copier.
+La [leçon de création d’une cartouche](/fr/developers/cartridge/) montre comment réunir les fichiers. Les deux ZIP ci-dessous sont des exemples complets que vous pouvez examiner.
 
 ## Choisir le format
 
 | Version | Manifeste et contenu |
 | --- | --- |
-| [Format 1](/assets/downloads/mon-site.zip) | `"format": 1`. Omettez la clé `plugins`. Textes, images, polices, templates et CSS. |
-| [Format 2](/assets/downloads/mon-site-plugin.zip) | `"format": 2` et un tableau `plugins` non vide, sans doublons. La console présente la liste et demande une seule validation pour le projet entier à chaque insertion. |
+| [Format 1 · ZIP](/assets/downloads/mon-site.zip) | `"format": 1`. Omettez la clé `plugins`. Textes, images, polices, templates et CSS. |
+| [Format 2 · ZIP](/assets/downloads/mon-site-plugin.zip) | `"format": 2` et un tableau `plugins` non vide, sans doublons. L’application présente la liste et demande une seule validation pour le projet entier à chaque insertion. |
 
 Le format 2 autorise aussi les scripts du navigateur dans le dossier défini par `templates.assets.dir` et les fichiers audio et vidéo. Les deux formats permettent un guide.
 
@@ -40,7 +40,7 @@ Dans une cartouche, `webette.config.ts` contient `export default` suivi d’un o
 
 Utilisez des guillemets doubles pour les clés et les chaînes. L’ordre des clés et l’indentation sont libres.
 
-La console lit cet objet sans exécuter le fichier.
+L’application lit cet objet sans exécuter le fichier.
 
 Si votre configuration TypeScript contient des imports, des fonctions ou des calculs, remplacez-les par leurs valeurs dans la copie à distribuer. La [commande `--config`](/fr/developers/cartridge/#verifier-la-configuration) affiche un exemple.
 
@@ -65,7 +65,7 @@ Conservez vos [options de site](/fr/reference/site-configuration/#templates-et-a
 
 ## Fichiers à inclure
 
-Incluez un `README.md` à la racine, la configuration, le manifeste, l’étiquette et les templates déclarés. Ces fichiers doivent être présents et non vides. Voici les chemins choisis pour le thème du manuel.
+Incluez un `README.md` à la racine, la configuration, le manifeste, l’étiquette et les templates déclarés. Ces fichiers doivent être présents et non vides. L’exemple qui suit utilise `_templates` comme dossier de thème. Les noms des templates viennent de `webette.config.ts`.
 
 ```text
 README.md
@@ -82,9 +82,9 @@ _templates/layout/access-forbidden.hbs
 
 ## Guide du site
 
-La console cherche les fichiers Markdown dans `_guide/fr` si elle est en français, puis dans `_guide`, puis dans `_guide/en`. En anglais, elle inverse les deux langues. Elle s’arrête au premier dossier qui fournit des pages.
+L’application cherche les fichiers Markdown dans `_guide/fr` si elle est en français, puis dans `_guide`, puis dans `_guide/en`. En anglais, elle inverse les deux langues. Elle s’arrête au premier dossier qui fournit des pages.
 
-Classez-les par numéro. La console lit les 32 premiers fichiers `.md` admissibles, avec un budget total de 64 Kio.
+Classez-les par numéro. L’application lit les 32 premiers fichiers `.md` admissibles, avec un budget total de 64 Kio.
 
 Donnez à chaque page un titre `#` en première ligne et du texte en dessous. À défaut de titre, le nom du fichier sert de libellé. [Exemple de guide](/fr/developers/cartridge/#guider-la-premiere-modification).
 
@@ -101,8 +101,8 @@ Le chemin affiché part de la racine du site. Par exemple, pour `_templates/layo
 
 [Recréez la cartouche](/fr/developers/cartridge/#creer-le-zip), cliquez sur **Réessayer** et choisissez le nouveau ZIP.
 
-> [!TIP]
-> Si la console vous demande de choisir un ZIP alors que vous venez de le faire, vérifiez les [mises à jour](/fr/features/console/#mettre-a-jour-la-console). Les premières Nightly exigeaient les noms de templates des exemples.
+> [!CHECK]
+> Si l’application vous demande de choisir un ZIP alors que vous venez de le faire, vérifiez les [mises à jour](/fr/features/console/#mettre-a-jour-la-console-webette). Les premières Nightly exigeaient les noms de templates des exemples.
 
 ### En-tête de plugin incomplet
 
@@ -115,6 +115,6 @@ La commande de création de webette vérifie ces quatre lignes. Avec un autre ou
 1. Vérifiez le premier niveau et les [fichiers imposés](#fichiers-a-inclure). Écartez `_public`, `_model`, les fichiers cachés, les liens symboliques et les dossiers de dépendances.
 2. Contrôlez les noms. Maximum 96 caractères par composant, 220 par chemin, 12 composants. Deux noms qui diffèrent seulement par la casse ou la représentation d’un accent entrent en conflit. Évitez les [noms réservés](/fr/reference/names-and-addresses/#noms-portables).
 3. Vérifiez les limites de 256 éléments, dossiers du ZIP compris, 16 Mio compressés et 64 Mio décompressés.
-4. Comparez [le manifeste](#manifeste) et [la configuration](#configuration-du-site). Si la console demande une mise à jour, vérifiez la version minimale du moteur avant de recommencer l’insertion.
+4. Comparez [le manifeste](#manifeste) et [la configuration](#configuration-du-site). Si l’application demande une mise à jour, vérifiez la version minimale du moteur avant de recommencer l’insertion.
 
 La lecture de l’étiquette ne lance aucun plugin. L’installation vérifie que le ZIP n’a pas changé entre la lecture et la création du dossier. [Testez ensuite le site](/fr/developers/cartridge/#tester-comme-un-destinataire) avant de le diffuser.

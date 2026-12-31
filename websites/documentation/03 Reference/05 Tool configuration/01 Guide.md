@@ -2,6 +2,8 @@
 
 `webette.tool.ts` supplies shared values for sites built with one installation. For templates, plugins and sorting on a single site, open [webette.config.ts](/reference/site-configuration/#minimal-file).
 
+To change the preview port for one site, use [site settings](/reference/site-settings/#preview). For one run, use the [CLI’s `--port` option](/reference/command-line/#start-a-preview). Change `webette.tool.ts` to set the default port across sites.
+
 ## Which file loads?
 
 If set, `WEBETTE_TOOL_CONFIG` selects the file. Give an absolute path or a path relative to the terminal’s working directory. Otherwise, the engine looks for `webette.tool.ts` in this order.
@@ -64,4 +66,4 @@ export default {
 
 In a clone, [the repository’s tool file](https://tangled.org/artwo.xyz/webette/blob/main/packages/engine/webette.tool.ts) selects `4173`, a `300` ms delay for grouping edits and `replace-files`. It enables both server files.
 
-[Console settings](/reference/site-settings/#where-are-my-choices-saved) can override the corresponding values for one site. [CLI](/reference/glossary/#cli) flags take precedence for one command.
+[App settings](/reference/site-settings/#where-are-my-choices-saved) can override the corresponding values for one site. [CLI](/reference/glossary/#cli) flags take precedence for one command.

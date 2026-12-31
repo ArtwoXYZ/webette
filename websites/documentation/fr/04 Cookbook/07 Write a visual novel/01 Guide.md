@@ -14,13 +14,19 @@ Le scénario de cet exercice se trouve dans `index/fr`. Les noms comme « Le qua
 2. Appuyez sur **M** pour ouvrir le **Plan**. Au-dessus du dessin, lisez le chemin du fichier et le numéro de la réplique. Sélectionnez **Le quai** pour repartir du début de la scène.
 3. Dans votre dossier, ouvrez `index/fr/01 Le quai`. Le jeu lit d’abord `01 Le billet.txt` puis `02 Minuit.txt`. Les deux dernières lignes du second fichier correspondent aux deux choix à l’écran.
 
-Un dossier numéroté forme une scène. Vous pouvez répartir ses répliques sur plusieurs fichiers numérotés. La fin du dernier fichier détermine la suite.
+<figure class="example">
+  <div class="files"><b>fr</b><span class="folder">01 Le quai</span><span class="inside">01 Le billet.txt</span><span class="inside">02 Minuit.txt</span></div>
+  <div class="files"><b>fr</b><span class="folder new">09 Le kiosque</span><span class="inside new">01 Journal.txt</span></div>
+  <figcaption>Le quai est une scène en deux fichiers. La nouvelle scène, Le kiosque, tient dans un seul fichier. Les deux dossiers vont dans le même dossier de langue.</figcaption>
+</figure>
+
+Dans cette cartouche, chaque dossier numéroté correspond à une scène. Les numéros des fichiers donnent l’ordre des répliques **dans** la scène. La fin du dernier fichier indique la scène suivante ou propose un choix au joueur.
 
 ## Créer la scène
 
 Dans `index/fr`, créez un dossier `09 Le kiosque`. À l’intérieur, créez `01 Journal.txt` et copiez ces lignes.
 
-```text
+```scene
 @bg quai
 @music minuit
 @left malo
@@ -43,7 +49,7 @@ Enregistrez. Dans **Plan**, le kiosque apparaît isolé. Vous pouvez déjà le s
 
 À la fin de `index/fr/01 Le quai/02 Minuit.txt`, ajoutez cette ligne après les deux autres choix.
 
-```text
+```scene
 - Acheter le journal -> Le kiosque
 ```
 
@@ -55,7 +61,7 @@ Chaque ligne de choix commence par `-`. Pour poursuivre sans choix, utilisez une
 
 Dans `index/fr/02 Le tableau/01 Les lettres.txt`, juste avant `@shake screen`, ajoutez ces trois lignes.
 
-```text
+```scene
 @if Le kiosque
 Sur la photo du journal, la clé est déjà dans ma main.
 @endif

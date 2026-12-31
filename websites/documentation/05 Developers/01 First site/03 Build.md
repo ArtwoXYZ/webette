@@ -49,12 +49,14 @@ The template will use the entry name as the main heading, so start the headings 
 **`My collection/01 My entry/01 Text.md`**
 
 ```md
-I’ve saved a corner of the kitchen for my seedlings.
+I’ve set aside a corner of the kitchen for my seedlings.
 
-## Supplies
+## My heading
 
 A packet of seeds, some soil and **three pots**.
 ```
+
+These three lines of text make up a single **block**. The line `## My heading` creates a heading inside it. The main title will come from the entry folder.
 
 ## Tell webette where to find the templates
 
@@ -293,7 +295,13 @@ bun run packages/engine/src/cli.ts serve ../my-site --port 0
 
 Open the address printed in the terminal. Follow **My collection**, then **My entry**. The heading comes from the entry name. The text block displays “three pots” in bold.
 
-> [!TIP]
+> [!CHECK]
 > If the build fails, check [your working directory](/reference/command-line/#choose-the-folder) and [the five template paths](/features/troubleshooting/#a-template-is-missing).
 
-Leave the preview running to [find this entry in the data model](/concept/the-webette-model/#read-the-folder-structure).
+### Compare the model and the page
+
+Find `blocks` in `_public/_model/entries/my-collection/my-entry.json`. The first block holds the Markdown in `content.raw` and the paragraph ready for display in `content.html`.
+
+In the original `01 Text.md`, replace `**three pots**` with `**four pots**`. The bold text on the entry page changes. The link in the collection keeps its title. You’ve edited a block without changing the name of the entry it belongs to.
+
+Restore “three pots” and stop the preview with **Ctrl+C**.

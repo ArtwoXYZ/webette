@@ -2,8 +2,17 @@
 
 Le [contexte](/fr/reference/glossary/#contexte) est l’ensemble des données que webette transmet à Handlebars pour afficher une page. Les champs disponibles dépendent de la page, puis de l’endroit où vous vous trouvez dans le template.
 
-- Sur `/ma-collection/`, `entries` contient la liste des entrées de **Ma collection**.
-- Sur `/ma-collection/mon-entree/`, `entry` désigne **Mon entrée** et `blocks` contient ses blocs.
+Prenons un site intitulé **Mon site**. Il contient la collection **Ma collection** et l’entrée **Mon entrée** avec un premier bloc Markdown.
+
+<figure class="scope">
+  <div><b>Index de la collection</b><code>collection.name → Ma collection</code><code>entries → liste des entrées</code>
+    <div><b>Dans la boucle sur entries</b><code>this.name → Mon entrée</code></div>
+  </div>
+  <div><b>Page de l’entrée</b><code>entry.name → Mon entrée</code><code>blocks → liste des blocs</code>
+    <div><b>Dans la boucle sur blocks</b><code>this.type → markdown</code></div>
+  </div>
+  <figcaption>À chaque tour de boucle, this désigne l’élément courant. La page détermine quelles listes vous pouvez parcourir.</figcaption>
+</figure>
 
 Pour lire les signes dans `{{#each entries}}` ou `{{> blocks}}`, consultez [la syntaxe de Handlebars dans webette](/fr/reference/handlebars/).
 
@@ -14,7 +23,7 @@ Pour lire les signes dans `{{#each entries}}` ou `{{> blocks}}`, consultez [la s
 | `site` | Les champs de `site` dans la configuration, plus `createdAt`, `updatedAt` et `fingerprint`. |
 | `entry` | L’entrée ou l’index en cours de rendu. Pour un index automatique, cet objet peut se limiter à `name` et `route`. |
 | `collections` | Les collections du site. La liste de l’accueil est filtrée. |
-| `model` | Le [modèle complet](/fr/reference/model-and-history/#retrouver-les-entrees-et-les-index), y compris les entrées hors menu. Pour les liens publics, préférez [`menu`](/fr/reference/navigation-plans/#menu-automatique). |
+| `model` | Le [modèle complet](/fr/reference/model-and-history/#retrouver-les-entrees-et-les-index), y compris les entrées marquées `unlisted.webt`. Pour les liens publics, préférez [`menu`](/fr/reference/navigation-plans/#menu-automatique). |
 | `layoutName` | Le nom du [partial](/fr/reference/glossary/#partial) choisi comme layout. Pour `layout/entry.hbs`, c’est `entry`. |
 | `buildTime` | La date et l’heure du [build](/fr/reference/glossary/#build). Pour afficher la date, utilisez [`{{formatDate buildTime}}`](/fr/reference/template-helpers/#dates-et-calculs). |
 | `templates.assetsBase` | Le chemin public des ressources du thème, par exemple `/assets`. |
@@ -35,7 +44,7 @@ Pour lire les signes dans `{{#each entries}}` ou `{{> blocks}}`, consultez [la s
 
 Pour le premier bloc de **Mon entrée**, ces trois expressions donnent `markdown`, **Mon entrée** et **Mon site**.
 
-Un partial reçoit le contexte de l’endroit où vous l’appelez. Dans le [thème du cours](/fr/developers/templates/#creer-un-partial), `{{> blocks}}` insère le fichier `blocks.hbs`. C’est la boucle `{{#each blocks}}` écrite dans ce fichier qui lit la liste.
+Un partial reçoit le contexte de l’endroit où vous l’appelez. Par exemple, dans le layout d’une entrée, `{{> blocks}}` donne au [partial `blocks.hbs`](/fr/developers/templates/#creer-un-partial) accès à la liste `blocks`. Dans ce fichier, une boucle `{{#each blocks}}` peut donc parcourir les blocs de l’entrée.
 
 Pour lui passer explicitement une autre liste, précisez-la dans l’appel, par exemple `{{> blocks blocks=entry.blocks}}`.
 
@@ -77,7 +86,7 @@ La liste `blocks` écarte les blocs marqués `skipRender`. `entry.blocks` conser
 
 `prevEntry` et `nextEntry` reprennent l’ordre des entrées visibles. La première n’a pas d’entrée précédente, la dernière n’a pas d’entrée suivante.
 
-Essayez cet extrait après `{{> blocks}}` dans `layout/entry.hbs` avec [deux entrées](/fr/cookbook/write-a-first-post/#creer-une-deuxieme-entree).
+Pour ajouter les liens en bas de chaque entrée, placez cet extrait dans le layout d’entrée, après la liste des blocs. Il faut au moins deux entrées visibles dans la collection pour voir un lien.
 
 ```hbs
 <nav aria-label="Autres entrées">
@@ -93,9 +102,9 @@ Essayez cet extrait après `{{> blocks}}` dans `layout/entry.hbs` avec [deux ent
 ## Index et tags
 
 - L’accueil reçoit `rootEntries` et `collections`. Une boucle sur `collections` peut ensuite lire les `entries` de chaque collection.
-- L’index d’une collection reçoit `collection` et `entries`. Ces listes destinées aux lecteurs omettent les entrées hors menu.
+- L’index d’une collection reçoit `collection` et `entries`. Ces listes destinées aux lecteurs omettent les entrées marquées `unlisted.webt`.
 - Les deux index reçoivent aussi `blocks` si l’auteur a créé un [dossier `index`](/fr/features/navigation-and-indexes/#presenter-une-collection).
-- L’index des tags reçoit `tags`. La page d’un tag reçoit `tag` et `entries`. [Voir les layouts de tags](/fr/features/tags-and-dates/#creer-les-pages-de-tags).
+- L’index des tags reçoit `tags`. La page d’un tag reçoit `tag` et `entries`. [Voir les layouts de tags](/fr/developers/tags-in-templates/#creer-les-pages-de-tags).
 
 ## Choix du layout
 

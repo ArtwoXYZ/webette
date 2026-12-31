@@ -1,57 +1,109 @@
 # Du dossier au HTML
 
-Pourquoi le lien affiche-t-il « Mon entrée » alors que le texte s’appelle `01 Texte.md` ? Gardez [l’aperçu du premier site](/fr/developers/first-site/#parcourir-le-site) ouvert sur **Ma collection**. On va changer une seule chose à la fois.
+Une [entrée](/fr/reference/glossary/#entree) apparaît souvent à deux endroits. Dans la liste de sa collection, on lit son titre et on peut suivre un lien. Sur sa propre page, on lit le texte en entier.
+
+Les deux pages utilisent la même entrée. Pour comprendre pourquoi elles affichent des choses différentes, suivons une génération de site, du dossier jusqu’au navigateur. Vous n’avez encore aucun fichier à créer.
 
 ## Lire le dossier
 
-Ouvrez les deux [layouts de la première leçon](/fr/developers/first-site/#afficher-les-index-et-l-entree). Le même dossier intervient à deux endroits.
+Imaginons un site qui possède une seule collection. Son unique entrée contient un bloc de texte.
 
-- Sur `/ma-collection/`, `layout/index.hbs` parcourt `entries`. Il crée un lien pour chaque [entrée](/fr/reference/glossary/#entree) de la collection. Le dossier `01 Mon entrée` fournit l’intitulé **Mon entrée**.
-- Sur `/ma-collection/mon-entree/`, `layout/entry.hbs` parcourt `blocks`. Le [bloc](/fr/reference/glossary/#bloc) `01 Texte.md` fournit le paragraphe sur les semis.
+<figure class="example">
+  <div class="files"><b>Ma collection</b><span class="folder">01 Mon entrée</span><span class="inside">01 Texte.md</span></div>
+  <div class="paper"><b>Mon entrée</b><span>J’ai réservé un coin de la cuisine pour mes semis.</span></div>
+  <figcaption>Le titre vient du dossier de l’entrée. Le paragraphe vient du fichier Markdown qu’il contient.</figcaption>
+</figure>
 
-Le nom du dossier détermine donc le titre et l’adresse du lien. Le texte du bloc détermine ce que vous lisez en suivant ce lien.
+Une **[collection](/fr/reference/glossary/#collection)** regroupe des entrées. Chaque **entrée** se compose de **[blocs](/fr/reference/glossary/#bloc)**. Ici, le fichier `01 Texte.md` fournit un bloc. Ajouter une photo à côté du texte donnerait deux blocs dans la même entrée.
 
-## Changer le nom du dossier
+webette reconnaît le rôle d’un dossier en regardant ce qu’il contient. Ici, le bloc `01 Texte.md` fait de `01 Mon entrée` une entrée. Le dossier `Ma collection` regroupe les dossiers des entrées.
 
-Renommez `Ma collection/01 Mon entrée` en `Ma collection/01 Mon entrée renommée`.
+Que se passerait-il si vous déplaciez `01 Texte.md` directement dans `Ma collection` ? webette lirait `Ma collection` comme une entrée et la liste disparaîtrait. Pour donner un texte à la collection, placez ce bloc dans son [dossier `index`](/fr/features/navigation-and-indexes/#presenter-une-collection).
 
-L’index de **Ma collection** se rafraîchit. Le lien affiche maintenant **Mon entrée renommée** et mène à `/ma-collection/mon-entree-renommee/`. Le paragraphe sur les semis est resté intact.
+Une entrée peut aussi se trouver directement dans le dossier du site. C’est souvent le cas pour une fiche de contact.
 
-Revenez à la liste et rendez au dossier son nom `01 Mon entrée`. Le lien retrouve son adresse initiale. Cliquez dessus.
+## Comment webette génère le site
 
-## Ouvrir les données de l’entrée
+Chaque fois que vous lancez un [build](/fr/reference/glossary/#build), le moteur lit la configuration du site et charge les plugins que vous avez activés.
 
-À chaque build, webette décrit le site avant de produire le HTML. Cette description s’appelle le **[modèle de données](/fr/reference/glossary/#modele-de-donnees)**. Ouvrez `_public/_model/entries/ma-collection/mon-entree.json` dans votre éditeur.
+<figure class="walk">
+  <ol>
+    <li><b>Dossiers</b>webette repère les entrées et leurs blocs.<small>01 Texte.md</small></li>
+    <li><b>Modèle</b>Il lit le texte et prépare son HTML.<small>content.html</small></li>
+    <li><b>Pages</b>Les templates assemblent le HTML pour chaque adresse.<small>index.html</small></li>
+  </ol>
+</figure>
 
-| Champ | Valeur et rôle |
+Le **[modèle de données](/fr/reference/glossary/#modele-de-donnees)** est la représentation du site en mémoire. webette y conserve les collections, les entrées, leurs blocs et les relations entre eux. Un [plugin](/fr/reference/glossary/#plugin) peut compléter ces données, par exemple en calculant le temps de lecture de chaque entrée.
+
+Pour chaque adresse, webette choisit un [layout](/fr/reference/glossary/#layout) et lui fournit les données utiles à cette page. Le [wrapper](/fr/reference/glossary/#wrapper) place le résultat dans le document HTML commun au site.
+
+Le navigateur reçoit des fichiers déjà générés. Quand un visiteur clique sur un lien, il ouvre une autre page. Ce clic ne relance aucun template sur le serveur.
+
+## Le contexte de chaque page
+
+Le **[contexte](/fr/reference/glossary/#contexte)** d’un template est l’ensemble des données que celui-ci peut lire pendant le rendu. Prenons les trois adresses de notre site.
+
+| Page à générer | Données à utiliser |
 | --- | --- |
-| `rawName` | `01 Mon entrée`, le nom sur le disque |
-| `path` | `Ma collection/01 Mon entrée`, le chemin de l’entrée depuis la racine du site |
-| `name` | `Mon entrée`, le nom sans numéro |
-| `slug` | `mon-entree`, l’identifiant court de l’entrée |
-| `route` | `/ma-collection/mon-entree/`, l’adresse que les liens utilisent |
+| Accueil `/` | `collections` contient **Ma collection**. Les entrées hors collection se trouvent dans `rootEntries`. |
+| Index `/ma-collection/` | `collection` désigne **Ma collection**. La liste `entries` contient **Mon entrée**. |
+| Entrée `/ma-collection/mon-entree/` | `entry` désigne **Mon entrée**. La liste `blocks` fournit son bloc de texte. |
 
-Le fichier `_public/_model/site.json` donne une [vue d’ensemble du site](/fr/reference/model-and-history/#retrouver-les-entrees-et-les-index). Les fichiers sous `entries` détaillent les entrées des collections. Sous `indexes`, vous retrouverez les blocs de l’accueil.
+L’accueil et l’index de la collection peuvent eux aussi avoir des blocs. Le dossier spécial `index` sert à leur en donner.
 
-Gardez `_model` sur votre ordinateur, car ces fichiers peuvent révéler des chemins locaux.
+Sur les trois pages, `site.title` donne le titre du site et `model` permet de consulter le modèle complet. Pour afficher une liste publique, partez de la liste préparée pour cette page. Elle tient compte des entrées que l’auteur a retirées des listes.
+
+### Quand une boucle change de contexte
+
+Sur l’index, vous voulez écrire un lien par entrée. Le template part de la page, où il trouve la liste `entries`. Pendant chaque tour de boucle, il lit **une entrée de cette liste**.
+
+<figure class="scope">
+  <div><b>Index de Ma collection</b><code>entries</code>
+    <div><b>Première entrée</b><code>name → Mon entrée</code><code>route → /ma-collection/mon-entree/</code></div>
+  </div>
+  <figcaption>Dans la boucle, le nom et l’adresse sont ceux de l’entrée. À la fin de la boucle, le template retrouve le contexte de l’index.</figcaption>
+</figure>
+
+Sur la page de l’entrée, on parcourt plutôt `blocks`. Le contexte de chaque tour est alors **un bloc**. C’est à cet endroit qu’on peut lire le HTML du texte. [Voir les expressions Handlebars correspondantes](/fr/reference/template-context/#lire-les-donnees-dans-une-boucle).
 
 ## Suivre un bloc
 
-Dans `01 Texte.md`, remplacez `**trois pots**` par `**quatre pots**`. Enregistrez et comparez ces trois endroits.
+Imaginons que vous ajoutiez cette phrase dans `01 Texte.md`.
 
-1. Dans le JSON de l’entrée, `blocks[0].content.raw` contient les astérisques tels que vous les avez saisis.
-2. Dans `blocks[0].content.html`, le même texte est entouré de balises `<strong>`. webette a converti le Markdown.
-3. Dans `_public/ma-collection/mon-entree/index.html`, vous retrouvez ce HTML à l’endroit de la boucle `{{#each blocks}}` du [layout de l’entrée](/fr/developers/first-site/#afficher-les-index-et-l-entree).
+```md
+Un sachet de graines, un peu de terre et **trois pots**.
+```
 
-Rétablissez « trois pots ». Une modification dans `_public` serait perdue au prochain build. Modifiez toujours le fichier d’origine.
+Le passage en gras prend trois formes au cours du build.
+
+| Où les lire | Ce qu’on trouve |
+| --- | --- |
+| Fichier et champ `content.raw` du bloc | `**trois pots**` |
+| Champ `content.html` du même bloc | `<strong class="webt-md">trois pots</strong>` dans le paragraphe |
+| Page dans le navigateur | **trois pots** |
+
+Le moteur interprète le Markdown. Le template décide où insérer le résultat dans la page.
+
+## Ouvrir les données de l’entrée
+
+Après un build local, vous pouvez inspecter une copie du modèle dans `_public/_model`. C’est utile si le template affiche une valeur différente de celle que vous attendiez.
+
+- `site.json` donne la [vue d’ensemble du site](/fr/reference/model-and-history/#retrouver-les-entrees-et-les-index).
+- `entries/ma-collection/mon-entree.json` décrit notre entrée. Son premier bloc se trouve dans `blocks[0]`.
+- `indexes` contient les données des index auxquels vous avez donné des blocs.
+
+Modifiez les fichiers d’origine. Un nouveau build remplace les fichiers générés, y compris les exports JSON.
+
+## Changer le nom du dossier
+
+Pour le dossier `01 Mon entrée`, webette conserve le nom complet dans `rawName`, le nom sans numéro dans `name` et la forme courte `mon-entree` dans `slug`. La [route](/fr/reference/glossary/#route) donne l’adresse de la page.
+
+Changer le numéro modifie l’ordre par défaut. Renommer le dossier en `01 Mon entrée renommée` change aussi la route de cet exemple. Pour changer le titre tout en gardant les liens existants, utilisez [name.webt](/fr/features/names-and-descriptions/#changer-le-titre).
 
 ## Choisir où intervenir
 
-| Ce que vous voulez changer | Où intervenir |
-| --- | --- |
-| Le lien dans la liste | `layout/index.hbs` boucle sur `entries` et utilise `route`. |
-| Le titre sans toucher au lien | [name.webt](/fr/features/names-and-descriptions/#changer-le-titre) fournit une valeur à `displayName`. |
-| La présentation d’un bloc | Un [partial](/fr/developers/templates/#creer-un-partial) peut être partagé par les layouts. |
-| Une valeur calculée avant le rendu | Un [hook de plugin](/fr/developers/plugin/#choisir-un-hook) peut compléter les données d’une entrée. |
-
-Arrêtez l’aperçu avec **Ctrl+C** dans le terminal. On va maintenant [réunir les deux boucles de rendu](/fr/developers/templates/#creer-un-partial).
+- **Le texte de l’entrée** se modifie dans son bloc Markdown.
+- **Les liens de la collection** se construisent dans le layout d’index, à partir de `entries`.
+- **Le rendu d’une photo** peut être partagé par plusieurs layouts dans un [partial](/fr/reference/glossary/#partial).
+- **Le temps de lecture** peut être calculé une fois par entrée dans un [hook](/fr/reference/glossary/#hook) de plugin, puis affiché dans les deux layouts.

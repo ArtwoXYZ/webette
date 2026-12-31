@@ -1,41 +1,40 @@
 # Organize menus and indexes
 
-Open [My site](/concept/start/#open-the-sample-cartridge). Click **My collection** in the **menu** on the home page. The **[collection index](/reference/glossary/#index)** lists the [entries](/reference/glossary/#entry) in the collection. Add an entry and its link will appear here.
+The **menu** links to different parts of the site. A **[collection index](/reference/glossary/#index)** is a page that lists the entries in one collection.
+
+On a portfolio, for example, the menu might include a “Projects” link. Following it opens a page that introduces the collection and lists the projects.
 
 ## Introduce a collection
 
-1. Open `My collection` and create an `index` folder next to `01 My entry`.
-2. Save the text below in `My collection/index/01 Introduction.md`.
-3. In **Test → Website**, open **My collection**.
+To put an introduction above the list, create a folder called `index` **inside** the collection. Put a text block in it.
+
+<figure class="example">
+  <div class="files"><b>My collection</b><span class="folder new">index</span><span class="inside">01 Introduction.md</span><span class="folder">01 My entry</span></div>
+  <div class="paper"><b>My collection</b><span>This is where I write about the plants I grow in my kitchen.</span><span class="sample-link">My entry</span></div>
+  <figcaption>The index folder gives the collection page its own content. It adds no entry to the list.</figcaption>
+</figure>
+
+This is the text of `01 Introduction.md` in the example.
 
 ```md
 This is where I write about the plants I grow in my kitchen.
 ```
 
-The sentence appears between the **My collection** heading and the first link. The menu has no extra “index” link.
+The name `index` is reserved. At the top level, it supplies the blocks for the home page. In a collection, it supplies the blocks for that collection’s index. The [theme](/reference/glossary/#theme) decides where they appear.
 
-```text
-My collection/
-├── index/
-│   └── 01 Introduction.md
-└── 01 My entry/
-    └── 01 Text.md
-```
-
-If the list disappears, check the file location.
-
-A text file directly inside `My collection` can turn the collection into an **entry**. Its subfolders then become groups of blocks.
-
-Move the introduction into `My collection/index` to bring the list back.
+> [!CHECK]
+> Has the list disappeared? Putting a text block directly in the collection folder can turn it into an entry. Move the block into the `index` subfolder.
 
 ## Choose the menu links
 
-- To [add My page](/concept/everything-is-a-folder/#create-my-page) to the home page, create its folder next to `My collection`.
-- To show **My writing** in place of **My collection**, enter the new title in `My collection/name.webt`. The address stays `/my-collection/`.
-- To reorder the entries, [number their folders](/cookbook/write-a-first-post/#change-the-order). To remove an entry from the list while keeping its URL, [add `unlisted.webt`](/features/draft-ignore-and-unlisted/#share-a-page-by-address).
+An automatic menu follows the organization of the site. The theme chooses how many levels to show.
+
+- To add a top-level page, put the entry folder alongside your collections.
+- To show another title, add a [name.webt file](/features/names-and-descriptions/#change-the-title) to the entry or collection.
+- To keep an entry accessible at its address and leave it off lists, use [unlisted.webt](/features/draft-ignore-and-unlisted/#share-a-page-by-address).
 
 ## Hand-pick links
 
-For a selection of links independent of the menu, [write a reading list in Markdown](/cookbook/make-a-reading-list/#choose-your-links).
+By default, the number at the start of a folder name sets its position in a list. For example, `01 My entry` comes before `02 My other entry`.
 
-Building a theme? The [`menu` helper](/reference/navigation-plans/#automatic-menu) builds a list from your folders. To let authors choose labels and nesting, have the template render [`navigation.webt` blocks](/reference/navigation-plans/#manual-list) as well.
+If the theme offers a hand-picked menu, the [navigation plan](/reference/navigation-plans/) sets its links and their order. Another option is to gather selected links in a text block.

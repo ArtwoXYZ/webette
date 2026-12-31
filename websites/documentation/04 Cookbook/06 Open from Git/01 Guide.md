@@ -1,10 +1,10 @@
 # Open a site from Git
 
-A Git repository holds project files and their history. The [console](/reference/glossary/#console) can copy a repository to your computer and fetch changes later.
+A Git repository holds project files and their history. The [webette console](/reference/glossary/#console) can copy a repository to your computer and fetch changes later.
 
 You can close webette and keep editing your files offline.
 
-If you already have a folder and just want to see the site, choose **Folder → Choose a folder…**. To follow repository changes in the console, [install Git](https://git-scm.com/install/) and restart webette.
+If you already have a folder and just want to see the site, choose **Folder → Choose a folder…**. To follow repository changes in the app, [install Git](https://git-scm.com/install/) and restart webette.
 
 ## Open a local copy
 
@@ -45,7 +45,7 @@ This updates your local copy. To update the site visitors see, [publish it](/coo
 ## If a site is missing or Git stops
 
 - **No site detected**. webette looks for tracked `webette.config.ts` files without running them. Check your branch and whether Git tracks the file. For a site without a config, choose **Use as site**.
-- **Local changes**. Review the files and save your work in Git. If the copies have diverged, reconcile their histories in your Git client. The console can update a branch when it can fast-forward.
+- **Local changes**. Review the files and save your work in Git. If the copies have diverged, reconcile their histories in your Git client. The app can update a branch when it can fast-forward.
 - **Generated files in the list**. If you maintain the repository, add these lines to `.gitignore`. They apply to new files. You can track `webette.settings.json` to share the site settings between computers.
 
 ```text

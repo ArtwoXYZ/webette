@@ -6,7 +6,7 @@
 
 Download the [Portfolio cartridge](https://hub.webette.org/starters/portfolio/) and [insert the ZIP](/concept/learn-more/#insert-the-zip). Name the folder `my-portfolio`.
 
-The console lists four [plugins](/reference/glossary/#plugin) for dates, backgrounds, video covers and the logo. Accept them only if you trust the [cartridge](/reference/glossary/#cartridge).
+The app lists four [plugins](/reference/glossary/#plugin) for dates, backgrounds, video covers and the logo. Accept them only if you trust the [cartridge](/reference/glossary/#cartridge).
 
 Choose **Test → Website**. Mica is a French site. The paths below start at `my-portfolio` and keep the original French folder names so you can find them. An English guide is also available under **Settings → Site guide**.
 
@@ -16,20 +16,19 @@ Choose **Test → Website**. Mica is a French site. The paths below start at `my
 2. Drop in two pictures with very different colors. Name them after what they show, starting with a number. The rest of the name supplies a description for screen readers.
 3. Return to the portfolio home page. Open the first picture. The arrow keys now move between pictures in this project. **Escape** closes the viewer.
 
-```text
-Projets/
-└── 00 My project/
-    ├── 01 Blue house.jpg
-    └── 02 Yellow door.jpg
-```
+<figure class="example">
+  <div class="files"><b>Projets</b><span class="folder new">00 My project</span><span class="inside">01 Blue house.jpg</span><span class="inside">02 Yellow door.jpg</span></div>
+  <div class="swatches" role="img" aria-label="A house and a door on a blue background that matches the first picture."><span></span><span></span></div>
+  <figcaption>In Portfolio, each project is an entry in the Projets collection. Its first picture sets the background color.</figcaption>
+</figure>
 
-To try the other background, change `02` to `00` in the door’s file name. After the build it comes before the house.
+To try the other background, change `02` to `00` in the door’s file name. The door comes before the house and the background takes on its color.
 
 The [image color plugin](https://hub.webette.org/plugins/image-color/) has already calculated the new background by the time the browser receives the page. Restore `02`.
 
 ## Edit the project details
 
-In `Projets/00 My project`, create any of these files you need.
+In your project folder, create any of these files you need.
 
 | File | What to write |
 | --- | --- |

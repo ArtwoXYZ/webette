@@ -8,7 +8,7 @@ Pour une simple sélection de liens sans toucher au thème, [écrivez une liste 
 
 ## Menu automatique
 
-Une fois le partial créé, placez ce bloc dans le wrapper pour obtenir un menu sur toutes les pages. Dans [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel), retirez alors le bloc `{{#menu}}…{{/menu}}` du layout `index.hbs` pour éviter le doublon à l’accueil.
+Créez d’abord le [partial qui affiche les liens](#rendu-des-liens). Ajoutez cet appel au [wrapper](/fr/reference/glossary/#wrapper) pour afficher le menu sur toutes les pages. Si un layout contient déjà une boucle `{{#menu}}…{{/menu}}`, retirez-la pour éviter d’afficher le menu deux fois.
 
 ```hbs
 {{#menu}}
@@ -24,9 +24,11 @@ Sans numéro, avec des sens différents ou avec un tri par date, les entrées pr
 
 ## Liste manuelle
 
-Dans `Ma collection/01 Mon entrée/navigation.webt`, cet exemple crée un titre de groupe, un lien de collection et un lien vers l’entrée sous un autre intitulé. Le thème du cours doit d’abord [afficher le bloc](#afficher-un-bloc-navigation).
+Prenons le dossier `01 Mon entrée` dans `Ma collection`. Créez-y `navigation.webt` pour ajouter un menu au contenu de cette entrée. Vérifiez que le thème sait [afficher un bloc de navigation](#afficher-un-bloc-navigation).
 
-```text
+Ce menu contient un titre de groupe, un lien vers la collection et un autre vers l’entrée. Le texte de chaque lien peut différer du nom du dossier.
+
+```navigation
 name: À lire
 - title: Mes semis
   - collection: Ma collection
@@ -43,7 +45,7 @@ Au début du fichier, la première valeur `name:` non vide donne `content.data.n
 
 Pour limiter la liste automatique à la collection courante, placez ce contenu dans le même fichier à la place du précédent.
 
-```text
+```navigation
 name: Dans cette collection
 mode: collection
 collection: current
@@ -61,7 +63,7 @@ Vous pouvez remplacer `current` par `Ma collection`. Placez les options avant le
 | `exclude collections: ma-collection` | `excludeCollections="ma-collection"` | Retire une collection. Séparez plusieurs slugs par des virgules. |
 | `exclude entries: ma-collection/mon-entree` | `excludeEntries="ma-collection/mon-entree"` | Retire cette entrée. Un slug sans collection vise toutes ses occurrences. |
 | `include drafts: false` | `includeDrafts=false` | Écarte les brouillons de l’aperçu. |
-| `include unlisted: true` | `includeUnlisted=true` | Inclut les entrées hors menu. À réserver aux listes qui doivent les montrer. |
+| `include unlisted: true` | `includeUnlisted=true` | Inclut les entrées marquées `unlisted.webt`. À réserver aux listes qui doivent les montrer. |
 
 ## Rendu des liens
 

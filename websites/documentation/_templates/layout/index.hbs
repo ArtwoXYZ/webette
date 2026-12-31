@@ -2,21 +2,13 @@
   <h1>{{displayName collection}}</h1>
   <p>{{collection.description}}</p>
   {{#with (manual)}}
-    {{#if examples}}
+    {{#each section.groups}}
+      {{#if title}}<h2 id="{{id}}">{{title}}</h2>{{/if}}
       <ol class="topics">
-        {{#each @root.entries}}
-          <li><a href="{{route}}">{{displayName}}</a><p>{{description}}</p></li>
+        {{#each pages}}
+          <li>{{#if number}}<span class="number" aria-hidden="true">0{{number}}</span>{{/if}}<a href="{{route}}">{{displayName}}</a><p>{{description}}</p></li>
         {{/each}}
       </ol>
-    {{else}}
-      {{#each section.groups}}
-        {{#if title}}<h2 id="{{id}}">{{title}}</h2>{{/if}}
-        <ol class="topics">
-          {{#each pages}}
-            <li>{{#if number}}<span class="number" aria-hidden="true">0{{number}}</span>{{/if}}<a href="{{route}}">{{displayName}}</a><p>{{description}}</p></li>
-          {{/each}}
-        </ol>
-      {{/each}}
-    {{/if}}
+    {{/each}}
   {{/with}}
 </article>

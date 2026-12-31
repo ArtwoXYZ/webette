@@ -2,6 +2,8 @@
 
 `webette.tool.ts` fournit les valeurs communes aux sites que vous traitez avec la même installation. Pour choisir les templates, les plugins ou le tri d’un seul site, ouvrez [webette.config.ts](/fr/reference/site-configuration/#fichier-minimal).
 
+Pour changer le port d’aperçu d’un seul site, utilisez les [réglages du site](/fr/reference/site-settings/#apercu). Pour le temps d’un seul lancement, l’option [`--port` de la CLI](/fr/reference/command-line/#lancer-un-apercu) suffit. Modifiez `webette.tool.ts` si vous voulez choisir le port par défaut pour tous vos sites.
+
 ## Quel fichier est lu ?
 
 Si `WEBETTE_TOOL_CONFIG` est défini, il désigne le fichier à charger. Utilisez un chemin absolu ou relatif au dossier du terminal. Sinon, le moteur cherche `webette.tool.ts` dans cet ordre.
@@ -64,4 +66,4 @@ Les [plugins qui produisent des fichiers](/fr/reference/write-a-plugin/#ongenera
 
 Dans un clone, [le fichier du dépôt](https://tangled.org/artwo.xyz/webette/blob/main/packages/engine/webette.tool.ts) choisit `4173`, `300` ms pour le regroupement des modifications et `replace-files`. Il active aussi les deux fichiers serveur.
 
-Les [réglages de la console](/fr/reference/site-settings/#ou-sont-enregistres-mes-choix) peuvent remplacer les valeurs correspondantes pour un seul site. Les options de la [CLI](/fr/reference/glossary/#cli) ont le dernier mot pour une commande.
+Les [réglages de l’application webette](/fr/reference/site-settings/#ou-sont-enregistres-mes-choix) peuvent remplacer les valeurs correspondantes pour un seul site. Les options de la [CLI](/fr/reference/glossary/#cli) ont le dernier mot pour une commande.

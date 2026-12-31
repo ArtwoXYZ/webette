@@ -1,10 +1,10 @@
-# Create the site theme
+# Create the theme and menu
 
-On [the site from the first lesson](/developers/first-site/#run-a-build), `index.hbs` and `entry.hbs` use the same loop to display text. Supporting images would mean editing that loop twice.
+On [the site you just built](/developers/first-site/#run-a-build), `index.hbs` and `entry.hbs` use the same loop to display text. Supporting images would mean editing that loop twice.
 
 Let’s move it into a shared file.
 
-If `serve` is running, stop it with **Ctrl+C**. Paths below start at `my-site`. Each snippet is a complete file.
+Paths below start at `my-site`. Each snippet is a complete file.
 
 ## Create a partial
 
@@ -93,7 +93,7 @@ On the home page, the [`menu` helper](/reference/navigation-plans/#automatic-men
 
 ## Link the CSS in the wrapper
 
-Keep the structure of the [wrapper from the first lesson](/developers/first-site/#put-the-wrapper-together). Add a header and a link to the style sheet.
+Keep the structure of the [site wrapper](/developers/first-site/#put-the-wrapper-together). Add a header and a link to the style sheet.
 
 The style sheet is one of the theme’s [assets](/reference/glossary/#asset). The helper `{{asset 'style.css'}}` produces `/assets/style.css` using the [paths in the site configuration](/reference/site-configuration/#templates-and-assets).
 
@@ -189,5 +189,3 @@ bun run packages/engine/src/cli.ts serve ../my-site --port 0
 3. Remove the test photo and press **Ctrl+C** to stop the server.
 
 ![The entry after removing the photo, with the site header, My collection link, title and two paragraphs.](/assets/downloads/label-en.png)
-
-Compare your files with [My site (ZIP)](/assets/downloads/my-site.zip). It’s the same [theme](/reference/glossary/#theme), ready to open in the console. Next, [calculate the reading time](/developers/plugin/#choose-a-hook) before rendering the entry.

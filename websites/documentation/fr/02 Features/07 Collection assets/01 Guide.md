@@ -4,15 +4,13 @@ Pour afficher une photo sur `/ma-collection/` au-dessus de la liste des entrées
 
 ## Préparer le dossier
 
-Dans [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel), créez `_assets` dans `Ma collection` et placez-y une photo. Le nom commence par un trait de soulignement. Cette photo appartient à la collection. Elle ne crée aucune entrée dans la liste.
+À l’intérieur de la collection, créez un dossier `_assets` et placez-y une photo. Ce nom réservé indique à webette de ranger l’image dans `collection.assets`. La liste `entries` garde uniquement les entrées de la collection.
 
-```text
-Ma collection/
-├── _assets/
-│   └── 01 Ma couverture.jpg
-└── 01 Mon entrée/
-    └── 01 Texte.md
-```
+<figure class="example">
+  <div class="files"><b>Ma collection</b><span class="folder new">_assets</span><span class="inside">01 Ma couverture.jpg</span><span class="folder">01 Mon entrée</span></div>
+  <div class="paper"><b>Ma collection</b><span class="photo" role="img" aria-label="Trois pots près de la fenêtre"></span><span class="sample-link">Mon entrée</span></div>
+  <figcaption>La couverture appartient à la collection. Le layout de l’index lui donne une place entre le titre et la liste.</figcaption>
+</figure>
 
 ## Afficher la première image
 

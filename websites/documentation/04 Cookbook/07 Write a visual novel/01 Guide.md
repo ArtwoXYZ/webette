@@ -14,13 +14,19 @@ The script for this exercise is under `index/en`. Names such as “Platform nine
 2. Press **M** for the **Scene map**. Above the diagram, find the current file path and line number. Select **Platform nine** to restart the scene.
 3. In your site folder, open `index/en/01 Platform nine`. The game reads `01 The ticket.txt` and then `02 Midnight.txt`. The last two lines of that second file are the two choices on screen.
 
-Each numbered folder is a scene. You can split the lines of a scene across several numbered files. The end of the last file determines what comes next.
+<figure class="example">
+  <div class="files"><b>en</b><span class="folder">01 Platform nine</span><span class="inside">01 The ticket.txt</span><span class="inside">02 Midnight.txt</span></div>
+  <div class="files"><b>en</b><span class="folder new">09 The kiosk</span><span class="inside new">01 Paper.txt</span></div>
+  <figcaption>Platform nine spans two files. The new scene, The kiosk, fits in one. Both scene folders belong in the same language folder.</figcaption>
+</figure>
+
+In this cartridge, each numbered folder is a scene. File numbers set the reading order **within** the scene. The end of the last file or the player’s choice determines which scene comes next.
 
 ## Create the scene
 
 In `index/en`, make a folder called `09 The kiosk`. Create `01 Paper.txt` inside that folder and paste these lines.
 
-```text
+```scene
 @bg quai
 @music minuit
 @left malo
@@ -43,7 +49,7 @@ Save. On the **Scene map**, the kiosk appears as an unlinked scene. You can alre
 
 At the end of `index/en/01 Platform nine/02 Midnight.txt`, add this line after the two existing choices.
 
-```text
+```scene
 - Buy a paper -> The kiosk
 ```
 
@@ -55,7 +61,7 @@ Each choice starts with `-`. To continue without a choice, use a single arrow su
 
 In `index/en/02 The board/01 The letters.txt`, add these lines just before `@shake screen`.
 
-```text
+```scene
 @if The kiosk
 In the picture on the front page, I’m already holding the key.
 @endif
