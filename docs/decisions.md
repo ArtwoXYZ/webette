@@ -13,6 +13,11 @@ choice would otherwise be re-debated; remove one when it stops being true.
   locally and the same files work after a manual extraction. The desktop
   app uses fflate because the packaged Bun version cannot read ZIPs with
   its built-in archive API. The engine has no ZIP dependency.
+- **A cartridge declares its own theme.** Read the JSON object after
+  `export default` in `webette.config.ts` as data. Both packaging and
+  insertion check the files named by the author. A sample filename or
+  image size is never a format requirement. This lets the console inspect
+  a site before running its code.
 - **Trust a complete cartridge once per insertion.** A template can depend
   on every plugin in the folder. Showing the list and accepting or ejecting
   the whole cartridge keeps the author's site intact. The console checks

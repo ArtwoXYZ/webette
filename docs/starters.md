@@ -62,11 +62,41 @@ bun run scripts/pack-cartridge.ts ../my-site --config
 bun run scripts/pack-cartridge.ts ../my-site ../my-site.zip
 ```
 
-The first command prints the required `webette.config.ts`. Compare it with
-your copy before packaging. The second checks the plugin headers and the
-console's ZIP rules without running the site. It writes a new file outside
-the project. Remove private notes, settings and drafts from the copy first.
-Test the ZIP by inserting it into a fresh folder and building the site.
+The first command prints an example `webette.config.ts` based on the
+manifest. Keep your file if you already have one. The second command
+checks the configured paths, plugin headers and archive without running
+the site. It writes a new ZIP outside the project. Remove private notes,
+settings and drafts from the copy first. Insert the ZIP into a fresh
+folder and build the site before sharing it.
+
+## Site configuration
+
+Both formats use `export default` followed by a JSON object and an
+optional semicolon in `webette.config.ts`. Use double quotes around keys
+and strings. Keep imports, expressions and functions out of this file so
+the console can read the settings before you trust the cartridge. This
+restriction only applies to the shared ZIP. An ordinary site can use
+TypeScript.
+
+Set `site.title` and `site.lang` to the values in the manifest. Choose
+the other settings for your site, including image sizes, sorting and
+plugin options. Set `templates.root` to the folder containing the theme.
+All paths below start in that folder.
+
+| Setting | What to include |
+| --- | --- |
+| `templates.default.wrapper` | The Handlebars file that wraps the HTML document |
+| `templates.default.layout` | The layout for an entry, e.g. `layout/entry.hbs` |
+| `templates.default.index` | The layout for an index |
+| `templates.default.notFound` and `templates.default.accessForbidden` | The layouts for missing and restricted pages |
+| `templates.custom` | Any layouts assigned to specific indexes or entries |
+| `templates.assets.dir` | The folder for styles, fonts and other browser assets, if used |
+
+The engine registers the `.hbs` files directly inside `layout/`. Choose
+their names. For instance, if `templates.root` is `_theme` and
+`templates.default.layout` is `layout/project.hbs`, include
+`_theme/layout/project.hbs` in the ZIP. More than one role can reference
+the same file. Use relative paths that stay inside the project.
 
 ## Distribution
 
@@ -92,10 +122,8 @@ the ZIP is the root of a single site, with no enclosing directory.
 | `_starter/manifest.json` | UTF-8 metadata, up to 4 KiB |
 | `_starter/label.png` | Actual preview of the home page. Up to 1600 × 1200 pixels and 1 MiB. The hub and console share this file. |
 | `README.md` | Instructions for the first edit and credits |
-| `webette.config.ts` | Literal settings for the title, language, templates and assets |
-| `_templates/wrapper/wrapper.hbs` | Page wrapper |
-| `_templates/layout/` | `index.hbs`, `post.hbs`, `not-found.hbs`, `access-forbidden.hbs` |
-| `_templates/assets/` | Stylesheets, images and fonts |
+| `webette.config.ts` | [Site configuration](#site-configuration) |
+| Theme folder | The wrapper, layouts and assets referenced by the configuration |
 | Other folders | Content to open and edit |
 
 Read the [example manifest](../starters/blog/_starter/manifest.json).
@@ -109,9 +137,7 @@ For an uncropped picture, use 880 × 580 pixels. The console and the hub
 fill the label from the top centre, cropping any excess at the bottom or
 sides. Leave the name out of the picture. It appears just underneath.
 
-The configuration must match the literal output of
-[`starterConfig`](../packages/app/src/shared/cartridge.ts) for these
-two fields. Keep custom code out of the ZIP. The recipient can edit the
+Use format 1 for a site without plugins. The recipient can edit the
 site and add plugins after installation.
 
 Limits are 16 MiB compressed, 64 MiB uncompressed and 256 ZIP entries.
@@ -128,15 +154,19 @@ Start with the same files and limits as format 1. Set `format` to `2`
 and add a non-empty `plugins` array to the
 [manifest](../starters/portfolio/_starter/manifest.json). List each plugin
 once, in the order it runs. Use lowercase letters, digits and hyphens,
-starting with a letter. For example, `"plugins": ["image-color"]` requires
-`_plugins/image-color/image-color.js`. The engine requires a
-[README header](https://doc.webette.org/developers/plugin/#describe-the-plugin)
-in each plugin folder. The ZIP can also contain `LICENSE.txt` and `NOTICE.txt`
-beside the module and its `README.md`.
+starting with a letter.
 
-The [configuration](../starters/portfolio/webette.config.ts) must match
-`starterConfig(manifest)`, including the image sizes and the plugin paths.
-Browser scripts belong in `_templates/assets/`. The ZIP can also contain
+In [the configuration](../starters/portfolio/webette.config.ts), use the
+same order for `plugins`. For an explicit list of paths, each plugin ID
+comes from the module filename. For example, `"_plugins/image-color/image-color.js"`
+has the ID `image-color`. With `"plugins": { "dir": "_plugins" }`, use one
+subfolder per plugin with one `.js` module inside. List the folder names
+in alphabetical order in the manifest.
+
+Put a [README header](https://doc.webette.org/developers/plugin/#describe-the-plugin)
+in `README.md` beside each module. You can include `LICENSE.txt` and
+`NOTICE.txt` there too. Keep browser scripts in the configured assets
+folder, separate from the plugins. The ZIP can also contain
 MP4 and WebM video, MP3, WAV, Ogg, FLAC, M4A and AAC audio, and a
 `logo.svg`, `symbole.svg` or `icone.svg` in `_logo`.
 The console compares the manifest, paths and configuration before showing
