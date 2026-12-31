@@ -80,4 +80,4 @@ Cliquez sur **Grands caractères**. Les paragraphes héritent de la nouvelle tai
 Ce choix dure le temps de la page. En suivant un lien vers une autre page, vous retrouvez la taille d’origine. Si le script manque, le bouton reste caché.
 
 > [!NOTE]
-> `reading.js` s’exécute dans le navigateur. Vous pouvez l’utiliser sur un site ordinaire sans plugin. Pour distribuer le site, vérifiez [quels fichiers le ZIP d’une cartouche accepte](/fr/reference/cartridge-format/).
+> `reading.js` s’exécute dans le navigateur. Vous pouvez publier le site avec ce script. Pour le partager en cartouche, il faut le format 2, qui exige aussi un plugin. Si votre site n’en utilise aucun, [partagez une archive ordinaire](/fr/reference/cartridge-format/#partager-un-site-sans-plugin).

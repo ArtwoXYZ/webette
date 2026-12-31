@@ -4,6 +4,10 @@ A dotted underline in the manual links a term to its definition. Use your browse
 
 ## Site content
 
+### webette
+
+A tool that reads a site’s folders and builds HTML pages. The [webette console](#console) and [CLI](#cli) use the same [engine](#engine). Once the pages are online, visitors can read them without installing webette.
+
 ### Site folder
 
 The folder that holds everything you need to rebuild your site. In the course it’s `my-site`. It contains `webette.config.ts`, your content and the theme. [Find the folder to keep](/concept/build-and-test/#which-folder-should-i-keep).
@@ -35,6 +39,14 @@ A way to format plain text with familiar punctuation. Write `**three pots**` in 
 ### .webt file
 
 A file that gives webette an instruction. [Each .webt file](/reference/webette-files/) has a specific role. For example, [`name.webt`](/features/names-and-descriptions/#change-the-title) sets the title to display. Other files such as [`draft.webt`](/features/draft-ignore-and-unlisted/#keep-a-draft) take effect just by being there.
+
+### Draft
+
+An entry you can read in the preview that will be left out of the next public copy. [Put `draft.webt` in the entry](/features/draft-ignore-and-unlisted/#keep-a-draft). A cartridge can still include its files.
+
+### Unlisted
+
+An unlisted entry keeps its public page. Its link disappears from automatic listings. [See how `unlisted.webt` works](/features/draft-ignore-and-unlisted/#share-a-page-by-address) on an entry or a collection.
 
 ### Tag
 

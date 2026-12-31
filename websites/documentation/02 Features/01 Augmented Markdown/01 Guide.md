@@ -85,7 +85,9 @@ Suppose you want to open **My entry** at the line `## My heading` in the block a
 
 The browser opens the entry page and moves to the heading. The end of the address, `#my-heading`, identifies that place on the page. It’s called an **anchor**.
 
-On the same page, `[Go to this section](#my-heading)` is enough. If you use the heading twice, the second anchor is `#my-heading-2`.
+On the same page, `[Go to this section](#my-heading)` is enough.
+
+If **My heading** appears again in a second text block in this entry, webette gives it the anchor `#my-heading-2`. Numbering follows the order of the headings across files. Moving blocks can therefore change which passage a link opens. Give each section a distinct heading if you plan to share a link to it.
 
 To reach the second heading from another entry, use its full anchor.
 

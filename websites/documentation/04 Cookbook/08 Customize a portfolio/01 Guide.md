@@ -6,7 +6,16 @@
 
 Download the [Portfolio cartridge](https://hub.webette.org/starters/portfolio/) and [insert the ZIP](/concept/learn-more/#insert-the-zip). Name the folder `my-portfolio`.
 
-The app lists four [plugins](/reference/glossary/#plugin) for dates, backgrounds, video covers and the logo. Accept them only if you trust the [cartridge](/reference/glossary/#cartridge).
+Before confirming, compare the names under **Included plugins** with the ones for this cartridge.
+
+| [Plugin](/reference/glossary/#plugin) | Role in Portfolio |
+| --- | --- |
+| `entry-dates` | Reads the date of each project. |
+| `image-color` | Calculates the background color from the first image. |
+| `media-covers` | Pairs each film with its cover. |
+| `site-logo` | Finds your logo or symbol. |
+
+Accept the [cartridge](/reference/glossary/#cartridge) only if you trust its source.
 
 Choose **Test → Website**. Mica is a French site. The paths below start at `my-portfolio` and keep the original French folder names so you can find them. An English guide is also available under **Settings → Site guide**.
 
@@ -35,7 +44,9 @@ In your project folder, create any of these files you need.
 | `description.webt` | One paragraph, such as “Two colors on the way to the market.” |
 | `tag.webt` | One tag per line, such as `photography` and `architecture` on separate lines. |
 | `created.webt` | A date such as `2025-07-10`. |
-| `01 Credits.md` | Links and credits in [Markdown](/features/augmented-markdown/#write-text). |
+| `04 Credits.md` | Links and credits in [Markdown](/features/augmented-markdown/#write-text). |
+
+In this example `01` and `02` are photos and `03` is a film. Portfolio groups text blocks in the details panel. The `04` prefix orders the credits among those texts and leaves the picture sequence unchanged.
 
 Press **I** or click **Infos**. The project title comes from the folder. Rename it `00 On the way` to see the change.
 

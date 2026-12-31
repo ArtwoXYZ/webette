@@ -71,9 +71,17 @@ In the picture on the front page, I’m already holding the key.
 
 Start from the platform. Go straight to the board.
 
-Use **Back** or **History** to return to the choice, then take the detour via the kiosk. The new line appears only on the second path.
+Use **Back** or **History** to return to the choice and visit the kiosk. The new line appears. Go back to the choice once more and head straight to the board. The line disappears because `@if` checks the path you just took.
 
-`@if` checks whether the reader has visited the named scene on the current path.
+<figure class="walk assembly">
+  <label><input type="checkbox"> Buy a paper before checking the board</label>
+  <ol aria-live="polite">
+    <li><b>01 Platform nine</b><span class="listed">Check the departure board</span><span class="extra">Buy a paper</span></li>
+    <li class="extra"><b>09 The kiosk</b>“Have you seen the date on that paper?”</li>
+    <li><b>02 The board</b>A key sticks out of the signal box. <span class="extra">“In the picture on the front page, I’m already holding the key.”</span></li>
+  </ol>
+  <figcaption>Both paths lead to the same file. Readers see the lines between <code>@if</code> and <code>@endif</code> only if they visited the kiosk.</figcaption>
+</figure>
 
 **Optional ending.** To end the game when the player buys the paper, replace `-> The board` in the kiosk scene with `@end Front page`. You’ll see that ending instead of the board. Restore `-> The board` to bring both paths back.
 
@@ -97,7 +105,7 @@ The [plugin README](https://tangled.org/artwo.xyz/webette/blob/main/starters/gam
 
 ## Make the game your own
 
-The first lines of `index/en/00 Title.txt` make up the title screen. A single line with your title is enough. To keep the example’s cover, include `@bg affiche` as well.
+To change the game title, write just `The Last Train` in `index/en/00 Title.txt`. To keep the cover image too, put the backdrop command on the line above it. The file then has two lines.
 
 ```scene
 @bg affiche
@@ -111,7 +119,12 @@ Without this file, the game uses the site title and the opening scene’s first 
 
 ## Test before publishing
 
-Use **Save**, move to another scene and choose **Load**. Saves stay in the browser, separately for each language and address. Renaming scenes or changing paths can invalidate old saves.
+Select **Save**, move to another scene and choose **Load**. The game resumes at the saved line.
+
+> [!NOTE]
+> **Can’t find a save?** Go back to the same browser, port and language. If **Test** uses a different port, the browser keeps a separate set of saves. The preview and the published game have their own saves too. A change to the site title or address can also affect the list.
+
+Renaming scenes or changing story paths can make an old save unusable.
 
 Stop **Test** and press **Build**. The build flags unreachable scenes and loops with no path to an ending. A loop with an exit is fine.
 

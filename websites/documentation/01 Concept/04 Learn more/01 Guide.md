@@ -26,7 +26,9 @@ Changing the app language leaves the site content in its original language.
 1. Download the ZIP from the cartridge page. Keep the archive intact.
 2. In the webette app, choose **Folder → Insert a cartridge…**, select the ZIP and click **Insert**.
 
-Before confirming, check who published the ZIP and where your copy came from. Compare the plugins the author lists with the ones the app shows. A familiar name doesn’t guarantee what’s inside the file. If someone forwarded the ZIP or you see an unexpected plugin, ask the author for the original.
+Before confirming, check who published the ZIP and where your copy came from. Compare the IDs under **Included plugins** with the author’s list. The webette console shows their names. It doesn’t display their code or guarantee what they do.
+
+To inspect a plugin before deciding, open the ZIP in an archive viewer. Find the plugin folder under `_plugins`. Read its `README.md` and `.js` file as text. A valid header only tells you that webette recognizes the plugin.
 
 > [!WARNING]
 > If a cartridge includes [plugins](/reference/glossary/#plugin), webette lists them before creating the site. They can run code on your computer. **Trust** applies to the whole cartridge. If you’re unsure, choose **Eject**.

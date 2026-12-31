@@ -4,15 +4,26 @@ Une [cartouche](/fr/reference/glossary/#cartouche) donne à quelqu’un **le sit
 
 ## Préparer le dossier
 
-Partez de `mon-site` avec son [plugin de temps de lecture](/fr/developers/plugin/#tester-le-plugin). Les commandes se lancent depuis le [dépôt webette](/fr/developers/first-site/#installer-le-moteur), à côté de `mon-site`.
+Vous venez de [tester le plugin de temps de lecture](/fr/developers/plugin/#tester-le-plugin) dans `mon-site`. Conservez cet original. Dans `atelier`, dupliquez le dossier et nommez la copie **`mon-site-partage`**.
+
+<figure class="walk">
+  <ol>
+    <li><b>mon-site</b>Votre travail<small>À conserver</small></li>
+    <li><b>mon-site-partage</b>La copie à préparer<small>Source du ZIP</small></li>
+    <li><b>mon-site-copie</b>Le site du destinataire<small>Créé à la fin du test</small></li>
+  </ol>
+  <figcaption>Les trois dossiers sont voisins dans atelier. Seul mon-site-partage servira à créer la cartouche.</figcaption>
+</figure>
 
 > [!WARNING]
-> Le ZIP contient aussi les brouillons, les notes privées et les photos qui n’apparaissent pas sur le site. Travaillez sur une copie et retirez ce que vous ne voulez pas distribuer. Supprimez aussi `webette.settings.json` de la copie.
+> Le destinataire recevra **même les brouillons**. Dans `mon-site-partage`, retirez les entrées privées avec tous leurs blocs, les notes et les photos que vous voulez garder pour vous. Marquer une entrée comme brouillon ne retire aucun fichier du ZIP.
 
-Gardez le thème et le plugin à leur place. Voici les fichiers à ajouter.
+Si vous avez personnalisé le site dans l’application, vérifiez [les réglages à transmettre](/fr/reference/site-settings/#ou-sont-enregistres-mes-choix). Retirez `webette.settings.json` de la copie. Gardez le thème et le plugin à leur place.
+
+Voici les fichiers à ajouter dans `mon-site-partage`. Créez tous les fichiers de la leçon dans cette copie. Lancez les deux commandes depuis le [dépôt `webette`](/fr/developers/first-site/#installer-le-moteur), dans `atelier`.
 
 ```text
-mon-site/
+mon-site-partage/
 ├── _starter/
 │   ├── manifest.json
 │   └── label.png
@@ -59,7 +70,7 @@ Pour les textes, les images et le thème de la leçon sur les templates, utilise
 
 ## Guider la première modification
 
-Le README est visible dans le dossier décompressé. Pour l’exercice, copiez aussi `LICENSE` et `NOTICE` du dépôt webette dans `mon-site` en les renommant `LICENSE.txt` et `NOTICE.txt`.
+Le README est visible dans le dossier décompressé. Pour l’exercice, copiez aussi `LICENSE` et `NOTICE` du dépôt webette dans `mon-site-partage` en les renommant `LICENSE.txt` et `NOTICE.txt`.
 
 Dans `NOTICE.txt`, ajoutez l’adresse du fichier `LICENSING.md` cité à la fin. Les destinataires pourront ainsi consulter les licences sans avoir le dépôt.
 
@@ -109,7 +120,7 @@ Si vous avez suivi la [leçon sur les plugins](/fr/developers/plugin/#activer-le
 Pour partir d’un exemple, cette commande lit votre manifeste et affiche une configuration possible. Elle ne modifie aucun fichier.
 
 ```sh
-bun run scripts/pack-cartridge.ts ../mon-site --config
+bun run scripts/pack-cartridge.ts ../mon-site-partage --config
 ```
 
 Vous pouvez choisir [vos noms de templates, vos réglages d’images et vos options de plugins](/fr/reference/cartridge-format/#configuration-du-site).
@@ -117,22 +128,26 @@ Vous pouvez choisir [vos noms de templates, vos réglages d’images et vos opti
 ## Créer le ZIP
 
 ```sh
-bun run scripts/pack-cartridge.ts ../mon-site ../mon-site.zip
+bun run scripts/pack-cartridge.ts ../mon-site-partage ../mon-site-partage.zip
 ```
 
 Cette commande vérifie la configuration et l’[en-tête du README de chaque plugin](/fr/developers/plugin/#decrire-le-plugin). Elle teste ensuite le ZIP avec le lecteur de l’application, sans lancer les plugins.
 
-Si la cartouche est acceptée, elle écrit `mon-site.zip` à côté de `mon-site`. Si le fichier existe, donnez un autre nom au ZIP.
+La commande crée `mon-site-partage.zip` dans `atelier`. Si le ZIP existe déjà, donnez un autre nom au dernier argument de la commande.
+
+Le script saute les dossiers `_public`, les noms commençant par un point et ceux qui finissent par `.log`. Il refuse `webette.settings.json` à la racine. Si vous avez choisi un autre dossier de sortie, écartez-le vous-même de la copie.
+
+**Avant de transmettre le ZIP**, ouvrez-le et inspectez son contenu. Vous devez retrouver `_templates`, `_plugins/reading-time` et les blocs à modifier. Vérifiez aussi les fichiers que le thème n’affiche jamais.
 
 [Diagnostiquer une cartouche refusée](/fr/reference/cartridge-format/#zip-refuse).
 
 ## Tester comme un destinataire
 
-1. Dans Webette Nightly, choisissez **Dossier → Insérer une cartouche…**. Sélectionnez votre ZIP puis cliquez sur **Insérer**.
+1. Dans Webette Nightly, choisissez **Dossier → Insérer une cartouche…**. Sélectionnez `mon-site-partage.zip` puis cliquez sur **Insérer**.
 2. Sous **Plugins inclus**, vérifiez que la liste contient `reading-time`. Les plugins s’exécutent sur votre ordinateur. Si vous connaissez et acceptez tout le code de la cartouche, cliquez sur **Faire confiance**. Sinon, choisissez **Éjecter**.
 3. Nommez le dossier `mon-site-copie` et cliquez sur **Choisir l’emplacement…**. Ouvrez **Réglages → Guide du site** et essayez la première modification.
 4. Dans **Test → Site web → Ma collection → Mon entrée**, vérifiez que le temps de lecture est présent. Vérifiez aussi que la phrase d’accueil de `mon-site` n’a pas changé.
 
 ![L’écran de confirmation indique le plugin reading-time et propose Éjecter ou Faire confiance.](block: 02 Trust.jpg)
 
-Vous avez maintenant deux projets indépendants. Pour diffuser votre cartouche, partagez le ZIP que vous venez de vérifier. Pour partager seulement le plugin, [séparez son dossier](/fr/reference/write-a-plugin/#distribuer-un-plugin).
+Pour diffuser votre cartouche, partagez le ZIP que vous venez de vérifier. Pour partager seulement le plugin, [séparez son dossier](/fr/reference/write-a-plugin/#distribuer-un-plugin).

@@ -26,7 +26,7 @@ Pour l’entretien de **Mon entrée** dans **Ma collection**, vous y trouverez l
 Pour remplacer l’enregistrement, modifiez le fichier d’origine dans l’entrée. webette refait la copie à chaque génération.
 
 > [!NOTE]
-> Vous pouvez publier le site avec son enregistrement ou sa vidéo. Si vous voulez aussi le distribuer sous forme de [cartouche](/fr/reference/cartridge-format/#partager-un-site-sans-plugin), seuls les ZIP au format 2 acceptent les fichiers audio et vidéo.
+> Un site avec cet entretien en MP3 ou MP4 peut être publié normalement. Pour le partager en cartouche, il faut le format 2, qui exige aussi un plugin. Si votre site n’en utilise aucun, [partagez une archive ordinaire du projet](/fr/reference/cartridge-format/#partager-un-site-sans-plugin).
 
 ## Si le lecteur manque ou reste muet
 
@@ -40,4 +40,4 @@ L’affiche est l’image que vous voyez avant de lancer une vidéo. Le [plugin 
 
 Le plugin utilise FFmpeg et ffprobe sur l’ordinateur qui génère le site. Par défaut, il choisit une image à une seconde du début, ou à mi-parcours pour un film de moins de deux secondes. L’affiche mesure au plus 720 pixels de large.
 
-Pour le thème, [régler la taille et ajouter l’affiche au lecteur](https://tangled.org/artwo.xyz/webette/blob/main/plugins/video/README.md).
+Vous créez un thème ? [Ajouter une affiche au lecteur](/fr/developers/media-in-templates/#ajouter-une-affiche-au-lecteur).

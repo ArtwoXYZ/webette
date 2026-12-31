@@ -71,9 +71,17 @@ Sur la photo du journal, la clé est déjà dans ma main.
 
 Repartez du quai. Consultez le tableau directement.
 
-Revenez au choix avec **Retour** ou **Historique**, puis passez par le kiosque. La phrase apparaît uniquement sur ce second chemin.
+Revenez au choix avec **Retour** ou **Historique**, puis passez par le kiosque. La phrase apparaît. Revenez une dernière fois au choix et allez directement au tableau. La phrase disparaît, car `@if` tient compte du chemin que vous venez de prendre.
 
-`@if` vérifie si le lecteur est passé par la scène indiquée sur son parcours actuel.
+<figure class="walk assembly">
+  <label><input type="checkbox"> Acheter le journal avant de consulter le tableau</label>
+  <ol aria-live="polite">
+    <li><b>01 Le quai</b><span class="listed">Consulter le tableau des départs</span><span class="extra">Acheter le journal</span></li>
+    <li class="extra"><b>09 Le kiosque</b>« Tu as vu la date du journal ? »</li>
+    <li><b>02 Le tableau</b>La clé dépasse de la serrure. <span class="extra">« Sur la photo du journal, la clé est déjà dans ma main. »</span></li>
+  </ol>
+  <figcaption>Les deux chemins mènent au même fichier. Le passage entre <code>@if</code> et <code>@endif</code> se lit seulement après le détour par le kiosque.</figcaption>
+</figure>
 
 **Variante facultative.** Pour que l’achat du journal termine la partie, remplacez `-> Le tableau` dans la scène du kiosque par `@end À la une`. Vous verrez cette fin à la place du tableau. Rétablissez `-> Le tableau` pour retrouver les deux chemins.
 
@@ -97,7 +105,7 @@ Le [README du plugin](https://tangled.org/artwo.xyz/webette/blob/main/starters/g
 
 ## Préparer son propre jeu
 
-Les premières lignes de `index/fr/00 Titre.txt` composent l’écran d’accueil. Une seule ligne avec le titre suffit. Pour garder l’affiche de l’exemple, reprenez aussi la ligne `@bg affiche`.
+Pour changer le titre du jeu, écrivez simplement `Le dernier train` dans `index/fr/00 Titre.txt`. Si vous voulez aussi garder l’image de l’écran d’accueil, placez la commande de décor sur la ligne précédente. Le fichier contient alors deux lignes.
 
 ```scene
 @bg affiche
@@ -111,7 +119,12 @@ Sans ce fichier, le jeu prend le titre du site et le premier décor de la scène
 
 ## Tester avant de publier
 
-Utilisez **Sauvegarder**, changez de scène, puis **Charger**. Les parties restent dans le navigateur, par langue et par adresse. Renommer une scène ou changer un chemin peut invalider une sauvegarde.
+Cliquez sur **Sauvegarder**, changez de scène, puis faites **Charger**. La partie reprend à la réplique sauvegardée.
+
+> [!NOTE]
+> **Une partie semble avoir disparu ?** Revenez au même navigateur, au même port et à la même langue. Si **Test** utilise un autre port, le navigateur garde une série de sauvegardes distincte. L’aperçu et le jeu publié ont chacun leurs parties. Un autre titre de site ou une autre adresse peut aussi changer la liste affichée.
+
+Changer le nom d’une scène ou le parcours de l’histoire peut rendre une ancienne sauvegarde inutilisable.
 
 Arrêtez **Test** puis cliquez sur **Générer**. Le build signale les scènes isolées et les boucles dont aucune branche ne mène à une fin. Une boucle avec une sortie est possible.
 

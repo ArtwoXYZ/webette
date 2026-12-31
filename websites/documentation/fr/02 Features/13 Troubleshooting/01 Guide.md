@@ -15,6 +15,12 @@ Si l’application affiche « Le port 4173 est occupé », cliquez sur **Utilise
 
 Pour laisser webette choisir à chaque fois, réglez [le port sur 0](/fr/reference/site-settings/#apercu).
 
+## Une page est en ligne alors que je la croyais en brouillon
+
+Ouvrez le dossier de l’entrée. Le fichier doit s’appeler exactement `draft.webt`, à côté des blocs. Si vous avez placé ce fichier dans la collection, ses entrées restent publiques. Le marqueur `unlisted.webt` [retire le lien des listes](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse) et laisse la page accessible.
+
+Préparez une nouvelle copie et vérifiez que le dossier de l’entrée n’y figure plus. Si une ancienne version est déjà en ligne, [remplacez-la chez votre hébergeur](/fr/cookbook/publish-a-folder/#verifier-la-mise-en-ligne) et vérifiez l’ancienne adresse.
+
 ## La page manque dans le menu
 
 Commencez par le dossier de l’entrée. Il lui faut au moins un bloc, par exemple un texte ou une photo.

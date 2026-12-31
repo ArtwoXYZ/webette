@@ -16,10 +16,12 @@ You can prepare a copy before choosing a host. To [publish your site](/reference
 
 Open the copy. Look for `index.html`. It contains the home page you edited in the first lesson.
 
-<figure class="example">
-  <div class="files"><b>Your originals</b><span class="folder">index</span><span class="folder">My collection</span><span class="folder">My page</span></div>
-  <div class="files"><b>In the copy</b><span>index.html</span><span class="folder">my-collection</span><span class="folder">my-page</span></div>
-  <figcaption>The text from your blocks is now part of the HTML pages. Drafts and working files stay on your computer.</figcaption>
+<figure class="example assembly delivery">
+  <label><input type="checkbox"> Compare the copy with the Test preview</label>
+  <div class="files listed"><b>Your originals</b><span class="folder">index</span><span class="folder">_templates</span><span class="folder">My page</span><span class="folder">My collection</span><span class="folder inside">01 My entry</span><span class="folder inside">02 My other entry</span></div>
+  <div class="files extra"><b>_public after Test</b><span>index.html</span><span class="folder">assets</span><span class="folder private">_model</span><span class="folder">my-page</span><span class="folder">my-collection</span><span class="folder inside">my-entry</span><span class="folder inside private">my-other-entry</span></div>
+  <div class="files"><b class="new">Copy to upload</b><span>index.html</span><span class="folder">assets</span><span class="folder">my-page</span><span class="folder">my-collection</span><span class="folder inside">my-entry</span></div>
+  <figcaption aria-live="polite"><span class="listed">These are some of the site files. Your theme’s style sheet is now in assets. Upload everything in the copy.</span><span class="extra">After Test, _public can contain your working data in _model and the draft page in my-other-entry. Both stay out of the copy you upload.</span></figcaption>
 </figure>
 
 **Before you upload anything**, open `my-collection` in this copy. Look for `index.html` and the `my-entry` folder. If you also see `my-other-entry`, [check the draft](/concept/build-and-test/#check-the-generated-files) in your originals and prepare a fresh copy.
@@ -27,7 +29,9 @@ Open the copy. Look for `index.html`. It contains the home page you edited in th
 There are two ways to get the site online. If your host provides a file manager, upload this copy. If you have a server set up for webette, you can [publish via SFTP](#publish-via-sftp) directly from the app.
 
 > [!WARNING]
-> [Unlisted pages](/features/draft-ignore-and-unlisted/#share-a-page-by-address) are public. Also check files that plugins add, such as `feed.xml`.
+> [Unlisted pages](/features/draft-ignore-and-unlisted/#share-a-page-by-address) are public. Check files your plugins add, such as `feed.xml`. People can read anything in those files even when no page displays it.
+
+If you’re publishing photos, [check the originals for location data](/features/images/#choose-a-size) before uploading.
 
 ## Upload to a web host
 
@@ -35,7 +39,7 @@ In your host’s file manager, open the folder for your domain. If it already se
 
 Transfer the **contents** of the copy.
 
-To serve `https://example.org/`, place `index.html` directly in the domain’s folder. The sample links start with `/` and assume the site has a domain or subdomain of its own.
+Place `index.html` directly in the domain’s folder. The sample links start with `/`. On `example.org/blog/`, the link `/my-collection/` would still open `example.org/my-collection/`. To use this theme as it stands, publish at the root of a domain or a subdomain such as `blog.example.org`.
 
 To publish a change, make a fresh copy, replace the previous version and check that deleted pages are gone.
 

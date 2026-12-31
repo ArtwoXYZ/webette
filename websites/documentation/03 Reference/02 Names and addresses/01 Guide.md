@@ -49,7 +49,21 @@ If nothing remains, the slug is `untitled`.
 
 ## Conflicts and nested folders
 
-Sibling folders `Café` and `Cafe` both request `cafe`. webette appends a number. If `Cafe-2` exists too, the second café receives `cafe-3`.
+webette works from the folders present at each build. A link you’ve already shared can end up pointing to another entry.
+
+Take two entries in **My collection**. Both names yield `cafe` once the accent is stripped. Now add a third entry whose name already includes `-2`.
+
+| Folder | At first | After adding `03 Cafe-2` |
+| --- | --- | --- |
+| `01 Café` | `cafe` | `cafe` |
+| `02 Cafe` | `cafe-2` | `cafe-3` |
+| `03 Cafe-2` | absent | `cafe-2` |
+
+The link `/my-collection/cafe-2/` now opens **the third entry**. webette reserves the requested names first and assigns suffixes in the order it encounters the folders. Swapping the first two folder numbers could also change which entry gets `cafe`.
+
+Before sharing a link, choose folder names with distinct slugs, such as `Harbour Café` and `Park Café`. Both can still display **Café** with [`name.webt`](/features/names-and-descriptions/#change-the-title).
+
+### Sibling collections
 
 A collection takes priority over an entry beside it. If you assign the same [route](/reference/glossary/#route) to two collections, the build stops. Give them [distinct addresses in the configuration](/reference/site-configuration/#site-and-collections) or remove one of the rules.
 

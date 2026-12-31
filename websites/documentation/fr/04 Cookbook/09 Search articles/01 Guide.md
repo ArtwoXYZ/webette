@@ -87,11 +87,18 @@ Ajoutez ce fichier au thème. Le script charge la liste une fois, à l’ouvertu
 ```js
 const key = text => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()
 
+function message(area, text) {
+  area.querySelector("label").hidden = true
+  area.querySelector("p").textContent = text
+  area.hidden = false
+}
+
 async function startSearch(area) {
   const response = await fetch("/entries.json")
-  if (!response.ok) return
+  if (!response.ok) throw new Error(String(response.status))
   const entries = await response.json()
-  if (!entries.length) return
+  if (!Array.isArray(entries)) throw new TypeError("entries.json")
+  if (!entries.length) return message(area, "Aucune entrée à rechercher.")
 
   const field = area.querySelector("input")
   const status = area.querySelector("p")
@@ -122,7 +129,9 @@ async function startSearch(area) {
 }
 
 const area = document.querySelector("[data-entries]")
-if (area) startSearch(area).catch(() => { area.hidden = true })
+if (area) {
+  startSearch(area).catch(() => message(area, "Recherche indisponible. Utilisez le menu du site."))
+}
 ```
 
 ## Vérifier les résultats
@@ -135,5 +144,14 @@ Avec les deux titres du début de cette fiche, faites ces essais.
 2. Remplacez le mot par `autre`. Il reste un seul lien, **Mon autre entrée**. Ouvrez-le, puis revenez à l’accueil.
 3. Essayez `hiver`. Vous devez lire « Aucun titre trouvé. ». Effacez le champ pour faire disparaître le message.
 4. Ajoutez `unlisted.webt` dans `Ma collection/02 Mon autre entrée`. Attendez la fin du build. Le fichier `_public/entries.json` ne contient plus que **Mon entrée**. Retirez le fichier pour revenir au point de départ.
+
+### Si la recherche ne donne rien
+
+| Ce que vous voyez | Où regarder |
+| --- | --- |
+| Le champ et « Aucun titre trouvé. » | La liste est chargée. Cherchez une partie du **titre**. Le texte des blocs n’entre pas dans la recherche. |
+| « Aucune entrée à rechercher. » | `entries.json` contient `[]`. Vérifiez le slug de la collection et la visibilité de ses entrées. |
+| « Recherche indisponible. » | Ouvrez `/entries.json` à l’adresse du site. Vérifiez que le fichier est accessible et contient une liste JSON. |
+| Le menu seul | Vérifiez que le layout charge `search.js` et que le navigateur exécute le script. |
 
 **Pour publier**, [préparez une copie](/fr/cookbook/publish-a-folder/#preparer-une-copie) et vérifiez que `entries.json` se trouve à côté de `index.html`. **Pour partager le projet**, [déclarez le plugin dans la cartouche](/fr/developers/cartridge/#decrire-la-cartouche). Gardez `search.js` dans les assets du thème.

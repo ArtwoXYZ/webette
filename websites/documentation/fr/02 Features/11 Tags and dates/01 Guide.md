@@ -31,4 +31,6 @@ Vous importez des archives ? Pour garder la date de publication de chaque entré
 
 Dans ce cas, créez `created.webt` dans le dossier de l’entrée. Pour le 8 mars 2025, écrivez `2025-03-08`. Si vous connaissez la date de révision, indiquez-la dans `updated.webt`.
 
+Une date sans heure correspond à minuit UTC. Si la page affiche la veille, [indiquez aussi l’heure et le fuseau](/fr/developers/tags-in-templates/#fixer-une-date).
+
 La [référence des fichiers .webt](/fr/reference/webette-files/#fichiers-lus-par-un-plugin) distingue ces fichiers de ceux que webette lit directement.

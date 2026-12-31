@@ -299,26 +299,27 @@ for (const lang of ["en", "fr"] as const) {
     const config = await lesson("03 Reference/04 Site configuration");
     const nav = await lesson("03 Reference/08 Navigation plans");
     const introduction = await lesson("02 Features/04 Navigation and indexes");
-    const plan = join(folder, "navigation.webt");
+    const plan = join(secondFolder, "navigation.webt");
     using site = testSite({
       ...await theme(),
       "webette.config.ts": config("ts"),
       [join(collection, "index/01 Introduction.md")]: introduction("md"),
       "_templates/layout/entry.hbs": "<h1>{{entry.name}}</h1>" + nav("hbs", 2),
       "_templates/partial/navigation-items.hbs": nav("hbs", 1),
+      [join(secondFolder, text)]: "...",
       [plan]: nav("navigation"),
     });
     await buildClean(site.root);
     expect(site.read(listing)).toContain(introduction("md"));
-    const html = site.read(page);
+    const html = site.read(secondPage);
     expect(html).toContain(fr ? "Mes semis" : "My seedlings");
     expect(html).toContain(fr ? "Préparer les pots" : "Prepare the pots");
     expect(html).toContain(`href="/${collectionSlug}/"`);
     expect(html).toContain(`href="${route}"`);
     site.write(plan, nav("navigation", 1));
     await buildClean(site.root);
-    expect(site.read(page)).toContain(`href="${route}"`);
-    expect(site.read(page)).not.toContain(`href="/${collectionSlug}/"`);
+    expect(site.read(secondPage)).toContain(`href="${route}"`);
+    expect(site.read(secondPage)).not.toContain(`href="/${collectionSlug}/"`);
     site.write("_templates/layout/entry.hbs", nav("hbs"));
     await buildClean(site.root);
     expect(site.read(page)).toContain('aria-current="page"');
@@ -388,7 +389,7 @@ for (const lang of ["en", "fr"] as const) {
     site.write(join(folder, "tag.webt"), tags("text"));
     site.write(join(folder, "created.webt"), "2025-03-08");
     site.write(join(folder, "updated.webt"), "2025-03-15T12:30:00+01:00");
-    site.write("_templates/layout/entry.hbs", tags("hbs") + tags("hbs", 4));
+    site.write("_templates/layout/entry.hbs", tags("hbs") + tags("hbs", 5));
     await buildClean(site.root);
     expect(site.read(page)).toContain(`<span>#${tag}</span>`);
     expect(site.exists("tag/index.html")).toBe(false);
@@ -409,6 +410,16 @@ for (const lang of ["en", "fr"] as const) {
       expect(site.read(prefix + "tag/index.html")).toContain(`href="/${prefix}tag/${tag}/"`);
       expect(site.read(`${prefix}tag/${tag}/index.html`)).toContain(`href="${route}"`);
     }
+    await checkPages(site.output);
+
+    site.write(config, settings.replace(/"tags":\s*\{[^}]*\}/, tags("ts", 1)));
+    site.write("_templates/layout/entry.hbs", "<h1>{{entry.name}}</h1>" + tags("hbs", 4));
+    site.write("Contact/tag.webt", tag);
+    site.write(join("Contact", text), "Contact");
+    await buildClean(site.root);
+    expect(site.exists("tag/index.html")).toBe(false);
+    expect(site.read(page)).toContain(`href="/${collectionSlug}/tag/${tag}/"`);
+    expect(site.read("contact/index.html")).toContain(`<span>#${tag}</span>`);
     await checkPages(site.output);
   }, 15000);
   test(`${lang} one photo can be shown inline, reused by reference and rendered at a chosen size`, async () => {

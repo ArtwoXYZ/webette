@@ -13,26 +13,26 @@ Pour créer ces fichiers en partant de zéro, suivez [la deuxième leçon de dé
 
 ```ts
 export default {
-  site: { title: "Mon site", lang: "fr" },
-  templates: {
-    root: "_templates",
-    assets: { dir: "assets", publicBase: "/assets" },
-    default: {
-      wrapper: "wrapper/wrapper.hbs",
-      layout: "layout/entry.hbs",
-      index: "layout/index.hbs",
-      notFound: "layout/not-found.hbs",
-      accessForbidden: "layout/access-forbidden.hbs",
-    },
+  "site": { "title": "Mon site", "lang": "fr" },
+  "templates": {
+    "root": "_templates",
+    "assets": { "dir": "assets", "publicBase": "/assets" },
+    "default": {
+      "wrapper": "wrapper/wrapper.hbs",
+      "layout": "layout/entry.hbs",
+      "index": "layout/index.hbs",
+      "notFound": "layout/not-found.hbs",
+      "accessForbidden": "layout/access-forbidden.hbs"
+    }
   },
-  tags: { generatePages: false },
+  "tags": { "generatePages": false }
 };
 ```
 
-Les extraits suivants sont des **champs de cet objet**. Remplacez la clé correspondante si elle existe.
+Les exemples suivants ajoutent des **champs à cet objet**. Pour insérer un champ, placez-le juste après `export default {`, avant `"site"`. La virgule finale de l’extrait sépare les deux champs. Si la clé existe déjà, complétez sa valeur au lieu d’en ajouter une seconde.
 
 > [!NOTE]
-> Pour [distribuer le site en cartouche](/fr/reference/cartridge-format/#configuration-du-site), écrivez l’objet après `export default` en JSON, avec des guillemets doubles autour des clés et sans virgule finale. L’application peut ainsi vérifier les chemins sans exécuter le fichier.
+> Vous voulez [partager une cartouche](/fr/reference/cartridge-format/#configuration-du-site) ? Le premier exemple est déjà au bon format. Après `export default`, gardez un objet JSON avec des clés entre guillemets doubles et aucune virgule après le dernier champ de chaque objet. L’application peut ainsi vérifier les chemins sans exécuter le fichier.
 
 ## Site et collections
 
@@ -46,12 +46,12 @@ Les extraits suivants sont des **champs de cet objet**. Remplacez la clé corres
 Pour servir le dossier `Ma collection` à l’adresse `/journal/`, donnez-lui un nom et un slug explicites. Les adresses de ses entrées changent aussi. Pour modifier uniquement un intitulé, utilisez [`name.webt`](/fr/features/names-and-descriptions/#changer-le-titre).
 
 ```ts
-collections: {
-  journal: { path: "Ma collection", name: "Journal", slug: "journal" },
+"collections": {
+  "journal": { "path": "Ma collection", "name": "Journal", "slug": "journal" }
 },
 ```
 
-Pour choisir une autre adresse sans toucher au slug, ajoutez `route: "archives"` à la règle de `journal`. La collection garde le slug `journal` et passe à `/archives/`. Donner aussi `route: "archives"` à une autre collection au même niveau créerait un conflit.
+Pour choisir une autre adresse sans toucher au slug, ajoutez `"route": "archives"` à la règle de `journal`. La collection garde le slug `journal` et passe à `/archives/`. Donner aussi `"route": "archives"` à une autre collection au même niveau créerait un conflit.
 
 Pour une **entrée**, il n’existe pas de champ `route` à régler dans ce fichier. Son adresse suit celle de sa collection et le [slug de son dossier](/fr/reference/names-and-addresses/#calcul-du-slug). Ainsi `01 Mon entrée` est maintenant à `/archives/mon-entree/`.
 
@@ -64,10 +64,10 @@ Par défaut, le tri suit le nom en ordre croissant, préfixes numériques compri
 Pour afficher les entrées les plus récemment modifiées en premier, ciblez uniquement `entries`. Les blocs de chaque entrée garderont leur ordre. Dans cet exemple, la collection a pour slug `ma-collection`. Si vous avez choisi `journal` plus haut, reprenez ce slug ici.
 
 ```ts
-sorting: {
-  entries: {
-    custom: [{ collection: "ma-collection", type: "updated", order: "desc" }],
-  },
+"sorting": {
+  "entries": {
+    "custom": [{ "collection": "ma-collection", "type": "updated", "order": "desc" }]
+  }
 },
 ```
 
@@ -109,7 +109,26 @@ function sectionTitles() {
 
 Dans l’objet exporté, ajoutez `markdown: { remarkPlugins: [sectionTitles] }`. Si le champ `markdown` existe déjà, complétez-le. Avec `## Mon intertitre`, vous devez voir **→ Mon intertitre**. Le fichier source reste intact.
 
-Un plugin importé s’utilise de la même façon. Pour lui passer des options, fournissez une paire `[fonction, options]` dans le tableau. La configuration d’une [cartouche](/fr/reference/cartridge-format/#configuration-du-site) doit rester lisible comme du JSON. Elle ne peut contenir ni fonction ni import.
+Un plugin remark importé s’utilise de la même façon. Pour lui passer des options, fournissez une paire `[fonction, options]` dans le tableau.
+
+### Transformer les titres dans une cartouche
+
+La [configuration de la cartouche](/fr/reference/cartridge-format/#configuration-du-site) ne peut contenir ni fonction ni import. Pour ajouter la même flèche, gardez la configuration du cours et modifiez le [plugin de temps de lecture](/fr/developers/plugin/#calculer-la-duree).
+
+Dans son fichier `reading-time.js`, insérez ce [hook](/fr/reference/write-a-plugin/#transformblock) juste avant `transformEntry`.
+
+```js
+transformBlock(block, ctx) {
+  if (!ctx.readContent || !block.content?.ast) return
+  for (const node of block.content.ast.children) {
+    if (node.type === "heading" && node.depth === 2) {
+      node.children.unshift({ type: "text", value: "→ " })
+    }
+  }
+},
+```
+
+À ce stade, le moteur a déjà lu le Markdown. On modifie l’arbre du bloc (`ast`) avant son rendu. Vérifiez le résultat dans la page de **Mon entrée**. Si vous préférez garder la fonction remark dans la configuration, distribuez le projet dans une archive ordinaire.
 
 ## Tags
 

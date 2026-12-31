@@ -21,6 +21,8 @@ With **Test** running, open **My collection** on the site. Both links are still 
 
 In the webette app, press **Stop**, then **Build**. Choose **Open folder**. You’re now looking at the files webette has just made.
 
+You’ve opened `_public`. Use it to check the result. You’ll prepare a separate copy for the host.
+
 Open `my-collection`. There’s only one entry folder, `my-entry`. The draft has been left out.
 
 <figure class="example">
@@ -38,6 +40,9 @@ Open `my-collection`. There’s only one entry folder, `my-entry`. The draft has
 
 Keep and back up **my-site**. This is your work, including the text, pictures and theme.
 
-The `_public` folder holds the output of the last preview or build. If you edit the text there, the next build will overwrite your edits. Go back to the original block to make changes.
+`_public` holds the output of the last preview or build. It also contains `_model`, the engine’s working data. This can include your file paths, text and, after **Test**, drafts.
 
-**Host** prepares the files for your web host. You can make a copy on your computer first. So far, everything has stayed on your computer.
+Keep `_public` on your computer. To put the site online, use [**Host → Prepare a copy**](/cookbook/publish-a-folder/). Make edits in the original blocks. The next build will overwrite any changes made in `_public`.
+
+> [!NOTE]
+> If your entries use webette’s automatic dates, include the `_public/_model` folder in your private backup. It preserves [the dates of entries present in the last build](/reference/model-and-history/#move-to-another-computer).

@@ -54,6 +54,9 @@ Ici, `variant: small` choisit la taille et la légende reste « Jour 1, le matin
 
 Les tailles disponibles dépendent des [réglages des images](/fr/reference/media-settings/#images). Les noms prévus sont `small`, `medium`, `large` et `default`. Une taille manquante peut donner l’image d’origine.
 
+> [!NOTE]
+> Choisir une petite image change l’affichage. webette peut aussi envoyer l’original avec le site. Si l’appareil a enregistré la position GPS et que vous souhaitez la garder privée, [retirez-la de la photo utilisée dans le site](/fr/reference/media-settings/#comprendre-un-resultat-inattendu) avant de publier.
+
 ## Si la photo apparaît deux fois
 
 Si vous voyez la photo entre les paragraphes **et** après le texte, le thème affiche tous les blocs, y compris ceux que vous avez déjà intégrés au texte. La correction se fait dans le [template qui affiche les images](/fr/developers/media-in-templates/#afficher-une-photo-une-seule-fois).

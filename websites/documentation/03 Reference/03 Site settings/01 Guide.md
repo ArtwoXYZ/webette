@@ -39,7 +39,9 @@ The app saves your choices in `webette.settings.json` next to `webette.config.ts
 
 These values take priority over the same fields in the site and tool configuration files. A [CLI flag](/reference/command-line/#start-a-preview) takes priority for a single command.
 
-Take `webette.settings.json` with your source folder to keep your choices elsewhere.
+**Moving to another computer?** Take `webette.settings.json` with your sources. You’ll keep “My seedlings” and automatic port selection.
+
+**Sharing a cartridge?** Choose which settings to pass on. To keep the title “My seedlings”, set `site.title` in `webette.config.ts` and `title` in the [manifest](/developers/cartridge/#describe-the-cartridge) to that value. Then remove `webette.settings.json` from the copy you share. The recipient can choose their own port.
 
 ## Undo a change
 

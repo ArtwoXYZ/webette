@@ -47,6 +47,8 @@ If the photo appears in the preview but disappears from the build, check that th
 
 To reuse the text from **My entry**, replace `02 Photo.jpg` with `01 Text.md` in `03 reference.webt`.
 
+An [unlisted entry](/features/draft-ignore-and-unlisted/#share-a-page-by-address) is still available as a source. If you reuse its text in a public entry, anyone visiting that page can read it.
+
 On the **My other entry** page, a short target such as `block: 02 Photo.jpg` looks for the picture in **My other entry**. To keep the original picture on both pages, give its full location **in the original text**.
 
 ```md

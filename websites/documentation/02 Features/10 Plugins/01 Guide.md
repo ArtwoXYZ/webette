@@ -30,7 +30,7 @@ Insert this field after `export default {` in `webette.config.ts`. Keep the exis
 If `plugins` is already an array, add the path to the array. If `plugins` is `{ dir: "_plugins" }`, webette already discovers all the plugins inside that folder. [How loading order works](/reference/write-a-plugin/#load-a-plugin).
 
 ```ts
-plugins: ["_plugins/entry-dates/entry-dates.js"],
+"plugins": ["_plugins/entry-dates/entry-dates.js"],
 ```
 
 ## Check and remove the plugin

@@ -87,11 +87,18 @@ Each keystroke calls `update` to rebuild the links. The `key` function lets “c
 ```js
 const key = text => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()
 
+function message(area, text) {
+  area.querySelector("label").hidden = true
+  area.querySelector("p").textContent = text
+  area.hidden = false
+}
+
 async function startSearch(area) {
   const response = await fetch("/entries.json")
-  if (!response.ok) return
+  if (!response.ok) throw new Error(String(response.status))
   const entries = await response.json()
-  if (!entries.length) return
+  if (!Array.isArray(entries)) throw new TypeError("entries.json")
+  if (!entries.length) return message(area, "No entries to search yet.")
 
   const field = area.querySelector("input")
   const status = area.querySelector("p")
@@ -122,7 +129,9 @@ async function startSearch(area) {
 }
 
 const area = document.querySelector("[data-entries]")
-if (area) startSearch(area).catch(() => { area.hidden = true })
+if (area) {
+  startSearch(area).catch(() => message(area, "Search is unavailable. Use the site menu."))
+}
 ```
 
 ## Check the results
@@ -135,5 +144,14 @@ With the two sample titles above, try these checks.
 2. Replace the word with `other`. Only **My other entry** remains. Open it and go back.
 3. Try `winter`. You should see “No matching titles.” Clear the field to dismiss the message.
 4. Add `unlisted.webt` in `My collection/02 My other entry`. Wait for the build to finish. Only **My entry** remains in `_public/entries.json`. Remove the file to restore the earlier list.
+
+### When search returns nothing
+
+| What you see | Where to look |
+| --- | --- |
+| The field and “No matching titles.” | The list has loaded. Search for part of a **title**. Block text isn’t searched. |
+| “No entries to search yet.” | `entries.json` holds `[]`. Check the collection slug and the visibility of its entries. |
+| “Search is unavailable.” | Open `/entries.json` on the site. Check that the file is accessible and contains a JSON array. |
+| Only the menu | Check that the layout loads `search.js` and the browser runs it. |
 
 **To publish**, [prepare a copy](/cookbook/publish-a-folder/#prepare-a-copy) and check that `entries.json` sits next to `index.html`. **To share the project**, [list the plugin in the cartridge](/developers/cartridge/#describe-the-cartridge). Keep `search.js` in the theme assets.

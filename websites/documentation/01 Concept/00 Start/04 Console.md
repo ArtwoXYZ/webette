@@ -2,7 +2,9 @@
 
 For these five lessons, use **My site**. It’s a [cartridge](/reference/glossary/#cartridge), a complete site you can edit. You’ll keep working in the same copy throughout the course.
 
-1. Open [the webette app](/features/console/#install-webette-nightly). The window looks like a handheld game console. That’s the **webette console**. If the screen is off, press the red button at the top right.
+If you’re new to webette, [install the desktop app](/features/console/#install-webette-nightly) first.
+
+1. Open Webette Nightly. The window looks like a handheld game console. That’s the **webette console**. If the screen is off, press the red button at the top right.
 2. Download [My site (ZIP)](/assets/downloads/my-site.zip). In the app, choose **Folder → Insert a cartridge…** and select the ZIP as it is.
 3. When you see the **My site** cartridge, press **Insert**.
 
@@ -15,7 +17,7 @@ Name your copy `my-site`, then press **Choose location…**. This is the [site f
 
 ## See the site
 
-Press **Test** at the bottom left. When the button says **Stop**, press **Website**. A [preview](/reference/glossary/#preview) opens in your browser. Only you can see your changes.
+Press **Test** at the bottom left. When the button says **Stop**, press **Website**. A [preview](/reference/glossary/#preview) opens in your browser. The console preview runs locally. You can try your changes before publishing them.
 
 <figure class="walk visit">
   <ol>

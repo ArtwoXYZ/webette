@@ -18,13 +18,17 @@ Créez d’abord le [partial qui affiche les liens](#rendu-des-liens). Ajoutez c
 
 Le [helper](/fr/reference/glossary/#helper) fournit `items`, les données de navigation (`entry`, `collection`, `current`) et, si elle existe dans le menu, `currentCollectionItem`. Sur chaque élément, `isCurrent` marque la page ouverte et `isActive` sa branche.
 
-**Ordre.** Avec un [tri par nom](/fr/reference/site-configuration/#tri) dans le même sens, les dossiers numérotés d’un niveau partagent le même ordre. `01 Ma collection` passe avant `02 Ma page`.
+**Ordre.** Si les entrées et les collections sont [triées par nom](/fr/reference/site-configuration/#tri) dans le même sens, un seul dossier numéroté suffit pour les classer ensemble à ce niveau.
 
-Sans numéro, avec des sens différents ou avec un tri par date, les entrées précèdent les collections.
+Avec le tri croissant, `01 Ma collection` précède `02 Ma page`. Les dossiers sans numéro viennent ensuite, par ordre alphabétique. Le tri décroissant inverse cet ordre.
+
+Si aucun dossier n’a de numéro à ce niveau, si les deux tris vont en sens opposé ou si l’un des deux se fait par date, les entrées précèdent les collections.
 
 ## Liste manuelle
 
-Prenons le dossier `01 Mon entrée` dans `Ma collection`. Créez-y `navigation.webt` pour ajouter un menu au contenu de cette entrée. Vérifiez que le thème sait [afficher un bloc de navigation](#afficher-un-bloc-navigation).
+Depuis **Mon autre entrée**, on veut pouvoir revenir à **Mon entrée**. Les deux dossiers se trouvent dans **Ma collection**. Si vous n’avez que `01 Mon entrée`, créez `02 Mon autre entrée` à côté, avec un bloc de texte `01 Texte.md`. Les deux entrées doivent être visibles.
+
+Placez `navigation.webt` dans **02 Mon autre entrée**. Vérifiez que le thème sait [afficher un bloc de navigation](#afficher-un-bloc-navigation).
 
 Ce menu contient un titre de groupe, un lien vers la collection et un autre vers l’entrée. Le texte de chaque lien peut différer du nom du dossier.
 
@@ -38,6 +42,8 @@ name: À lire
 Commencez à la marge. Un tiret ouvre un élément. Deux espaces de plus créent un niveau.
 
 `title` seul est un intitulé sans lien. `collection` et `entry` acceptent le nom ou le slug. Une entrée hérite de la collection la plus proche. L’ordre est celui des lignes.
+
+Et si vous avez aussi **Mon entrée** à la racine du site ? Ajoutez `- entry: Mon entrée` à la marge gauche, sous la dernière ligne. Sans collection indiquée ni héritée, webette cherche cette entrée à la racine.
 
 ## Options et filtres
 
@@ -65,9 +71,11 @@ Vous pouvez remplacer `current` par `Ma collection`. Placez les options avant le
 | `include drafts: false` | `includeDrafts=false` | Retire les brouillons du menu en aperçu. |
 | `include unlisted: true` | `includeUnlisted=true` | Inclut les entrées marquées `unlisted.webt`. À réserver aux listes qui doivent les montrer. |
 
-Si l’entrée de l’exemple contient `unlisted.webt`, **Préparer les pots** disparaît du menu, même si vous avez écrit la ligne vous-même. Les filtres s’appliquent après la lecture du plan.
+Pour essayer les filtres, rétablissez la [liste manuelle](#liste-manuelle) dans **Mon autre entrée**. Placez `unlisted.webt` dans **Mon entrée**. Le lien **Préparer les pots** disparaît de la page de **Mon autre entrée**, même si vous l’avez écrit vous-même.
 
 Pour afficher ce lien volontairement, ajoutez `include unlisted: true` au début de `navigation.webt`. Cette option vaut pour le plan entier. Un lien saisi dans un paragraphe Markdown échappe à ces filtres.
+
+Retirez `unlisted.webt` et l’option `include unlisted` après cet essai.
 
 ## Rendu des liens
 
@@ -96,7 +104,7 @@ Le numéro d’un bloc fixe sa position dans les données. Le thème choisit où
 
 Dans `_templates/layout/entry.hbs`, placez la boucle suivante après `{{> blocks}}`. Ici, le partial du cours affiche d’abord les textes et les médias. La seconde boucle affiche ensuite les menus. Même `01 navigation.webt` apparaît donc après `02 Texte.md`.
 
-Avec la liste manuelle ci-dessus, ouvrez **Mon entrée** et vérifiez que **Préparer les pots** mène à `/ma-collection/mon-entree/`.
+Avec la liste manuelle ci-dessus, ouvrez **Mon autre entrée** et vérifiez que **Préparer les pots** mène à `/ma-collection/mon-entree/`.
 
 ```hbs
 {{#each blocks}}

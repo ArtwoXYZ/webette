@@ -69,7 +69,9 @@ Restart **Test** and click **#seedlings**. You land on `/my-collection/tag/seedl
 
 For matches across all collections, open `/tag/seedlings/`. The indexes are at `/my-collection/tag/` and `/tag/`.
 
-`tagRoute` handles similar slugs such as those for `C#` and `C++`. Lists leave out [unlisted entries](/features/draft-ignore-and-unlisted/#share-a-page-by-address). To limit which pages you build, see [tag configuration](/reference/site-configuration/#tags).
+Say an entry has the tags `C#` and `C++`. If those are the only tags on the site, their local links end in `/tag/c/` and `/tag/c-2/`. Sorting the labels puts `C#` first. Keep using `tagRoute` to build the links since another tag can change the assignment.
+
+Lists leave out [unlisted entries](/features/draft-ignore-and-unlisted/#share-a-page-by-address). To limit which pages you build, see [tag configuration](/reference/site-configuration/#tags).
 
 ## Choose where tag links go
 
@@ -84,8 +86,32 @@ By default, `{{tagRoute this}}` points to the tag page in the current collection
 
 The **#seedlings** link now points to `/tag/seedlings/`. Turning off `collectionTag` changes the implicit destination too. In contrast, `{{tagRoute this ../collection}}` explicitly requests a local address when given a collection.
 
-> [!CHECK]
-> `@root.tagPagesEnabled` tells you whether tag page generation is on. It doesn’t check each address. If you keep only collection pages, a top-level entry will have no tag pages to link to. Show its tags as plain text.
+### Keep only the pages in each collection
+
+If you prefer local pages, replace the `tags` field with this one.
+
+```ts
+"tags": {
+  "generatePages": true,
+  "pages": { "siteIndex": false, "siteTag": false }
+}
+```
+
+A top-level entry has no collection, so its tags now have no destination. In the layout loop, `@root.tagPagesEnabled` tells you whether tag pages are enabled for this entry. Also check for `@root.collection` before creating the link.
+
+```hbs
+{{#each entry.tags}}
+  {{#unless @root.tagPagesEnabled}}
+    <span>#{{this}}</span>
+  {{else if @root.collection}}
+    <a href="{{tagRoute this @root.collection}}">#{{this}}</a>
+  {{else}}
+    <span>#{{this}}</span>
+  {{/unless}}
+{{/each}}
+```
+
+With these settings, **#seedlings** opens `/my-collection/tag/seedlings/` from **My entry**. On a top-level entry, the same tag appears as plain text.
 
 ## Set a date
 

@@ -27,7 +27,7 @@ Comparez les deux expressions sur la page de **Mon entrée**.
 
 Dans la seconde ligne, `displayName` est un [helper](/fr/reference/glossary/#helper), une fonction que webette ajoute à Handlebars. Il reçoit l’objet `entry` en argument.
 
-Pour voir la différence, [donnez un autre titre à l’entrée](/fr/features/names-and-descriptions/#changer-le-titre) avec `name.webt`. Seule la deuxième expression suit ce changement.
+Pour voir la différence, [donnez un autre titre à l’entrée](/fr/features/names-and-descriptions/#changer-le-titre) avec `name.webt`. Seule la deuxième expression suit ce changement. Retirez le `name.webt` que vous venez de créer pour retrouver **Mon entrée** dans les exemples suivants.
 
 ## `{{# }}` `{{/ }}` Parcourir une liste
 

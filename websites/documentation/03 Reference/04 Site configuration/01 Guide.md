@@ -13,26 +13,26 @@ To create those files from scratch, follow [the second developer lesson](/develo
 
 ```ts
 export default {
-  site: { title: "My site", lang: "en" },
-  templates: {
-    root: "_templates",
-    assets: { dir: "assets", publicBase: "/assets" },
-    default: {
-      wrapper: "wrapper/wrapper.hbs",
-      layout: "layout/entry.hbs",
-      index: "layout/index.hbs",
-      notFound: "layout/not-found.hbs",
-      accessForbidden: "layout/access-forbidden.hbs",
-    },
+  "site": { "title": "My site", "lang": "en" },
+  "templates": {
+    "root": "_templates",
+    "assets": { "dir": "assets", "publicBase": "/assets" },
+    "default": {
+      "wrapper": "wrapper/wrapper.hbs",
+      "layout": "layout/entry.hbs",
+      "index": "layout/index.hbs",
+      "notFound": "layout/not-found.hbs",
+      "accessForbidden": "layout/access-forbidden.hbs"
+    }
   },
-  tags: { generatePages: false },
+  "tags": { "generatePages": false }
 };
 ```
 
-The remaining snippets are **fields inside this object**. Replace the corresponding field if it already exists.
+The next examples add **fields to this object**. Insert a field just after `export default {`, before `"site"`. The comma at the end of the snippet separates those two fields. If the key already exists, edit its value instead of adding it twice.
 
 > [!NOTE]
-> To [share the site as a cartridge](/reference/cartridge-format/#site-configuration), use JSON after `export default`, with double quotes around keys and no trailing commas. The app can then check the paths without running the file.
+> [Sharing a cartridge](/reference/cartridge-format/#site-configuration)? The first example already uses the required format. Keep the object after `export default` valid JSON with double-quoted keys and no comma after the last field of each object. This lets the app check the paths without running the file.
 
 ## Site and collections
 
@@ -46,12 +46,12 @@ The remaining snippets are **fields inside this object**. Replace the correspond
 To serve the folder `My collection` at `/journal/`, give it an explicit name and slug. All its entry URLs change too. To change only the label, use [`name.webt`](/features/names-and-descriptions/#change-the-title).
 
 ```ts
-collections: {
-  journal: { path: "My collection", name: "Journal", slug: "journal" },
+"collections": {
+  "journal": { "path": "My collection", "name": "Journal", "slug": "journal" }
 },
 ```
 
-To choose a different address while keeping the slug, add `route: "archive"` to the `journal` rule. The collection keeps the slug `journal` and moves to `/archive/`. Giving another collection at the same level `route: "archive"` too would create a conflict.
+To choose a different address while keeping the slug, add `"route": "archive"` to the `journal` rule. The collection keeps the slug `journal` and moves to `/archive/`. Giving another collection at the same level `"route": "archive"` too would create a conflict.
 
 There’s no `route` field to set for an **entry** in this file. Its address follows the collection address and the [slug of its folder](/reference/names-and-addresses/#how-slugs-work). So `01 My entry` now lives at `/archive/my-entry/`.
 
@@ -64,10 +64,10 @@ The default is ascending name order, including numeric prefixes. Use `sorting.co
 To show the most recently revised entries first, target just `entries`. The blocks in each entry will keep their order. The collection slug here is `my-collection`. If you chose `journal` above, use that slug here.
 
 ```ts
-sorting: {
-  entries: {
-    custom: [{ collection: "my-collection", type: "updated", order: "desc" }],
-  },
+"sorting": {
+  "entries": {
+    "custom": [{ "collection": "my-collection", "type": "updated", "order": "desc" }]
+  }
 },
 ```
 
@@ -109,7 +109,26 @@ function sectionTitles() {
 
 Add `markdown: { remarkPlugins: [sectionTitles] }` inside the exported object or extend your existing `markdown` field. You should see **→ My heading** for `## My heading`. The source file stays intact.
 
-An imported plugin works the same way. To pass options, put a `[function, options]` pair in the array. A [cartridge configuration](/reference/cartridge-format/#site-configuration) has to be readable as JSON, so it can’t contain functions or imports.
+An imported remark plugin works the same way. To pass options, put a `[function, options]` pair in the array.
+
+### Change headings in a cartridge
+
+The [cartridge configuration](/reference/cartridge-format/#site-configuration) can’t contain functions or imports. To add the same arrow, keep the course configuration and edit the [reading time plugin](/developers/plugin/#calculate-reading-time).
+
+In `reading-time.js`, insert this [hook](/reference/write-a-plugin/#transformblock) just before `transformEntry`.
+
+```js
+transformBlock(block, ctx) {
+  if (!ctx.readContent || !block.content?.ast) return
+  for (const node of block.content.ast.children) {
+    if (node.type === "heading" && node.depth === 2) {
+      node.children.unshift({ type: "text", value: "→ " })
+    }
+  }
+},
+```
+
+At this point the engine has already read the Markdown. The hook changes the block’s syntax tree (`ast`) before rendering. Check the result on **My entry**. If you prefer to keep the remark function in the configuration, distribute the project in a regular archive.
 
 ## Tags
 

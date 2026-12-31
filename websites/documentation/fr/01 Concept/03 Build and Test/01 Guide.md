@@ -21,6 +21,8 @@ Avec **Test**, ouvrez **Ma collection** sur le site. Les deux liens sont toujour
 
 Dans l’application webette, cliquez sur **Stop**, puis sur **Générer**. Choisissez **Ouvrir le dossier**. Vous voyez maintenant les fichiers que webette vient de fabriquer.
 
+Vous venez d’ouvrir `_public`. Utilisez ce dossier pour vérifier le résultat. La copie à transmettre à l’hébergeur se prépare séparément.
+
 Ouvrez `ma-collection`. Il reste un seul dossier d’entrée, `mon-entree`. C’est l’effet du brouillon.
 
 <figure class="example">
@@ -38,6 +40,9 @@ Ouvrez `ma-collection`. Il reste un seul dossier d’entrée, `mon-entree`. C’
 
 Conservez et sauvegardez **mon-site**. C’est votre travail, avec les textes, les images et le thème.
 
-Le dossier `_public` contient le résultat du dernier aperçu ou de la dernière génération. Si vous corrigez un texte à cet endroit, la prochaine génération remplacera votre correction. Revenez toujours au bloc d’origine.
+`_public` contient le résultat du dernier aperçu ou de la dernière génération. C’est ici que le moteur range aussi `_model`, ses données de travail. On peut y retrouver vos chemins de fichiers, vos textes et, après **Test**, des brouillons.
 
-**Publier** prépare les fichiers pour votre hébergeur. Vous pouvez d’abord en faire une copie sur votre ordinateur. Jusqu’ici, tout est resté chez vous.
+Gardez `_public` sur votre ordinateur. Pour mettre le site en ligne, utilisez [**Publier → Préparer une copie**](/fr/cookbook/publish-a-folder/). Pour corriger un texte, modifiez le bloc d’origine. La prochaine génération remplacera toute correction faite dans `_public`.
+
+> [!NOTE]
+> Si vos entrées utilisent les dates automatiques de webette, incluez le dossier `_public/_model` dans votre sauvegarde privée. Il conserve [les dates des entrées présentes à la dernière génération](/fr/reference/model-and-history/#changer-d-ordinateur).

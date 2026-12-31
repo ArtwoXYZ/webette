@@ -12,6 +12,8 @@ Si `WEBETTE_TOOL_CONFIG` est défini, il désigne le fichier à charger. Utilise
 2. Le dossier courant du processus.
 3. Le paquet du moteur.
 
+Si aucun fichier n’est trouvé, le moteur utilise ses valeurs par défaut. Choisir un site dans la console webette ne fait pas de ce dossier le dossier courant de l’application. La console n’indique pas le chemin de `webette.tool.ts`. Pour imposer un fichier précis, définissez `WEBETTE_TOOL_CONFIG` avec son chemin absolu avant de lancer webette.
+
 Le premier fichier trouvé doit exporter un objet par défaut. Les clés absentes reprennent les valeurs internes du moteur. Exemple avec un port libre et un journal en français.
 
 ```ts

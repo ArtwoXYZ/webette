@@ -283,6 +283,9 @@ Depuis `webette`, lancez la génération du site, aussi appelée [build](/fr/ref
 bun run packages/engine/src/cli.ts build ../mon-site
 ```
 
+> [!CHECK]
+> Si le build échoue, vérifiez [le dossier du terminal](/fr/reference/command-line/#choisir-le-dossier) et [les cinq chemins de templates](/fr/features/troubleshooting/#un-template-est-introuvable).
+
 Retrouvez les deux index et l’entrée dans `mon-site/_public`.
 
 | Fichier HTML | Contenu | Layout |
@@ -293,7 +296,7 @@ Retrouvez les deux index et l’entrée dans `mon-site/_public`.
 
 Ces trois fichiers correspondent aux pages à parcourir. Vous trouverez aussi `404.html`. Ouvrez-le pour comparer le titre de la page, **Page introuvable**, écrit dans le layout, et celui de l’onglet, **Not found · Mon site**, écrit par le wrapper.
 
-Le nom anglais vient de l’objet `entry` que le moteur fournit pour cette erreur. [Voir aussi les données des pages d’erreur](/fr/reference/template-context/).
+Le nom anglais vient de l’objet `entry` que le moteur fournit pour cette erreur. [Donner un titre français à l’onglet](/fr/reference/template-context/#traduire-le-titre-de-l-onglet).
 
 ## Parcourir le site
 
@@ -302,9 +305,6 @@ bun run packages/engine/src/cli.ts serve ../mon-site --port 0
 ```
 
 Ouvrez l’adresse indiquée dans le terminal. Cliquez sur **Ma collection**, puis sur **Mon entrée**. Le titre vient du nom de l’entrée. Dans le bloc de texte, « trois pots » apparaît en gras.
-
-> [!CHECK]
-> Si le build échoue, vérifiez [le dossier du terminal](/fr/reference/command-line/#choisir-le-dossier) et [les cinq chemins de templates](/fr/features/troubleshooting/#un-template-est-introuvable).
 
 ### Comparer le modèle et la page
 

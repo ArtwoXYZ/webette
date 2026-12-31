@@ -41,7 +41,7 @@ In `webette.config.ts`, the `templates.custom.index.root` rule targets only the 
 "custom": { "index": { "root": "layout/home.hbs" } },
 ```
 
-If `custom` already has a rule, keep it. Add `"index": { "root": "layout/home.hbs" }` inside `custom`. If `index` already exists too, add only `"root": "layout/home.hbs"` inside `index`. Separate fields with commas. For a [cartridge](/reference/cartridge-format/), keep the double quotes and leave off the comma after the last field.
+If `custom` or `index` already exists, add only the missing part of the rule. If `root` is already set, save its current value so you can switch back. Replace it with `"layout/home.hbs"`. Keep a single `root` key inside `index`.
 
 Restart **Test** and follow **Explore · My collection →**. The address ends in `/my-collection/` and the list still includes **My entry**. Go back to the home page to check the new link text.
 

@@ -20,6 +20,8 @@ Dans une entrée ou une collection, contient un résumé en texte brut. Le thèm
 
 ## tag.webt
 
+Le nom s’écrit **au singulier**. Si vous appelez le fichier `tags.webt`, webette l’ignore. Il n’ajoute ni tag ni bloc à l’entrée.
+
 Dans une entrée, écrivez un tag par ligne. webette enlève les espaces au début et à la fin de chaque ligne, écarte les lignes vides et ne garde qu’une fois chaque valeur.
 
 Écrivez `semis` si vous voulez le tag « semis ». Ici, un `#` ferait partie du tag. [Utiliser les tags](/fr/features/tags-and-dates/#associer-un-tag-a-une-entree).

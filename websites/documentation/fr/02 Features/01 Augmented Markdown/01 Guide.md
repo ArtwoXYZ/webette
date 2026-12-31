@@ -85,7 +85,9 @@ Vous voulez ouvrir **Mon entrée** à la ligne `## Mon intertitre` du bloc montr
 
 Le navigateur ouvre la page de l’entrée, puis se place sur l’intertitre. La fin de l’adresse, `#mon-intertitre`, repère ce passage dans la page. C’est une **ancre**.
 
-Dans la même page, le lien court `[Aller à ce passage](#mon-intertitre)` suffit. Si le même titre revient, le second a pour ancre `#mon-intertitre-2`.
+Dans la même page, le lien court `[Aller à ce passage](#mon-intertitre)` suffit.
+
+Si **Mon intertitre** revient dans un deuxième bloc de texte de l’entrée, webette lui donne l’ancre `#mon-intertitre-2`. La numérotation suit l’ordre des titres, même d’un fichier à l’autre. En déplaçant les blocs, vous risquez donc de changer le passage visé. Pour un lien à partager, donnez à chaque passage un titre distinct.
 
 Depuis une autre entrée, reprenez cette ancre complète pour viser le second intertitre.
 

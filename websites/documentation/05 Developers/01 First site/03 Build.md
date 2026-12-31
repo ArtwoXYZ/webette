@@ -283,6 +283,9 @@ From `webette`, ask the engine to generate the site. This is called a [build](/r
 bun run packages/engine/src/cli.ts build ../my-site
 ```
 
+> [!CHECK]
+> If the build fails, check [your working directory](/reference/command-line/#choose-the-folder) and [the five template paths](/features/troubleshooting/#a-template-is-missing).
+
 Find both indexes and the entry in `my-site/_public`.
 
 | HTML file | Contents | Layout |
@@ -293,7 +296,7 @@ Find both indexes and the entry in `my-site/_public`.
 
 These three files are the pages to visit. You’ll also find `404.html`. Open it to compare the page heading, **Page not found**, written in the layout, with the tab title, **Not found · My site**, written by the wrapper.
 
-The name “Not found” comes from the `entry` object the engine provides for this error. [See the data for error pages](/reference/template-context/).
+The name “Not found” comes from the `entry` object the engine provides for this error. [Customize the tab title on an error page](/reference/template-context/#customize-the-tab-title).
 
 ## Browse the site
 
@@ -302,9 +305,6 @@ bun run packages/engine/src/cli.ts serve ../my-site --port 0
 ```
 
 Open the address printed in the terminal. Follow **My collection**, then **My entry**. The heading comes from the entry name. The text block displays “three pots” in bold.
-
-> [!CHECK]
-> If the build fails, check [your working directory](/reference/command-line/#choose-the-folder) and [the five template paths](/features/troubleshooting/#a-template-is-missing).
 
 ### Compare the model and the page
 

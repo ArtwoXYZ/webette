@@ -13,14 +13,14 @@ Le [bloc](/fr/reference/glossary/#bloc) contient sa taille, son type et, si disp
 Voici les valeurs par défaut, avec un seul changement. `requiresImageEngine: true` active la création de variantes avec Sharp.
 
 ```ts
-images: {
-  requiresImageEngine: true,
-  sizes: { small: 480, medium: 960, large: 1440 },
-  format: "webp",
-  quality: 80,
-  fit: "cover",
-  outputDir: "assets/images",
-  reencodeDefault: false,
+"images": {
+  "requiresImageEngine": true,
+  "sizes": { "small": 480, "medium": 960, "large": 1440 },
+  "format": "webp",
+  "quality": 80,
+  "fit": "cover",
+  "outputDir": "assets/images",
+  "reencodeDefault": false
 },
 ```
 
@@ -54,12 +54,12 @@ Pour obtenir seulement l’adresse, utilisez [`imageSrc`](/fr/reference/template
 Ces deux réglages ont des rôles différents. Le champ `images` à la racine de `webette.config.ts` produit les fichiers. Le champ `images` à l’intérieur de `site` donne la préférence du thème.
 
 ```ts
-site: {
-  title: "Mon site",
-  lang: "fr",
-  images: { defaultVariant: "small" }
+"site": {
+  "title": "Mon site",
+  "lang": "fr",
+  "images": { "defaultVariant": "small" }
 },
-images: { requiresImageEngine: true },
+"images": { "requiresImageEngine": true },
 ```
 
 Pour une photo de 880 pixels de large, `{{imageSrc this}}` donne alors l’adresse de la variante `small` de 480 pixels. `{{imageSrc this variant="default"}}` redonne l’adresse de la version pleine taille. Si une variante demandée manque, le helper essaie la préférence du thème, puis l’adresse du bloc.
@@ -77,6 +77,9 @@ Si vous lisez `sharp-missing`, le moteur n’a pas pu charger Sharp sur l’ordi
 
 Pour placer la photo dans le texte, suivez [Ajouter une photo](/fr/features/images/#placer-la-photo-dans-le-texte).
 
+> [!WARNING]
+> Même si le thème affiche une image réduite, l’original copié dans `assets/images` peut rester accessible. Vérifiez ses métadonnées, en particulier les coordonnées GPS. Si vous voulez les garder privées, utilisez une copie de la photo sans ces données avant la génération.
+
 ## Audio
 
 `audio: { outputDir: "assets/audio" }` copie les originaux `.mp3`, `.wav`, `.ogg`, `.flac`, `.m4a` et `.aac` à cet emplacement par défaut.
@@ -88,8 +91,6 @@ Pour placer la photo dans le texte, suivez [Ajouter une photo](/fr/features/imag
 `video: { outputDir: "assets/video" }` copie les originaux `.mp4`, `.mov`, `.webm`, `.m4v`, `.mkv` et `.avi`. Pour obtenir une affiche ou une version MP4, [ajoutez le plugin Vidéo](/fr/features/audio-and-video/#creer-une-affiche-de-video).
 
 **Avant publication**, essayez le lecteur sur vos appareils. Un format reconnu peut contenir un codec que le navigateur ne lit pas.
-
-Vérifiez aussi les métadonnées des originaux copiés, notamment la position GPS des photos.
 
 > [!NOTE]
 > Pour une [cartouche](/fr/reference/cartridge-format/#choisir-le-format), choisissez dès le départ des fichiers que le ZIP accepte. Le format 2 accepte les vidéos `.mp4` et `.webm`. Une vidéo `.mov` ou `.mkv` peut fonctionner dans le dossier du site et empêcher l’insertion du ZIP.

@@ -39,7 +39,9 @@ L’application écrit vos choix dans `webette.settings.json`, à côté de `web
 
 Ces valeurs ont priorité sur les fichiers de configuration du site et de l’outil pour les mêmes champs. Une [option de la CLI](/fr/reference/command-line/#lancer-un-apercu) reste prioritaire pour la durée de la commande.
 
-Emportez `webette.settings.json` avec vos sources pour retrouver vos choix ailleurs.
+**Pour changer d’ordinateur**, emportez `webette.settings.json` avec vos sources. Vous retrouverez « Mes semis » et le port automatique.
+
+**Pour distribuer une cartouche**, choisissez ce qui doit rester. Si le nouveau site doit s’appeler « Mes semis », mettez cette valeur dans `site.title` de `webette.config.ts` et dans `title` du [manifeste](/fr/developers/cartridge/#decrire-la-cartouche). Retirez ensuite `webette.settings.json` de la copie à partager. La personne qui l’ouvrira pourra choisir son propre port.
 
 ## Revenir en arrière
 

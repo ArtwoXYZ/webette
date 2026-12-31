@@ -18,6 +18,8 @@ Pour lire les signes dans `{{#each entries}}` ou `{{> blocks}}`, consultez [la s
 
 ## Contexte commun
 
+Ce tableau décrit les pages du site. Les dossiers de médias protégés reçoivent un [contexte réduit](#pages-d-erreur).
+
 | Champ | Ce qu’il contient |
 | --- | --- |
 | `site` | Les champs de `site` dans la configuration, plus `createdAt`, `updatedAt` et `fingerprint`. |
@@ -121,20 +123,32 @@ Dans le [wrapper du cours](/fr/developers/first-site/#donner-un-titre-a-l-onglet
 | Index d’une collection non listée avec `accessForbidden` | `Access forbidden` et l’adresse de la collection | `collection` contient encore les données de la collection. Le layout ne reçoit pas de liste `entries` à afficher. |
 | Dossier de médias protégé avec `accessForbidden` | `Access forbidden` et `/` | Contexte réduit, sans `collection` ni `model`. On dispose du titre et de la langue du site. L’onglet affiche **Mon site**. |
 
-Le même layout `accessForbidden` doit donc fonctionner sans collection. Le [serveur web](/fr/features/sitemap-and-server-settings/) détermine le statut HTTP.
+Pour un dossier de médias, le wrapper et le layout reçoivent uniquement `site.title`, `site.lang`, `layoutName`, `entry.name`, `entry.route` et un `liveReloadScript` vide. `templates.assetsBase` s’y ajoute si le chemin des assets est défini. Un lien vers l’accueil peut donc utiliser `site.title` même ici.
+
+Le [serveur web](/fr/features/sitemap-and-server-settings/) détermine le statut HTTP.
+
+### Traduire le titre de l’onglet
+
+Dans le `<title>` du wrapper du cours, remplacez la ligne `{{displayName entry}} ·` par celle-ci.
+
+```hbs
+{{#if (eq entry.route "/404")}}Page introuvable{{else}}{{displayName entry}}{{/if}} ·
+```
+
+Le test porte sur `entry.route`. Après le build, l’onglet de `404.html` affiche **Page introuvable · Mon site**. Les autres entrées gardent leur titre.
 
 ## Choix du layout
 
 Ajoutez ce champ à `templates` dans [`webette.config.ts`](/fr/reference/site-configuration/#templates-et-assets). Créez les fichiers référencés sous `_templates/layout` ou gardez seulement les règles qui vous intéressent.
 
 ```ts
-custom: {
-  index: {
-    root: "layout/home.hbs",
-    collections: "layout/section.hbs",
-    collection: { "ma-collection": "layout/archive.hbs" },
+"custom": {
+  "index": {
+    "root": "layout/home.hbs",
+    "collections": "layout/section.hbs",
+    "collection": { "ma-collection": "layout/archive.hbs" }
   },
-  entry: { "ma-collection/mon-entree": "layout/project.hbs" },
+  "entry": { "ma-collection/mon-entree": "layout/project.hbs" }
 },
 ```
 
@@ -146,3 +160,5 @@ custom: {
 | `/ma-page/` à la racine | `default.layout` |
 
 Les clés de collection et d’entrée utilisent des [slugs](/fr/reference/glossary/#slug). La clé d’entrée combine les deux slugs, sans `/` au début ou à la fin. Pour essayer une seule règle, [changez le layout de l’accueil](/fr/cookbook/change-the-home-page/#affecter-le-layout-a-l-accueil).
+
+`custom.entry` s’applique uniquement aux entrées d’une collection. Pour distinguer une entrée à la racine, vous pouvez tester son adresse dans le layout par défaut avec `{{#if (eq entry.route "/ma-page/")}}…{{/if}}`.

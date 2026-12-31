@@ -69,7 +69,9 @@ Relancez **Test** et cliquez sur **#semis**. Vous arrivez sur `/ma-collection/ta
 
 Pour réunir toutes les collections, ouvrez `/tag/semis/`. Les index sont `/ma-collection/tag/` et `/tag/`.
 
-`tagRoute` s’occupe des homonymes, par exemple `C#` et `C++`. Les [entrées marquées `unlisted.webt`](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse) restent absentes des listes. Pour limiter les pages générées, consultez [la configuration des tags](/fr/reference/site-configuration/#tags).
+Par exemple, une entrée porte les tags `C#` et `C++`. Si ce sont les deux seuls tags du site, les liens locaux se terminent par `/tag/c/` et `/tag/c-2/`. Le tri des libellés place `C#` en premier. Gardez `tagRoute` pour construire les liens, car un autre tag peut modifier cette attribution.
+
+Les [entrées non listées](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse) restent absentes des listes. Pour limiter les pages générées, consultez [la configuration des tags](/fr/reference/site-configuration/#tags).
 
 ## Choisir la destination des liens
 
@@ -84,8 +86,32 @@ Avec les réglages par défaut, `{{tagRoute this}}` renvoie à la page du tag da
 
 Le lien **#semis** pointe maintenant vers `/tag/semis/`. Désactiver `collectionTag` change aussi la destination implicite. En revanche, `{{tagRoute this ../collection}}` demande explicitement la page locale si la collection est fournie.
 
-> [!CHECK]
-> `@root.tagPagesEnabled` indique si la génération des pages de tags est activée. Il ne vérifie pas chaque adresse. Si vous ne gardez que les pages locales, une entrée à la racine n’aura aucune page de tag à lier. Affichez alors les tags en texte simple.
+### Garder uniquement les pages de chaque collection
+
+Si vous préférez les pages locales, remplacez le champ `tags` par celui-ci.
+
+```ts
+"tags": {
+  "generatePages": true,
+  "pages": { "siteIndex": false, "siteTag": false }
+}
+```
+
+Une entrée à la racine n’appartient à aucune collection. Ses tags n’ont donc plus de page. Dans la boucle du layout, `@root.tagPagesEnabled` indique si les pages de tags sont activées pour cette entrée. Testez aussi la présence de `@root.collection` avant de créer le lien.
+
+```hbs
+{{#each entry.tags}}
+  {{#unless @root.tagPagesEnabled}}
+    <span>#{{this}}</span>
+  {{else if @root.collection}}
+    <a href="{{tagRoute this @root.collection}}">#{{this}}</a>
+  {{else}}
+    <span>#{{this}}</span>
+  {{/unless}}
+{{/each}}
+```
+
+Avec ce réglage, le tag **#semis** ouvre `/ma-collection/tag/semis/` depuis **Mon entrée**. Sur une entrée à la racine, le même tag apparaît en texte simple.
 
 ## Fixer une date
 

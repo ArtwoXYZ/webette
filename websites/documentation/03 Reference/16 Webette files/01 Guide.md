@@ -20,6 +20,8 @@ In an entry or collection, this holds a plain text summary. The theme can use th
 
 ## tag.webt
 
+Use **the singular**. If you name the file `tags.webt`, webette ignores it. The entry gets neither tags nor an extra block from that file.
+
 In an entry, put one tag per line. webette trims spaces at both ends of each line, skips empty lines and keeps each value once.
 
 Write `seedlings` for the tag “seedlings”. Here a `#` would become part of the tag. [Use tags](/features/tags-and-dates/#tag-an-entry).

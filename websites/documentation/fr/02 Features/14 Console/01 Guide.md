@@ -43,6 +43,8 @@ Vous venez de la première leçon ? [Reprenez à l’insertion de Mon site](/fr/
 
 ## Mettre à jour la console webette
 
+Inutile d’installer chaque Nightly à sa sortie. Quand vous lancez une mise à jour, la console webette vous propose la dernière édition disponible.
+
 1. Dans **Réglages → Mises à jour**, cliquez sur **Vérifier**.
 2. Si une nouvelle édition est disponible, cliquez sur **Télécharger**.
 3. Enregistrez votre travail. Si **Stop** apparaît à la place de **Test**, arrêtez l’[aperçu](/fr/reference/glossary/#apercu). Revenez dans **Mises à jour** et cliquez sur **Installer et redémarrer**.

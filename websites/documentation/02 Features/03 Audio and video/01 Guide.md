@@ -26,7 +26,7 @@ For the interview in **My entry** under **My collection**, look there for one of
 To replace the recording, edit the original file in the entry. webette makes a fresh copy on each build.
 
 > [!NOTE]
-> You can publish the site with its recording or film. If you also want to distribute it as a [cartridge](/reference/cartridge-format/#share-a-site-without-plugins), only format 2 ZIPs accept audio and video files.
+> You can publish this site with its MP3 or MP4 as usual. Sharing it as a cartridge requires format 2, which also requires a plugin. If the site has no plugins, [share a regular archive of the project](/reference/cartridge-format/#share-a-site-without-plugins).
 
 ## If the player is missing or silent
 
@@ -40,4 +40,4 @@ A poster is the picture readers see before they start a video. The [Video plugin
 
 The plugin needs FFmpeg and ffprobe on the computer that builds the site. By default, it takes a frame one second in, or halfway through a clip shorter than two seconds. The poster is up to 720 pixels wide.
 
-For theme authors, [set the poster size and show it in the player](https://tangled.org/artwo.xyz/webette/blob/main/plugins/video/README.md).
+Writing a theme? [Show the poster in the player](/developers/media-in-templates/#show-the-video-poster).
