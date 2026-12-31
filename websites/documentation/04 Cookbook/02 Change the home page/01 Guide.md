@@ -24,17 +24,24 @@ In this example, `{{> blocks}}` displays the welcome message. If your theme has 
 {{#each collections}}
   <p><a href="{{route}}">Explore · {{displayName this}} →</a></p>
 {{/each}}
+{{#each rootEntries}}
+  <p><a href="{{route}}">{{displayName this}}</a></p>
+{{/each}}
 ```
+
+The second loop keeps links to top-level entries such as a contact page. If there are none, it displays nothing. This layout lists the collections first, followed by the standalone entries.
 
 Save the file. The home page looks the same for now because it still uses `index.hbs`.
 
 ## Assign the layout to the home page
 
-In `webette.config.ts`, add this rule inside the `templates` object. The `index.root` key targets only the home page. If `custom` already exists, add the `root` key to its `index` object.
+In `webette.config.ts`, the `templates.custom.index.root` rule targets only the home page. If `templates` has no `custom` key yet, insert this line at the start of the `templates` object, before its other fields.
 
 ```ts
-custom: { index: { root: "layout/home.hbs" } },
+"custom": { "index": { "root": "layout/home.hbs" } },
 ```
+
+If `custom` already has a rule, keep it. Add `"index": { "root": "layout/home.hbs" }` inside `custom`. If `index` already exists too, add only `"root": "layout/home.hbs"` inside `index`. Separate fields with commas. For a [cartridge](/reference/cartridge-format/), keep the double quotes and leave off the comma after the last field.
 
 Restart **Test** and follow **Explore · My collection →**. The address ends in `/my-collection/` and the list still includes **My entry**. Go back to the home page to check the new link text.
 

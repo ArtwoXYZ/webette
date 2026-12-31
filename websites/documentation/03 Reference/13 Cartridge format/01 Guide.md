@@ -15,6 +15,13 @@ Format 2 also supports browser scripts in the folder set by `templates.assets.di
 
 Install a [standalone plugin ZIP](/reference/write-a-plugin/#distribute-a-plugin) manually in an existing site.
 
+### Share a site without plugins
+
+A site with just text, images and an HTML and CSS theme fits format 1. With an `.mp3` file or the [`reading.js` script](/features/templates-and-layouts/#respond-to-a-click-in-the-browser), **neither format works if the site has no plugins**. Format 1 rejects these files and format 2 requires at least one plugin.
+
+- To let someone **edit the site**, share the source folder in [a Git repository](/cookbook/open-from-git/) or a regular archive. Leave drafts, private data, `_public` and `.webette` out of the copy. The recipient extracts the folder, checks its origin and configuration, then uses **Folder → Choose a folder…**.
+- To let people **visit the site**, [prepare a public copy](/cookbook/publish-a-folder/#prepare-a-copy). Cartridge rules don’t limit the files the engine can publish.
+
 ## Manifest
 
 Save the [manifest](/reference/glossary/#manifest) as `_starter/manifest.json` in UTF-8. Its maximum size is 4,096 bytes.
@@ -33,6 +40,8 @@ All fields below are required except `plugins`, which depends on the format. Str
 | `plugins` | Format 2 only. Each identifier follows the rules for `id`. |
 
 The PNG label must be at most 1 MiB and 1,600 × 1,200 pixels. The window shows the top center of the image. Use 880 × 580 and put the title in `name`.
+
+At insertion the app compares the three numbers in `webette` to those of its engine. If a cartridge requires `2026.10.0`, engine `2026.9.0` is too old. Engine `2026.10.0` or newer passes this check. [Choose a minimum version](/developers/cartridge/#describe-the-cartridge).
 
 ## Site configuration
 
@@ -63,6 +72,10 @@ Keep your [site settings](/reference/site-configuration/#templates-and-assets), 
 - With a list of paths, the filename without `.js` gives the ID. For instance, `_plugins/reading-time/reading-time.js` corresponds to `reading-time`.
 - With `"plugins": { "dir": "_plugins" }`, the subfolder name gives the ID. Put one `.js` module in each subfolder and list the IDs alphabetically in the manifest.
 
+The app compares those names with the manifest **without running the modules**. It therefore doesn’t read the exported `pluginId`. At build time, the engine gives that `pluginId` priority. If it’s `duration`, the plugin gets its settings from `pluginConfig.duration` even if the manifest listed `reading-time`.
+
+Use the same ID for the folder, module name, `pluginId` and manifest. If your [regular site uses an `.mjs` module](/reference/write-a-plugin/#load-a-plugin), supply a `.js` version in the cartridge and update the declared path.
+
 ## Files to include
 
 Include a top-level `README.md`, the configuration, manifest, label and all declared templates. These files must be present and nonempty. This example uses `_templates` for the theme folder. The template names come from `webette.config.ts`.
@@ -91,6 +104,8 @@ Give each page a `#` title on the first line and some text below it. Without a t
 ## Rejected ZIP
 
 ### Missing or empty file
+
+The content check applies to files the cartridge requires. The [`draft.webt` and `unlisted.webt` markers](/reference/webette-files/#draft-webt) can stay empty. A draft still goes to anyone who receives the ZIP.
 
 The path starts at the top level of the site. For example, to find `_templates/layout/project.hbs`, open `_templates` in the ZIP and then `layout`.
 

@@ -41,7 +41,7 @@ A standalone `title` is a label without a link. `collection` and `entry` accept 
 
 ## Options and filters
 
-At the top of the file, the first non-empty `name:` sets `content.data.name`. An empty file or a name alone generates the automatic site menu.
+An empty file or a name alone generates the automatic site menu. The first non-empty `name:` sets `content.data.name`. Without a name, that field is absent. The template below uses “Navigation” as the accessible name in that case.
 
 For an automatic list limited to the current collection, replace the example above with the following lines.
 
@@ -52,18 +52,22 @@ collection: current
 hide collections: true
 ```
 
-You can replace `current` with `My collection`. Place options before the first item. The helper takes options in this form, `{{#menu hideEntries=true}}`.
+You can replace `current` with `My collection`. Place options before the first item. The helper takes the same options in camelCase. For example, `{{#menu hideEntries=true}}` lists only collections.
 
 | In `navigation.webt` | In `menu` | Effect |
 | --- | --- | --- |
 | `hide collections: true` | `hideCollections=true` | Promotes entries by one level. |
 | `hide entries: true` | `hideEntries=true` | Keeps only collections. |
-| `collections link: false` | `collectionsLink=false` | Marks collections with `link: false`. |
-| `entries link: false` | `entriesLink=false` | Does the same for entries. |
+| `collections link: false` | `collectionsLink=false` | The partial displays collection titles without links. |
+| `entries link: false` | `entriesLink=false` | The partial displays entry titles without links. |
 | `exclude collections: my-collection` | `excludeCollections="my-collection"` | Omits a collection. Separate multiple slugs with commas. |
 | `exclude entries: my-collection/my-entry` | `excludeEntries="my-collection/my-entry"` | Omits this entry. A slug on its own matches across collections. |
 | `include drafts: false` | `includeDrafts=false` | Omits drafts from the preview menu. |
 | `include unlisted: true` | `includeUnlisted=true` | Includes unlisted entries. Use only in lists meant to show them. |
+
+If the sample entry contains `unlisted.webt`, **Prepare the pots** disappears from the menu, even though you named the entry explicitly. webette applies the filters after reading the plan.
+
+To show the link deliberately, add `include unlisted: true` at the top of `navigation.webt`. This affects the whole plan. Links in Markdown paragraphs are outside these filters.
 
 ## Render links
 
@@ -88,14 +92,16 @@ Each item carries a title or a target and can nest other items in `children`. Th
 
 ## Display a navigation block
 
-In `_templates/layout/entry.hbs`, place this loop after `{{> blocks}}`. It handles only `navigation` blocks.
+A block’s number sets its position in the data. The theme decides where it appears on the page.
+
+In `_templates/layout/entry.hbs`, add this loop after `{{> blocks}}`. The course partial renders text and media first. The second loop then renders the menus. Even `01 navigation.webt` will appear after `02 Text.md`.
 
 With the manual list above, open **My entry** and check that **Prepare the pots** links to `/my-collection/my-entry/`.
 
 ```hbs
 {{#each blocks}}
   {{#if (eq type "navigation")}}
-    <nav aria-label="{{content.data.name}}">
+    <nav aria-label="{{#if content.data.name}}{{content.data.name}}{{else}}Navigation{{/if}}">
       {{> navigation-items items=content.data.items}}
     </nav>
   {{/if}}

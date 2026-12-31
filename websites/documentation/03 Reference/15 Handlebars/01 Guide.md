@@ -87,6 +87,8 @@ Read `(eq entry.route "/")` first. The `eq` helper from webette compares the add
 - On the page for **My entry**, `eq` returns `false`. The tab reads **My entry · My site**.
 - On the home page, `eq` returns `true`. Handlebars skips the `unless` block, leaving **My site**.
 
+The wrapper can read `entry.route` even on an index without blocks or an error page. The engine supplies [a name and address](/reference/template-context/#error-pages) in those cases.
+
 ## `{{> }}` Insert a partial
 
 A [partial](/reference/glossary/#partial) is a template you can insert into another one.

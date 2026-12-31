@@ -98,6 +98,8 @@ webette enregistre aussi les layouts comme des partials. Le wrapper peut ainsi [
 
 Une ressource dont le thème a besoin, par exemple une police, une image ou un fichier CSS. Dans le cours, `{{asset 'style.css'}}` donne l’adresse `/assets/style.css`. [Configurer les chemins des assets](/fr/reference/site-configuration/#templates-et-assets).
 
+On parle aussi des **assets d’une collection**. Sa photo de couverture, par exemple, se range dans le dossier `_assets` de la collection. Le thème la [retrouve dans `collection.assets`](/fr/features/collection-assets/#preparer-le-dossier).
+
 ## Le site en local et en ligne
 
 ### Console

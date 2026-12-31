@@ -26,10 +26,36 @@ Je garde le tout *près de la fenêtre*.
 
 Le tiret commence une ligne de liste. Une paire d’astérisques marque l’italique et deux paires, le gras. Pour un niveau de titre supplémentaire, utilisez `###`.
 
-webette reconnaît aussi les tableaux, les notes de bas de page, les cases à cocher et le texte barré.
-
 > [!NOTE]
 > Par défaut, les fichiers `.txt` acceptent les mêmes signes. Vous pouvez [désactiver leur lecture en Markdown](/fr/reference/site-settings/#mise-en-page) si votre thème prend en charge les blocs de texte brut.
+
+## Ajouter un tableau ou une liste de tâches
+
+Dans un tableau, les barres verticales séparent les colonnes. La ligne de tirets sépare les titres des données.
+
+```md
+| Semis | Nombre de pots |
+| --- | --- |
+| Basilic | 2 |
+| Menthe | 1 |
+```
+
+Pour une liste de tâches, écrivez `[ ]` ou `[x]` après le tiret. Vous cochez les cases en modifiant le fichier. Entourez un mot de `~~` pour le barrer.
+
+```md
+- [x] Remplir les pots
+- [ ] Semer le ~~persil~~ basilic
+```
+
+## Ajouter une note de bas de page
+
+Placez `[^1]` à côté du passage à annoter. Écrivez la note sur une ligne à part dans le **même bloc**. Le lecteur pourra passer de l’un à l’autre.
+
+```md
+La menthe a levé en premier.[^1]
+
+[^1]: Les deux pots de basilic étaient à l’ombre.
+```
 
 ## Lier deux pages
 
@@ -61,6 +87,12 @@ Le navigateur ouvre la page de l’entrée, puis se place sur l’intertitre. La
 
 Dans la même page, le lien court `[Aller à ce passage](#mon-intertitre)` suffit. Si le même titre revient, le second a pour ancre `#mon-intertitre-2`.
 
+Depuis une autre entrée, reprenez cette ancre complète pour viser le second intertitre.
+
+```md
+[Voir le second passage](collection: Ma collection, entry: Mon entrée#mon-intertitre-2)
+```
+
 ## Insérer une image
 
 Pour afficher un autre bloc dans le texte, utilisez `block:`. Ici, `02 Photo.jpg` se trouve à côté de `01 Texte.md`.
@@ -70,6 +102,8 @@ Pour afficher un autre bloc dans le texte, utilisez `block:`. Ici, `02 Photo.jpg
 ```
 
 Le `!` demande d’afficher la photo. Les mots entre crochets la décrivent. Si vous retirez le `!`, ils deviennent un lien vers la photo.
+
+La photo reste un bloc de l’entrée. Le thème de **Mon site** reconnaît qu’elle figure déjà dans le texte et ne la répète pas [en fin de page](/fr/features/images/#si-la-photo-apparait-deux-fois).
 
 ## Si le lien ne fonctionne pas
 

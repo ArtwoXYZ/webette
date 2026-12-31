@@ -27,6 +27,8 @@ In the preview, open **My collection**, then **My entry**. You should see **#see
 
 Create these two files. The first lists all tags and the second lists the entries with a particular tag.
 
+For these pages the engine requests two [partials](/reference/glossary/#partial) by name, `tag-index` and `tag-page`. Keep these file names. You don’t need to add paths to `templates.default`.
+
 **`_templates/layout/tag-index.hbs`**
 
 ```hbs
@@ -68,6 +70,22 @@ Restart **Test** and click **#seedlings**. You land on `/my-collection/tag/seedl
 For matches across all collections, open `/tag/seedlings/`. The indexes are at `/my-collection/tag/` and `/tag/`.
 
 `tagRoute` handles similar slugs such as those for `C#` and `C++`. Lists leave out [unlisted entries](/features/draft-ignore-and-unlisted/#share-a-page-by-address). To limit which pages you build, see [tag configuration](/reference/site-configuration/#tags).
+
+## Choose where tag links go
+
+By default, `{{tagRoute this}}` points to the tag page in the current collection. To bring results from the whole site together, keep only the global pages. In `webette.config.ts`, replace the course’s `tags` field with this one.
+
+```ts
+"tags": {
+  "generatePages": true,
+  "pages": { "collectionIndex": false, "collectionTag": false }
+}
+```
+
+The **#seedlings** link now points to `/tag/seedlings/`. Turning off `collectionTag` changes the implicit destination too. In contrast, `{{tagRoute this ../collection}}` explicitly requests a local address when given a collection.
+
+> [!CHECK]
+> `@root.tagPagesEnabled` tells you whether tag page generation is on. It doesn’t check each address. If you keep only collection pages, a top-level entry will have no tag pages to link to. Show its tags as plain text.
 
 ## Set a date
 

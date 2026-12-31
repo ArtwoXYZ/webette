@@ -26,6 +26,8 @@ Changing the app language leaves the site content in its original language.
 1. Download the ZIP from the cartridge page. Keep the archive intact.
 2. In the webette app, choose **Folder → Insert a cartridge…**, select the ZIP and click **Insert**.
 
+Before confirming, check who published the ZIP and where your copy came from. Compare the plugins the author lists with the ones the app shows. A familiar name doesn’t guarantee what’s inside the file. If someone forwarded the ZIP or you see an unexpected plugin, ask the author for the original.
+
 > [!WARNING]
 > If a cartridge includes [plugins](/reference/glossary/#plugin), webette lists them before creating the site. They can run code on your computer. **Trust** applies to the whole cartridge. If you’re unsure, choose **Eject**.
 
@@ -36,4 +38,4 @@ If the author included a guide, open it under **Settings → Site guide**.
 
 To resume your work, choose your site under **Folder → Recent folders**. You only need the ZIP to start a new copy.
 
-If webette refuses to insert the cartridge, see [Cartridge format](/reference/cartridge-format/#rejected-zip).
+If webette refuses to insert the cartridge, see [A cartridge is rejected](/features/troubleshooting/#a-cartridge-is-rejected).

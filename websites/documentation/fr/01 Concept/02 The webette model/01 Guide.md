@@ -52,6 +52,8 @@ Le **[contexte](/fr/reference/glossary/#contexte)** d’un template est l’ense
 
 L’accueil et l’index de la collection peuvent eux aussi avoir des blocs. Le dossier spécial `index` sert à leur en donner.
 
+Même un index sans bloc fournit un objet `entry` au wrapper. Celui-ci peut ainsi lire `entry.route` sur les trois pages. Le [contexte des index](/fr/reference/template-context/) détaille les champs présents selon les dossiers du site.
+
 Sur les trois pages, `site.title` donne le titre du site et `model` permet de consulter le modèle complet. Pour afficher une liste publique, partez de la liste préparée pour cette page. Elle tient compte des entrées que l’auteur a retirées des listes.
 
 ### Quand une boucle change de contexte
@@ -94,6 +96,8 @@ Après un build local, vous pouvez inspecter une copie du modèle dans `_public/
 - `indexes` contient les données des index auxquels vous avez donné des blocs.
 
 Modifiez les fichiers d’origine. Un nouveau build remplace les fichiers générés, y compris les exports JSON.
+
+Pour vérifier un champ ajouté par un plugin, ouvrez le JSON de l’entrée. Le résumé dans `site.json` ne reprend qu’une partie des champs. Par exemple, la [durée de lecture](/fr/developers/plugin/#tester-le-plugin) se trouve uniquement dans le détail.
 
 ## Changer le nom du dossier
 

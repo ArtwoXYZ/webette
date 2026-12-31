@@ -75,9 +75,13 @@ Dans `layout/index.hbs`, à l’intérieur de `{{#if collection}}`, cette boucle
 
 `filterByTag` accepte un tableau ou une liste de tags séparés par des virgules. Avec `mode="or"`, valeur par défaut, un seul tag suffit.
 
-Pour filtrer tout le site, passez `(collectAllEntries collections)` à la place de `entries`.
+Pour filtrer à l’échelle du site, appelez `(collectAllEntries collections)` **dans le contexte de la page**, à la place de `entries`. Le helper rassemble les entrées des collections données et ajoute celles qui sont à la racine via `model.rootEntries`. Il écarte les entrées et les collections non listées.
+
+À l’intérieur d’une boucle, `this` change. Préparez cette liste avant d’entrer dans la boucle pour garder l’accès au modèle. Pendant **Test**, la liste peut inclure des brouillons.
 
 `getSiteTags` et `getCollectionTags collection` donnent les listes de tags. `slugifyTag` renvoie le slug, `tagRoute` l’adresse. [Activez les pages de tags](/fr/developers/tags-in-templates/#creer-les-pages-de-tags) avant de les lier.
+
+Si `tags.pages.collectionTag` vaut `false`, `{{tagRoute this}}` donne une adresse globale comme `/tag/semis/`. Donner explicitement une collection à `tagRoute` demande une adresse locale même si la page manque. [Choisir la destination des liens](/fr/developers/tags-in-templates/#choisir-la-destination-des-liens).
 
 ## Images et assets
 
@@ -91,6 +95,8 @@ Pour filtrer tout le site, passez `(collectAllEntries collections)` à la place 
 
 `image` accepte `alt`, `class`, `id`, `title`, `loading`, `decoding`, `sizes` et les attributs `data-*`. Avec `figure=true`, `caption` fournit la légende et `figureClass` la classe du conteneur.
 
+Pour une image visible dès l’ouverture, `{{image this alt=name loading="eager"}}` demande un chargement immédiat. Sans cette option, le helper utilise `lazy`. Si le bloc est absent ou de type `audio`, `image` et `imageSrc` renvoient tous deux une chaîne vide.
+
 `{{asset 'style.css'}}` donne `/assets/style.css` quand [`templates.assets.publicBase`](/fr/reference/site-configuration/#templates-et-assets) vaut `"/assets"`. Sans base publique, le helper renvoie `style.css`.
 
 ## Document HTML
@@ -99,4 +105,17 @@ Pour filtrer tout le site, passez `(collectAllEntries collections)` à la place 
 
 Dans `<head>`, `{{renderSocialHead}}` fournit les balises de partage Open Graph et Twitter si `site.social` est configuré.
 
-Par exemple, ajoutez `social: { defaultDescription: "Mes semis au fil des saisons" }` **dans** `site`. Avec `injectHead: false`, le helper ne produit rien.
+Dans `webette.config.ts`, complétez le champ `site`. Le helper reprend cette description par défaut lorsqu’il n’en trouve pas de plus précise.
+
+```ts
+site: {
+  title: "Mon site",
+  lang: "fr",
+  social: {
+    defaultDescription: "Mes semis au fil des saisons",
+    injectHead: true
+  }
+},
+```
+
+Pour couper ces balises sans supprimer vos réglages, mettez `site.social.injectHead` à `false`. L’appel à `{{renderSocialHead}}` ne produira plus de HTML.

@@ -2,6 +2,9 @@
   <h1>{{displayName collection}}</h1>
   <p>{{collection.description}}</p>
   {{#with (manual)}}
+    {{#if (eq section.path "cookbook")}}
+      <p>{{say "Use" "Le bouton"}} <strong>{{say "Host" "Publier"}}</strong> {{say "to" "permet de"}} <a href="{{say '/cookbook/publish-a-folder/' '/fr/cookbook/publish-a-folder/'}}">{{say "prepare a public copy and upload it to your web host" "préparer une copie du site et de l’envoyer à votre hébergeur"}}</a>.</p>
+    {{/if}}
     {{#each section.groups}}
       {{#if title}}<h2 id="{{id}}">{{title}}</h2>{{/if}}
       <ol class="topics">

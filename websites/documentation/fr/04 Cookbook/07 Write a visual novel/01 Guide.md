@@ -20,7 +20,9 @@ Le scénario de cet exercice se trouve dans `index/fr`. Les noms comme « Le qua
   <figcaption>Le quai est une scène en deux fichiers. La nouvelle scène, Le kiosque, tient dans un seul fichier. Les deux dossiers vont dans le même dossier de langue.</figcaption>
 </figure>
 
-Dans cette cartouche, chaque dossier numéroté correspond à une scène. Les numéros des fichiers donnent l’ordre des répliques **dans** la scène. La fin du dernier fichier indique la scène suivante ou propose un choix au joueur.
+Chaque dossier numéroté dans `index/fr` correspond à une scène. La partie commence dans le **premier dossier** dans l’ordre des numéros, ici `01 Le quai`.
+
+Les numéros des fichiers donnent l’ordre des répliques **dans** la scène. À la fin du dernier fichier, une flèche ou les choix du joueur désignent la scène suivante. On peut donc passer de la scène 01 à la scène 09, puis revenir à la 02.
 
 ## Créer la scène
 
@@ -55,7 +57,7 @@ Enregistrez. Dans **Plan**, le kiosque apparaît isolé. Vous pouvez déjà le s
 
 Dans **Plan**, sélectionnez **Le quai**. Avancez jusqu’au choix, achetez le journal et vérifiez que le tableau s’affiche après le kiosque. Les pointillés du plan mènent à une scène déjà dessinée sur une autre branche.
 
-Chaque ligne de choix commence par `-`. Pour poursuivre sans choix, utilisez une flèche seule comme `-> Le tableau`. Pour terminer une partie, remplacez la flèche finale par `@end À la une`.
+Chaque choix commence par `-`. La flèche seule `-> Le tableau` fait passer directement à la scène suivante. Gardez cette ligne à la fin de la scène du kiosque pour la suite de l’exercice.
 
 ## Tenir compte du chemin parcouru
 
@@ -72,6 +74,8 @@ Repartez du quai. Consultez le tableau directement.
 Revenez au choix avec **Retour** ou **Historique**, puis passez par le kiosque. La phrase apparaît uniquement sur ce second chemin.
 
 `@if` vérifie si le lecteur est passé par la scène indiquée sur son parcours actuel.
+
+**Variante facultative.** Pour que l’achat du journal termine la partie, remplacez `-> Le tableau` dans la scène du kiosque par `@end À la une`. Vous verrez cette fin à la place du tableau. Rétablissez `-> Le tableau` pour retrouver les deux chemins.
 
 ## Images, sons et mouvements
 
@@ -93,7 +97,15 @@ Le [README du plugin](https://tangled.org/artwo.xyz/webette/blob/main/starters/g
 
 ## Préparer son propre jeu
 
-- Dans `index/fr/00 Titre.txt`, changez l’affiche et le titre. L’histoire anglaise est indépendante. Pour ne garder que le français, retirez `index/en` de votre copie.
+Les premières lignes de `index/fr/00 Titre.txt` composent l’écran d’accueil. Une seule ligne avec le titre suffit. Pour garder l’affiche de l’exemple, reprenez aussi la ligne `@bg affiche`.
+
+```scene
+@bg affiche
+Le dernier train
+```
+
+Sans ce fichier, le jeu prend le titre du site et le premier décor de la scène d’ouverture. L’histoire anglaise est indépendante. Pour ne garder que le français, retirez `index/en` de votre copie.
+
 - Dans `_templates/assets/theme.css`, `--gold` règle la couleur du billet, `--panel` celle des dialogues et `--dialogue` la police. Adaptez les crédits dans `_templates/assets/labels.js`.
 - Dans le jeu, **Réglages** permet d’agrandir le texte, de l’afficher immédiatement, de régler séparément les sons et la musique ou de couper les animations.
 

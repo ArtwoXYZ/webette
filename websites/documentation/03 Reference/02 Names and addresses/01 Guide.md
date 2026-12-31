@@ -51,9 +51,16 @@ If nothing remains, the slug is `untitled`.
 
 Sibling folders `Café` and `Cafe` both request `cafe`. webette appends a number. If `Cafe-2` exists too, the second café receives `cafe-3`.
 
-A collection takes priority over an entry beside it. Two explicit [routes](/reference/glossary/#route) targeting the same address stop the build.
+A collection takes priority over an entry beside it. If you assign the same [route](/reference/glossary/#route) to two collections, the build stops. Give them [distinct addresses in the configuration](/reference/site-configuration/#site-and-collections) or remove one of the rules.
 
-Collections `Projects/Photos` and `Archive/Photos` can both end in `/photos/`. Their `slug` values remain unique across the site.
+Take two collections called **Photos** in different folders. On a site with just these two branches, here’s what you’ll find in `_public/_model/site.json`.
+
+| Folder | `slug` | `routeSlug` | `route` |
+| --- | --- | --- | --- |
+| `Archive/Photos` | `photos` | absent | `/archive/photos/` |
+| `Projects/Photos` | `photos-2` | `photos` | `/projects/photos/` |
+
+Here webette encounters **Archive** first. The `-2` suffix distinguishes the collections in the model. Both addresses can end in `photos` because they have different parents.
 
 `routeSlug` holds the local segment when different. To [link to a page in Markdown](/features/augmented-markdown/#link-two-pages), supply the collection path, for example `[My photo](collection: Archive/Photos, entry: My photo)`.
 

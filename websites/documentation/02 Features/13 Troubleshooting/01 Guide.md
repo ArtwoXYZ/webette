@@ -17,9 +17,14 @@ To let webette choose every time, [set the port to 0](/reference/site-settings/#
 
 ## A page is missing from the menu
 
-Check that it contains a text file or an image. An empty folder isn’t enough. Look for `draft.webt` and `unlisted.webt` in that folder and its parents. [Compare visibility rules](/features/draft-ignore-and-unlisted/#choose-a-file).
+Start with the entry folder. It needs at least one block, such as a text file or photo.
 
-Try the address of the page. If it opens, your theme may use a [manual list of links](/reference/navigation-plans/#manual-list). Add the link to it.
+- `draft.webt` in the entry leaves it out of the published site. Putting a single file in the collection does not mark its entries as drafts.
+- `unlisted.webt` in the entry **or any collection above it** removes the link from listings. The page still opens at its address.
+
+[Compare the three visibility files](/features/draft-ignore-and-unlisted/#choose-a-file).
+
+If the entry belongs in the menu and neither file is hiding it, check whether the theme uses a [navigation plan](/reference/navigation-plans/#manual-list). Look for the entry in that plan.
 
 ## Several entries appear on one page
 
@@ -37,7 +42,11 @@ If the file exists, check the [template settings in the app](/reference/site-set
 
 ## The plugin does nothing
 
-1. Check the path in `plugins`. After the build, look for the value of `pluginId` in the `plugins` array of `_public/_model/site.json`.
+Start with the **Build** log. Look for the plugin name and its first error. If you use a cartridge, you can send this message to its author.
+
+If you develop the site, open the [local model](/reference/model-and-history/#find-entries-and-indexes). The copy prepared by **Host** excludes this folder.
+
+1. Check the path in `plugins`. In `_public/_model/site.json`, look for the plugin’s ID (`pluginId`) in the `plugins` list.
 2. If it’s missing, [check the README and the module](/reference/write-a-plugin/#load-a-plugin). The app may accept a ZIP even though the engine skips a plugin with an incomplete README.
 3. If present, check [when the hook runs](/reference/write-a-plugin/#hook-order). In particular, `onBuilt` does not run during **Test**.
 

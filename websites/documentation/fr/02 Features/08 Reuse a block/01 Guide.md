@@ -34,8 +34,6 @@ collection: Ma collection, entry: Mon entrée, block: 02 Photo.jpg
 
 Le `03` du nom `03 reference.webt` place la photo après le texte. Le `02` de `02 Photo.jpg` fait partie du nom du fichier d’origine.
 
-La même méthode permet de reprendre tout un bloc de texte. Seul le nom du fichier après `block:` change si les deux blocs proviennent de la même entrée.
-
 > [!NOTE]
 > Si le bloc vient d’une entrée située à la racine du site, écrivez `collection: root` à la place du nom de la collection.
 
@@ -44,3 +42,13 @@ La même méthode permet de reprendre tout un bloc de texte. Seul le nom du fich
 Dans l’aperçu, ouvrez d’abord la page de l’entrée d’origine, puis celle qui reprend la photo. Si la photo manque sur la seconde, vérifiez le nom complet du fichier, numéro et extension compris.
 
 Si l’aperçu est correct mais que la photo disparaît à la génération, vérifiez que l’entrée d’origine n’est pas [en brouillon](/fr/features/draft-ignore-and-unlisted/#garder-un-brouillon).
+
+## Reprendre un texte qui contient un lien
+
+Pour reprendre le texte de **Mon entrée**, remplacez `02 Photo.jpg` par `01 Texte.md` dans `03 reference.webt`.
+
+Sur la page de **Mon autre entrée**, une adresse courte comme `block: 02 Photo.jpg` cherche la photo dans **Mon autre entrée**. Si les deux pages doivent garder la photo d’origine, écrivez sa provenance complète **dans le texte d’origine**.
+
+```md
+![Trois pots près de la fenêtre](collection: Ma collection, entry: Mon entrée, block: 02 Photo.jpg)
+```

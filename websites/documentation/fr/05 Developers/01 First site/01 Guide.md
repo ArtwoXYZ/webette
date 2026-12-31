@@ -2,4 +2,4 @@
 
 Vous allez créer une **[collection](/fr/reference/glossary/#collection)** avec une seule **[entrée](/fr/reference/glossary/#entree)**, puis écrire les templates qui affichent ses **[blocs](/fr/reference/glossary/#bloc)**.
 
-Vous obtiendrez trois pages HTML. Depuis l’accueil, vous pourrez ouvrir la liste des entrées, puis la page de **Mon entrée**.
+Vous allez relier trois pages. L’accueil mène à l’index de **Ma collection**. La liste qu’on y trouve mène à la page de **Mon entrée**.

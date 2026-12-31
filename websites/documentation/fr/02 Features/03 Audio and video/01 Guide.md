@@ -12,7 +12,21 @@ Pour une interview, vous pouvez assembler une introduction, un enregistrement et
   <figcaption>Le numéro 02 place le lecteur entre les deux blocs de texte.</figcaption>
 </figure>
 
-Pour un entretien filmé, remplacez l’enregistrement par `02 Entretien.mp4`. Prévoyez des sous-titres pour les dialogues.
+Pour un entretien filmé, remplacez l’enregistrement par `02 Entretien.mp4`. La transcription reste lisible sous le film. Pour afficher les paroles au fil de la vidéo, le thème doit [relier une piste de sous-titres au lecteur](/fr/developers/media-in-templates/#sous-titrer-une-video).
+
+## Retrouver le fichier généré
+
+Après **Générer**, ouvrez le dossier du site généré. Avec les réglages par défaut, le dossier `assets` contient un dossier `audio` pour le son ou `video` pour le film.
+
+Pour l’entretien de **Mon entrée** dans **Ma collection**, vous y trouverez l’un de ces fichiers.
+
+- Son seul → `audio/ma-collection/mon-entree/entretien.mp3`
+- Film → `video/ma-collection/mon-entree/entretien.mp4`
+
+Pour remplacer l’enregistrement, modifiez le fichier d’origine dans l’entrée. webette refait la copie à chaque génération.
+
+> [!NOTE]
+> Vous pouvez publier le site avec son enregistrement ou sa vidéo. Si vous voulez aussi le distribuer sous forme de [cartouche](/fr/reference/cartridge-format/#partager-un-site-sans-plugin), seuls les ZIP au format 2 acceptent les fichiers audio et vidéo.
 
 ## Si le lecteur manque ou reste muet
 
@@ -24,4 +38,6 @@ Si le lecteur apparaît mais reste muet, essayez le fichier seul dans le même n
 
 L’affiche est l’image que vous voyez avant de lancer une vidéo. Le [plugin Vidéo](/fr/features/plugins/#plugins-du-catalogue) peut extraire cette image du film pendant la génération. Le thème peut ensuite l’afficher dans le lecteur.
 
-[Options du plugin et logiciels nécessaires](https://tangled.org/artwo.xyz/webette/blob/main/plugins/video/README.md).
+Le plugin utilise FFmpeg et ffprobe sur l’ordinateur qui génère le site. Par défaut, il choisit une image à une seconde du début, ou à mi-parcours pour un film de moins de deux secondes. L’affiche mesure au plus 720 pixels de large.
+
+Pour le thème, [régler la taille et ajouter l’affiche au lecteur](https://tangled.org/artwo.xyz/webette/blob/main/plugins/video/README.md).

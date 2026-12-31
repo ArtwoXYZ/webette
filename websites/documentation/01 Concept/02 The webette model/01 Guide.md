@@ -52,6 +52,8 @@ A template’s **[context](/reference/glossary/#context)** is the data it can re
 
 The home page and the collection index can have blocks too. Use the special `index` folder to supply them.
 
+Even an index without blocks gives the wrapper an `entry` object. The wrapper can therefore read `entry.route` on all three pages. See [index contexts](/reference/template-context/) for the fields available with each folder structure.
+
 On all three pages, `site.title` gives the site title and `model` gives access to the full data model. For a public listing, start with the list prepared for that page. It takes account of entries the author has chosen to leave out.
 
 ### How a loop changes context
@@ -94,6 +96,8 @@ After a local build, inspect a copy of the model in `_public/_model`. This helps
 - `indexes` contains data for the indexes you gave blocks to.
 
 Edit the original files. The next build replaces generated files, including these JSON exports.
+
+To check a field added by a plugin, open the individual entry JSON. The summary in `site.json` includes only some fields. For example, [reading time](/developers/plugin/#test-the-plugin) appears only in the detailed file.
 
 ## Rename the folder
 

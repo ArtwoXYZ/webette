@@ -46,7 +46,10 @@ For the first block of **My entry**, these expressions give you `markdown`, **My
 
 A partial receives the context where you call it. For example, calling `{{> blocks}}` in an entry layout gives the [`blocks.hbs` partial](/developers/templates/#create-a-partial) access to the `blocks` list. A `{{#each blocks}}` loop in that file can then read the blocks in the entry.
 
-To pass a different list, specify it in the call, for example `{{> blocks blocks=entry.blocks}}`.
+To name the list explicitly in the layout, write `{{> blocks blocks=blocks}}`. Here, `{{> blocks}}` is enough. Both calls pass the blocks intended for display.
+
+> [!WARNING]
+> `entry.blocks` also includes blocks left out by [`ignore.webt`](/features/draft-ignore-and-unlisted/#leave-out-a-block). Passing this full list to the course partial would show those blocks again.
 
 ## Wrapper
 
@@ -105,6 +108,20 @@ To add links at the foot of each entry, put this snippet after the list of block
 - A collection index receives `collection` and `entries`. These public lists omit unlisted entries.
 - Both indexes also receive `blocks` when the author creates an [`index` folder](/features/navigation-and-indexes/#introduce-a-collection).
 - A tag index receives `tags`. A single tag page receives `tag` and `entries`. [See the tag layouts](/developers/tags-in-templates/#generate-tag-pages).
+
+When there is an `index` folder, `entry` takes its data and uses the page address as `route`. Without that folder, the engine supplies only `name` and `route`. On the home page they are `Index` and `/`. For **My collection** they are `My collection` and `/my-collection/`.
+
+## Error pages
+
+In the [course wrapper](/developers/first-site/#give-the-browser-tab-a-title), the tab shows the name from `entry` followed by the site title, unless `entry.route` is `/`. The heading in the body comes from the layout.
+
+| Page | `entry.name` and `entry.route` | Other data |
+| --- | --- | --- |
+| `404.html` with `notFound` | `Not found` and `/404` | No `collection`. The tab reads **Not found · My site**. |
+| Unlisted collection index with `accessForbidden` | `Access forbidden` and the collection address | `collection` still contains the collection data. The layout gets no `entries` list to display. |
+| Protected media folder with `accessForbidden` | `Access forbidden` and `/` | Reduced context without `collection` or `model`. The site title and language are available. The tab reads **My site**. |
+
+The same `accessForbidden` layout therefore needs to work without a collection. The [web server](/features/sitemap-and-server-settings/) determines the HTTP status.
 
 ## Layout selection
 

@@ -1,14 +1,18 @@
 # Mettre le site en ligne
 
+Dans l’exercice, **Ma collection** contient deux entrées. La seconde porte encore le fichier `draft.webt`. Vous allez vérifier que seule la première part chez l’hébergeur.
+
+Vous publiez votre propre site ? Faites la même vérification avec une entrée publique et, si vous en avez, un brouillon.
+
 **Générer** crée les pages sur votre ordinateur. **Publier** prépare la version que vous pouvez envoyer à un hébergeur, le service qui rend les pages accessibles sur le Web.
 
 Vous pouvez déjà préparer une copie sans avoir choisi d’hébergeur. Pour la [mise en ligne](/fr/reference/glossary/#publication), choisissez un hébergeur qui accepte les sites en HTML et vous permet de déposer vos fichiers.
 
 ## Préparer une copie
 
-1. Si vous connaissez l’adresse publique du site, saisissez-la dans **Réglages → Réglages du site → Informations du site**. Utilisez l’adresse complète, par exemple `https://example.org`. [À quoi sert cette adresse ?](/fr/features/sitemap-and-server-settings/#adresse-publique)
-2. Arrêtez **Test** avec **Stop**. Choisissez **Publier → Préparer une copie…**.
-3. Choisissez un emplacement **en dehors** du dossier du site. webette y génère une copie à neuf. Vous pouvez faire cette opération directement, même si vous n’avez pas cliqué sur **Générer**.
+1. Si **Test** est en cours, cliquez sur **Stop**. Si vous avez déjà une adresse publique, saisissez-la dans **Réglages → Réglages du site → Informations du site**. [À quoi sert cette adresse ?](/fr/features/sitemap-and-server-settings/#adresse-publique)
+2. Choisissez **Publier → Préparer une copie…**. L’application régénère le site à partir des originaux, même si vous n’avez pas cliqué sur **Générer**.
+3. Choisissez un dossier en dehors de `mon-site`. L’application y crée un nouveau dossier dont le nom commence par `mon-site-web-` et se termine par la date et l’heure. Les autres fichiers du dossier choisi restent en place.
 
 Ouvrez la copie. Le premier fichier à repérer est `index.html`. Il contient l’accueil que vous avez modifié dans la première leçon.
 
@@ -17,6 +21,8 @@ Ouvrez la copie. Le premier fichier à repérer est `index.html`. Il contient l�
   <div class="files"><b>Dans la copie</b><span>index.html</span><span class="folder">ma-collection</span><span class="folder">ma-page</span></div>
   <figcaption>Les textes de vos blocs font maintenant partie des pages HTML. Les fichiers de travail et les brouillons restent chez vous.</figcaption>
 </figure>
+
+**Avant d’envoyer quoi que ce soit**, ouvrez `ma-collection` dans cette copie. Vous devez y trouver `index.html` et le dossier `mon-entree`. Si le dossier `mon-autre-entree` est présent, [vérifiez le brouillon](/fr/concept/build-and-test/#verifier-les-fichiers-generes) dans vos originaux, puis préparez une nouvelle copie.
 
 Vous avez deux façons d’envoyer le site. Si votre hébergeur fournit un gestionnaire de fichiers, utilisez cette copie. Si vous avez un serveur préparé pour webette, vous pouvez [publier par SFTP](#publier-par-sftp) directement depuis l’application.
 
@@ -49,6 +55,8 @@ Pour annuler le dernier envoi, choisissez **Publier → Version précédente…*
 
 Ouvrez l’adresse publique dans une fenêtre privée, suivez le lien d’une entrée et rechargez la page.
 
-Une adresse inventée doit renvoyer une [erreur 404](/fr/features/sitemap-and-server-settings/#tester-une-erreur-404). Vérifiez que `/_model/site.json` et les adresses de vos brouillons restent inaccessibles.
+Dans l’exercice, `/ma-collection/mon-entree/` doit afficher votre texte. Essayez ensuite `/ma-collection/mon-autre-entree/` et `/_model/site.json` sur le même domaine. Les deux doivent donner une [erreur 404](/fr/features/sitemap-and-server-settings/#tester-une-erreur-404).
+
+Si l’ancienne entrée s’affiche encore, vérifiez ce qui reste chez l’hébergeur. Ajouter `draft.webt` chez vous ne retire pas une page déjà en ligne.
 
 Pour les prochaines modifications, reprenez vos originaux dans **mon-site**. La copie envoyée à l’hébergeur restera en ligne jusqu’à votre prochaine publication.

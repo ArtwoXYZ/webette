@@ -4,7 +4,7 @@ Une recherche par titre peut fonctionner sur un site statique. Pendant le build,
 
 Le champ de recherche apparaîtra sur l’accueil. Les résultats proviennent d’une seule collection. Ici, la collection `Ma collection` contient deux entrées, `01 Mon entrée` et `02 Mon autre entrée`. Chacune a au moins un bloc de texte.
 
-Avec votre propre collection, remplacez `ma-collection` dans le plugin par son [slug](/fr/reference/glossary/#slug).
+Les deux entrées de l’exemple sont publiques et leurs titres reprennent le nom des dossiers. Sur votre site, remplacez `ma-collection` par le [slug](/fr/reference/glossary/#slug) de votre collection. Gardez vos titres et vos brouillons tels quels.
 
 ## Choisir les données publiques
 
@@ -126,6 +126,10 @@ if (area) startSearch(area).catch(() => { area.hidden = true })
 ```
 
 ## Vérifier les résultats
+
+Commencez par ouvrir `_public/entries.json`. Les résultats attendus dépendent des titres de **cette liste**. Si vous avez renommé la première entrée « Mes premiers semis » avec `name.webt`, cherchez `semis` pour la retrouver. Si la seconde est en brouillon, elle doit rester absente, même pendant **Test**.
+
+Avec les deux titres du début de cette fiche, faites ces essais.
 
 1. Dans **Site web**, revenez à l’accueil. Écrivez `entree`. Deux liens apparaissent.
 2. Remplacez le mot par `autre`. Il reste un seul lien, **Mon autre entrée**. Ouvrez-le, puis revenez à l’accueil.

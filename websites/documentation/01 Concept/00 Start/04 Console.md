@@ -10,11 +10,14 @@ For these five lessons, use **My site**. It’s a [cartridge](/reference/glossar
 
 Name your copy `my-site`, then press **Choose location…**. This is the [site folder](/reference/glossary/#site-folder) where you’ll make all your changes.
 
+> [!NOTE]
+> Switching the manual to another language leaves your files as they are. Follow the names in the ZIP you chose. The English ZIP contains `My collection` and the French one `Ma collection`.
+
 ## See the site
 
 Press **Test** at the bottom left. When the button says **Stop**, press **Website**. A [preview](/reference/glossary/#preview) opens in your browser. Only you can see your changes.
 
-<figure class="walk">
+<figure class="walk visit">
   <ol>
     <li><b>My site</b>Home page<small>Welcome to my site.</small></li>
     <li><b>My collection</b>Collection index<small>One link per entry</small></li>
@@ -29,7 +32,7 @@ The page that lists the entries is the **collection [index](/reference/glossary/
 
 Follow **My site** to return home. Where does “Welcome to my site.” come from? It’s a text block on the site index.
 
-Leave **Test** running and press **Folder** in webette. Open the `index` folder, then the file `01 Welcome.md`. Replace the sentence and save.
+While **Test** is running, **Folder** opens your site files directly. Press it and open `index`. In a text editor, replace the sentence in `01 Welcome.md` with this one and save.
 
 ```md
 This year I’m growing tomatoes on my balcony.

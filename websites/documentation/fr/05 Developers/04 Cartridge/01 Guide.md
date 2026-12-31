@@ -26,7 +26,7 @@ mon-site/
 
 ## Décrire la cartouche
 
-Créez `_starter`. Enregistrez [l’étiquette de l’exemple](/assets/downloads/label-fr.png) dans ce dossier sous le nom `label.png`. Pour la vôtre, prenez une capture de votre site, idéalement de 880 × 580 pixels.
+Créez `_starter`. Enregistrez [l’étiquette de l’exemple](/assets/downloads/label-plugin-fr.png) dans ce dossier sous le nom `label.png`. Pour la vôtre, prenez une capture de votre site, idéalement de 880 × 580 pixels.
 
 Le **[manifeste](/fr/reference/glossary/#manifeste)** décrit la cartouche. L’application affiche `name` sur l’étiquette. Le site conserve son propre titre, `title`.
 
@@ -53,11 +53,19 @@ Ici, le site utilise le plugin `reading-time`. On choisit donc le format 2 et on
 }
 ```
 
-Pour une cartouche sans plugin, utilisez le [format 1](/fr/reference/cartridge-format/#choisir-le-format). Dans votre propre manifeste, changez l’identifiant, l’auteur, les titres et les licences pour correspondre à ce que vous distribuez.
+`webette` indique la **version minimale du moteur** avec laquelle vous avez vérifié la cartouche. La commande `bun run packages/engine/src/cli.ts --version` donne celle du dépôt. Recopiez les trois nombres, sans `v`. Le numéro à quatre parties de **Webette Nightly** désigne l’application. Les deux peuvent être différents.
+
+Pour les textes, les images et le thème de la leçon sur les templates, utilisez le [format 1](/fr/reference/cartridge-format/#choisir-le-format). Si vous avez aussi ajouté un script de navigateur ou un MP3, [vérifiez les limites des deux formats](/fr/reference/cartridge-format/#partager-un-site-sans-plugin). Adaptez l’identifiant, l’auteur, les titres et les licences aux fichiers distribués.
 
 ## Guider la première modification
 
 Le README est visible dans le dossier décompressé. Pour l’exercice, copiez aussi `LICENSE` et `NOTICE` du dépôt webette dans `mon-site` en les renommant `LICENSE.txt` et `NOTICE.txt`.
+
+Dans `NOTICE.txt`, ajoutez l’adresse du fichier `LICENSING.md` cité à la fin. Les destinataires pourront ainsi consulter les licences sans avoir le dépôt.
+
+```text
+https://tangled.org/artwo.xyz/webette/blob/main/LICENSING.md
+```
 
 **`README.md`**
 

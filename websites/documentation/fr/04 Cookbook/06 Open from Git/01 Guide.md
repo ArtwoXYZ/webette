@@ -44,11 +44,13 @@ Cette opération met à jour la copie locale. Pour modifier ce que voient les vi
 
 ## Si le site manque ou si Git s’arrête
 
-- **Aucun site détecté**. webette cherche les fichiers `webette.config.ts` suivis par Git sans les exécuter. Vérifiez la branche et si le fichier fait partie du dépôt. Pour un site sans configuration, sélectionnez **Utiliser ce dossier**.
-- **Modifications locales**. Consultez la liste et enregistrez votre travail dans Git. Si les deux copies ont avancé séparément, réunissez les historiques dans votre outil Git. L’application peut avancer sur une branche quand les versions se suivent directement.
+- **Aucun site détecté**. webette cherche les fichiers `webette.config.ts` suivis par Git sans les exécuter. Vérifiez la branche et la présence du fichier dans le dépôt. **Utiliser ce dossier** ouvre le dossier sélectionné tel quel. Si le site n’a pas de configuration, le moteur utilise les [chemins par défaut](/fr/reference/tool-configuration/). Il cherche par exemple ses templates dans `templates`. Il ne crée ni configuration ni thème.
+- **Modifications locales**. Enregistrez vos changements avec votre outil Git. L’application peut récupérer les nouvelles révisions si elles font directement suite à la vôtre. Si vous avez modifié les deux copies séparément, réunissez d’abord les changements dans votre outil Git.
 - **Fichiers générés dans la liste**. Si vous gérez le dépôt, ajoutez ces lignes dans `.gitignore`. Elles concernent les nouveaux fichiers. Pour retrouver les réglages du site sur plusieurs ordinateurs, vous pouvez suivre `webette.settings.json`.
 
 ```text
 _public/
 .webette/
 ```
+
+Les dates automatiques de webette restent dans `_public/_model` sur le premier ordinateur. Si vous les utilisez, [transférez aussi l’historique en privé](/fr/reference/model-and-history/#changer-d-ordinateur) avant le premier **Test**.

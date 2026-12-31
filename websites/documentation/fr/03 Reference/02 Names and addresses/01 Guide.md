@@ -51,9 +51,16 @@ Si rien ne reste, le slug vaut `untitled`.
 
 Deux dossiers voisins `Café` et `Cafe` demandent tous les deux `cafe`. webette ajoute un numéro. Si `Cafe-2` existe aussi, le second café reçoit `cafe-3`.
 
-Une collection garde la priorité sur une entrée voisine. Deux [routes](/fr/reference/glossary/#route) explicitement configurées à la même adresse arrêtent le build.
+Une collection garde la priorité sur une entrée voisine. Si vous avez choisi la même [route](/fr/reference/glossary/#route) pour deux collections, la génération s’arrête. Donnez-leur des [adresses distinctes dans la configuration](/fr/reference/site-configuration/#site-et-collections) ou retirez l’une des règles.
 
-Les collections `Projets/Photos` et `Archives/Photos` peuvent toutes deux finir par `/photos/`. Leur `slug` reste unique dans le site.
+Prenons deux collections appelées **Photos** dans des dossiers différents. Sur un site qui ne contient que ces deux branches, voici ce que vous trouverez dans `_public/_model/site.json`.
+
+| Dossier | `slug` | `routeSlug` | `route` |
+| --- | --- | --- | --- |
+| `Archives/Photos` | `photos` | absent | `/archives/photos/` |
+| `Projets/Photos` | `photos-2` | `photos` | `/projets/photos/` |
+
+Ici, webette rencontre d’abord **Archives**. Le suffixe `-2` distingue les deux collections dans le modèle. Chacune peut garder `photos` dans l’adresse puisqu’elles ont des parents différents.
 
 `routeSlug` indique le segment local quand il diffère. Pour [lier une page en Markdown](/fr/features/augmented-markdown/#lier-deux-pages), précisez le chemin de la collection, par exemple `[Ma photo](collection: Archives/Photos, entry: Ma photo)`.
 

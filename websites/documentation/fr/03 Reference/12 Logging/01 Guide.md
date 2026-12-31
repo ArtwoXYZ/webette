@@ -24,11 +24,27 @@ Pour une commande en français dans un terminal POSIX, placez `WEBETTE_LANG=fr` 
 
 Chaque ligne de `.webette/logs.jsonl` est un objet JSON. `level` donne le niveau, `scope` le composant, `messageKey` le message et `params` les valeurs utiles.
 
-L’application peut traduire le même événement. Choisissez le dossier et le niveau minimum dans [logging](/fr/reference/tool-configuration/#logging).
+Par exemple, quand le plugin `credits` n’a pas de README, le journal contient cette ligne.
+
+```json
+{"timestamp":"2026-12-31T18:29:34.377Z","level":"warn","scope":"webette.cli.build.build","messageKey":"build.pluginMissingReadme","params":{"folder":"credits"}}
+```
+
+Le message français est « Ajoutez un fichier README.md à « credits » pour que webette charge cette extension. » La clé `build.pluginMissingReadme` identifie le problème dans les deux langues. `params.folder` donne le nom du dossier à examiner.
+
+[Choisir le dossier du journal et le niveau minimum](/fr/reference/tool-configuration/#logging).
 
 ## Depuis un plugin
 
 Utilisez `ctx.logger.debug`, `info`, `warn` ou `error` avec une clé de message et, si nécessaire, un objet de paramètres. Un logger obtenu avec `ctx.logger.child("credits")` garde le même fichier et les mêmes réglages.
+
+Une clé personnelle est enregistrée même si elle n’existe pas dans les traductions de webette.
+
+```js
+ctx.logger.info("credits.count", { total: 3 })
+```
+
+Le terminal affiche `credits.count`. Dans le journal de l’application, la valeur suit la clé, `credits.count 3`. Le fichier JSONL conserve le nom `total` et sa valeur dans `params`.
 
 L’[API locale](https://tangled.org/artwo.xyz/webette/blob/main/docs/local-api.md) fournit aussi un flux de logs.
 

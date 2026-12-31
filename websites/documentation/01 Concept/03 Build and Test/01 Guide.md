@@ -8,7 +8,7 @@ Open `02 My other entry` in the collection. Create an empty file called `draft.w
 
 <figure class="example">
   <div class="files"><b>02 My other entry</b><span>01 Text.md</span><span>description.webt</span><span class="new">draft.webt</span></div>
-  <div class="paper"><b>Test</b><span class="sample-link">My entry</span><span class="sample-link">My other entry</span></div>
+  <div class="paper"><b>Test</b><span class="sample-link">My entry</span><span class="sample-link">My other entry</span><small>News from my seedlings.</small></div>
   <figcaption>By default the preview includes drafts so you can read them as you work.</figcaption>
 </figure>
 
@@ -29,7 +29,10 @@ Open `my-collection`. There’s only one entry folder, `my-entry`. The draft has
   <figcaption>In the build, index.html holds the list and my-entry holds the first page. The second entry stays with your originals.</figcaption>
 </figure>
 
-Go back to the originals with **Folder**. Remove `draft.webt` from **My other entry** and press **Build** again. Both entry folders now appear in `my-collection`.
+**Keep `draft.webt` in place for the next lesson.** When the second entry is ready, remove that file and publish a new copy of the site.
+
+> [!CHECK]
+> Both folders still there after **Build**? In your originals, look for `draft.webt` next to `01 Text.md` inside `02 My other entry`. Check its full name and location, then press **Build** again.
 
 ## Which folder should I keep?
 

@@ -2,9 +2,16 @@
   <div class="trail">
     <a href="{{section.route}}">← {{section.label}}</a>
     {{#if course}}<span>{{say "Lesson" "Leçon"}} {{number}} / {{total}}</span>{{/if}}
-    {{#unless (eq @root.entry.slug "glossary")}}
+    {{#if terms}}
+      <details class="terms">
+        <summary>{{say "Find a term from A to Z" "Trouver un terme de A à Z"}}</summary>
+        <ul>{{#each terms}}
+          <li><a href="#{{id}}">{{heading}}</a></li>
+        {{/each}}</ul>
+      </details>
+    {{else}}
       <a class="lexicon" href="{{say '/reference/glossary/' '/fr/reference/glossary/'}}">{{say "Glossary" "Lexique"}}</a>
-    {{/unless}}
+    {{/if}}
   </div>
 {{/with}}
 <article class="prose">{{> body}}</article>

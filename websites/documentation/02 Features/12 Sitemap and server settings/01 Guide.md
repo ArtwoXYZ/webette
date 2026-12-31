@@ -18,6 +18,10 @@ If the URL starts directly with `/my-collection/`, the public address is missing
 
 Check that a published entry is in the sitemap and a [draft or unlisted entry](/features/draft-ignore-and-unlisted/#choose-a-file) is absent. Unlisted pages remain accessible at their URLs.
 
+If you put `unlisted.webt` in **My collection**, look for `/my-collection/my-entry/` in the sitemap too. Both the collection and its entries are omitted. The direct link to the entry still works.
+
+At the collection address, webette writes the [`accessForbidden` layout](/reference/template-context/#error-pages). An “Access denied” message can therefore come with the ordinary HTTP 200 status. The server controls whether to return a 403 status or require authentication.
+
 `lastmod` gives the last known modification date. Unchanged pages retain the date recorded by the last [build](/reference/glossary/#build), including in the hosting copy.
 
 With the dates plugin, [`updated.webt`](/features/tags-and-dates/#set-a-date) takes precedence. If the date is unknown, the sitemap contains only the address.

@@ -24,6 +24,8 @@ Under **Preview**, choose a port from 1 to 65,535 or use `0` to find a free one 
 - **Markdown** controls how to read `.txt` and shift heading levels from −5 to 5. With a shift of `1`, `#` produces a level 2 heading.
 - **Images** sets the format, quality from 1 to 100 and conversion of the default version. [See media settings](/reference/media-settings/#images).
 
+**Hide asset directory listings** puts a page in the media folders. On a server that serves `index.html`, opening `/assets/images/` shows that page in place of a list of photos. Anyone with a photo’s address can still open it.
+
 ## Where are my choices saved?
 
 The app saves your choices in `webette.settings.json` next to `webette.config.ts`. A title and port change might produce this file.
@@ -41,4 +43,8 @@ Take `webette.settings.json` with your source folder to keep your choices elsewh
 
 ## Undo a change
 
-**Undo last change** restores the last save available in `.webette/settings.previous.json`. **Use defaults** removes your choices for the current group. Both actions leave `webette.config.ts` intact.
+**Undo last change** restores the whole `webette.settings.json` file as it was just before the latest save. For example, save a new title, then save a new port. Undo once to restore the previous port and keep the new title.
+
+There’s one backup, `.webette/settings.previous.json`. Undo a second time and the new port comes back.
+
+**Use defaults** clears your choices for the current group only. Both actions leave `webette.config.ts` intact.

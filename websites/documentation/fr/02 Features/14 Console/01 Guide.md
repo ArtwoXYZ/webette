@@ -14,6 +14,8 @@ Ouvrez la [page de téléchargement de Webette Nightly](https://github.com/Artwo
 | Windows x64 | Décompressez l’archive `.zip`. Lancez `Webette Nightly-Setup.exe` depuis le dossier obtenu, avec les autres fichiers à côté. |
 | Linux x64 | Décompressez le `.tar.gz` et lancez `installer`. Sur Debian et Ubuntu, installez d’abord les paquets `libwebkit2gtk-4.1-0` et `libayatana-appindicator3-1`. |
 
+Les téléchargements couvrent les trois plateformes du tableau. Il n’y a pas d’installeur spécifique pour les Mac Intel ou Windows ARM.
+
 Sur Mac et Windows, le système peut signaler ou bloquer cette version de test. Vérifiez la provenance du fichier et les indications de la rubrique **Install on your computer** sur la page de téléchargement.
 
 ## Allumer la console webette
@@ -21,6 +23,8 @@ Sur Mac et Windows, le système peut signaler ou bloquer cette version de test. 
 Ouvrez Webette Nightly. Si l’écran est éteint, cliquez sur le bouton rouge en haut à droite. Attendez que le bouton **Dossier** apparaisse. Sur cette capture, on a déjà ouvert le dossier `mon-site`.
 
 ![L’application avec Dossier au centre, Test en bas à gauche et les réglages à droite.](block: 02 Console.jpg)
+
+**Dossier** change de rôle pendant **Test**. Il ouvre alors le dossier du site sur votre ordinateur. Cliquez sur **Stop** pour retrouver le menu qui permet de choisir un autre site.
 
 - Pour passer les menus en français, choisissez **Settings → Language → Français**. Pour revenir à l’anglais, choisissez **Réglages → Langue → English**. La [langue du site](/fr/reference/site-settings/#titre-et-adresse) se règle séparément.
 - **Muet** coupe tous les sons. Dans **Réglages → Musique**, choisissez **Sans musique** pour garder les bruitages seuls.
@@ -33,7 +37,9 @@ Ouvrez Webette Nightly. Si l’écran est éteint, cliquez sur le bouton rouge e
 | Un site webette sur l’ordinateur | Dans **Dossier → Choisir un dossier…**, choisissez le dossier qui contient `webette.config.ts`. |
 | Un lien vers un dépôt Git | [Copiez le dépôt sur votre ordinateur](/fr/cookbook/open-from-git/#cloner-un-depot) depuis le menu **Dossier**. |
 
-Pour découvrir l’application avec les exercices intégrés, choisissez **Dossier → Tutoriel**, puis **Test → Site web**. Le Playground s’ouvre dans le navigateur. Les exercices en français et en anglais ont chacun leur dossier.
+Vous venez de la première leçon ? [Reprenez à l’insertion de Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel). Le ZIP se trouve à l’étape 2.
+
+**Dossier → Tutoriel** ouvre un autre site, le **Playground**. Cliquez sur **Test → Site web** pour découvrir ses exercices. Vous conservez vos essais d’une session à l’autre, dans un dossier par langue.
 
 ## Mettre à jour la console webette
 

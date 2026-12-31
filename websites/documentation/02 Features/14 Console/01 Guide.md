@@ -14,6 +14,8 @@ Open the [Webette Nightly download page](https://github.com/ArtwoXYZ/webette/rel
 | Windows x64 | Extract the `.zip` archive. Open `Webette Nightly-Setup.exe` from the extracted folder with the other files alongside it. |
 | Linux x64 | Unpack the `.tar.gz`, then launch `installer`. Debian and Ubuntu users need the `libwebkit2gtk-4.1-0` and `libayatana-appindicator3-1` packages first. |
 
+Downloads cover the three platforms in the table. There is no separate build for Intel Macs or Windows on Arm.
+
 Mac and Windows may display a warning or block this test build. Check where the file came from and read **Install on your computer** on the download page.
 
 ## Turn on the webette console
@@ -21,6 +23,8 @@ Mac and Windows may display a warning or block this test build. Check where the 
 Open Webette Nightly. If the screen is off, press the red button at the top right. Wait until you see **Folder**. In this example, someone has already opened the `my-site` folder.
 
 ![The app with Folder on the screen, Test at the bottom left and Settings on the right.](block: 02 Console.jpg)
+
+The **Folder** button changes while **Test** is running. It opens the site folder on your computer. Press **Stop** to get the menu back and choose another site.
 
 - To switch the menus to English, choose **Réglages → Langue → English**. For French, choose **Settings → Language → Français**. You can set the [site language](/reference/site-settings/#title-and-address) separately.
 - **Mute** turns off all sound. To keep sound effects, choose **Settings → Music → No music**.
@@ -33,7 +37,9 @@ Open Webette Nightly. If the screen is off, press the red button at the top righ
 | A webette site on your computer | Choose **Folder → Choose a folder…** and select the folder that contains `webette.config.ts`. |
 | A link to a Git repository | [Clone it to your computer](/cookbook/open-from-git/#clone-a-repository) from the **Folder** menu. |
 
-To try the built-in exercises, choose **Folder → Tutorial** then **Test → Website**. The Playground opens in your browser. The English and French exercises each have their own folder.
+Here from lesson one? [Return to the My site cartridge](/concept/start/#open-the-sample-cartridge). Step 2 has the ZIP.
+
+**Folder → Tutorial** opens a different site, the **Playground**. Press **Test → Website** to try its exercises. Your changes stay in a separate folder for each language when you return.
 
 ## Update the webette console
 

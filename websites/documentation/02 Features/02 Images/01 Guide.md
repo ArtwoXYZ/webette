@@ -8,6 +8,10 @@ Put an image file inside the [entry](/reference/glossary/#entry) folder. You can
   <figcaption>The theme in this example displays blocks in file order. The photo comes after the text.</figcaption>
 </figure>
 
+For a photo that stands on its own, the [theme](/reference/glossary/#theme) chooses the alternative text. **My site** uses the block name. With `02 Three pots by the window.jpg`, screen readers get “Three pots by the window”.
+
+To choose the wording without renaming `02 Photo.jpg`, place the picture in a text block.
+
 ## Place the photo in the text
 
 Suppose you’d like the photo to sit between two paragraphs. Keep both files where they are. In `01 Text.md`, add a line starting with `!` where you want the picture.
@@ -43,8 +47,10 @@ The words in brackets serve as a text alternative to the image. A caption is vis
 If your site generates several sizes, you can request a smaller image in the text.
 
 ```md
-![Three pots by the window](block: 02 Photo.jpg, variant: small)
+![Three pots by the window](block: 02 Photo.jpg, variant: small, figure: true, caption: Day 1, morning)
 ```
+
+Here, `variant: small` selects the size and the caption reads “Day 1, morning”. A comma starts a new option only if a word and a colon follow it. To write “Day 1, view: front”, use `caption: Day 1%2C view: front`.
 
 Available sizes depend on the [image settings](/reference/media-settings/#images). The size names are `small`, `medium`, `large` and `default`. If a size is missing, you may get the original.
 

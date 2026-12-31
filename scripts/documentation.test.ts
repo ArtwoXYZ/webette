@@ -286,10 +286,11 @@ for (const lang of ["en", "fr"] as const) {
     expect((await site.build({ liveReload: true, includeDrafts: true })).pages).toBe(5);
     expect((await site.build({ includeDrafts: false })).pages).toBe(4);
     expect(site.exists(secondPage)).toBe(false);
-    await rm(join(site.root, secondFolder, "draft.webt"));
     using target = testSite();
     const output = await buildClean(site.root, { destination: join(target.root, "public") });
-    expect(await Bun.file(join(output, secondPage)).exists()).toBe(true);
+    expect(await Bun.file(join(output, page)).exists()).toBe(true);
+    expect(await Bun.file(join(output, secondPage)).exists()).toBe(false);
+    expect(await Bun.file(join(output, listing)).text()).not.toContain(second);
     expect(await Bun.file(join(output, "_model/site.json")).exists()).toBe(false);
     await checkPages(output);
   }, 20000);
@@ -427,7 +428,8 @@ for (const lang of ["en", "fr"] as const) {
     const layout = await readFile(join(site.root, index), "utf8");
     site.write(config, settings.replace("export default {", "export default {\n" + picture("ts")));
     site.write(index, layout.replace("{{#each entries}}", cover("hbs") + "\n{{#each entries}}"));
-    site.write(join(collection, "_assets", fr ? "01 Ma couverture.jpg" : "01 My cover.jpg"), photo);
+    const alt = fr ? "Trois pots près de la fenêtre" : "Three pots by the window";
+    site.write(join(collection, "_assets", `01 ${alt}.jpg`), photo);
     site.write(join(folder, text), images("md"));
     site.write(join(folder, "02 Photo.jpg"), photo);
     site.write(join(secondFolder, text), reuse("md") + "\n\n" + reuse("md", 1));
@@ -435,6 +437,7 @@ for (const lang of ["en", "fr"] as const) {
     expect(site.read(page).match(/<img /g)).toHaveLength(1);
     expect(site.read(page)).toContain(fr ? "Trois pots près de la fenêtre" : "Three pots by the window");
     expect(site.read(listing)).toContain("@medium.webp");
+    expect(site.read(listing)).toContain(`alt="${alt}"`);
     expect(site.read("index.html")).not.toContain("<img");
     const variants = JSON.parse(site.read(entryFile)).blocks[1].content.variants;
     const variant = (name: string) => variants.find((v: { name: string }) => v.name === name);

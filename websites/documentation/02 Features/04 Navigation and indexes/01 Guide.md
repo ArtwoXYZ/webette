@@ -38,3 +38,5 @@ An automatic menu follows the organization of the site. The theme chooses how ma
 By default, the number at the start of a folder name sets its position in a list. For example, `01 My entry` comes before `02 My other entry`.
 
 If the theme offers a hand-picked menu, the [navigation plan](/reference/navigation-plans/) sets its links and their order. Another option is to gather selected links in a text block.
+
+An entry marked `unlisted.webt` drops out of a manual plan too, unless the plan [includes unlisted entries](/reference/navigation-plans/#options-and-filters). Links you write in a text block stay in place.

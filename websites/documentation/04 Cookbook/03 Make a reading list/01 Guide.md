@@ -17,7 +17,7 @@ That gives you three different places to link to. Create an entry called `Readin
 <figure class="example">
   <div class="files"><b>Reading list</b><span>01 Links.md</span></div>
   <div class="paper"><b>Reading list</b><span class="sample-link">Read the first entry</span><span class="sample-link">Jump to the second part</span><span class="sample-link">Browse the collection</span></div>
-  <figcaption>The links lead to an entry, a section of that entry and the collection index. The words in square brackets supply each link’s label.</figcaption>
+  <figcaption>Preview of the list. On your site, the links open the entry, a heading in that entry and the collection index.</figcaption>
 </figure>
 
 For the second link, copy the [heading from the block](/features/augmented-markdown/#link-to-a-heading) after `#`. If you edit the heading later, update the link too.

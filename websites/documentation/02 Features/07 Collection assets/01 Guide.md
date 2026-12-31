@@ -7,8 +7,8 @@ To display a picture above the list at `/my-collection/`, store it in the collec
 Inside the collection, create an `_assets` folder and put a photo in it. This reserved name tells webette to put the picture in `collection.assets`. The `entries` list still contains just the collection’s entries.
 
 <figure class="example">
-  <div class="files"><b>My collection</b><span class="folder new">_assets</span><span class="inside">01 My cover.jpg</span><span class="folder">01 My entry</span></div>
-  <div class="paper"><b>My collection</b><span class="photo" role="img" aria-label="Three pots by a window"></span><span class="sample-link">My entry</span></div>
+  <div class="files"><b>My collection</b><span class="folder new">_assets</span><span class="inside">01 Three pots by the window.jpg</span><span class="folder">01 My entry</span></div>
+  <div class="paper"><b>My collection</b><span class="photo" role="img" aria-label="Three pots by the window"></span><span class="sample-link">My entry</span></div>
   <figcaption>The cover belongs to the collection. The index layout places it between the title and the list.</figcaption>
 </figure>
 
@@ -23,6 +23,8 @@ Open the [index layout](/developers/templates/#share-the-partial-between-layouts
 ```
 
 The `firstBlockOfType` helper selects the first picture in `collection.assets`. If the folder has none, `{{#with}}` displays nothing.
+
+`alt=name` uses the block name without the number or extension. The file `01 Three pots by the window.jpg` supplies “Three pots by the window” as alternative text.
 
 Check **My collection**, then the entry itself. The cover belongs only to the collection.
 

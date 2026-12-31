@@ -39,11 +39,15 @@ Dans le dossier de votre projet, ajoutez un fichier pour chaque information à a
 
 Appuyez sur **I** ou cliquez sur **Infos**. Le titre vient du dossier. Renommez-le `00 En chemin` pour vérifier.
 
-Fermez la fiche avec **Échap**. Cliquez sur un tag pour filtrer les projets, puis à nouveau pour retirer le filtre. **M** ouvre le menu.
+Si vous avez ajouté `tag.webt`, les tags s’affichent dans la fiche et en bas de l’écran, sous les œuvres. Fermez la fiche avec **Échap**. Cliquez sur **#photo** sous les images pour ne parcourir que ces projets. Cliquez à nouveau sur le tag pour retirer le filtre.
+
+Si les tags ne tiennent pas sur une ligne, le bouton **+** suivi d’un nombre ouvre la liste complète dans la fiche. **M** ouvre le menu du portfolio.
 
 ## Ajouter un film et sa couverture
 
 À côté de vos photos, placez `03 Mon film.mp4` et `03 Mon film.jpg`. Les noms doivent être identiques jusqu’à l’extension, numéro compris. La couverture apparaît une seule fois et ouvre le film.
+
+C’est votre JPEG qui sert d’affiche. Le plugin `media-covers` l’associe au film par son nom. Vous pouvez faire cet exercice sans installer FFmpeg.
 
 Pour une vidéo publique sur Vimeo, gardez le JPEG. À la place du MP4, créez `03 Mon film.vimeo.txt` et mettez-y l’URL seule sur une ligne. Le site contacte Vimeo à l’ouverture du film.
 
@@ -60,4 +64,4 @@ Modifiez `01 À propos/01 Collection.md` et `02 Contact/01 Adresse.md`. Remplace
 
 Retirez la note en italique. Ouvrez **Contact** depuis le menu et vérifiez le destinataire du lien.
 
-Avant de [préparer une copie publique](/fr/cookbook/publish-a-folder/#preparer-une-copie), déplacez hors de `Projets` les exemples que vous ne souhaitez pas garder. Conservez les crédits nécessaires aux œuvres utilisées.
+Avant de [préparer une copie publique](/fr/cookbook/publish-a-folder/#preparer-une-copie), déplacez les exemples inutilisés **en dehors de `mon-portfolio`**. Si vous les posez juste à côté de `Projets`, webette peut encore en faire des pages. Conservez les crédits nécessaires aux œuvres utilisées.

@@ -87,6 +87,8 @@ Le résultat de la comparaison sert d’argument à `unless`.
 - Sur la page de **Mon entrée**, `eq` renvoie `false`. L’onglet affiche **Mon entrée · Mon site**.
 - À l’accueil, `eq` renvoie `true`. Handlebars saute le bloc `unless`. Il reste **Mon site**.
 
+Le wrapper peut lire `entry.route` même sur un index sans bloc ou une page d’erreur. Le moteur lui donne alors [un nom et une adresse](/fr/reference/template-context/#pages-d-erreur).
+
 ## `{{> }}` Insérer un partial
 
 Un [partial](/fr/reference/glossary/#partial) est un template qu’on insère dans un autre.

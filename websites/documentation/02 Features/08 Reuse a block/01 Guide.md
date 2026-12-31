@@ -34,8 +34,6 @@ collection: My collection, entry: My entry, block: 02 Photo.jpg
 
 The `03` in `03 reference.webt` places the photo after the text. The `02` in `02 Photo.jpg` is part of the original file name.
 
-This also works for an entire text block. If the text and the photo come from the same entry, all you need to change is the file name after `block:`.
-
 > [!NOTE]
 > If the block comes from a top-level entry, write `collection: root` in place of the collection name.
 
@@ -44,3 +42,13 @@ This also works for an entire text block. If the text and the photo come from th
 Preview the original entry, then open the one that reuses the photo. If the second page is missing the photo, check the full file name, including the number and extension.
 
 If the photo appears in the preview but disappears from the build, check that the source entry isn’t [a draft](/features/draft-ignore-and-unlisted/#keep-a-draft).
+
+## Reuse text that contains a link
+
+To reuse the text from **My entry**, replace `02 Photo.jpg` with `01 Text.md` in `03 reference.webt`.
+
+On the **My other entry** page, a short target such as `block: 02 Photo.jpg` looks for the picture in **My other entry**. To keep the original picture on both pages, give its full location **in the original text**.
+
+```md
+![Three pots by the window](collection: My collection, entry: My entry, block: 02 Photo.jpg)
+```

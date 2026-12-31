@@ -98,6 +98,8 @@ webette also registers layouts as partials. That’s how the wrapper can [insert
 
 A file a theme needs, such as a font, an image or a style sheet. In the course, `{{asset 'style.css'}}` gives the address `/assets/style.css`. [Configure asset paths](/reference/site-configuration/#templates-and-assets).
 
+A collection can also have **its own assets**. For example, put its cover photo in the collection’s `_assets` folder. The theme can [find it in `collection.assets`](/features/collection-assets/#prepare-the-folder).
+
 ## On your computer and online
 
 ### Console

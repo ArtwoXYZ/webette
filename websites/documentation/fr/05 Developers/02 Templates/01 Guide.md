@@ -121,7 +121,7 @@ La feuille de style fait partie des [assets](/fr/reference/glossary/#asset) du t
 </html>
 ```
 
-Créez le dossier `assets` dans `_templates`. Lisez d’abord les deux couleurs au début du fichier. Changez `--accent` pour modifier tous les liens d’un coup.
+Créez le dossier `assets` dans `_templates`. Dans le fichier suivant, `--accent` donne leur couleur aux liens du contenu et à la première bande du logo. Le lien du bandeau garde la couleur du texte grâce à `header a { color: inherit; }`.
 
 **`_templates/assets/style.css`**
 
@@ -186,6 +186,6 @@ bun run packages/engine/src/cli.ts serve ../mon-site --port 0
 
 1. Sur l’accueil crème, cliquez sur **Ma collection**, puis sur **Mon entrée**. Le bandeau doit rester en haut des trois pages.
 2. Ajoutez une photo, par exemple `Ma collection/01 Mon entrée/02 Photo.jpg`. Vérifiez qu’elle apparaît sous le texte. Pour la déplacer, [insérez-la dans le Markdown](/fr/features/images/#placer-la-photo-dans-le-texte).
-3. Retirez la photo d’essai, puis arrêtez le serveur avec **Ctrl+C**.
+3. Si vous avez inséré l’image dans le Markdown, retirez la ligne ajoutée. Retirez ensuite le fichier de la photo et arrêtez le serveur avec **Ctrl+C**.
 
 ![L’entrée après le retrait de la photo, avec le bandeau Mon site, le lien Ma collection, le titre et les deux paragraphes.](/assets/downloads/label-fr.png)

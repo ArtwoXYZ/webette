@@ -26,7 +26,7 @@ my-site/
 
 ## Describe the cartridge
 
-Create `_starter`. Save [the sample label](/assets/downloads/label-en.png) in this folder as `label.png`. For your own label, take a screenshot of your site, ideally 880 × 580 pixels.
+Create `_starter`. Save [the sample label](/assets/downloads/label-plugin-en.png) in this folder as `label.png`. For your own label, take a screenshot of your site, ideally 880 × 580 pixels.
 
 The **[manifest](/reference/glossary/#manifest)** describes the cartridge. The app displays `name` on the label. The site keeps its own `title`.
 
@@ -53,11 +53,19 @@ This site uses the `reading-time` plugin, so choose format 2 and list its ID und
 }
 ```
 
-Use [format 1](/reference/cartridge-format/#choose-a-format) for a cartridge without plugins. For your own manifest, adjust the ID, author, titles and licenses to match the files you share.
+`webette` is the **minimum engine version** you’ve verified the cartridge with. Run `bun run packages/engine/src/cli.ts --version` to see the version in the repository. Copy the three numbers without the `v`. **Webette Nightly** has a separate four-part version for the app.
+
+For a site with just the text, pictures and theme from the templates lesson, use [format 1](/reference/cartridge-format/#choose-a-format). If you’ve also added a browser script or an MP3, [check the limits of both formats](/reference/cartridge-format/#share-a-site-without-plugins). Adjust the ID, author, titles and licenses to match the files you share.
 
 ## Guide the first edit
 
 The README is visible in the extracted folder. For this exercise, also copy `LICENSE` and `NOTICE` from the webette repository into `my-site`, renaming them `LICENSE.txt` and `NOTICE.txt`.
+
+Append the address of the referenced `LICENSING.md` file to `NOTICE.txt` so recipients can look up the licenses without a copy of the repository.
+
+```text
+https://tangled.org/artwo.xyz/webette/blob/main/LICENSING.md
+```
 
 **`README.md`**
 

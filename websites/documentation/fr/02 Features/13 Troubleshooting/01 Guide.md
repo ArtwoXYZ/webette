@@ -17,9 +17,14 @@ Pour laisser webette choisir à chaque fois, réglez [le port sur 0](/fr/referen
 
 ## La page manque dans le menu
 
-Vérifiez qu’elle contient un fichier texte ou une image. Un dossier vide ne suffit pas. Recherchez `draft.webt` et `unlisted.webt` dans ce dossier et ses parents. [Comparer les règles de visibilité](/fr/features/draft-ignore-and-unlisted/#choisir-un-fichier).
+Commencez par le dossier de l’entrée. Il lui faut au moins un bloc, par exemple un texte ou une photo.
 
-Essayez l’adresse de la page. Si elle fonctionne, votre thème affiche peut-être un [menu écrit à la main](/fr/reference/navigation-plans/#liste-manuelle). Ajoutez-y un lien.
+- `draft.webt` dans l’entrée la retire de la version à publier. Un seul fichier dans la collection ne met pas ses entrées en brouillon.
+- `unlisted.webt` dans l’entrée **ou dans une collection qui la contient** retire le lien des listes. La page reste accessible à son adresse.
+
+[Comparer les trois fichiers de visibilité](/fr/features/draft-ignore-and-unlisted/#choisir-un-fichier).
+
+Si l’entrée doit figurer dans le menu et qu’aucun de ces fichiers ne l’écarte, regardez si le thème utilise un [plan de navigation](/fr/reference/navigation-plans/#liste-manuelle). Vérifiez que l’entrée y figure.
 
 ## Plusieurs entrées se retrouvent sur la même page
 
@@ -37,7 +42,11 @@ Si le fichier existe, examinez aussi les [réglages de mise en page de l’appli
 
 ## Le plugin ne fait rien
 
-1. Contrôlez le chemin dans `plugins`. Après le build, cherchez `pluginId` ou sa valeur dans le tableau `plugins` de `_public/_model/site.json`.
+Commencez par le journal de **Générer**. Cherchez le nom du plugin et son premier message d’erreur. Si vous utilisez une cartouche, vous pouvez transmettre ce message à son auteur.
+
+Si vous développez le site, ouvrez le [modèle local](/fr/reference/model-and-history/#retrouver-les-entrees-et-les-index). La copie préparée par **Publier** exclut ce dossier.
+
+1. Vérifiez le chemin dans `plugins`. Dans `_public/_model/site.json`, cherchez l’identifiant du plugin (`pluginId`) dans la liste `plugins`.
 2. S’il manque, [vérifiez le README et le module](/fr/reference/write-a-plugin/#charger-un-plugin). L’application peut accepter le ZIP alors que le moteur ignore un plugin dont le README est incomplet.
 3. S’il est présent, vérifiez [quand son hook est appelé](/fr/reference/write-a-plugin/#ordre-des-hooks). En particulier, `onBuilt` ne se lance pas avec **Test**.
 

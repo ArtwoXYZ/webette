@@ -15,6 +15,13 @@ Le format 2 autorise aussi les scripts du navigateur dans le dossier défini par
 
 Un ZIP de [plugin seul](/fr/reference/write-a-plugin/#distribuer-un-plugin) s’installe manuellement dans un site.
 
+### Partager un site sans plugin
+
+Un site avec seulement des textes, des images et un thème HTML et CSS tient dans le format 1. Avec un fichier `.mp3` ou le [script `reading.js`](/fr/features/templates-and-layouts/#reagir-a-un-clic-dans-le-navigateur), **aucun des deux formats ne convient si le site n’a pas de plugin**. Le format 1 refuse ces fichiers et le format 2 exige au moins un plugin.
+
+- Pour qu’une autre personne **modifie le site**, partagez ses sources dans [un dépôt Git](/fr/cookbook/open-from-git/) ou une archive ordinaire. Retirez les brouillons, les données privées, `_public` et `.webette` de la copie. Le destinataire extrait le dossier, vérifie sa provenance et sa configuration, puis utilise **Dossier → Choisir un dossier…**.
+- Pour que les visiteurs **consultent le site**, [préparez une copie publique](/fr/cookbook/publish-a-folder/#preparer-une-copie). Le format des cartouches ne limite pas les fichiers que le moteur peut publier.
+
 ## Manifeste
 
 Enregistrez le [manifeste](/fr/reference/glossary/#manifeste) dans `_starter/manifest.json`, en UTF-8. Sa taille maximale est de 4 096 octets.
@@ -33,6 +40,8 @@ Tous les champs ci-dessous sont requis, sauf `plugins` qui dépend du format. Le
 | `plugins` | Format 2 uniquement. Chaque identifiant suit les règles de `id`. |
 
 Le PNG de l’étiquette doit peser au plus 1 Mio et mesurer au plus 1 600 × 1 200 pixels. La fenêtre affiche le haut de l’image, centrée horizontalement. Utilisez 880 × 580 et gardez le titre pour `name`.
+
+À l’insertion, l’application compare les trois nombres de `webette` à ceux de son moteur. Si la cartouche demande `2026.10.0`, un moteur `2026.9.0` est trop ancien. Un moteur `2026.10.0` ou plus récent passe ce contrôle. [Choisir la version minimale](/fr/developers/cartridge/#decrire-la-cartouche).
 
 ## Configuration du site
 
@@ -63,6 +72,10 @@ Conservez vos [options de site](/fr/reference/site-configuration/#templates-et-a
 - Avec une liste de chemins, le nom du fichier sans `.js` donne l’identifiant. Ainsi, `_plugins/reading-time/reading-time.js` correspond à `reading-time`.
 - Avec `"plugins": { "dir": "_plugins" }`, le nom du sous-dossier donne l’identifiant. Placez un seul module `.js` dans chaque sous-dossier et inscrivez les identifiants dans le manifeste par ordre alphabétique.
 
+L’application compare ces noms à ceux du manifeste **sans exécuter les modules**. Elle ne lit donc pas le `pluginId` exporté. Au build, le moteur utilise ce `pluginId` en priorité. S’il vaut `duration`, le plugin cherchera ses options dans `pluginConfig.duration` même si le manifeste affichait `reading-time`.
+
+Gardez le même identifiant dans le dossier, le nom du module, son `pluginId` et le manifeste. Si votre [site ordinaire utilise un module `.mjs`](/fr/reference/write-a-plugin/#charger-un-plugin), fournissez une version `.js` dans la cartouche et mettez à jour le chemin déclaré.
+
 ## Fichiers à inclure
 
 Incluez un `README.md` à la racine, la configuration, le manifeste, l’étiquette et les templates déclarés. Ces fichiers doivent être présents et non vides. L’exemple qui suit utilise `_templates` comme dossier de thème. Les noms des templates viennent de `webette.config.ts`.
@@ -91,6 +104,8 @@ Donnez à chaque page un titre `#` en première ligne et du texte en dessous. À
 ## ZIP refusé
 
 ### Fichier absent ou vide
+
+La vérification du contenu concerne les fichiers nécessaires à la cartouche. Les marqueurs [`draft.webt` et `unlisted.webt`](/fr/reference/webette-files/#draft-webt) peuvent rester vides. Un brouillon est tout de même transmis à la personne qui reçoit le ZIP.
 
 Le chemin affiché part de la racine du site. Par exemple, pour `_templates/layout/project.hbs`, ouvrez le dossier `_templates` du ZIP, puis `layout`.
 
