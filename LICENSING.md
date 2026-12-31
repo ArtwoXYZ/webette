@@ -18,6 +18,9 @@ For the full text of the Apache-2.0 license, see `LICENSE`.
   public domain and CC0 sources of Mica's pictures and film. DM Sans uses
   the [SIL Open Font License](starters/portfolio/_templates/assets/OFL-DM-Sans.txt).
   These terms also apply to copies in the downloads, previews and websites.
+- The [Visual novel credits](starters/game/README.md#credits) cover The Night
+  Line's story, illustrations, film, music and sound effects under CC BY 4.0.
+  Fraunces and DM Sans use the SIL Open Font License 1.1.
 - Otherwise, use the categories above (code vs documentation vs artwork).
 
 ## Where to find the full license texts

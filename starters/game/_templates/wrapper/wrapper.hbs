@@ -2,17 +2,16 @@
 <html lang="{{site.lang}}">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101c31">
   <title>{{#unless (eq entry.route "/")}}{{displayName entry}} · {{/unless}}{{site.title}}</title>
   <link rel="stylesheet" href="{{asset 'style.css'}}">
+  <link rel="stylesheet" href="{{asset 'theme.css'}}">
   {{{iconsHead}}}
   {{{renderSocialHead this}}}
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="/">{{site.title}}</a><span>Station 09</span></header>
   {{> (lookup . "layoutName")}}
-  <footer><a href="/">Start over</a><a href="https://tangled.org/artwo.xyz/webette">webette</a></footer>
   {{{liveReloadScript}}}
 </body>
 </html>

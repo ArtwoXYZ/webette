@@ -1,0 +1,23 @@
+@bg rive
+@music minuit
+@right ada
+[Ada] Quand on était petites, pour se retrouver dans la brume, on avait un truc.
+
+@music -
+@sound cloche
+Une note, de ce côté du lac.
+
+@clear
+@sound echo
+De l’autre côté, une deuxième, un peu plus tard que ne le ferait un écho.
+
+@right ada-sourire
+@bounce right
+[Ada] T’en as mis, du temps.
+
+@music minuit
+@clear
+Elle descend le sentier en courant.
+
+Au matin, deux paires de traces mouillées remontent jusqu’à la gare.
+@end Les deux sœurs

@@ -1,0 +1,17 @@
+@bg autorail
+@music minuit
+La porte se referme. Le contrôleur passe sans regarder mon billet.
+
+@full traversee | Par la fenêtre du train, les arbres défilent devant le lac et les lumières du village.
+
+@bg ecole
+L’autorail me dépose au portail de l’école. La petite fille m’attend, une craie à la main.
+
+[La petite] T’es en retard. J’ai déjà fait la moitié.
+
+Sur le mur, elle a dessiné le côté gauche d’une porte. Je prends la craie pour la terminer.
+
+[La petite] Tu vois ? Tu sais encore faire.
+
+Je regarde sa moitié du dessin. C’est mon écriture.
+@end La rentrée

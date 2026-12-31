@@ -1,0 +1,17 @@
+@bg autorail
+@music minuit
+The door closes. The conductor walks past without checking my ticket.
+
+@full traversee | Through the carriage window, trees slip past the lake and the lights of the village.
+
+@bg ecole
+The train lets me off by the school gate. The little girl is waiting for me, chalk in hand.
+
+[The girl] You’re late. I’ve done my half already.
+
+She’s drawn the left side of a door on the wall. I take the chalk to finish it.
+
+[The girl] See? You still remember how.
+
+I look at her half of the drawing. It’s my handwriting.
+@end Back to school

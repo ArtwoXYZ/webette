@@ -1,0 +1,12 @@
+@bg quai
+@music minuit
+@right ada
+[Ada] Vous pouvez me composter ce billet ?
+
+Il pleut sur son manteau. Sur le quai, pas une goutte.
+
+[Vous] Le composteur, je veux bien. C’est le train qui va vous manquer.
+
+Le dernier est parti il y a quarante ans. Depuis, on loue le hall pour les mariages.
+
+@full billet | Un billet de troisième classe pour Basses-Eaux, quai 9. Départ le 15 août à minuit quatre. Il manque un coin.

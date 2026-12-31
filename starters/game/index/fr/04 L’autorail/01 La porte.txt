@@ -1,0 +1,27 @@
+@bg quai
+@music minuit
+@sound arrivee
+@shake screen
+Une vitre éclairée glisse devant moi. Puis une autre. Le train s’arrête dans l’herbe.
+
+@full autorail | Un autorail rouge et crème à l’arrêt. À travers les vitres éclairées, une petite silhouette lève la main.
+
+@bg autorail
+@right ada
+[Ada] Vous venez ?
+
+Dans la vitre, derrière son épaule, une petite fille en manteau rouge me fait signe.
+
+@if Le plan
+Je reconnais la cour de l’école. Même la trace de mon ballon au-dessus de la porte.
+@endif
+
+@if Le tableau
+La clé tourne toute seule dans ma poche. Un tour à chaque battement de mon cœur.
+@endif
+
+@right ada-sourire
+[Ada] Décidez-vous. Il n’y en a pas tous les jours.
+
+- Monter dans le train -> La classe
+- Rester sur le quai -> Le matin

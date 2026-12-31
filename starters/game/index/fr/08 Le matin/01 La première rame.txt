@@ -1,0 +1,17 @@
+@bg autorail
+@right ada-sourire
+@music minuit
+[Ada] Gardez le billet, alors. À demain !
+
+@clear
+Le train repart si doucement que j’ai le temps de voir la petite fille se remettre à dessiner.
+
+@bg aube
+@left malo
+[Malo] Debout. On nous a livré quelque chose.
+
+J’ai dormi sur le banc. Dans ma poche, un ticket bleu, encore humide.
+
+@clear
+Deux rails tout neufs traversent les herbes hautes. Ils vont jusqu’au bord de l’eau.
+@end La réouverture

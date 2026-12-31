@@ -1,0 +1,20 @@
+@bg quai
+@music minuit
+@left malo
+[Malo] Don’t laugh. My watch just went backwards.
+
+In an instant the platform fills up. People shake out umbrellas, borrow each other’s newspapers.
+
+@bg #193350
+@clear
+Someone slips a little bell into my hand.
+
+@bg quai
+@right ada
+@bounce right
+[Ada] There it is!
+
+There’s nobody left behind her. The minute hand has moved.
+
+- Ring the bell -> The echo
+- Unlock the switch -> All aboard

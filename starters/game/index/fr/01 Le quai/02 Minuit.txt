@@ -1,0 +1,14 @@
+@bg quai
+@right ada-sourire
+[Vous] Et puis, c’est un billet pour demain.
+
+[Ada] Ça, dans deux minutes, ce sera arrangé.
+
+@left malo
+@right ada
+[Malo] Dis donc… On avait déjà une voie neuf, hier ?
+
+Mon collègue a arrêté de balayer. Il regarde l’herbe entre les dalles.
+
+- Consulter le tableau des départs -> Le tableau
+- Demander à Ada où elle va -> Le plan
