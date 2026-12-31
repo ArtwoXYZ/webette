@@ -11,7 +11,10 @@
    appropriate collection. Create the same folder under `fr/`. The folder
    name determines the slug for both languages. Use a unique slug across
    the whole manual.
-2. In each folder, add the article in `01 Guide.md` with one `#` heading.
+2. In each folder, start the entry in `01 Guide.md` with one `#` heading.
+   Add numbered Markdown blocks for longer entries. To share a block,
+   see `05 Developers/01 First site/02 reference.webt`, which includes
+   the same diagram as the first lesson of the beginner course.
    Put a short local title in `name.webt` and what the reader will do or
    find in `description.webt`. Use the same fictional site as the course
    unless you are explaining a specific starter.
@@ -26,21 +29,41 @@
    permalink next to the heading after a build.
 5. Run `bun run check:sites` and open the new topic on a small screen.
 
+## Add a note
+
+Put the marker on its own line. Keep the action in the lesson and the
+extra detail close to the step it explains. Use one or two sentences.
+
+```md
+> [!NOTE]
+> `01 Text.txt` works too. By default, webette reads `.txt` files as Markdown.
+```
+
+- `[!NOTE]` explains a useful detail or an alternative.
+- `[!TIP]` helps the reader spot or fix a problem.
+- `[!WARNING]` flags a risk such as publishing a draft. State the consequence
+  and how to avoid it before the reader takes the action.
+
+Use the same marker in both languages. The manual's `transformBlock` hook
+adds the translated label at build time. Links and inline code work as
+usual. An unmarked quotation stays a quotation.
+
 ## Update an example
 
 In the developer course, a bold inline code path on its own line, then a
 blank line and a fenced code block with a language, means a **whole file**.
 The [packager](../../../../scripts/package-manual.ts) reads these files
 directly from the lessons. Use ordinary prose to introduce a fragment.
-Keep the final newline when copying a file. The console checks the complete
-site configuration.
+For a cartridge, use `export default` followed by a JSON object in
+`webette.config.ts`. The console checks the declared template paths
+without running the file.
 
 The first two lessons with files supply the content and theme. Packaging
 adds the manifest, picture, legal files and guide. The plugin lesson supplies
 the extra files and configuration for format 2. Run `bun run package:manual`
 from the repository root, then `bun test scripts/documentation.test.ts`.
 Refresh the sample label screenshots in `_templates/assets/downloads` if
-the article design changes.
+the entry layout changes.
 
 ## How it works
 
@@ -51,5 +74,5 @@ are HTML. The language switch links to the matching page without JavaScript.
 
 `onGeneratePages` writes one search index per language. The browser only
 requests the current index when someone searches. Add a short alias in
-[languages.js](languages.js) for common wording missing from the article.
+[languages.js](languages.js) for common wording missing from the entry.
 Search terms stay in the browser.

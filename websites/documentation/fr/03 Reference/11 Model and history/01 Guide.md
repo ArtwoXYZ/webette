@@ -2,23 +2,23 @@
 
 Le build écrit une description du site dans `_public/_model`. Utilisez-la pour savoir ce que le moteur a lu et ce qu’un plugin a ajouté. Modifiez les sources du site pour corriger le résultat. Le prochain build remplacera le JSON.
 
-## Retrouver une page
+## Retrouver les entrées et les index
 
 Depuis [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel), lancez **Générer**. Ouvrez le dossier de sortie dans votre explorateur de fichiers, puis `_model`. Le serveur d’aperçu en bloque l’accès.
 
 | Dans `_model` | Ce qu’on y trouve |
 | --- | --- |
 | `site.json` | Vue d’ensemble, configuration, structure, collections, résumés d’entrées et plugins chargés. |
-| `entries/articles/mon-article.json` | Données détaillées de `Articles/01 Mon article`. |
+| `entries/ma-collection/mon-entree.json` | Données détaillées de `Ma collection/01 Mon entrée`. |
 | `indexes/root.json` | Introduction écrite dans `index`. |
 | `root-entries/ma-page.json` | Après avoir [créé Ma page](/fr/concept/everything-is-a-folder/#creer-ma-page) à la racine. |
-| `indexes/collections/articles.json` | Après avoir [ajouté une introduction](/fr/features/navigation-and-indexes/#introduire-une-rubrique) dans `Articles/index`. |
+| `indexes/collections/ma-collection.json` | Après avoir [ajouté une introduction](/fr/features/navigation-and-indexes/#presenter-une-collection) dans `Ma collection/index`. |
 
-Ouvrez `mon-article.json`. `route` correspond à `/articles/mon-article/`. Sur la version avec [le plugin du cours](/fr/developers/plugin/#choisir-un-hook), `readingMinutes` figure au même niveau que `route`. Une valeur peut être disponible dans le détail sans apparaître dans le résumé de `site.json`.
+Ouvrez `mon-entree.json`. `route` correspond à `/ma-collection/mon-entree/`. Sur la version avec [le plugin du cours](/fr/developers/plugin/#choisir-un-hook), `readingMinutes` figure au même niveau que `route`. Une valeur peut être disponible dans le détail sans apparaître dans le résumé de `site.json`.
 
 ## Blocs
 
-`blocks` contient les fichiers de l’entrée dans leur ordre de lecture. Dans le premier bloc de l’article, `rawName` vaut `01 Texte.md`, `type` vaut `markdown` et `path` indique le chemin depuis le dossier du site.
+`blocks` contient les fichiers de l’entrée dans leur ordre de lecture. Dans le premier bloc de l’entrée, `rawName` vaut `01 Texte.md`, `type` vaut `markdown` et `path` indique le chemin depuis le dossier du site.
 
 | Champ | Contenu possible |
 | --- | --- |
@@ -32,7 +32,7 @@ Si le contenu est dans le JSON mais manque dans la page, examinez [le contexte d
 
 ## Suivre une modification
 
-1. Relevez `createdAt`, `updatedAt` et `fingerprint` dans le JSON de l’article.
+1. Relevez `createdAt`, `updatedAt` et `fingerprint` dans le JSON de l’entrée.
 2. Relancez le build sans modifier les sources. Ces valeurs doivent rester stables.
 3. Modifiez une phrase de `01 Texte.md`, enregistrez et relancez le build. L’empreinte `fingerprint` et la date `updatedAt` changent. La première date `createdAt` reste la même.
 

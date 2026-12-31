@@ -1,11 +1,13 @@
-# Écrire un article
+# Ajouter une entrée à une collection
 
-Reprenez [Mon site](/fr/concept/start/#reprendre-demain). Lancez **Test** si besoin, puis choisissez **Site web → Articles**. La liste contient un seul article, **Mon article**. Laissez-la ouverte.
+Pour le moment, l’index de **Ma collection** propose un seul lien, **Mon entrée**. Vous allez ajouter **Mon autre entrée**. Chacune aura sa propre adresse et l’index proposera deux liens.
 
-## Créer un deuxième article
+Reprenez [Mon site](/fr/concept/start/#reprendre-demain). Lancez **Test** si besoin, puis ouvrez **Site web → Ma collection**. Gardez cet index ouvert dans le navigateur.
 
-1. Dans la console, cliquez sur **Dossier**. Dans `Articles`, créez `02 Mon autre article` à côté de `01 Mon article`.
-2. Enregistrez le texte suivant dans `Articles/02 Mon autre article/01 Texte.md`.
+## Créer une deuxième entrée
+
+1. Dans la console, cliquez sur **Dossier**. Dans `Ma collection`, créez le dossier `02 Mon autre entrée` à côté de `01 Mon entrée`.
+2. Donnez à cette entrée son premier bloc. Enregistrez le texte suivant dans `Ma collection/02 Mon autre entrée/01 Texte.md`.
 
 ```md
 J’ai commencé un potager sur le balcon.
@@ -15,24 +17,27 @@ J’ai commencé un potager sur le balcon.
 Trois graines ont germé dans une **boîte à œufs**.
 ```
 
-Ouvrez **Mon autre article** dans la liste. Le dossier donne son titre à la page. Les deux `#` créent un intertitre et les doubles astérisques mettent les mots en gras. C’est du [Markdown](/fr/features/augmented-markdown/#ecrire-du-texte).
+Ouvrez **Mon autre entrée** depuis l’index. Le titre vient du nom de l’entrée. Tout le reste, y compris l’intertitre, vient d’un seul bloc. En [Markdown](/fr/features/augmented-markdown/#ecrire-du-texte), les deux `#` créent un intertitre et les doubles astérisques mettent les mots en gras.
 
 ## Ajouter un résumé
 
-À côté de `01 Texte.md`, [créez `description.webt`](/fr/concept/everything-is-a-folder/#enregistrer-le-bon-fichier). Ce petit fichier sert à la présentation de l’article. Écrivez une seule phrase en texte brut.
+Le résumé est une information sur l’entrée. Dans le thème du manuel, il apparaît sous son titre dans l’index de la collection. Créez `description.webt` à côté de `01 Texte.md` et écrivez cette phrase en texte brut.
 
 ```text
 Des nouvelles de mes semis.
 ```
 
-Retournez à **Articles**. La phrase apparaît sous **Mon autre article** dans la liste. Elle ne s’ajoute pas au texte de la page.
+Retournez à **Ma collection**. Le résumé apparaît sous **Mon autre entrée**. Ouvrez cette entrée pour vérifier que son texte est resté tel quel.
 
-![Dans Articles, seul Mon autre article porte le résumé « Des nouvelles de mes semis. ».](block: 02 Articles.png)
+> [!TIP]
+> Le résumé apparaît à la fin du texte ? [Vérifiez le nom complet du fichier](/fr/concept/everything-is-a-folder/#enregistrer-le-bon-fichier). webette lit `description.webt.txt` comme un bloc de texte. Renommez-le en `description.webt`.
+
+![L’index de Ma collection affiche deux liens. Le résumé « Des nouvelles de mes semis. » apparaît sous le deuxième.](block: 02 Articles.png)
 
 ## Changer l’ordre
 
-L’adresse de la nouvelle page se termine par `/articles/mon-autre-article/`. Remplacez le `02` du dossier par `00`. Retournez à la liste. L’article est passé en tête et son lien fonctionne toujours. Rétablissez `02` pour la suite.
+L’adresse de l’entrée se termine par `/ma-collection/mon-autre-entree/`. Remplacez le `02` du dossier par `00`. Revenez à l’index. L’entrée est passée en tête et son adresse est restée la même. Rétablissez `02` pour la suite.
 
-Le numéro règle l’ordre sur ce site. Pour changer le titre sans changer l’adresse, [écrivez le nouveau titre dans name.webt](/fr/features/names-and-descriptions/#changer-le-titre).
+Dans cette collection, le numéro du dossier fixe l’ordre des entrées. Pour changer le titre sans changer l’adresse, [écrivez le nouveau titre dans `name.webt`](/fr/features/names-and-descriptions/#changer-le-titre).
 
-Vous voulez garder cet article pour vous quelques jours ? [Faites-en un brouillon](/fr/concept/build-and-test/#tester-un-brouillon).
+Vous pouvez maintenant [garder cette entrée en brouillon](/fr/concept/build-and-test/#tester-un-brouillon).

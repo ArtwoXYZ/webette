@@ -1,12 +1,12 @@
 # Add a plugin
 
-A **plugin** is a JavaScript module webette calls during the build. It can set an article date before sorting the pages or write an RSS feed. It runs on your computer and can access your files. Read its code and README before enabling it.
+A **plugin** is a JavaScript module webette calls during the build. It can set an entry date before sorting the entries or write an RSS feed. It runs on your computer and can access your files. Read its code and README before enabling it.
 
 A [complete cartridge](/concept/learn-more/#choose-a-cartridge) already includes its plugins. When working on an existing site, install just the ones you need.
 
 ## Install a plugin
 
-To give **My article** a publication date, start from [My site](/concept/start/#open-the-sample-cartridge). Stop **Test** and make a copy of the site folder.
+To give **My entry** a publication date, start from [My site](/concept/start/#open-the-sample-cartridge). Stop **Test** and make a copy of the site folder.
 
 1. Download the [entry dates plugin ZIP](https://hub.webette.org/assets/downloads/plugin-entry-dates.zip). Extract the archive.
 2. Create `_plugins` next to `webette.config.ts` if needed. Move the `entry-dates` folder into it. Check the exact path to the `.js` file.
@@ -31,7 +31,7 @@ plugins: ["_plugins/entry-dates/entry-dates.js"],
 
 ## Check and remove the plugin
 
-[Set the article date](/features/tags-and-dates/#set-a-date). Press **Build**. Read **Settings → Activity log**, then check `createdAt` in `_public/_model/entries/articles/my-article.json`. The date can change even when the theme leaves it off the page.
+[Set the entry date](/features/tags-and-dates/#set-a-date). Press **Build**. Read **Settings → Activity log**, then check `createdAt` in `_public/_model/entries/my-collection/my-entry.json`. The date can change even when the theme leaves it off the page.
 
 In case of an error, [check the plugin files](/features/troubleshooting/#the-plugin-does-nothing). To disable the plugin, remove its path from the array. If the site scans the whole directory, move the plugin out of `_plugins`. Build again.
 
@@ -39,9 +39,9 @@ In case of an error, [check the plugin files](/features/troubleshooting/#the-plu
 
 | Goal | Plugin and result |
 | --- | --- |
-| Preserve the date of an old post | [Entry dates](https://hub.webette.org/plugins/entry-dates/) reads `created.webt` and `updated.webt`. |
+| Preserve the date of an older entry | [Entry dates](https://hub.webette.org/plugins/entry-dates/) reads `created.webt` and `updated.webt`. |
 | Match the background to a project photo | [Image color](https://hub.webette.org/plugins/image-color/) gives the template the first image’s average color. |
-| Let people subscribe to posts | [RSS](https://hub.webette.org/plugins/rss/) produces [`feed.xml`](/cookbook/offer-an-rss-feed/#check-the-feed). |
+| Let readers follow new entries | [RSS](https://hub.webette.org/plugins/rss/) produces [`feed.xml`](/cookbook/offer-an-rss-feed/#check-the-feed). |
 | Make a video poster | [Video](https://hub.webette.org/plugins/video/) uses FFmpeg and ffprobe to extract a frame and optionally produce an MP4 copy. |
 | Prepare posts for AT Protocol | [Standard.site](https://hub.webette.org/plugins/standard-site/) prepares `.webette/plugins/standard-site.json`. |
 | Request snapshots of your pages | [Wayback Machine](https://hub.webette.org/plugins/wayback/) prepares `.webette/plugins/wayback.json` from the sitemap. |

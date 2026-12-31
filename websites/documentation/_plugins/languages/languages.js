@@ -4,7 +4,7 @@ import { directory } from "./contents.js";
 
 // Readers also search with different words for the same task.
 const aliases = {
-  start: { fr: "débuter démarrer commencer premiers pas sans code éditer une page éditer l’accueil", en: "start getting started first steps no code edit a page" },
+  start: { fr: "collection entrée bloc vocabulaire glossaire débuter démarrer commencer premiers pas sans code éditer une page éditer l’accueil", en: "collection entry block vocabulary glossary start getting started first steps no code edit a page" },
   console: { fr: "installation installer webette application Nightly mise à jour macOS télécharger", en: "installation install the app Nightly update macOS download" },
   images: { fr: "image", en: "image" },
   "audio-and-video": { fr: "son vidéo", en: "sound video" },
@@ -12,20 +12,21 @@ const aliases = {
   "names-and-descriptions": { fr: "name.webt description.webt", en: "name.webt description.webt" },
   "site-settings": { fr: "webette.settings.json", en: "webette.settings.json" },
   "write-a-plugin": { fr: "pluginConfig", en: "pluginConfig" },
-  "the-webette-model": { fr: "collection entrée bloc arborescence fonctionnement comment marchent les dossiers", en: "collection entry block folder structure how webette works" },
+  "the-webette-model": { fr: "arborescence fonctionnement comment marchent les dossiers", en: "folder structure how webette works" },
   "first-site": { fr: "développeur premier site faire un site", en: "developer first site build a simple site set up a website make a website new site" },
   "learn-more": { fr: "créer un blog exemples", en: "make a blog examples starters" },
   "write-a-first-post": { fr: "billet de blog premier article ajouter un article", en: "write a blog post new article add an article" },
   "publish-a-folder": { fr: "publier héberger déployer hébergement", en: "deploy hosting upload" },
   "augmented-markdown": { fr: "liens internes ancres mettre un lien ajouter un lien", en: "internal links anchors add a link" },
-  "navigation-and-indexes": { fr: "naviguer table des matières modifier le menu liste des articles", en: "navigation table of contents modify the menu change the menu article list" },
+  "navigation-and-indexes": { fr: "index naviguer table des matières modifier le menu liste des articles", en: "index navigation table of contents modify the menu change the menu article list" },
   "command-line": { fr: "serveur local", en: "local server" },
   "site-configuration": { fr: "fichier de configuration", en: "configuration file" },
   "names-and-addresses": { fr: "URL", en: "URL" },
   "write-a-visual-novel": { fr: "visual novel sauvegarde", en: "game saves" },
   plugins: { fr: "installation extension", en: "install an extension" },
   plugin: { fr: "créer un plugin", en: "create a plugin make a plugin" },
-  cartridge: { fr: "fabriquer une cartouche", en: "package a cartridge" },
+  cartridge: { fr: "fabriquer une cartouche", en: "package a cartridge make a cartridge" },
+  "cartridge-format": { fr: "configurer une cartouche configuration de cartouche", en: "configure a cartridge cartridge settings" },
   "template-context": { fr: "template", en: "template" },
   troubleshooting: { fr: "aide erreur problème ne marche pas", en: "help error problem not working" },
 };
@@ -33,6 +34,38 @@ const aliases = {
 const route = ({ data }) => data.root.entry?.route ?? "/";
 const french = options => route(options).startsWith("/fr/");
 const address = (path, lang) => (lang === "fr" ? "/fr" : "") + path.replace(/^\/fr\//, "/");
+
+const labels = {
+  NOTE: { en: "Note", fr: "À noter" },
+  TIP: { en: "Tip", fr: "Astuce" },
+  WARNING: { en: "Warning", fr: "Attention" },
+};
+
+// Transform the Markdown tree before rendering so links, code and search
+// all use the same text. Ordinary quotes and fenced examples stay intact.
+function markNotes(block, { entry }) {
+  if (block.type !== "markdown") return;
+  const lang = entry.route.startsWith("/fr/") ? "fr" : "en";
+  for (const quote of block.content?.ast?.children ?? []) {
+    if (quote.type !== "blockquote") continue;
+    const first = quote.children[0];
+    const text = first?.type === "paragraph" && first.children[0];
+    if (text?.type !== "text") continue;
+    const marker = /^\[!(NOTE|TIP|WARNING)\][ \t]*(?:\r?\n|$)/.exec(text.value);
+    if (!marker) continue;
+
+    text.value = text.value.slice(marker[0].length);
+    if (!text.value) first.children.shift();
+    if (!first.children.length) quote.children.shift();
+    const kind = marker[1];
+    quote.data = { hName: "div", hProperties: { role: "note", className: ["note"], dataKind: kind.toLowerCase() } };
+    quote.children.unshift({
+      type: "paragraph",
+      data: { hProperties: { className: ["note-title"] } },
+      children: [{ type: "text", value: labels[kind][lang] }],
+    });
+  }
+}
 
 function passages(page) {
   const sections = [{ heading: "", id: "", text: "" }];
@@ -51,6 +84,7 @@ function passages(page) {
 
 export default {
   pluginId: "languages",
+  transformBlock: markNotes,
   extendTemplates(hb) {
     hb.registerHelper("say", (en, fr, options) => french(options) ? fr : en);
     hb.registerHelper("address", (language, options) => address(route(options), language));

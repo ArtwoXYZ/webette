@@ -18,9 +18,9 @@ in the documentation home page. Each word names something they can see.
 
 - **Site folder**: the folder that holds a whole site. Say it instead of
   "site root" in anything a user reads.
-- **Collection**, **entry**, **block**, **template**: as defined below; a
-  collection becomes a section, an entry becomes a page, a block is part of
-  that page.
+- A **collection** groups **entries**. An **entry** contains **blocks**.
+  An **index** can have its own blocks. A **template** renders these data
+  into HTML. Use **page** for what someone opens in a browser.
 - **Test**: open the site in a browser while working on it, with automatic
   refresh. The app's button; the CLI command is `serve`.
 - **Build**: write the finished site into `_public/`. The app's button and
@@ -33,6 +33,32 @@ in the documentation home page. Each word names something they can see.
 
 In English, use “Your folders already know what your website wants to be.”
 In French, use “Ce sont vos dossiers qui organisent votre site web.”
+
+---
+
+## From folders to pages
+
+Use the same concepts for the first lesson, a cartridge guide and a
+plugin reference. Keep technical terms such as `hook`, `layout` and
+`template` recognizable in French.
+
+| English | French | Example in the manual |
+| --- | --- | --- |
+| Collection | Collection | `My collection` or `Ma collection` |
+| Entry | Entrée | `01 My entry` or `01 Mon entrée` |
+| Block | Bloc | `01 Text.md` or `01 Texte.md` |
+| Index | Index | The home page or the list of entries in a collection |
+| Page | Page | The HTML at a public address |
+
+An author can call a collection `Projects` and an entry `01 Posters`. A
+blog article and a portfolio project are two uses of an entry. When
+explaining the model, name the role first and give the example second.
+
+Distinguish a chosen name from a reserved name like `index` and a
+configurable path like `templates.default.layout`. In the manual that
+path is `layout/entry.hbs`. Another theme can use `layout/project.hbs`.
+Show where to change it. A site with one collection, one entry and two
+automatic indexes can produce three HTML pages.
 
 ---
 
@@ -96,14 +122,10 @@ Export of the in-memory model.
 
 ## Entry
 
-A page inside a collection or directly in the site folder.
-
-In practice, an entry is usually:
-
-- a **folder** (e.g. `01 welcome/`);
-- containing one or more **blocks** (e.g. `my text.md`, images, or auxiliary files that may stay unclassified).
-
-Each entry typically corresponds to a generated page in the site (for now).
+An item of content represented by a folder, either inside a collection
+or directly in the site folder. The folder supplies its name and holds
+its **blocks**. An entry normally has its own route. Templates can also
+show it on a collection index or combine several entries on one page.
 
 Each entry also carries:
 
@@ -115,7 +137,8 @@ Each entry also carries:
 
 ## Block
 
-An individual file inside an **entry**, representing a piece of content or data.
+One part of an **entry** or **index**. A file can supply text, media or
+other data. A folder inside an entry can group blocks.
 
 Examples (unknown formats fall back to `unclassified` until a plugin handles them):
 

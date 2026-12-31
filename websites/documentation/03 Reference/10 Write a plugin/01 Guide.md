@@ -48,7 +48,7 @@ All hooks are optional and can be asynchronous. For any one object, webette wait
 
 ## transformEntry
 
-`transformEntry(entry, ctx)` receives the entry with all its transformed blocks. For a top-level page, `ctx.collection.id` is `"__root__"`. Custom `index` folders pass through this hook too. Identify them with `entry.isIndex`. [Add a field to an entry](/developers/plugin/#calculate-reading-time).
+`transformEntry(entry, ctx)` receives the entry with all its transformed blocks. For a top-level entry, `ctx.collection.id` is `"__root__"`. Custom `index` folders pass through this hook too. Identify them with `entry.isIndex`. [Add a field to an entry](/developers/plugin/#calculate-reading-time).
 
 After these hooks, webette finalizes Markdown, computes history, sorts and exports the data. A [model-only build](/reference/command-line/#export-data) ends here.
 
@@ -60,7 +60,7 @@ After these hooks, webette finalizes Markdown, computes history, sorts and expor
 
 `onGeneratePages(site, ctx)` runs after ordinary pages and tag pages, before the sitemap. Routes have already been assigned.
 
-- `await ctx.renderPage({ route, layoutName, context })` puts `index.html` at the chosen address. `layoutName` is the partial name, such as `post` for `layout/post.hbs`. Optional `context` fields extend the [base context](/reference/template-context/#shared-context). `layoutName` takes precedence.
+- `await ctx.renderPage({ route, layoutName, context })` puts `index.html` at the chosen address. `layoutName` is the partial name, such as `entry` for `layout/entry.hbs`. Optional `context` fields extend the [base context](/reference/template-context/#shared-context). `layoutName` takes precedence.
 - `await ctx.writeOutput("credits.txt", text)` writes text or bytes at a relative path. Both functions refuse an occupied destination and register their output for cleanup.
 
 ### Generating static pages
@@ -98,7 +98,7 @@ pluginConfig: { credits: { title: "Site credits" } },
 
 After a build, `_public/credits/index.html` shows the heading **Site credits** and `_public/credits.txt` contains **My site**. Add a link to `/credits/` in your wrapper. The generated page isn’t an entry in the automatic menu.
 
-To produce a file for the browser to read, [write a list of articles as JSON](/cookbook/search-articles/#write-the-list-at-build-time).
+To produce a file for the browser to read, [write a list of entries as JSON](/cookbook/search-articles/#write-the-list-at-build-time).
 
 ## onBuilt
 

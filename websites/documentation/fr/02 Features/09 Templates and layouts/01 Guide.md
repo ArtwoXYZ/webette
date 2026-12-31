@@ -1,6 +1,6 @@
 # Modifier un thème
 
-Dans [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel), toutes les pages ont le même bandeau. Seules les pages d’article ont un lien de retour vers **Articles**. Cette différence donne un indice sur le fichier à modifier.
+Dans [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel), ouvrez **Ma collection**, puis **Mon entrée**. Le bandeau reste en place. Un lien de retour apparaît au-dessus du titre de l’entrée. Ces deux éléments viennent de templates différents.
 
 ## Trouver le bon template
 
@@ -11,7 +11,7 @@ _templates/
 ├── wrapper/wrapper.hbs
 ├── layout/
 │   ├── index.hbs
-│   ├── post.hbs
+│   ├── entry.hbs
 │   ├── not-found.hbs
 │   └── access-forbidden.hbs
 ├── partial/blocks.hbs
@@ -21,23 +21,23 @@ _templates/
 | Je veux changer… | Fichier de ce thème |
 | --- | --- |
 | Le bandeau de toutes les pages | `wrapper/wrapper.hbs`, le **wrapper** commun |
-| La liste des articles ou l’accueil | `layout/index.hbs`, le **layout** des index |
-| Le titre et le lien de retour des articles | `layout/post.hbs`, aussi utilisé pour les pages à la racine |
+| La liste des entrées ou l’accueil | `layout/index.hbs`, le **layout** des index |
+| Le titre et le lien de retour d’une entrée | `layout/entry.hbs`, aussi utilisé pour les entrées hors collection |
 | Le lecteur audio partout où il apparaît | `partial/blocks.hbs`, un **partial** réutilisé par les deux layouts |
 | La couleur des liens | `assets/style.css`, la feuille de style |
 
-## Changer les titres des articles
+## Ajouter la collection au titre de l’entrée
 
-Dans `_templates/layout/post.hbs`, remplacez `<h1>{{displayName entry}}</h1>` par cette ligne.
+Dans `_templates/layout/entry.hbs`, remplacez `<h1>{{displayName entry}}</h1>` par cette ligne.
 
 ```hbs
-<h1>{{#if collection}}Article · {{/if}}{{displayName entry}}</h1>
+<h1>{{#if collection}}{{displayName collection}} · {{/if}}{{displayName entry}}</h1>
 ```
 
-Ouvrez **Mon article** dans **Test → Site web**. Le titre devient **Article · Mon article**. Le préfixe s’applique aux pages de collection. Si vous avez ajouté [Ma page](/fr/concept/everything-is-a-folder/#creer-ma-page) à la racine, son titre est inchangé. Le texte entre les accolades est du Handlebars, le langage des templates.
+Dans **Test → Site web**, ouvrez **Mon entrée**. Le titre devient **Ma collection · Mon entrée**. La condition `{{#if collection}}` ajoute le nom de la collection uniquement si l’entrée en a une. Le titre de [Ma page](/fr/concept/everything-is-a-folder/#creer-ma-page) reste donc inchangé. Le code entre accolades est du Handlebars, le langage des templates.
 
 ## Changer la couleur des liens
 
-Dans `_templates/assets/style.css`, remplacez `--accent: #ad3926;` par `--accent: #275b92;`. Enregistrez et vérifiez le lien **Articles** sur l’accueil. Les autres liens qui emploient cette couleur ont changé en même temps.
+Dans `_templates/assets/style.css`, remplacez `--accent: #ad3926;` par `--accent: #275b92;`. Enregistrez et vérifiez le lien **Ma collection** sur l’accueil. Les autres liens qui emploient cette couleur ont changé en même temps.
 
 Pour utiliser un autre fichier déjà présent, ouvrez [Réglages → Réglages du site → Modèles](/fr/reference/site-settings/#mise-en-page). Pour aller plus loin, [donnez son propre layout à l’accueil](/fr/cookbook/change-the-home-page/#creer-un-layout) ou [créez votre thème](/fr/developers/templates/#creer-un-partial).

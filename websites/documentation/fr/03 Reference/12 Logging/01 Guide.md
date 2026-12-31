@@ -6,7 +6,7 @@ Le journal garde la trace des aperçus et des générations. Vous pouvez y retro
 
 Dans **Réglages → Journal**, repérez le dernier test ou la dernière génération. Commencez par la première erreur de cette opération. Elle donne souvent le chemin du fichier et, pour un template, le numéro de ligne. Corrigez la source puis enregistrez. Si l’aperçu est arrêté, relancez **Test**.
 
-Si le build a réussi, lisez aussi les avertissements. Par exemple, quand webette [ignore le plugin de temps de lecture](/fr/features/troubleshooting/#le-plugin-ne-fait-rien), l’article apparaît sans la durée sous son titre.
+Si le build a réussi, lisez aussi les avertissements. Par exemple, quand webette [ignore le plugin de temps de lecture](/fr/features/troubleshooting/#le-plugin-ne-fait-rien), l’entrée apparaît sans la durée sous son titre.
 
 ## Terminal
 

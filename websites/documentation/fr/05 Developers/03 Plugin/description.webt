@@ -1,1 +1,1 @@
-Ajoutez le temps de lecture sous le titre d’un article avec le hook transformEntry.
+Calculez le temps de lecture de chaque entrée à partir de ses blocs de texte avec le hook transformEntry.

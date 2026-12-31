@@ -1,20 +1,21 @@
 # Tester un brouillon et générer le site
 
-Les trois boutons **Test**, **Générer** et **Publier** partent du même dossier. On peut voir la différence avec [l’article sur les semis](/fr/cookbook/write-a-first-post/#creer-un-deuxieme-article).
+**Test** vous permet de relire une entrée en brouillon. **Générer** l’écarte du site destiné aux visiteurs. Avec **Publier**, vous pouvez préparer une copie pour votre hébergeur.
 
 ## Tester un brouillon
 
-1. Si l’aperçu est arrêté, lancez **Test**. Cliquez sur **Dossier**.
-2. Dans `Articles/02 Mon autre article`, [créez un fichier vide](/fr/concept/everything-is-a-folder/#enregistrer-le-bon-fichier) nommé exactement `draft.webt`. Sa présence indique que toute la page est en brouillon.
-3. Dans **Site web → Articles**, ouvrez **Mon autre article**. Par défaut, l’aperçu permet encore de lire les deux articles.
+1. Rouvrez [la collection avec ses deux entrées](/fr/cookbook/write-a-first-post/#creer-une-deuxieme-entree). Lancez **Test**, puis cliquez sur **Dossier**.
+2. Dans `Ma collection/02 Mon autre entrée`, créez un fichier vide nommé `draft.webt`. Sa présence marque toute l’entrée comme brouillon, quel que soit le nombre de blocs.
+3. Dans **Site web → Ma collection**, ouvrez **Mon autre entrée**. Par défaut, l’aperçu affiche les deux entrées. S’il en manque une, vérifiez que [l’aperçu inclut les brouillons](/fr/reference/site-settings/#apercu).
 
-L’article a disparu ? Vérifiez si [l’aperçu inclut les brouillons](/fr/reference/site-settings/#apercu). Vous pouvez aussi désactiver ce réglage pour relire le site tel qu’un visiteur le verra.
+> [!WARNING]
+> Avec `draft.webt.txt`, l’entrée reste publiable. [Vérifiez le nom complet](/fr/concept/everything-is-a-folder/#enregistrer-le-bon-fichier) et retirez le `.txt` final pour obtenir `draft.webt`.
 
 ## Vérifier les fichiers générés
 
-Cliquez sur **Stop**, puis sur **Générer**. Une fois le site prêt, choisissez **Ouvrir le dossier**. Dans `_public/articles`, vous devez trouver `mon-article`. Le dossier `mon-autre-article` a été écarté de cette version.
+Cliquez sur **Stop**, puis sur **Générer**. Une fois le site prêt, choisissez **Ouvrir le dossier**. Dans `_public/ma-collection`, vous devez trouver `mon-entree`. Le dossier `mon-autre-entree` doit être absent. Si vous le voyez encore, vérifiez que `draft.webt` se trouve bien à côté de `01 Texte.md` dans le dossier de l’entrée.
 
-Retirez `draft.webt` du dossier d’origine quand vous voulez inclure la page. Cliquez à nouveau sur **Générer**. Le second dossier apparaît et contient `index.html`, la page que lira le navigateur. Vous n’avez encore rien envoyé sur Internet.
+Quand l’entrée est prête, retirez `draft.webt` de son dossier. Cliquez à nouveau sur **Générer**. Le second dossier apparaît et contient `index.html`, la page que lira le navigateur. Vous n’avez encore rien envoyé sur Internet.
 
 ## Quel dossier garder ?
 

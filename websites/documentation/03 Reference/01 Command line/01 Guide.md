@@ -39,7 +39,7 @@ A full build writes to `../my-site/_public` by default, excludes drafts and call
 bun run packages/engine/src/cli.ts build ../my-site --export-model-only
 ```
 
-`--export-model-only` replaces [the data in _model](/reference/model-and-history/#find-a-page) and leaves existing HTML pages in place. Replace that option with `--skip-content` to export the folder structure without reading block contents. Run a full build to refresh the site.
+`--export-model-only` replaces [the data in _model](/reference/model-and-history/#find-entries-and-indexes) and leaves existing HTML pages in place. Replace that option with `--skip-content` to export the folder structure without reading block contents. Run a full build to refresh the site.
 
 ## Help and diagnostics
 

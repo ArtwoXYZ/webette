@@ -1,6 +1,6 @@
 # Add sound or video
 
-In [My site](/concept/start/#open-the-sample-cartridge), open `Articles/01 My article`. Drop in an MP3 recording or an MP4 video. The sample theme already supports both.
+In [My site](/concept/start/#open-the-sample-cartridge), open `My collection/01 My entry`. Drop in an MP3 recording or an MP4 video. The sample theme already supports both.
 
 ## Position the player
 
@@ -12,7 +12,7 @@ To alternate an introduction, player and transcript, number the three files in t
 03 Transcript.md
 ```
 
-Under **Test → Website → Articles → My article**, start playback and skip to the middle. Include a transcript for speech and captions for dialogue. Test the file in the browsers your visitors use.
+Under **Test → Website → My collection → My entry**, start playback and skip to the middle. Include a transcript for speech and captions for dialogue. Test the file in the browsers your visitors use.
 
 ## Add controls to a theme
 

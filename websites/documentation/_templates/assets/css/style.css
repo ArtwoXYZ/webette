@@ -261,6 +261,94 @@ pre {
   padding: 1em 1.25em;
 }
 blockquote { margin: 1.3rem 0; padding: .1rem 1.4rem; border-left: .25rem solid var(--sage); }
+/* Each branch starts under its parent’s icon, even when the description wraps. */
+.structure {
+  --step: 1.65rem;
+  margin: 1.3rem 0;
+  padding: .35rem 1rem;
+  border-block: 1px solid var(--rule);
+}
+.structure > div {
+  --indent: 0rem;
+  --color: var(--tomato);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(13.5rem, 39%) 1fr;
+  align-items: start;
+  gap: .25rem 1rem;
+  padding-block: .8rem;
+}
+.structure > div:nth-child(2) { --indent: var(--step); --color: var(--gold); }
+.structure > div:last-child { --indent: calc(2 * var(--step)); --color: var(--sage); }
+.structure > div:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 2.26rem;
+  bottom: -1.54rem;
+  left: calc(var(--indent) + .58rem);
+  width: calc(var(--step) - .85rem);
+  border-left: 1px solid #838679;
+  border-bottom: 1px solid #838679;
+  border-radius: 0 0 0 .25rem;
+}
+.structure dt {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin-left: var(--indent);
+  font: 600 1rem/1.5 var(--mono);
+  color: var(--paper);
+}
+.structure dt::before {
+  content: "";
+  flex: none;
+  width: 1.18rem;
+  height: .95rem;
+  background: var(--color);
+  border-radius: .13rem;
+  clip-path: polygon(0 0, 40% 0, 54% 17%, 100% 17%, 100% 100%, 0 100%);
+}
+.structure > div:last-child dt::before {
+  width: .86rem;
+  height: 1.08rem;
+  margin-inline: .16rem;
+  clip-path: polygon(0 0, 57% 0, 100% 34%, 100% 100%, 0 100%);
+}
+.structure dd { margin: 0; font-size: 1.12rem; line-height: 1.4; }
+.structure dd strong { color: var(--color); }
+@media (max-width: 53rem) {
+  .structure { --step: 1.35rem; padding-inline: 0; }
+  .structure > div { grid-template-columns: auto; }
+  .structure dd { margin-left: calc(var(--indent) + 1.73rem); }
+}
+
+.note {
+  --accent: var(--sage);
+  margin-block: 1.25rem;
+  padding: .8rem 1.1rem .9rem;
+  border-inline-start: .2rem solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+  font-size: 1.08rem;
+  line-height: 1.45;
+  break-inside: avoid;
+}
+.note[data-kind="tip"] { --accent: var(--gold); }
+.note[data-kind="warning"] { --accent: var(--tomato); }
+.note p { margin: .4em 0 0; }
+.note .note-title {
+  margin: 0;
+  color: var(--accent);
+  font: 700 .97rem/1.35 var(--mono);
+}
+.note .note-title::before {
+  content: "";
+  display: inline-block;
+  width: .44em;
+  height: .83em;
+  margin: 0 .65em 0 .18em;
+  transform: skew(-23deg);
+  background: currentColor;
+}
 table { width: 100%; border-collapse: collapse; font-size: 1.14rem; }
 th, td { padding: .65rem .5rem; border-bottom: 1px solid var(--rule); vertical-align: top; text-align: left; }
 th { color: var(--sage); font-weight: 600; }

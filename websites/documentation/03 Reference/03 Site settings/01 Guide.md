@@ -4,7 +4,7 @@ Open your site. In the console choose **Settings → Site settings**. After each
 
 ## Title and address
 
-In **Site details**, edit **Title**, **Author**, **Language** or **Website URL**. In [My site](/concept/start/#open-the-sample-cartridge), change the title to “My articles”. You’ll see that name in the header and in the browser tab.
+In **Site details**, edit **Title**, **Author**, **Language** or **Website URL**. In [My site](/concept/start/#open-the-sample-cartridge), change the title to “My seedlings”. You’ll see that name in the header and in the browser tab.
 
 `en` or `en-GB` identifies the language of the content. The console buttons and the words on the pages stay as they are. Leave the address blank for local work. For publication, supply a [full public address](/features/sitemap-and-server-settings/#public-address).
 
@@ -25,7 +25,7 @@ The console saves your choices in `webette.settings.json` next to `webette.confi
 
 ```json
 {
-  "site": { "title": "My articles" },
+  "site": { "title": "My seedlings" },
   "serve": { "port": 0 }
 }
 ```

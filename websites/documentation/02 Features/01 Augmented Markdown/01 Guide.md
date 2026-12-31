@@ -1,6 +1,6 @@
 # Write and link with Markdown
 
-Open `Articles/01 My article/01 Text.md` in [My site](/concept/start/#open-the-sample-cartridge). In a Markdown file, a few characters mark a heading, list or link. Save and check the page under **Test → Website**.
+Open `My collection/01 My entry/01 Text.md` in [My site](/concept/start/#open-the-sample-cartridge). In a Markdown file, a few characters mark a heading, list or link. Save and check the page under **Test → Website**.
 
 ## Write text
 
@@ -20,27 +20,32 @@ I keep everything *by the window*.
 
 Single asterisks give italics and double ones give bold. webette also reads tables, footnotes, checklists and strikethrough. To move part of a text, save it in `02 More.md` and change the number.
 
+> [!NOTE]
+> By default, webette also reads `.txt` blocks as Markdown. To keep them as plain text, turn off **Read .txt as Markdown** in [site settings](/reference/site-settings/#page-layout). Check that your theme displays `text` blocks.
+
+Use `.md` or `.txt` in a cartridge. A site opened directly from a folder also accepts `.markdown` and `.mdown`.
+
 ## Link two pages
 
-In `index/01 Welcome.md` put each link in a separate paragraph. The first opens a section. The second opens a page in that section.
+Write these two links in separate paragraphs in `index/01 Welcome.md`. The first opens the collection index. The second takes you straight to the entry.
 
 ```md
-[All my articles](collection: Articles)
+[Browse the collection](collection: My collection)
 
-[Read my article](collection: Articles, entry: My article)
+[Read the first entry](collection: My collection, entry: My entry)
 ```
 
-Use folder names without numbers even if you changed the [displayed title](/features/names-and-descriptions/#change-the-title). Between two pages in the same section, `[Read the first one](entry: My article)` is enough. For a [top-level page](/concept/everything-is-a-folder/#create-my-page), use `[Contact me](collection: root, entry: My page)`.
+Use folder names without numbers, even if you changed the [display title](/features/names-and-descriptions/#change-the-title). Between two entries in the same collection, `[Read the first entry](entry: My entry)` is enough. For [a top-level entry](/concept/everything-is-a-folder/#create-my-page), use `[Contact me](collection: root, entry: My page)`.
 
 ## Link to a heading
 
 To jump straight to the supplies, add the heading after `#` in the link destination. Put this link on the home page.
 
 ```md
-[See the supplies](collection: Articles, entry: My article#Supplies)
+[See the supplies](collection: My collection, entry: My entry#Supplies)
 ```
 
-Follow it. The address ends in `/articles/my-article/#supplies`. On the page itself use `[Supplies](#supplies)`. A second identical heading gets the suffix `-2`.
+Follow it. The address ends in `/my-collection/my-entry/#supplies`. On the page itself use `[Supplies](#supplies)`. A second identical heading gets the suffix `-2`.
 
 ## Insert an image
 
@@ -50,12 +55,10 @@ If you put `02 Photo.jpg` next to the text, use its full name. The exclamation m
 ![Three pots by the window](block: 02 Photo.jpg)
 ```
 
-You can also [write a caption](/features/images/#add-a-caption) and [reuse a picture from another article](/features/reuse-a-block/#in-text).
+You can also [write a caption](/features/images/#add-a-caption) and [reuse a picture from another entry](/features/reuse-a-block/#in-text).
 
 ## If a link fails
 
 Check [the log](/reference/logging/#read-the-latest-operation). Verify the collection, entry and file extension. A link can work in a preview and break in a public build if it points to a draft.
-
-Sites accept `.md`, `.markdown` and `.mdown`. Use `.md` for a cartridge. By default, webette also reads `.txt` as Markdown. To keep plain text, turn off **Read .txt as Markdown** in [site settings](/reference/site-settings/#page-layout). Check that the theme displays `text` blocks.
 
 Examples inside backticks and code blocks stay literal. Raw HTML can appear in the rendered page. Check the source of text you add.

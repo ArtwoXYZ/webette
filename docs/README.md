@@ -11,9 +11,9 @@ an empty folder to see how the engine builds it.
 
 | In the console | From source |
 | --- | --- |
-| [Edit your first page](https://doc.webette.org/concept/start/) | [Build a site from scratch](https://doc.webette.org/developers/first-site/) |
-| [Add a page to the menu](https://doc.webette.org/concept/everything-is-a-folder/) | [Follow a file into the HTML](https://doc.webette.org/concept/the-webette-model/) |
-| [Write an article](https://doc.webette.org/cookbook/write-a-first-post/) | [Create a theme and menu](https://doc.webette.org/developers/templates/) |
+| [Collections, entries and blocks](https://doc.webette.org/concept/start/) | [Build a site from scratch](https://doc.webette.org/developers/first-site/) |
+| [Create a top-level entry](https://doc.webette.org/concept/everything-is-a-folder/) | [Follow a file into the HTML](https://doc.webette.org/concept/the-webette-model/) |
+| [Add an entry to a collection](https://doc.webette.org/cookbook/write-a-first-post/) | [Create a theme and menu](https://doc.webette.org/developers/templates/) |
 | [Preview a draft and build the site](https://doc.webette.org/concept/build-and-test/) | [Write a reading time plugin](https://doc.webette.org/developers/plugin/) |
 | [Publish the site](https://doc.webette.org/cookbook/publish-a-folder/) | [Package the site as a cartridge](https://doc.webette.org/developers/cartridge/) |
 
@@ -25,9 +25,9 @@ an empty folder to see how the engine builds it.
 
 ## Edit the manual
 
-The [manual](../websites/documentation) is a webette site. Each article
+The [manual](../websites/documentation) is a webette site. Each entry
 has an English folder and the same path under [fr](../websites/documentation/fr).
-Edit both editions together. Keep the public path when moving the article
+Edit both editions together. Keep the public path when moving an entry
 in the [contents](../websites/documentation/_plugins/languages/contents.js).
 The [language plugin](../websites/documentation/_plugins/languages/README.md)
 explains headings, cross-references, the search index and lesson downloads.

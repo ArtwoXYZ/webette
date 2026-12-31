@@ -16,44 +16,44 @@ After creating the partial, put this block in the wrapper for a menu on every pa
 
 The helper provides `items`, the current page (`entry`, `collection`, `current`) and, when present in the menu, `currentCollectionItem`. On each item, `isCurrent` marks the open page and `isActive` its branch.
 
-**Order.** With [name sorting](/reference/site-configuration/#sorting) in the same direction, numbered folders on one level share a single order. `01 Articles` comes before `02 My page`. With no numbers, different directions or date sorting, entries come before collections.
+**Order.** With [name sorting](/reference/site-configuration/#sorting) in the same direction, numbered folders on one level share a single order. `01 My collection` comes before `02 My page`. With no numbers, different directions or date sorting, entries come before collections.
 
 ## Manual list
 
-In `Articles/01 My article/navigation.webt`, this example creates a group label, a collection link and a nested link to the article under a different title. First [add navigation block support](#display-a-navigation-block) to the course theme.
+In `My collection/01 My entry/navigation.webt`, this example creates a group label, a collection link and a nested link to the entry under a different title. First [add navigation block support](#display-a-navigation-block) to the course theme.
 
 ```text
 name: Reading list
 - title: My seedlings
-  - collection: Articles
-    - title: Prepare the pots, entry: My article
+  - collection: My collection
+    - title: Prepare the pots, entry: My entry
 ```
 
 Start at the left margin. A dash starts an item. Two more spaces add a level. A standalone `title` is a label without a link. `collection` and `entry` accept a name or slug. An entry inherits its closest parent collection. Line order determines the order of the links.
 
 ## Options and filters
 
-At the top of the file, the first non-empty `name:` sets `content.data.name`. An empty file or a name alone generates the automatic site menu. For an automatic list limited to the current section, replace the example above with the following lines.
+At the top of the file, the first non-empty `name:` sets `content.data.name`. An empty file or a name alone generates the automatic site menu. For an automatic list limited to the current collection, replace the example above with the following lines.
 
 ```text
-name: In this section
+name: In this collection
 mode: collection
 collection: current
 hide collections: true
 ```
 
-You can replace `current` with `Articles`. Place options before the first item. The helper takes options in this form, `{{#menu hideEntries=true}}`.
+You can replace `current` with `My collection`. Place options before the first item. The helper takes options in this form, `{{#menu hideEntries=true}}`.
 
 | In `navigation.webt` | In `menu` | Effect |
 | --- | --- | --- |
 | `hide collections: true` | `hideCollections=true` | Promotes entries by one level. |
-| `hide entries: true` | `hideEntries=true` | Keeps only sections. |
+| `hide entries: true` | `hideEntries=true` | Keeps only collections. |
 | `collections link: false` | `collectionsLink=false` | Marks collections with `link: false`. |
 | `entries link: false` | `entriesLink=false` | Does the same for entries. |
-| `exclude collections: articles` | `excludeCollections="articles"` | Omits a section. Separate multiple slugs with commas. |
-| `exclude entries: articles/my-article` | `excludeEntries="articles/my-article"` | Omits this entry. A slug on its own matches across sections. |
+| `exclude collections: my-collection` | `excludeCollections="my-collection"` | Omits a collection. Separate multiple slugs with commas. |
+| `exclude entries: my-collection/my-entry` | `excludeEntries="my-collection/my-entry"` | Omits this entry. A slug on its own matches across collections. |
 | `include drafts: false` | `includeDrafts=false` | Omits drafts from the preview menu. |
-| `include unlisted: true` | `includeUnlisted=true` | Includes unlisted pages. Use only in lists meant to show them. |
+| `include unlisted: true` | `includeUnlisted=true` | Includes unlisted entries. Use only in lists meant to show them. |
 
 ## Render links
 
@@ -78,7 +78,7 @@ Each item carries a title or a target and can nest other items in `children`. Th
 
 ## Display a navigation block
 
-In `_templates/layout/post.hbs`, place this loop after `{{> blocks}}`. It handles only `navigation` blocks. With the manual list above, open **My article** and check that **Prepare the pots** links to `/articles/my-article/`.
+In `_templates/layout/entry.hbs`, place this loop after `{{> blocks}}`. It handles only `navigation` blocks. With the manual list above, open **My entry** and check that **Prepare the pots** links to `/my-collection/my-entry/`.
 
 ```hbs
 {{#each blocks}}

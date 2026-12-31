@@ -1,6 +1,6 @@
 # Change a title and keep the address
 
-You’ve shared `/articles/my-article/`. Now you want the page to say “My first seedlings”. Keep the existing folder `Articles/01 My article` from [My site](/concept/start/#open-the-sample-cartridge) and its name.
+You’ve shared `/my-collection/my-entry/`. Now you want the page to say “My first seedlings”. Keep the existing folder `My collection/01 My entry` from [My site](/concept/start/#open-the-sample-cartridge) and its name.
 
 ## Change the title
 
@@ -10,7 +10,7 @@ Create `name.webt` beside `01 Text.md`. Write the new title on one line.
 My first seedlings
 ```
 
-Under **Test → Website → Articles**, follow **My first seedlings**. You should see the new title on the page and the same address in the browser bar. You can also put a `name.webt` file in a section folder.
+Under **Test → Website → My collection**, follow **My first seedlings**. You should see the new title on the page and the same address in the browser bar. You can also put a `name.webt` file in a collection folder.
 
 ## Add a description
 
@@ -22,7 +22,7 @@ What I needed to grow three plants on a shelf.
 
 ## Use both fields in a template
 
-If your theme still shows “My article”, look for `{{entry.name}}` in the [page layout](/reference/template-context/#entry). Replace the title with this block to show the custom title and add the summary above the body.
+If your theme still shows “My entry”, look for `{{entry.name}}` in the [page layout](/reference/template-context/#entry). Replace the title with this block to show the custom title and add the summary above the body.
 
 ```hbs
 <h1>{{displayName entry}}</h1>

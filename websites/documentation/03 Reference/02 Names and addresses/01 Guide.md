@@ -1,23 +1,23 @@
 # Names, slugs and addresses
 
-The folder `Articles/01 My article` creates a page at `/articles/my-article/`. Changing the number reorders the list. Changing the words can affect the address. To change only the displayed title, use [name.webt](/features/names-and-descriptions/#change-the-title).
+The entry in `My collection/01 My entry` has the address `/my-collection/my-entry/`. Changing the number reorders the entry. Changing the words can affect its address. To change only the displayed title, use [name.webt](/features/names-and-descriptions/#change-the-title).
 
 ## Which field to use
 
 | Task | Field and example |
 | --- | --- |
-| Find the folder on disk | `path` → `Articles/01 My article` |
-| Keep the sorting prefix | `rawName` → `01 My article` |
-| Read the name without its number | `name` → `My article` |
+| Find the folder on disk | `path` → `My collection/01 My entry` |
+| Keep the sorting prefix | `rawName` → `01 My entry` |
+| Read the name without its number | `name` → `My entry` |
 | Read a custom title | `displayName` if `name.webt` exists |
-| Identify an entry in its collection | `slug` → `my-article` |
-| Write an HTML link | `route` → `/articles/my-article/` |
+| Identify an entry in its collection | `slug` → `my-entry` |
+| Write an HTML link | `route` → `/my-collection/my-entry/` |
 
 In a template, the [displayName helper](/reference/template-helpers/#names-and-values) chooses the custom title or ordinary name. Use `route` for links even when you know the slug.
 
 ## Reading order
 
-With name sorting, `2. My page` comes before `10. My article`. To produce the title, webette removes an initial number and the spaces, dots, dashes and underscores that immediately follow it. A folder named just `2026` keeps its number as a title. Blocks also lose the extension. `03 My photo.jpg` gives **My photo**.
+With name sorting, `2. My page` comes before `10. My entry`. To produce the title, webette removes an initial number and the spaces, dots, dashes and underscores that immediately follow it. A folder named just `2026` keeps its number as a title. Blocks also lose the extension. `03 My photo.jpg` gives **My photo**.
 
 [Sorting by date](/reference/site-configuration/#sorting) can change the order while keeping the names.
 
@@ -35,7 +35,7 @@ Collections `Projects/Photos` and `Archive/Photos` can both end in `/photos/`. T
 
 ## Special folders
 
-`index` provides an [introduction](/features/navigation-and-indexes/#introduce-a-section). Names starting with `.` or `_` stay out of the regular page list. Cartridges use `_templates` for the theme, `_plugins` for plugins and `_assets` for [collection media](/features/collection-assets/#prepare-the-folder). `_public` holds build output.
+`index` provides an [introduction](/features/navigation-and-indexes/#introduce-a-collection). Names starting with `.` or `_` stay out of the regular page list. Cartridges use `_templates` for the theme, `_plugins` for plugins and `_assets` for [collection media](/features/collection-assets/#prepare-the-folder). `_public` holds build output.
 
 ## Portable names
 

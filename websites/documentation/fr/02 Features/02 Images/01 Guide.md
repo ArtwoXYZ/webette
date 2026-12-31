@@ -1,6 +1,6 @@
 # Ajouter une photo
 
-Dans la cartouche [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel), copiez une photo JPEG dans `Articles/01 Mon article`. Pour suivre l’exemple, nommez-la `02 Photo.jpg`. Dans **Test → Site web → Articles → Mon article**, elle suit le texte de `01 Texte.md`.
+Dans la cartouche [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel), copiez une photo JPEG dans `Ma collection/01 Mon entrée`. Pour suivre l’exemple, nommez-la `02 Photo.jpg`. Dans **Test → Site web → Ma collection → Mon entrée**, elle suit le texte de `01 Texte.md`.
 
 ## Placer la photo dans le texte
 

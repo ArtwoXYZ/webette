@@ -1,6 +1,6 @@
 # Créer le thème du site
 
-Sur [le site de la première leçon](/fr/developers/first-site/#lancer-le-build), `index.hbs` et `post.hbs` utilisent la même boucle pour afficher les textes. Pour y ajouter les images, il faudrait la modifier deux fois. Nous allons la déplacer dans un fichier partagé.
+Sur [le site de la première leçon](/fr/developers/first-site/#lancer-le-build), `index.hbs` et `entry.hbs` utilisent la même boucle pour afficher les textes. Pour y ajouter les images, il faudrait la modifier deux fois. Nous allons la déplacer dans un fichier partagé.
 
 Si vous avez lancé `serve`, arrêtez-le avec **Ctrl+C**. Les chemins ci-dessous partent de `mon-site`. Chaque extrait donne le fichier entier.
 
@@ -32,9 +32,9 @@ Chaque tour de boucle examine un bloc. `eq` compare deux valeurs. Pour une image
 
 ## Partager le rendu entre les layouts
 
-Remplacez les deux fichiers suivants. Dans une entrée, `{{> blocks}}` appelle notre partial avec les blocs de cette page. Le lien de retour apparaît seulement quand la page appartient à une collection.
+Remplacez les deux fichiers suivants. Dans le layout de l’entrée, `{{> blocks}}` transmet les blocs de l’entrée au partial. Le lien de retour apparaît uniquement si l’entrée appartient à une collection.
 
-**`_templates/layout/post.hbs`**
+**`_templates/layout/entry.hbs`**
 
 ```hbs
 <article>
@@ -46,7 +46,7 @@ Remplacez les deux fichiers suivants. Dans une entrée, `{{> blocks}}` appelle n
 </article>
 ```
 
-Sur l’index d’une collection, `entries` fournit les pages à lister. À l’accueil, le [helper menu](/fr/reference/navigation-plans/#menu-automatique) rassemble les pages et les collections de premier niveau. Ici, on n’affiche que le premier niveau.
+Sur l’index d’une collection, `entries` contient ses entrées visibles. À l’accueil, le [helper `menu`](/fr/reference/navigation-plans/#menu-automatique) rassemble les entrées hors collection et les collections. Ici, on n’affiche que le premier niveau.
 
 **`_templates/layout/index.hbs`**
 
@@ -157,10 +157,10 @@ Depuis le terminal ouvert dans `webette`, relancez l’aperçu.
 bun run packages/engine/src/cli.ts serve ../mon-site --port 0
 ```
 
-1. Sur l’accueil crème, cliquez sur **Articles**, puis sur **Mon article**. Le bandeau doit rester en haut des trois pages.
-2. Ajoutez une photo, par exemple `Articles/01 Mon article/02 Photo.jpg`. Vérifiez qu’elle apparaît sous le texte. Pour la déplacer, [insérez-la dans le Markdown](/fr/features/images/#placer-la-photo-dans-le-texte).
+1. Sur l’accueil crème, cliquez sur **Ma collection**, puis sur **Mon entrée**. Le bandeau doit rester en haut des trois pages.
+2. Ajoutez une photo, par exemple `Ma collection/01 Mon entrée/02 Photo.jpg`. Vérifiez qu’elle apparaît sous le texte. Pour la déplacer, [insérez-la dans le Markdown](/fr/features/images/#placer-la-photo-dans-le-texte).
 3. Retirez la photo d’essai, puis arrêtez le serveur avec **Ctrl+C**.
 
-![L’article après le retrait de la photo, avec le bandeau Mon site, le lien Articles, le titre et les deux paragraphes.](/assets/downloads/label-fr.png)
+![L’entrée après le retrait de la photo, avec le bandeau Mon site, le lien Ma collection, le titre et les deux paragraphes.](/assets/downloads/label-fr.png)
 
-Vous pouvez comparer vos fichiers à [Mon site (ZIP)](/assets/downloads/mon-site.zip). C’est le même thème, prêt à ouvrir dans la console. L’étape suivante consiste à [calculer le temps de lecture](/fr/developers/plugin/#choisir-un-hook) avant de rendre l’article.
+Vous pouvez comparer vos fichiers à [Mon site (ZIP)](/assets/downloads/mon-site.zip). C’est le même thème, prêt à ouvrir dans la console. L’étape suivante consiste à [calculer le temps de lecture](/fr/developers/plugin/#choisir-un-hook) avant de rendre l’entrée.

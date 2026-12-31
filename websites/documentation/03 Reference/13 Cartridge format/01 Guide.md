@@ -9,7 +9,7 @@ A cartridge is a ZIP with the site files at the top level. You should see `webet
 | [Format 1](/assets/downloads/my-site.zip) | `"format": 1`. Omit the `plugins` key. Text, pictures, fonts, templates and CSS. |
 | [Format 2](/assets/downloads/my-site-plugin.zip) | `"format": 2` and a nonempty `plugins` array with no duplicates. The console lists the plugins and asks for approval once for the whole project on each insertion. |
 
-Format 2 also supports browser scripts under `_templates/assets/` and audio and video files. Both formats allow a guide. Install a [standalone plugin ZIP](/reference/write-a-plugin/#distribute-a-plugin) manually in an existing site.
+Format 2 also supports browser scripts in the folder set by `templates.assets.dir` and audio and video files. Both formats allow a guide. Install a [standalone plugin ZIP](/reference/write-a-plugin/#distribute-a-plugin) manually in an existing site.
 
 ## Manifest
 
@@ -30,26 +30,43 @@ The PNG label must be at most 1 MiB and 1,600 × 1,200 pixels. The window shows 
 
 ## Site configuration
 
-The console expects the exact output of [starterConfig](https://tangled.org/artwo.xyz/webette/blob/main/packages/app/src/shared/cartridge.ts) for `title`, `lang` and the declared plugins. Windows line endings are fine. Keep the indentation and final newline. The [command with --config](/developers/cartridge/#check-the-configuration) prints this file.
+In a cartridge, `webette.config.ts` contains `export default` followed by a JSON object. The final semicolon is optional. Use double quotes around keys and strings. Choose any indentation and key order.
 
-Both formats use `_templates`, publish its assets under `/assets` and disable tag page generation. Format 2 enables the image engine and sets quality to 87 with widths of 360, 880 and 1,280 pixels. It declares each plugin by path. Recipients can then edit their copy.
+The console reads the object without executing the file. If your TypeScript configuration uses imports, functions or calculations, replace them with their values in the copy you intend to share. The [`--config` command](/developers/cartridge/#check-the-configuration) prints an example.
+
+| Key | What webette checks |
+| --- | --- |
+| `site.title` and `site.lang` | Values match `title` and `lang` in the manifest. |
+| `templates.root` | The theme folder is inside the site. |
+| `templates.default` | The five roles `wrapper`, `layout`, `index`, `notFound` and `accessForbidden` point to `.hbs` files in the theme. |
+| `templates.custom` | Each [layout assigned to an index or entry](/reference/template-context/#layout-selection) also exists in the theme. |
+| `plugins` | Plugin IDs match the manifest in the same order. Each module has a `README.md`. |
+
+Template paths start at `templates.root`. The engine loads layout files directly inside `layout/`. Choose their names. With `"root": "_theme"` and `"layout": "layout/project.hbs"`, include `_theme/layout/project.hbs`. The wrapper can live elsewhere in the theme.
+
+Keep your [site settings](/reference/site-configuration/#templates-and-assets), including image sizes, sorting and `pluginConfig`. Keep browser scripts in the assets folder, separate from plugins.
+
+### Plugin IDs
+
+- With a list of paths, the filename without `.js` gives the ID. For instance, `_plugins/reading-time/reading-time.js` corresponds to `reading-time`.
+- With `"plugins": { "dir": "_plugins" }`, the subfolder name gives the ID. Put one `.js` module in each subfolder and list the IDs alphabetically in the manifest.
 
 ## Files to include
 
-Along with the configuration, manifest and label, the following files must be present and nonempty.
+Include a top-level `README.md`, the configuration, manifest, label and all declared templates. These files must be present and nonempty. Here are the paths used in the manual.
 
 ```text
 README.md
 _templates/wrapper/wrapper.hbs
 _templates/layout/index.hbs
-_templates/layout/post.hbs
+_templates/layout/entry.hbs
 _templates/layout/not-found.hbs
 _templates/layout/access-forbidden.hbs
 ```
 
 - Both formats accept `.md`, `.txt`, `.webt`, `.hbs`, `.css`, `.woff2`, `.jpg`, `.jpeg`, `.png`, `.webp`, `.gif`, `.avif` and `.ico`.
 - In format 2, you can also use `.mp4`, `.webm`, `.mp3`, `.wav`, `.ogg`, `.flac`, `.m4a` and `.aac`. Supported SVG files are `_logo/icone.svg`, `_logo/logo.svg` and `_logo/symbole.svg`. Browser scripts must end in `.js`.
-- In `_plugins/reading-time` only `reading-time.js`, `README.md`, `LICENSE.txt` and `NOTICE.txt` are allowed. Match the module name to each ID. The engine needs a [plugin README](/developers/plugin/#describe-the-plugin) to load it. Bundle any dependencies into the module before distribution.
+- In each plugin folder under `_plugins`, include the module and its [README](/developers/plugin/#describe-the-plugin). You can also include `LICENSE.txt` and `NOTICE.txt`. Bundle any dependencies into the module before distribution.
 
 ## Site guide
 
@@ -58,6 +75,8 @@ In English, the console looks for Markdown files in `_guide/en`, then `_guide`, 
 Number the pages in order. The console considers the first 32 eligible `.md` files with a combined budget of 64 KiB. Give each page a `#` title on the first line and some text below it. Without a title the file name supplies the label. [Guide example](/developers/cartridge/#guide-the-first-edit).
 
 ## Rejected ZIP
+
+If a recent cartridge won’t open, check **Settings → Updates** in the console. Early Nightly builds recognized only the sample template names.
 
 If the [packaging command](/developers/cartridge/#create-the-zip) reports missing plugin header fields, check `Name`, `Version`, `Author` and `License` in the [plugin README](/developers/plugin/#describe-the-plugin). Keep the four lines together without blank lines. The script catches this before writing a ZIP. A cartridge made with other tools can still open in the console with the plugin missing from the build.
 

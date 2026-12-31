@@ -1,6 +1,6 @@
 # Add a photo
 
-In the [My site cartridge](/concept/start/#open-the-sample-cartridge), copy a JPEG photo into `Articles/01 My article`. For this example, name it `02 Photo.jpg`. Under **Test → Website → Articles → My article**, it appears after the text in `01 Text.md`.
+In the [My site cartridge](/concept/start/#open-the-sample-cartridge), copy a JPEG photo into `My collection/01 My entry`. For this example, name it `02 Photo.jpg`. Under **Test → Website → My collection → My entry**, it appears after the text in `01 Text.md`.
 
 ## Place the photo in the text
 

@@ -392,8 +392,38 @@ async function checkManual(output: string, routes: string[]) {
           `Missing two-way translation for ${current}#${anchors[i]}`);
       }
     }
+    const model = fr ? "comment-webette-lit-vos-dossiers" : "how-webette-reads-your-folders";
+    const terms = fr ? ["Ma collection", "01 Mon entrée", "01 Texte.md"] : ["My collection", "01 My entry", "01 Text.md"];
+    for (const route of ["/concept/start/", "/developers/first-site/"]) {
+      const first = await page(prefix + route);
+      const folders: string[] = [];
+      new HTMLRewriter().on(".structure dt", { text(chunk) { if (chunk.text) folders.push(chunk.text); } }).transform(first);
+      assert.deepEqual(folders, terms, "Use the same folder names in both courses");
+      assert(ids.get(prefix + route)?.includes(model), "Index the shared block " + route);
+    }
+    for (const [url, kind, label, file] of [
+      ["/concept/everything-is-a-folder/", "note", fr ? "À noter" : "Note", fr ? "01 Texte.txt" : "01 Text.txt"],
+      ["/cookbook/write-a-first-post/", "tip", fr ? "Astuce" : "Tip", "description.webt.txt"],
+      ["/concept/build-and-test/", "warning", fr ? "Attention" : "Warning", "draft.webt.txt"],
+    ] as const) {
+      let note = "";
+      new HTMLRewriter().on(`[role="note"][data-kind="${kind}"]`, {
+        text(chunk) { note += chunk.text; },
+      }).transform(await page(prefix + url));
+      assert(note.includes(label) && note.includes(file), "Missing note about " + file);
+    }
+    assert(!JSON.stringify(data).match(/\[!(NOTE|WARNING|TIP)\]/), "Raw note marker in search");
+
     const search = makeSearch(data);
     for (const [query, expected] of [
+      ["collection", "/concept/start/"],
+      [fr ? "entrée" : "entry", "/concept/start/"],
+      [fr ? "bloc" : "block", "/concept/start/"],
+      ["index", "/features/navigation-and-indexes/"],
+      [".txt", "/concept/everything-is-a-folder/#"],
+      [fr ? "ajouter une entrée" : "add an entry", "/cookbook/write-a-first-post/"],
+      [fr ? "ajouter un article" : "add an article", "/cookbook/write-a-first-post/"],
+      [fr ? "configurer une cartouche" : "configure a cartridge", "/reference/cartridge-format/"],
       [fr ? "dossier vide" : "empty folder", "/developers/first-site/"],
       [fr ? "par où commencer" : "where to start", "/concept/start/"],
       [fr ? "créer une page" : "create a page", "/concept/everything-is-a-folder/#"],

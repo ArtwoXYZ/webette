@@ -4,7 +4,7 @@ Une **cartouche** est un site complet dans un ZIP. Elle réunit les fichiers à 
 
 ## Choisir une cartouche
 
-Pour apprendre les bases sans choisir de thème, [ouvrez Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel). Cette petite cartouche du manuel contient un accueil et un article en français.
+Pour apprendre les bases sans choisir de thème, [ouvrez Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel). Cette petite cartouche du manuel contient un accueil et une entrée en français.
 
 | Ce que vous voulez faire | Point de départ |
 | --- | --- |
@@ -13,7 +13,7 @@ Pour apprendre les bases sans choisir de thème, [ouvrez Mon site](/fr/concept/s
 | Publier des notes au fil du temps | [Blog](https://hub.webette.org/fr/starters/blog/) · Une liste de billets et une page par billet. |
 | Réunir des photos et de courtes légendes | [Mur d’images](https://hub.webette.org/fr/starters/feed/) · Plusieurs publications sur une page. |
 | Raconter un voyage | [Carnet de voyage](https://hub.webette.org/fr/starters/carnet/) · Les cartes postales de la démonstration de webette. |
-| Organiser des leçons avec un sommaire | [Manuel](https://hub.webette.org/fr/starters/guide/) · Une rubrique pour chaque série de pages. |
+| Organiser des leçons avec un sommaire | [Manuel](https://hub.webette.org/fr/starters/guide/) · Une collection par série de leçons. |
 
 Le jeu propose les deux langues. Les textes de Mica et du carnet sont en français. Ceux du blog, du mur et du manuel sont en anglais. La langue de la console ne traduit pas le contenu du site.
 

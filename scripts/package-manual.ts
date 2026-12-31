@@ -1,6 +1,6 @@
 /** The four lesson downloads come from the files readers copy out of the manual. */
 import assert from "node:assert/strict";
-import { mkdir, readFile } from "node:fs/promises";
+import { mkdir, readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { packFiles, type StarterManifest } from "../packages/app/src/shared/cartridge";
 import { checkCartridgeConfig } from "../packages/app/src/shared/cartridge-config";
@@ -10,9 +10,16 @@ export const manual = join(repo, "websites/documentation");
 export const downloads = join(manual, "_templates/assets/downloads");
 const bytes = (text: string) => new TextEncoder().encode(text);
 
+/** A lesson may split its examples over several numbered Markdown blocks. */
+export async function lessonSource(folder: string) {
+  const names = (await readdir(folder)).filter(name => name.endsWith(".md")).sort();
+  const blocks = await Promise.all(names.map(name => readFile(join(folder, name), "utf8")));
+  return blocks.join("\n\n").replaceAll("\r\n", "\n");
+}
+
 export async function lessonFiles(locale: "en" | "fr", lesson: string) {
-  const page = join(manual, locale === "fr" ? "fr" : "", "05 Developers", lesson, "01 Guide.md");
-  const source = (await readFile(page, "utf8")).replaceAll("\r\n", "\n");
+  const page = join(manual, locale === "fr" ? "fr" : "", "05 Developers", lesson);
+  const source = await lessonSource(page);
   const files: Record<string, Uint8Array> = {};
   // A bold file path immediately before a fence means “the entire file”.
   for (const [, path, body] of source.matchAll(/^\*\*`([^`\n]+)`\*\*\n\n```\w+\n([\s\S]*?)^```$/gm)) {
@@ -34,7 +41,7 @@ export async function lessonDownloads(locale: "en" | "fr") {
   const { plugins, ...rest } = label;
   const simple: StarterManifest = {
     ...rest, format: 1, name: label.title,
-    description: locale === "fr" ? "Le site du manuel, avec un premier article." : "The site from the manual, with a first article.",
+    description: locale === "fr" ? "Le site du manuel, avec une collection et une entrée." : "The sample site with one collection and one entry.",
   };
   const shared = {
     ...site, ...theme, ...packaging,

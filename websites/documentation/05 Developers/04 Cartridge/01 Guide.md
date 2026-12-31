@@ -6,7 +6,8 @@ A cartridge gives someone **an editable site**. It contains the text, the theme 
 
 Start with `my-site` and its [reading time plugin](/developers/plugin/#test-the-plugin). You can also [download the finished cartridge](/assets/downloads/my-site-plugin.zip) to compare files. Run the commands from the [webette repository](/developers/first-site/#install-the-engine) next to `my-site`.
 
-Work on a copy containing only the files you want to share. A draft, a private note or an unlisted picture can end up in the ZIP. Remove personal settings in `webette.settings.json` from this copy too.
+> [!WARNING]
+> The ZIP can include drafts, private notes and photos that never appear on the site. Work on a copy and remove anything you want to keep private, including `webette.settings.json`.
 
 Leave your theme and plugin where they are. Add the following files.
 
@@ -27,7 +28,7 @@ my-site/
 
 Create `_starter`. Save [the sample label](/assets/downloads/label-en.png) in this folder as `label.png`. For your own label, take a screenshot of your site, ideally 880 × 580 pixels.
 
-The **manifest** describes what the console will display. `name` names the cartridge and `title` names the site. `format: 2` allows plugins. For each identifier in `plugins` the console expects a file at `_plugins/id/id.js`.
+The **manifest** describes the cartridge. The console displays `name` on the label. The site keeps its own `title`. This site uses the `reading-time` plugin, so choose format 2 and list its ID under `plugins`.
 
 **`_starter/manifest.json`**
 
@@ -36,7 +37,7 @@ The **manifest** describes what the console will display. `name` names the cartr
   "format": 2,
   "id": "my-site",
   "name": "My site with a plugin",
-  "description": "An article site with a reading time estimate.",
+  "description": "Each entry displays its reading time below the title.",
   "author": "webette",
   "license": "Apache-2.0 + CC BY 4.0",
   "webette": "2026.10.0",
@@ -62,7 +63,10 @@ The README is visible in the extracted folder. For this exercise, also copy `LIC
 # My site
 
 Open this folder in webette. Press **Test**, then **Website**.
-Edit the text in `Articles/01 My article/01 Text.md`.
+The entry has a text block called `01 Text.md`.
+Open `My collection/01 My entry/01 Text.md` and edit the text.
+`My collection` and `My entry` are example names.
+Change them by renaming the folders.
 
 Code under Apache-2.0. Example and label by webette
 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -86,13 +90,19 @@ You can add [another page or a translation](/reference/cartridge-format/#site-gu
 
 ## Check the configuration
 
-For a cartridge, the console compares `webette.config.ts` against a standard file derived from the manifest. Even indentation matters. This command prints the required file without changing anything.
+If you followed the [plugin lesson](/developers/plugin/#enable-the-plugin), your `webette.config.ts` is ready. Check these three things before sharing another site.
+
+1. After `export default`, write a JSON object with double quotes around keys and strings. The console can then read the settings without executing the file.
+2. Match `site.title` and `site.lang` to the manifest. List the plugins in the same order. Here the configuration path `_plugins/reading-time/reading-time.js` corresponds to the ID `reading-time` in the manifest.
+3. Check your theme files. With `"root": "_templates"` and `"layout": "layout/entry.hbs"`, the ZIP must include `_templates/layout/entry.hbs`.
+
+If you need a starting point, this command reads the manifest and prints a sample configuration. It leaves your files untouched.
 
 ```sh
 bun run scripts/pack-cartridge.ts ../my-site --config
 ```
 
-If you used [the plugin configuration](/developers/plugin/#enable-the-plugin), it already matches. Otherwise, compare the two files before editing. If your site relies on options outside the [standard configuration](/reference/cartridge-format/#site-configuration), keep your original site folder intact. Try your changes on the copy.
+You can choose [your own template names, image sizes and plugin settings](/reference/cartridge-format/#site-configuration).
 
 ## Create the ZIP
 
@@ -107,7 +117,7 @@ The script checks your configuration and each [plugin README header](/developers
 1. In Webette Nightly choose **Folder → Insert a cartridge…**. Select your ZIP and press **Insert**.
 2. Check that the list includes `reading-time`. Plugins run on your computer. If you know and trust all the code in the cartridge, choose **Trust cartridge**. Otherwise choose **Eject**.
 3. Name the folder `my-site-copy` and press **Choose location…**. Open **Settings → Site guide** and follow the instructions for the first edit.
-4. Under **Test → Website → Articles → My article**, check that the reading time appears. Also check that the welcome message in `my-site` stayed the same.
+4. Under **Test → Website → My collection → My entry**, check that the reading time appears. Also check that the welcome message in `my-site` stayed the same.
 
 ![The confirmation screen lists the reading-time plugin and offers Eject and Trust cartridge.](block: 02 Trust.jpg)
 
