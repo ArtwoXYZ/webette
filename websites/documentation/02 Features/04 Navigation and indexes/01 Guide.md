@@ -1,34 +1,37 @@
-# Navigation and indexes
+# Organize menus and indexes
 
-webette can make an index at `/` and another at each collection’s address. The layout decides what to show there. A blog might list titles. A portfolio might show the first photograph from each entry.
+Open [My site](/concept/start/#open-the-sample-cartridge). The **menu** on the home page links to Articles. Follow that link. The page that lists your articles is the **collection index**. The list grows when you add a new article folder.
 
-## Add an introduction
+## Introduce a section
 
-Create an `index` folder at the top of your site. Put `01 Welcome.md` in it. The home page layout receives this text in `blocks`. To introduce a collection instead, put the `index` folder inside that collection.
+1. Open `Articles` and create an `index` folder next to `01 My article`.
+2. Save the text below in `Articles/index/01 Introduction.md`.
+3. In **Test → Website**, open **Articles**.
+
+```md
+This is where I write about the plants I grow in my kitchen.
+```
+
+The sentence appears between the **Articles** heading and the first link. The menu has no extra “index” link.
 
 ```text
-Posts/
+Articles/
 ├── index/
-│   └── 01 About these posts.md
-├── 01 First light/
-│   └── 01 Story.md
-└── 02 The return/
-    └── 01 Story.md
+│   └── 01 Introduction.md
+└── 01 My article/
+    └── 01 Text.md
 ```
 
-If you put the introduction directly in `Posts`, the folder can become an entry and the two posts become folder blocks. Keep the introduction inside `index`.
+If the list vanishes, check the file location. Text directly inside `Articles` can turn the collection into [a page with groups of blocks](/concept/everything-is-a-folder/#one-page-or-a-section). The `index` folder lets you introduce a section while keeping its list.
 
-## Choose a reading order
+## Choose the menu links
 
-An entry can include a file called `navigation.webt`. A layout that handles navigation blocks can show the items in the order you write them.
+- To [add My page](/concept/everything-is-a-folder/#create-my-page) to the home page, create its folder next to `Articles`.
+- To show **My writing** in place of **Articles**, enter the new title in `Articles/name.webt`. The address stays `/articles/`.
+- To reorder the articles, [number their folders](/cookbook/write-a-first-post/#change-the-order). To remove an article from the list while keeping its URL, [add `unlisted.webt`](/features/draft-ignore-and-unlisted/#share-a-page-by-address).
 
-```text
-name: Two letters
-- collection: Posts
-  - entry: The return
-  - entry: First light
-```
+## Hand-pick links
 
-Use two spaces per level. Leave the file empty to ask for the whole site menu. For a menu that follows every change to the folders, a template can also use the `menu` helper.
+For a selection of links independent of the menu, [write a reading list in Markdown](/cookbook/make-a-reading-list/#choose-your-links).
 
-[Navigation plans](/reference/navigation-plans/) explains the filters and [a custom home page](/cookbook/change-the-home-page/) shows how to select a different layout.
+Building a theme? The [`menu` helper](/reference/navigation-plans/#automatic-menu) builds a list from your folders. To let authors choose labels and nesting, have the template render [`navigation.webt` blocks](/reference/navigation-plans/#manual-list) as well.

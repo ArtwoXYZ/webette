@@ -1,26 +1,36 @@
 # Mettre le site en ligne
 
-Choisissez un hébergeur qui sait afficher le fichier `index.html` de chaque dossier. Réservez un domaine ou un sous-domaine au site. Les liens qui commencent par `/` partent de la racine de ce domaine.
+Pour publier, il vous faut un hébergeur qui accepte des fichiers HTML. Sans hébergement, vous pouvez déjà préparer la copie et vérifier son contenu. Les originaux restent dans `mon-site`.
 
-## Préparez une copie
+## Préparer une copie
 
-1. Dans **Réglages → Réglages du site → Informations du site**, renseignez l’adresse publique. Arrêtez l’aperçu.
-2. Choisissez **Publier → Préparer une copie…**. Sélectionnez un emplacement en dehors du dossier du site.
-3. Ouvrez le nouveau dossier. Il contient les pages, les images, les styles, le plan du site et les fichiers destinés aux lecteurs que les extensions ont pu créer, par exemple `feed.xml`. Vérifiez le contenu avant l’envoi. Les pages hors menu restent publiques.
-4. Transférez le **contenu** de cette copie dans un nouveau dossier sur le serveur, avec `index.html` à la racine. Une fois l’envoi terminé, faites pointer le site vers ce dossier. Gardez la version précédente pour pouvoir revenir en arrière.
+1. Si vous connaissez l’adresse publique du site, saisissez-la dans **Réglages → Réglages du site → Informations du site**. Utilisez l’adresse complète, par exemple `https://example.org`. [À quoi sert cette adresse ?](/fr/features/sitemap-and-server-settings/#adresse-publique)
+2. Arrêtez **Test** avec **Stop**. Choisissez **Publier → Préparer une copie…**.
+3. Choisissez un emplacement **en dehors** du dossier du site. webette y génère une copie à neuf. Vous pouvez faire cette opération directement, même si vous n’avez pas cliqué sur **Générer**.
+4. Ouvrez la copie. Vous devez voir `index.html` au premier niveau, puis `articles/mon-article/index.html` pour l’exemple du manuel. Vos fichiers `.md`, le dossier `_model` et les brouillons restent sur votre ordinateur.
 
-webette génère la copie à neuf. L’aperçu peut contenir des brouillons et un script d’actualisation. Gardez-le sur votre ordinateur.
+Les pages [hors menu](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse) sont publiques. Vérifiez aussi les fichiers ajoutés par vos plugins, par exemple `feed.xml`.
 
-## Envoyez le site depuis la console
+## Envoyer les fichiers à un hébergeur
 
-Si votre hébergeur propose un [accès SFTP configuré pour webette](https://tangled.org/artwo.xyz/webette/blob/main/docs/hosting.md), choisissez **Publier → Publier par SFTP…**. Saisissez l’alias SSH et le domaine convenus avec l’administrateur. Cliquez sur **Voir les changements** pour connaître le nombre de fichiers ajoutés, modifiés ou retirés.
+Dans le gestionnaire de fichiers de votre hébergeur, ouvrez le dossier qui correspond à votre domaine. Si un site existe déjà, conservez-en une sauvegarde et préparez le nouveau à part.
 
-Vérifiez le domaine avant de cliquer sur **Publier**. webette envoie la copie que vous venez de vérifier. Si vous modifiez entre-temps une page que vous voulez inclure, annulez et relancez la vérification. Pour revenir en arrière, choisissez **Publier → Version précédente…**, relisez les changements et cliquez sur **Rétablir**.
+Transférez le **contenu** de la copie. Pour que `https://example.org/` fonctionne, `index.html` doit se trouver directement dans le dossier du domaine. Les liens de l’exemple commencent par `/` et supposent que le site occupe son propre domaine ou sous-domaine.
 
-## Depuis le terminal
+Pour publier une modification, refaites une copie, remplacez l’ancienne version et vérifiez que les pages supprimées ne sont plus accessibles.
 
-Lancez une [génération complète](/fr/reference/command-line/) et copiez les fichiers publics de `_public` dans un dossier vide. Gardez `_model`, les journaux, les réglages et `nginx.conf` sur votre ordinateur. N’incluez `.htaccess` qu’après avoir vérifié la configuration d’Apache. Voir [Plan du site et serveur](/fr/features/sitemap-and-server-settings/).
+## Publier par SFTP
 
-## Vérifiez le résultat en ligne
+Cette autre méthode demande un [serveur préparé pour webette](https://tangled.org/artwo.xyz/webette/blob/main/docs/hosting.md). L’administrateur vous fournit le domaine et l’alias SSH qui désigne ce serveur sur votre ordinateur.
 
-Ouvrez le site dans une fenêtre de navigation privée. Suivez un lien, chargez une image, actualisez la page et essayez une adresse qui n’existe pas. Demandez à l’hébergeur de renvoyer `404.html` avec le code 404 pour les pages introuvables et de désactiver la liste des fichiers des dossiers. Vérifiez que les adresses des brouillons et `/_model/site.json` sont inaccessibles.
+1. Choisissez **Publier → Publier par SFTP…** et remplissez les deux champs.
+2. Cliquez sur **Voir les changements**. Vérifiez le domaine, les ajouts, les modifications et surtout les retraits.
+3. Cliquez sur **Publier** pour envoyer cette version. Si vous venez de corriger un fichier, annulez et relancez la vérification pour l’inclure.
+
+Pour annuler le dernier envoi, choisissez **Publier → Version précédente…**, relisez la liste et cliquez sur **Rétablir**.
+
+## Vérifier la mise en ligne
+
+Ouvrez l’adresse publique dans une fenêtre privée, suivez le lien d’un article et rechargez la page. Une adresse inventée doit renvoyer une [erreur 404](/fr/features/sitemap-and-server-settings/#tester-une-erreur-404). Vérifiez que `/_model/site.json` et les adresses de vos brouillons restent inaccessibles.
+
+Vous utilisez le terminal ? [Générez une version complète](/fr/reference/command-line/#generer-le-site) avant tout transfert. Écartez `_model`, les journaux, les réglages et `nginx.conf`. N’envoyez `.htaccess` qu’après avoir vérifié [les réglages du serveur](/fr/features/sitemap-and-server-settings/#fichiers-pour-le-serveur).

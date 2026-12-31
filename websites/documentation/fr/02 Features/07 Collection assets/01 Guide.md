@@ -1,18 +1,22 @@
-# Médias d’une collection
+# Donner une couverture à une rubrique
 
-Dans la collection, créez un dossier `_assets`. Glissez-y une photo, un son ou une vidéo à utiliser pour l’ensemble de la rubrique.
+Pour afficher une photo sur `/articles/` au-dessus de la liste des articles, rangez-la dans la collection. Le thème doit aussi prévoir une place pour cette photo.
+
+## Préparer le dossier
+
+Dans [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel), créez `_assets` dans `Articles` et placez-y une photo. Le nom commence par un trait de soulignement. La photo ne crée aucune page et la rubrique conserve sa liste.
 
 ```text
-Lettres/
+Articles/
 ├── _assets/
-│   └── 01 Lever de soleil.jpg
-└── 01 Au petit jour/
-    └── 01 Récit.md
+│   └── 01 Ma couverture.jpg
+└── 01 Mon article/
+    └── 01 Texte.md
 ```
 
-La photo appartient à la collection **Lettres**. Elle peut servir de couverture sur la page d’index. Pour la montrer dans un article, vous pouvez aussi la ranger dans l’entrée correspondante.
+## Afficher la première image
 
-## Affichez la première photo
+Dans [le layout d’index](/fr/developers/templates/#partager-le-rendu-entre-les-layouts), ouvrez `_templates/layout/index.hbs`. Ajoutez cet extrait juste **avant** `{{#each entries}}`, à l’intérieur de la condition `{{#if collection}}`.
 
 ```hbs
 {{#with (firstBlockOfType collection.assets "image")}}
@@ -20,4 +24,6 @@ La photo appartient à la collection **Lettres**. Elle peut servir de couverture
 {{/with}}
 ```
 
-webette traite les médias de la collection et ceux des entrées de la même façon. Gardez les polices et les styles propres à votre modèle dans `_templates/assets`.
+Le helper `firstBlockOfType` choisit le premier bloc image de `collection.assets`. Si le dossier ne contient aucune photo, `{{#with}}` n’affiche rien. Vérifiez la rubrique **Articles**, puis l’article lui-même. La couverture appartient uniquement à la rubrique.
+
+`_assets` accepte aussi du son et de la vidéo. Les [réglages des médias](/fr/reference/media-settings/#images) s’appliquent comme dans une entrée. Gardez les styles et polices du thème dans `_templates/assets`.

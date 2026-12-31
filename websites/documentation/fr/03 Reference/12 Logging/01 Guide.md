@@ -1,23 +1,31 @@
-# Journal
+# Journal et logs
 
-Ouvrez **Réglages → Journal** dans la console. Cherchez la première erreur de la dernière opération. Corrigez le fichier indiqué et relancez **Test** ou **Générer**.
+Le journal garde la trace des aperçus et des générations. Vous pouvez y retrouver le fichier qui empêche la création d’une page ou vérifier si webette a chargé un plugin.
 
-Le terminal affiche aussi des messages. Ajoutez `--verbose` ou `-v` pour voir le détail. Pour choisir le français le temps d’une commande dans un terminal compatible POSIX, essayez ceci à la racine du dépôt.
+## Lire la dernière opération
+
+Dans **Réglages → Journal**, repérez le dernier test ou la dernière génération. Commencez par la première erreur de cette opération. Elle donne souvent le chemin du fichier et, pour un template, le numéro de ligne. Corrigez la source puis enregistrez. Si l’aperçu est arrêté, relancez **Test**.
+
+Si le build a réussi, lisez aussi les avertissements. Par exemple, quand webette [ignore le plugin de temps de lecture](/fr/features/troubleshooting/#le-plugin-ne-fait-rien), l’article apparaît sans la durée sous son titre.
+
+## Terminal
+
+Ajoutez `-v` ou `--verbose` à une [commande de la CLI](/fr/reference/command-line/#choisir-le-dossier) pour afficher les détails, l’heure et le composant concerné.
 
 ```sh
-WEBETTE_LANG=fr bun run packages/engine/src/cli.ts build starters/blog -v
+bun run packages/engine/src/cli.ts build ../mon-site -v
 ```
 
-## Fichiers et langue
+Pour une commande en français dans un terminal POSIX, placez `WEBETTE_LANG=fr` devant `bun`. La variable a priorité sur `logging.locale`, puis vient la langue du système. La langue des pages se règle [dans le site](/fr/reference/site-settings/#titre-et-adresse).
 
-Chaque site possède son propre journal, par défaut dans `.webette/logs.jsonl`. La [configuration de webette](/fr/reference/tool-configuration/) fixe le dossier et le niveau minimum. Chaque ligne conserve la clé du message et ses valeurs. La console peut afficher ce même message en français ou en anglais.
+## Fichier du journal
 
-Dans le terminal, `WEBETTE_LANG` a priorité sur `logging.locale`, qui a priorité sur la langue du système. La langue des pages se règle séparément.
+Chaque ligne de `.webette/logs.jsonl` est un objet JSON. `level` donne le niveau, `scope` le composant, `messageKey` le message et `params` les valeurs utiles. La console peut traduire le même événement. Choisissez le dossier et le niveau minimum dans [logging](/fr/reference/tool-configuration/#logging).
+
+## Depuis un plugin
+
+Utilisez `ctx.logger.debug`, `info`, `warn` ou `error` avec une clé de message et, si nécessaire, un objet de paramètres. Un logger obtenu avec `ctx.logger.child("credits")` garde le même fichier et les mêmes réglages. L’[API locale](https://tangled.org/artwo.xyz/webette/blob/main/docs/local-api.md) fournit aussi un flux de logs.
 
 ## Signaler un problème
 
-Indiquez la version, ce que vous avez essayé, la première erreur utile et le minimum de fichiers à réunir pour reproduire le problème. Avant de partager un extrait du journal, faites-en une copie et retirez les noms privés, les chemins personnels, les jetons d’accès et tout contenu confidentiel. Gardez l’original avec le site.
-
-## Depuis une extension
-
-Le journal accepte `debug`, `info`, `warn` et `error` avec une clé de message et des valeurs facultatives. Un journal enfant conserve la même configuration et le même fichier. L’[API locale](https://tangled.org/artwo.xyz/webette/blob/main/docs/local-api.md) propose également un flux de messages pour les applications clientes.
+Dans [les tickets webette](https://tangled.org/artwo.xyz/webette/issues), précisez la version, les actions à reproduire, le résultat attendu, le résultat obtenu et la première erreur. Si possible, recréez le problème avec une copie de [Mon site](/assets/downloads/mon-site.zip). Partagez seulement les fichiers nécessaires. Retirez les chemins personnels, identifiants, jetons et textes privés de toute copie du journal.

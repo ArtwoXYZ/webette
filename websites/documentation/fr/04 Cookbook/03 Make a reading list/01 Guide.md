@@ -1,28 +1,33 @@
-# Faire une liste de lecture
+# Créer une liste de lecture
 
-Reprenez la [cartouche Blog](/fr/concept/learn-more/) après avoir [écrit votre premier billet](/fr/cookbook/write-a-first-post/). Vous allez ajouter une page à la racine du site tout en conservant l’accueil.
+Proposez trois façons de lire [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel). Le premier lien ouvre l’article, le deuxième va directement au matériel et le dernier affiche toute la rubrique. Vous pourrez ensuite compléter la liste à votre rythme.
 
-## Choisissez les liens
+## Choisir les liens
 
-Dans le dossier du site, créez `Liste de lecture/01 Liens.md`. Écrivez ces quatre lignes dans le fichier.
-
-```md
-- [À propos de ce journal](collection: root, entry: About)
-- [Une promenade matinale](collection: Posts, entry: Au petit jour)
-- [Aller directement sur la jetée](collection: Posts, entry: Au petit jour#Sur la jetée)
-- [Tous les billets](collection: Posts)
-```
-
-## Ajoutez un lien depuis l’accueil
-
-Ouvrez `index/01 Introduction.md`. Sautez une ligne après le dernier paragraphe et ajoutez ce lien.
+Créez un dossier `Liste de lecture` à côté de `Articles`. Dans ce dossier, enregistrez les trois lignes suivantes sous le nom `01 Liens.md`.
 
 ```md
-[Par où commencer ?](collection: root, entry: Liste de lecture)
+- [Lire le premier article](collection: Articles, entry: Mon article)
+- [Préparer le matériel](collection: Articles, entry: Mon article#Le matériel)
+- [Parcourir les articles](collection: Articles)
 ```
 
-## Essayez chaque lien
+Le texte entre crochets est celui que les lecteurs voient. Dans les parenthèses, `collection` indique la rubrique et `entry` désigne la page. Après `#`, recopiez le [titre du passage](/fr/features/augmented-markdown/#viser-un-intertitre).
 
-Depuis l’accueil, cliquez sur le nouveau lien. La liste se trouve à l’adresse `/liste-de-lecture/`. Le troisième lien mène à `/posts/au-petit-jour/#sur-la-jetee`. Ajoutez un paragraphe au-dessus du titre dans la lettre, puis essayez à nouveau ce lien.
+## Guider le lecteur depuis l’accueil
 
-Si la destination est introuvable, consultez le journal. Comparez le texte qui suit `#` au titre du passage dans le fichier d’origine. Pour obtenir une liste qui évolue avec le site, utilisez un [plan de navigation](/fr/reference/navigation-plans/).
+Le menu de cette cartouche inclut déjà **Liste de lecture**. Pour inviter à commencer par cette page dans le texte d’accueil, ajoutez ce paragraphe dans `index/01 Accueil.md`.
+
+```md
+Si vous débutez, [voici mes conseils de lecture](collection: root, entry: Liste de lecture).
+```
+
+Ici, `root` indique que `Liste de lecture` se trouve à la racine du site.
+
+## Vérifier les destinations
+
+Dans **Test → Site web**, suivez le lien que vous venez d’ajouter. L’adresse se termine par `/liste-de-lecture/`. Essayez les trois liens et revenez à la liste avec le bouton précédent du navigateur.
+
+Le deuxième doit mener à `/articles/mon-article/#le-materiel`. Si le texte est trop court pour défiler, vérifiez l’adresse. Pour rendre l’effet visible, ajoutez quelques paragraphes au-dessus de « Le matériel » dans `01 Texte.md`.
+
+Pour une liste qui grandit avec chaque nouvel article, [présentez la rubrique sur son index](/fr/features/navigation-and-indexes/#introduire-une-rubrique).

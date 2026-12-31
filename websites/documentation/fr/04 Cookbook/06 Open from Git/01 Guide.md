@@ -1,35 +1,50 @@
 # Ouvrir un site depuis Git
 
-Un dépôt Git garde l’historique de vos fichiers. webette en fait une copie sur votre ordinateur. Une fois le site ouvert, vous pouvez vous déconnecter et continuer à travailler dans ce dossier.
+Un dépôt Git rassemble les fichiers d’un projet et leur historique. La console peut en faire une copie sur votre ordinateur, puis récupérer les changements. Vous pouvez fermer webette et continuer à modifier vos fichiers hors ligne.
 
-## Faites une première copie
+Si vous avez déjà un dossier et voulez seulement voir son contenu, choisissez **Dossier → Choisir un dossier…**. Pour suivre les changements d’un dépôt dans la console, [installez Git](https://git-scm.com/install/) et relancez webette.
 
-Installez [Git](https://git-scm.com/downloads), puis relancez la console. Vous avez déjà le site sur cet ordinateur ? Ouvrez-le avec **Dossier → Choisir un dossier…**. Cette commande fonctionne aussi sans Git.
+## Ouvrir une copie locale
 
-1. Sur Tangled, GitHub, GitLab, Codeberg ou votre propre serveur Git, copiez l’adresse de clonage HTTPS ou SSH du dépôt.
-2. Dans **Dossier → Ouvrir depuis Git…**, collez cette adresse. Pour utiliser la branche par défaut, laissez **Branche** vide. Sinon, indiquez son nom.
-3. Vérifiez le nom du **Nouveau dossier**. Cliquez sur **Choisir l’emplacement…** et sélectionnez le dossier qui va l’accueillir. webette crée la copie à cet endroit et préserve les dossiers existants.
-4. Sélectionnez le site. Appuyez sur **Test**, puis sur **Site web** pour voir le résultat dans le navigateur.
+Dans **Dossier → Ouvrir depuis Git…**, choisissez **Dépôt local…**. Sélectionnez votre copie du dépôt. Si plusieurs sites sont proposés, choisissez le dossier de celui que vous voulez modifier. Vous gardez vos fichiers et votre branche actuels.
 
-N’ouvrez que des dépôts de confiance. Pour repérer les sites, webette recherche les fichiers `webette.config.ts` suivis par Git sans les exécuter. Ensuite, la configuration et les extensions du site peuvent exécuter du code sur votre ordinateur. Vérifiez ce qui change dans ces fichiers avant de tester le site.
+## Cloner un dépôt
 
-Pour un dépôt privé, configurez l’accès avec votre outil Git habituel. En SSH, vérifiez l’identité du serveur et chargez votre clé dans l’agent SSH. Gardez les mots de passe et les jetons hors de l’adresse.
+1. Sur Tangled, GitHub, GitLab, Codeberg ou votre serveur Git, copiez l’adresse de clonage HTTPS ou SSH du projet. Pour un exemple, [ouvrez les sites de webette](#ouvrir-les-sites-de-webette).
+2. Dans **Dossier → Ouvrir depuis Git…**, collez l’adresse. Laissez **Branche** vide pour la branche par défaut, ou saisissez le nom de celle que vous suivez.
+3. Vérifiez **Nouveau dossier**. Cliquez sur **Choisir l’emplacement…** et sélectionnez le dossier parent. Si le nom est déjà pris, [ouvrez la copie locale](#ouvrir-une-copie-locale) ou choisissez un autre nom.
+4. Choisissez le site. Vérifiez sa configuration et ses plugins avant de cliquer sur **Test → Site web**. Ils peuvent exécuter du code sur votre ordinateur.
 
-## Ouvrez les trois sites de webette
+Pour un dépôt privé, configurez l’accès dans Git. Vérifiez l’identité de l’hôte SSH et chargez votre clé dans l’agent SSH si nécessaire. Gardez les mots de passe et jetons hors de l’adresse.
 
-Collez `https://tangled.org/artwo.xyz/webette` et laissez **Branche** vide. La branche par défaut, `main`, contient les fichiers qui servent à publier les sites. Ouvrez **websites**. Choisissez **webette.org** pour la vitrine, **hub.webette.org** pour le catalogue ou **documentation** pour ce manuel.
+## Ouvrir les sites de webette
 
-Pour passer de l’un à l’autre, appuyez sur **Stop**, puis choisissez **Dossier → Dépôt Git → Changer de site**. Une seule copie du dépôt suffit. **Dossier → Dossiers récents** vous ramène directement à chaque site.
+Pour voir le code du manuel que vous lisez, utilisez cette adresse de clonage et la branche `main`.
 
-## Récupérez les changements d’un autre ordinateur
+```text
+https://tangled.org/artwo.xyz/webette
+```
 
-1. Sur l’ordinateur où vous avez travaillé, enregistrez et envoyez vos modifications avec votre outil Git.
-2. Sur cet ordinateur, arrêtez l’aperçu. Choisissez **Dossier → Dépôt Git → Voir les changements**.
-3. Relisez le nom de la branche et dépliez la liste des fichiers. La mise à jour concerne **tout le dépôt**, y compris les autres sites qu’il contient. **Annuler** laisse vos fichiers de travail intacts.
-4. Cliquez sur **Mettre à jour le dossier**, puis sur **Test**.
+Ouvrez **websites** dans la liste des sites. Choisissez **documentation** pour le manuel, **webette.org** pour la vitrine ou **hub.webette.org** pour le catalogue. Une seule copie suffit.
 
-Si vous avez aussi travaillé sur cet ordinateur, ouvrez la liste **Modifications locales**. Enregistrez ces changements dans Git. Si chaque copie a ses propres versions, réunissez les deux historiques avec votre outil Git. webette sait avancer dans un même historique.
+Après **Stop**, choisissez **Dossier → Dépôt Git → Changer de site** pour en ouvrir un autre. **Dossier → Dossiers récents** vous ramène aussi aux sites déjà ouverts.
 
-Si vous gérez le dépôt, ajoutez les dossiers générés `_public/` et `.webette/` au fichier `.gitignore`. La console enregistre vos réglages dans `webette.settings.json`. Vous pouvez inclure ce fichier dans Git pour retrouver les mêmes réglages sur l’autre ordinateur.
+## Récupérer les changements
 
-webette vous laisse décider quand enregistrer et envoyer vos modifications avec Git. Pour changer le site que voient vos visiteurs, suivez le guide [Mettre le site en ligne](/fr/cookbook/publish-a-folder/).
+1. Sur l’ordinateur où vous venez d’écrire, enregistrez une révision et envoyez-la avec votre outil Git (`commit` puis `push`).
+2. Sur l’autre ordinateur, arrêtez l’aperçu. Choisissez **Dossier → Dépôt Git → Voir les changements**.
+3. Relisez la branche et dépliez la liste des fichiers. La mise à jour concerne **tout le dépôt**, y compris les autres sites. **Annuler** laisse les fichiers de travail intacts.
+4. Cliquez sur **Mettre à jour le dossier**, puis **Test**. Vérifiez la phrase ou l’image que vous aviez modifiée.
+
+Cette opération met à jour la copie locale. Pour modifier ce que voient les visiteurs, [publiez le site](/fr/cookbook/publish-a-folder/#preparer-une-copie).
+
+## Si le site manque ou si Git s’arrête
+
+- **Aucun site détecté**. webette cherche les fichiers `webette.config.ts` suivis par Git sans les exécuter. Vérifiez la branche et si le fichier fait partie du dépôt. Pour un site sans configuration, sélectionnez **Utiliser ce dossier**.
+- **Modifications locales**. Consultez la liste et enregistrez votre travail dans Git. Si les deux copies ont avancé séparément, réunissez les historiques dans votre outil Git. La console peut avancer sur une branche quand les versions se suivent directement.
+- **Fichiers générés dans la liste**. Si vous gérez le dépôt, ajoutez ces lignes dans `.gitignore`. Elles concernent les nouveaux fichiers. Pour retrouver les réglages du site sur plusieurs ordinateurs, vous pouvez suivre `webette.settings.json`.
+
+```text
+_public/
+.webette/
+```

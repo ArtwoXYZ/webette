@@ -1,177 +1,128 @@
-# Write a plugin
+# Plugins and hooks
 
-A plugin can read the model, register a helper, write files or add pages. To install one of the existing plugins, start with [Plugins](/features/plugins/).
+This page describes the functions the engine calls during a build. To write your first plugin, follow the [reading time lesson](/developers/plugin/#choose-a-hook). For an existing ZIP from the catalogue, see [Install a plugin](/features/plugins/#install-a-plugin).
 
-## Quick start
+## Load a plugin
 
-A plugin is a folder with an ESM file and a `README.md`. Place it in
-`_plugins` at the site root. The readme describes the extension and must
-include these four lines, with the appropriate values for your work.
+In `webette.config.ts`, alongside `site`, choose **one** of these forms.
 
-```md
-**Name**: My plugin
-**Version**: 1.0.0
-**Author**: Example
-**License**: Apache-2.0
-```
+- `plugins: ["_plugins/credits/credits.js"]` loads modules in array order. Use this form when one plugin depends on another.
+- `plugins: { dir: "_plugins" }` checks subfolders in alphabetical order. In each, the loader looks for a `.js` or `.mjs` file named after the folder, then `index`, then the first module by name.
 
-Name the file after the folder, for example `_plugins/stamp/stamp.js`.
-Export an object with the hooks below. To enable the plugins in that folder,
-use the following in `webette.config.ts`.
+Put a [README.md with all four fields](/developers/plugin/#describe-the-plugin) next to the module. If a README or field is missing, webette logs a warning and skips the plugin. The module may already have been imported when the fields are checked. Review the code before enabling it.
 
-```ts
-export default {
-  plugins: { dir: "_plugins" },
-  pluginConfig: { stamp: { text: "Made by hand" } },
-};
-```
+Provide a JavaScript object as the default export. Give it a unique `pluginId`. If omitted, the engine uses the file name without its extension for an explicit list or the folder name for directory discovery. Duplicate IDs stop the build.
 
-To select individual plugins, use `plugins: ["_plugins/stamp/stamp.js"]`.
-Review plugins before enabling them. Each runs with the same permissions
-as the person running webette. A failed import or rendering hook stops the build and
-keeps the previous output available.
+## Hook order
 
-## Hooks you can implement
+All hooks are optional and can be asynchronous. For any one object, webette waits for each plugin before calling the next. Sibling blocks can run in parallel.
 
-- `onInit(ctx)` — after env/site load, before scan.
-- `onScan(site, ctx)` — after scan/routes, before content resolution. Return a new site or mutate in place.
-- `onResolved(site, ctx)` — after content resolution, before timestamps/export. Return a new site or mutate in place.
-- `transformBlock(block, ctx)` — per-block mutation (depth-first). Return a new block or mutate. `ctx` includes the entry and its collection when it has one.
-- `transformEntry(entry, ctx)` — per-entry mutation after blocks. Return a new entry or mutate. `ctx` includes the collection for a page within a section.
-- `extendTemplates(handlebars, ctx)` — register helpers/partials/layouts before templates are compiled.
-- `onGeneratePages(site, ctx)` — after tag pages, before sitemap. Use `ctx.renderPage` to generate arbitrary static pages. See [Generating static pages](#generating-static-pages) below.
+| When to act | Hook |
+| --- | --- |
+| Before reading folders | [onInit](#oninit) |
+| On the tree and initial addresses | [onScan](#onscan) |
+| After reading content | [onResolved](#onresolved) |
+| On a block | [transformBlock](#transformblock) |
+| On a page with all its blocks | [transformEntry](#transformentry) |
+| Before template compilation | [extendTemplates](#extendtemplates) |
+| To write public files | [onGeneratePages](#ongeneratepages) |
+| After a successful local build | [onBuilt](#onbuilt) |
 
-- `onBuilt(site, ctx)` runs after the local site is on disk. A failure at this
-  stage reports an error and leaves the completed local build in place.
-  This hook is skipped for previews, model exports, copies prepared with **Host** and unsuccessful renders.
+`onScan`, `onResolved`, `transformBlock` and `transformEntry` support two styles. Mutate the first argument in place and return nothing, or return the **complete** replacement object. Errors identify the plugin and the hook. A failure before installation leaves the previous build in place.
 
-## Context (`ctx`)
+## onInit
 
-After a full local build, `onBuilt` receives the site root, logger, plugin ID,
-its own settings and the public `sitemap` entries (each has `loc`, `source`
-and an optional `lastmod`). Use `await ctx.readState()` and
-`await ctx.saveState(value)` to read or replace a local JSON receipt under
-`.webette/plugins`. A template extension may also call `ctx.readState()`.
-Keep tokens out of these files and out of site configuration.
+`onInit(ctx)` runs after configuration loads. Call `ctx.addReservedRoute("credits")` to reserve the first segment of `/credits/`. In a conflict, webette adjusts the content address and logs a warning. Reservations are also possible in `onScan` and `onResolved`.
 
-For earlier hooks:
-- `rootDir` — absolute site root.
-- `env` — loaded `webette.tool.ts` config.
-- `logger` — child logger for your plugin.
-- `readContent` — whether the build is allowed to read block contents.
-- `exportDir` — temporary location of this build’s model.
-- `preview` — true for a live preview, including its initial build.
-- `modelOnly` — true for a model export. Skip writing pages and media.
-- `writeOutput(relativePath, textOrBytes)` — add a file to this build, for
-  example `await ctx.writeOutput("feed.xml", xml)`. The path must be under
-  the output directory. A file that already exists cannot be overwritten.
-- `pluginId` — the ID of this plugin. Read its settings from `thisPluginConfig`.
-- `addExpectedOutput(relativePath)` — whitelist one file (relative to output dir) so prune keeps it.
-- `addExpectedDir(relativeDir)` — whitelist a whole directory/prefix under the output; all files inside are kept by prune.
-- `addReservedRoute(segment)` — declare a top-level route segment as reserved. Any entry or collection with a matching slug will be auto-renamed with a warning. **Must be called in `onInit`, `onScan`, or `onResolved`** — calling it later (e.g. in `onGeneratePages`) is too late and emits a warning.
+## onScan
 
-Extra in some hooks:
-- `collection` (transformEntry/transformBlock)
-- `entry` (transformBlock)
-- `renderPage` (onGeneratePages only) — see below.
+`onScan(site, ctx)` receives the folders after draft filtering, before extracting indexes and reading files. Work with paths and raw names. Addresses can still change if there’s a conflict.
 
-## Prune and assets
+## onResolved
 
-When `overwrite=replace-files`, webette deletes any file not expected. If your plugin writes assets or pages:
-- Use `addExpectedOutput("assets/images/plugins/foo/thumb.webp")` for single files.
-- Use `addExpectedDir("assets/images/plugins/foo")` if you generate many files under one folder.
-Paths are relative to the output folder. Do not write to a hard-coded
-`_public` path. Each render takes place in a temporary directory.
-A file produced with `writeOutput` or `renderPage` is registered automatically.
+`onResolved(site, ctx)` receives the site after resolving blocks and media. Markdown links, history and final sorting come later. Check `ctx.readContent` before accessing block content.
 
-## Template extensions
+## transformBlock
 
-`extendTemplates(handlebars, ctx)` lets you add:
-- helpers: `handlebars.registerHelper("name", fn)`
-- partials: `handlebars.registerPartial("name", templateString)`
-- layouts: write a file and register it as a partial. Reference it by name from templates.
+`transformBlock(block, ctx)` receives the parent block first, then webette descends into its `subBlocks`. `ctx.entry` identifies the page and `ctx.collection` its collection. To change Markdown before the final render, work on `block.content.ast`. [Inspect block data](/reference/model-and-history/#blocks).
 
-Each render gets its own Handlebars instance. Helpers, partials and layouts
-last for that build. A change to a local import is picked up on the next build.
+## transformEntry
 
-## Simple example
+`transformEntry(entry, ctx)` receives the entry with all its transformed blocks. For a top-level page, `ctx.collection.id` is `"__root__"`. Custom `index` folders pass through this hook too. Identify them with `entry.isIndex`. [Add a field to an entry](/developers/plugin/#calculate-reading-time).
 
-Save this as `_plugins/stamp/stamp.js` alongside the README above. The plugin adds one text file to each full site render. The preview also writes it. A model export skips it.
+After these hooks, webette finalizes Markdown, computes history, sorts and exports the data. A [model-only build](/reference/command-line/#export-data) ends here.
+
+## extendTemplates
+
+`extendTemplates(hb, ctx)` receives the Handlebars instance for this build. Use `hb.registerHelper(name, fn)` or `hb.registerPartial(name, source)`. The next build gets a fresh instance. `await ctx.readState()` reads the plugin’s latest local state.
+
+## onGeneratePages
+
+`onGeneratePages(site, ctx)` runs after ordinary pages and tag pages, before the sitemap. Routes have already been assigned.
+
+- `await ctx.renderPage({ route, layoutName, context })` puts `index.html` at the chosen address. `layoutName` is the partial name, such as `post` for `layout/post.hbs`. Optional `context` fields extend the [base context](/reference/template-context/#shared-context). `layoutName` takes precedence.
+- `await ctx.writeOutput("credits.txt", text)` writes text or bytes at a relative path. Both functions refuse an occupied destination and register their output for cleanup.
+
+### Generating static pages
+
+In a copy of [My site](/assets/downloads/my-site.zip), create `_plugins/credits/README.md` following [the lesson header](/developers/plugin/#describe-the-plugin) with the name Credits. Save the module in `_plugins/credits/credits.js`.
 
 ```js
 export default {
-  pluginId: "stamp",
+  pluginId: "credits",
+  onInit(ctx) {
+    ctx.addReservedRoute("credits")
+  },
+  extendTemplates(hb) {
+    hb.registerPartial("credits", "<h1>{{heading}}</h1><p>{{site.title}}</p>")
+  },
   async onGeneratePages(site, ctx) {
-    const text = ctx.thisPluginConfig?.text ?? site.site.title
-    await ctx.writeOutput("stamp.txt", text)
+    const route = "/credits/"
+    const name = ctx.thisPluginConfig?.title ?? "Credits"
+    await ctx.renderPage({
+      route,
+      layoutName: "credits",
+      context: { entry: { name, route }, heading: name },
+    })
+    await ctx.writeOutput("credits.txt", site.site.title)
   },
 }
 ```
 
-Run **Build** and open `_public/stamp.txt`. With the settings above it reads **Made by hand**.
-
-## Generating static pages
-
-`onGeneratePages` is the hook for plugins that need to emit fully rendered static pages.
-
-### `ctx.renderPage(opts)`
+Add the following properties to the object exported by `webette.config.ts`. The second property supplies `ctx.thisPluginConfig.title`.
 
 ```ts
-ctx.renderPage({
-  route: string,       // root-relative URL, e.g. '/my-plugin/'
-  layoutName: string,  // Handlebars layout partial name, e.g. 'entry'
-  context?: Record<string, unknown>,  // extra data merged into the render context
-}): Promise<boolean>   // true if the file was written (content changed)
+plugins: ["_plugins/credits/credits.js"],
+pluginConfig: { credits: { title: "Site credits" } },
 ```
 
-**Behavior:**
-- Converts `route` to a filesystem path under the output directory (`_public` by default).
-- Merges `context` on top of the site's `renderBaseContext` (the same base passed to all pages). `layoutName` always wins over any `layoutName` that might be in `context`.
-- Writes `<route>/index.html`. Calls `formatHtml` (pretty-print + live-reload injection when in serve mode).
-- Automatically calls `addExpectedOutput` so `pruneOrphans` keeps the page even in `overwrite=replace-files` mode.
+After a build, `_public/credits/index.html` shows the heading **Site credits** and `_public/credits.txt` contains **My site**. Add a link to `/credits/` in your wrapper. The generated page isn’t an entry in the automatic menu.
 
-**Layout names** correspond to Handlebars partials registered from the `layout/` directory of your templates. For example:
-- `'entry'` → `layout/entry.hbs`
-- `'welcome'` → `layout/welcome.hbs`
+To produce a file for the browser to read, [write a list of articles as JSON](/cookbook/search-articles/#write-the-list-at-build-time).
 
-If your plugin needs a custom layout, register it in `extendTemplates` via `handlebars.registerPartial('my-layout', templateString)` and then use `layoutName: 'my-layout'`.
+## onBuilt
 
-### Reserving route segments
+`onBuilt(site, ctx)` runs once a full local build is installed on disk. **Test**, data exports, **Host** copies and failed renders skip this hook. If this hook fails, the build reports the error and the new local files stay in place.
 
-Use `ctx.addReservedRoute(segment)` in an **early hook** (`onInit`, `onScan`, or `onResolved`) to prevent the content scanner from assigning your plugin's route to a user entry or collection.
+Its context provides only `rootDir`, `logger`, `pluginId`, `thisPluginConfig`, `sitemap`, `readState` and `saveState`. Each `sitemap` item has `loc`, `source` and sometimes `lastmod`. `await ctx.readState()` returns JSON data or `undefined` on first use. `await ctx.saveState(value)` replaces the state in `.webette/plugins/credits.json` for our example. Keep secrets elsewhere.
 
-```js
-onInit(ctx) {
-  ctx.addReservedRoute("my-plugin"); // slug 'my-plugin' will be auto-renamed if used
-},
-```
+## Context for other hooks
 
-### Example with a post layout
+| Field on `ctx` | Use |
+| --- | --- |
+| `rootDir`, `exportDir` | Absolute site folder and temporary location of this build’s model |
+| `env`, `logger` | Tool settings and [log](/reference/logging/#from-a-plugin) |
+| `webetteConfig`, `siteConfig` | Full configuration and its `site` section |
+| `pluginId`, `pluginConfig`, `thisPluginConfig` | ID, all plugin settings and this plugin’s settings |
+| `preview`, `modelOnly`, `readContent` | Live preview, model-only export and whether the engine reads files |
+| `tags` | `collect`, `filter`, `collectAllTags` and `normalizeTags`. Filter out unlisted content before publishing. |
+| `loadSharp()` | Promise for the image library or `null` if unavailable |
+| `addExpectedOutput(path)`, `addExpectedDir(folder)` | Keep a file or directory during cleanup with `replace-files` |
 
-```js
-export default {
-  pluginId: "my-plugin",
+Use [writeOutput](#ongeneratepages) to target the right temporary folder. Avoid hard-coded paths to `_public`. Writing pages is forbidden when `modelOnly` is `true`.
 
-  onInit(ctx) {
-    ctx.addReservedRoute("my-plugin");
-  },
+## Distribute a plugin
 
-  async onGeneratePages(site, ctx) {
-    await ctx.renderPage({
-      route: "/my-plugin/",
-      layoutName: "post",
-      context: {
-        entry: { name: "My Plugin Page", route: "/my-plugin/" },
-        blocks: [
-          {
-            id: "intro",
-            type: "markdown",
-            name: "intro",
-            content: { html: "<p>Hello from my plugin!</p>" },
-          },
-        ],
-      },
-    });
-  },
-};
-```
+Put the module, README and license in a folder named after the plugin ID. Zip **the folder** so the recipient can extract it into `_plugins`. To distribute a site that depends on the plugin, [create a format 2 cartridge](/developers/cartridge/#describe-the-cartridge).
+
+See [the engine types](https://tangled.org/artwo.xyz/webette/blob/main/packages/engine/src/plugins/types.ts) for the full TypeScript signatures.

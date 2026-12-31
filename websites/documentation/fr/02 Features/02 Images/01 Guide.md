@@ -1,41 +1,46 @@
-# Images
+# Ajouter une photo
 
-Glissez `02 Un bateau à quai.jpg` à côté de `01 Récit.md`. Si le modèle affiche les blocs d’image, la photo suit le texte. Un nom de fichier descriptif peut aussi servir de texte de remplacement aux personnes qui ne voient pas l’image.
+Dans la cartouche [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel), copiez une photo JPEG dans `Articles/01 Mon article`. Pour suivre l’exemple, nommez-la `02 Photo.jpg`. Dans **Test → Site web → Articles → Mon article**, elle suit le texte de `01 Texte.md`.
 
-## Placez l’image au milieu du récit
+## Placer la photo dans le texte
 
-```md
-Le brouillard s’est un peu levé.
-
-![Un bateau à quai](block: 02 Un bateau à quai.jpg)
-
-À midi, on distinguait l’autre rive.
-```
-
-Pour ajouter une légende, utilisez `figure: true` avec `caption`.
+Dans `01 Texte.md`, ajoutez la ligne qui commence par `!` à l’endroit voulu. Les crochets contiennent une description utile si la photo n’est pas visible. Remplacez-la par celle de votre photo.
 
 ```md
-![Un bateau à quai](block: 02 Un bateau à quai.jpg, figure: true, caption: Marée basse)
+J’ai réservé un coin de la cuisine pour mes semis.
+
+![Trois pots près de la fenêtre](block: 02 Photo.jpg)
+
+## Le matériel
 ```
 
-webette indique par `content.meta.renderedInline` qu’une image figure déjà dans le texte. Les modèles fournis consultent cette indication pour éviter de montrer la photo une deuxième fois.
+La photo doit maintenant apparaître une seule fois, avant « Le matériel ». Utilisez le nom du fichier avec son numéro et son extension.
 
-## Choisissez une taille
+## Ajouter une légende
 
-Quand le traitement des images est désactivé, webette copie le fichier d’origine. Pour obtenir des versions plus légères, activez-le dans la configuration du site. Les largeurs par défaut sont de 480, 960 et 1 440 pixels. webette conserve les dimensions d’une image déjà plus petite.
+Remplacez la ligne de l’image par celle-ci. `figure: true` regroupe la photo et sa légende. La description entre crochets reste le texte de remplacement.
+
+```md
+![Trois pots près de la fenêtre](block: 02 Photo.jpg, figure: true, caption: Jour 1)
+```
+
+## Choisir une taille
+
+Ajoutez `variant: small`, `medium`, `large` ou `default` dans les parenthèses après le nom du fichier, précédé d’une virgule. Si la variante manque, le site peut afficher l’original.
+
+Pour produire les variantes, ajoutez ce champ à côté de `site` dans `webette.config.ts` ou adaptez le champ `images` existant. Les [réglages des images](/fr/reference/media-settings/#images) donnent les largeurs et formats disponibles.
 
 ```ts
 images: {
   requiresImageEngine: true,
-  defaultVariant: "medium",
   format: "webp",
   quality: 80,
-}
+},
 ```
 
-Dans le Markdown, donnez à `variant` la valeur `small`, `medium`, `large` ou `default`. Si webette ne peut pas produire la taille demandée, il peut afficher l’original. Le journal signale un fichier illisible ou l’absence de l’outil de traitement.
+## Si la photo apparaît deux fois
 
-## Affichez les images dans un modèle
+Le template doit vérifier si le Markdown a déjà placé l’image. Dans [le partial de blocs](/fr/developers/templates/#creer-un-partial), la condition sur `content.meta.renderedInline` empêche une seconde apparition. Pour un layout qui ne traite que les photos, voici la boucle complète.
 
 ```hbs
 {{#each blocks}}
@@ -46,5 +51,3 @@ Dans le Markdown, donnez à `variant` la valeur `small`, `medium`, `large` ou `d
   {{/if}}
 {{/each}}
 ```
-
-Les [réglages des médias](/fr/reference/media-settings/) détaillent les chemins de sortie et les champs disponibles dans vos modèles.

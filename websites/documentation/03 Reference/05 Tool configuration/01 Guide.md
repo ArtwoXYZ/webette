@@ -1,8 +1,16 @@
 # Tool configuration
 
-Use `webette.tool.ts` for settings that apply across sites. The [site configuration](/reference/site-configuration/) holds your theme, content and media choices.
+`webette.tool.ts` supplies shared values for sites built with one installation. For templates, plugins and sorting on a single site, open [webette.config.ts](/reference/site-configuration/#minimal-file).
 
-To choose a file explicitly, set `WEBETTE_TOOL_CONFIG` to an absolute path or a path relative to your working directory. Otherwise webette looks for the tool file in the supplied tool root, the working directory and the engine package. It uses the first match. A selected file must load as a default export.
+## Which file loads?
+
+If set, `WEBETTE_TOOL_CONFIG` selects the file. Give an absolute path or a path relative to the terminal’s working directory. Otherwise, the engine looks for `webette.tool.ts` in this order.
+
+1. The tool folder, if the caller specified one.
+2. The current working directory of the process.
+3. The engine package.
+
+The first file found must provide an object as its default export. Missing keys inherit the engine’s built-in defaults. This example selects a free port and English logs.
 
 ```ts
 export default {
@@ -20,30 +28,36 @@ export default {
 
 ## Logging
 
-The levels run from `debug` to `info`, `warn` and `error`. Choose `en` or `fr` as the locale. The [activity log](/reference/logging/) is stored inside the site folder.
+`logging.dirName` names the folder for [logs](/reference/logging/#log-file) inside each site. `level` sets the minimum severity, in ascending order `debug`, `info`, `warn`, `error`. The built-in level is `info`. `locale` accepts `en` or `fr` and otherwise follows the system language. `WEBETTE_LANG` takes priority.
 
-## Preview
+## Serve
 
-`port` selects the listening port. The browser refreshes as soon as the new page is ready. While nothing changes, `liveReloadIntervalMs` sets how long the browser waits before checking again. `watcherDebounceMs` is the delay after file changes before rebuilding. Both delays are in milliseconds. Use `build.includeDrafts` to control drafts during previews. A full build always excludes drafts.
+| Key in `serve` | Built-in value and effect |
+| --- | --- |
+| `port` | `4174`. Use `0` to pick a free port. |
+| `liveReloadIntervalMs` | `1000`. Maximum wait before the next check. A successful build refreshes the page immediately. |
+| `watcherDebounceMs` | `150`. Delay in milliseconds to group several quick saves. |
 
-## Output
+`build.includeDrafts` defaults to `true` and only affects the preview. [Flags for serve](/reference/command-line/#start-a-preview) can override this for one session.
 
-Keep `outputDirName` and `logging.dirName` separate. Give each a folder reserved for webette inside the site. Keep your own files and templates outside both.
+## Build and existing files
 
-- `overwrite: "none"` refuses to build over an existing output folder.
-- `overwrite: "replace-all"` renders beside the output and switches folders once rendering succeeds.
-- `overwrite: "replace-files"` renders first, then updates files in place and prunes old pages and assets. Previews use this mode.
+`build.outputDirName` defaults to `"_public"`. Dedicate two separate folders to the build output and the log. Keep originals elsewhere.
 
-A plugin can register additional files. Never store your only copy of a file in the output folder. webette can remove it on the next build.
+| `build.overwrite` | If the output folder exists |
+| --- | --- |
+| `"none"` | Refuse to replace it. |
+| `"replace-all"` | Built-in default. Prepare the new version alongside it, then switch folders on success. |
+| `"replace-files"` | Update files in place after rendering and remove obsolete output. Previews also use this mode. |
+
+[Plugins that create output](/reference/write-a-plugin/#ongeneratepages) must register their files to keep them through cleanup.
 
 ## Other build options
 
-- `generateIndex` writes the home page and collection indexes.
-- `prettyPrint` formats generated HTML.
-- `protectAssets` places an index page in asset directories to discourage browsing. A file is still accessible by its URL.
-- `writeHtaccess` and `writeNginxSample` create [server configuration files](/features/sitemap-and-server-settings/).
-- `exportModel.only` limits output to the model. `readContent: false` reads structure alone. Use these modes with `build`. A preview needs real pages.
+- `generateIndex`, `prettyPrint` and `protectAssets` are on by default. They create indexes, format HTML and hide asset directory listings. A file remains accessible by its URL.
+- `writeHtaccess` and `writeNginxSample` are off in the built-in defaults. They produce [server configuration files](/features/sitemap-and-server-settings/#server-files).
+- `exportModel.only` defaults to `false` and `readContent` to `true`. With `exportModel.only: true` the build stops after the data export. With `readContent: false` it reads structure alone. Use these modes with [build](/reference/command-line/#export-data).
 
-## Check the active values
+## Why is the port 4173?
 
-The engine on its own starts with port `4174` and `replace-all`. The [repository’s tool file](https://tangled.org/artwo.xyz/webette/blob/main/packages/engine/webette.tool.ts) selects port `4173`, `replace-files` and both server files. In both cases the log follows the terminal language unless you override it. A setting saved in the app can override its corresponding value for one site. Command line options apply to the current run.
+In a clone, [the repository’s tool file](https://tangled.org/artwo.xyz/webette/blob/main/packages/engine/webette.tool.ts) selects `4173`, a `300` ms delay for grouping edits and `replace-files`. It enables both server files. [Console settings](/reference/site-settings/#where-are-my-choices-saved) can override the corresponding values for one site. CLI flags take precedence for one command.

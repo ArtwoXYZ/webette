@@ -1,10 +1,10 @@
-# Modèles et mise en page
+# Modifier un thème
 
-Les entrées fournissent les mots et les images. Les modèles de page décident de leur place. Vous pouvez écrire, déplacer ou retirer des pages sans toucher aux modèles de votre cartouche.
+Dans [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel), toutes les pages ont le même bandeau. Seules les pages d’article ont un lien de retour vers **Articles**. Cette différence donne un indice sur le fichier à modifier.
 
-## Ouvrez le dossier des modèles
+## Trouver le bon template
 
-Dans le site, ouvrez `_templates`. Le fichier `wrapper.hbs` contient ce qui entoure les pages, comme l’en-tête et le pied de page. Les fichiers de `layout` organisent les entrées, les index et les pages d’erreur. Le dossier `partial` contient des morceaux de page à réutiliser à plusieurs endroits.
+Ouvrez `_templates`. Un **template** est un fichier `.hbs` que webette remplit avec les données du site. L’ensemble de ces fichiers, du CSS et des autres ressources forme le thème.
 
 ```text
 _templates/
@@ -18,12 +18,26 @@ _templates/
 └── assets/style.css
 ```
 
-## Modifiez les titres du blog
+| Je veux changer… | Fichier de ce thème |
+| --- | --- |
+| Le bandeau de toutes les pages | `wrapper/wrapper.hbs`, le **wrapper** commun |
+| La liste des articles ou l’accueil | `layout/index.hbs`, le **layout** des index |
+| Le titre et le lien de retour des articles | `layout/post.hbs`, aussi utilisé pour les pages à la racine |
+| Le lecteur audio partout où il apparaît | `partial/blocks.hbs`, un **partial** réutilisé par les deux layouts |
+| La couleur des liens | `assets/style.css`, la feuille de style |
 
-Dans la cartouche **Blog**, ouvrez `_templates/layout/post.hbs`. Repérez `{{displayName entry}}` et ajoutez un mot juste devant. Lancez **Test**, enregistrez le fichier et ouvrez deux billets. Les deux titres ont changé. Les dossiers ont gardé leur nom.
+## Changer les titres des articles
 
-## Choisissez une autre mise en page
+Dans `_templates/layout/post.hbs`, remplacez `<h1>{{displayName entry}}</h1>` par cette ligne.
 
-Dans **Réglages → Réglages du site → Modèles**, choisissez un fichier du site pour les entrées ou les collections. Dans `webette.config.ts`, vous pouvez aussi donner sa propre mise en page à une entrée.
+```hbs
+<h1>{{#if collection}}Article · {{/if}}{{displayName entry}}</h1>
+```
 
-Consultez les [données disponibles dans un modèle](/fr/reference/template-context/) et les [fonctions de mise en page](/fr/reference/template-helpers/).
+Ouvrez **Mon article** dans **Test → Site web**. Le titre devient **Article · Mon article**. Le préfixe s’applique aux pages de collection. Si vous avez ajouté [Ma page](/fr/concept/everything-is-a-folder/#creer-ma-page) à la racine, son titre est inchangé. Le texte entre les accolades est du Handlebars, le langage des templates.
+
+## Changer la couleur des liens
+
+Dans `_templates/assets/style.css`, remplacez `--accent: #ad3926;` par `--accent: #275b92;`. Enregistrez et vérifiez le lien **Articles** sur l’accueil. Les autres liens qui emploient cette couleur ont changé en même temps.
+
+Pour utiliser un autre fichier déjà présent, ouvrez [Réglages → Réglages du site → Modèles](/fr/reference/site-settings/#mise-en-page). Pour aller plus loin, [donnez son propre layout à l’accueil](/fr/cookbook/change-the-home-page/#creer-un-layout) ou [créez votre thème](/fr/developers/templates/#creer-un-partial).

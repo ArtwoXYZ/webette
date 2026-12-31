@@ -33,10 +33,13 @@ Elle garde vos exercices en français et en anglais dans deux dossiers distincts
 **Stop** arrête l’aperçu. Pour installer la prochaine édition de Nightly,
 ouvrez **Réglages → Mises à jour** et choisissez **Vérifier**.
 
+Pour créer votre propre site, [ouvrez la cartouche du manuel](https://doc.webette.org/fr/concept/start/).
+Vous apprendrez à ajouter une page, à écrire un article et à publier le site.
+
 ## Ouvrez votre site
 
 - **Sur cet ordinateur** — Choisissez **Dossier → Choisir un dossier…**.
-- **Dans un dépôt Git** — Avec [Git](https://git-scm.com/downloads) installé,
+- **Dans un dépôt Git** — Avec [Git](https://git-scm.com/install/) installé,
   choisissez **Dossier → Ouvrir depuis Git…**. Collez l’adresse HTTPS ou SSH,
   choisissez où garder la copie, puis sélectionnez le site. Vous pourrez le
   rouvrir hors ligne depuis **Dossiers récents**.
@@ -83,6 +86,10 @@ voir les embranchements et le fichier à modifier.
 N’ouvrez que des projets de confiance.
 La configuration et les extensions peuvent exécuter du code sur votre ordinateur.
 [Ce que fait webette sur votre machine](docs/privacy.md).
+
+Le [parcours développement](https://doc.webette.org/fr/developers/) commence
+par un dossier vide. Vous y créerez un thème, [écrirez un plugin](https://doc.webette.org/fr/developers/plugin/)
+et [réunirez le tout dans une cartouche](https://doc.webette.org/fr/developers/cartridge/).
 
 ## Lancez le projet depuis le code
 

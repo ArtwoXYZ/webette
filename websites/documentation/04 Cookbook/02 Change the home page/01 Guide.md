@@ -1,33 +1,33 @@
 # Change the home page
 
-In the [Blog starter](/concept/learn-more/), the same layout draws the home page and the list at `/posts/`. You can give the two pages different jobs.
+In [My site](/concept/start/#open-the-sample-cartridge), `/` and `/articles/` both use `_templates/layout/index.hbs`. We’ll show just the title, an introduction and a link on the home page, while leaving the Articles section intact.
 
-## Change the words first
+## Change just the text
 
-Open `index/01 Introduction.md` in your site folder. Replace the sample introduction with a sentence in your own words. Try **Test** and check that only the introduction on the home page changes.
+Edit the first sentence in `index/01 Welcome.md`. In **Test → Website**, open the home page and then **Articles**. Only the home page has changed. If you just wanted to edit the introduction, you’re done.
 
-## Make a layout
+## Create a layout
 
-To replace the list of posts on the home page with a single link, create `_templates/layout/home.hbs`. It reuses the `blocks` partial supplied with this starter.
+Create `_templates/layout/home.hbs`. This template uses the theme’s [`blocks` partial](/developers/templates/#create-a-partial). The lines in `{{#each collections}}` repeat for each section of the site.
 
 ```hbs
-<main id="main">
-  <header class="intro">
-    <h1>{{site.title}}</h1>
-    {{> blocks}}
-  </header>
-  {{#each collections}}
-    <p><a href="{{route}}">Read {{displayName this}} →</a></p>
-  {{/each}}
-</main>
+<h1>{{site.title}}</h1>
+{{> blocks}}
+{{#each collections}}
+  <p><a href="{{route}}">Explore · {{displayName this}} →</a></p>
+{{/each}}
 ```
 
-## Connect it
+Save the file. The home page looks the same for now because it still uses `index.hbs`.
 
-In `webette.config.ts`, find `"templates": {` and insert this line immediately below it. Keep the final comma. If you already have a `custom` section, add the new key inside it.
+## Assign the layout to the home page
+
+In `webette.config.ts`, find `"templates": {`. Insert this line immediately below it, including the final comma. If `custom` already exists, add the `root` key to its `index` object.
 
 ```ts
 custom: { index: { root: "layout/home.hbs" } },
 ```
 
-Reload the home page. Follow **Read Posts**. The full list should appear at `/posts/`. Remove the line you added to go back to the original home page.
+Restart **Test** and follow **Explore · Articles →**. The address ends in `/articles/` and the list still includes **My article**. Click the title in the header to go home.
+
+To undo the change, remove the rule you just added. To target one collection or article, see [layout selection](/reference/template-context/#layout-selection).

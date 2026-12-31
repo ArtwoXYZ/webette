@@ -1,28 +1,38 @@
-# Écrire un premier billet
+# Écrire un article
 
-Téléchargez la [cartouche Blog](/fr/concept/learn-more/). Dans la console, choisissez **Dossier → Insérer une cartouche** et ouvrez le ZIP. Appuyez sur **Insérer**, nommez le dossier et choisissez où le ranger. Cliquez sur **Test**, puis sur **Site web** pour voir le résultat et sur **Dossier** pour retrouver les fichiers.
+Reprenez [Mon site](/fr/concept/start/#reprendre-demain). Lancez **Test** si besoin, puis choisissez **Site web → Articles**. La liste contient un seul article, **Mon article**. Laissez-la ouverte.
 
-## Écrivez la lettre
+## Créer un deuxième article
 
-Dans `Posts`, créez un dossier `05 Au petit jour`. À l’intérieur, enregistrez le texte suivant sous le nom `01 Lettre.md`.
+1. Dans la console, cliquez sur **Dossier**. Dans `Articles`, créez `02 Mon autre article` à côté de `01 Mon article`.
+2. Enregistrez le texte suivant dans `Articles/02 Mon autre article/01 Texte.md`.
 
 ```md
-À six heures, l’eau avait la couleur du ciel.
-Un marin repeignait déjà le nom de son bateau.
+J’ai commencé un potager sur le balcon.
 
-## Sur la jetée
+## Les premières feuilles
 
-Nous avons vu rentrer le **premier** bateau.
+Trois graines ont germé dans une **boîte à œufs**.
 ```
 
-À côté de la lettre, enregistrez cette phrase dans `description.webt`.
+Ouvrez **Mon autre article** dans la liste. Le dossier donne son titre à la page. Les deux `#` créent un intertitre et les doubles astérisques mettent les mots en gras. C’est du [Markdown](/fr/features/augmented-markdown/#ecrire-du-texte).
+
+## Ajouter un résumé
+
+À côté de `01 Texte.md`, [créez `description.webt`](/fr/concept/everything-is-a-folder/#enregistrer-le-bon-fichier). Ce petit fichier sert à la présentation de l’article. Écrivez une seule phrase en texte brut.
 
 ```text
-Un tour au port avant le petit déjeuner.
+Des nouvelles de mes semis.
 ```
 
-## Regardez la page
+Retournez à **Articles**. La phrase apparaît sous **Mon autre article** dans la liste. Elle ne s’ajoute pas au texte de la page.
 
-À l’accueil, **Au petit jour** doit précéder **The last ferry**. Vous devriez lire la description sous le titre. Ouvrez la lettre. Son adresse se termine par `/posts/au-petit-jour/` et le récit commence sous le titre.
+![Dans Articles, seul Mon autre article porte le résumé « Des nouvelles de mes semis. ».](block: 02 Articles.png)
 
-Ajoutez un fichier vide `draft.webt` dans le dossier du billet. Vous pouvez encore lire votre lettre dans l’aperçu si les brouillons sont activés. Cliquez sur **Stop**, puis sur **Générer**. Le dossier `_public/posts/au-petit-jour` doit avoir disparu. Quand votre lettre est prête, retirez `draft.webt` et générez à nouveau le site.
+## Changer l’ordre
+
+L’adresse de la nouvelle page se termine par `/articles/mon-autre-article/`. Remplacez le `02` du dossier par `00`. Retournez à la liste. L’article est passé en tête et son lien fonctionne toujours. Rétablissez `02` pour la suite.
+
+Le numéro règle l’ordre sur ce site. Pour changer le titre sans changer l’adresse, [écrivez le nouveau titre dans name.webt](/fr/features/names-and-descriptions/#changer-le-titre).
+
+Vous voulez garder cet article pour vous quelques jours ? [Faites-en un brouillon](/fr/concept/build-and-test/#tester-un-brouillon).

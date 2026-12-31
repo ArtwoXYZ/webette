@@ -32,11 +32,15 @@ Press **Stop** to end the preview. **Settings → Updates** checks for a new
 Nightly when you ask. **Settings → Activity log** helps you find the file
 to fix if a page fails to build.
 
+To make a site you can keep, [open the sample cartridge](https://doc.webette.org/concept/start/).
+The first course takes you through adding a page, writing an article and
+publishing your site.
+
 ## Open your own site
 
 - **On this computer** — Choose **Folder → Choose a folder…** and select
   the folder that holds your site.
-- **In Git** — With [Git](https://git-scm.com/downloads) installed, choose
+- **In Git** — With [Git](https://git-scm.com/install/) installed, choose
   **Folder → Open from Git…**. Paste an HTTPS or SSH clone address, choose
   where to keep the copy and select a site. You can reopen it offline from
   **Recent folders**.
@@ -100,6 +104,10 @@ my-site/
 **Notes** is a collection. Each folder inside is an entry.
 Each file in an entry is a block. The numbers put the photo above the
 story. A template decides how those blocks look on the page.
+
+The [developer course](https://doc.webette.org/developers/) starts with an
+empty folder. Build a theme, [write a plugin](https://doc.webette.org/developers/plugin/)
+and [share the complete site as a cartridge](https://doc.webette.org/developers/cartridge/).
 
 webette also builds [the home page](websites/webette.org),
 [the catalogue](websites/hub.webette.org) and

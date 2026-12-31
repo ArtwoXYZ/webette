@@ -1,1 +1,1 @@
-Inspect the site, collections, entries, blocks and routes.
+Trace a Markdown file into the HTML. Compare the path on disk, the public address and the data a template receives.

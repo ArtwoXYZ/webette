@@ -1,46 +1,61 @@
-# Le Markdown de webette
+# Écrire et faire des liens en Markdown
 
-Enregistrez votre texte dans `01 Récit.md`, à l’intérieur d’une entrée. Chaque fichier Markdown forme un bloc. Pour déplacer une partie du texte sans faire de copier-coller, placez-la dans un second fichier et changez son numéro.
+Ouvrez `Articles/01 Mon article/01 Texte.md` dans [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel). Dans un fichier Markdown, quelques signes suffisent pour marquer un titre, une liste ou un lien. Enregistrez puis regardez le résultat dans **Test → Site web**.
 
-## Mettez le texte en forme
+## Écrire du texte
 
-```md
-## Sur la jetée
-
-Nous avons vu rentrer le **premier** bateau.
-
-- Une longue corde
-- Un manteau bleu
-- Trois mouettes
-```
-
-webette reconnaît les titres, le gras, l’italique, les liens et les listes. Vous pouvez aussi ajouter des tableaux, des notes de bas de page, des cases à cocher et du texte barré. Les extensions `.markdown` et `.mdown` conviennent également. Si votre modèle affiche déjà le titre de la page, commencez les sections par `##`.
-
-Par défaut, webette interprète aussi le contenu des fichiers `.txt` comme du Markdown. Pour conserver le texte brut, décochez **Lire les .txt en Markdown** dans les réglages Markdown et vérifiez que le modèle affiche les blocs de texte.
-
-## Créez un lien vers une autre page
-
-Les exemples suivants supposent que la collection `Lettres` contient la page `Au petit jour` et que le site possède une page `À propos` à la racine.
+Laissez une ligne vide entre deux paragraphes. Le thème affiche le nom du dossier comme titre principal. Utilisez `##` pour les parties de l’article, puis `###` pour les sous-parties.
 
 ```md
-[Toutes les lettres](collection: Lettres)
-[Au petit jour](entry: Au petit jour)
-[La jetée](collection: Lettres, entry: Au petit jour#Sur la jetée)
-[Qui suis-je ?](collection: root, entry: À propos)
+J’ai réservé un coin de la cuisine pour mes semis.
+
+## Le matériel
+
+- Un sachet de graines
+- Un peu de terre
+- **Trois pots**
+
+Je garde le tout *près de la fenêtre*.
 ```
 
-Pour une autre entrée de la même collection, son nom suffit. Précisez la collection pour changer de rubrique. Le lien vers un titre utilise des minuscules et des tirets. Si deux titres sont identiques, ils reçoivent chacun leur adresse, par exemple `#notes` et `#notes-2`.
+Les astérisques simples donnent de l’italique, les doubles du gras. webette lit aussi les tableaux, notes de bas de page, cases à cocher et passages barrés. Pour déplacer une partie du texte, enregistrez-la dans `02 Suite.md` et changez son numéro.
 
-## Insérez une photo
+## Lier deux pages
+
+Dans `index/01 Accueil.md`, écrivez chaque lien sur son propre paragraphe. Le premier ouvre une rubrique. Le second ouvre une page de cette rubrique.
 
 ```md
-![La rambarde bleue de la jetée](block: 02 La jetée.jpg, variant: medium)
+[Tous mes articles](collection: Articles)
+
+[Lire mon article](collection: Articles, entry: Mon article)
 ```
 
-Écrivez le nom complet du fichier situé dans l’entrée. Entre les crochets, décrivez ce que montre l’image. Pour prendre une photo sur une autre page, précisez `collection` et `entry` avant `block`. La page [Images](/fr/features/images/) explique comment choisir une taille ou ajouter une légende.
+Utilisez les noms des dossiers sans numéro, même si vous avez changé leur [titre affiché](/fr/features/names-and-descriptions/#changer-le-titre). Entre deux pages de la même rubrique, `[Lire le premier](entry: Mon article)` suffit. Pour une [page créée à la racine](/fr/concept/everything-is-a-folder/#creer-ma-page), utilisez `[Me joindre](collection: root, entry: Ma page)`.
 
-## Si un lien ne fonctionne plus
+## Viser un intertitre
 
-Ouvrez **Réglages → Journal** et repérez les liens sans destination. Vérifiez le nom du dossier ou du fichier, y compris l’extension d’un bloc. Une entrée renommée ou un brouillon absent de la version publique peut suffire à casser le lien.
+Pour mener directement au matériel, ajoutez le titre après `#` dans la destination du lien. Écrivez ce lien dans le texte d’accueil.
 
-Dans un extrait de code, webette conserve ces exemples tels quels. Vérifiez la provenance des textes Markdown et du HTML que vous ajoutez à votre site.
+```md
+[Voir le matériel](collection: Articles, entry: Mon article#Le matériel)
+```
+
+Cliquez dessus. L’adresse se termine par `/articles/mon-article/#le-materiel`. Dans la page elle-même, utilisez `[Le matériel](#le-materiel)`. Un deuxième titre identique reçoit le suffixe `-2`.
+
+## Insérer une image
+
+Si vous avez déposé `02 Photo.jpg` à côté du texte, utilisez son nom complet. Le point d’exclamation affiche l’image dans la page. Sans lui, un lien permet de l’ouvrir.
+
+```md
+![Trois pots près de la fenêtre](block: 02 Photo.jpg)
+```
+
+Vous pouvez aussi [écrire une légende](/fr/features/images/#ajouter-une-legende) et [réutiliser une photo d’un autre article](/fr/features/reuse-a-block/#dans-un-texte).
+
+## Si le lien ne fonctionne pas
+
+Consultez [le journal](/fr/reference/logging/#lire-la-derniere-operation). Vérifiez la collection, l’entrée et l’extension du fichier. Un lien peut fonctionner en aperçu puis casser si la destination est un brouillon.
+
+Les fichiers `.md`, `.markdown` et `.mdown` sont reconnus dans un site. Utilisez `.md` pour une cartouche. Par défaut, `.txt` est aussi lu en Markdown. Pour garder du texte brut, décochez **Lire les .txt en Markdown** dans [les réglages](/fr/reference/site-settings/#mise-en-page). Vérifiez que le thème affiche les blocs `text`.
+
+Les exemples entre accents graves et dans les blocs de code restent littéraux. Le HTML brut peut être rendu dans la page. Vérifiez la provenance des textes que vous ajoutez.

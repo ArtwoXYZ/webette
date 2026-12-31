@@ -1,10 +1,22 @@
-# Son et vidéo
+# Ajouter du son ou une vidéo
 
-Enregistrez le fichier audio ou vidéo à côté du texte de l’entrée. Ajoutez un numéro au début de son nom pour le placer entre deux blocs. webette copie l’original dans le dossier de sortie et attribue une adresse publique au média.
+Dans [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel), ouvrez `Articles/01 Mon article`. Déposez-y un enregistrement MP3 ou une vidéo MP4. Le thème du manuel sait déjà les lire.
 
-## Ajoutez les commandes de lecture
+## Placer le lecteur
 
-Le navigateur propose ses propres commandes de lecture, de pause et de volume. Dans le modèle d’une entrée, parcourez les blocs de la page.
+Pour alterner une présentation, le lecteur et une transcription, numérotez les trois fichiers dans cet ordre. Pour une vidéo, remplacez `02 Mon enregistrement.mp3` par `02 Ma video.mp4`.
+
+```text
+01 Texte.md
+02 Mon enregistrement.mp3
+03 Transcription.md
+```
+
+Dans **Test → Site web → Articles → Mon article**, démarrez la lecture puis avancez au milieu du fichier. Gardez une transcription pour les paroles et prévoyez des sous-titres pour les dialogues. Testez le média dans les navigateurs de vos lecteurs.
+
+## Ajouter les contrôles au thème
+
+Si votre propre layout n’affiche aucun lecteur, repérez sa boucle sur `blocks`. Voici une boucle complète limitée aux médias. Si vous avez déjà la [boucle du cours](/fr/developers/templates/#creer-un-partial), gardez-la telle quelle.
 
 ```hbs
 {{#each blocks}}
@@ -16,12 +28,8 @@ Le navigateur propose ses propres commandes de lecture, de pause et de volume. D
 {{/each}}
 ```
 
-Prévoyez une transcription dans un bloc de texte et des sous-titres pour les dialogues. Essayez le fichier dans les navigateurs de vos lecteurs. Un navigateur peut reconnaître le format d’une vidéo sans savoir décoder son contenu.
+Le champ `route` donne l’adresse de la copie publique. [Les réglages audio](/fr/reference/media-settings/#audio) et [vidéo](/fr/reference/media-settings/#video) précisent où la retrouver. Si le lecteur est visible mais ne démarre pas, ouvrez ce fichier dans le navigateur pour vérifier qu’il peut le décoder.
 
-## Retrouvez les informations du fichier
+## Créer une affiche de vidéo
 
-Quand elles existent, les métadonnées audio indiquent la durée, le titre, l’artiste et l’album. webette copie aussi les fichiers sans ces indications.
-
-L’[extension Vidéo](/fr/features/plugins/) peut extraire une image, lire les dimensions et la durée du film et produire une copie MP4. Elle utilise FFmpeg et ffprobe, à installer sur l’ordinateur qui génère le site. Vous conservez le fichier d’origine.
-
-Les [réglages des médias](/fr/reference/media-settings/) précisent les extensions reconnues et les dossiers de destination.
+Le [plugin Vidéo](/fr/features/plugins/#plugins-du-catalogue) peut extraire une affiche, mesurer la durée et les dimensions et créer une version MP4. Il utilise FFmpeg et ffprobe sur l’ordinateur du build. [Voir les options du plugin](https://tangled.org/artwo.xyz/webette/blob/main/plugins/video/README.md).

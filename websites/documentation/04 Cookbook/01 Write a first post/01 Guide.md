@@ -1,28 +1,38 @@
-# Write a first post
+# Write an article
 
-Start with the [Blog cartridge](/concept/learn-more/). In the console, choose **Folder → Insert a cartridge** and open the starter ZIP. Press **Insert**, name the folder and choose where to put it. Start **Test**, open the website and press **Folder** to see its files.
+Return to [My site](/concept/start/#come-back-tomorrow). Start **Test** if needed, then choose **Website → Articles**. The list has one article, **My article**. Leave it open.
 
-## Write the letter
+## Create a second article
 
-Inside `Posts`, create a folder called `05 First light`. Save this paragraph in `01 Letter.md` inside the new folder.
+1. Press **Folder** on the console. Inside `Articles`, create `02 My other article` next to `01 My article`.
+2. Save the text below in `Articles/02 My other article/01 Text.md`.
 
 ```md
-At six, the water was the colour of the sky.
-A sailor was already painting the name of his boat.
+I’ve started growing vegetables on the balcony.
 
-## On the pier
+## The first leaves
 
-We watched the **first** boat come in.
+Three seeds have sprouted in an **egg carton**.
 ```
 
-Save the next line as `description.webt` beside the letter.
+Open **My other article** from the list. The folder supplies the page title. Two `#` characters create a subheading and the double asterisks make words bold. This is [Markdown](/features/augmented-markdown/#write-text).
+
+## Add a summary
+
+[Create `description.webt`](/concept/everything-is-a-folder/#check-the-file-name) next to `01 Text.md`. This small file tells the site how to present the article. Write a single sentence in plain text.
 
 ```text
-A walk to the harbour before breakfast.
+News from my seedlings.
 ```
 
-## Check the result
+Go back to **Articles**. The sentence appears under **My other article** in the list. The body of the article stays the same.
 
-Look at the home page. **First light** should appear before **The last ferry**, with the sentence from the description underneath. Open it. The page address ends in `/posts/first-light/` and the first line of your post appears below its title.
+![Only My other article has the summary “News from my seedlings.” in the list.](block: 02 Articles.png)
 
-Add `draft.webt` to the folder. The Test preview can still show your letter. Stop Test and choose **Build**. The public version should have no `_public/posts/first-light` folder. Delete the draft marker and build again when the letter is ready.
+## Change the order
+
+The address of the new page ends in `/articles/my-other-article/`. Change `02` in the folder name to `00`. Return to the list. The article now comes first and its link still works. Put `02` back for the next lesson.
+
+On this site, the number controls the order. To change a title and keep the address, [write the new title in name.webt](/features/names-and-descriptions/#change-the-title).
+
+Want to keep the article to yourself for a few days? [Make it a draft](/concept/build-and-test/#preview-a-draft).

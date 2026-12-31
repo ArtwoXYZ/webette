@@ -1,33 +1,37 @@
-# Draft, ignore and unlisted
+# Keep a draft or remove a link
 
-Which file you need depends on what you want the reader to see. Put the marker inside the folder it affects.
+In [My site](/concept/start/#open-the-sample-cartridge), open `Articles/01 My article`. Put one of the files below next to `01 Text.md`. To undo the change, remove the file.
 
-| File | In Test | In Build |
+## Choose a file
+
+| Goal | File to create | Result of Build |
 | --- | --- | --- |
-| `draft.webt` | Preview the entry by default | The entry is left out |
-| `ignore.webt` | Skip the named blocks in the usual layout | Skip the same blocks |
-| `unlisted.webt` | Leave the item out of automatic lists | Leave it out of lists and the sitemap |
+| Finish writing later | Empty `draft.webt` | The page is left out. |
+| Share a direct link quietly | Empty `unlisted.webt` | The page is public, but absent from automatic lists. |
+| Leave a photo out of the usual page flow | `ignore.webt` with the photo’s file name | The block is left out of the usual display. |
 
-## Keep a page in progress
+**Keep private files outside your site.** A hidden image can still be copied. None of these settings asks readers for a password.
 
-Create an empty file called `draft.webt` inside the entry. Remove it when you want the page in the next build. The command `serve --no-include-drafts` hides drafts in the preview too. A build excludes them even if the preview showed them.
+## Keep a draft
 
-Avoid linking from a published page to a draft. That link has no destination in the build. Check the log before publishing.
+With `draft.webt`, you can still read the article in **Test** when [drafts are included](/reference/site-settings/#preview). **Build** leaves out the article. From the CLI, `serve --no-include-drafts` also hides it during preview.
 
-## Leave a block out of the layout
+Avoid links from public pages to drafts. When the article is ready, remove `draft.webt` and [check the generated files](/concept/build-and-test/#check-the-generated-files).
 
-In `ignore.webt`, write the exact filenames, one per line.
+## Share a page by address
+
+Copy the article URL before adding `unlisted.webt`. Go back to **Articles**. The link is gone, but `/articles/my-article/` still works. Tag lists and the sitemap omit the page too. Links you wrote by hand stay in place.
+
+If you put `unlisted.webt` in `Articles` itself, the entire section disappears from automatic lists. The index says the list is unavailable. Direct links to individual articles still work.
+
+## Leave out a block
+
+In `ignore.webt`, write one file name per line including its number and extension. Lines starting with `#` are comments.
 
 ```text
-# Keep these out of the article
-02 Sketch.jpg
-03 Earlier ending.md
+# Photos to sort
+02 Photo.jpg
+03 Another photo.jpg
 ```
 
-Include number prefixes, spaces and extensions. An asterisk has no special meaning. A named block may still be resolved, referenced or copied as an asset. Keep private files outside your site folder.
-
-## Share a page by its address
-
-Put an empty `unlisted.webt` in the entry. The page is still generated and anyone with the address can open it. A collection with this marker gets a folder listing unavailable page at its index. Its entries also stay out of automatic lists.
-
-Unlisted pages have no password. A hand-written link can still point to one.
+The `*` character is literal. If an image still appears, check whether you [placed it inside Markdown](/features/images/#place-the-photo-in-the-text) or [reused it elsewhere](/features/reuse-a-block/).

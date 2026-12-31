@@ -1,23 +1,25 @@
 # Offer an RSS feed
 
-The RSS plugin runs locally. It writes one XML file alongside your pages. Start with the [Blog starter](/concept/learn-more/) and download the [RSS plugin ZIP](https://hub.webette.org/assets/downloads/plugin-rss.zip).
+An RSS feed lets people follow new articles in a feed reader. In [My site](/concept/start/#open-the-sample-cartridge), we’ll include the twelve latest articles and leave out top-level pages such as **My page**.
 
-## Install the plugin
+## Prepare the site
 
-Extract it into `_plugins` in your site folder. Check for `_plugins/rss/rss.js` and `_plugins/rss/README.md`. Review them before turning the plugin on.
+1. Set the [public address of the site](/features/sitemap-and-server-settings/#public-address). For a local exercise, use `https://example.org` and remember to replace it before publishing.
+2. Add [a summary to My article](/features/names-and-descriptions/#add-a-description). The plugin reads `description.webt`.
+3. Extract the [RSS plugin ZIP](https://hub.webette.org/assets/downloads/plugin-rss.zip) into `_plugins`. You should have `_plugins/rss/rss.js` and its `README.md`. [Check the plugin](/features/plugins/#install-a-plugin).
 
-Set your public URL under **Settings → Site settings → Site details**. Use the real address of your site so the links make sense in a feed reader.
+## Choose articles for the feed
 
-## Choose the posts
-
-Add these lines immediately after `export default {` in `webette.config.ts`. Keep the other fields. If the site already uses plugins, extend the existing list.
+Insert these fields in `webette.config.ts` after `export default {`. If the site already loads plugins, extend the existing fields.
 
 ```ts
 plugins: ["_plugins/rss/rss.js"],
-pluginConfig: { rss: { collections: ["posts"], limit: 12 } },
+pluginConfig: { rss: { collections: ["articles"], limit: 12 } },
 ```
 
-Put this line above `</head>` in `_templates/wrapper/wrapper.hbs` to let readers discover the feed.
+`articles` is the collection slug in `/articles/`. Without `collections`, the feed includes all collections and top-level entries. With a selection, `includeRoot: true` adds top-level pages. `limit` accepts 1 to 500 and defaults to 20.
+
+In `_templates/wrapper/wrapper.hbs`, add this line before `</head>` so feed readers can discover the feed from the page.
 
 ```html
 <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="RSS">
@@ -25,4 +27,6 @@ Put this line above `</head>` in `_templates/wrapper/wrapper.hbs` to let readers
 
 ## Check the feed
 
-Build the site and open `_public/feed.xml` in a text editor. Find a recent post and check that its link uses your public address. Look for its summary from `description.webt`. The About page, drafts and unlisted posts stay out. Include `feed.xml` when you [publish the folder](/cookbook/publish-a-folder/).
+Press **Build** and open `_public/feed.xml` in a text editor. Look for **My article**, its summary and `https://example.org/articles/my-article/` if you kept the sample address. The URL also serves as a permanent ID. Changing it can make an old article appear new.
+
+The feed omits drafts and unlisted entries. The plugin writes a local file. After [publishing the site](/cookbook/publish-a-folder/#prepare-a-copy), open `/feed.xml` on your domain and add the URL to a feed reader.

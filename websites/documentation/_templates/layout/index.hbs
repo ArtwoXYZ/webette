@@ -1,10 +1,22 @@
 <article class="prose">
-  <a class="folder" href="{{say '/' '/fr/'}}">← {{say "Get started" "Premiers pas"}}</a>
   <h1>{{displayName collection}}</h1>
   <p>{{collection.description}}</p>
-  <ol class="topics">
-    {{#each entries}}
-      <li><a href="{{route}}">{{displayName this}}</a><p>{{description}}</p></li>
-    {{/each}}
-  </ol>
+  {{#with (manual)}}
+    {{#if examples}}
+      <ol class="topics">
+        {{#each @root.entries}}
+          <li><a href="{{route}}">{{displayName}}</a><p>{{description}}</p></li>
+        {{/each}}
+      </ol>
+    {{else}}
+      {{#each section.groups}}
+        {{#if title}}<h2 id="{{id}}">{{title}}</h2>{{/if}}
+        <ol class="topics">
+          {{#each pages}}
+            <li>{{#if number}}<span class="number" aria-hidden="true">0{{number}}</span>{{/if}}<a href="{{route}}">{{displayName}}</a><p>{{description}}</p></li>
+          {{/each}}
+        </ol>
+      {{/each}}
+    {{/if}}
+  {{/with}}
 </article>

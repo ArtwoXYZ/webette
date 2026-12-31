@@ -1,26 +1,38 @@
-# Sitemap and server settings
+# Check the sitemap and server
 
-A build creates `sitemap.xml` at the top of the output folder. It lists the addresses of public pages. Unlisted pages and pages left out of the build stay out of the sitemap.
+Your site works locally and you know its future domain. Before you upload the files, check an address in `sitemap.xml`. This file lists the site’s pages for search engines.
 
-The `lastmod` field tells search engines when a page last changed. When you choose **Host → Prepare a copy…**, unchanged pages keep the dates recorded in the last build. A date you set with `updated.webt` and the entry dates plugin takes priority. If the date is unknown, the sitemap just lists the address.
+## Public address
 
-## Use your own address
+1. Under **Settings → Site settings → Site details**, fill in **Website URL**. Use `https://example.org` for this example. For publication, replace it with your actual domain including `https://`.
+2. Press **Save** and then **Build**. Open `_public/sitemap.xml` in a text editor.
+3. For [My site](/concept/start/#open-the-sample-cartridge), look for the line for **My article**.
 
-Set the public URL of your site in **Settings → Site settings → Site details**. Use the address a reader visits, including `https://`. The next build can write complete addresses in the sitemap. Without a site URL, paths are relative to the site root.
+```xml
+<loc>https://example.org/articles/my-article/</loc>
+```
 
-Check the finished file. Look for an entry you recognise and verify that the address belongs to your site. Set the same public address before enabling RSS or planning external publications.
+If the URL starts directly with `/articles/`, the public address is missing. The [RSS feed](/cookbook/offer-an-rss-feed/#prepare-the-site) uses it too. Entering this address in the console does not register a domain or upload files.
 
-## Check the server files
+## Pages and dates
 
-Under Build settings you can ask for two server files.
+Check that a published article is in the sitemap and a [draft or unlisted entry](/features/draft-ignore-and-unlisted/#choose-a-file) is absent. Unlisted pages remain accessible at their URLs.
 
-- `.htaccess` contains rules for Apache. A host must allow those rules before they take effect.
-- `nginx.conf` is an example for the server administrator. It needs the correct server name and root on that machine.
+`lastmod` gives the last known modification date. Unchanged pages retain the date recorded by the last build, including in the hosting copy. With the dates plugin, [`updated.webt`](/features/tags-and-dates/#set-a-date) takes precedence. If the date is unknown, the sitemap contains only the address.
 
-A static host may use neither. Keep the model, logs and server examples off the public server. An unlisted page remains accessible to someone with its link.
+## Server files
 
-## Check missing pages
+Under **Settings → Site settings → Build**, two options generate files in `_public`. The [hosting copy](/cookbook/publish-a-folder/#prepare-a-copy) excludes both.
 
-webette builds `404.html` from the error layout. Ask the host to serve it for missing paths with HTTP status 404. After publishing, try a made-up path, then use a link on the error page to return home.
+| File | When to use it |
+| --- | --- |
+| `.htaccess` | For Apache, if the host allows these directives. This is a hidden file. Compare the rules with the server’s existing ones before transferring it separately. |
+| `nginx.conf` | An example for the Nginx administrator. Set the domain and folder in the server configuration. Keep it outside the public files. |
 
-See [Publish a folder](/cookbook/publish-a-folder/) for the final checks.
+On managed static hosting, check the host’s own settings for error pages and folder URLs.
+
+## Test a 404
+
+webette builds `404.html` from the sample site’s `layout/not-found.hbs` template. After [publishing the site](/cookbook/publish-a-folder/#upload-to-a-web-host), open `/this-page-does-not-exist/` on your domain. You should see the error page and a link back home.
+
+In the browser developer tools, open **Network** and reload this address. Check the first document for HTTP status **404**. If it returns **200** or redirects to the home page, check the host’s rule for missing pages.

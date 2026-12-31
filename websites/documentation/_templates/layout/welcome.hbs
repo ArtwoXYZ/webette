@@ -1,9 +1,29 @@
-<article class="prose home">
+<article class="prose intro">
   <img src="{{asset 'images/bebette-read.svg'}}" alt="" width="138" height="113">
   {{> body}}
 </article>
-<nav class="chapters" aria-label="{{say 'Browse the documentation' 'Parcourir le manuel'}}">
-  {{#each (sections)}}
-    <a href="{{route}}"><strong>{{displayName this}} →</strong><span>{{description}}</span></a>
+{{> search}}
+<nav class="paths" aria-label="{{say 'Learning paths' 'Parcours'}}">
+  {{#each (lookup (manual) "sections")}}
+    {{#if course}}
+      <section>
+        <h2><a href="{{route}}">{{title}}</a></h2>
+        <p>{{description}}</p>
+        <ol>
+          {{#each groups}}
+            {{#each pages}}
+              <li><a href="{{route}}"><span aria-hidden="true">0{{number}}</span>{{displayName}}<span aria-hidden="true">→</span></a></li>
+            {{/each}}
+          {{/each}}
+        </ol>
+      </section>
+    {{/if}}
+  {{/each}}
+</nav>
+<nav class="chapters" aria-label="{{say 'Find an answer' 'Trouver une réponse'}}">
+  {{#each (lookup (manual) "sections")}}
+    {{#unless course}}
+      <a href="{{route}}"><strong>{{title}} →</strong><span>{{description}}</span></a>
+    {{/unless}}
   {{/each}}
 </nav>

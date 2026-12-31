@@ -1,7 +1,12 @@
 /** Run the examples as written so the manual follows the engine and starters. */
 import { expect, test } from "bun:test";
-import { mkdir, readFile } from "node:fs/promises";
+import { mkdir, readFile, rename, rm } from "node:fs/promises";
 import { join } from "node:path";
+import { cartridgeSlot } from "../packages/app/src/shared/cartridge";
+import { siteGuide } from "../packages/app/src/shared/site-guide";
+import { downloads, lessonDownloads, lessonFiles } from "./package-manual";
+import { packCartridge } from "./pack-cartridge";
+import { loadSharp } from "../packages/engine/src/core/block-types/image/sharp-loader";
 import { testSite } from "../packages/engine/src/core/test-site";
 import { Journey } from "../starters/game/_templates/assets/journey.js";
 import { checkPages } from "./check-sites";
@@ -9,17 +14,53 @@ import { buildClean, copySite } from "./site-build";
 
 const root = join(import.meta.dir, "..");
 
+test("the author tool checks a cartridge before writing and never imports the project", async () => {
+  using parent = testSite();
+  const slot = cartridgeSlot();
+  const cartridge = await slot.insert(join(downloads, "my-site-plugin.zip"));
+  if (!cartridge.ok) throw new Error(cartridge.reason);
+  const project = await slot.create(parent.root, "site", cartridge.data.token, true);
+  if (!project.ok) throw new Error(project.reason);
+  const site = project.data;
+  const output = join(parent.root, "site.zip");
+  const write = (file: string, contents: string) => parent.write("site/" + file, contents);
+  const config = await packCartridge(site, "--config");
+  const readme = "_plugins/reading-time/README.md";
+  const header = await readFile(join(site, readme), "utf8");
+  const js = "_plugins/reading-time/reading-time.js";
+  const failIfLoaded = 'throw new Error("Project code ran during packaging")';
+  write(js, failIfLoaded);
+  await expect(packCartridge(site, join(site, "self.zip"))).rejects.toThrow("outside");
+  write("webette.config.ts", failIfLoaded);
+  await expect(packCartridge(site, output)).rejects.toThrow("--config");
+  write("webette.config.ts", config);
+  write("webette.settings.json", "{}");
+  await expect(packCartridge(site, output)).rejects.toThrow("webette.settings.json");
+  await rm(join(site, "webette.settings.json"));
+  write(readme, "**Name**: Reading time\n\n**License**: Apache-2.0");
+  await expect(packCartridge(site, output)).rejects.toThrow("version, author, license");
+  await rm(join(site, readme));
+  await expect(packCartridge(site, output)).rejects.toThrow(readme);
+  write(readme, header);
+  await rm(join(site, js));
+  await expect(packCartridge(site, output)).rejects.toThrow(js);
+  expect(await Bun.file(output).exists()).toBe(false);
+  write(js, failIfLoaded);
+  await packCartridge(site, output);
+  expect((await slot.insert(output)).ok).toBe(true);
+});
+
 async function examples(lesson: string) {
   const page = await readFile(join(root, "websites/documentation", lesson, "01 Guide.md"), "utf8");
   const snippets = [...page.matchAll(/```(\w+)\r?\n([\s\S]*?)\r?\n```/g)];
   return (language: string, index = 0) => {
     const snippet = snippets.filter(([, lang]) => lang === language)[index]?.[2];
     if (!snippet) throw new Error("Missing " + language + " example in " + lesson);
-    return snippet;
+    return snippet.replaceAll("\r\n", "\n");
   };
 }
 
-for (const lang of ["en", "fr"]) {
+for (const lang of ["en", "fr"] as const) {
   const fr = lang === "fr";
   const lesson = (path: string) => examples((fr ? "fr/" : "") + path);
 
@@ -50,84 +91,346 @@ for (const lang of ["en", "fr"]) {
     }
   }, 15000);
 
-  test(`${lang} cookbook adds a letter, a reading list, a home page and an RSS feed to the blog`, async () => {
+  const id = fr ? "mon-site" : "my-site";
+  const article = fr ? "mon-article" : "my-article";
+  const folder = fr ? "Articles/01 Mon article" : "Articles/01 My article";
+  const text = fr ? "01 Texte.md" : "01 Text.md";
+  const welcome = fr ? "index/01 Accueil.md" : "index/01 Welcome.md";
+  const entryFile = `_model/entries/articles/${article}.json`;
+  const page = `articles/${article}/index.html`;
+  const heading = fr ? "le-materiel" : "supplies";
+  const theme = async () => ({
+    ...await lessonFiles(lang, "01 First site"),
+    ...await lessonFiles(lang, "02 Templates"),
+  });
+
+  test(`${lang} developer course builds from scratch, then adds a theme and reading time`, async () => {
     using site = testSite();
+    await rm(site.root, { recursive: true });
+    const add = async (chapter: string) => {
+      for (const [path, file] of Object.entries(await lessonFiles(lang, chapter))) site.write(path, file);
+      await buildClean(site.root);
+      expect(site.read("index.html")).toContain('href="/articles/"');
+      expect(site.read("articles/index.html")).toContain(`href="/articles/${article}/"`);
+      expect(site.read(page)).toContain(`id="${heading}"`);
+    };
+    await add("01 First site");
+    const entry = JSON.parse(site.read(entryFile));
+    expect(entry.route).toBe(`/articles/${article}/`);
+    expect(entry.blocks[0].content.html).toMatch(fr ? /<strong[^>]*>trois pots<\/strong>/ : /<strong[^>]*>three pots<\/strong>/);
+    await add("02 Templates");
+    expect(site.read(page)).toContain('href="/assets/style.css"');
+    expect(JSON.parse(site.read(entryFile)).fingerprint).toBe(entry.fingerprint);
+    await add("03 Plugin");
+    expect(site.read(page)).toContain(fr ? "1 min de lecture" : "1 min read");
+    expect(site.read("_model/site.json")).not.toContain("readingMinutes");
+    expect(site.read("_model/indexes/root.json")).not.toContain("readingMinutes");
+    for (const count of [200, 201]) {
+      site.write(join(folder, text), "word ".repeat(count));
+      await buildClean(site.root);
+      const changed = JSON.parse(site.read(entryFile));
+      expect(changed.readingMinutes).toBe(Math.ceil(count / 200));
+      expect(changed.fingerprint).not.toBe(entry.fingerprint);
+      expect(changed.createdAt).toBe(entry.createdAt);
+    }
+  }, 20000);
+
+  test(`${lang} downloads match the lessons, reopen in the console and can be packed again`, async () => {
+    using parent = testSite();
+    const archives = await lessonDownloads(lang);
+    expect(Object.keys(archives)).toEqual([id + ".zip", id + "-plugin.zip"]);
+    for (const [file, bytes] of Object.entries(archives)) {
+      const slot = cartridgeSlot();
+      const zip = join(downloads, file);
+      expect(Buffer.compare(bytes, await readFile(zip))).toBe(0);
+      const inserted = await slot.insert(zip);
+      if (!inserted.ok) throw new Error(file + " · " + inserted.reason);
+      const { token, format, hasGuide } = inserted.data;
+      const plugin = file.endsWith("-plugin.zip");
+      expect(format).toBe(plugin ? 2 : 1);
+      expect(hasGuide).toBe(true);
+      const name = "copy-" + format;
+      if (plugin) expect(await slot.create(parent.root, name, token)).toEqual({ ok: false, reason: "untrusted" });
+      const created = await slot.create(parent.root, name, token, plugin);
+      if (!created.ok) throw new Error(created.reason);
+      const root = created.data;
+      expect((await siteGuide({ root, locale: lang }))[0]?.body).toContain(welcome.split("/")[1]!);
+      const output = await buildClean(root);
+      expect((await readFile(join(output, page), "utf8")).includes("1 min")).toBe(plugin);
+      expect(await packCartridge(root, "--config")).toBe(await readFile(join(root, "webette.config.ts"), "utf8"));
+      const repacked = join(parent.root, "copy-" + file);
+      await packCartridge(root, repacked);
+      expect(Buffer.compare(bytes, await readFile(repacked))).toBe(0);
+      await expect(packCartridge(root, repacked)).rejects.toThrow();
+      expect(Buffer.compare(bytes, await readFile(repacked))).toBe(0);
+    }
+  }, 20000);
+
+  test(`${lang} no-code lessons add a page, reorder an article, omit a draft and prepare a public copy`, async () => {
+    using site = testSite(await theme());
+    const edit = await lesson("01 Concept/00 Start");
+    const contact = await lesson("01 Concept/01 Everything is a folder");
     const post = await lesson("04 Cookbook/01 Write a first post");
+    const second = fr ? "Mon autre article" : "My other article";
+    const secondPath = fr ? "articles/mon-autre-article/index.html" : "articles/my-other-article/index.html";
+    const secondFolder = "Articles/02 " + second;
+    const moved = "Articles/00 " + second;
+    site.write(welcome, edit("md"));
+    site.write(join(fr ? "Ma page" : "My page", text), contact("md"));
+    site.write(join(secondFolder, text), post("md"));
+    site.write(join(secondFolder, "description.webt"), post("text"));
+    await buildClean(site.root);
+    expect(site.read("index.html")).toContain(edit("md"));
+    expect(site.read("index.html")).toContain(fr ? 'href="/ma-page/"' : 'href="/my-page/"');
+    expect(site.read("articles/index.html")).toContain(post("text"));
+    expect(site.read(secondPath)).toContain(fr ? 'id="les-premieres-feuilles"' : 'id="the-first-leaves"');
+    const order = () => {
+      const html = site.read("articles/index.html");
+      return html.indexOf(second) - html.indexOf(`href="/articles/${article}/"`);
+    };
+    expect(order()).toBeGreaterThan(0);
+    await rename(join(site.root, secondFolder), join(site.root, moved));
+    await buildClean(site.root);
+    expect(site.exists(secondPath)).toBe(true);
+    expect(order()).toBeLessThan(0);
+    await rename(join(site.root, moved), join(site.root, secondFolder));
+    site.write(join(secondFolder, "draft.webt"));
+    expect((await site.build({ liveReload: true, includeDrafts: true })).pages).toBe(5);
+    expect((await site.build({ includeDrafts: false })).pages).toBe(4);
+    expect(site.exists(secondPath)).toBe(false);
+    await rm(join(site.root, secondFolder, "draft.webt"));
+    using target = testSite();
+    const output = await buildClean(site.root, { destination: join(target.root, "public") });
+    expect(await Bun.file(join(output, secondPath)).exists()).toBe(true);
+    expect(await Bun.file(join(output, "_model/site.json")).exists()).toBe(false);
+    await checkPages(output);
+  }, 20000);
+
+  test(`${lang} template and navigation snippets render a nested plan and a collection menu`, async () => {
+    const config = await lesson("03 Reference/04 Site configuration");
+    const nav = await lesson("03 Reference/08 Navigation plans");
+    const introduction = await lesson("02 Features/04 Navigation and indexes");
+    const plan = join(folder, "navigation.webt");
+    using site = testSite({
+      ...await theme(),
+      "webette.config.ts": config("ts"),
+      "Articles/index/01 Introduction.md": introduction("md"),
+      "_templates/layout/post.hbs": "<h1>{{entry.name}}</h1>" + nav("hbs", 2),
+      "_templates/partial/navigation-items.hbs": nav("hbs", 1),
+      [plan]: nav("text"),
+    });
+    await buildClean(site.root);
+    expect(site.read("articles/index.html")).toContain(introduction("md"));
+    const html = site.read(page);
+    expect(html).toContain(fr ? "Mes semis" : "My seedlings");
+    expect(html).toContain(fr ? "Préparer les pots" : "Prepare the pots");
+    expect(html).toContain('href="/articles/"');
+    expect(html).toContain(`href="/articles/${article}/"`);
+    site.write(plan, nav("text", 1));
+    await buildClean(site.root);
+    expect(site.read(page)).toContain(`href="/articles/${article}/"`);
+    expect(site.read(page)).not.toContain('href="/articles/"');
+    site.write("_templates/layout/post.hbs", nav("hbs"));
+    await buildClean(site.root);
+    expect(site.read(page)).toContain('aria-current="page"');
+  }, 15000);
+
+  test(`${lang} the plugin reference writes a file and renders its own configured page`, async () => {
+    const plugin = await lesson("03 Reference/10 Write a plugin");
+    const config = await lesson("03 Reference/04 Site configuration");
+    const readme = await lesson("05 Developers/03 Plugin");
+    using site = testSite({
+      ...await theme(),
+      "webette.config.ts": config("ts").replace("export default {", "export default {\n" + plugin("ts")),
+      "_plugins/credits/README.md": readme("md").replace(/\*\*Name\*\*:.+/, "**Name**: Credits"),
+      "_plugins/credits/credits.js": plugin("js"),
+    });
+    await buildClean(site.root);
+    expect(site.read("credits.txt")).toBe(fr ? "Mon site" : "My site");
+    expect(site.read("credits/index.html")).toContain(fr ? "<h1>Crédits</h1>" : "<h1>Site credits</h1>");
+  });
+  const addPlugin = async (site: { root: string }, plugin: string) => {
+    const target = join(site.root, "_plugins", plugin);
+    await mkdir(target, { recursive: true });
+    await copySite(join(root, "plugins", plugin), target);
+  };
+
+  test(`${lang} the home page leads to a reading list and RSS contains only the chosen collection`, async () => {
     const home = await lesson("04 Cookbook/02 Change the home page");
     const links = await lesson("04 Cookbook/03 Make a reading list");
     const rss = await lesson("04 Cookbook/04 Offer an RSS feed");
-    await copySite(join(root, "starters/blog"), site.root);
-    const title = fr ? "Au petit jour" : "First light";
-    const slug = fr ? "au-petit-jour" : "first-light";
-    const heading = fr ? "sur-la-jetee" : "on-the-pier";
+    const summary = (await lesson("02 Features/06 Names and descriptions"))("text", 1);
     const list = fr ? "liste-de-lecture" : "reading-list";
-    const folder = `Posts/05 ${title}`;
-    site.write(join(folder, fr ? "01 Lettre.md" : "01 Letter.md"), post("md"));
-    site.write(join(folder, "description.webt"), post("text"));
-    await buildClean(site.root);
-    const index = site.read("index.html");
-    expect(index).toContain(post("text"));
-    expect(index).toContain(title);
-    expect(index.indexOf(title)).toBeLessThan(index.indexOf("The last ferry"));
-    expect(site.read(`posts/${slug}/index.html`)).toContain(`id="${heading}"`);
-
+    using site = testSite(await theme());
+    const source = (path: string) => readFile(join(site.root, path), "utf8");
+    const wrapper = "_templates/wrapper/wrapper.hbs";
+    const config = "webette.config.ts";
     site.write(fr ? "Liste de lecture/01 Liens.md" : "Reading list/01 Links.md", links("md"));
-    site.write("index/01 Introduction.md", links("md", 1));
+    site.write(welcome, links("md", 1));
+    site.write(join(folder, "description.webt"), summary);
     site.write("_templates/layout/home.hbs", home("hbs"));
-    const config = await readFile(join(site.root, "webette.config.ts"), "utf8");
-    site.write("webette.config.ts", config
+    site.write(config, (await source(config))
       .replace('"templates": {', '"templates": {\n' + home("ts"))
       .replace("export default {", "export default {\n" + rss("ts")));
     site.write("webette.settings.json", '{"site":{"url":"https://example.org"}}');
-    const wrapper = await readFile(join(site.root, "_templates/wrapper/wrapper.hbs"), "utf8");
-    site.write("_templates/wrapper/wrapper.hbs", wrapper.replace("</head>", rss("html") + "\n</head>"));
-    const target = join(site.root, "_plugins/rss");
-    await mkdir(target, { recursive: true });
-    await copySite(join(root, "plugins/rss"), target);
+    site.write(wrapper, (await source(wrapper)).replace("</head>", rss("html") + "\n</head>"));
+    await addPlugin(site, "rss");
     await buildClean(site.root);
     await checkPages(site.output, "example.org");
-    expect(site.read("index.html")).toContain(fr ? "Lire les billets" : "Read Posts");
+    expect(site.read("index.html")).toContain(fr ? "Explorer · Articles" : "Explore · Articles");
     expect(site.read("index.html")).toContain(`href="/${list}/"`);
-    expect(site.read(`${list}/index.html`)).toContain(`href="/posts/${slug}/#${heading}"`);
-    expect(site.read("feed.xml")).toContain(`https://example.org/posts/${slug}/`);
-    expect(site.read("feed.xml")).not.toContain("https://example.org/about/");
+    expect(site.read(`${list}/index.html`)).toContain(`href="/articles/${article}/#${heading}"`);
+    expect(site.read(page)).toContain('href="/feed.xml"');
+    expect(site.read("feed.xml")).toContain(`https://example.org/articles/${article}/`);
+    expect(site.read("feed.xml")).toContain(summary);
+    expect(site.read("feed.xml")).not.toContain(`https://example.org/${list}/`);
+  }, 15000);
+
+  test(`${lang} tag links and plugin dates work in both the collection and the site`, async () => {
+    const tags = await lesson("02 Features/11 Tags and dates");
+    const plugins = await lesson("02 Features/10 Plugins");
+    const helper = await lesson("03 Reference/07 Template helpers");
+    const tag = fr ? "semis" : "seedlings";
+    using site = testSite(await theme());
+    const config = "webette.config.ts";
+    const settings = await readFile(join(site.root, config), "utf8");
+    await addPlugin(site, "entry-dates");
+    site.write(config, settings.replace("export default {", "export default {\n" + plugins("ts")));
+    site.write(join(folder, "tag.webt"), tags("text"));
+    site.write(join(folder, "created.webt"), "2025-03-08");
+    site.write(join(folder, "updated.webt"), "2025-03-15T12:30:00+01:00");
+    site.write("_templates/layout/post.hbs", tags("hbs") + tags("hbs", 4));
+    await buildClean(site.root);
+    expect(site.read(page)).toContain(`<span>#${tag}</span>`);
+    expect(site.exists("tag/index.html")).toBe(false);
+    const data = JSON.parse(site.read(entryFile));
+    expect(data.createdAt).toBe("2025-03-08T00:00:00.000Z");
+    expect(data.updatedAt).toBe("2025-03-15T11:30:00.000Z");
+    expect(site.read(page)).toContain(`<time datetime="${data.createdAt}">`);
+
+    site.write(config, settings.replace('"generatePages": false', '"generatePages": true'));
+    site.write("_templates/layout/tag-index.hbs", tags("hbs", 1));
+    site.write("_templates/layout/tag-page.hbs", tags("hbs", 2));
+    site.write("_templates/layout/post.hbs", "<h1>{{entry.name}}</h1>" + tags("hbs", 3));
+    site.write("_templates/layout/index.hbs", "<h1>{{site.title}}</h1>{{#if collection}}" + helper("hbs", 2) + "{{/if}}");
+    await buildClean(site.root);
+    expect(site.read(page)).toContain(`href="/articles/tag/${tag}/"`);
+    expect(site.read("articles/index.html")).toContain(`href="/articles/${article}/"`);
+    for (const prefix of ["", "articles/"]) {
+      expect(site.read(prefix + "tag/index.html")).toContain(`href="/${prefix}tag/${tag}/"`);
+      expect(site.read(`${prefix}tag/${tag}/index.html`)).toContain(`href="/articles/${article}/"`);
+    }
+    await checkPages(site.output);
+  }, 15000);
+  test(`${lang} one photo can be shown inline, reused by reference and rendered at a chosen size`, async () => {
+    const images = await lesson("02 Features/02 Images");
+    const cover = await lesson("02 Features/07 Collection assets");
+    const reuse = await lesson("02 Features/08 Reuse a block");
+    const media = await lesson("03 Reference/09 Media settings");
+    const helper = await lesson("03 Reference/07 Template helpers");
+    const sharp = (await loadSharp())!;
+    const photo = await sharp({ create: { width: 1100, height: 800, channels: 3, background: "#286438" } })
+      .jpeg().toBuffer();
+    const second = fr ? "Articles/02 Mon autre article" : "Articles/02 My other article";
+    const secondPage = fr ? "articles/mon-autre-article/index.html" : "articles/my-other-article/index.html";
+    const index = "_templates/layout/index.hbs";
+    const config = "webette.config.ts";
+    using site = testSite(await theme());
+    const settings = await readFile(join(site.root, config), "utf8");
+    const layout = await readFile(join(site.root, index), "utf8");
+    site.write(config, settings.replace("export default {", "export default {\n" + images("ts")));
+    site.write(index, layout.replace("{{#each entries}}", cover("hbs") + "\n{{#each entries}}"));
+    site.write(fr ? "Articles/_assets/01 Ma couverture.jpg" : "Articles/_assets/01 My cover.jpg", photo);
+    site.write(join(folder, text), images("md"));
+    site.write(join(folder, "02 Photo.jpg"), photo);
+    site.write(join(second, text), reuse("md") + "\n\n" + reuse("md", 1));
+    await buildClean(site.root);
+    expect(site.read(page).match(/<img /g)).toHaveLength(1);
+    expect(site.read(page)).toContain(fr ? "Trois pots près de la fenêtre" : "Three pots by the window");
+    expect(site.read("articles/index.html")).toContain("@medium.webp");
+    expect(site.read("index.html")).not.toContain("<img");
+    const variants = JSON.parse(site.read(entryFile)).blocks[1].content.variants;
+    const variant = (name: string) => variants.find((v: { name: string }) => v.name === name);
+    const original = variant("default").route;
+    expect(site.read(secondPage)).toContain(`src="${original}"`);
+    expect(site.read(secondPage)).toContain(`href="${original}"`);
+    expect(variant("large").aliasOf).toBe("default");
+    expect(variant("medium").width).toBe(960);
+    await checkPages(site.output);
+
+    site.write(config, settings.replace("export default {", "export default {\n" + media("ts")));
+    site.write(join(second, text), "...");
+    site.write(join(second, "03 reference.webt"), reuse("text"));
+    site.write(join(folder, text), images("md", 1));
+    await buildClean(site.root);
+    expect(site.read(page)).toContain("<figcaption>");
+    expect(site.read(secondPage).match(/<img /g)).toHaveLength(1);
+    expect(site.read(secondPage)).toContain(`src="${original}"`);
+    site.write("_templates/layout/post.hbs", helper("hbs", 3));
+    await buildClean(site.root);
+    expect(site.read(page)).toContain(`src="${variant("medium").route}"`);
+    expect(site.read(page)).toContain(fr ? "Le jour des semis" : "Planting day");
   }, 20000);
 
-  test(`${lang} template and navigation snippets link to the right letters`, async () => {
-    const config = await lesson("03 Reference/04 Site configuration");
+  test(`${lang} the wrapper loads a browser script and links to the previous and next articles`, async () => {
     const templates = await lesson("03 Reference/06 Template context");
-    const nav = await lesson("03 Reference/08 Navigation plans");
+    const helper = await lesson("03 Reference/07 Template helpers");
+    const browser = await lesson("02 Features/10 Plugins");
+    const second = fr ? "mon-autre-article" : "my-other-article";
     using site = testSite({
-      "webette.config.ts": config("ts"),
-      "_templates/wrapper/wrapper.hbs": templates("hbs"),
-      "_templates/layout/post.hbs": nav("hbs"),
-      "_templates/partial/navigation-items.hbs": nav("hbs", 1),
-      "List/navigation.webt": nav("text"),
-      [fr ? "Lettres/Au petit jour/01 Texte.md" : "Posts/First light/01 Text.md"]: "Hello",
-      [fr ? "Lettres/Le retour/01 Texte.md" : "Posts/The return/01 Text.md"]: "Back again",
+      ...await theme(),
+      [join(fr ? "Articles/02 Mon autre article" : "Articles/02 My other article", text)]: "...",
+      "_templates/wrapper/wrapper.hbs": templates("hbs").replace("<main>", browser("hbs") + "\n<main>"),
+      "_templates/assets/reading.js": browser("js"),
+      "_templates/layout/post.hbs": "<h1>{{displayName entry}}</h1>" + templates("hbs", 1),
+      "_templates/layout/index.hbs": "<h1>{{site.title}}</h1>" + helper("hbs"),
     });
     await buildClean(site.root);
-    const list = site.read("list/index.html");
-    expect(list).toContain(fr ? "Sur la jetée" : "At the pier");
-    expect(list).toContain(fr ? 'href="/lettres/au-petit-jour/"' : 'href="/posts/first-light/"');
-    expect(list).toContain(fr ? 'href="/lettres/le-retour/"' : 'href="/posts/the-return/"');
-    expect(list).toContain(fr ? "Dernière lettre" : "Last letter");
+    expect(site.read(page)).toContain("hidden data-reading");
+    expect(site.read(page)).toContain('src="/assets/reading.js"');
+    expect(site.read("assets/reading.js")).toBe(browser("js"));
+    expect(site.read("index.html")).toContain(`href="/articles/${article}/"`);
+    expect(site.read(page)).toContain(`href="/articles/${second}/"`);
+    expect(site.read(`articles/${second}/index.html`)).toContain(`href="/articles/${article}/"`);
+    await checkPages(site.output);
   });
-
-  test(`${lang} plugin guide writes its configured file and page`, async () => {
-    const config = await lesson("03 Reference/04 Site configuration");
-    const plugin = await lesson("03 Reference/10 Write a plugin");
+  test(`${lang} title search only publishes the routes and titles readers should find`, async () => {
+    const search = await lesson("04 Cookbook/09 Search articles");
+    const post = await lesson("04 Cookbook/01 Write a first post");
+    const second = fr ? "Articles/02 Mon autre article" : "Articles/02 My other article";
+    const files = await theme();
+    const settings = new TextDecoder().decode(files["webette.config.ts"]);
+    const layout = new TextDecoder().decode(files["_templates/layout/index.hbs"]);
     using site = testSite({
-      "webette.config.ts": config("ts").replace("export default {", plugin("ts").replace(/};$/, "")),
-      "_plugins/stamp/README.md": plugin("md"),
-      "_plugins/stamp/stamp.js": plugin("js"),
-      "Hello/01 Text.md": "Hello",
+      ...files,
+      [join(second, text)]: post("md"),
+      "webette.config.ts": settings.replace("export default {", "export default {\n" + search("ts")),
+      "_templates/layout/index.hbs": layout.replace("{{#menu}}", search("hbs") + "\n{{#menu}}"),
+      "_templates/assets/search.js": search("js", 1),
+      "_plugins/articles/README.md": search("md"),
+      "_plugins/articles/articles.js": search("js"),
     });
+    const data = () => JSON.parse(site.read("articles.json"));
+    const expected = JSON.parse(search("json"));
     await buildClean(site.root);
-    expect(site.read("stamp.txt")).toBe(fr ? "Fait main" : "Made by hand");
-
-    site.write("_plugins/stamp/stamp.js", plugin("js", fr ? 1 : 2));
+    expect(data()).toEqual(expected);
+    expect(site.read("index.html")).toContain("hidden data-articles");
+    expect(site.read("index.html")).toContain('src="/assets/search.js"');
+    expect(site.read("articles/index.html")).not.toContain("data-articles");
+    expect(site.read("assets/search.js")).toBe(search("js", 1));
+    expect(site.read("index.html")).toContain('href="/articles/"');
+    site.write(join(second, "unlisted.webt"));
+    site.write("Articles/03 Draft/draft.webt");
+    site.write("Articles/03 Draft/01 Text.md", "Still a draft.");
+    await site.build({ liveReload: true, includeDrafts: true });
+    expect(data()).toEqual(expected.slice(0, 1));
+    site.write(join(folder, "name.webt"), "Café");
+    using target = testSite();
+    const output = await buildClean(site.root, { destination: join(target.root, "public") });
+    expect(await Bun.file(join(output, "articles.json")).json()).toEqual([{ ...expected[0], title: "Café" }]);
+    expect(await Bun.file(join(output, "_model/site.json")).exists()).toBe(false);
+    site.write("Articles/unlisted.webt");
     await buildClean(site.root);
-    expect(site.read("my-plugin/index.html")).toContain("Hello from my plugin!");
-  });
+    expect(data()).toEqual([]);
+  }, 15000);
 }

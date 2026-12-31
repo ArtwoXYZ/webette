@@ -1,0 +1,10 @@
+<nav class="outline" aria-label="{{say 'On this page' 'Dans cette page'}}">
+  <details open>
+    <summary>{{say "On this page" "Dans cette page"}}</summary>
+    <ol>
+      {{#each headings}}
+        <li{{#if sub}} class="sub"{{/if}}><a href="#{{id}}"{{#if other}} data-other="{{other}}"{{/if}}>{{heading}}</a></li>
+      {{/each}}
+    </ol>
+  </details>
+</nav>

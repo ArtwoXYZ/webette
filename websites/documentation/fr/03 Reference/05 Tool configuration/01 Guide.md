@@ -1,8 +1,16 @@
-# Configuration de webette
+# Configuration de l’outil
 
-Le fichier `webette.tool.ts` réunit les options communes à plusieurs sites. La [configuration du site](/fr/reference/site-configuration/) précise ses modèles, son contenu et ses médias.
+`webette.tool.ts` fournit les valeurs communes aux sites que vous traitez avec la même installation. Pour choisir les templates, les plugins ou le tri d’un seul site, ouvrez [webette.config.ts](/fr/reference/site-configuration/#fichier-minimal).
 
-Pour choisir un fichier, indiquez son chemin absolu dans `WEBETTE_TOOL_CONFIG` ou donnez un chemin relatif au dossier courant. Sinon, webette cherche d’abord dans le dossier de l’outil si vous en avez fourni un, puis dans le dossier courant, puis dans le paquet du moteur. Il charge le premier fichier trouvé. Le fichier doit exporter sa configuration par défaut.
+## Quel fichier est lu ?
+
+Si `WEBETTE_TOOL_CONFIG` est défini, il désigne le fichier à charger. Utilisez un chemin absolu ou relatif au dossier du terminal. Sinon, le moteur cherche `webette.tool.ts` dans cet ordre.
+
+1. Le dossier de l’outil si le programme appelant l’a fourni.
+2. Le dossier courant du processus.
+3. Le paquet du moteur.
+
+Le premier fichier trouvé doit exporter un objet par défaut. Les clés absentes reprennent les valeurs internes du moteur. Exemple avec un port libre et un journal en français.
 
 ```ts
 export default {
@@ -18,32 +26,38 @@ export default {
 };
 ```
 
-## Journal
+## Logging
 
-Du plus détaillé au plus sélectif, les niveaux sont `debug`, `info`, `warn` et `error`. La clé `locale` permet d’imposer `fr` ou `en`. Le [journal](/fr/reference/logging/) se trouve dans le dossier du site.
+`logging.dirName` nomme le dossier des [logs](/fr/reference/logging/#fichier-du-journal) dans chaque site. `level` est le niveau minimum, par ordre croissant `debug`, `info`, `warn`, `error`. La valeur interne est `info`. `locale` accepte `en` ou `fr`. À défaut, webette suit la langue du système. `WEBETTE_LANG` reste prioritaire.
 
-## Aperçu
+## Serve
 
-Le champ `port` fixe le port d’écoute. Dès que la nouvelle page est prête, le navigateur l’affiche. Quand rien ne change, `liveReloadIntervalMs` fixe le délai entre deux vérifications. Avec `watcherDebounceMs`, vous réglez le temps d’attente après une modification avant de relancer la génération. Ces deux durées sont en millisecondes. La valeur de `build.includeDrafts` règle la présence des brouillons dans l’aperçu. Une génération complète les exclut toujours.
+| Clé dans `serve` | Valeur interne et effet |
+| --- | --- |
+| `port` | `4174`. `0` choisit un port libre. |
+| `liveReloadIntervalMs` | `1000`. Attente maximale avant la prochaine vérification. La page s’actualise dès qu’un build réussit. |
+| `watcherDebounceMs` | `150`. Délai en millisecondes pour regrouper les enregistrements rapprochés. |
 
-## Sortie
+`build.includeDrafts` vaut `true` par défaut et n’agit que sur l’aperçu. Les [options de serve](/fr/reference/command-line/#lancer-un-apercu) peuvent modifier ce choix pour une session.
 
-Réservez deux dossiers distincts à webette dans le site, un pour `outputDirName` et un pour `logging.dirName`. Gardez vos originaux et vos modèles en dehors des deux.
+## Build et fichiers existants
 
-- `overwrite: "none"` arrête la génération si le dossier de sortie existe déjà.
-- `overwrite: "replace-all"` prépare les fichiers à côté de la version actuelle et remplace le dossier une fois la génération réussie.
-- `overwrite: "replace-files"` prépare les fichiers, les met à jour sur place et retire les pages et ressources devenues inutiles. C’est le mode de l’aperçu.
+`build.outputDirName` vaut `"_public"`. Donnez au résultat et au journal deux dossiers distincts réservés à webette. Gardez vos originaux ailleurs.
 
-Les extensions peuvent ajouter des fichiers à la liste. Ne gardez jamais votre unique copie d’un document dans le dossier de sortie. webette peut le retirer à la prochaine génération.
+| `build.overwrite` | Si le dossier de sortie existe |
+| --- | --- |
+| `"none"` | Refuse de le remplacer. |
+| `"replace-all"` | Valeur interne. Prépare le résultat à côté, puis échange les dossiers au succès. |
+| `"replace-files"` | Met à jour les fichiers après le rendu et retire les anciens résultats. C’est aussi le mode de l’aperçu. |
 
-## Autres options de génération
+Les [plugins qui produisent des fichiers](/fr/reference/write-a-plugin/#ongeneratepages) doivent les déclarer pour qu’ils soient conservés.
 
-- `generateIndex` crée l’accueil et les index des collections.
-- `prettyPrint` indente le HTML.
-- `protectAssets` place une page d’index dans les dossiers de médias pour en masquer la liste. Chaque fichier reste accessible par son adresse.
-- `writeHtaccess` et `writeNginxSample` préparent les [fichiers du serveur](/fr/features/sitemap-and-server-settings/).
-- `exportModel.only` limite la sortie au modèle de données et `readContent: false` limite la lecture à la structure. Utilisez ces options avec `build`. L’aperçu a besoin des pages.
+## Autres options de build
 
-## Quelles valeurs s’appliquent ?
+- `generateIndex`, `prettyPrint` et `protectAssets` sont activés par défaut. Ils créent les index, indentent le HTML et masquent les listes de fichiers des dossiers de médias. Un média reste accessible par son URL.
+- `writeHtaccess` et `writeNginxSample` sont désactivés dans les valeurs internes. Ils créent des [fichiers pour le serveur](/fr/features/sitemap-and-server-settings/#fichiers-pour-le-serveur).
+- `exportModel.only` vaut `false` et `readContent` vaut `true`. Avec `exportModel.only: true`, le build se limite aux données. Avec `readContent: false`, il ne lit que la structure. Réservez ces modes à [build](/fr/reference/command-line/#exporter-les-donnees).
 
-Sans configuration, le moteur choisit le port `4174` et `replace-all`. Le [fichier du dépôt](https://tangled.org/artwo.xyz/webette/blob/main/packages/engine/webette.tool.ts) choisit le port `4173`, `replace-files` et la création des deux fichiers de serveur. Dans les deux cas, la langue du journal suit celle du terminal sauf indication contraire. Les réglages de la console peuvent remplacer des valeurs pour un site. Les options de la commande ont priorité pendant son exécution.
+## Pourquoi le port est-il 4173 ?
+
+Dans un clone, [le fichier du dépôt](https://tangled.org/artwo.xyz/webette/blob/main/packages/engine/webette.tool.ts) choisit `4173`, `300` ms pour le regroupement des modifications et `replace-files`. Il active aussi les deux fichiers serveur. Les [réglages de la console](/fr/reference/site-settings/#ou-sont-enregistres-mes-choix) peuvent remplacer les valeurs correspondantes pour un seul site. Les options de la CLI ont le dernier mot pour une commande.
