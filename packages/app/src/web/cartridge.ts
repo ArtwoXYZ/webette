@@ -1,7 +1,7 @@
 /** Inspect the label, insert the cartridge and choose where to make a site. */
 import { host } from "./host";
 import { t } from "./i18n";
-import { popupActions, showPopup } from "./popup";
+import { popupActions, resultPanel, showPopup } from "./popup";
 import { ensureAudioReady, playCartridge, playCartridgeReady, playClick, playError } from "./sounds";
 
 function line(tag: string, text: string) {
@@ -83,10 +83,13 @@ export async function insertStarter(mount: (dir: string) => Promise<void>, menu:
   if (!result) return menu();
   if (!result.ok) {
     playError();
+    const detail = "file" in result
+      ? resultPanel("read", result.file, t(result.reason === "missingFile" ? "starter.fixMissing" : "starter.fixEmpty"))
+      : undefined;
     return showPopup(t(`starter.${result.reason}`), [
       { label: t("common.retry"), onClick: () => insertStarter(mount, menu) },
       { label: t("common.back"), onClick: menu },
-    ]);
+    ], detail);
   }
 
   const starter = result.data;
