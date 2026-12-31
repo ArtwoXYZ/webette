@@ -1,3 +1,3 @@
 # Ce sont vos dossiers qui organisent votre site web.
 
-Dans ce manuel, vous pouvez ouvrir un site tout prêt dans la console ou apprendre à le construire en partant d’un dossier vide.
+Dans un portfolio, chaque projet est une **entrée**. Les photos et les textes du projet sont ses **blocs**. L’ensemble des projets forme une **collection**.

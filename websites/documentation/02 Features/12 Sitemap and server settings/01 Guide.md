@@ -6,17 +6,17 @@ Your site works locally and you know its future domain. Before you upload the fi
 
 1. Under **Settings → Site settings → Site details**, fill in **Website URL**. Use `https://example.org` for this example. For publication, replace it with your actual domain including `https://`.
 2. Press **Save** and then **Build**. Open `_public/sitemap.xml` in a text editor.
-3. For [My site](/concept/start/#open-the-sample-cartridge), look for the line for **My article**.
+3. For [My site](/concept/start/#open-the-sample-cartridge), look for the line for **My entry**.
 
 ```xml
-<loc>https://example.org/articles/my-article/</loc>
+<loc>https://example.org/my-collection/my-entry/</loc>
 ```
 
-If the URL starts directly with `/articles/`, the public address is missing. The [RSS feed](/cookbook/offer-an-rss-feed/#prepare-the-site) uses it too. Entering this address in the console does not register a domain or upload files.
+If the URL starts directly with `/my-collection/`, the public address is missing. The [RSS feed](/cookbook/offer-an-rss-feed/#prepare-the-site) uses it too. Entering this address in the console does not register a domain or upload files.
 
 ## Pages and dates
 
-Check that a published article is in the sitemap and a [draft or unlisted entry](/features/draft-ignore-and-unlisted/#choose-a-file) is absent. Unlisted pages remain accessible at their URLs.
+Check that a published entry is in the sitemap and a [draft or unlisted entry](/features/draft-ignore-and-unlisted/#choose-a-file) is absent. Unlisted pages remain accessible at their URLs.
 
 `lastmod` gives the last known modification date. Unchanged pages retain the date recorded by the last build, including in the hosting copy. With the dates plugin, [`updated.webt`](/features/tags-and-dates/#set-a-date) takes precedence. If the date is unknown, the sitemap contains only the address.
 

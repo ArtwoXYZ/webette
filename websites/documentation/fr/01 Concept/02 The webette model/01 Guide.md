@@ -1,46 +1,43 @@
 # Du dossier au HTML
 
-Pourquoi le lien affiche-t-il « Mon article » alors que le texte s’appelle `01 Texte.md` ? Gardez [l’aperçu du premier site](/fr/developers/first-site/#parcourir-le-site) ouvert sur **Articles**. On va changer une seule chose à la fois.
+Pourquoi le lien affiche-t-il « Mon entrée » alors que le texte s’appelle `01 Texte.md` ? Gardez [l’aperçu du premier site](/fr/developers/first-site/#parcourir-le-site) ouvert sur **Ma collection**. On va changer une seule chose à la fois.
 
 ## Lire le dossier
 
-Suivez le chemin `Articles/01 Mon article/01 Texte.md` de gauche à droite.
+Ouvrez les deux [layouts de la première leçon](/fr/developers/first-site/#afficher-les-index-et-l-entree). Le même dossier intervient à deux endroits.
 
-| Sur le disque | Ce que webette en fait |
-| --- | --- |
-| `Articles` | Une **collection** regroupe les pages d’une rubrique. Son **index** les liste sur `/articles/`. |
-| `01 Mon article` | Une **entrée** est une page de contenu. Elle a un titre et une adresse. |
-| `01 Texte.md` | Un **bloc** fournit une partie de la page. Deux fichiers dans cette entrée donneraient deux blocs sur la même page. |
+- Sur `/ma-collection/`, `layout/index.hbs` parcourt `entries`. Il crée un lien pour chaque entrée de la collection. Le dossier `01 Mon entrée` fournit l’intitulé **Mon entrée**.
+- Sur `/ma-collection/mon-entree/`, `layout/entry.hbs` parcourt `blocks`. Le bloc `01 Texte.md` fournit le paragraphe sur les semis.
 
-Dans les [templates de la première leçon](/fr/developers/first-site/#afficher-la-liste-et-l-article), repérez `{{#each entries}}` et `{{#each blocks}}`. La première boucle crée un lien par entrée. La seconde affiche le contenu des blocs d’une seule entrée.
+Le nom du dossier détermine donc le titre et l’adresse du lien. Le texte du bloc détermine ce que vous lisez en suivant ce lien.
 
 ## Changer le nom du dossier
 
-Renommez `Articles/01 Mon article` en `Articles/01 Mon nouvel article`. La page **Articles** se rafraîchit. Le lien affiche maintenant **Mon nouvel article** et mène à `/articles/mon-nouvel-article/`. Le paragraphe sur les semis est resté intact.
+Renommez `Ma collection/01 Mon entrée` en `Ma collection/01 Mon entrée renommée`. L’index de **Ma collection** se rafraîchit. Le lien affiche maintenant **Mon entrée renommée** et mène à `/ma-collection/mon-entree-renommee/`. Le paragraphe sur les semis est resté intact.
 
-Revenez à la liste et rendez au dossier son nom `01 Mon article`. Le lien retrouve son adresse initiale. Cliquez dessus.
+Revenez à la liste et rendez au dossier son nom `01 Mon entrée`. Le lien retrouve son adresse initiale. Cliquez dessus.
 
-## Ouvrir les données de la page
+## Ouvrir les données de l’entrée
 
-À chaque build, webette décrit le site avant de produire le HTML. Cette description s’appelle le **modèle de données**. Ouvrez `_public/_model/entries/articles/mon-article.json` dans votre éditeur.
+À chaque build, webette décrit le site avant de produire le HTML. Cette description s’appelle le **modèle de données**. Ouvrez `_public/_model/entries/ma-collection/mon-entree.json` dans votre éditeur.
 
 | Champ | Valeur et rôle |
 | --- | --- |
-| `rawName` | `01 Mon article`, le nom sur le disque |
-| `path` | `Articles/01 Mon article`, le chemin de l’entrée depuis la racine du site |
-| `name` | `Mon article`, le nom sans numéro |
-| `slug` | `mon-article`, l’identifiant court de l’entrée |
-| `route` | `/articles/mon-article/`, l’adresse que les liens utilisent |
+| `rawName` | `01 Mon entrée`, le nom sur le disque |
+| `path` | `Ma collection/01 Mon entrée`, le chemin de l’entrée depuis la racine du site |
+| `name` | `Mon entrée`, le nom sans numéro |
+| `slug` | `mon-entree`, l’identifiant court de l’entrée |
+| `route` | `/ma-collection/mon-entree/`, l’adresse que les liens utilisent |
 
-Le fichier `_public/_model/site.json` donne une [vue d’ensemble du site](/fr/reference/model-and-history/#retrouver-une-page). Les fichiers sous `entries` détaillent chaque page. Ils peuvent révéler des chemins locaux. Gardez `_model` sur votre ordinateur.
+Le fichier `_public/_model/site.json` donne une [vue d’ensemble du site](/fr/reference/model-and-history/#retrouver-les-entrees-et-les-index). Les fichiers sous `entries` détaillent les entrées des collections. Sous `indexes`, vous retrouverez les blocs de l’accueil. Gardez `_model` sur votre ordinateur, car ces fichiers peuvent révéler des chemins locaux.
 
 ## Suivre un bloc
 
 Dans `01 Texte.md`, remplacez `**trois pots**` par `**quatre pots**`. Enregistrez et comparez ces trois endroits.
 
-1. Dans le JSON de l’article, `blocks[0].content.raw` contient les astérisques tels que vous les avez saisis.
+1. Dans le JSON de l’entrée, `blocks[0].content.raw` contient les astérisques tels que vous les avez saisis.
 2. Dans `blocks[0].content.html`, le même texte est entouré de balises `<strong>`. webette a converti le Markdown.
-3. Dans `_public/articles/mon-article/index.html`, vous retrouvez ce HTML à l’endroit de la boucle `{{#each blocks}}` du [layout d’article](/fr/developers/first-site/#afficher-la-liste-et-l-article).
+3. Dans `_public/ma-collection/mon-entree/index.html`, vous retrouvez ce HTML à l’endroit de la boucle `{{#each blocks}}` du [layout de l’entrée](/fr/developers/first-site/#afficher-les-index-et-l-entree).
 
 Rétablissez « trois pots ». Une modification dans `_public` serait perdue au prochain build. Modifiez toujours le fichier d’origine.
 

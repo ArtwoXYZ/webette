@@ -1,1 +1,1 @@
-Add a reading time estimate below each article title with the transformEntry hook.
+Use the transformEntry hook to calculate reading time from the text blocks in each entry.

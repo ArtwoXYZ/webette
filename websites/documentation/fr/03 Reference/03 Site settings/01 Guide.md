@@ -4,7 +4,7 @@ Ouvrez votre site. Dans la console, choisissez **Réglages → Réglages du site
 
 ## Titre et adresse
 
-Dans **Informations du site**, modifiez **Titre**, **Auteur**, **Langue du site** ou **Adresse du site**. Pour [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel), remplacez le titre par « Mes articles ». Vous verrez ce nom sur le bandeau et dans l’onglet du navigateur.
+Dans **Informations du site**, modifiez **Titre**, **Auteur**, **Langue du site** ou **Adresse du site**. Pour [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel), remplacez le titre par « Mes semis ». Vous verrez ce nom sur le bandeau et dans l’onglet du navigateur.
 
 `fr` ou `fr-CA` indique la langue du contenu. Cela laisse les boutons de la console et les textes des pages tels quels. Laissez l’adresse vide en local. Pour publier, indiquez une [adresse publique complète](/fr/features/sitemap-and-server-settings/#adresse-publique).
 
@@ -25,7 +25,7 @@ La console écrit vos choix dans `webette.settings.json`, à côté de `webette.
 
 ```json
 {
-  "site": { "title": "Mes articles" },
+  "site": { "title": "Mes semis" },
   "serve": { "port": 0 }
 }
 ```

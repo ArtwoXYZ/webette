@@ -26,6 +26,14 @@ as much as to the sites it builds.
   file is for. Do not narrate what the code obviously does.
 - User-facing words (logs, CLI, app) stay friendly and non-technical. webette
   is made for people who manage folders, not toolchains.
+- Keep the same vocabulary across the console, cartridges, guides and
+  reference. A collection groups entries, an entry contains blocks, and an
+  index can have blocks too. Use "page" for the rendered result. A blog
+  article or portfolio project is an example of an entry. Introduce the
+  concept before the example in both languages.
+- Say which names the author chooses, which are reserved, and which are set
+  in configuration. Follow the configured paths in examples and validation.
+  Check the actual ZIP, screenshots and links when renaming sample content.
 - webette is pre-beta: there is no public API to preserve. Remove old paths
   instead of keeping compatibility shims.
 

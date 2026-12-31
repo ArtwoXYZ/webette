@@ -6,17 +6,17 @@ Votre site fonctionne en local et vous connaissez son futur domaine. Avant d’e
 
 1. Dans **Réglages → Réglages du site → Informations du site**, complétez **Adresse du site**. Pour cet exemple, prenez `https://example.org`. Pour publier, remplacez-le par votre vrai domaine avec `https://`.
 2. Cliquez sur **Enregistrer** puis **Générer**. Ouvrez `_public/sitemap.xml` dans un éditeur de texte.
-3. Pour [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel), cherchez la ligne de **Mon article**.
+3. Pour [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel), cherchez la ligne de **Mon entrée**.
 
 ```xml
-<loc>https://example.org/articles/mon-article/</loc>
+<loc>https://example.org/ma-collection/mon-entree/</loc>
 ```
 
-Si la ligne commence directement par `/articles/`, l’adresse publique manque. Elle sert aussi au [flux RSS](/fr/cookbook/offer-an-rss-feed/#preparer-le-site). La remplir dans la console ne réserve aucun domaine et ne transfère aucun fichier.
+Si la ligne commence directement par `/ma-collection/`, l’adresse publique manque. Elle sert aussi au [flux RSS](/fr/cookbook/offer-an-rss-feed/#preparer-le-site). La remplir dans la console ne réserve aucun domaine et ne transfère aucun fichier.
 
 ## Pages et dates
 
-Vérifiez qu’un article publié apparaît dans le sitemap et qu’un [brouillon ou une entrée hors menu](/fr/features/draft-ignore-and-unlisted/#choisir-un-fichier) en est absent. Une page hors menu reste accessible par son adresse.
+Vérifiez qu’une entrée publiée apparaît dans le sitemap et qu’un [brouillon ou une entrée hors menu](/fr/features/draft-ignore-and-unlisted/#choisir-un-fichier) en est absent. Une page hors menu reste accessible par son adresse.
 
 `lastmod` indique la dernière modification connue. Une page inchangée conserve la date enregistrée lors du build précédent, y compris dans une copie pour l’hébergeur. [`updated.webt`](/fr/features/tags-and-dates/#fixer-une-date) a priorité avec le plugin de dates. Si la date est inconnue, seule l’adresse figure dans le sitemap.
 

@@ -16,12 +16,12 @@ Les objets disponibles dépendent du [contexte de la page](/fr/reference/templat
 
 ## Entrées et collections
 
-`withEntry` et `withCollection` recherchent une cible par slug, identifiant ou adresse. À l’intérieur du bloc, `this` désigne le résultat. Si deux articles ont le même slug, donnez l’adresse complète. Si la recherche échoue, le bloc reste vide.
+`withEntry` et `withCollection` recherchent une cible par slug, identifiant ou adresse. À l’intérieur du bloc, `this` désigne le résultat. Si deux entrées ont le même slug, donnez l’adresse complète. Si la recherche échoue, le bloc reste vide.
 
-Sur l’accueil de [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel), ce code produit un lien « Mon article » suivi de « · Articles ». Dans `withEntry`, `@collection` désigne la rubrique de l’entrée trouvée.
+Sur l’accueil de [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel), ce code produit un lien « Mon entrée » suivi de « · Ma collection ». Dans `withEntry`, `@collection` désigne la collection de l’entrée trouvée.
 
 ```hbs
-{{#withEntry "/articles/mon-article/"}}
+{{#withEntry "/ma-collection/mon-entree/"}}
   <a href="{{route}}">{{displayName this}}</a>
   {{#if @collection}} · {{displayName @collection}}{{/if}}
 {{/withEntry}}
@@ -33,7 +33,7 @@ Pour construire plusieurs niveaux de liens, consultez [`menu` et ses options](/f
 
 - `upper` et `lower` changent la casse de toute la chaîne. `capitalize` met la première lettre en majuscule, `titleCase` applique la transformation mot par mot.
 - `{{truncate entry.description 90}}` garde au maximum 90 caractères et ajoute un point en cas de coupure.
-- `{{match "Article 24" "([0-9]+)"}}` renvoie `24`. Le troisième argument reçoit les flags de la regex. Le helper renvoie le premier groupe capturé, sinon la correspondance entière, ou une chaîne vide en cas d’échec.
+- `{{match "Entrée 24" "([0-9]+)"}}` renvoie `24`. Le troisième argument reçoit les flags de la regex. Le helper renvoie le premier groupe capturé, sinon la correspondance entière, ou une chaîne vide en cas d’échec.
 - `safe` insère du HTML brut. `nl2br` remplace les retours à la ligne par `<br>` et laisse passer le reste du HTML. Réservez ces deux helpers aux contenus de confiance. Pour préserver les retours à la ligne d’un texte ordinaire, combinez `{{content.raw}}` et `white-space: pre-line` en CSS.
 
 ## Dates et calculs

@@ -1,20 +1,21 @@
 # Preview a draft and build the site
 
-**Test**, **Build** and **Host** all start with the same folder. Use [the article about seedlings](/cookbook/write-a-first-post/#create-a-second-article) to see how they differ.
+**Test** lets you preview a draft entry. **Build** leaves it out of the site visitors will see. With **Host**, you can prepare a copy to upload.
 
 ## Preview a draft
 
-1. If the preview has stopped, start **Test**. Press **Folder**.
-2. In `Articles/02 My other article`, [create an empty file](/concept/everything-is-a-folder/#check-the-file-name) named exactly `draft.webt`. Its presence marks the whole page as a draft.
-3. Under **Website → Articles**, open **My other article**. By default, you can still read both articles in the preview.
+1. Reopen [the collection with two entries](/cookbook/write-a-first-post/#create-a-second-entry). Start **Test**, then press **Folder**.
+2. Create an empty file named `draft.webt` in `My collection/02 My other entry`. It marks the entire entry as a draft, including all its blocks.
+3. Under **Website → My collection**, open **My other entry**. By default, the preview shows both entries. If one is missing, check that [the preview includes drafts](/reference/site-settings/#preview).
 
-Has the article disappeared? Check whether [the preview includes drafts](/reference/site-settings/#preview). You can also switch drafts off to read the site as a visitor would.
+> [!WARNING]
+> With `draft.webt.txt`, the entry can still go live. [Check the full file name](/concept/everything-is-a-folder/#check-the-file-name) and remove the final `.txt` so it reads `draft.webt`.
 
 ## Check the generated files
 
-Press **Stop**, then **Build**. When the site is ready, choose **Open folder**. In `_public/articles`, you should see `my-article`. This build left out the `my-other-article` folder.
+Press **Stop**, then **Build**. When the site is ready, choose **Open folder**. In `_public/my-collection`, you should see `my-entry`. The `my-other-entry` folder should be absent. If you still see it, check that `draft.webt` sits next to `01 Text.md` in the entry folder.
 
-Remove `draft.webt` from the original folder when you want to include the page. Press **Build** again. The second folder appears with an `index.html` file, the page a browser will read. Everything is still on your computer.
+When the entry is ready, remove `draft.webt` from its folder. Press **Build** again. The second folder appears with an `index.html` file, the page a browser will read. Everything is still on your computer.
 
 ## Which folder should I keep?
 

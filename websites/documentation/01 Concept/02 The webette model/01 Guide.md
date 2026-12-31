@@ -1,46 +1,43 @@
 # From a folder to HTML
 
-Why does a link say “My article” when the file is called `01 Text.md`? Leave [your first site preview](/developers/first-site/#browse-the-site) open on **Articles**. We’ll change one thing at a time.
+Why does a link say “My entry” when the file is called `01 Text.md`? Leave [your first site preview](/developers/first-site/#browse-the-site) open on **My collection**. We’ll change one thing at a time.
 
 ## Read the folder structure
 
-Follow the path `Articles/01 My article/01 Text.md` from left to right.
+Open the two [layouts from the first lesson](/developers/first-site/#render-the-indexes-and-the-entry). The same folder contributes to two different views.
 
-| On disk | What webette sees |
-| --- | --- |
-| `Articles` | A **collection** groups related pages. Its **index** lists them at `/articles/`. |
-| `01 My article` | An **entry** is a page of content. It has a title and an address. |
-| `01 Text.md` | A **block** supplies one part of the page. Two files in this entry would give you two blocks on the same page. |
+- At `/my-collection/`, `layout/index.hbs` loops through `entries`. It creates a link for each entry in the collection. The folder `01 My entry` gives the link its label, **My entry**.
+- At `/my-collection/my-entry/`, `layout/entry.hbs` loops through `blocks`. The block `01 Text.md` supplies the paragraph about seedlings.
 
-Look for `{{#each entries}}` and `{{#each blocks}}` in [the templates from the first lesson](/developers/first-site/#show-the-list-and-the-article). The first loop makes a link for each entry. The second displays the blocks in a single entry.
+The folder name determines the link text and address. The text block determines what you read when you follow the link.
 
 ## Rename the folder
 
-Rename `Articles/01 My article` to `Articles/01 My new article`. The **Articles** page refreshes. The link now reads **My new article** and leads to `/articles/my-new-article/`. The paragraph about seedlings hasn’t changed.
+Rename `My collection/01 My entry` to `My collection/01 My renamed entry`. The **My collection** index refreshes. The link now reads **My renamed entry** and leads to `/my-collection/my-renamed-entry/`. The paragraph about seedlings hasn’t changed.
 
-Return to the list and restore the name `01 My article`. The link goes back to its original address. Follow it.
+Return to the list and restore the name `01 My entry`. The link goes back to its original address. Follow it.
 
-## Open the page data
+## Open the entry data
 
-At each build, webette describes the site before it produces HTML. This description is the **data model**. Open `_public/_model/entries/articles/my-article.json` in your editor.
+At each build, webette describes the site before it produces HTML. This description is the **data model**. Open `_public/_model/entries/my-collection/my-entry.json` in your editor.
 
 | Field | Value and purpose |
 | --- | --- |
-| `rawName` | `01 My article`, the name on disk |
-| `path` | `Articles/01 My article`, where to find the folder within the site |
-| `name` | `My article`, the name without the number |
-| `slug` | `my-article`, the short identifier of the entry |
-| `route` | `/articles/my-article/`, the address to use in links |
+| `rawName` | `01 My entry`, the name on disk |
+| `path` | `My collection/01 My entry`, where to find the folder within the site |
+| `name` | `My entry`, the name without the number |
+| `slug` | `my-entry`, the short identifier of the entry |
+| `route` | `/my-collection/my-entry/`, the address to use in links |
 
-The file `_public/_model/site.json` gives you [an overview of the site](/reference/model-and-history/#find-a-page). The files under `entries` describe individual pages. They may reveal local paths. Keep `_model` on your computer.
+The file `_public/_model/site.json` gives you [an overview of the site](/reference/model-and-history/#find-entries-and-indexes). Files under `entries` describe the entries in collections. Look under `indexes` for the home page blocks. Keep `_model` on your computer because these files may reveal local paths.
 
 ## Follow a block
 
 In `01 Text.md`, change `**three pots**` to `**four pots**`. Save and compare three places.
 
-1. In the article JSON, `blocks[0].content.raw` includes the asterisks you typed.
+1. In the entry JSON, `blocks[0].content.raw` includes the asterisks you typed.
 2. In `blocks[0].content.html`, the same words appear inside `<strong>` tags. webette converted the Markdown.
-3. In `_public/articles/my-article/index.html`, the HTML appears where the `{{#each blocks}}` loop sits in the [article layout](/developers/first-site/#show-the-list-and-the-article).
+3. In `_public/my-collection/my-entry/index.html`, the HTML appears where the `{{#each blocks}}` loop sits in the [entry layout](/developers/first-site/#render-the-indexes-and-the-entry).
 
 Change it back to “three pots”. An edit in `_public` would disappear on the next build. Always change the source file.
 

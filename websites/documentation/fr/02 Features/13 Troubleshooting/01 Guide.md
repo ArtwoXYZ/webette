@@ -19,13 +19,13 @@ Vérifiez qu’elle contient un fichier texte ou une image. Un dossier vide ne s
 
 Essayez l’adresse de la page. Si elle fonctionne, votre thème affiche peut-être un [menu écrit à la main](/fr/reference/navigation-plans/#liste-manuelle). Ajoutez-y un lien.
 
-## Les articles sont sur une seule page
+## Plusieurs entrées se retrouvent sur la même page
 
-Un fichier de contenu a probablement transformé la rubrique en page. Déplacez par exemple `Articles/01 Introduction.md` vers `Articles/index/01 Introduction.md`. [Vérifiez la liste sous l’introduction](/fr/features/navigation-and-indexes/#introduire-une-rubrique).
+Vérifiez si un fichier de contenu se trouve dans le dossier de la collection, à côté des dossiers des entrées. webette lit alors toute la collection comme une seule entrée. Déplacez par exemple `Ma collection/01 Introduction.md` vers `Ma collection/index/01 Introduction.md`. [Vérifiez la liste sous l’introduction](/fr/features/navigation-and-indexes/#presenter-une-collection).
 
 ## Un template est introuvable
 
-Choisissez le dossier qui contient `webette.config.ts`. Vérifiez la casse et les extensions des fichiers. Pour `root: "_templates"` et `layout: "layout/post.hbs"`, le chemin complet est `_templates/layout/post.hbs`. [Comparez les cinq chemins](/fr/developers/first-site/#indiquer-ou-trouver-les-templates).
+Choisissez le dossier qui contient `webette.config.ts`. Vérifiez la casse et les extensions des fichiers. Pour `root: "_templates"` et `layout: "layout/entry.hbs"`, le chemin complet est `_templates/layout/entry.hbs`. [Comparez les cinq chemins](/fr/developers/first-site/#indiquer-ou-trouver-les-templates).
 
 Si le fichier existe, examinez aussi les [réglages de mise en page de la console](/fr/reference/site-settings/#mise-en-page). Ils peuvent remplacer un chemin de la configuration.
 

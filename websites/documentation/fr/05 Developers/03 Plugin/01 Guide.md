@@ -1,6 +1,6 @@
 # Écrire un plugin
 
-Ajoutons « 1 min de lecture » à **Mon article**. Le calcul se fera à chaque build. Le navigateur recevra le résultat dans le HTML.
+Ajoutons « 1 min de lecture » à **Mon entrée**. Le calcul se fera à chaque build. Le navigateur recevra le résultat dans le HTML.
 
 Partez du [thème de la leçon précédente](/fr/developers/templates/#verifier-le-theme) ou décompressez [Mon site (ZIP)](/assets/downloads/mon-site.zip) dans un dossier vide nommé `mon-site`, à côté du [dépôt webette](/fr/developers/first-site/#installer-le-moteur). Arrêtez l’aperçu.
 
@@ -8,7 +8,7 @@ Partez du [thème de la leçon précédente](/fr/developers/templates/#verifier-
 
 Un **plugin** est un module JavaScript que webette charge pendant le build. Un **hook** est une fonction que le moteur appelle à un moment précis de ce build.
 
-Pour estimer une durée, il faut tous les textes d’une page. `onScan` arrive trop tôt, le moteur connaît seulement les chemins. `transformBlock` reçoit les blocs un par un. **`transformEntry`** reçoit l’entrée avec tous ses blocs déjà traités, avant le rendu du template. C’est le [hook adapté à ce calcul](/fr/reference/write-a-plugin/#transformentry).
+Pour estimer une durée, il faut tous les blocs de texte d’une entrée. `onScan` arrive trop tôt, le moteur connaît seulement les chemins. `transformBlock` reçoit les blocs un par un. **`transformEntry`** reçoit l’entrée avec tous ses blocs déjà traités, avant le rendu du template. C’est le [hook adapté à ce calcul](/fr/reference/write-a-plugin/#transformentry).
 
 ## Décrire le plugin
 
@@ -55,7 +55,7 @@ Cette estimation compte les groupes de caractères séparés par des espaces dan
 
 Dans votre propre site, ajoutez le chemin du module au tableau `plugins` dans `webette.config.ts`. Le plugin s’exécute avec vos droits sur l’ordinateur. Lisez son code avant de l’activer.
 
-Pour l’exercice, remplacez **le fichier entier** par cette version. Le tableau `plugins` active le module. La section `images` reprend les [réglages imposés aux cartouches de format 2](/fr/reference/cartridge-format/#configuration-du-site) pour que vous puissiez ensuite partager le site.
+Dans le site du manuel, seul le tableau `plugins` est nouveau. Voici le fichier complet pour que vous puissiez le comparer au vôtre. Gardez les chemins que vous avez choisis pour vos templates.
 
 **`webette.config.ts`**
 
@@ -73,19 +73,10 @@ export default {
     },
     "default": {
       "wrapper": "wrapper/wrapper.hbs",
-      "layout": "layout/post.hbs",
+      "layout": "layout/entry.hbs",
       "index": "layout/index.hbs",
       "notFound": "layout/not-found.hbs",
       "accessForbidden": "layout/access-forbidden.hbs"
-    }
-  },
-  "images": {
-    "requiresImageEngine": true,
-    "quality": 87,
-    "sizes": {
-      "small": 360,
-      "medium": 880,
-      "large": 1280
     }
   },
   "plugins": [
@@ -101,7 +92,7 @@ export default {
 
 Le champ `readingMinutes` vient du plugin. Le bloc `{{#if}}` évite d’afficher une durée sur une page composée uniquement de photos.
 
-**`_templates/layout/post.hbs`**
+**`_templates/layout/entry.hbs`**
 
 ```hbs
 <article>
@@ -124,8 +115,8 @@ Depuis `webette`, lancez le build.
 bun run packages/engine/src/cli.ts build ../mon-site
 ```
 
-1. Dans `_public/_model/entries/articles/mon-article.json`, cherchez `"readingMinutes": 1`. Le résumé dans `site.json` ne contient pas ce champ.
-2. Dans `_public/articles/mon-article/index.html`, cherchez `1 min de lecture` sous le titre.
+1. Dans `_public/_model/entries/ma-collection/mon-entree.json`, cherchez `"readingMinutes": 1`. Le résumé dans `site.json` ne contient pas ce champ.
+2. Dans `_public/ma-collection/mon-entree/index.html`, cherchez `1 min de lecture` sous le titre.
 3. Pour vérifier le calcul, remplacez provisoirement `200` par `10` dans le plugin. Relancez le build. La durée augmente. Rétablissez `200` et relancez le build.
 
 Si le champ manque dans le JSON, [vérifiez le chargement du plugin](/fr/features/troubleshooting/#le-plugin-ne-fait-rien). Si seul le texte manque dans la page, vérifiez le layout et `entry.readingMinutes`.

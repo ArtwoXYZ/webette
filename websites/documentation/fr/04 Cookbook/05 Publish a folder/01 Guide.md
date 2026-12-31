@@ -7,9 +7,10 @@ Pour publier, il vous faut un hébergeur qui accepte des fichiers HTML. Sans hé
 1. Si vous connaissez l’adresse publique du site, saisissez-la dans **Réglages → Réglages du site → Informations du site**. Utilisez l’adresse complète, par exemple `https://example.org`. [À quoi sert cette adresse ?](/fr/features/sitemap-and-server-settings/#adresse-publique)
 2. Arrêtez **Test** avec **Stop**. Choisissez **Publier → Préparer une copie…**.
 3. Choisissez un emplacement **en dehors** du dossier du site. webette y génère une copie à neuf. Vous pouvez faire cette opération directement, même si vous n’avez pas cliqué sur **Générer**.
-4. Ouvrez la copie. Vous devez voir `index.html` au premier niveau, puis `articles/mon-article/index.html` pour l’exemple du manuel. Vos fichiers `.md`, le dossier `_model` et les brouillons restent sur votre ordinateur.
+4. Ouvrez la copie. Vous devez voir `index.html` au premier niveau, puis `ma-collection/mon-entree/index.html` pour l’exemple du manuel. Vos fichiers `.md`, le dossier `_model` et les brouillons restent sur votre ordinateur.
 
-Les pages [hors menu](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse) sont publiques. Vérifiez aussi les fichiers ajoutés par vos plugins, par exemple `feed.xml`.
+> [!WARNING]
+> Les pages [hors menu](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse) sont publiques. Vérifiez aussi les fichiers ajoutés par vos plugins, par exemple `feed.xml`.
 
 ## Envoyer les fichiers à un hébergeur
 
@@ -31,6 +32,6 @@ Pour annuler le dernier envoi, choisissez **Publier → Version précédente…*
 
 ## Vérifier la mise en ligne
 
-Ouvrez l’adresse publique dans une fenêtre privée, suivez le lien d’un article et rechargez la page. Une adresse inventée doit renvoyer une [erreur 404](/fr/features/sitemap-and-server-settings/#tester-une-erreur-404). Vérifiez que `/_model/site.json` et les adresses de vos brouillons restent inaccessibles.
+Ouvrez l’adresse publique dans une fenêtre privée, suivez le lien d’une entrée et rechargez la page. Une adresse inventée doit renvoyer une [erreur 404](/fr/features/sitemap-and-server-settings/#tester-une-erreur-404). Vérifiez que `/_model/site.json` et les adresses de vos brouillons restent inaccessibles.
 
 Vous utilisez le terminal ? [Générez une version complète](/fr/reference/command-line/#generer-le-site) avant tout transfert. Écartez `_model`, les journaux, les réglages et `nginx.conf`. N’envoyez `.htaccess` qu’après avoir vérifié [les réglages du serveur](/fr/features/sitemap-and-server-settings/#fichiers-pour-le-serveur).

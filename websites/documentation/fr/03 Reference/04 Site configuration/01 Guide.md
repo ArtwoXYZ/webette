@@ -14,7 +14,7 @@ export default {
     assets: { dir: "assets", publicBase: "/assets" },
     default: {
       wrapper: "wrapper/wrapper.hbs",
-      layout: "layout/post.hbs",
+      layout: "layout/entry.hbs",
       index: "layout/index.hbs",
       notFound: "layout/not-found.hbs",
       accessForbidden: "layout/access-forbidden.hbs",
@@ -24,7 +24,10 @@ export default {
 };
 ```
 
-Les extraits suivants sont des **champs de cet objet**. Remplacez la clé correspondante si elle existe. Pour distribuer le site sous forme de cartouche, utilisez la [configuration imposée par son format](/fr/reference/cartridge-format/#configuration-du-site), avec sa mise en forme exacte.
+Les extraits suivants sont des **champs de cet objet**. Remplacez la clé correspondante si elle existe.
+
+> [!NOTE]
+> Pour [distribuer le site en cartouche](/fr/reference/cartridge-format/#configuration-du-site), écrivez l’objet après `export default` en JSON, avec des guillemets doubles autour des clés et sans virgule finale. La console peut ainsi vérifier les chemins sans exécuter le fichier.
 
 ## Site et collections
 
@@ -35,11 +38,11 @@ Les extraits suivants sont des **champs de cet objet**. Remplacez la clé corres
 | `site.author` et champs personnels | Disponibles dans les templates. Gardez les mots de passe et jetons hors du modèle. |
 | `collections` | Règles par dossier. La clé ou son champ `path` correspond au chemin relatif avec son préfixe numérique éventuel. |
 
-Pour servir le dossier `Articles` à l’adresse `/journal/`, donnez-lui un nom et un slug explicites. Les adresses de ses articles changent aussi. Pour modifier uniquement un intitulé, utilisez [`name.webt`](/fr/features/names-and-descriptions/#changer-le-titre).
+Pour servir le dossier `Ma collection` à l’adresse `/journal/`, donnez-lui un nom et un slug explicites. Les adresses de ses entrées changent aussi. Pour modifier uniquement un intitulé, utilisez [`name.webt`](/fr/features/names-and-descriptions/#changer-le-titre).
 
 ```ts
 collections: {
-  journal: { path: "Articles", name: "Journal", slug: "journal" },
+  journal: { path: "Ma collection", name: "Journal", slug: "journal" },
 },
 ```
 
@@ -47,12 +50,12 @@ collections: {
 
 `sorting.type` vaut `"name"`, `"created"` ou `"updated"`. `sorting.order` vaut `"asc"` ou `"desc"`. Par défaut, le tri suit le nom en ordre croissant, préfixes numériques compris. `sorting.collections`, `sorting.entries` et `sorting.blocks` permettent de régler séparément chaque niveau.
 
-Pour montrer les articles révisés le plus récemment en premier, sans inverser leurs paragraphes, utilisez cette règle sur le site d’origine. `articles` est ici le slug de la collection.
+Pour montrer les entrées révisées le plus récemment en premier, sans inverser leurs paragraphes, utilisez cette règle sur le site d’origine. `ma-collection` est ici le slug de la collection.
 
 ```ts
 sorting: {
   entries: {
-    custom: [{ collection: "articles", type: "updated", order: "desc" }],
+    custom: [{ collection: "ma-collection", type: "updated", order: "desc" }],
   },
 },
 ```

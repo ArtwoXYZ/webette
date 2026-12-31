@@ -3,7 +3,8 @@
 // Match “créer une page” and “Créer ma page” as a phrase in either direction.
 const filler = /^(a|an|and|the|of|to|how|do|i|my|can|where|in|what|is|en|de|du|des|d|l|le|la|les|un|une|mon|ma|mes|avec|pour|comment|par|ou|c|est|quoi|je|veux)$/;
 const words = text => text.normalize("NFD").replace(/\p{M}/gu, "")
-  .toLowerCase().replace(/[^\p{L}\d]+/gu, " ").replace(/\bwebsite(s?)\b/g, "site$1").trim();
+  .toLowerCase().replace(/[^\p{L}\d]+/gu, " ").replace(/\bwebsite(s?)\b/g, "site$1")
+  .replace(/\bentries\b/g, "entry").replace(/\bindexes\b/g, "index").trim();
 
 function weight(field, term, points) {
   if (field.includes(" " + term + " ")) return points;

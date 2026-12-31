@@ -7,9 +7,10 @@ You’ll need a web host that accepts HTML files to publish your site. You can a
 1. If you know the public address of your site, enter it under **Settings → Site settings → Site details**. Give the full address, such as `https://example.org`. [What does this address do?](/features/sitemap-and-server-settings/#public-address)
 2. Press **Stop** to end the preview. Choose **Host → Prepare a copy…**.
 3. Choose a location **outside** the site folder. webette builds a fresh copy there. You can do this directly, even if you haven’t pressed **Build**.
-4. Open the copy. Look for `index.html` at the top level and `articles/my-article/index.html` for the sample article. Your source `.md` files, the `_model` folder and drafts stay on your computer.
+4. Open the copy. Look for `index.html` at the top level and `my-collection/my-entry/index.html` for the sample entry. Your source `.md` files, the `_model` folder and drafts stay on your computer.
 
-[Unlisted pages](/features/draft-ignore-and-unlisted/#share-a-page-by-address) are public. Also check files that plugins add, such as `feed.xml`.
+> [!WARNING]
+> [Unlisted pages](/features/draft-ignore-and-unlisted/#share-a-page-by-address) are public. Also check files that plugins add, such as `feed.xml`.
 
 ## Upload to a web host
 
@@ -31,6 +32,6 @@ To undo the last transfer, choose **Host → Previous version…**, review the l
 
 ## Check the live site
 
-Open the public address in a private window, follow a link to an article and reload the page. A made-up address should return a [404 error](/features/sitemap-and-server-settings/#test-a-404). Check that `/_model/site.json` and the addresses of your drafts are inaccessible.
+Open the public address in a private window, follow a link to an entry and reload the page. A made-up address should return a [404 error](/features/sitemap-and-server-settings/#test-a-404). Check that `/_model/site.json` and the addresses of your drafts are inaccessible.
 
 Using a terminal? [Run a full build](/reference/command-line/#build-the-site) before uploading. Leave out `_model`, logs, settings and `nginx.conf`. Include `.htaccess` only after checking [the server settings](/features/sitemap-and-server-settings/#server-files).

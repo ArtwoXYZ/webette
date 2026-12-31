@@ -1,15 +1,15 @@
 # Contexte des templates
 
-Le **contexte** est l’objet que le moteur passe à Handlebars pour une page. Sur `/articles/`, `entries` est la liste des articles. Sur `/articles/mon-article/`, `entry` désigne l’article ouvert et `blocks` permet d’afficher son contenu.
+Le **contexte** est l’objet que le moteur passe à Handlebars pour produire une page HTML. Sur l’index `/ma-collection/`, `entries` contient la liste des entrées. Sur `/ma-collection/mon-entree/`, `entry` désigne l’entrée **Mon entrée** et `blocks` contient ses blocs.
 
 ## Contexte commun
 
 | Expression | Données |
 | --- | --- |
 | `site` | Champs de `site` dans la configuration, plus `createdAt`, `updatedAt` et `fingerprint`. |
-| `entry` | Page courante. Sur un index automatique, parfois seulement `name` et `route`. |
+| `entry` | L’entrée ou l’index en cours de rendu. Pour un index automatique, cet objet peut se limiter à `name` et `route`. |
 | `collections` | Collections du site. La liste de l’accueil est filtrée. |
-| `model` | [Modèle complet](/fr/reference/model-and-history/#retrouver-une-page), y compris les pages hors menu. Pour les liens publics, préférez [`menu`](/fr/reference/navigation-plans/#menu-automatique). |
+| `model` | [Modèle complet](/fr/reference/model-and-history/#retrouver-les-entrees-et-les-index), y compris les entrées hors menu. Pour les liens publics, préférez [`menu`](/fr/reference/navigation-plans/#menu-automatique). |
 | `layoutName`, `buildTime` | Nom du partial choisi pour la page et date du build. |
 | `templates.assetsBase` | Base publique des ressources du thème, si elle existe. |
 | `iconsHead`, `liveReloadScript` | Balises des icônes et script qui recharge l’aperçu. |
@@ -42,12 +42,12 @@ Les doubles accolades échappent le texte. Les triples insèrent du HTML tel que
 
 ## Entrée
 
-`entry` donne notamment `name`, `description`, `tags`, `route` et les champs ajoutés par les plugins. `collection` existe si la page appartient à une rubrique. La liste `blocks` écarte les blocs marqués `skipRender`. `entry.blocks` conserve les données que la boucle habituelle laisse de côté.
+`entry` donne notamment `name`, `description`, `tags`, `route` et les champs ajoutés par les plugins. `collection` existe si l’entrée appartient à une collection. La liste `blocks` écarte les blocs marqués `skipRender`. `entry.blocks` conserve les données que la boucle habituelle laisse de côté.
 
-`prevEntry` et `nextEntry` reprennent l’ordre des entrées visibles. Le premier article n’a pas de précédent, le dernier n’a pas de suivant. Essayez ce bloc après `{{> blocks}}` dans `layout/post.hbs` avec [deux articles](/fr/cookbook/write-a-first-post/#creer-un-deuxieme-article).
+`prevEntry` et `nextEntry` reprennent l’ordre des entrées visibles. La première n’a pas d’entrée précédente, la dernière n’a pas d’entrée suivante. Essayez ce bloc après `{{> blocks}}` dans `layout/entry.hbs` avec [deux entrées](/fr/cookbook/write-a-first-post/#creer-une-deuxieme-entree).
 
 ```hbs
-<nav aria-label="Autres articles">
+<nav aria-label="Autres entrées">
   {{#if prevEntry}}
     <a href="{{prevEntry.route}}">← {{displayName prevEntry}}</a>
   {{/if}}
@@ -60,8 +60,8 @@ Les doubles accolades échappent le texte. Les triples insèrent du HTML tel que
 ## Index et tags
 
 - L’accueil reçoit `rootEntries` et `collections`. Une boucle sur `collections` peut ensuite lire les `entries` de chaque collection.
-- L’index d’une rubrique reçoit `collection` et `entries`. Ces listes destinées aux lecteurs omettent les pages hors menu.
-- Les deux index reçoivent aussi `blocks` si l’auteur a créé un [dossier `index`](/fr/features/navigation-and-indexes/#introduire-une-rubrique).
+- L’index d’une collection reçoit `collection` et `entries`. Ces listes destinées aux lecteurs omettent les entrées hors menu.
+- Les deux index reçoivent aussi `blocks` si l’auteur a créé un [dossier `index`](/fr/features/navigation-and-indexes/#presenter-une-collection).
 - L’index des tags reçoit `tags`. La page d’un tag reçoit `tag` et `entries`. [Voir les layouts de tags](/fr/features/tags-and-dates/#creer-les-pages-de-tags).
 
 ## Choix du layout
@@ -73,17 +73,17 @@ custom: {
   index: {
     root: "layout/home.hbs",
     collections: "layout/section.hbs",
-    collection: { articles: "layout/archive.hbs" },
+    collection: { "ma-collection": "layout/archive.hbs" },
   },
-  entry: { "articles/mon-article": "layout/article.hbs" },
+  entry: { "ma-collection/mon-entree": "layout/project.hbs" },
 },
 ```
 
 | Page | Ordre des règles dans `templates` |
 | --- | --- |
 | `/` | `custom.index.root` puis `default.index` |
-| `/articles/` | `custom.index.collection.articles`, `custom.index.collections` puis `default.index` |
-| `/articles/mon-article/` | `custom.entry["articles/mon-article"]` puis `default.layout` |
+| `/ma-collection/` | `custom.index.collection["ma-collection"]`, `custom.index.collections` puis `default.index` |
+| `/ma-collection/mon-entree/` | `custom.entry["ma-collection/mon-entree"]` puis `default.layout` |
 | `/ma-page/` à la racine | `default.layout` |
 
 Les clés de collection et d’entrée sont des slugs. La clé d’entrée combine les deux slugs, sans `/` au début ou à la fin. Pour essayer une seule règle, [changez le layout de l’accueil](/fr/cookbook/change-the-home-page/#affecter-le-layout-a-l-accueil).

@@ -48,7 +48,7 @@ Chaque hook est facultatif et peut être asynchrone. Pour un même objet, webett
 
 ## transformEntry
 
-`transformEntry(entry, ctx)` reçoit tous les blocs transformés de l’entrée. Pour une page à la racine, `ctx.collection.id` vaut `"__root__"`. Les dossiers `index` passent aussi par ce hook. `entry.isIndex` permet de les reconnaître. [Ajouter un champ à l’entrée](/fr/developers/plugin/#calculer-la-duree).
+`transformEntry(entry, ctx)` reçoit l’entrée une fois ses blocs transformés. Pour une entrée hors collection, `ctx.collection.id` vaut `"__root__"`. Les dossiers `index` passent aussi par ce hook. `entry.isIndex` permet de les reconnaître. [Ajouter un champ à l’entrée](/fr/developers/plugin/#calculer-la-duree).
 
 Après ces hooks, webette finalise le Markdown, calcule l’historique, trie et exporte les données. Un [export du modèle seul](/fr/reference/command-line/#exporter-les-donnees) s’arrête ici.
 
@@ -60,7 +60,7 @@ Après ces hooks, webette finalise le Markdown, calcule l’historique, trie et 
 
 `onGeneratePages(site, ctx)` s’exécute après les pages ordinaires et les pages de tags, avant le sitemap. Les routes sont déjà attribuées.
 
-- `await ctx.renderPage({ route, layoutName, context })` place `index.html` à l’adresse choisie. `layoutName` est le nom du partial, par exemple `post` pour `layout/post.hbs`. Les champs facultatifs de `context` complètent le [contexte de base](/fr/reference/template-context/#contexte-commun). `layoutName` reste prioritaire.
+- `await ctx.renderPage({ route, layoutName, context })` place `index.html` à l’adresse choisie. `layoutName` est le nom du partial, par exemple `entry` pour `layout/entry.hbs`. Les champs facultatifs de `context` complètent le [contexte de base](/fr/reference/template-context/#contexte-commun). `layoutName` reste prioritaire.
 - `await ctx.writeOutput("credits.txt", texte)` écrit une chaîne ou des octets sous un chemin relatif. Les deux fonctions refusent une destination déjà occupée et déclarent leur résultat pour le nettoyage.
 
 ### Créer une page
@@ -98,7 +98,7 @@ pluginConfig: { credits: { title: "Crédits" } },
 
 Après un build, `_public/credits/index.html` contient le titre **Crédits** et `_public/credits.txt` contient **Mon site**. Ajoutez un lien vers `/credits/` dans votre wrapper. La nouvelle page n’est pas une entrée du menu automatique.
 
-Pour produire un fichier que le navigateur pourra lire, [créez la liste des articles en JSON](/fr/cookbook/search-articles/#ecrire-la-liste-au-build).
+Pour produire un fichier que le navigateur pourra lire, [créez la liste des entrées en JSON](/fr/cookbook/search-articles/#ecrire-la-liste-au-build).
 
 ## onBuilt
 

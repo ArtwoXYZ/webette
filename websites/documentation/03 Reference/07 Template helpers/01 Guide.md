@@ -16,12 +16,12 @@ The available objects depend on the [page context](/reference/template-context/#
 
 ## Entries and collections
 
-`withEntry` and `withCollection` look up a target by slug, ID or route. Inside the block, `this` is the result. If two articles have the same slug, supply the whole route. A missing target produces no output.
+`withEntry` and `withCollection` look up a target by slug, ID or route. Inside the block, `this` is the result. If two entries have the same slug, supply the whole route. A missing target produces no output.
 
-On the home page of [My site](/concept/start/#open-the-sample-cartridge), this code produces a “My article” link followed by “· Articles”. Inside `withEntry`, `@collection` is the section the entry belongs to.
+On the home page of [My site](/concept/start/#open-the-sample-cartridge), this code produces a “My entry” link followed by “· My collection”. Inside `withEntry`, `@collection` is the collection the entry belongs to.
 
 ```hbs
-{{#withEntry "/articles/my-article/"}}
+{{#withEntry "/my-collection/my-entry/"}}
   <a href="{{route}}">{{displayName this}}</a>
   {{#if @collection}} · {{displayName @collection}}{{/if}}
 {{/withEntry}}
@@ -33,7 +33,7 @@ For nested links, see [`menu` and its options](/reference/navigation-plans/#auto
 
 - `upper` and `lower` change the case of the whole string. `capitalize` uppercases the first letter. `titleCase` works word by word.
 - `{{truncate entry.description 90}}` keeps up to 90 characters and adds a period when it cuts text.
-- `{{match "Article 24" "([0-9]+)"}}` returns `24`. A third argument sets the regex flags. The result is the first captured group, the full match if there’s no group, or an empty string on failure.
+- `{{match "Entry 24" "([0-9]+)"}}` returns `24`. A third argument sets the regex flags. The result is the first captured group, the full match if there’s no group, or an empty string on failure.
 - `safe` inserts raw HTML. `nl2br` converts line breaks to `<br>` and passes through other HTML. Reserve both for trusted content. To keep line breaks in plain text, use `{{content.raw}}` and `white-space: pre-line` in CSS.
 
 ## Dates and calculations

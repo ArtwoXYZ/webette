@@ -9,7 +9,7 @@ Une cartouche est un ZIP dont le premier niveau est le dossier du site. Quand vo
 | [Format 1](/assets/downloads/mon-site.zip) | `"format": 1`. Omettez la clé `plugins`. Textes, images, polices, templates et CSS. |
 | [Format 2](/assets/downloads/mon-site-plugin.zip) | `"format": 2` et un tableau `plugins` non vide, sans doublons. La console présente la liste et demande une seule validation pour le projet entier à chaque insertion. |
 
-Le format 2 autorise aussi les scripts du navigateur sous `_templates/assets/` et les fichiers audio et vidéo. Les deux formats permettent un guide. Un ZIP de [plugin seul](/fr/reference/write-a-plugin/#distribuer-un-plugin) s’installe manuellement dans un site.
+Le format 2 autorise aussi les scripts du navigateur dans le dossier défini par `templates.assets.dir` et les fichiers audio et vidéo. Les deux formats permettent un guide. Un ZIP de [plugin seul](/fr/reference/write-a-plugin/#distribuer-un-plugin) s’installe manuellement dans un site.
 
 ## Manifeste
 
@@ -30,26 +30,43 @@ Le PNG de l’étiquette doit peser au plus 1 Mio et mesurer au plus 1 600 × 1 
 
 ## Configuration du site
 
-La console attend la sortie exacte de [starterConfig](https://tangled.org/artwo.xyz/webette/blob/main/packages/app/src/shared/cartridge.ts) pour `title`, `lang` et les plugins déclarés. Les fins de ligne Windows sont acceptées. Conservez les espaces et le retour à la ligne final. La [commande avec --config](/fr/developers/cartridge/#verifier-la-configuration) affiche ce fichier.
+Dans une cartouche, `webette.config.ts` contient `export default` suivi d’un objet JSON. Le point-virgule final est facultatif. Utilisez des guillemets doubles pour les clés et les chaînes. L’ordre des clés et l’indentation sont libres.
 
-Les deux formats utilisent `_templates`, publient ses assets sous `/assets` et désactivent la génération de pages de tags. Le format 2 active le moteur d’images, fixe la qualité à 87 et les trois largeurs à 360, 880 et 1 280 pixels. Il déclare chaque plugin par son chemin. Les destinataires peuvent ensuite modifier leur copie.
+La console lit cet objet sans exécuter le fichier. Si votre configuration TypeScript contient des imports, des fonctions ou des calculs, remplacez-les par leurs valeurs dans la copie à distribuer. La [commande `--config`](/fr/developers/cartridge/#verifier-la-configuration) affiche un exemple.
+
+| Clé | Ce que vérifie webette |
+| --- | --- |
+| `site.title` et `site.lang` | Les valeurs correspondent à `title` et `lang` du manifeste. |
+| `templates.root` | Le dossier du thème se trouve dans le site. |
+| `templates.default` | Les cinq rôles `wrapper`, `layout`, `index`, `notFound` et `accessForbidden` désignent des fichiers `.hbs` du thème. |
+| `templates.custom` | Chaque [layout associé à un index ou à une entrée](/fr/reference/template-context/#choix-du-layout) existe aussi dans le thème. |
+| `plugins` | Les identifiants et leur ordre correspondent au manifeste. Chaque module a son `README.md`. |
+
+Les chemins des templates partent de `templates.root`. Le moteur charge les layouts placés directement dans `layout/`. Vous choisissez leurs noms. Avec `"root": "_theme"` et `"layout": "layout/project.hbs"`, incluez `_theme/layout/project.hbs`. Le wrapper peut se trouver ailleurs dans le thème.
+
+Conservez vos [options de site](/fr/reference/site-configuration/#templates-et-assets), par exemple les tailles d’images, le tri ou `pluginConfig`. Gardez les scripts destinés au navigateur dans le dossier des assets, séparés des plugins.
+
+### Identifiants des plugins
+
+- Avec une liste de chemins, le nom du fichier sans `.js` donne l’identifiant. Ainsi, `_plugins/reading-time/reading-time.js` correspond à `reading-time`.
+- Avec `"plugins": { "dir": "_plugins" }`, le nom du sous-dossier donne l’identifiant. Placez un seul module `.js` dans chaque sous-dossier et inscrivez les identifiants dans le manifeste par ordre alphabétique.
 
 ## Fichiers à inclure
 
-En plus de la configuration, du manifeste et de l’étiquette, ces fichiers doivent être présents et non vides.
+Incluez un `README.md` à la racine, la configuration, le manifeste, l’étiquette et les templates déclarés. Ces fichiers doivent être présents et non vides. Voici les chemins choisis pour le thème du manuel.
 
 ```text
 README.md
 _templates/wrapper/wrapper.hbs
 _templates/layout/index.hbs
-_templates/layout/post.hbs
+_templates/layout/entry.hbs
 _templates/layout/not-found.hbs
 _templates/layout/access-forbidden.hbs
 ```
 
 - Les deux formats acceptent `.md`, `.txt`, `.webt`, `.hbs`, `.css`, `.woff2`, `.jpg`, `.jpeg`, `.png`, `.webp`, `.gif`, `.avif` et `.ico`.
 - En format 2, ajoutez si besoin `.mp4`, `.webm`, `.mp3`, `.wav`, `.ogg`, `.flac`, `.m4a` ou `.aac`. Les SVG admis sont `_logo/icone.svg`, `_logo/logo.svg` et `_logo/symbole.svg`. Les scripts du navigateur se terminent par `.js`.
-- Dans `_plugins/reading-time`, seuls `reading-time.js`, `README.md`, `LICENSE.txt` et `NOTICE.txt` sont admis. Adaptez le nom du module à chaque identifiant. Le moteur attend le [README du plugin](/fr/developers/plugin/#decrire-le-plugin) pour le charger. Regroupez ses dépendances dans le module avant distribution.
+- Dans chaque dossier de `_plugins`, placez le module et son [README](/fr/developers/plugin/#decrire-le-plugin). Vous pouvez aussi y inclure `LICENSE.txt` et `NOTICE.txt`. Regroupez les dépendances dans le module avant distribution.
 
 ## Guide du site
 
@@ -58,6 +75,8 @@ La console cherche les fichiers Markdown dans `_guide/fr` si elle est en frança
 Classez-les par numéro. La console lit les 32 premiers fichiers `.md` admissibles, avec un budget total de 64 Kio. Donnez à chaque page un titre `#` en première ligne et du texte en dessous. À défaut de titre, le nom du fichier sert de libellé. [Exemple de guide](/fr/developers/cartridge/#guider-la-premiere-modification).
 
 ## ZIP refusé
+
+Si une cartouche récente est refusée, ouvrez **Réglages → Mises à jour** dans la console. Les premières Nightly ne reconnaissaient que les noms des templates fournis en exemple.
 
 Si la [commande de création](/fr/developers/cartridge/#creer-le-zip) indique que l’en-tête du plugin est incomplet, vérifiez les lignes `Name`, `Version`, `Author` et `License` du [README](/fr/developers/plugin/#decrire-le-plugin). Placez-les ensemble, sans ligne vide entre elles. Le script détecte ce problème avant l’écriture du ZIP. Un fichier ZIP créé par un autre outil peut s’insérer et donner un site où ce plugin manque.
 

@@ -6,7 +6,7 @@ The activity log records previews and builds. Use it to find the file that stopp
 
 Under **Settings → Activity log**, find the most recent preview or build. Start with the first error for that operation. It often gives a path and, for templates, a line number. Fix the source and save it. If the preview has stopped, press **Test** again.
 
-If the build succeeded, check warnings too. When webette [skips the reading time plugin](/features/troubleshooting/#the-plugin-does-nothing), the article appears without a duration under the title.
+If the build succeeded, check warnings too. When webette [skips the reading time plugin](/features/troubleshooting/#the-plugin-does-nothing), the entry appears without a duration under the title.
 
 ## Terminal
 

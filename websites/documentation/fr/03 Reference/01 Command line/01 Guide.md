@@ -23,7 +23,7 @@ Ouvrez l’adresse affichée. Enregistrez une modification pour actualiser la pa
 | `--no-include-drafts` | Masque les brouillons. Ne combinez pas les deux options. |
 | `--share` | Ouvre l’aperçu aux autres appareils du réseau. Par défaut, seul cet ordinateur y accède. |
 
-Sur un réseau de confiance, combinez `--share` et `--no-include-drafts` pour montrer un travail en cours. Les [pages hors menu](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse) restent accessibles par leur adresse.
+Sur un réseau de confiance, combinez `--share` et `--no-include-drafts` pour montrer un travail en cours. Les [entrées hors menu](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse) restent accessibles par leur adresse.
 
 ## Générer le site
 
@@ -39,7 +39,7 @@ Le build complet écrit par défaut dans `../mon-site/_public`, exclut les broui
 bun run packages/engine/src/cli.ts build ../mon-site --export-model-only
 ```
 
-`--export-model-only` remplace [les données de _model](/fr/reference/model-and-history/#retrouver-une-page) et laisse les pages HTML précédentes en place. Remplacez cette option par `--skip-content` pour exporter la structure sans lire le contenu des blocs. Relancez un build complet pour actualiser le site.
+`--export-model-only` remplace [les données de _model](/fr/reference/model-and-history/#retrouver-les-entrees-et-les-index) et laisse les pages HTML précédentes en place. Remplacez cette option par `--skip-content` pour exporter la structure sans lire le contenu des blocs. Relancez un build complet pour actualiser le site.
 
 ## Aide et diagnostic
 

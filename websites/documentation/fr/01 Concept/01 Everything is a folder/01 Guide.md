@@ -1,28 +1,35 @@
-# Ajouter une page au menu
+# Créer une entrée hors collection
 
-Gardez le dossier `mon-site` de la [première leçon](/fr/concept/start/#ouvrir-la-cartouche-du-manuel). Si l’aperçu est arrêté, cliquez sur **Test**, puis sur **Site web**. Sur l’accueil, vous voyez le lien **Articles**. On va ajouter **Ma page** à côté.
+Une page de contact peut avoir sa place dans le menu, à côté de **Ma collection**. Pour la créer, vous allez ajouter une **entrée hors collection** directement dans le dossier du site. Nous l’appellerons **Ma page** dans cet exemple.
+
+Reprenez [le site du manuel](/fr/concept/start/#reprendre-demain). Si l’aperçu est arrêté, cliquez sur **Test**, puis sur **Site web**.
 
 ## Créer Ma page
 
-1. Cliquez sur **Dossier** pendant le test. Créez un dossier `Ma page` à côté de `Articles` et de `index`.
-2. Dans votre éditeur, créez un fichier texte et écrivez la phrase ci-dessous.
-3. Enregistrez-le dans `Ma page` sous le nom `01 Texte.md`. Si l’éditeur propose un type de fichier, choisissez **Tous les fichiers** pour éviter qu’il ajoute `.txt`.
+1. Dans la console, cliquez sur **Dossier**. Dans `mon-site`, créez le dossier `Ma page` à côté de `Ma collection` et de `index`.
+2. Dans un éditeur de texte brut, écrivez la phrase ci-dessous. Avec TextEdit, passez en mode texte avant d’écrire.
+3. Enregistrez le fichier dans `Ma page` sous le nom `01 Texte.md`. Si l’éditeur propose un type de fichier, choisissez **Tous les fichiers**.
 
 ```md
 Vous pouvez me joindre à bonjour@example.org.
 ```
 
-Ouvrez **Ma page** depuis l’accueil. Le titre vient du dossier, la phrase vient du fichier. Dans la barre d’adresse, le chemin se termine par `/ma-page/`. Le menu de cette cartouche reprend les noms des dossiers automatiquement.
+> [!NOTE]
+> `01 Texte.txt` fonctionne aussi. Par défaut, webette lit les fichiers `.txt` comme du [Markdown](/fr/features/augmented-markdown/#ecrire-du-texte).
+
+Ouvrez **Ma page** depuis l’accueil. Le dossier donne son titre à l’entrée. Le fichier fournit son premier **bloc**, celui qui contient votre adresse de contact. Dans le navigateur, l’adresse de la page se termine par `/ma-page/`.
 
 ## Enregistrer le bon fichier
 
-Le nom complet compte. Dans `01 Texte.md`, le `01` donne l’ordre, l’espace sépare le numéro du nom et `.md` indique à webette que vous écrivez en [Markdown](/fr/features/augmented-markdown/#ecrire-du-texte).
+Regardez le nom `01 Texte.md`. Le numéro `01` donne la position du bloc. `Texte` est son nom. La fin du nom, `.md`, est l’**extension** du fichier.
 
-Si vous voyez `01 Texte.md.txt`, retirez le `.txt` final. Avec TextEdit, passez en texte brut avant d’enregistrer. Si votre ordinateur masque la fin du nom, consultez les propriétés du fichier. Gardez cette règle pour `description.webt` et `draft.webt` dans les leçons suivantes.
+Certains éditeurs ajoutent `.txt` au nom que vous avez saisi. Si vous obtenez `01 Texte.md.txt`, le texte s’affiche quand même. Vous pouvez retirer le dernier `.txt` pour retrouver le nom utilisé dans ce manuel.
+
+Pour vérifier le nom complet d’un fichier, faites un clic droit sur celui-ci et ouvrez **Propriétés** ou **Lire les informations**. C’est particulièrement utile pour les fichiers de réglage dont le nom doit se terminer par `.webt`.
 
 ## Lire un chemin
 
-Dans le manuel, `Ma page/01 Texte.md` signifie « ouvrez le dossier Ma page, puis le fichier 01 Texte.md ». On part toujours du **dossier du site**, celui qui contient `webette.config.ts`.
+`Ma page/01 Texte.md` indique comment retrouver le bloc. Partez du **dossier du site**, celui qui contient `webette.config.ts`. Ouvrez ensuite `Ma page`, puis `01 Texte.md`. Voici les fichiers qui nous intéressent dans `mon-site`.
 
 ```text
 mon-site/
@@ -30,21 +37,20 @@ mon-site/
 │   └── 01 Accueil.md
 ├── Ma page/
 │   └── 01 Texte.md
-├── Articles/
-│   └── 01 Mon article/
+├── Ma collection/
+│   └── 01 Mon entrée/
 │       └── 01 Texte.md
 ├── _templates/
 └── webette.config.ts
 ```
 
-Cette vue laisse de côté les fichiers de la cartouche. Les deux fichiers `01 Texte.md` ont le même nom. Chacun appartient à la page qui le contient.
+Les deux blocs appelés `01 Texte.md` appartiennent à deux entrées différentes. Modifier le bloc de **Ma page** laisse celui de **Mon entrée** intact.
 
-## Une page ou une rubrique ?
+## Ajouter un bloc ou une entrée ?
 
-- **Ma page** contient directement du texte. C’est une **entrée**, une page avec sa propre adresse. Ajoutez-y un fichier `02 Suite.md`. Son texte vient sous le premier, sur la même page. Chaque fichier forme un **bloc**.
-- **Articles** contient des dossiers de pages. C’est une **collection**. L’adresse `/articles/` en donne la liste.
-- **index** contient le texte de l’accueil. Pour ajouter une introduction au-dessus de la liste des articles, [créez un index dans Articles](/fr/features/navigation-and-indexes/#introduire-une-rubrique).
+Dans `Ma page`, créez `02 Suite.md` et écrivez « Je réponds le mercredi. » Enregistrez. La phrase apparaît sous la première, à la même adresse. L’entrée **Ma page** contient maintenant deux blocs.
 
-> Si un fichier texte se retrouve directement dans `Articles`, la rubrique devient une page et ses sous-dossiers sont regroupés sur cette page. [Rétablir la liste des articles](/fr/features/troubleshooting/#les-articles-sont-sur-une-seule-page).
+Pour afficher un autre texte à sa propre adresse, donnez-lui son propre dossier. C’est ce que vous allez faire dans `Ma collection` en [créant une deuxième entrée](/fr/cookbook/write-a-first-post/#creer-une-deuxieme-entree) à côté de `01 Mon entrée`.
 
-Vous pouvez maintenant [ajouter un deuxième article](/fr/cookbook/write-a-first-post/#creer-un-deuxieme-article) dans la rubrique existante.
+> [!TIP]
+> Pour écrire au-dessus de la liste des entrées, placez le bloc [dans `Ma collection/index`](/fr/features/navigation-and-indexes/#presenter-une-collection). Un bloc de texte placé directement dans `Ma collection` transformerait la collection en entrée.

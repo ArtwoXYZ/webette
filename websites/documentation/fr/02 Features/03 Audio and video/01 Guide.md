@@ -1,6 +1,6 @@
 # Ajouter du son ou une vidéo
 
-Dans [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel), ouvrez `Articles/01 Mon article`. Déposez-y un enregistrement MP3 ou une vidéo MP4. Le thème du manuel sait déjà les lire.
+Dans [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel), ouvrez `Ma collection/01 Mon entrée`. Déposez-y un enregistrement MP3 ou une vidéo MP4. Le thème du manuel sait déjà les lire.
 
 ## Placer le lecteur
 
@@ -12,7 +12,7 @@ Pour alterner une présentation, le lecteur et une transcription, numérotez les
 03 Transcription.md
 ```
 
-Dans **Test → Site web → Articles → Mon article**, démarrez la lecture puis avancez au milieu du fichier. Gardez une transcription pour les paroles et prévoyez des sous-titres pour les dialogues. Testez le média dans les navigateurs de vos lecteurs.
+Dans **Test → Site web → Ma collection → Mon entrée**, démarrez la lecture puis avancez au milieu du fichier. Gardez une transcription pour les paroles et prévoyez des sous-titres pour les dialogues. Testez le média dans les navigateurs de vos lecteurs.
 
 ## Ajouter les contrôles au thème
 

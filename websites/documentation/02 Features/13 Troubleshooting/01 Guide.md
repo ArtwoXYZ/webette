@@ -19,13 +19,13 @@ Check that it contains a text file or an image. An empty folder isn’t enough. 
 
 Try the address of the page. If it opens, your theme may use a [manual list of links](/reference/navigation-plans/#manual-list). Add the link to it.
 
-## All articles appear on one page
+## Several entries appear on one page
 
-A content file has probably turned the section into a page. For example, move `Articles/01 Introduction.md` to `Articles/index/01 Introduction.md`. [Check the list below the introduction](/features/navigation-and-indexes/#introduce-a-section).
+Check for a content file directly inside the collection, next to the entry folders. It can cause webette to read the whole collection as one entry. For example, move `My collection/01 Introduction.md` to `My collection/index/01 Introduction.md`. [Look for the list below the introduction](/features/navigation-and-indexes/#introduce-a-collection).
 
 ## A template is missing
 
-Select the folder containing `webette.config.ts`. Check capitalization and file extensions. With `root: "_templates"` and `layout: "layout/post.hbs"` the full path is `_templates/layout/post.hbs`. [Compare the five paths](/developers/first-site/#tell-webette-where-to-find-the-templates).
+Select the folder containing `webette.config.ts`. Check capitalization and file extensions. With `root: "_templates"` and `layout: "layout/entry.hbs"` the full path is `_templates/layout/entry.hbs`. [Compare the five paths](/developers/first-site/#tell-webette-where-to-find-the-templates).
 
 If the file exists, check the [template settings in the console](/reference/site-settings/#page-layout) too. They can override a configuration path.
 

@@ -1,34 +1,34 @@
 # Organize menus and indexes
 
-Open [My site](/concept/start/#open-the-sample-cartridge). The **menu** on the home page links to Articles. Follow that link. The page that lists your articles is the **collection index**. The list grows when you add a new article folder.
+Open [My site](/concept/start/#open-the-sample-cartridge). Click **My collection** in the **menu** on the home page. The **collection index** lists the entries in the collection. Add an entry and its link will appear here.
 
-## Introduce a section
+## Introduce a collection
 
-1. Open `Articles` and create an `index` folder next to `01 My article`.
-2. Save the text below in `Articles/index/01 Introduction.md`.
-3. In **Test → Website**, open **Articles**.
+1. Open `My collection` and create an `index` folder next to `01 My entry`.
+2. Save the text below in `My collection/index/01 Introduction.md`.
+3. In **Test → Website**, open **My collection**.
 
 ```md
 This is where I write about the plants I grow in my kitchen.
 ```
 
-The sentence appears between the **Articles** heading and the first link. The menu has no extra “index” link.
+The sentence appears between the **My collection** heading and the first link. The menu has no extra “index” link.
 
 ```text
-Articles/
+My collection/
 ├── index/
 │   └── 01 Introduction.md
-└── 01 My article/
+└── 01 My entry/
     └── 01 Text.md
 ```
 
-If the list vanishes, check the file location. Text directly inside `Articles` can turn the collection into [a page with groups of blocks](/concept/everything-is-a-folder/#one-page-or-a-section). The `index` folder lets you introduce a section while keeping its list.
+If the list disappears, check the file location. A text file directly inside `My collection` can turn the collection into an **entry**. Its subfolders then become groups of blocks. Move the introduction into `My collection/index` to bring the list back.
 
 ## Choose the menu links
 
-- To [add My page](/concept/everything-is-a-folder/#create-my-page) to the home page, create its folder next to `Articles`.
-- To show **My writing** in place of **Articles**, enter the new title in `Articles/name.webt`. The address stays `/articles/`.
-- To reorder the articles, [number their folders](/cookbook/write-a-first-post/#change-the-order). To remove an article from the list while keeping its URL, [add `unlisted.webt`](/features/draft-ignore-and-unlisted/#share-a-page-by-address).
+- To [add My page](/concept/everything-is-a-folder/#create-my-page) to the home page, create its folder next to `My collection`.
+- To show **My writing** in place of **My collection**, enter the new title in `My collection/name.webt`. The address stays `/my-collection/`.
+- To reorder the entries, [number their folders](/cookbook/write-a-first-post/#change-the-order). To remove an entry from the list while keeping its URL, [add `unlisted.webt`](/features/draft-ignore-and-unlisted/#share-a-page-by-address).
 
 ## Hand-pick links
 

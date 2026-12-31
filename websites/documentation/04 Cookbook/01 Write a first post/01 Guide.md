@@ -1,11 +1,13 @@
-# Write an article
+# Add an entry to a collection
 
-Return to [My site](/concept/start/#come-back-tomorrow). Start **Test** if needed, then choose **Website → Articles**. The list has one article, **My article**. Leave it open.
+So far, the index for **My collection** has just one link, **My entry**. Add **My other entry** and you’ll have two links on the index, one for each entry.
 
-## Create a second article
+Reopen [My site](/concept/start/#come-back-tomorrow). Start **Test** if needed, then choose **Website → My collection**. Leave this index open in your browser.
 
-1. Press **Folder** on the console. Inside `Articles`, create `02 My other article` next to `01 My article`.
-2. Save the text below in `Articles/02 My other article/01 Text.md`.
+## Create a second entry
+
+1. Press **Folder** in the console. Inside `My collection`, create `02 My other entry` next to `01 My entry`.
+2. Give this entry its first block. Save the text below in `My collection/02 My other entry/01 Text.md`.
 
 ```md
 I’ve started growing vegetables on the balcony.
@@ -15,24 +17,27 @@ I’ve started growing vegetables on the balcony.
 Three seeds have sprouted in an **egg carton**.
 ```
 
-Open **My other article** from the list. The folder supplies the page title. Two `#` characters create a subheading and the double asterisks make words bold. This is [Markdown](/features/augmented-markdown/#write-text).
+Open **My other entry** from the index. The title comes from the entry name. Everything below it, including the subheading, comes from one block. In [Markdown](/features/augmented-markdown/#write-text), two `#` characters create a subheading and double asterisks make words bold.
 
 ## Add a summary
 
-[Create `description.webt`](/concept/everything-is-a-folder/#check-the-file-name) next to `01 Text.md`. This small file tells the site how to present the article. Write a single sentence in plain text.
+A summary describes the entry. The sample theme shows it below the entry title on the collection index. Create `description.webt` next to `01 Text.md` and write this sentence in plain text.
 
 ```text
 News from my seedlings.
 ```
 
-Go back to **Articles**. The sentence appears under **My other article** in the list. The body of the article stays the same.
+Return to **My collection**. The summary appears under **My other entry**. Open the entry and check that its text hasn’t changed.
 
-![Only My other article has the summary “News from my seedlings.” in the list.](block: 02 Articles.png)
+> [!TIP]
+> Does the summary appear at the end of the text instead? [Check the full file name](/concept/everything-is-a-folder/#check-the-file-name). webette reads `description.webt.txt` as a text block. Rename it to `description.webt`.
+
+![The index for My collection shows two links. The summary “News from my seedlings.” appears under the second link.](block: 02 Articles.png)
 
 ## Change the order
 
-The address of the new page ends in `/articles/my-other-article/`. Change `02` in the folder name to `00`. Return to the list. The article now comes first and its link still works. Put `02` back for the next lesson.
+The entry’s address ends in `/my-collection/my-other-entry/`. Change `02` in the folder name to `00`. Return to the index. The entry now comes first and its address is still the same. Put `02` back for the next lesson.
 
-On this site, the number controls the order. To change a title and keep the address, [write the new title in name.webt](/features/names-and-descriptions/#change-the-title).
+In this collection, the folder number sets the order of the entries. To change the title and keep the address, [write the new title in `name.webt`](/features/names-and-descriptions/#change-the-title).
 
-Want to keep the article to yourself for a few days? [Make it a draft](/concept/build-and-test/#preview-a-draft).
+You can now [keep this entry as a draft](/concept/build-and-test/#preview-a-draft).

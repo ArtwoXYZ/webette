@@ -14,7 +14,7 @@ export default {
     assets: { dir: "assets", publicBase: "/assets" },
     default: {
       wrapper: "wrapper/wrapper.hbs",
-      layout: "layout/post.hbs",
+      layout: "layout/entry.hbs",
       index: "layout/index.hbs",
       notFound: "layout/not-found.hbs",
       accessForbidden: "layout/access-forbidden.hbs",
@@ -24,7 +24,10 @@ export default {
 };
 ```
 
-The remaining snippets are **fields inside this object**. Replace the corresponding field if it already exists. To distribute a cartridge, use the [configuration required by the format](/reference/cartridge-format/#site-configuration), including its exact formatting.
+The remaining snippets are **fields inside this object**. Replace the corresponding field if it already exists.
+
+> [!NOTE]
+> To [share the site as a cartridge](/reference/cartridge-format/#site-configuration), use JSON after `export default`, with double quotes around keys and no trailing commas. The console can then check the paths without running the file.
 
 ## Site and collections
 
@@ -35,11 +38,11 @@ The remaining snippets are **fields inside this object**. Replace the correspond
 | `site.author` and custom fields | Available to templates. Keep passwords and tokens out of the model. |
 | `collections` | Folder-specific rules. The key or its `path` field matches the relative path, including any numeric prefix. |
 
-To serve the `Articles` folder at `/journal/`, give it an explicit name and slug. All its article URLs change too. To change only the label, use [`name.webt`](/features/names-and-descriptions/#change-the-title).
+To serve the folder `My collection` at `/journal/`, give it an explicit name and slug. All its entry URLs change too. To change only the label, use [`name.webt`](/features/names-and-descriptions/#change-the-title).
 
 ```ts
 collections: {
-  journal: { path: "Articles", name: "Journal", slug: "journal" },
+  journal: { path: "My collection", name: "Journal", slug: "journal" },
 },
 ```
 
@@ -47,12 +50,12 @@ collections: {
 
 `sorting.type` accepts `"name"`, `"created"` or `"updated"`. `sorting.order` takes `"asc"` or `"desc"`. The default is ascending name order, including numeric prefixes. Use `sorting.collections`, `sorting.entries` and `sorting.blocks` to set each level separately.
 
-To show the most recently revised articles first without reversing their paragraphs, use this rule on the original site. Here `articles` is the collection slug.
+To show the most recently revised entries first without reversing their paragraphs, use this rule on the original site. Here `my-collection` is the collection slug.
 
 ```ts
 sorting: {
   entries: {
-    custom: [{ collection: "articles", type: "updated", order: "desc" }],
+    custom: [{ collection: "my-collection", type: "updated", order: "desc" }],
   },
 },
 ```

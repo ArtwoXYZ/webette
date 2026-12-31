@@ -1,6 +1,6 @@
 # Create the site theme
 
-On [the site from the first lesson](/developers/first-site/#run-a-build), `index.hbs` and `post.hbs` use the same loop to display text. Supporting images would mean editing that loop twice. Let’s move it into a shared file.
+On [the site from the first lesson](/developers/first-site/#run-a-build), `index.hbs` and `entry.hbs` use the same loop to display text. Supporting images would mean editing that loop twice. Let’s move it into a shared file.
 
 If `serve` is running, stop it with **Ctrl+C**. Paths below start at `my-site`. Each snippet is a complete file.
 
@@ -32,9 +32,9 @@ Each pass through the loop inspects one block. `eq` compares two values. For a p
 
 ## Share the partial between layouts
 
-Replace these two files. For an entry, `{{> blocks}}` calls our partial with the blocks on that page. The back link appears only when the page belongs to a collection.
+Replace the next two files. In the entry layout, `{{> blocks}}` passes the entry’s blocks to the partial. The back link appears only when the entry belongs to a collection.
 
-**`_templates/layout/post.hbs`**
+**`_templates/layout/entry.hbs`**
 
 ```hbs
 <article>
@@ -46,7 +46,7 @@ Replace these two files. For an entry, `{{> blocks}}` calls our partial with the
 </article>
 ```
 
-On a collection index, `entries` supplies the pages to list. On the home page, the [menu helper](/reference/navigation-plans/#automatic-menu) combines top-level pages and collections. We display only that first level here.
+On a collection index, `entries` holds the listed entries in that collection. On the home page, the [`menu` helper](/reference/navigation-plans/#automatic-menu) combines top-level entries and collections. Here we display only that first level.
 
 **`_templates/layout/index.hbs`**
 
@@ -157,10 +157,10 @@ From the terminal in `webette`, start the preview again.
 bun run packages/engine/src/cli.ts serve ../my-site --port 0
 ```
 
-1. On the cream home page, follow **Articles**, then **My article**. The header should stay at the top of all three pages.
-2. Add a photo, for example `Articles/01 My article/02 Photo.jpg`. Check that it appears below the text. To move it, [place it inside the Markdown](/features/images/#place-the-photo-in-the-text).
+1. On the cream home page, follow **My collection**, then **My entry**. The header should stay at the top of all three pages.
+2. Add a photo, for example `My collection/01 My entry/02 Photo.jpg`. Check that it appears below the text. To move it, [place it inside the Markdown](/features/images/#place-the-photo-in-the-text).
 3. Remove the test photo and press **Ctrl+C** to stop the server.
 
-![The article after removing the photo, with the site header, Articles link, title and two paragraphs.](/assets/downloads/label-en.png)
+![The entry after removing the photo, with the site header, My collection link, title and two paragraphs.](/assets/downloads/label-en.png)
 
-Compare your files with [My site (ZIP)](/assets/downloads/my-site.zip). It’s the same theme, ready to open in the console. Next, [calculate the reading time](/developers/plugin/#choose-a-hook) before rendering the article.
+Compare your files with [My site (ZIP)](/assets/downloads/my-site.zip). It’s the same theme, ready to open in the console. Next, [calculate the reading time](/developers/plugin/#choose-a-hook) before rendering the entry.
