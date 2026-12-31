@@ -121,7 +121,8 @@ test("the plugin list must match the files and the configured order", async () =
     "_plugins/first/first.js/readme.md", "main.js", "Posts/a.js", "Posts/film.ts", "_logo/other.svg"]) {
     await reject({ [file]: bytes("ignored") });
   }
-  await reject({ "_plugins/first/first.js": bytes("") });
+  await Bun.write(f.file, packFiles({ ...f.files, "_plugins/first/first.js": bytes("") }));
+  expect(await f.slot.insert(f.file)).toEqual({ ok: false, reason: "emptyFile", file: "_plugins/first/first.js" });
   await reject({ "webette.config.ts": bytes(starterConfig(manifest) + "throw new Error()") });
   await reject({ "webette.config.ts": bytes(starterConfig({ ...manifest, plugins: ["second", "first"] })) });
   for (const plugins of [null, [], ["first"], ["../other"], ["first", "first"], ["first", "second", "unknown"]]) {
@@ -232,6 +233,36 @@ test("retry after a name conflict, protect existing files and clean up a partial
   if (!bad.ok) throw new Error(bad.reason);
   expect((await f.slot.create(f.parent, "Partial", bad.data.token)).ok).toBeFalse();
   expect(readdirSync(f.parent)).not.toContain("Partial");
+});
+
+test("identify the file the author needs to fix and retry the corrected ZIP", async () => {
+  using f = fixture();
+  const file = "_templates/layout/Fiche projet.hbs";
+  const config = starterConfig(f.manifest).replace("layout/entry.hbs", "layout/Fiche projet.hbs");
+  f.files["webette.config.ts"] = bytes(config);
+  f.files["_templates/layout/post.hbs"] = bytes("A different layout");
+  await f.save();
+  expect(await f.slot.insert(f.file)).toEqual({ ok: false, reason: "missingFile", file });
+  f.files[file] = bytes("");
+  await f.save();
+  expect(await f.slot.insert(f.file)).toEqual({ ok: false, reason: "emptyFile", file });
+  expect(readdirSync(f.parent)).toEqual(["demo.zip"]);
+  f.files[file] = bytes("My project");
+  await f.save();
+  const result = await f.slot.insert(f.file);
+  if (!result.ok) throw new Error(result.reason);
+  const created = await f.slot.create(f.parent, "Portfolio", result.data.token);
+  if (!created.ok) throw new Error(created.reason);
+  expect(await Bun.file(join(created.data, file)).text()).toBe("My project");
+});
+
+test("do not display an invalid path or an exception from a cartridge", async () => {
+  using f = fixture();
+  for (const name of ["../private.hbs", "layout/<b>bad</b>.hbs", "layout/" + "a".repeat(97) + ".hbs"]) {
+    f.files["webette.config.ts"] = bytes(starterConfig(f.manifest).replace("layout/entry.hbs", name));
+    await f.save();
+    expect(await f.slot.insert(f.file)).toEqual({ ok: false, reason: "invalid" });
+  }
 });
 
 test("each role and custom layout must point to a real file inside the theme", async () => {

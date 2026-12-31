@@ -4,6 +4,13 @@ import { portableName } from "./portable-name";
 
 type Files = Record<string, Uint8Array>;
 
+/** Give the console the relative path, without forwarding arbitrary error text from a ZIP. */
+export class CartridgeFileError extends Error {
+  constructor(key: string, readonly file: string, readonly reason: "missingFile" | "emptyFile") {
+    super((reason === "emptyFile" ? "Empty" : "Missing") + " file for " + key + ": " + file);
+  }
+}
+
 function object(value: unknown, key: string): Record<string, unknown> {
   if (!value || typeof value !== "object" || Array.isArray(value)) {
     throw new Error("Expected an object for " + key + " in webette.config.ts.");
@@ -36,7 +43,8 @@ function relative(value: unknown, key: string, directory = false) {
 }
 
 function required(files: Files, path: string, key: string) {
-  if (!files[path]?.length) throw new Error("Missing or empty file for " + key + ": " + path);
+  const contents = files[path];
+  if (!contents?.length) throw new CartridgeFileError(key, path, contents ? "emptyFile" : "missingFile");
 }
 
 function checkTemplates(files: Files, value: unknown) {

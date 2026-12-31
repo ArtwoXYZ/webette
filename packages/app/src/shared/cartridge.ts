@@ -1,5 +1,5 @@
 /** A starter is a small, ready-to-open site with a label. Never run code to inspect it. */
-import { checkCartridgeConfig } from "./cartridge-config";
+import { CartridgeFileError, checkCartridgeConfig } from "./cartridge-config";
 import { portableName } from "./portable-name";
 import * as path from "node:path";
 import { lstat, mkdir, readFile, rmdir, unlink, writeFile } from "node:fs/promises";
@@ -27,6 +27,7 @@ export type StarterManifest = {
 
 export type Cartridge = StarterManifest & { picture: string; token: string; hasGuide: boolean };
 export type StarterResult<T> = { ok: true; data: T } |
+  { ok: false; reason: "missingFile" | "emptyFile"; file: string } |
   { ok: false; reason: "invalid" | "version" | "name" | "exists" | "write" | "changed" | "untrusted" };
 
 // A starting point for authors running the packager with --config.
@@ -195,7 +196,11 @@ export function cartridgeSlot() {
         selected = { file, revision, token, needsTrust: manifest.format === 2 };
         const hasGuide = Object.keys(files).some(path => /^_guide\/(?:(?:en|fr)\/)?[^/]+\.md$/i.test(path));
         return { ok: true, data: { ...manifest, picture, token, hasGuide } };
-      } catch {
+      } catch (error) {
+        if (ticket !== generation) return { ok: false, reason: "changed" };
+        if (error instanceof CartridgeFileError && portablePath(error.file)) {
+          return { ok: false, reason: error.reason, file: error.file };
+        }
         return { ok: false, reason: "invalid" };
       }
     },
