@@ -90,6 +90,7 @@ export async function insertStarter(mount: (dir: string) => Promise<void>, menu:
   }
 
   const starter = result.data;
+  let trusted = false;
   const panel = document.createElement("div");
   panel.className = "starter";
   const slot = document.createElement("div");
@@ -131,6 +132,25 @@ export async function insertStarter(mount: (dir: string) => Promise<void>, menu:
     },
   };
 
+  function review() {
+    if (!starter.plugins) return chooseName(starter.id);
+    const list = document.createElement("ul");
+    list.className = "starter-plugins";
+    for (const id of starter.plugins) list.append(line("li", id));
+    const warning = line("p", t("starter.warning"));
+    warning.id = "starter-warning";
+    details.replaceChildren(line("strong", t("starter.plugins")), list, warning);
+    // Keep Eject first so holding Enter during insertion cannot grant trust.
+    showPopup(t("starter.review"), [eject, {
+      label: t("starter.accept"),
+      onClick: () => {
+        trusted = true;
+        chooseName(starter.id);
+      },
+    }], panel);
+    popupActions.lastElementChild!.setAttribute("aria-describedby", warning.id);
+  }
+
   function chooseName(value: string, error?: string) {
     const label = document.createElement("label");
     const input = document.createElement("input");
@@ -154,17 +174,18 @@ export async function insertStarter(mount: (dir: string) => Promise<void>, menu:
       }, { once: true });
     }
     details.append(line("p", t("starter.location")));
+    if (starter.hasGuide) details.append(line("small", t("guide.hint")));
     showPopup(t("starter.ready"), [
       {
         label: t("starter.choose"),
         onClick: async () => {
           const name = input.value.trim();
           if (!name) return chooseName(name, t("starter.name"));
-          const created = await host.createFromStarter({ name, token: starter.token });
+          const created = await host.createFromStarter({ name, token: starter.token, trusted });
           if (!created) return chooseName(name);
           if (created.ok) return mount(created.data);
           playError();
-          if (created.reason === "changed") return showPopup(t("starter.changed"), [eject]);
+          if (created.reason === "changed" || created.reason === "untrusted") return showPopup(t(`starter.${created.reason}`), [eject]);
           chooseName(name, t(`starter.${created.reason}`));
         },
       },
@@ -185,7 +206,7 @@ export async function insertStarter(mount: (dir: string) => Promise<void>, menu:
         cartridge.disabled = true;
         cartridge.removeAttribute("aria-label");
         showPopup(t("starter.loading"), [eject], panel);
-        void seatCartridge(slot, () => chooseName(starter.id));
+        void seatCartridge(slot, review);
       },
     },
     eject,

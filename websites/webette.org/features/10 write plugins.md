@@ -2,7 +2,7 @@
 
 ### A colour for each project
 
-In the Mica portfolio, each project’s background takes its colour from the main image. A plugin works out the average colour when the site is built, so the browser can display it straight away.
+In [Mica](https://hub.webette.org/assets/portfolio/), the deep blue of Alexander Dux’s cave gives way to the ochre of Steinlen’s black cat. A plugin samples the first image in each series and sets the background to its average colour when webette builds the page.
 
 ### Ready-made plugins
 

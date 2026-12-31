@@ -87,7 +87,7 @@ export function showPopup(message: string, actions?: PopupAction[], body?: HTMLE
   popup.hidden = false;
   content.scrollTop = 0;
   if (body && content.scrollHeight > content.clientHeight + 1 &&
-      !content.querySelector("input, select, button, [tabindex='0']")) {
+      !content.querySelector("input:enabled, select:enabled, button:enabled, [tabindex='0']")) {
     content.tabIndex = 0;
     content.setAttribute("role", "region");
     content.setAttribute("aria-label", message);

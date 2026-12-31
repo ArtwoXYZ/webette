@@ -1,43 +1,64 @@
-# Show a project
+# Mica
 
-Open **Folder → Choose a folder** and pick this folder if you have
-already extracted the ZIP. A site created from a cartridge is already open.
+[Browse the portfolio](https://hub.webette.org/assets/portfolio/) · [Guide en français](_guide/fr) · [English guide](_guide/en)
 
-- Put a new folder called `01 My project` inside `Work`.
-- Save a photo in it. The first image in the folder becomes the cover.
-  Use a descriptive filename. That text describes the image to readers.
-- Add a short caption in `description.webt` and your story in `02 Notes.md`.
-  Add more numbered images to show the rest of the project.
-
-Open **Test** to review the project list and click the cover to read
-the full page. Update the introduction in `index`, replace the examples
-and write your own credits in `Colophon`.
+Mica is a French portfolio with six projects. The pictures and silent film come
+from public collections. Each project has a folder, a permanent address and
+a background taken from its first picture when webette builds the site.
 
 ## Make it yours
 
-Change the site title and language in **Settings → Site**. Use **Test** to
-see your changes in the browser. Save a file and the preview refreshes.
-Stop the preview, then use **Build** to write the site into `_public`.
-Upload the pages and assets to the root of your web host. Leave `_model/`,
-`.htaccess` and `nginx.conf` on your computer. Keep
-the original site folder on your computer for your next edit.
+In webette Nightly, choose **Folder → Insert a cartridge…** and select
+`starter-portfolio.zip`. Review the four plugins and accept the complete
+cartridge only if you trust its source. If you have already extracted it,
+open the folder that contains `webette.config.ts`.
 
-Leave `_templates` and `webette.config.ts` in place. The former contains
-the layouts and the latter tells webette how to use them. This README
-and the cartridge label in `_starter` stay out of the published site.
+Press **Test**, then **Website**. In `Projets`, create a folder called
+`00 My first project` and put a picture inside. It now opens the site.
+See **Settings → Site guide** for five short edits. You can also read them
+in [English](_guide/en) or [French](_guide/fr) in any text editor.
+
+- The number at the start of each file or folder name sets the order.
+  The rest of a picture's name describes it to people using a screen reader.
+- Add a film with `01 Film.mp4` and choose its cover with `01 Film.jpg`.
+  For a public Vimeo film, put its URL in `01 Film.vimeo.txt` beside the cover
+  instead of adding the video file. Only opening that film contacts Vimeo.
+- Write one tag per line in `tag.webt`, a paragraph in `description.webt`
+  and an optional date like `2025-07-10` in `created.webt`. A Markdown file
+  can add links and credits. Replace the sample projects with your own.
+- In **Settings → Site settings → Site details**, change the name in the header.
+  Put `symbole.png` in `_logo` to add a symbol, `logo.svg` to replace the whole
+  signature or `icone.png` to set the tab icon. A name alone works too.
+- Edit `01 À propos` and `02 Contact`. The example address cannot receive mail.
+  Change both occurrences and remove the note. For a new menu page, create a
+  folder alongside `Projets` and add a text file.
+
+## Navigate
+
+Use **←** and **→** or swipe to move between projects. Select a tag to
+filter the collection, then select it again to clear the filter. **M** opens
+the menu. **I** or **↓** opens the current project details. **L** or **↑**
+enlarges the focused picture or the first work. Inside the viewer, arrows and
+swipes stay within the project. **Escape** closes the current panel.
+
+## What runs locally
+
+The templates, styles and browser script live in `_templates`. The site
+loads four local plugins from `webette.config.ts` when you preview or build.
+
+- [Image color](_plugins/image-color/README.md) calculates the background.
+- [Media covers](_plugins/media-covers/README.md) pairs films with pictures
+  and makes still frames for visitors who prefer reduced motion.
+- [Entry dates](_plugins/entry-dates/README.md) reads project dates.
+- [Site logo](_plugins/site-logo/README.md) prepares the signature and tab icon.
+
+All six sample projects work offline. The published copy contains the pages
+and their media. The plugins, instructions and source templates stay local.
 
 ## Credits
 
-The webette project by Romain “Artwo” Rouault. Templates and styles
-are under Apache 2.0. The sample text and documentation are under
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See `_starter`
-for licenses and notices. Your own writing and images remain yours.
-
-Fira Sans Condensed is included under the SIL Open Font License 1.1.
-
-Sample images from Wikimedia Commons, as prepared for webette.
-Keep the credits with any sample images you use.
-
-- [1960’s Japanese Postcard](https://commons.wikimedia.org/wiki/File:1960%27s_Japanese_Postcard_(52783101112).jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
-- [Imperial Hotel Interior Lobby](https://commons.wikimedia.org/wiki/File:Imperial_Hotel_Interior_Lobby.jpg), recoloured by Artwo, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-- [Risshō Kōsei Kai Temple, Reception Room](https://commons.wikimedia.org/wiki/File:Rissh%C5%8D_K%C5%8Dsei_Kai_Temple_-_Reception_Room.jpg), public domain.
+Portfolio design based on Romain “Artwo” Rouault's portfolio. Code and
+templates are under Apache 2.0. Original webette text is under CC BY 4.0.
+See [sources and rights for each work](_starter/SOURCES.md) for the public
+domain and CC0 materials. DM Sans is under the [SIL Open Font License](_templates/assets/OFL-DM-Sans.txt).
+The licences for the starter do not apply to your own work.

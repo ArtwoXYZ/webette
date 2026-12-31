@@ -1,43 +1,12 @@
 /** Check the downloads and public sites. --package also keeps each site's ZIP. */
 import assert from "node:assert/strict";
-import { copyFile, mkdir, mkdtemp, readdir, rename, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, rename, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { cartridgeSlot, packFiles } from "../packages/app/src/shared/cartridge";
-import { build, buildPublic, Logger } from "../packages/engine/src/index";
+import { buildClean, copySite, publicPath } from "./site-build";
 import { t } from "../packages/engine/src/logging/i18n";
-import { assets, buildDownloads, folderContents, plugins, starters } from "./package-hub";
-
-export async function buildClean(root: string, options: { now?: Date; destination?: string } = {}) {
-  const temp = await mkdtemp(join(tmpdir(), "webette-log-"));
-  try {
-    const log = join(temp, "check.jsonl");
-    const logger = new Logger({ locale: "en", scope: "site", logFilePath: log, minLevel: "warn" });
-    if (options.destination) await buildPublic(root, options.destination, logger);
-    else await build(root, { verbose: false, includeDrafts: false, now: options.now }, logger);
-    if (await Bun.file(log).exists()) {
-      assert.equal(await Bun.file(log).text(), "", `Build warnings in ${root}`);
-    }
-    return options.destination ?? join(root, "_public");
-  } finally {
-    await rm(temp, { recursive: true, force: true });
-  }
-}
-
-const publicPath = (file: string) => !file.split("/").some(part =>
-  part === "_model" || part.startsWith(".") || part === "nginx.conf");
-
-export async function copySite(from: string, to: string) {
-  for (const item of await readdir(from, { withFileTypes: true })) {
-    if (!publicPath(item.name) || item.name === "_public" || item.name.endsWith(".log")) continue;
-    const dest = join(to, item.name);
-    if (item.isDirectory()) {
-      await mkdir(dest, { recursive: true });
-      await copySite(join(from, item.name), dest);
-    } else if (item.isFile()) await copyFile(join(from, item.name), dest);
-    else throw new Error(`Unexpected link in ${from}/${item.name}`);
-  }
-}
+import { assets, buildDownloads, demo, folderContents, plugins, starters } from "./package-hub";
 
 export async function checkPages(output: string, host = "local.test") {
   const origin = "https://" + host;
@@ -142,6 +111,8 @@ async function checkJournal(root: string, out: string) {
 async function downloads(temp: string) {
   const generated = join(temp, "generated");
   await buildDownloads(generated);
+  const demoFiles = (root: string) => [...new Bun.Glob("portfolio/**/*").scanSync({ cwd: root, onlyFiles: true })].sort();
+  assert.deepEqual(demoFiles(assets), demoFiles(generated), "Stale portfolio demo. Run bun run package:hub");
   for (const file of new Bun.Glob("**/*").scanSync({ cwd: generated, onlyFiles: true })) {
     const bytes = await Bun.file(join(generated, file)).bytes();
     const published = await Bun.file(join(assets, file)).bytes();
@@ -152,12 +123,30 @@ async function downloads(temp: string) {
     const label = await slot.insert(join(assets, "downloads", `starter-${id}.zip`));
     if (!label.ok) throw new Error(`${id}: ${label.reason}`);
     assert.equal(label.data.id, id);
-    const site = await slot.create(temp, id, label.data.token);
+    if (id === "portfolio") {
+      assert.deepEqual(label.data.plugins, ["entry-dates", "image-color", "media-covers", "site-logo"]);
+      assert.deepEqual(await slot.create(temp, id, label.data.token), { ok: false, reason: "untrusted" });
+    } else assert.equal(label.data.format, 1);
+    const site = await slot.create(temp, id, label.data.token, id === "portfolio");
     if (!site.ok) throw new Error(`${id}: ${site.reason}`);
     const root = site.data;
     const out = await buildClean(root);
-    const { pages, links } = await checkPages(out);
+    const { pages, links, routes } = await checkPages(out);
     console.log(`${id}: ${pages} pages, ${links} references`);
+    if (id === "portfolio") {
+      assert.equal(routes.length, 10);
+      const source = await Bun.file(join(root, "_starter/SOURCES.md")).text();
+      const files = await folderContents(root);
+      assert.equal(Object.keys(files).filter(name => /^Projets\/[^/]+\/Sources\.md$/.test(name)).length, 6);
+      const works = new Set<string>();
+      for (const [name, content] of Object.entries(files)) {
+        if (!name.endsWith("/Sources.md")) continue;
+        const links = [...new TextDecoder().decode(content).matchAll(/\]\((https?:\/\/[^)]+)\)/g)];
+        assert(links.length && links.every(([, url]) => source.includes(url!)), name);
+        for (const [, url] of links) works.add(url!);
+      }
+      assert.equal(works.size, 15, "Each work in Mica should have a source");
+    }
     if (id === "carnet") await checkJournal(root, out);
     if (id === "blog") {
       await Bun.write(join(root, "Posts/01 My first post/01 Hello.txt"), "My own first post.");
@@ -283,7 +272,9 @@ async function checkHub(output: string) {
           assert(shelf.includes(`src="/assets/previews/${id}.png"`), section);
           assert(html.includes('class="cartridge-slot loaded"'), path);
           assert(html.includes('class="socket-front"'), path);
-          assert(html.includes(`href="/assets/previews/${id}.png"`), path);
+          if (id === "portfolio") {
+            assert(html.includes(`href="${demo}/"`) && shelf.includes(`href="${demo}/"`), path);
+          } else assert(html.includes(`href="/assets/previews/${id}.png"`), path);
           assert.match(html, /<img [^>]+alt="[^"\s][^"]+"/, path);
         } else {
           assert.match(html, /<pre>\s*\S/, path);
@@ -298,6 +289,15 @@ async function checkHub(output: string) {
     const built = await Bun.file(join(output, "assets/downloads", file)).bytes();
     const zip = await Bun.file(join(assets, "downloads", file)).bytes();
     assert(Buffer.from(built).equals(zip), `Broken ZIP on the hub: ${file}`);
+  }
+  const home = await page(demo);
+  assert(home.includes(`data-route="${demo}/projets/see-america/"`));
+  assert(home.includes('<meta name="robots" content="noindex">'));
+  for (const file of new Bun.Glob("**/index.html").scanSync({ cwd: join(output, demo) })) {
+    const html = await Bun.file(join(output, demo, file)).text();
+    for (const [, url] of html.matchAll(/(?:href|src|poster|data-motion|data-route)="(\/[^"]*)"/g)) {
+      assert(url!.startsWith(demo + "/"), `Link leaves portfolio demo: ${file} → ${url}`);
+    }
   }
 }
 
@@ -332,7 +332,7 @@ export function checkProjectLink(sites: Map<string, { paths: Set<string> }>, fro
   let path = decodeURIComponent(target.pathname.slice(1));
   if (target.pathname.endsWith("/")) path += "index.html";
   assert(site.paths.has(path), "Missing destination: " + message);
-  if (path.endsWith(".html")) {
+  if (path.endsWith(".html") && !(target.host === "hub.webette.org" && target.pathname === demo + "/")) {
     assert.equal(path.startsWith("fr/"), fr, "Wrong language: " + message);
   }
 }

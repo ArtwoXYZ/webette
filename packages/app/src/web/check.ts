@@ -83,6 +83,33 @@ export async function checkConsole(frameless: boolean) {
     await waitFor("loaded cartridge", () => element(".cartridge-slot.loaded:not(.reading)"));
     await waitFor("starter folder name", () => element(".starter-details input"));
     await action("starter.eject");
+    // Review, decline, then insert the same ZIP again on each installed desktop.
+    async function reviewPortfolio() {
+      await action("starter.insert");
+      await action("starter.load");
+      await waitFor("included plugins", () => element(".starter-plugins"));
+      if (element(".starter-details input") || document.querySelectorAll(".starter-plugins li").length !== 4 ||
+          document.activeElement?.textContent === t("starter.accept")) throw new Error("Incomplete plugin review");
+    }
+    await reviewPortfolio();
+    await action("starter.eject");
+    await reviewPortfolio();
+    await action("starter.accept");
+    await action("starter.choose");
+    await waitFor("installed portfolio", () => element("#site-name:not([hidden])")?.textContent === "portfolio");
+    await click("#settings");
+    await action("guide.title");
+    await click(".menu-list button");
+    await waitFor("first poster", () => element(".site-guide")?.textContent?.includes("01 See America"));
+    await action("guide.next");
+    await waitFor("next guide page", () => element(".site-guide code")?.textContent === "Projets");
+    await action("common.back");
+    await action("common.back");
+    await action("common.close");
+    await click("#build");
+    await waitFor("portfolio pages", () => element(".output-counts"));
+    await action("common.close");
+    await click("#open-folder");
     // Both ways in must find the same checkout. No network or desktop picker.
     await action("git.open");
     await action("git.existing");

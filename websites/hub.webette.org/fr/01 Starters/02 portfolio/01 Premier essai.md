@@ -1,7 +1,9 @@
-Dans *Still Rooms*, une grande image ouvre chaque projet. Sur la page suivante, vous pouvez raconter comment vous l’avez réalisé.
+Passez de la grotte bleue au Chat noir de Steinlen avec les flèches. Agrandissez une affiche et les mêmes flèches vous feront feuilleter la série. **Infos** donne les crédits et les liens vers les originaux.
 
-## Montrez un projet
+## Votre premier projet
 
-Dans `Work`, créez un dossier appelé `01 Mon projet`. Placez-y une photo. Écrivez une légende dans `description.webt`. Ajoutez un texte ou une série d’images pour raconter la suite.
+Créez un dossier `00 Mon projet` dans `Projets` et déposez-y une photo. Elle ouvre désormais le portfolio. À chaque génération, webette calcule la couleur du fond à partir de cette photo.
 
-La première photo sert de couverture. Donnez au fichier un nom qui décrit l’image pour les personnes qui utilisent un lecteur d’écran.
+Pour signer le site, remplacez Mica par votre nom dans les réglages. Si vous avez déjà un logo, placez-le dans `_logo` sous le nom `logo.png` ou `logo.svg`.
+
+Dans la console, ouvrez **Réglages → Guide du site** pour ajouter un film, choisir sa couverture ou écrire la fiche du projet.

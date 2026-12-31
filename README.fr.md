@@ -54,8 +54,9 @@ ou l’envoie [par SFTP](docs/hosting.md). Une mise à jour Git laisse le site e
 
 [Choisissez une cartouche](https://hub.webette.org/fr/starters/).
 Ouvrez **Dossier → Insérer une cartouche…**, sélectionnez le ZIP et
-glissez la cartouche dans la fente. Nommez le dossier, puis choisissez
-où le créer.
+glissez la cartouche dans la fente. Si elle contient des extensions,
+la console vous en donne la liste avant de vous demander si vous faites
+confiance à la cartouche. Nommez le dossier, puis choisissez où le créer.
 
 | Cartouche | Premier essai |
 | --- | --- |
@@ -66,12 +67,14 @@ où le créer.
 | [Manuel](starters/guide) | Ajoutez un chapitre au sommaire. |
 | [Jeu textuel](starters/game) | Cherchez les trois fins de l’histoire. |
 
-Pour essayer le portfolio présenté sur webette.org, [téléchargez Mica](https://github.com/ArtwoXYZ/webette/releases/download/nightly/mica-projet.zip).
-Décompressez l’archive et ouvrez **Mica** avec **Choisir un dossier…**.
-Le [premier exercice](starters/mica/_guide/fr/01%20La%20premi%C3%A8re%20affiche.md)
-montre comment changer une affiche et la couleur de fond qui l’accompagne.
+[Visitez Mica](https://hub.webette.org/assets/portfolio/) avant de
+[télécharger la cartouche Portfolio](https://hub.webette.org/fr/starters/portfolio/).
+Les flèches passent d’un projet à l’autre. Agrandissez une image pour
+feuilleter la série avec les mêmes flèches. Dans Webette Nightly,
+**Réglages → Guide du site** explique comment changer la première affiche
+et la couleur du fond, ajouter un film et signer avec votre logo.
 
-Mica contient quatre extensions locales. N’ouvrez que des projets de confiance.
+N’ouvrez que des projets de confiance.
 La configuration et les extensions peuvent exécuter du code sur votre ordinateur.
 [Ce que fait webette sur votre machine](docs/privacy.md).
 

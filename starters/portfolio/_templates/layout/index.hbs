@@ -1,11 +1,29 @@
-<main id="main">
-  <header class="intro">
-    <h1>{{#if collection}}{{displayName collection}}{{else}}{{site.title}}{{/if}}</h1>
-    <div>{{> blocks}}</div>
-  </header>
-  {{#if collection}}
-    {{> projects entries=entries}}
+{{#if collection}}
+  <main id="main" tabindex="-1" class="archive">
+    <h1>{{displayName collection}}</h1>
+    <ul>
+      {{#each entries}}
+        <li><a href="{{route}}">
+          <span class="cover"{{#if imageColor}} style="--image: {{imageColor}}"{{/if}}>
+            {{#if thumbnail.image}}
+              <img src="{{thumbnail.image}}" alt="" loading="lazy">
+            {{else if thumbnail.video}}
+              <video muted playsinline preload="metadata" src="{{thumbnail.video}}#t=0.1"></video>
+            {{/if}}
+          </span>
+          <strong>{{displayName}}</strong>
+        </a></li>
+      {{/each}}
+    </ul>
+  </main>
+{{else}}
+  {{#with (first collections)}}
+    {{#with (first entries)}}
+      {{> project following=(lookup ../entries 1)}}
+    {{else}}
+      {{> empty}}
+    {{/with}}
   {{else}}
-    {{#each collections}}{{> projects entries=entries}}{{/each}}
-  {{/if}}
-</main>
+    {{> empty}}
+  {{/with}}
+{{/if}}

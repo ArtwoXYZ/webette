@@ -30,6 +30,7 @@ export const host: Host = {
   getBootstrap: () => ask("getBootstrap"),
   updateNightly: async () => ({ status: "failed" }),
   openTutorial: params => ask("openTutorial", params),
+  siteGuide: params => ask("siteGuide", params),
   rememberRecentFolder: (params) => ask("rememberRecentFolder", params),
   setAudio: (params) => ask("setAudio", params),
   setLocale: (params) => ask("setLocale", params),
@@ -53,9 +54,9 @@ export const host: Host = {
     const archive = window.prompt("Absolute path to the starter ZIP on the preview machine")?.trim();
     return archive ? ask("insertStarter", { archive }) : null;
   },
-  createFromStarter: async ({ name, token }) => {
+  createFromStarter: async ({ name, token, trusted }) => {
     const parent = window.prompt("Where should the new site folder go? Enter an absolute path.")?.trim();
-    return parent ? ask("createFromStarter", { name, token, parent }) : null;
+    return parent ? ask("createFromStarter", { name, token, trusted, parent }) : null;
   },
   ejectStarter: () => ask("ejectStarter"),
   pickFolder: async () => {

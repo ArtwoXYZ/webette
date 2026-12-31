@@ -4,17 +4,66 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{#unless (eq entry.route "/")}}{{displayName entry}} · {{/unless}}{{site.title}}</title>
-  <link rel="stylesheet" href="{{asset 'style.css'}}">
-  {{{iconsHead}}}
+  <link rel="stylesheet" href="{{asset 'portfolio.css'}}">
+  {{#if site.tabIcon}}<link rel="icon" href="{{site.tabIcon}}" type="image/png">{{/if}}
   {{{renderSocialHead this}}}
+  <script defer src="{{asset 'portfolio.js'}}"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="mast"><a href="/" class="wordmark">{{site.title}}</a>
-    <nav aria-label="Pages">{{#menu}}{{#each items}}<a href="{{route}}"{{#if isCurrent}} aria-current="page"{{/if}}>{{#if title}}{{title}}{{else if (eq kind "collection")}}{{displayName collection}}{{else}}{{displayName entry}}{{/if}}</a>{{/each}}{{/menu}}</nav>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header class="mast">
+    <a class="brand" href="/" aria-label="{{site.title}}, accueil">
+      {{#if site.headerLogo.alone}}
+        <img class="logo" src="{{site.headerLogo.url}}" alt="{{site.title}}">
+      {{else}}
+        {{#if site.headerLogo}}<img class="symbol" src="{{site.headerLogo.url}}" alt="">{{/if}}
+        {{site.title}}
+      {{/if}}
+    </a>
+    <button class="burger js" type="button" aria-label="Ouvrir le menu" aria-keyshortcuts="M" aria-haspopup="dialog" aria-controls="menu" data-open="menu">
+      <span></span><span></span><span></span>
+    </button>
+    <noscript><nav>{{#menu}}{{#each items}}<a href="{{route}}">{{#if (eq kind "collection")}}{{displayName collection}}{{else}}{{displayName entry}}{{/if}}</a>{{/each}}{{/menu}}</nav></noscript>
   </header>
+
   {{> (lookup . "layoutName")}}
-  <footer><a href="/">↑ {{site.title}}</a> <span>With <a href="https://tangled.org/artwo.xyz/webette">webette</a></span></footer>
+
+  <dialog id="menu" class="menu" aria-label="Menu">
+    <button class="close" type="button" data-close aria-label="Fermer le menu" autofocus></button>
+    <div class="menu-body">
+      <nav class="pages" aria-label="Pages">
+        {{#menu}}{{#each items}}
+          <a href="{{route}}">{{#if (eq kind "collection")}}{{displayName collection}}{{else}}{{displayName entry}}{{/if}}</a>
+        {{/each}}{{/menu}}
+      </nav>
+      <section class="filter">
+        <h2>Filtrer les projets</h2>
+        <div class="tags"><button type="button" data-tag="">Tout voir</button>
+          {{#each (getSiteTags)}}<button type="button" data-tag="{{this}}">{{this}}</button>{{/each}}
+        </div>
+      </section>
+      <nav class="directory" aria-label="Projets">
+        {{#each collections}}{{#unless isUnlisted}}{{#each entries}}{{#unless isUnlisted}}
+          <a href="{{route}}" data-project>{{displayName}}{{#each tags}}<span hidden data-category="{{this}}"></span>{{/each}}</a>
+        {{/unless}}{{/each}}{{/unless}}{{/each}}
+      </nav>
+      <p class="shortcuts">
+        <span><kbd>←</kbd> <kbd>→</kbd> Parcourir</span>
+        <span><kbd>↑</kbd> Agrandir</span>
+        <span><kbd>↓</kbd> Infos</span>
+        <span><kbd>M</kbd> Menu</span>
+      </p>
+    </div>
+  </dialog>
+
+  <dialog id="viewer" class="viewer" aria-label="Agrandissement">
+    <button class="close" type="button" data-close aria-label="Fermer l’agrandissement" autofocus></button>
+    <button class="arrow prev" type="button" aria-label="Média précédent" aria-keyshortcuts="ArrowLeft">{{> arrow}}</button>
+    <figure></figure>
+    <button class="arrow next" type="button" aria-label="Média suivant" aria-keyshortcuts="ArrowRight">{{> arrow}}</button>
+    <output aria-live="polite"></output>
+  </dialog>
+  <span class="sr" id="announcement" role="status"></span>
   {{{liveReloadScript}}}
 </body>
 </html>

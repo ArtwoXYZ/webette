@@ -11,6 +11,7 @@
 import type { PublicationResult, Review, ReviewRequest } from "../bun/publication";
 import type { CopyResult } from "../shared/site-copy";
 import type { Cartridge, StarterResult } from "../shared/cartridge";
+import type { GuidePage } from "../shared/site-guide";
 import type { AudioSettings } from "../shared/audio-settings";
 import type { Locale } from "./i18n";
 import type { WindowFrame } from "../shared/window-frame";
@@ -44,8 +45,9 @@ export type HostRequests = {
     params: { archive?: string };
     response: StarterResult<Cartridge> | null;
   };
+  siteGuide: { params: { root: string; locale: Locale }; response: GuidePage[] };
   createFromStarter: {
-    params: { name: string; token: string; parent?: string };
+    params: { name: string; token: string; parent?: string; trusted: boolean };
     response: StarterResult<string> | null;
   };
   ejectStarter: { params: undefined; response: boolean };

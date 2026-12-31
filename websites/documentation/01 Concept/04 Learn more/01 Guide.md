@@ -11,14 +11,16 @@ A good way to learn webette is to keep the browser and the folder open side by s
 
 ## Choose a starter
 
-Each link downloads a ZIP. In webette, choose **Folder → Insert a cartridge**, select the ZIP and slide the cartridge into the slot. You can also extract it yourself. Read the README inside for a first edit.
+In webette, choose **Folder → Insert a cartridge**, select a starter ZIP and slide the cartridge into the slot. If it includes plugins, webette lists them before you create the folder. They run on your computer. Only accept the cartridge if you trust its source.
 
 - [Blog](https://hub.webette.org/assets/downloads/starter-blog.zip) for letters, photographs and notes.
-- [Portfolio](https://hub.webette.org/assets/downloads/starter-portfolio.zip) for a collection of projects.
+- [Portfolio](https://hub.webette.org/assets/downloads/starter-portfolio.zip) for pictures and films. [Browse Mica](https://hub.webette.org/assets/portfolio/) before downloading.
 - [Image feed](https://hub.webette.org/assets/downloads/starter-feed.zip) for photographs and short observations.
 - [Documentation](https://hub.webette.org/assets/downloads/starter-guide.zip) for lessons with a shared table of contents.
 - [Text adventure](https://hub.webette.org/assets/downloads/starter-game.zip) for a story with choices.
 - [Carnet de voyage](https://hub.webette.org/assets/downloads/starter-carnet.zip) for the French travel journal shown on webette.org.
+
+Mica and the travel journal are in French. The other four sites are in English. In the latest Webette Nightly, Mica includes a guide under **Settings → Site guide** in both languages.
 
 ## Keep exploring
 
