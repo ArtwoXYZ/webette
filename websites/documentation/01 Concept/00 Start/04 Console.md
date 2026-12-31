@@ -3,7 +3,7 @@ You’ll open this site in the **console**, the webette desktop app, and edit th
 ## Open the sample cartridge
 
 1. [Install Webette Nightly](/features/console/#install-webette-nightly) or update your copy under **Settings → Updates**.
-2. Download [My site (ZIP)](/assets/downloads/my-site.zip). Keep the ZIP intact. It’s a **cartridge**, a complete site that webette will copy into a new folder.
+2. Download [My site (ZIP)](/assets/downloads/my-site.zip). Keep the ZIP intact. It’s a **[cartridge](/reference/glossary/#cartridge)**, a complete site that webette will copy into a new folder.
 3. If the screen is off, press the red button at the top right. Choose **Folder → Insert a cartridge…** and select the ZIP. When you see **My site**, press **Insert**.
 4. Name the folder `my-site`. Press **Choose location…** and pick a place you can find again, such as Documents.
 
@@ -17,7 +17,7 @@ The folder `my-site` is your **site folder**. You can put the ZIP away.
 2. Follow **My collection**. This is the **collection index**, the page that lists the entries in the collection.
 3. Open **My entry**. You’ll see the entry title and its text block about seedlings. Follow **My site** to return home.
 
-For now, the preview is visible only on your computer.
+For now, the [preview](/reference/glossary/#preview) is visible only on your computer.
 
 ## Change a sentence
 

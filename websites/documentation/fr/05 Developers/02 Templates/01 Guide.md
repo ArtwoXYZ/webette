@@ -1,12 +1,20 @@
 # Créer le thème du site
 
-Sur [le site de la première leçon](/fr/developers/first-site/#lancer-le-build), `index.hbs` et `entry.hbs` utilisent la même boucle pour afficher les textes. Pour y ajouter les images, il faudrait la modifier deux fois. Nous allons la déplacer dans un fichier partagé.
+Sur [le site de la première leçon](/fr/developers/first-site/#lancer-le-build), `index.hbs` et `entry.hbs` utilisent la même boucle pour afficher les textes. Pour y ajouter les images, il faudrait la modifier deux fois.
+
+Nous allons la déplacer dans un fichier partagé.
 
 Si vous avez lancé `serve`, arrêtez-le avec **Ctrl+C**. Les chemins ci-dessous partent de `mon-site`. Chaque extrait donne le fichier entier.
 
 ## Créer un partial
 
-Un **partial** est un morceau de template qu’on peut appeler par son nom. Créez le dossier `partial` au singulier dans `_templates`. Ajoutez-y ce fichier.
+Un [partial](/fr/reference/glossary/#partial) est un template qu’on appelle par son nom. Le [wrapper](/fr/reference/glossary/#wrapper) s’en sert déjà pour [insérer le bon layout](/fr/developers/first-site/#inserer-le-bon-layout). Cette fois, les deux [layouts](/fr/reference/glossary/#layout) appelleront le même fichier, `blocks.hbs`.
+
+Comment choisir entre un paragraphe, une image et un lecteur ? Le champ `type` indique ce que contient le bloc en cours.
+
+Dans `{{#if (eq type "image")}}`, le helper `eq` compare ce champ à `"image"` et `if` utilise le résultat du test.
+
+Créez le dossier `partial` au singulier dans `_templates`. Ajoutez-y ce fichier.
 
 **`_templates/partial/blocks.hbs`**
 
@@ -28,11 +36,15 @@ Un **partial** est un morceau de template qu’on peut appeler par son nom. Cré
 {{/each}}
 ```
 
-Chaque tour de boucle examine un bloc. `eq` compare deux valeurs. Pour une image, `image` produit la balise HTML. Ce sont deux [helpers](/fr/reference/template-helpers/#images-et-assets) fournis par webette. Le test `renderedInline` évite de répéter une photo que le texte affiche déjà.
+Pour une image, `unless` vérifie que le texte n’affiche pas déjà la photo. Si `content.meta.renderedInline` vaut `true`, la boucle passe à la suite.
+
+Sinon, le [helper `image` de webette](/fr/reference/template-helpers/#images-et-assets) crée la balise HTML. `this` lui donne le bloc et `alt=name` lui passe le nom de l’image comme texte alternatif.
 
 ## Partager le rendu entre les layouts
 
-Remplacez les deux fichiers suivants. Dans le layout de l’entrée, `{{> blocks}}` transmet les blocs de l’entrée au partial. Le lien de retour apparaît uniquement si l’entrée appartient à une collection.
+Dans `{{> blocks}}`, `blocks` est le nom du fichier `partial/blocks.hbs` sans son extension. Le partial reçoit le [contexte du layout](/fr/reference/template-context/#lire-les-donnees-dans-une-boucle). Sa boucle `{{#each blocks}}` parcourt la liste des blocs de ce contexte.
+
+Remplacez les deux layouts. Sur la page de l’entrée, le lien de retour s’affiche seulement si l’entrée appartient à une collection.
 
 **`_templates/layout/entry.hbs`**
 
@@ -46,12 +58,20 @@ Remplacez les deux fichiers suivants. Dans le layout de l’entrée, `{{> blocks
 </article>
 ```
 
-Sur l’index d’une collection, `entries` contient ses entrées visibles. À l’accueil, le [helper `menu`](/fr/reference/navigation-plans/#menu-automatique) rassemble les entrées hors collection et les collections. Ici, on n’affiche que le premier niveau.
+Sur l’index d’une collection, `entries` contient ses entrées visibles.
+
+À l’accueil, le [helper `menu`](/fr/reference/navigation-plans/#menu-automatique) rassemble les entrées hors collection et les collections. Ici, on n’affiche que le premier niveau.
 
 **`_templates/layout/index.hbs`**
 
 ```hbs
-<h1>{{#if collection}}{{displayName collection}}{{else}}{{site.title}}{{/if}}</h1>
+<h1>
+  {{#if collection}}
+    {{displayName collection}}
+  {{else}}
+    {{site.title}}
+  {{/if}}
+</h1>
 {{> blocks}}
 {{#if collection}}
   {{#each entries}}
@@ -73,7 +93,9 @@ Sur l’index d’une collection, `entries` contient ses entrées visibles. À l
 
 ## Relier le CSS au wrapper
 
-Remplacez le wrapper pour ajouter le bandeau et le lien vers la feuille de style. `{{asset 'style.css'}}` produit `/assets/style.css` grâce aux [chemins définis dans la config](/fr/reference/site-configuration/#templates-et-assets).
+Gardez la structure du [wrapper de la première leçon](/fr/developers/first-site/#assembler-le-wrapper). Ajoutez un bandeau et un lien vers la feuille de style.
+
+La feuille de style fait partie des [assets](/fr/reference/glossary/#asset) du thème. Le helper `{{asset 'style.css'}}` produit `/assets/style.css` grâce aux [chemins définis dans la config](/fr/reference/site-configuration/#templates-et-assets).
 
 **`_templates/wrapper/wrapper.hbs`**
 
@@ -83,7 +105,12 @@ Remplacez le wrapper pour ajouter le bandeau et le lien vers la feuille de style
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{#unless (eq entry.route "/")}}{{displayName entry}} · {{/unless}}{{site.title}}</title>
+  <title>
+    {{#unless (eq entry.route "/")}}
+      {{displayName entry}} ·
+    {{/unless}}
+    {{site.title}}
+  </title>
   <link rel="stylesheet" href="{{asset 'style.css'}}">
 </head>
 <body>
@@ -163,4 +190,4 @@ bun run packages/engine/src/cli.ts serve ../mon-site --port 0
 
 ![L’entrée après le retrait de la photo, avec le bandeau Mon site, le lien Ma collection, le titre et les deux paragraphes.](/assets/downloads/label-fr.png)
 
-Vous pouvez comparer vos fichiers à [Mon site (ZIP)](/assets/downloads/mon-site.zip). C’est le même thème, prêt à ouvrir dans la console. L’étape suivante consiste à [calculer le temps de lecture](/fr/developers/plugin/#choisir-un-hook) avant de rendre l’entrée.
+Vous pouvez comparer vos fichiers à [Mon site (ZIP)](/assets/downloads/mon-site.zip). C’est le même [thème](/fr/reference/glossary/#theme), prêt à ouvrir dans la console. L’étape suivante consiste à [calculer le temps de lecture](/fr/developers/plugin/#choisir-un-hook) avant de rendre l’entrée.

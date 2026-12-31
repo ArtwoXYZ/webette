@@ -32,9 +32,10 @@ const contents = [
   {
     path: "reference", en: "Reference", fr: "Référence",
     groups: [
+      { pages: ["glossary"] },
       { en: "Console and CLI", fr: "Console et CLI", pages: ["site-settings", "command-line", "logging"] },
       { en: "Engine", fr: "Moteur", pages: ["names-and-addresses", "site-configuration", "tool-configuration", "media-settings", "model-and-history"] },
-      { en: "Templates", fr: "Templates", pages: ["template-context", "template-helpers", "navigation-plans"] },
+      { en: "Templates", fr: "Templates", pages: ["handlebars", "template-context", "template-helpers", "navigation-plans"] },
       { en: "Plugins and cartridges", fr: "Plugins et cartouches", pages: ["write-a-plugin", "cartridge-format"] },
     ],
   },

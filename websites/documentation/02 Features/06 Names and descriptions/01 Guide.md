@@ -1,16 +1,18 @@
 # Change a title and keep the address
 
-You’ve shared `/my-collection/my-entry/`. Now you want the page to say “My first seedlings”. Keep the existing folder `My collection/01 My entry` from [My site](/concept/start/#open-the-sample-cartridge) and its name.
+You’ve shared `/my-collection/my-entry/`. Now you want to rename the [entry](/reference/glossary/#entry) “My first seedlings”. Keep the existing folder `My collection/01 My entry` from [My site](/concept/start/#open-the-sample-cartridge) and its name.
 
 ## Change the title
 
-Create `name.webt` beside `01 Text.md`. Write the new title on one line.
+Create `name.webt` beside `01 Text.md`. Write the new title on one line in this [.webt file](/reference/glossary/#webt-file).
 
 ```text
 My first seedlings
 ```
 
-Under **Test → Website → My collection**, follow **My first seedlings**. You should see the new title on the page and the same address in the browser bar. You can also put a `name.webt` file in a collection folder.
+Under **Test → Website → My collection**, follow **My first seedlings**. You should see the new title on the page and the same address in the browser bar.
+
+You can also put a `name.webt` file in a collection folder.
 
 ## Add a description
 

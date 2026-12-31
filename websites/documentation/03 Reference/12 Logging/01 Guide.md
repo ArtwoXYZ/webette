@@ -1,10 +1,12 @@
 # Activity log
 
-The activity log records previews and builds. Use it to find the file that stopped a page from building or check whether webette loaded a plugin.
+The activity log records [previews](/reference/glossary/#preview) and [builds](/reference/glossary/#build). Use it to find the file that stopped a page from building or check whether webette loaded a plugin.
 
 ## Read the latest operation
 
-Under **Settings → Activity log**, find the most recent preview or build. Start with the first error for that operation. It often gives a path and, for templates, a line number. Fix the source and save it. If the preview has stopped, press **Test** again.
+Under **Settings → Activity log**, find the most recent preview or build. Start with the first error for that operation. It often gives a path and, for templates, a line number.
+
+Fix the source and save it. If the preview has stopped, press **Test** again.
 
 If the build succeeded, check warnings too. When webette [skips the reading time plugin](/features/troubleshooting/#the-plugin-does-nothing), the entry appears without a duration under the title.
 
@@ -20,12 +22,18 @@ To run one command in English in a POSIX shell, put `WEBETTE_LANG=en` before `bu
 
 ## Log file
 
-Each line of `.webette/logs.jsonl` is a JSON object. `level` gives severity, `scope` the component, `messageKey` the message and `params` the values. The console can translate the same event. Set the folder and minimum level under [logging](/reference/tool-configuration/#logging).
+Each line of `.webette/logs.jsonl` is a JSON object. `level` gives severity, `scope` the component, `messageKey` the message and `params` the values.
+
+The console can translate the same event. Set the folder and minimum level under [logging](/reference/tool-configuration/#logging).
 
 ## From a plugin
 
-Use `ctx.logger.debug`, `info`, `warn` or `error` with a message key and an optional object of parameters. A logger created with `ctx.logger.child("credits")` keeps the same file and settings. The [local API](https://tangled.org/artwo.xyz/webette/blob/main/docs/local-api.md) also offers a stream of log events.
+Use `ctx.logger.debug`, `info`, `warn` or `error` with a message key and an optional object of parameters. A logger created with `ctx.logger.child("credits")` keeps the same file and settings.
+
+The [local API](https://tangled.org/artwo.xyz/webette/blob/main/docs/local-api.md) also offers a stream of log events.
 
 ## Report a problem
 
-In [webette issues](https://tangled.org/artwo.xyz/webette/issues), include the version, steps to reproduce, expected and actual results and the first error. If possible, reproduce the problem in a copy of [My site](/assets/downloads/my-site.zip). Share only the necessary files. Remove personal paths, credentials, tokens and private writing from any copy of the log.
+In [webette issues](https://tangled.org/artwo.xyz/webette/issues), include the version, steps to reproduce, expected and actual results and the first error. If possible, reproduce the problem in a copy of [My site](/assets/downloads/my-site.zip).
+
+Share only the necessary files. Remove personal paths, credentials, tokens and private writing from any copy of the log.

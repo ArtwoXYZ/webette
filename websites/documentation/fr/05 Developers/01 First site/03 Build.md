@@ -1,15 +1,15 @@
 ## Une entrée et deux index
 
-webette crée automatiquement deux **index** pour ce site. Les templates déterminent ce qu’ils affichent.
+webette crée automatiquement deux [index](/fr/reference/glossary/#index) pour ce site. Les templates déterminent ce qu’ils affichent.
 
 - L’**index du site** sert d’accueil. Il affichera un message de bienvenue et un lien vers **Ma collection**.
 - L’**index de la collection** listera ses entrées. Pour le moment, il n’y aura qu’un lien, **Mon entrée**.
 
-Ce lien ouvre la troisième page, celle de l’entrée. Le texte viendra du bloc `01 Texte.md`.
+Ce lien ouvre la troisième [page](/fr/reference/glossary/#page), celle de l’entrée. Le texte viendra du bloc `01 Texte.md`.
 
 Le nom `index` est réservé. Un dossier `index` à la racine du site permet d’ajouter des blocs à l’accueil. Dans une collection, il permet d’enrichir l’index de cette collection.
 
-Pour suivre la leçon, il suffit de connaître les bases du HTML et de savoir ouvrir un terminal.
+Pour suivre la leçon, il suffit de connaître les bases du HTML et de savoir ouvrir un terminal. Les mots soulignés en pointillé renvoient au [lexique](/fr/reference/glossary/).
 
 ## Installer le moteur
 
@@ -22,7 +22,7 @@ bun install --frozen-lockfile
 bun run packages/engine/src/cli.ts --version
 ```
 
-La dernière commande affiche la version du moteur. Si vous avez déjà un clone à jour, ouvrez le terminal dans `webette` et reprenez à `bun install`.
+La dernière commande affiche la version du [moteur](/fr/reference/glossary/#moteur). Si vous avez déjà un clone à jour, ouvrez le terminal dans `webette` et reprenez à `bun install`.
 
 Gardez le terminal dans **webette** pour toutes les leçons. Avec votre explorateur de fichiers ou votre éditeur, créez **mon-site** à côté de **webette**. Le chemin `../mon-site` permet de passer du dépôt au site.
 
@@ -42,7 +42,9 @@ Les chemins des exemples partent de `mon-site`. Créez les dossiers indiqués et
 Bienvenue sur mon site.
 ```
 
-Créez maintenant `Ma collection`, puis sa première entrée, `01 Mon entrée`. Ajoutez un bloc de texte à cette entrée. Le template utilisera le nom de l’entrée comme titre principal. Vous pouvez donc commencer les intertitres du bloc à `##`.
+Créez maintenant `Ma collection`, puis sa première entrée, `01 Mon entrée`. Ajoutez un bloc de texte à cette entrée.
+
+Le template utilisera le nom de l’entrée comme titre principal. Vous pouvez donc commencer les intertitres du bloc à `##`.
 
 **`Ma collection/01 Mon entrée/01 Texte.md`**
 
@@ -56,9 +58,13 @@ Un sachet de graines, un peu de terre et **trois pots**.
 
 ## Indiquer où trouver les templates
 
-Un **template** est un fichier HTML avec des emplacements pour les données du site. Dans `webette.config.ts`, `templates.root` désigne le dossier des templates. Les chemins de `templates.default` partent de ce dossier.
+Un [template](/fr/reference/glossary/#template) décrit comment afficher les données du site en HTML. Le fichier qui organise le contenu d’un type de page s’appelle un [layout](/fr/reference/glossary/#layout).
 
-Nous avons choisi `entry.hbs` pour le layout des entrées. C’est la ligne `"layout": "layout/entry.hbs"` qui lui donne ce rôle. Dans un portfolio, vous pourriez appeler le fichier `project.hbs` et indiquer `"layout": "layout/project.hbs"`.
+Dans `webette.config.ts`, `templates.root` désigne le dossier des templates. Les chemins de `templates.default` partent de ce dossier.
+
+Nous avons choisi `entry.hbs` pour le layout des entrées. C’est la ligne `"layout": "layout/entry.hbs"` qui lui donne ce rôle.
+
+Dans un portfolio, vous pourriez appeler le fichier `project.hbs` et indiquer `"layout": "layout/project.hbs"`.
 
 **`webette.config.ts`**
 
@@ -88,9 +94,139 @@ export default {
 };
 ```
 
+## Lire une ligne de Handlebars
+
+Vous venez de donner un titre à votre site dans la configuration. Comment le faire apparaître en haut de chaque page ?
+
+Un fichier `.hbs` contient du HTML et des expressions [Handlebars](/fr/reference/handlebars/). Quand webette génère la page, Handlebars remplace chaque expression entre doubles accolades par sa valeur.
+
+| Dans le template | Dans la page HTML |
+| --- | --- |
+| `<a href="/">{{site.title}}</a>` | `<a href="/">Mon site</a>` |
+
+Le point dans `site.title` se lit de gauche à droite. Dans l’objet `site`, prenez la valeur de `title`. Vous retrouverez aussi `site.lang` pour la langue.
+
+**D’où viennent ces noms ?** webette fournit les données de la page à Handlebars. Ces données forment le [contexte](/fr/reference/glossary/#contexte). Vous pouvez consulter les [champs disponibles pour chaque page](/fr/reference/template-context/#contexte-commun).
+
+> [!NOTE]
+> Handlebars est déjà intégré à webette. Pour approfondir, consultez le [guide officiel de Handlebars](https://handlebarsjs.com/guide/) en anglais.
+
+## Afficher les index et l’entrée
+
+### Afficher le titre et les blocs d’une entrée
+
+Commençons par la page de **Mon entrée**. Son layout reçoit l’entrée dans `entry` et la liste de ses blocs dans `blocks`.
+
+`{{displayName entry}}` appelle une fonction de webette, un [helper](/fr/reference/glossary/#helper). L’espace sépare son nom, `displayName`, de son argument, `entry`. Ici, le résultat est **Mon entrée**.
+
+Pour afficher les blocs, ouvrez une [boucle](/fr/reference/handlebars/#parcourir-une-liste) avec `{{#each blocks}}` et fermez-la avec `{{/each}}`. Handlebars répète ce qu’il y a entre les deux une fois par bloc.
+
+Dans la boucle, `content.html` contient le HTML du bloc Markdown. Les trois accolades de `{{{content.html}}}` indiquent à Handlebars de conserver les balises.
+
+**`_templates/layout/entry.hbs`**
+
+```hbs
+<h1>{{displayName entry}}</h1>
+{{#each blocks}}
+  {{{content.html}}}
+{{/each}}
+```
+
+Dans notre texte, webette transforme `**trois pots**` en `<strong class="webt-md">trois pots</strong>`. Le navigateur affiche donc **trois pots** en gras.
+
+Avec deux accolades, on lirait les balises à l’écran. Gardez les doubles accolades pour du texte et [réservez les triples au HTML de confiance](/fr/reference/handlebars/#inserer-du-html).
+
+### Créer un lien par entrée
+
+Lisez `{{#each entries}}` comme « pour chaque entrée de la collection ».
+
+Dans `index.hbs`, il suffit d’écrire le HTML d’un seul lien. La boucle le répète pour chaque entrée de **Ma collection**.
+
+```hbs
+{{#each entries}}
+  <li><a href="{{route}}">{{displayName this}}</a></li>
+{{/each}}
+```
+
+À chaque tour, `this` désigne l’entrée en cours. `{{route}}` donne son adresse et `{{displayName this}}` son titre.
+
+Pour notre unique entrée, la boucle produit une seule ligne de HTML.
+
+```html
+<li><a href="/ma-collection/mon-entree/">Mon entrée</a></li>
+```
+
+Et si vous avez besoin du titre du site à cet endroit ? Le [contexte du template](/fr/reference/template-context/#lire-les-donnees-dans-une-boucle) explique comment retrouver les données de la page depuis la boucle.
+
+### Distinguer les deux index
+
+Le même fichier sert à l’accueil et à la liste des entrées. Le [helper `if` de Handlebars](/fr/reference/handlebars/#choisir-entre-deux-cas) permet de choisir ce qu’on affiche.
+
+- `{{#if collection}}` ouvre le cas où une collection est en cours de lecture. On affiche son titre et ses entrées.
+- `{{else}}` introduit l’autre cas, l’accueil. On affiche le titre du site et la liste des collections.
+- `{{/if}}` ferme la condition.
+
+La boucle sur `blocks` affiche le texte de bienvenue à l’accueil. Pour l’instant, l’index de **Ma collection** n’a aucun bloc.
+
+**`_templates/layout/index.hbs`**
+
+```hbs
+<h1>
+  {{#if collection}}
+    {{displayName collection}}
+  {{else}}
+    {{site.title}}
+  {{/if}}
+</h1>
+{{#each blocks}}
+  {{{content.html}}}
+{{/each}}
+<ul>
+  {{#if collection}}
+    {{#each entries}}
+      <li><a href="{{route}}">{{displayName this}}</a></li>
+    {{/each}}
+  {{else}}
+    {{#each collections}}
+      <li><a href="{{route}}">{{displayName this}}</a></li>
+    {{/each}}
+  {{/if}}
+</ul>
+```
+
 ## Écrire le HTML commun
 
-Le **wrapper** entoure toutes les pages. `{{site.title}}` lit le titre défini juste au-dessus. À l’intérieur de `main`, `{{> (lookup . "layoutName")}}` insère le **layout**, le template que webette a choisi pour cette page. Gardez cette ligne telle quelle. `liveReloadScript` sert à actualiser l’aperçu.
+Les deux layouts décrivent ce qui change d’une page à l’autre. Le [wrapper](/fr/reference/glossary/#wrapper) contient le HTML qu’ils partagent, de `<!doctype html>` à `</html>`.
+
+### Insérer le bon layout
+
+Dans une expression Handlebars, le signe `>` demande d’insérer un autre template. On appelle ce template un [partial](/fr/reference/glossary/#partial).
+
+Par exemple, `{{> entry}}` insérerait toujours `entry.hbs`. Or, à l’accueil, il nous faut `index.hbs`. webette indique le nom à utiliser dans `layoutName`.
+
+Lisez `{{> (lookup . "layoutName")}}` de l’intérieur vers l’extérieur.
+
+1. Le point `.` désigne le contexte actuel. `lookup` y lit la valeur de `layoutName`.
+2. Les parenthèses font évaluer cet appel en premier. Sur la page de **Mon entrée**, il renvoie `entry`.
+3. `>` insère alors le partial `entry` dans `<main>`. Sur les deux index, il insère le partial `index`.
+
+[Voir comment webette associe les noms aux fichiers](/fr/reference/handlebars/#inserer-un-partial).
+
+### Donner un titre à l’onglet
+
+À l’accueil, l’onglet doit afficher **Mon site**. Sur la page de l’entrée, on veut **Mon entrée · Mon site**.
+
+Lisez `{{#unless (eq entry.route "/")}}` en commençant par les [parenthèses](/fr/reference/handlebars/#passer-le-resultat-a-un-autre-helper).
+
+- Le helper `eq` de webette vérifie si l’adresse est `/`.
+- Le helper `unless` de Handlebars affiche le titre de l’entrée et le point médian si la réponse est non.
+- `{{/unless}}` ferme la condition.
+
+Le nom du site vient après la condition. Il apparaît donc toujours.
+
+### Assembler le wrapper
+
+Le dernier emplacement, `{{{liveReloadScript}}}`, permet à webette d’actualiser l’aperçu quand vous enregistrez un fichier.
 
 **`_templates/wrapper/wrapper.hbs`**
 
@@ -100,7 +236,12 @@ Le **wrapper** entoure toutes les pages. `{{site.title}}` lit le titre défini j
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{#unless (eq entry.route "/")}}{{displayName entry}} · {{/unless}}{{site.title}}</title>
+  <title>
+    {{#unless (eq entry.route "/")}}
+      {{displayName entry}} ·
+    {{/unless}}
+    {{site.title}}
+  </title>
 </head>
 <body>
   <a href="/">{{site.title}}</a>
@@ -108,38 +249,6 @@ Le **wrapper** entoure toutes les pages. `{{site.title}}` lit le titre défini j
   {{{liveReloadScript}}}
 </body>
 </html>
-```
-
-## Afficher les index et l’entrée
-
-Un même layout affiche les deux index. Les doubles accolades délimitent des expressions [Handlebars](https://handlebarsjs.com/guide/).
-
-- À l’accueil, `blocks` fournit le message de bienvenue. La boucle sur `collections` crée un lien par collection.
-- Dans l’index de **Ma collection**, `collection` désigne la collection ouverte. La boucle sur `entries` crée un lien par entrée.
-
-**`_templates/layout/index.hbs`**
-
-```hbs
-<h1>{{#if collection}}{{displayName collection}}{{else}}{{site.title}}{{/if}}</h1>
-{{#each blocks}}{{{content.html}}}{{/each}}
-<ul>
-  {{#if collection}}
-    {{#each entries}}<li><a href="{{route}}">{{displayName this}}</a></li>{{/each}}
-  {{else}}
-    {{#each collections}}<li><a href="{{route}}">{{displayName this}}</a></li>{{/each}}
-  {{/if}}
-</ul>
-```
-
-Dans `{{#each entries}}`, `this` désigne l’entrée en cours. `{{route}}` donne son adresse et le helper `{{displayName this}}` son titre. Avec une seule entrée, cette boucle produit un seul lien, `<a href="/ma-collection/mon-entree/">Mon entrée</a>`.
-
-Le layout de l’entrée reçoit `entry` et ses `blocks`. `{{#each blocks}}` parcourt ces blocs dans l’ordre. Les triples accolades insèrent le HTML que webette a tiré du Markdown. Réservez-les au contenu que vous maîtrisez. Le [contexte des templates](/fr/reference/template-context/#contexte-commun) détaille les données disponibles dans chaque boucle.
-
-**`_templates/layout/entry.hbs`**
-
-```hbs
-<h1>{{displayName entry}}</h1>
-{{#each blocks}}{{{content.html}}}{{/each}}
 ```
 
 ## Prévoir les erreurs
@@ -160,7 +269,7 @@ Le wrapper contient déjà un lien vers l’accueil. Les deux derniers layouts d
 
 ## Lancer le build
 
-Depuis `webette`, lancez la génération du site, aussi appelée **build**.
+Depuis `webette`, lancez la génération du site, aussi appelée [build](/fr/reference/glossary/#build).
 
 ```sh
 bun run packages/engine/src/cli.ts build ../mon-site

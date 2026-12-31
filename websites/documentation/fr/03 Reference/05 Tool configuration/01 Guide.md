@@ -28,7 +28,9 @@ export default {
 
 ## Logging
 
-`logging.dirName` nomme le dossier des [logs](/fr/reference/logging/#fichier-du-journal) dans chaque site. `level` est le niveau minimum, par ordre croissant `debug`, `info`, `warn`, `error`. La valeur interne est `info`. `locale` accepte `en` ou `fr`. À défaut, webette suit la langue du système. `WEBETTE_LANG` reste prioritaire.
+`logging.dirName` nomme le dossier des [logs](/fr/reference/logging/#fichier-du-journal) dans chaque site. `level` est le niveau minimum, par ordre croissant `debug`, `info`, `warn`, `error`. La valeur interne est `info`.
+
+`locale` accepte `en` ou `fr`. À défaut, webette suit la langue du système. `WEBETTE_LANG` reste prioritaire.
 
 ## Serve
 
@@ -60,4 +62,6 @@ Les [plugins qui produisent des fichiers](/fr/reference/write-a-plugin/#ongenera
 
 ## Pourquoi le port est-il 4173 ?
 
-Dans un clone, [le fichier du dépôt](https://tangled.org/artwo.xyz/webette/blob/main/packages/engine/webette.tool.ts) choisit `4173`, `300` ms pour le regroupement des modifications et `replace-files`. Il active aussi les deux fichiers serveur. Les [réglages de la console](/fr/reference/site-settings/#ou-sont-enregistres-mes-choix) peuvent remplacer les valeurs correspondantes pour un seul site. Les options de la CLI ont le dernier mot pour une commande.
+Dans un clone, [le fichier du dépôt](https://tangled.org/artwo.xyz/webette/blob/main/packages/engine/webette.tool.ts) choisit `4173`, `300` ms pour le regroupement des modifications et `replace-files`. Il active aussi les deux fichiers serveur.
+
+Les [réglages de la console](/fr/reference/site-settings/#ou-sont-enregistres-mes-choix) peuvent remplacer les valeurs correspondantes pour un seul site. Les options de la [CLI](/fr/reference/glossary/#cli) ont le dernier mot pour une commande.

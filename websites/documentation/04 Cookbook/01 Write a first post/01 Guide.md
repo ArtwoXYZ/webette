@@ -1,6 +1,6 @@
 # Add an entry to a collection
 
-So far, the index for **My collection** has just one link, **My entry**. Add **My other entry** and you’ll have two links on the index, one for each entry.
+So far, the [index](/reference/glossary/#index) for **My collection** has just one link, **My entry**. Add **My other entry** and you’ll have two links on the index, one for each [entry](/reference/glossary/#entry).
 
 Reopen [My site](/concept/start/#come-back-tomorrow). Start **Test** if needed, then choose **Website → My collection**. Leave this index open in your browser.
 
@@ -17,7 +17,9 @@ I’ve started growing vegetables on the balcony.
 Three seeds have sprouted in an **egg carton**.
 ```
 
-Open **My other entry** from the index. The title comes from the entry name. Everything below it, including the subheading, comes from one block. In [Markdown](/features/augmented-markdown/#write-text), two `#` characters create a subheading and double asterisks make words bold.
+Open **My other entry** from the index.
+
+The title comes from the entry name. Everything below it, including the subheading, comes from one block. In [Markdown](/features/augmented-markdown/#write-text), two `#` characters create a subheading and double asterisks make words bold.
 
 ## Add a summary
 
@@ -36,7 +38,9 @@ Return to **My collection**. The summary appears under **My other entry**. Open 
 
 ## Change the order
 
-The entry’s address ends in `/my-collection/my-other-entry/`. Change `02` in the folder name to `00`. Return to the index. The entry now comes first and its address is still the same. Put `02` back for the next lesson.
+The entry’s address ends in `/my-collection/my-other-entry/`. Change `02` in the folder name to `00`.
+
+Return to the index. The entry now comes first and its address is still the same. Put `02` back for the next lesson.
 
 In this collection, the folder number sets the order of the entries. To change the title and keep the address, [write the new title in `name.webt`](/features/names-and-descriptions/#change-the-title).
 

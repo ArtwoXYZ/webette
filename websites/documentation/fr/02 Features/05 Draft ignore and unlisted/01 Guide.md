@@ -6,7 +6,7 @@ Vous travaillez sur `Ma collection/01 Mon entrée` dans [Mon site](/fr/concept/s
 
 | Votre objectif | Fichier à créer | Résultat de Générer |
 | --- | --- | --- |
-| Finir l’entrée plus tard | `draft.webt` vide | La page est absente. |
+| Finir l’[entrée](/fr/reference/glossary/#entree) plus tard | `draft.webt` vide | La page est absente. |
 | Transmettre un lien direct sans l’annoncer | `unlisted.webt` vide | La page est publique, hors des listes automatiques. |
 | Enlever une photo du déroulé de la page | `ignore.webt` avec le nom de la photo | Le bloc est écarté de l’affichage habituel. |
 
@@ -21,9 +21,13 @@ Avec `draft.webt`, vous pouvez encore lire l’entrée dans **Test** si [les bro
 
 ## Partager une page par son adresse
 
-Avant d’ajouter `unlisted.webt`, copiez l’adresse de l’entrée. Retournez dans **Ma collection**. Le lien a disparu, mais `/ma-collection/mon-entree/` fonctionne toujours. Les listes de tags et le sitemap écartent aussi la page. Les liens que vous avez écrits à la main restent en place.
+Avant d’ajouter `unlisted.webt`, copiez l’adresse de l’entrée. Retournez dans **Ma collection**.
 
-Placé dans `Ma collection`, `unlisted.webt` retire toute la collection des listes automatiques. L’index signale que la liste est indisponible. Les liens directs vers les entrées restent utilisables.
+Le lien a disparu, mais `/ma-collection/mon-entree/` fonctionne toujours.
+
+Les listes de tags et le sitemap écartent aussi la page. Les liens que vous avez écrits à la main restent en place.
+
+Placé dans `Ma collection`, `unlisted.webt` retire toute la collection des listes automatiques. L’[index](/fr/reference/glossary/#index) signale que la liste est indisponible. Les liens directs vers les entrées restent utilisables.
 
 ## Écarter un bloc
 

@@ -8,7 +8,7 @@ Edit the first sentence in `index/01 Welcome.md`. In **Test → Website**, open 
 
 ## Create a layout
 
-Create `_templates/layout/home.hbs`. This template uses the theme’s [`blocks` partial](/developers/templates/#create-a-partial). The lines in `{{#each collections}}` repeat for each collection of the site.
+Create `_templates/layout/home.hbs`. This [template](/reference/glossary/#template) uses the theme’s [`blocks` partial](/developers/templates/#create-a-partial). The lines in `{{#each collections}}` repeat for each collection of the site.
 
 ```hbs
 <h1>{{site.title}}</h1>

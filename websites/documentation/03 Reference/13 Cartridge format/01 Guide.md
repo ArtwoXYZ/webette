@@ -1,19 +1,25 @@
 # Cartridge format
 
-A cartridge is a ZIP with the site files at the top level. You should see `webette.config.ts` as soon as you open the archive. The [cartridge lesson](/developers/cartridge/#prepare-the-folder) includes the files to copy.
+A [cartridge](/reference/glossary/#cartridge) is a ZIP with the site files at the top level. You should see `webette.config.ts` as soon as you open the archive.
+
+The [cartridge lesson](/developers/cartridge/#prepare-the-folder) includes the files to copy.
 
 ## Choose a format
 
 | Version | Manifest and contents |
 | --- | --- |
 | [Format 1](/assets/downloads/my-site.zip) | `"format": 1`. Omit the `plugins` key. Text, pictures, fonts, templates and CSS. |
-| [Format 2](/assets/downloads/my-site-plugin.zip) | `"format": 2` and a nonempty `plugins` array with no duplicates. The console lists the plugins and asks for approval once for the whole project on each insertion. |
+| [Format 2](/assets/downloads/my-site-plugin.zip) | `"format": 2` and a nonempty `plugins` array with no duplicates. The console lists the [plugins](/reference/glossary/#plugin) and asks for approval once for the whole project on each insertion. |
 
-Format 2 also supports browser scripts in the folder set by `templates.assets.dir` and audio and video files. Both formats allow a guide. Install a [standalone plugin ZIP](/reference/write-a-plugin/#distribute-a-plugin) manually in an existing site.
+Format 2 also supports browser scripts in the folder set by `templates.assets.dir` and audio and video files. Both formats allow a guide.
+
+Install a [standalone plugin ZIP](/reference/write-a-plugin/#distribute-a-plugin) manually in an existing site.
 
 ## Manifest
 
-Save `_starter/manifest.json` as UTF-8. Maximum 4,096 bytes. All fields below are required except `plugins`, which depends on the format. Strings must be nonempty and contain no control characters. [Full example](/developers/cartridge/#describe-the-cartridge).
+Save the [manifest](/reference/glossary/#manifest) as `_starter/manifest.json` in UTF-8. Its maximum size is 4,096 bytes.
+
+All fields below are required except `plugins`, which depends on the format. Strings must be nonempty and contain no control characters. [Full example](/developers/cartridge/#describe-the-cartridge).
 
 | Field | Value |
 | --- | --- |
@@ -30,9 +36,13 @@ The PNG label must be at most 1 MiB and 1,600 × 1,200 pixels. The window shows 
 
 ## Site configuration
 
-In a cartridge, `webette.config.ts` contains `export default` followed by a JSON object. The final semicolon is optional. Use double quotes around keys and strings. Choose any indentation and key order.
+In a cartridge, `webette.config.ts` contains `export default` followed by a JSON object. The final semicolon is optional.
 
-The console reads the object without executing the file. If your TypeScript configuration uses imports, functions or calculations, replace them with their values in the copy you intend to share. The [`--config` command](/developers/cartridge/#check-the-configuration) prints an example.
+Use double quotes around keys and strings. Choose any indentation and key order.
+
+The console reads the object without executing the file.
+
+If your TypeScript configuration uses imports, functions or calculations, replace them with their values in the copy you intend to share. The [`--config` command](/developers/cartridge/#check-the-configuration) prints an example.
 
 | Key | What webette checks |
 | --- | --- |
@@ -42,7 +52,9 @@ The console reads the object without executing the file. If your TypeScript conf
 | `templates.custom` | Each [layout assigned to an index or entry](/reference/template-context/#layout-selection) also exists in the theme. |
 | `plugins` | Plugin IDs match the manifest in the same order. Each module has a `README.md`. |
 
-Template paths start at `templates.root`. The engine loads layout files directly inside `layout/`. Choose their names. With `"root": "_theme"` and `"layout": "layout/project.hbs"`, include `_theme/layout/project.hbs`. The wrapper can live elsewhere in the theme.
+Template paths start at `templates.root`. The engine loads [layout](/reference/glossary/#layout) files directly inside `layout/`. Choose their names.
+
+With `"root": "_theme"` and `"layout": "layout/project.hbs"`, include `_theme/layout/project.hbs`. The wrapper can live elsewhere in the theme.
 
 Keep your [site settings](/reference/site-configuration/#templates-and-assets), including image sizes, sorting and `pluginConfig`. Keep browser scripts in the assets folder, separate from plugins.
 
@@ -72,7 +84,9 @@ _templates/layout/access-forbidden.hbs
 
 In English, the console looks for Markdown files in `_guide/en`, then `_guide`, then `_guide/fr`. In French the languages are reversed. The first folder to supply pages wins.
 
-Number the pages in order. The console considers the first 32 eligible `.md` files with a combined budget of 64 KiB. Give each page a `#` title on the first line and some text below it. Without a title the file name supplies the label. [Guide example](/developers/cartridge/#guide-the-first-edit).
+Number the pages in order. The console considers the first 32 eligible `.md` files with a combined budget of 64 KiB.
+
+Give each page a `#` title on the first line and some text below it. Without a title the file name supplies the label. [Guide example](/developers/cartridge/#guide-the-first-edit).
 
 ## Rejected ZIP
 
@@ -92,7 +106,9 @@ The path starts at the top level of the site. For example, to find `_templates/l
 
 ### Incomplete plugin header
 
-In the [plugin README](/developers/plugin/#describe-the-plugin), keep `Name`, `Version`, `Author` and `License` together with no blank lines between them. The webette packaging command checks those four lines. If you use another tool, the cartridge may open but the engine may skip the plugin.
+In the [plugin README](/developers/plugin/#describe-the-plugin), keep `Name`, `Version`, `Author` and `License` together with no blank lines between them.
+
+The webette packaging command checks those four lines. If you use another tool, the cartridge may open but the engine may skip the plugin.
 
 ### Other reasons for rejection
 

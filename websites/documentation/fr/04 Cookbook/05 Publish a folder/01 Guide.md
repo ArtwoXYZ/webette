@@ -1,6 +1,8 @@
 # Mettre le site en ligne
 
-Pour publier, il vous faut un hébergeur qui accepte des fichiers HTML. Sans hébergement, vous pouvez déjà préparer la copie et vérifier son contenu. Les originaux restent dans `mon-site`.
+Pour la [mise en ligne](/fr/reference/glossary/#publication), choisissez un hébergeur qui accepte les fichiers HTML.
+
+Sans hébergement, vous pouvez déjà préparer la copie et vérifier son contenu. Les originaux restent dans `mon-site`.
 
 ## Préparer une copie
 
@@ -16,11 +18,15 @@ Pour publier, il vous faut un hébergeur qui accepte des fichiers HTML. Sans hé
 
 Dans le gestionnaire de fichiers de votre hébergeur, ouvrez le dossier qui correspond à votre domaine. Si un site existe déjà, conservez-en une sauvegarde et préparez le nouveau à part.
 
-Transférez le **contenu** de la copie. Pour que `https://example.org/` fonctionne, `index.html` doit se trouver directement dans le dossier du domaine. Les liens de l’exemple commencent par `/` et supposent que le site occupe son propre domaine ou sous-domaine.
+Transférez le **contenu** de la copie.
+
+Pour que `https://example.org/` fonctionne, `index.html` doit se trouver directement dans le dossier du domaine. Les liens de l’exemple commencent par `/` et supposent que le site occupe son propre domaine ou sous-domaine.
 
 Pour publier une modification, refaites une copie, remplacez l’ancienne version et vérifiez que les pages supprimées ne sont plus accessibles.
 
 ## Publier par SFTP
+
+Avec [SFTP](/fr/reference/glossary/#sftp), la console envoie directement les fichiers à votre hébergeur.
 
 Cette autre méthode demande un [serveur préparé pour webette](https://tangled.org/artwo.xyz/webette/blob/main/docs/hosting.md). L’administrateur vous fournit le domaine et l’alias SSH qui désigne ce serveur sur votre ordinateur.
 
@@ -32,6 +38,8 @@ Pour annuler le dernier envoi, choisissez **Publier → Version précédente…*
 
 ## Vérifier la mise en ligne
 
-Ouvrez l’adresse publique dans une fenêtre privée, suivez le lien d’une entrée et rechargez la page. Une adresse inventée doit renvoyer une [erreur 404](/fr/features/sitemap-and-server-settings/#tester-une-erreur-404). Vérifiez que `/_model/site.json` et les adresses de vos brouillons restent inaccessibles.
+Ouvrez l’adresse publique dans une fenêtre privée, suivez le lien d’une entrée et rechargez la page.
+
+Une adresse inventée doit renvoyer une [erreur 404](/fr/features/sitemap-and-server-settings/#tester-une-erreur-404). Vérifiez que `/_model/site.json` et les adresses de vos brouillons restent inaccessibles.
 
 Vous utilisez le terminal ? [Générez une version complète](/fr/reference/command-line/#generer-le-site) avant tout transfert. Écartez `_model`, les journaux, les réglages et `nginx.conf`. N’envoyez `.htaccess` qu’après avoir vérifié [les réglages du serveur](/fr/features/sitemap-and-server-settings/#fichiers-pour-le-serveur).

@@ -15,15 +15,19 @@ In [My site](/concept/start/#open-the-sample-cartridge), open `My collection/01 
 
 ## Keep a draft
 
-With `draft.webt`, you can still read the entry in **Test** when [drafts are included](/reference/site-settings/#preview). **Build** leaves out the entry. From the CLI, `serve --no-include-drafts` also hides it during preview.
+With `draft.webt`, you can still read the [entry](/reference/glossary/#entry) in **Test** when [drafts are included](/reference/site-settings/#preview). **Build** leaves out the entry. From the CLI, `serve --no-include-drafts` also hides it during preview.
 
 Avoid links from public pages to drafts. When the entry is ready, remove `draft.webt` and [check the generated files](/concept/build-and-test/#check-the-generated-files).
 
 ## Share a page by address
 
-Copy the entry URL before adding `unlisted.webt`. Go back to **My collection**. The link is gone, but `/my-collection/my-entry/` still works. Tag lists and the sitemap omit the page too. Links you wrote by hand stay in place.
+Copy the entry URL before adding `unlisted.webt`. Go back to **My collection**.
 
-If you put `unlisted.webt` in `My collection` itself, the entire collection disappears from automatic lists. The index says the list is unavailable. Direct links to individual entries still work.
+The link is gone, but `/my-collection/my-entry/` still works.
+
+Tag lists and the sitemap omit the page too. Links you wrote by hand stay in place.
+
+If you put `unlisted.webt` in `My collection` itself, the entire collection disappears from automatic lists. The [index](/reference/glossary/#index) says the list is unavailable. Direct links to individual entries still work.
 
 ## Leave out a block
 

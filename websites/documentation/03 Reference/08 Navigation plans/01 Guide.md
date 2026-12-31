@@ -1,6 +1,8 @@
 # Menus and navigation.webt
 
-A theme can get links from two places. With `{{#menu}}` the developer builds the menu from the site folders. With `navigation.webt` the page author can also set the links, order and nesting. Both provide an `items` array that [one partial](#render-links) can display.
+A [theme](/reference/glossary/#theme) can get links from two places.
+
+With `{{#menu}}` the developer builds the menu from the site folders. With `navigation.webt` the page author can also set the links, order and nesting. Both provide an `items` array that [one partial](#render-links) can display.
 
 To hand-pick links without editing the theme, [write a reading list](/cookbook/make-a-reading-list/#choose-your-links).
 
@@ -14,9 +16,11 @@ After creating the partial, put this block in the wrapper for a menu on every pa
 {{/menu}}
 ```
 
-The helper provides `items`, the current page (`entry`, `collection`, `current`) and, when present in the menu, `currentCollectionItem`. On each item, `isCurrent` marks the open page and `isActive` its branch.
+The [helper](/reference/glossary/#helper) provides `items`, navigation data (`entry`, `collection`, `current`) and, when present in the menu, `currentCollectionItem`. On each item, `isCurrent` marks the open page and `isActive` its branch.
 
-**Order.** With [name sorting](/reference/site-configuration/#sorting) in the same direction, numbered folders on one level share a single order. `01 My collection` comes before `02 My page`. With no numbers, different directions or date sorting, entries come before collections.
+**Order.** With [name sorting](/reference/site-configuration/#sorting) in the same direction, numbered folders on one level share a single order. `01 My collection` comes before `02 My page`.
+
+With no numbers, different directions or date sorting, entries come before collections.
 
 ## Manual list
 
@@ -29,11 +33,15 @@ name: Reading list
     - title: Prepare the pots, entry: My entry
 ```
 
-Start at the left margin. A dash starts an item. Two more spaces add a level. A standalone `title` is a label without a link. `collection` and `entry` accept a name or slug. An entry inherits its closest parent collection. Line order determines the order of the links.
+Start at the left margin. A dash starts an item. Two more spaces add a level.
+
+A standalone `title` is a label without a link. `collection` and `entry` accept a name or slug. An entry inherits its closest parent collection. Line order determines the order of the links.
 
 ## Options and filters
 
-At the top of the file, the first non-empty `name:` sets `content.data.name`. An empty file or a name alone generates the automatic site menu. For an automatic list limited to the current collection, replace the example above with the following lines.
+At the top of the file, the first non-empty `name:` sets `content.data.name`. An empty file or a name alone generates the automatic site menu.
+
+For an automatic list limited to the current collection, replace the example above with the following lines.
 
 ```text
 name: In this collection
@@ -78,7 +86,9 @@ Each item carries a title or a target and can nest other items in `children`. Th
 
 ## Display a navigation block
 
-In `_templates/layout/entry.hbs`, place this loop after `{{> blocks}}`. It handles only `navigation` blocks. With the manual list above, open **My entry** and check that **Prepare the pots** links to `/my-collection/my-entry/`.
+In `_templates/layout/entry.hbs`, place this loop after `{{> blocks}}`. It handles only `navigation` blocks.
+
+With the manual list above, open **My entry** and check that **Prepare the pots** links to `/my-collection/my-entry/`.
 
 ```hbs
 {{#each blocks}}

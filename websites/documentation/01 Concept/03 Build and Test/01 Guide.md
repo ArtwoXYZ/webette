@@ -1,6 +1,6 @@
 # Preview a draft and build the site
 
-**Test** lets you preview a draft entry. **Build** leaves it out of the site visitors will see. With **Host**, you can prepare a copy to upload.
+**Test** lets you preview a draft [entry](/reference/glossary/#entry). **Build** leaves it out of the site visitors will see. With **Host**, you can prepare a copy to upload.
 
 ## Preview a draft
 
@@ -13,9 +13,15 @@
 
 ## Check the generated files
 
-Press **Stop**, then **Build**. When the site is ready, choose **Open folder**. In `_public/my-collection`, you should see `my-entry`. The `my-other-entry` folder should be absent. If you still see it, check that `draft.webt` sits next to `01 Text.md` in the entry folder.
+Press **Stop**, then **Build**. When the site is ready, choose **Open folder**.
 
-When the entry is ready, remove `draft.webt` from its folder. Press **Build** again. The second folder appears with an `index.html` file, the page a browser will read. Everything is still on your computer.
+In `_public/my-collection`, you should see `my-entry`. The `my-other-entry` folder should be absent.
+
+If you still see it, check that `draft.webt` sits next to `01 Text.md` in the entry folder.
+
+When the entry is ready, remove `draft.webt` from its folder. Press **Build** again.
+
+The second folder appears with an `index.html` file, the page a browser will read. Everything is still on your computer.
 
 ## Which folder should I keep?
 

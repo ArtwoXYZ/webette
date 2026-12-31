@@ -1,10 +1,12 @@
 # webette.config.ts
 
-Ce fichier TypeScript à la racine du site exporte un objet par défaut. webette le recharge au moment du build. Comme il peut exécuter du code sur votre ordinateur, lisez-le avant de tester un site reçu de quelqu’un.
+Ce fichier TypeScript à la racine du site exporte un objet par défaut. webette le recharge au moment du [build](/fr/reference/glossary/#build). Comme il peut exécuter du code sur votre ordinateur, lisez-le avant de tester un site reçu de quelqu’un.
 
 ## Fichier minimal
 
-Cette configuration suffit pour un dossier qui contient déjà le [thème du cours](/fr/developers/templates/#verifier-le-theme). Elle déclare les cinq templates pour que le build passe sans avertissement. Pour partir d’un dossier vide, [créez d’abord les fichiers du site](/fr/developers/first-site/#installer-le-moteur).
+Cette configuration suffit pour un dossier qui contient déjà le [thème du cours](/fr/developers/templates/#verifier-le-theme). Elle déclare les cinq templates pour que le build passe sans avertissement.
+
+Pour partir d’un dossier vide, [créez d’abord les fichiers du site](/fr/developers/first-site/#installer-le-moteur).
 
 ```ts
 export default {
@@ -48,7 +50,9 @@ collections: {
 
 ## Tri
 
-`sorting.type` vaut `"name"`, `"created"` ou `"updated"`. `sorting.order` vaut `"asc"` ou `"desc"`. Par défaut, le tri suit le nom en ordre croissant, préfixes numériques compris. `sorting.collections`, `sorting.entries` et `sorting.blocks` permettent de régler séparément chaque niveau.
+`sorting.type` vaut `"name"`, `"created"` ou `"updated"`. `sorting.order` vaut `"asc"` ou `"desc"`.
+
+Par défaut, le tri suit le nom en ordre croissant, préfixes numériques compris. `sorting.collections`, `sorting.entries` et `sorting.blocks` permettent de régler séparément chaque niveau.
 
 Pour montrer les entrées révisées le plus récemment en premier, sans inverser leurs paragraphes, utilisez cette règle sur le site d’origine. `ma-collection` est ici le slug de la collection.
 
@@ -64,7 +68,9 @@ Une règle `entries.custom` cible une collection. Une règle `blocks.custom` peu
 
 ## Templates et assets
 
-Les chemins de `default` sont relatifs à `templates.root`. Sans configuration du site, le moteur cherche son dossier de templates par défaut, `templates`. [Le fichier minimal](#fichier-minimal) utilise `_templates`. Son `wrapper` contient le document HTML, `layout` affiche les entrées, `index` les listes. `notFound` correspond à une page introuvable et `accessForbidden` à un accès refusé.
+Les chemins de `default` sont relatifs à `templates.root`. Sans configuration du site, le moteur cherche son dossier de templates par défaut, `templates`.
+
+[Le fichier minimal](#fichier-minimal) utilise `_templates`. Son `wrapper` contient le document HTML, `layout` affiche les entrées, `index` les listes. `notFound` correspond à une page introuvable et `accessForbidden` à un accès refusé.
 
 `templates.assets` copie le contenu de `_templates/assets`. Le [helper `asset`](/fr/reference/template-helpers/#images-et-assets) utilise `publicBase` pour former les URL. `templates.custom` [affecte un layout à un index ou à une entrée](/fr/reference/template-context/#choix-du-layout).
 
@@ -82,7 +88,9 @@ Les chemins de `default` sont relatifs à `templates.root`. Sans configuration d
 
 Avec `tags.generatePages: false`, les tags restent disponibles sur les entrées. Le moteur active leur génération par défaut. [Créez les deux layouts](/fr/features/tags-and-dates/#creer-les-pages-de-tags) avant de l’activer sur le thème du cours.
 
-`tags.pages` accepte les booléens `siteIndex` et `siteTag` pour le site, `collectionIndex` et `collectionTag` pour chaque collection. `tags.scopedLinks: false` privilégie les pages du site pour les liens implicites. Vérifiez que vous générez les destinations correspondantes.
+`tags.pages` accepte les booléens `siteIndex` et `siteTag` pour le site, `collectionIndex` et `collectionTag` pour chaque collection.
+
+`tags.scopedLinks: false` privilégie les pages du site pour les liens implicites. Vérifiez que vous générez les destinations correspondantes.
 
 ## Plugins
 
@@ -90,4 +98,6 @@ Avec `tags.generatePages: false`, les tags restent disponibles sur les entrées.
 
 ## Priorité des réglages
 
-Un fichier absent laisse les valeurs par défaut. Une erreur de syntaxe ou un export invalide interrompt le build. Si un changement reste sans effet, vérifiez les [choix enregistrés par la console](/fr/reference/site-settings/#ou-sont-enregistres-mes-choix). Pour le port ou le dossier de sortie, consultez la [configuration de l’outil](/fr/reference/tool-configuration/#quel-fichier-est-lu).
+Un fichier absent laisse les valeurs par défaut. Une erreur de syntaxe ou un export invalide interrompt le build.
+
+Si un changement reste sans effet, vérifiez les [choix enregistrés par la console](/fr/reference/site-settings/#ou-sont-enregistres-mes-choix). Pour le port ou le dossier de sortie, consultez la [configuration de l’outil](/fr/reference/tool-configuration/#quel-fichier-est-lu).

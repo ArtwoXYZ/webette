@@ -1,6 +1,8 @@
 # Ajouter une photo
 
-Dans la cartouche [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel), copiez une photo JPEG dans `Ma collection/01 Mon entrée`. Pour suivre l’exemple, nommez-la `02 Photo.jpg`. Dans **Test → Site web → Ma collection → Mon entrée**, elle suit le texte de `01 Texte.md`.
+Dans la cartouche [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel), copiez une photo JPEG dans `Ma collection/01 Mon entrée`. Pour suivre l’exemple, nommez-la `02 Photo.jpg`.
+
+La photo devient le deuxième [bloc](/fr/reference/glossary/#bloc) de l’entrée. Dans **Test → Site web → Ma collection → Mon entrée**, elle apparaît après le texte de `01 Texte.md`.
 
 ## Placer la photo dans le texte
 
@@ -40,7 +42,9 @@ images: {
 
 ## Si la photo apparaît deux fois
 
-Le template doit vérifier si le Markdown a déjà placé l’image. Dans [le partial de blocs](/fr/developers/templates/#creer-un-partial), la condition sur `content.meta.renderedInline` empêche une seconde apparition. Pour un layout qui ne traite que les photos, voici la boucle complète.
+Le template doit vérifier si le Markdown a déjà placé l’image. Dans [le partial de blocs](/fr/developers/templates/#creer-un-partial), la condition sur `content.meta.renderedInline` empêche une seconde apparition.
+
+Pour un layout qui ne traite que les photos, voici la boucle complète.
 
 ```hbs
 {{#each blocks}}

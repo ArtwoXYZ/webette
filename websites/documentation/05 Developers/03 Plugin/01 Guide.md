@@ -6,9 +6,13 @@ Start with [the theme from the previous lesson](/developers/templates/#check-the
 
 ## Choose a hook
 
-A **plugin** is a JavaScript module that webette loads during a build. A **hook** is a function the engine calls at a specific point in that build.
+A **[plugin](/reference/glossary/#plugin)** is a JavaScript module that webette loads during a build. A **[hook](/reference/glossary/#hook)** is a function the engine calls at a specific point in that build.
 
-We need all the text blocks in an entry. `onScan` runs too early, when the engine only knows the paths. `transformBlock` receives one block at a time. **`transformEntry`** receives the entry after processing all its blocks and before rendering a template. It’s [the right hook for this calculation](/reference/write-a-plugin/#transformentry).
+We need all the text blocks in an entry to estimate reading time. When are they available?
+
+- `onScan` gives us file paths. The engine has yet to read the text.
+- `transformBlock` receives one block at a time.
+- [`transformEntry`](/reference/write-a-plugin/#transformentry) gives us the entry with all its blocks processed, just before the template renders. We’ll use this hook.
 
 ## Describe the plugin
 
@@ -27,7 +31,10 @@ Estimates reading time at 200 words per minute.
 
 ## Calculate reading time
 
-Create the following module next to the README. `entry` holds the page. `ctx` describes the current build. A plugin can [modify the entry or return a new one](/reference/write-a-plugin/#hook-order).
+Create this module next to the README. Its `transformEntry` hook takes two arguments.
+
+- `entry` holds the data for an entry or an index. Check `entry.isIndex` to tell them apart.
+- `ctx` describes the current build. Check `ctx.readContent` to see whether the engine reads file contents.
 
 **`_plugins/reading-time/reading-time.js`**
 
@@ -47,9 +54,13 @@ export default {
 }
 ```
 
-Skip indexes and builds that don’t read content. The filter keeps Markdown and plain text blocks used for rendering. The last line rounds up to whole minutes. At 200 words you get 1, at 201 words you get 2.
+The plugin skips indexes and builds that skip reading file contents. It keeps Markdown and plain text blocks used for rendering.
 
-This estimate counts runs of non-space characters in source text, including standalone Markdown punctuation. It only covers top-level blocks. Adjust the rule for sites with code, captions or nested folders.
+The last line [adds a field to the entry](/reference/write-a-plugin/#hook-order). It rounds the reading time up to whole minutes. For 200 words, `readingMinutes` is `1`. For 201 words, it’s `2`.
+
+This estimate counts runs of non-space characters in source text, including standalone Markdown punctuation. It only covers top-level blocks.
+
+Adjust the rule for sites with code, captions or nested folders.
 
 ## Enable the plugin
 

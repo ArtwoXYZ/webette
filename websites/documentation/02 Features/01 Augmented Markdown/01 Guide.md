@@ -1,6 +1,8 @@
 # Write and link with Markdown
 
-Open `My collection/01 My entry/01 Text.md` in [My site](/concept/start/#open-the-sample-cartridge). In a Markdown file, a few characters mark a heading, list or link. Save and check the page under **Test → Website**.
+Open `My collection/01 My entry/01 Text.md` in [My site](/concept/start/#open-the-sample-cartridge).
+
+In a [Markdown](/reference/glossary/#markdown) file, a few characters mark a heading, list or link. Save and check the page under **Test → Website**.
 
 ## Write text
 
@@ -18,7 +20,9 @@ I’ve saved a corner of the kitchen for my seedlings.
 I keep everything *by the window*.
 ```
 
-Single asterisks give italics and double ones give bold. webette also reads tables, footnotes, checklists and strikethrough. To move part of a text, save it in `02 More.md` and change the number.
+Single asterisks give italics and double ones give bold.
+
+webette also reads tables, footnotes, checklists and strikethrough. To move part of a text, save it in `02 More.md` and change the number.
 
 > [!NOTE]
 > By default, webette also reads `.txt` blocks as Markdown. To keep them as plain text, turn off **Read .txt as Markdown** in [site settings](/reference/site-settings/#page-layout). Check that your theme displays `text` blocks.
@@ -27,7 +31,7 @@ Use `.md` or `.txt` in a cartridge. A site opened directly from a folder also ac
 
 ## Link two pages
 
-Write these two links in separate paragraphs in `index/01 Welcome.md`. The first opens the collection index. The second takes you straight to the entry.
+Write these two links in separate paragraphs in `index/01 Welcome.md`. The first opens the collection index. The second takes you straight to the [entry](/reference/glossary/#entry).
 
 ```md
 [Browse the collection](collection: My collection)

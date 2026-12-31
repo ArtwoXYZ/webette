@@ -6,9 +6,13 @@ Partez du [thème de la leçon précédente](/fr/developers/templates/#verifier-
 
 ## Choisir un hook
 
-Un **plugin** est un module JavaScript que webette charge pendant le build. Un **hook** est une fonction que le moteur appelle à un moment précis de ce build.
+Un **[plugin](/fr/reference/glossary/#plugin)** est un module JavaScript que webette charge pendant le build. Un **[hook](/fr/reference/glossary/#hook)** est une fonction que le moteur appelle à un moment précis de ce build.
 
-Pour estimer une durée, il faut tous les blocs de texte d’une entrée. `onScan` arrive trop tôt, le moteur connaît seulement les chemins. `transformBlock` reçoit les blocs un par un. **`transformEntry`** reçoit l’entrée avec tous ses blocs déjà traités, avant le rendu du template. C’est le [hook adapté à ce calcul](/fr/reference/write-a-plugin/#transformentry).
+Pour estimer la durée de lecture, il faut connaître tous les blocs de texte d’une entrée. À quel moment sont-ils disponibles ?
+
+- `onScan` donne les chemins des fichiers. Le moteur n’a pas encore lu les textes.
+- `transformBlock` reçoit les blocs un par un.
+- [`transformEntry`](/fr/reference/write-a-plugin/#transformentry) reçoit l’entrée avec tous ses blocs déjà traités, avant le rendu du template. C’est le hook qui nous convient.
 
 ## Décrire le plugin
 
@@ -27,7 +31,10 @@ Estime la durée de lecture des textes à 200 mots par minute.
 
 ## Calculer la durée
 
-À côté du README, créez le module suivant. `entry` désigne la page. `ctx` fournit les informations sur le build en cours. Un plugin peut [modifier l’entrée ou en retourner une nouvelle](/fr/reference/write-a-plugin/#ordre-des-hooks).
+À côté du README, créez le module suivant. Son hook `transformEntry` reçoit deux arguments.
+
+- `entry` contient les données de l’entrée ou de l’index. On reconnaît un index à `entry.isIndex`.
+- `ctx` décrit le build en cours. `ctx.readContent` indique si le moteur lit le contenu des fichiers.
 
 **`_plugins/reading-time/reading-time.js`**
 
@@ -47,9 +54,13 @@ export default {
 }
 ```
 
-On ignore les index et les builds qui ne lisent pas les textes. Le filtre garde les blocs Markdown et texte qui participent au rendu. La dernière ligne arrondit à la minute supérieure. À 200 mots on obtient 1, à 201 mots on obtient 2.
+Le plugin ignore les index et les builds qui sautent la lecture des fichiers. Il garde les blocs Markdown et texte qui participent au rendu.
 
-Cette estimation compte les groupes de caractères séparés par des espaces dans les sources, y compris les signes de Markdown isolés. Elle se limite aux blocs de premier niveau. Pour du code, des légendes ou des sous-dossiers, adaptez la règle à votre site.
+La dernière ligne [ajoute un champ à l’entrée](/fr/reference/write-a-plugin/#ordre-des-hooks). Elle arrondit la durée à la minute supérieure. Pour 200 mots, `readingMinutes` vaut `1`. Pour 201 mots, il vaut `2`.
+
+Cette estimation compte les groupes de caractères séparés par des espaces dans les sources, y compris les signes de Markdown isolés. Elle se limite aux blocs de premier niveau.
+
+Pour du code, des légendes ou des sous-dossiers, adaptez la règle à votre site.
 
 ## Activer le plugin
 

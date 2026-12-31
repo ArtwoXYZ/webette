@@ -1,6 +1,6 @@
 # Donner une couverture à une collection
 
-Pour afficher une photo sur `/ma-collection/` au-dessus de la liste des entrées, rangez-la dans la collection. Le thème doit aussi prévoir une place pour cette photo.
+Pour afficher une photo sur `/ma-collection/` au-dessus de la liste des entrées, rangez-la dans la collection. Le [thème](/fr/reference/glossary/#theme) doit aussi prévoir une place pour cette photo.
 
 ## Préparer le dossier
 
@@ -24,6 +24,8 @@ Dans [le layout d’index](/fr/developers/templates/#partager-le-rendu-entre-les
 {{/with}}
 ```
 
-Le helper `firstBlockOfType` choisit le premier bloc image de `collection.assets`. Si le dossier ne contient aucune photo, `{{#with}}` n’affiche rien. Ouvrez **Ma collection**, puis **Mon entrée**. La couverture apparaît uniquement sur l’index de la collection.
+Le helper `firstBlockOfType` choisit le premier bloc image de `collection.assets`. Si le dossier ne contient aucune photo, `{{#with}}` n’affiche rien.
+
+Ouvrez **Ma collection**, puis **Mon entrée**. La couverture apparaît uniquement sur l’index de la collection.
 
 `_assets` accepte aussi du son et de la vidéo. Les [réglages des médias](/fr/reference/media-settings/#images) s’appliquent comme dans une entrée. Gardez les styles et polices du thème dans `_templates/assets`.

@@ -1,6 +1,6 @@
 # Réglages du site
 
-Ouvrez votre site. Dans la console, choisissez **Réglages → Réglages du site**. Après chaque modification, cliquez sur **Enregistrer** et relancez **Test** ou **Générer**.
+Ouvrez votre site. Dans la [console](/fr/reference/glossary/#console), choisissez **Réglages → Réglages du site**. Après chaque modification, cliquez sur **Enregistrer** et relancez **Test** ou **Générer**.
 
 ## Titre et adresse
 
@@ -10,7 +10,9 @@ Dans **Informations du site**, modifiez **Titre**, **Auteur**, **Langue du site*
 
 ## Aperçu
 
-Dans **Aperçu**, choisissez un port de 1 à 65 535 ou `0` pour en trouver un libre automatiquement. **Voir les brouillons dans l’aperçu** règle la présence des [pages en préparation](/fr/features/draft-ignore-and-unlisted/#garder-un-brouillon) pendant **Test**. Le build normal continue à les exclure.
+Dans **Aperçu**, choisissez un port de 1 à 65 535 ou `0` pour en trouver un libre automatiquement.
+
+**Voir les brouillons dans l’aperçu** règle la présence des [pages en préparation](/fr/features/draft-ignore-and-unlisted/#garder-un-brouillon) pendant **Test**. Le build normal continue à les exclure.
 
 ## Mise en page
 
@@ -30,7 +32,9 @@ La console écrit vos choix dans `webette.settings.json`, à côté de `webette.
 }
 ```
 
-Ces valeurs ont priorité sur les fichiers de configuration du site et de l’outil pour les mêmes champs. Une [option de la CLI](/fr/reference/command-line/#lancer-un-apercu) reste prioritaire pour la durée de la commande. Emportez `webette.settings.json` avec vos sources pour retrouver vos choix ailleurs.
+Ces valeurs ont priorité sur les fichiers de configuration du site et de l’outil pour les mêmes champs. Une [option de la CLI](/fr/reference/command-line/#lancer-un-apercu) reste prioritaire pour la durée de la commande.
+
+Emportez `webette.settings.json` avec vos sources pour retrouver vos choix ailleurs.
 
 ## Revenir en arrière
 

@@ -38,6 +38,6 @@ To try the built-in exercises, choose **Folder → Tutorial** then **Test → We
 
 1. Open **Settings → Updates** and select **Check for updates**.
 2. If a new edition is available, choose **Download**.
-3. Save your work. If the **Test** button says **Stop**, press it to stop the preview. Return to **Updates** and choose **Restart and install**.
+3. Save your work. If the **Test** button says **Stop**, press it to stop the [preview](/reference/glossary/#preview). Return to **Updates** and choose **Restart and install**.
 
 After the restart you’ll see the date and edition number below the screen. Find your site under **Folder → Recent folders**.

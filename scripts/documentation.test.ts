@@ -124,6 +124,8 @@ for (const lang of ["en", "fr"] as const) {
       expect(site.read(page)).toContain(`id="${heading}"`);
     };
     await add("01 First site");
+    const first = await lesson("05 Developers/01 First site");
+    expect(site.read(listing)).toContain(first("html"));
     const entry = JSON.parse(site.read(entryFile));
     expect(entry.route).toBe(route);
     expect(entry.blocks[0].content.html).toMatch(fr ? /<strong[^>]*>trois pots<\/strong>/ : /<strong[^>]*>three pots<\/strong>/);
@@ -143,6 +145,43 @@ for (const lang of ["en", "fr"] as const) {
       expect(changed.createdAt).toBe(entry.createdAt);
     }
   }, 20000);
+
+  test(`${lang} Handlebars examples render the same data in a wrapper, a layout and a partial`, async () => {
+    const syntax = await lesson("03 Reference/15 Handlebars");
+    using site = testSite(await theme());
+    const title = fr ? "Mon site" : "My site";
+    const name = fr ? "Mon entrée" : "My entry";
+    const bold = `<strong class="webt-md">${fr ? "trois pots" : "three pots"}</strong>`;
+    site.write("_templates/wrapper/wrapper.hbs",
+      `<!doctype html><html><head><title>${syntax("hbs", 3)}</title></head>
+      <body>${syntax("hbs", 0)}${syntax("hbs", 4)}</body></html>`);
+    site.write("_templates/layout/index.hbs", `<h1>${syntax("hbs", 2)}</h1>${syntax("hbs", 1)}`);
+    site.write("_templates/layout/entry.hbs", "{{> blocks}}");
+    site.write("_templates/partial/blocks.hbs", `{{#each blocks}}
+      <h1>{{../entry.name}} · {{@root.site.title}}</h1>
+      <div>{{content.html}}</div>
+      <div>{{{content.html}}}</div>
+    {{/each}}`);
+    await buildClean(site.root);
+    const html = (path: string) => site.read(path).replace(/\s+/g, " ");
+    expect(html("index.html")).toContain(`<title>${title}</title>`);
+    expect(html("index.html")).toContain(`<h1>${title}</h1>`);
+    expect(html(listing)).toContain(`<h1>${collection}</h1>`);
+    expect(html(listing)).toContain(`<a href="${route}">${name}</a>`);
+    expect(html(page)).toContain(`<a href="/">${title}</a>`);
+    expect(html(page)).toContain(`<h1>${name} · ${title}</h1>`);
+    const tab = () => html(page).match(/<title>(.*?)<\/title>/)?.[1]?.trim();
+    expect(tab()).toBe(`${name} · ${title}`);
+    expect(html(page)).toContain(bold);
+    expect(html(page)).toContain(bold.replaceAll("<", "&#x3C;"));
+
+    const renamed = fr ? "Mes premiers semis" : "My first seedlings";
+    site.write(join(folder, "name.webt"), renamed);
+    await buildClean(site.root);
+    expect(tab()).toBe(`${renamed} · ${title}`);
+    expect(html(page)).toContain(`<h1>${name} · ${title}</h1>`);
+    expect(html(listing)).toContain(`<a href="${route}">${renamed}</a>`);
+  });
 
   test(`${lang} downloads match the lessons, reopen in the console and can be packed again`, async () => {
     using parent = testSite();

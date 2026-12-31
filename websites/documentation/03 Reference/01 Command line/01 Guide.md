@@ -1,10 +1,12 @@
 # Command line (CLI)
 
-The console and CLI use the same engine. **Test** corresponds to `serve` and **Build** to `build`. These commands use the CLI from the repository. You can run them without installing the desktop app.
+The console and [CLI](/reference/glossary/#cli) use the same [engine](/reference/glossary/#engine). **Test** corresponds to `serve` and **Build** to `build`. These commands use the CLI from the repository. You can run them without installing the desktop app.
 
 ## Choose the folder
 
-[Install Git and Bun and clone the repository](/developers/first-site/#install-the-engine). Keep your terminal in `webette`. For a working example, extract [My site (ZIP)](/assets/downloads/my-site.zip) into `my-site` next to `webette`. You should have `../my-site/webette.config.ts`.
+[Install Git and Bun and clone the repository](/developers/first-site/#install-the-engine). Keep your terminal in `webette`.
+
+For a working example, extract [My site (ZIP)](/assets/downloads/my-site.zip) into `my-site` next to `webette`. You should have `../my-site/webette.config.ts`.
 
 To work on another site, replace `../my-site` with your site path. Put quotes around paths containing spaces. Without a path, `serve` and `build` use the current folder.
 
@@ -39,7 +41,9 @@ A full build writes to `../my-site/_public` by default, excludes drafts and call
 bun run packages/engine/src/cli.ts build ../my-site --export-model-only
 ```
 
-`--export-model-only` replaces [the data in _model](/reference/model-and-history/#find-entries-and-indexes) and leaves existing HTML pages in place. Replace that option with `--skip-content` to export the folder structure without reading block contents. Run a full build to refresh the site.
+`--export-model-only` replaces [the data in _model](/reference/model-and-history/#find-entries-and-indexes) and leaves existing HTML pages in place. Replace that option with `--skip-content` to export the folder structure without reading block contents.
+
+Run a full build to refresh the site.
 
 ## Help and diagnostics
 

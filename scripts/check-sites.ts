@@ -394,13 +394,25 @@ async function checkManual(output: string, routes: string[]) {
     }
     const model = fr ? "comment-webette-lit-vos-dossiers" : "how-webette-reads-your-folders";
     const terms = fr ? ["Ma collection", "01 Mon entrée", "01 Texte.md"] : ["My collection", "01 My entry", "01 Text.md"];
+    const glossary = prefix + "/reference/glossary/";
     for (const route of ["/concept/start/", "/developers/first-site/"]) {
       const first = await page(prefix + route);
       const folders: string[] = [];
-      new HTMLRewriter().on(".structure dt", { text(chunk) { if (chunk.text) folders.push(chunk.text); } }).transform(first);
+      const links: string[] = [];
+      new HTMLRewriter()
+        .on(".structure dt", { text(chunk) { if (chunk.text) folders.push(chunk.text); } })
+        .on(".prose a", { element(el) { links.push(el.getAttribute("href")!); } })
+        .on(".prose code.language-hbs", { element() {
+          assert(links.includes(prefix + "/reference/handlebars/"), "Introduce Handlebars before using it");
+        } }).transform(first);
       assert.deepEqual(folders, terms, "Use the same folder names in both courses");
+      for (const term of ["collection", fr ? "entree" : "entry", fr ? "bloc" : "block"]) {
+        assert(links.includes(glossary + "#" + term), `Missing ${term} definition in ${route}`);
+      }
       assert(ids.get(prefix + route)?.includes(model), "Index the shared block " + route);
     }
+    const context = await page(prefix + "/reference/template-context/");
+    assert(context.includes(`href="${glossary}#partial"`), "Explain the partial behind layoutName");
     for (const [url, kind, label, file] of [
       ["/concept/everything-is-a-folder/", "note", fr ? "À noter" : "Note", fr ? "01 Texte.txt" : "01 Text.txt"],
       ["/cookbook/write-a-first-post/", "tip", fr ? "Astuce" : "Tip", "description.webt.txt"],
@@ -415,7 +427,20 @@ async function checkManual(output: string, routes: string[]) {
     assert(!JSON.stringify(data).match(/\[!(NOTE|WARNING|TIP)\]/), "Raw note marker in search");
 
     const search = makeSearch(data);
+    const syntax = "/reference/handlebars/#";
     for (const [query, expected] of [
+      [fr ? "lexique" : "glossary", "/reference/glossary/"],
+      ["partial", "/reference/glossary/#partial"],
+      ["Handlebars", "/reference/handlebars/"],
+      ["{{ }}", syntax + (fr ? "lire-une-valeur" : "read-a-value")],
+      ["{{# }}", syntax + (fr ? "parcourir-une-liste" : "loop-over-a-list")],
+      ["{{/ }}", syntax + (fr ? "parcourir-une-liste" : "loop-over-a-list")],
+      ["( )", syntax + (fr ? "passer-le-resultat-a-un-autre-helper" : "pass-a-result-to-another-helper")],
+      ["{{# ()}}", syntax + (fr ? "passer-le-resultat-a-un-autre-helper" : "pass-a-result-to-another-helper")],
+      ["{{> }}", syntax + (fr ? "inserer-un-partial" : "insert-a-partial")],
+      ["{{> ()}}", syntax + (fr ? "choisir-le-partial-selon-la-page" : "select-the-partial-for-the-page")],
+      ["{{{ }}}", syntax + (fr ? "inserer-du-html" : "insert-html")],
+      ["{{#each entries}}", "/developers/first-site/#" + (fr ? "creer-un-lien-par-entree" : "create-a-link-for-each-entry")],
       ["collection", "/concept/start/"],
       [fr ? "entrée" : "entry", "/concept/start/"],
       [fr ? "bloc" : "block", "/concept/start/"],

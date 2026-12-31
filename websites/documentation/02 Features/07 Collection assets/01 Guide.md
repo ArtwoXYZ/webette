@@ -1,6 +1,6 @@
 # Give a collection a cover image
 
-To display a picture above the list at `/my-collection/`, store it in the collection. The theme also needs a place to display the image.
+To display a picture above the list at `/my-collection/`, store it in the collection. The [theme](/reference/glossary/#theme) also needs a place to display the image.
 
 ## Prepare the folder
 
@@ -24,6 +24,8 @@ Open the [index layout](/developers/templates/#share-the-partial-between-layouts
 {{/with}}
 ```
 
-The `firstBlockOfType` helper selects the first picture in `collection.assets`. If the folder has none, `{{#with}}` displays nothing. Check **My collection**, then the entry itself. The cover belongs only to the collection.
+The `firstBlockOfType` helper selects the first picture in `collection.assets`. If the folder has none, `{{#with}}` displays nothing.
+
+Check **My collection**, then the entry itself. The cover belongs only to the collection.
 
 `_assets` also accepts sound and video. [Media settings](/reference/media-settings/#images) apply just as in an entry. Keep theme styles and fonts in `_templates/assets`.

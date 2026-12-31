@@ -1,6 +1,8 @@
 # Ajouter des tags et une date
 
-Un tag regroupe des entrées de collections différentes sans déplacer leurs dossiers. Pour l’essayer, ouvrez `Ma collection/01 Mon entrée` dans [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel). Les tags sont lus par le moteur. Pour choisir une date de publication, on utilisera [un plugin](#fixer-une-date).
+Un [tag](/fr/reference/glossary/#tag) regroupe des [entrées](/fr/reference/glossary/#entree) de collections différentes sans déplacer leurs dossiers. Pour l’essayer, ouvrez `Ma collection/01 Mon entrée` dans [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel).
+
+Les tags sont lus par le moteur. Pour choisir une date de publication, on utilisera [un plugin](#fixer-une-date).
 
 ## Associer un tag à une entrée
 
@@ -59,7 +61,9 @@ Dans `webette.config.ts`, remplacez `"generatePages": false` par `"generatePages
 {{/each}}
 ```
 
-Relancez **Test** et cliquez sur **#semis**. Vous arrivez sur `/ma-collection/tag/semis/`, qui liste les entrées de cette collection. Pour réunir toutes les collections, ouvrez `/tag/semis/`. Les index sont `/ma-collection/tag/` et `/tag/`.
+Relancez **Test** et cliquez sur **#semis**. Vous arrivez sur `/ma-collection/tag/semis/`, qui liste les entrées de cette collection.
+
+Pour réunir toutes les collections, ouvrez `/tag/semis/`. Les index sont `/ma-collection/tag/` et `/tag/`.
 
 `tagRoute` s’occupe des homonymes, par exemple `C#` et `C++`. Les [entrées hors menu](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse) restent absentes des listes. Pour limiter les pages générées, consultez [la configuration des tags](/fr/reference/site-configuration/#tags).
 
@@ -75,6 +79,8 @@ Le moteur mémorise la première génération et la dernière modification. Pour
 <time datetime="{{entry.createdAt}}">{{formatDate entry.createdAt dateStyle="long"}}</time>
 ```
 
-Vérifiez la date sur l’entrée et la valeur `createdAt` dans [son fichier JSON](/fr/reference/model-and-history/#retrouver-les-entrees-et-les-index). Une date sans heure vaut minuit UTC. Selon le fuseau de l’ordinateur du build, la date affichée peut tomber la veille. Pour une heure locale précise, indiquez le décalage comme pour la révision.
+Vérifiez la date sur l’entrée et la valeur `createdAt` dans [son fichier JSON](/fr/reference/model-and-history/#retrouver-les-entrees-et-les-index).
+
+Une date sans heure vaut minuit UTC. Selon le fuseau de l’ordinateur du build, la date affichée peut tomber la veille. Pour une heure locale précise, indiquez le décalage comme pour la révision.
 
 Ces dates servent au tri et au sitemap. Retirez le fichier correspondant pour retrouver la date automatique.

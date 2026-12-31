@@ -1,10 +1,12 @@
 # Ligne de commande (CLI)
 
-La console et la CLI utilisent le même moteur. **Test** correspond à `serve`, **Générer** à `build`. Les exemples ci-dessous utilisent la CLI du dépôt, que vous pouvez lancer sans installer l’application.
+La console et la [CLI](/fr/reference/glossary/#cli) utilisent le même [moteur](/fr/reference/glossary/#moteur). **Test** correspond à `serve`, **Générer** à `build`. Les exemples ci-dessous utilisent la CLI du dépôt, que vous pouvez lancer sans installer l’application.
 
 ## Choisir le dossier
 
-[Installez Git et Bun et récupérez le dépôt](/fr/developers/first-site/#installer-le-moteur). Placez le terminal dans `webette`. Pour avoir un site prêt à tester, décompressez [Mon site (ZIP)](/assets/downloads/mon-site.zip) dans `mon-site` à côté de `webette`. Vous devez avoir `../mon-site/webette.config.ts`.
+[Installez Git et Bun et récupérez le dépôt](/fr/developers/first-site/#installer-le-moteur). Placez le terminal dans `webette`.
+
+Pour avoir un site prêt à tester, décompressez [Mon site (ZIP)](/assets/downloads/mon-site.zip) dans `mon-site` à côté de `webette`. Vous devez avoir `../mon-site/webette.config.ts`.
 
 Remplacez `../mon-site` par le chemin de votre dossier pour travailler sur un autre site. Si le chemin comporte des espaces, entourez-le de guillemets. Sans chemin, `serve` et `build` utilisent le dossier courant.
 
@@ -39,7 +41,9 @@ Le build complet écrit par défaut dans `../mon-site/_public`, exclut les broui
 bun run packages/engine/src/cli.ts build ../mon-site --export-model-only
 ```
 
-`--export-model-only` remplace [les données de _model](/fr/reference/model-and-history/#retrouver-les-entrees-et-les-index) et laisse les pages HTML précédentes en place. Remplacez cette option par `--skip-content` pour exporter la structure sans lire le contenu des blocs. Relancez un build complet pour actualiser le site.
+`--export-model-only` remplace [les données de _model](/fr/reference/model-and-history/#retrouver-les-entrees-et-les-index) et laisse les pages HTML précédentes en place. Remplacez cette option par `--skip-content` pour exporter la structure sans lire le contenu des blocs.
+
+Relancez un build complet pour actualiser le site.
 
 ## Aide et diagnostic
 

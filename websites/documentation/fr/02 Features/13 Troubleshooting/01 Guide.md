@@ -5,13 +5,15 @@ Si la console signale plusieurs erreurs, ouvrez [Réglages → Journal](/fr/refe
 ## La page ne change pas
 
 1. Vérifiez que le bouton de la console indique **Stop**. Sinon, lancez **Test**.
-2. Cliquez sur **Site web** pour ouvrir l’adresse de cet aperçu. Un vieux favori peut pointer vers un autre port.
+2. Cliquez sur **Site web** pour ouvrir l’adresse de cet [aperçu](/fr/reference/glossary/#apercu). Un vieux favori peut pointer vers un autre port.
 3. Cliquez sur **Dossier** pendant le test. Ouvrez le fichier depuis cette fenêtre. Il doit se trouver dans le site, en dehors de `_public`. Enregistrez une phrase facile à reconnaître.
 4. Si l’ancienne version reste visible, [vérifiez la première erreur du journal](/fr/reference/logging/#lire-la-derniere-operation). webette garde le dernier aperçu réussi pendant que vous corrigez le fichier.
 
 ## Le port est occupé
 
-Si la console affiche « Le port 4173 est occupé », cliquez sur **Utiliser un port libre**, puis sur **Site web**. Le prochain test reprendra votre réglage habituel. Pour laisser webette choisir à chaque fois, réglez [le port sur 0](/fr/reference/site-settings/#apercu).
+Si la console affiche « Le port 4173 est occupé », cliquez sur **Utiliser un port libre**, puis sur **Site web**. Le prochain test reprendra votre réglage habituel.
+
+Pour laisser webette choisir à chaque fois, réglez [le port sur 0](/fr/reference/site-settings/#apercu).
 
 ## La page manque dans le menu
 
@@ -21,11 +23,15 @@ Essayez l’adresse de la page. Si elle fonctionne, votre thème affiche peut-ê
 
 ## Plusieurs entrées se retrouvent sur la même page
 
-Vérifiez si un fichier de contenu se trouve dans le dossier de la collection, à côté des dossiers des entrées. webette lit alors toute la collection comme une seule entrée. Déplacez par exemple `Ma collection/01 Introduction.md` vers `Ma collection/index/01 Introduction.md`. [Vérifiez la liste sous l’introduction](/fr/features/navigation-and-indexes/#presenter-une-collection).
+Vérifiez si un fichier de contenu se trouve dans le dossier de la collection, à côté des dossiers des entrées. webette lit alors toute la collection comme une seule entrée.
+
+Déplacez par exemple `Ma collection/01 Introduction.md` vers `Ma collection/index/01 Introduction.md`. [Vérifiez la liste sous l’introduction](/fr/features/navigation-and-indexes/#presenter-une-collection).
 
 ## Un template est introuvable
 
-Choisissez le dossier qui contient `webette.config.ts`. Vérifiez la casse et les extensions des fichiers. Pour `root: "_templates"` et `layout: "layout/entry.hbs"`, le chemin complet est `_templates/layout/entry.hbs`. [Comparez les cinq chemins](/fr/developers/first-site/#indiquer-ou-trouver-les-templates).
+Choisissez le dossier qui contient `webette.config.ts`. Vérifiez la casse et les extensions des fichiers.
+
+Pour `root: "_templates"` et `layout: "layout/entry.hbs"`, le chemin complet est `_templates/layout/entry.hbs`. [Comparez les cinq chemins](/fr/developers/first-site/#indiquer-ou-trouver-les-templates).
 
 Si le fichier existe, examinez aussi les [réglages de mise en page de la console](/fr/reference/site-settings/#mise-en-page). Ils peuvent remplacer un chemin de la configuration.
 
@@ -41,6 +47,8 @@ Prenez le ZIP d’origine, sans le décompresser ni le recompresser dans un doss
 
 ## Le site publié a perdu ses styles
 
-Ouvrez `/assets/style.css` sur le domaine pour le thème du manuel. Si le serveur répond 404, vérifiez que `assets` se trouve à côté de `index.html` et que le site est à la racine du domaine. [Vérifiez le contenu envoyé](/fr/cookbook/publish-a-folder/#envoyer-les-fichiers-a-un-hebergeur).
+Ouvrez `/assets/style.css` sur le domaine pour le thème du manuel.
+
+Si le serveur répond 404, vérifiez que `assets` se trouve à côté de `index.html` et que le site est à la racine du domaine. [Vérifiez le contenu envoyé](/fr/cookbook/publish-a-folder/#envoyer-les-fichiers-a-un-hebergeur).
 
 Toujours bloqué ? [Préparez un exemple minimal pour signaler le problème](/fr/reference/logging/#signaler-un-probleme).

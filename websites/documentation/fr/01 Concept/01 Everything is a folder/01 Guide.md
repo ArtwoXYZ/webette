@@ -1,6 +1,8 @@
 # Créer une entrée hors collection
 
-Une page de contact peut avoir sa place dans le menu, à côté de **Ma collection**. Pour la créer, vous allez ajouter une **entrée hors collection** directement dans le dossier du site. Nous l’appellerons **Ma page** dans cet exemple.
+Une page de contact peut avoir sa place dans le menu, à côté de **Ma collection**.
+
+Pour la créer, vous allez ajouter une **entrée hors collection** directement dans le dossier du site. Nous l’appellerons **Ma page** dans cet exemple.
 
 Reprenez [le site du manuel](/fr/concept/start/#reprendre-demain). Si l’aperçu est arrêté, cliquez sur **Test**, puis sur **Site web**.
 
@@ -17,7 +19,9 @@ Vous pouvez me joindre à bonjour@example.org.
 > [!NOTE]
 > `01 Texte.txt` fonctionne aussi. Par défaut, webette lit les fichiers `.txt` comme du [Markdown](/fr/features/augmented-markdown/#ecrire-du-texte).
 
-Ouvrez **Ma page** depuis l’accueil. Le dossier donne son titre à l’entrée. Le fichier fournit son premier **bloc**, celui qui contient votre adresse de contact. Dans le navigateur, l’adresse de la page se termine par `/ma-page/`.
+Ouvrez **Ma page** depuis l’accueil.
+
+Le dossier donne son titre à l’[entrée](/fr/reference/glossary/#entree). Le fichier fournit son premier **[bloc](/fr/reference/glossary/#bloc)**, celui qui contient votre adresse de contact. Dans le navigateur, l’adresse de la page se termine par `/ma-page/`.
 
 ## Enregistrer le bon fichier
 
@@ -29,7 +33,9 @@ Pour vérifier le nom complet d’un fichier, faites un clic droit sur celui-ci 
 
 ## Lire un chemin
 
-`Ma page/01 Texte.md` indique comment retrouver le bloc. Partez du **dossier du site**, celui qui contient `webette.config.ts`. Ouvrez ensuite `Ma page`, puis `01 Texte.md`. Voici les fichiers qui nous intéressent dans `mon-site`.
+Le [chemin](/fr/reference/glossary/#chemin) `Ma page/01 Texte.md` indique où se trouve le bloc.
+
+Partez du **[dossier du site](/fr/reference/glossary/#dossier-du-site)**, celui qui contient `webette.config.ts`. Ouvrez ensuite `Ma page`, puis `01 Texte.md`. Voici les fichiers qui nous intéressent dans `mon-site`.
 
 ```text
 mon-site/

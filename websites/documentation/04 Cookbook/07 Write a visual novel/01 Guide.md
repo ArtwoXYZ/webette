@@ -1,10 +1,14 @@
 # Write a visual novel
 
-[Play The Night Line](https://hub.webette.org/assets/game/) to the first choice. On the platform you can check the departure board or talk to Ada. You’ll add a third option, buying a paper. That detour will change one line in the next scene.
+[Play The Night Line](https://hub.webette.org/assets/game/) to the first choice. On the platform you can check the departure board or talk to Ada.
+
+You’ll add a third option, buying a paper. That detour will change one line in the next scene.
 
 ## Find your way around the script
 
-Download the [Visual novel cartridge](https://hub.webette.org/starters/game/) and [insert the ZIP](/concept/learn-more/#insert-the-zip). It includes the `visual-novel` plugin. The script for this exercise is under `index/en`. Names such as “Platform nine” refer to scenes in this game. You can pick different names for yours.
+Download the [Visual novel cartridge](https://hub.webette.org/starters/game/) and [insert the ZIP](/concept/learn-more/#insert-the-zip). It includes the `visual-novel` [plugin](/reference/glossary/#plugin).
+
+The script for this exercise is under `index/en`. Names such as “Platform nine” refer to scenes in this game. You can pick different names for yours.
 
 1. Press **Test → Website**. Choose **EN** and start a game.
 2. Press **M** for the **Scene map**. Above the diagram, find the current file path and line number. Select **Platform nine** to restart the scene.
@@ -27,7 +31,11 @@ It’s tomorrow’s edition. The two of us are on the front page, standing on th
 -> The board
 ```
 
-The first four lines set up the scenery, the music, Malo and a bell sound. Brackets tell you who’s speaking. A line with no name is narration. The arrow takes the reader to **The board**. Use the folder name without its number.
+The first four lines set up the scenery, the music, Malo and a bell sound.
+
+Brackets tell you who’s speaking. A line with no name is narration.
+
+The arrow takes the reader to **The board**. Use the folder name without its number.
 
 Save. On the **Scene map**, the kiosk appears as an unlinked scene. You can already select it to read through the scene. The next step is to connect it to the platform.
 
@@ -53,11 +61,17 @@ In the picture on the front page, I’m already holding the key.
 @endif
 ```
 
-Start from the platform. Go straight to the board. Use **Back** or **History** to return to the choice, then take the detour via the kiosk. The new line appears only on the second path. `@if` checks whether the reader has visited the named scene on the current path.
+Start from the platform. Go straight to the board.
+
+Use **Back** or **History** to return to the choice, then take the detour via the kiosk. The new line appears only on the second path.
+
+`@if` checks whether the reader has visited the named scene on the current path.
 
 ## Images, sound and motion
 
-Keep your files in `_media`. Give pictures and videos distinct names. You can move `malo.webp` to a subfolder and still use `@left malo`. Place cues before the line they affect.
+Keep your files in `_media`. Give pictures and videos distinct names.
+
+You can move `malo.webp` to a subfolder and still use `@left malo`. Place cues before the line they affect.
 
 | Cue | Effect in this game |
 | --- | --- |
@@ -67,7 +81,9 @@ Keep your files in `_media`. Give pictures and videos distinct names. You can mo
 | `@sound cloche` | Plays a sound once. |
 | `@music minuit` | Starts a loop. Repeat the same name to keep it playing across scenes. `@music -` stops it. |
 
-To show a picture on its own, write `@full billet | The date on the ticket is tomorrow.` The words after the bar describe the image. Restore the scenery and characters afterwards. The [plugin README](https://tangled.org/artwo.xyz/webette/blob/main/starters/game/_plugins/visual-novel/README.md) lists more cues.
+To show a picture on its own, write `@full billet | The date on the ticket is tomorrow.` The words after the bar describe the image. Restore the scenery and characters afterwards.
+
+The [plugin README](https://tangled.org/artwo.xyz/webette/blob/main/starters/game/_plugins/visual-novel/README.md) lists more cues.
 
 ## Make the game your own
 
@@ -81,4 +97,6 @@ Use **Save**, move to another scene and choose **Load**. Saves stay in the brows
 
 Stop **Test** and press **Build**. The build flags unreachable scenes and loops with no path to an ending. A loop with an exit is fine.
 
-[Publish the game](/cookbook/publish-a-folder/#prepare-a-copy) at the root of your domain. The URL stays the same throughout the story. The map, guide and source locations stay in your project. The entire script ships in the page, including every ending.
+[Publish the game](/cookbook/publish-a-folder/#prepare-a-copy) at the root of your domain. The URL stays the same throughout the story.
+
+The map, guide and source locations stay in your project. The entire script ships in the page, including every ending.

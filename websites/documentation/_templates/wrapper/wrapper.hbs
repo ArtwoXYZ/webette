@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preload" href="{{asset 'fonts/FiraSansCondensed/FiraSansCondensed-Regular.woff2'}}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{asset 'fonts/DraftingMono/woff2/DraftingMono-Regular.woff2'}}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{asset 'fonts/DraftingMono/woff2/DraftingMono-Bold.woff2'}}" as="font" type="font/woff2" crossorigin>
   <title>{{#unless (home)}}{{#if (eq entry.route collection.route)}}{{displayName collection}}{{else}}{{displayName entry}}{{/if}} · {{/unless}}{{say "webette documentation" "Manuel webette"}}</title>
   <meta name="description" content="{{#if entry.description}}{{entry.description}}{{else if collection.description}}{{collection.description}}{{else}}{{say site.description 'Créer un site dans la console ou développer un thème, un plugin et une cartouche webette.'}}{{/if}}">
   {{#if (errorPage)}}
@@ -49,6 +52,7 @@
   <footer>
     <a href="{{say 'https://webette.org/' 'https://webette.org/fr/'}}">webette.org</a>
     <a href="{{say 'https://hub.webette.org/' 'https://hub.webette.org/fr/'}}">{{say "Cartridges and plugins" "Cartouches et plugins"}}</a>
+    <a href="{{say '/reference/glossary/' '/fr/reference/glossary/'}}">{{say "Glossary" "Lexique"}}</a>
     <a href="{{say '/cookbook/' '/fr/cookbook/'}}">{{say "Worked examples" "Projets et exemples"}}</a>
     <a href="https://tangled.org/artwo.xyz/webette/tree/main/websites/documentation{{say '' '/fr'}}">{{say "Source on Tangled" "Source sur Tangled"}} <span aria-hidden="true">↗</span></a>
   </footer>

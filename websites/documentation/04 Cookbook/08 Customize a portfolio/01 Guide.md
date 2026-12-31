@@ -4,7 +4,9 @@
 
 ## Open the Portfolio cartridge
 
-Download the [Portfolio cartridge](https://hub.webette.org/starters/portfolio/) and [insert the ZIP](/concept/learn-more/#insert-the-zip). Name the folder `my-portfolio`. The console lists four plugins for dates, backgrounds, video covers and the logo. Accept them only if you trust the cartridge.
+Download the [Portfolio cartridge](https://hub.webette.org/starters/portfolio/) and [insert the ZIP](/concept/learn-more/#insert-the-zip). Name the folder `my-portfolio`.
+
+The console lists four [plugins](/reference/glossary/#plugin) for dates, backgrounds, video covers and the logo. Accept them only if you trust the [cartridge](/reference/glossary/#cartridge).
 
 Choose **Test → Website**. Mica is a French site. The paths below start at `my-portfolio` and keep the original French folder names so you can find them. An English guide is also available under **Settings → Site guide**.
 
@@ -21,7 +23,9 @@ Projets/
     └── 02 Yellow door.jpg
 ```
 
-To try the other background, change `02` to `00` in the door’s file name. After the build it comes before the house. The [image color plugin](https://hub.webette.org/plugins/image-color/) has already calculated the new background by the time the browser receives the page. Restore `02`.
+To try the other background, change `02` to `00` in the door’s file name. After the build it comes before the house.
+
+The [image color plugin](https://hub.webette.org/plugins/image-color/) has already calculated the new background by the time the browser receives the page. Restore `02`.
 
 ## Edit the project details
 
@@ -34,7 +38,9 @@ In `Projets/00 My project`, create any of these files you need.
 | `created.webt` | A date such as `2025-07-10`. |
 | `01 Credits.md` | Links and credits in [Markdown](/features/augmented-markdown/#write-text). |
 
-Press **I** or click **Infos**. The project title comes from the folder. Rename it `00 On the way` to see the change. Press **Escape** to close the panel. Select a tag to filter projects, then select it again to clear the filter. **M** opens the menu.
+Press **I** or click **Infos**. The project title comes from the folder. Rename it `00 On the way` to see the change.
+
+Press **Escape** to close the panel. Select a tag to filter projects, then select it again to clear the filter. **M** opens the menu.
 
 ## Add a film and its cover
 
@@ -51,6 +57,8 @@ In [Site details](/reference/site-settings/#title-and-address), replace **Mica**
 - Add `logo.svg` to replace the entire signature. A logo takes precedence over a symbol.
 - Add `icone.png` to set a separate browser tab icon.
 
-Edit `01 À propos/01 Collection.md` and `02 Contact/01 Adresse.md`. Replace the sample address twice, in the text and after `mailto:`. Remove the italic note. Open **Contact** from the menu and check the email recipient.
+Edit `01 À propos/01 Collection.md` and `02 Contact/01 Adresse.md`. Replace the sample address twice, in the text and after `mailto:`.
+
+Remove the italic note. Open **Contact** from the menu and check the email recipient.
 
 Before you [prepare a public copy](/cookbook/publish-a-folder/#prepare-a-copy), move any unwanted examples out of `Projets`. Keep the credits required by works you use.

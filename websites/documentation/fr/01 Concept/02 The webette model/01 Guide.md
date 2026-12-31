@@ -6,20 +6,22 @@ Pourquoi le lien affiche-t-il « Mon entrée » alors que le texte s’appelle `
 
 Ouvrez les deux [layouts de la première leçon](/fr/developers/first-site/#afficher-les-index-et-l-entree). Le même dossier intervient à deux endroits.
 
-- Sur `/ma-collection/`, `layout/index.hbs` parcourt `entries`. Il crée un lien pour chaque entrée de la collection. Le dossier `01 Mon entrée` fournit l’intitulé **Mon entrée**.
-- Sur `/ma-collection/mon-entree/`, `layout/entry.hbs` parcourt `blocks`. Le bloc `01 Texte.md` fournit le paragraphe sur les semis.
+- Sur `/ma-collection/`, `layout/index.hbs` parcourt `entries`. Il crée un lien pour chaque [entrée](/fr/reference/glossary/#entree) de la collection. Le dossier `01 Mon entrée` fournit l’intitulé **Mon entrée**.
+- Sur `/ma-collection/mon-entree/`, `layout/entry.hbs` parcourt `blocks`. Le [bloc](/fr/reference/glossary/#bloc) `01 Texte.md` fournit le paragraphe sur les semis.
 
 Le nom du dossier détermine donc le titre et l’adresse du lien. Le texte du bloc détermine ce que vous lisez en suivant ce lien.
 
 ## Changer le nom du dossier
 
-Renommez `Ma collection/01 Mon entrée` en `Ma collection/01 Mon entrée renommée`. L’index de **Ma collection** se rafraîchit. Le lien affiche maintenant **Mon entrée renommée** et mène à `/ma-collection/mon-entree-renommee/`. Le paragraphe sur les semis est resté intact.
+Renommez `Ma collection/01 Mon entrée` en `Ma collection/01 Mon entrée renommée`.
+
+L’index de **Ma collection** se rafraîchit. Le lien affiche maintenant **Mon entrée renommée** et mène à `/ma-collection/mon-entree-renommee/`. Le paragraphe sur les semis est resté intact.
 
 Revenez à la liste et rendez au dossier son nom `01 Mon entrée`. Le lien retrouve son adresse initiale. Cliquez dessus.
 
 ## Ouvrir les données de l’entrée
 
-À chaque build, webette décrit le site avant de produire le HTML. Cette description s’appelle le **modèle de données**. Ouvrez `_public/_model/entries/ma-collection/mon-entree.json` dans votre éditeur.
+À chaque build, webette décrit le site avant de produire le HTML. Cette description s’appelle le **[modèle de données](/fr/reference/glossary/#modele-de-donnees)**. Ouvrez `_public/_model/entries/ma-collection/mon-entree.json` dans votre éditeur.
 
 | Champ | Valeur et rôle |
 | --- | --- |
@@ -29,7 +31,9 @@ Revenez à la liste et rendez au dossier son nom `01 Mon entrée`. Le lien retro
 | `slug` | `mon-entree`, l’identifiant court de l’entrée |
 | `route` | `/ma-collection/mon-entree/`, l’adresse que les liens utilisent |
 
-Le fichier `_public/_model/site.json` donne une [vue d’ensemble du site](/fr/reference/model-and-history/#retrouver-les-entrees-et-les-index). Les fichiers sous `entries` détaillent les entrées des collections. Sous `indexes`, vous retrouverez les blocs de l’accueil. Gardez `_model` sur votre ordinateur, car ces fichiers peuvent révéler des chemins locaux.
+Le fichier `_public/_model/site.json` donne une [vue d’ensemble du site](/fr/reference/model-and-history/#retrouver-les-entrees-et-les-index). Les fichiers sous `entries` détaillent les entrées des collections. Sous `indexes`, vous retrouverez les blocs de l’accueil.
+
+Gardez `_model` sur votre ordinateur, car ces fichiers peuvent révéler des chemins locaux.
 
 ## Suivre un bloc
 

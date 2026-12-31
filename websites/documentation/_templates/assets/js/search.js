@@ -23,7 +23,20 @@ export function makeSearch(pages) {
   return query => {
     const phrase = field(query);
     const terms = [...new Set(phrase.split(" ").filter(Boolean))];
-    if (!terms.length) return [];
+    // The usual word index strips the very signs a new Handlebars reader
+    // might paste. Use the notation in the headings in either language.
+    if (!terms.length) {
+      const notation = query.replace(/[\s.…]/g, "");
+      // In {{#if (eq …)}} the parentheses are the part to read first.
+      const sign = notation === "{{#()}}" ? "()" : notation;
+      if (!sign.startsWith("{{") && sign !== "()") return [];
+      return pages.flatMap(page => {
+        const passage = page.passages.find(p => p.heading.replace(/\s/g, "").includes(sign));
+        return passage ? [{ page, passage, score: 1 }] : [];
+      });
+    }
+
+    const expression = query.trim().startsWith("{{") ? query.trim() : "";
 
     const matches = [];
     for (const { page, title, intro, aliases, passages } of index) {
@@ -39,7 +52,9 @@ export function makeSearch(pages) {
         if (points.includes(0)) continue;
         let score = points.reduce((a, b) => a + b);
         if (title === phrase) score += 40;
-        if (titleMatches) score += terms.length > 1 && title.includes(phrase) ? 20 : 10;
+        // A topic about blocks should precede the definition of a block.
+        if (titleMatches) score += terms.length === 1 ? 24 : title.includes(phrase) ? 20 : 10;
+        if (expression && passage.text.includes(expression)) score += 30;
         if (aliases.includes(phrase)) score += terms.length > 1 ? 18 : 10;
         if (intro.includes(phrase)) score += terms.length > 1 ? 10 : 4;
         if (!titleMatches && query.includes(".") && body.includes(phrase)) score += 12;

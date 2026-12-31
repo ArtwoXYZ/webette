@@ -1,12 +1,14 @@
 # Ajouter une recherche par titre
 
-Sur l’accueil de **Mon site**, tapez « autre » pour retrouver **Mon autre entrée**. Le navigateur va filtrer les titres sans recharger la page. Pour le faire fonctionner sur un hébergement statique, on prépare la liste des titres à l’avance.
+Sur l’accueil de **Mon site**, tapez « autre » pour retrouver **Mon autre entrée**. Le navigateur va filtrer les titres sans recharger la page.
+
+Pour le faire fonctionner sur un hébergement statique, on prépare la liste des titres à l’avance.
 
 Partez du [site du manuel](/fr/concept/start/#ouvrir-la-cartouche-du-manuel) et [ajoutez la deuxième entrée](/fr/cookbook/write-a-first-post/#creer-une-deuxieme-entree). Vérifiez que les deux titres apparaissent dans **Ma collection**. Arrêtez l’aperçu.
 
 ## Choisir les données publiques
 
-Le plugin va créer `entries.json` avec deux champs par entrée. Voici ce que vous y trouverez après le build.
+Le [plugin](/fr/reference/glossary/#plugin) va créer `entries.json` avec deux champs par entrée. Voici ce que vous y trouverez après le build.
 
 ```json
 [
@@ -76,7 +78,9 @@ Le champ est masqué au départ. Le menu reste utilisable même si le navigateur
 
 ## Filtrer dans le navigateur
 
-Ajoutez ce fichier au thème. Le script charge la liste une fois, à l’ouverture de la page. À chaque frappe, `update` refait la liste des liens. `key` permet de retrouver « Été » avec « ete ». `textContent` affiche les titres comme du texte, même quand ils contiennent des signes comme `<`.
+Ajoutez ce fichier au thème. Le script charge la liste une fois, à l’ouverture de la page.
+
+À chaque frappe, `update` refait la liste des liens. `key` permet de retrouver « Été » avec « ete ». `textContent` affiche les titres comme du texte, même quand ils contiennent des signes comme `<`.
 
 **`_templates/assets/search.js`**
 

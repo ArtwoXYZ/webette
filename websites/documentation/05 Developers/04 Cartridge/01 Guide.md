@@ -1,6 +1,6 @@
 # Create a cartridge
 
-A cartridge gives someone **an editable site**. It contains the text, the theme and the plugins that the theme needs. To let people read the site online, use a [copy prepared for hosting](/cookbook/publish-a-folder/#prepare-a-copy).
+A [cartridge](/reference/glossary/#cartridge) gives someone **an editable site**. It contains the text, the [theme](/reference/glossary/#theme) and the plugins that the theme needs. To let people read the site online, use a [copy prepared for hosting](/cookbook/publish-a-folder/#prepare-a-copy).
 
 ## Prepare the folder
 
@@ -28,7 +28,9 @@ my-site/
 
 Create `_starter`. Save [the sample label](/assets/downloads/label-en.png) in this folder as `label.png`. For your own label, take a screenshot of your site, ideally 880 × 580 pixels.
 
-The **manifest** describes the cartridge. The console displays `name` on the label. The site keeps its own `title`. This site uses the `reading-time` plugin, so choose format 2 and list its ID under `plugins`.
+The **[manifest](/reference/glossary/#manifest)** describes the cartridge. The console displays `name` on the label. The site keeps its own `title`.
+
+This site uses the `reading-time` plugin, so choose format 2 and list its ID under `plugins`.
 
 **`_starter/manifest.json`**
 
@@ -110,7 +112,11 @@ You can choose [your own template names, image sizes and plugin settings](/refer
 bun run scripts/pack-cartridge.ts ../my-site ../my-site.zip
 ```
 
-The script checks your configuration and each [plugin README header](/developers/plugin/#describe-the-plugin). It then tests the ZIP with the console’s cartridge reader without running any plugins. If the cartridge passes, the script writes `my-site.zip` beside `my-site`. If the file exists, choose another name for the ZIP. [Diagnose a rejected cartridge](/reference/cartridge-format/#rejected-zip).
+The script checks your configuration and each [plugin README header](/developers/plugin/#describe-the-plugin). It then tests the ZIP with the console’s cartridge reader without running any plugins.
+
+If the cartridge passes, the script writes `my-site.zip` beside `my-site`. If the file exists, choose another name for the ZIP.
+
+[Diagnose a rejected cartridge](/reference/cartridge-format/#rejected-zip).
 
 ## Test it as a recipient
 

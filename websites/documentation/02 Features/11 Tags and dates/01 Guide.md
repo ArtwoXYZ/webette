@@ -1,6 +1,8 @@
 # Add tags and a date
 
-A tag groups entries from different collections without moving their folders. To try it, open `My collection/01 My entry` in [My site](/concept/start/#open-the-sample-cartridge). The engine reads tags directly. To choose a publication date, we’ll use [a plugin](#set-a-date).
+A [tag](/reference/glossary/#tag) groups [entries](/reference/glossary/#entry) from different collections without moving their folders. To try it, open `My collection/01 My entry` in [My site](/concept/start/#open-the-sample-cartridge).
+
+The engine reads tags directly. To choose a publication date, we’ll use [a plugin](#set-a-date).
 
 ## Tag an entry
 
@@ -59,7 +61,9 @@ In `webette.config.ts`, change `"generatePages": false` to `"generatePages": tru
 {{/each}}
 ```
 
-Restart **Test** and click **#seedlings**. You land on `/my-collection/tag/seedlings/`, which lists entries in this collection. For matches across all collections, open `/tag/seedlings/`. The indexes are at `/my-collection/tag/` and `/tag/`.
+Restart **Test** and click **#seedlings**. You land on `/my-collection/tag/seedlings/`, which lists entries in this collection.
+
+For matches across all collections, open `/tag/seedlings/`. The indexes are at `/my-collection/tag/` and `/tag/`.
 
 `tagRoute` handles similar slugs such as those for `C#` and `C++`. Lists leave out [unlisted entries](/features/draft-ignore-and-unlisted/#share-a-page-by-address). To limit which pages you build, see [tag configuration](/reference/site-configuration/#tags).
 
@@ -75,6 +79,8 @@ The engine records the first build and the last change. To preserve the date of 
 <time datetime="{{entry.createdAt}}">{{formatDate entry.createdAt dateStyle="long"}}</time>
 ```
 
-Check the date on the page and the `createdAt` value in [the entry JSON](/reference/model-and-history/#find-entries-and-indexes). A date with no time means midnight UTC. Depending on the build computer’s time zone, the displayed date may be a day earlier. For a precise local time, include the offset as in the revision example.
+Check the date on the page and the `createdAt` value in [the entry JSON](/reference/model-and-history/#find-entries-and-indexes).
+
+A date with no time means midnight UTC. Depending on the build computer’s time zone, the displayed date may be a day earlier. For a precise local time, include the offset as in the revision example.
 
 Sorting and the sitemap use these dates. Remove the corresponding file to restore the automatic date.

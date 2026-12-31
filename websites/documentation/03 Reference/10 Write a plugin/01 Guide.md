@@ -1,6 +1,6 @@
 # Plugins and hooks
 
-This page describes the functions the engine calls during a build. To write your first plugin, follow the [reading time lesson](/developers/plugin/#choose-a-hook). For an existing ZIP from the catalogue, see [Install a plugin](/features/plugins/#install-a-plugin).
+This page describes the functions the engine calls during a build. To write your first [plugin](/reference/glossary/#plugin), follow the [reading time lesson](/developers/plugin/#choose-a-hook). For an existing ZIP from the catalogue, see [Install a plugin](/features/plugins/#install-a-plugin).
 
 ## Load a plugin
 
@@ -9,13 +9,17 @@ In `webette.config.ts`, alongside `site`, choose **one** of these forms.
 - `plugins: ["_plugins/credits/credits.js"]` loads modules in array order. Use this form when one plugin depends on another.
 - `plugins: { dir: "_plugins" }` checks subfolders in alphabetical order. In each, the loader looks for a `.js` or `.mjs` file named after the folder, then `index`, then the first module by name.
 
-Put a [README.md with all four fields](/developers/plugin/#describe-the-plugin) next to the module. If a README or field is missing, webette logs a warning and skips the plugin. The module may already have been imported when the fields are checked. Review the code before enabling it.
+Put a [README.md with all four fields](/developers/plugin/#describe-the-plugin) next to the module. If a README or field is missing, webette logs a warning and skips the plugin.
 
-Provide a JavaScript object as the default export. Give it a unique `pluginId`. If omitted, the engine uses the file name without its extension for an explicit list or the folder name for directory discovery. Duplicate IDs stop the build.
+The module may already have been imported when the fields are checked. Review the code before enabling it.
+
+Provide a JavaScript object as the default export. Give it a unique `pluginId`.
+
+If omitted, the engine uses the file name without its extension for an explicit list or the folder name for directory discovery. Duplicate IDs stop the build.
 
 ## Hook order
 
-All hooks are optional and can be asynchronous. For any one object, webette waits for each plugin before calling the next. Sibling blocks can run in parallel.
+All [hooks](/reference/glossary/#hook) are optional and can be asynchronous. For any one object, webette waits for each plugin before calling the next. Sibling blocks can run in parallel.
 
 | When to act | Hook |
 | --- | --- |
@@ -23,20 +27,26 @@ All hooks are optional and can be asynchronous. For any one object, webette wait
 | On the tree and initial addresses | [onScan](#onscan) |
 | After reading content | [onResolved](#onresolved) |
 | On a block | [transformBlock](#transformblock) |
-| On a page with all its blocks | [transformEntry](#transformentry) |
+| On an entry or index and its blocks | [transformEntry](#transformentry) |
 | Before template compilation | [extendTemplates](#extendtemplates) |
 | To write public files | [onGeneratePages](#ongeneratepages) |
 | After a successful local build | [onBuilt](#onbuilt) |
 
-`onScan`, `onResolved`, `transformBlock` and `transformEntry` support two styles. Mutate the first argument in place and return nothing, or return the **complete** replacement object. Errors identify the plugin and the hook. A failure before installation leaves the previous build in place.
+`onScan`, `onResolved`, `transformBlock` and `transformEntry` support two styles. Mutate the first argument in place and return nothing, or return the **complete** replacement object.
+
+Errors identify the plugin and the hook. A failure before installation leaves the previous build in place.
 
 ## onInit
 
-`onInit(ctx)` runs after configuration loads. Call `ctx.addReservedRoute("credits")` to reserve the first segment of `/credits/`. In a conflict, webette adjusts the content address and logs a warning. Reservations are also possible in `onScan` and `onResolved`.
+`onInit(ctx)` runs after configuration loads. Call `ctx.addReservedRoute("credits")` to reserve the first segment of `/credits/`.
+
+In a conflict, webette adjusts the content address and logs a warning. Reservations are also possible in `onScan` and `onResolved`.
 
 ## onScan
 
-`onScan(site, ctx)` receives the folders after draft filtering, before extracting indexes and reading files. Work with paths and raw names. Addresses can still change if there’s a conflict.
+`onScan(site, ctx)` receives the folders after draft filtering, before extracting indexes and reading files.
+
+Work with paths and raw names. Addresses can still change if there’s a conflict.
 
 ## onResolved
 
@@ -44,23 +54,31 @@ All hooks are optional and can be asynchronous. For any one object, webette wait
 
 ## transformBlock
 
-`transformBlock(block, ctx)` receives the parent block first, then webette descends into its `subBlocks`. `ctx.entry` identifies the page and `ctx.collection` its collection. To change Markdown before the final render, work on `block.content.ast`. [Inspect block data](/reference/model-and-history/#blocks).
+`transformBlock(block, ctx)` receives the parent block first, then webette descends into its `subBlocks`.
+
+`ctx.entry` identifies the entry or index that contains this block. `ctx.collection` identifies the collection it belongs to.
+
+To change Markdown before the final render, work on `block.content.ast`. [Inspect block data](/reference/model-and-history/#blocks).
 
 ## transformEntry
 
-`transformEntry(entry, ctx)` receives the entry with all its transformed blocks. For a top-level entry, `ctx.collection.id` is `"__root__"`. Custom `index` folders pass through this hook too. Identify them with `entry.isIndex`. [Add a field to an entry](/developers/plugin/#calculate-reading-time).
+`transformEntry(entry, ctx)` receives the entry with all its transformed blocks. For a top-level entry, `ctx.collection.id` is `"__root__"`.
+
+Custom `index` folders pass through this hook too. Identify them with `entry.isIndex`. [Add a field to an entry](/developers/plugin/#calculate-reading-time).
 
 After these hooks, webette finalizes Markdown, computes history, sorts and exports the data. A [model-only build](/reference/command-line/#export-data) ends here.
 
 ## extendTemplates
 
-`extendTemplates(hb, ctx)` receives the Handlebars instance for this build. Use `hb.registerHelper(name, fn)` or `hb.registerPartial(name, source)`. The next build gets a fresh instance. `await ctx.readState()` reads the plugin’s latest local state.
+`extendTemplates(hb, ctx)` receives the [Handlebars](/reference/glossary/#handlebars) instance for this build. Use `hb.registerHelper(name, fn)` or `hb.registerPartial(name, source)`.
+
+The next build gets a fresh instance. `await ctx.readState()` reads the plugin’s latest local state.
 
 ## onGeneratePages
 
 `onGeneratePages(site, ctx)` runs after ordinary pages and tag pages, before the sitemap. Routes have already been assigned.
 
-- `await ctx.renderPage({ route, layoutName, context })` puts `index.html` at the chosen address. `layoutName` is the partial name, such as `entry` for `layout/entry.hbs`. Optional `context` fields extend the [base context](/reference/template-context/#shared-context). `layoutName` takes precedence.
+- `await ctx.renderPage({ route, layoutName, context })` puts `index.html` at the chosen address. `layoutName` is the [partial](/reference/glossary/#partial) name, such as `entry` for `layout/entry.hbs`. Optional `context` fields extend the [base context](/reference/template-context/#shared-context). `layoutName` takes precedence.
 - `await ctx.writeOutput("credits.txt", text)` writes text or bytes at a relative path. Both functions refuse an occupied destination and register their output for cleanup.
 
 ### Generating static pages
@@ -96,15 +114,21 @@ plugins: ["_plugins/credits/credits.js"],
 pluginConfig: { credits: { title: "Site credits" } },
 ```
 
-After a build, `_public/credits/index.html` shows the heading **Site credits** and `_public/credits.txt` contains **My site**. Add a link to `/credits/` in your wrapper. The generated page isn’t an entry in the automatic menu.
+After a build, `_public/credits/index.html` shows the heading **Site credits** and `_public/credits.txt` contains **My site**.
+
+Add a link to `/credits/` in your wrapper. The generated page isn’t an entry in the automatic menu.
 
 To produce a file for the browser to read, [write a list of entries as JSON](/cookbook/search-articles/#write-the-list-at-build-time).
 
 ## onBuilt
 
-`onBuilt(site, ctx)` runs once a full local build is installed on disk. **Test**, data exports, **Host** copies and failed renders skip this hook. If this hook fails, the build reports the error and the new local files stay in place.
+`onBuilt(site, ctx)` runs once a full local build is installed on disk. **Test**, data exports, **Host** copies and failed renders skip this hook.
 
-Its context provides only `rootDir`, `logger`, `pluginId`, `thisPluginConfig`, `sitemap`, `readState` and `saveState`. Each `sitemap` item has `loc`, `source` and sometimes `lastmod`. `await ctx.readState()` returns JSON data or `undefined` on first use. `await ctx.saveState(value)` replaces the state in `.webette/plugins/credits.json` for our example. Keep secrets elsewhere.
+If this hook fails, the build reports the error and the new local files stay in place.
+
+Its context provides only `rootDir`, `logger`, `pluginId`, `thisPluginConfig`, `sitemap`, `readState` and `saveState`. Each `sitemap` item has `loc`, `source` and sometimes `lastmod`.
+
+`await ctx.readState()` returns JSON data or `undefined` on first use. `await ctx.saveState(value)` replaces the state in `.webette/plugins/credits.json` for our example. Keep secrets elsewhere.
 
 ## Context for other hooks
 
@@ -123,6 +147,8 @@ Use [writeOutput](#ongeneratepages) to target the right temporary folder. Avoid 
 
 ## Distribute a plugin
 
-Put the module, README and license in a folder named after the plugin ID. Zip **the folder** so the recipient can extract it into `_plugins`. To distribute a site that depends on the plugin, [create a format 2 cartridge](/developers/cartridge/#describe-the-cartridge).
+Put the module, README and license in a folder named after the plugin ID. Zip **the folder** so the recipient can extract it into `_plugins`.
+
+To distribute a site that depends on the plugin, [create a format 2 cartridge](/developers/cartridge/#describe-the-cartridge).
 
 See [the engine types](https://tangled.org/artwo.xyz/webette/blob/main/packages/engine/src/plugins/types.ts) for the full TypeScript signatures.

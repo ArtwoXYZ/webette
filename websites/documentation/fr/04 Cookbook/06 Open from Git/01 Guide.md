@@ -1,12 +1,16 @@
 # Ouvrir un site depuis Git
 
-Un dépôt Git rassemble les fichiers d’un projet et leur historique. La console peut en faire une copie sur votre ordinateur, puis récupérer les changements. Vous pouvez fermer webette et continuer à modifier vos fichiers hors ligne.
+Un dépôt Git rassemble les fichiers d’un projet et leur historique. La [console](/fr/reference/glossary/#console) peut en faire une copie sur votre ordinateur, puis récupérer les changements.
+
+Vous pouvez fermer webette et continuer à modifier vos fichiers hors ligne.
 
 Si vous avez déjà un dossier et voulez seulement voir son contenu, choisissez **Dossier → Choisir un dossier…**. Pour suivre les changements d’un dépôt dans la console, [installez Git](https://git-scm.com/install/) et relancez webette.
 
 ## Ouvrir une copie locale
 
-Dans **Dossier → Ouvrir depuis Git…**, choisissez **Dépôt local…**. Sélectionnez votre copie du dépôt. Si plusieurs sites sont proposés, choisissez le dossier de celui que vous voulez modifier. Vous gardez vos fichiers et votre branche actuels.
+Dans **Dossier → Ouvrir depuis Git…**, choisissez **Dépôt local…**. Sélectionnez votre copie du dépôt.
+
+Si plusieurs sites sont proposés, choisissez le dossier de celui que vous voulez modifier. Vous gardez vos fichiers et votre branche actuels.
 
 ## Cloner un dépôt
 
