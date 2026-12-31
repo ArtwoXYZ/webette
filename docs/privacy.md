@@ -174,3 +174,8 @@ the console's review. The same code runs when you build the folder.
 
 The site guide reads local Markdown files in `_guide` as text. It loads
 no links, scripts or images. These pages stay out of the generated site.
+
+The [visual novel](../starters/game) sends the whole story to the reader,
+including unseen choices and endings. The source locations and map only
+appear in Test. The reader keeps progress and preferences in browser
+storage on the current device. Clearing site data removes those saves.

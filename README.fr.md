@@ -65,7 +65,7 @@ confiance à la cartouche. Nommez le dossier, puis choisissez où le créer.
 | [Portfolio](starters/portfolio) | Ajoutez un projet et ses images. |
 | [Mur d’images](starters/feed) | Accrochez une photo. |
 | [Manuel](starters/guide) | Ajoutez un chapitre au sommaire. |
-| [Jeu textuel](starters/game) | Cherchez les trois fins de l’histoire. |
+| [Jeu narratif](starters/game) | Écrivez une scène et proposez un choix. |
 
 [Visitez Mica](https://hub.webette.org/assets/portfolio/) avant de
 [télécharger la cartouche Portfolio](https://hub.webette.org/fr/starters/portfolio/).
@@ -73,6 +73,12 @@ Les flèches passent d’un projet à l’autre. Agrandissez une image pour
 feuilleter la série avec les mêmes flèches. Dans Webette Nightly,
 **Réglages → Guide du site** explique comment changer la première affiche
 et la couleur du fond, ajouter un film et signer avec votre logo.
+
+[Jouez à La Ligne de nuit](https://hub.webette.org/assets/game/) en français
+ou en anglais. Dans la [cartouche](https://hub.webette.org/fr/starters/game/),
+chaque scène a son dossier. Pendant **Test**, appuyez sur **M** dans le jeu pour
+voir les embranchements et le fichier à modifier.
+[Écrire une scène](https://doc.webette.org/fr/cookbook/write-a-visual-novel/).
 
 N’ouvrez que des projets de confiance.
 La configuration et les extensions peuvent exécuter du code sur votre ordinateur.

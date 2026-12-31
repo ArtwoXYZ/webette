@@ -3,6 +3,7 @@ import { expect, test } from "bun:test";
 import { mkdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { testSite } from "../packages/engine/src/core/test-site";
+import { Journey } from "../starters/game/_templates/assets/journey.js";
 import { checkPages } from "./check-sites";
 import { buildClean, copySite } from "./site-build";
 
@@ -21,6 +22,33 @@ async function examples(lesson: string) {
 for (const lang of ["en", "fr"]) {
   const fr = lang === "fr";
   const lesson = (path: string) => examples((fr ? "fr/" : "") + path);
+
+  test(`${lang} visual novel lesson adds a third choice and remembers the detour`, async () => {
+    using site = testSite();
+    const script = await lesson("04 Cookbook/07 Write a visual novel");
+    await copySite(join(root, "starters/game"), site.root);
+    const folder = "index/" + lang + "/";
+    const scene = folder + (fr ? "09 Le kiosque/01 Journal.txt" : "09 The kiosk/01 Paper.txt");
+    const first = folder + (fr ? "01 Le quai/02 Minuit.txt" : "01 Platform nine/02 Midnight.txt");
+    const board = folder + (fr ? "02 Le tableau/01 Les lettres.txt" : "02 The board/01 The letters.txt");
+    site.write(scene, script("text"));
+    site.write(first, await readFile(join(site.root, first), "utf8") + "\n" + script("text", 1));
+    const extra = script("text", 2);
+    site.write(board, (await readFile(join(site.root, board), "utf8")).replace("@shake screen", extra + "\n@shake screen"));
+    await buildClean(site.root);
+    const home = site.read("index.html");
+    const books = JSON.parse(home.match(/<script id="story"[^>]*>([\s\S]+?)<\/script>/)![1]!);
+    for (const choice of [0, 2]) {
+      const reader = new Journey(books[lang].scenes);
+      while (!reader.last) reader.advance();
+      expect(reader.choices).toHaveLength(3);
+      reader.advance(choice);
+      const text = [];
+      do { text.push(reader.line.text); } while (reader.advance());
+      expect(reader.here.scene.name).toBe(fr ? "Le tableau" : "The board");
+      expect(text.includes(extra.split(/\r?\n/)[1]!)).toBe(choice === 2);
+    }
+  }, 15000);
 
   test(`${lang} cookbook adds a letter, a reading list, a home page and an RSS feed to the blog`, async () => {
     using site = testSite();

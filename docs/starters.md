@@ -35,6 +35,22 @@ in `mica-projet.zip` is identical to `starter-portfolio.zip`. Only
 `mica-site.zip` goes to a web host. The guides, templates and plugins
 stay in the editable project.
 
+## Writing a visual novel
+
+[Play The Night Line](https://hub.webette.org/assets/game/) or
+[get the cartridge](https://hub.webette.org/starters/game/).
+Use the latest Webette Nightly for cartridges with sound. The game has
+one address and one folder per scene. Edit a text file in
+[`index`](../starters/game/index) and press **M** in **Test** to see
+where each choice leads. The [writing guide](../starters/game/README.md)
+shows how to add a scene. The [plugin reference](../starters/game/_plugins/visual-novel/README.md)
+lists the cues for pictures, video, characters, sound and motion.
+
+Run `bun run package:game` to check the site and write the editable
+cartridge and the public copy to `dist/game`. Use `la-ligne-de-nuit-site.zip`
+for hosting. Every path is inside the published page, even though the
+scene map and the guide stay in the project.
+
 ## Distribution
 
 The source lives in [starters](../starters). The hub serves a copy of
