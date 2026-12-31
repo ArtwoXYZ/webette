@@ -1,10 +1,10 @@
 # Ajouter une recherche par titre
 
-Sur l’accueil de **Mon site**, tapez « autre » pour retrouver **Mon autre entrée**. Le navigateur va filtrer les titres sans recharger la page.
+Une recherche par titre peut fonctionner sur un site statique. Pendant le build, un plugin écrit un fichier qui associe chaque titre à une adresse. Dans le navigateur, un script du thème lit ce fichier et filtre les titres à mesure que le lecteur écrit.
 
-Pour le faire fonctionner sur un hébergement statique, on prépare la liste des titres à l’avance.
+Le champ de recherche apparaîtra sur l’accueil. Les résultats proviennent d’une seule collection. Ici, la collection `Ma collection` contient deux entrées, `01 Mon entrée` et `02 Mon autre entrée`. Chacune a au moins un bloc de texte.
 
-Partez du [site du manuel](/fr/concept/start/#ouvrir-la-cartouche-du-manuel) et [ajoutez la deuxième entrée](/fr/cookbook/write-a-first-post/#creer-une-deuxieme-entree). Vérifiez que les deux titres apparaissent dans **Ma collection**. Arrêtez l’aperçu.
+Avec votre propre collection, remplacez `ma-collection` dans le plugin par son [slug](/fr/reference/glossary/#slug).
 
 ## Choisir les données publiques
 
@@ -51,7 +51,7 @@ export default {
 }
 ```
 
-Le filtre écarte les index, les brouillons et les [entrées hors menu](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse). Quand la collection est absente ou hors menu, le plugin écrit une liste vide. `displayName` reprend le titre de `name.webt` s’il existe.
+Le filtre écarte les index, les brouillons et les [entrées masquées dans les listes](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse). Quand la collection est absente ou marquée `unlisted.webt`, le plugin écrit une liste vide. `displayName` reprend le titre de `name.webt` s’il existe.
 
 Dans `webette.config.ts`, ajoutez cette ligne après `export default {`. Si le tableau `plugins` existe déjà, ajoutez-y le chemin.
 
@@ -63,7 +63,7 @@ Lancez **Test** et ouvrez `_public/entries.json` dans votre éditeur. Vérifiez 
 
 ## Ajouter le champ à l’accueil
 
-Dans `_templates/layout/index.hbs`, placez cet extrait juste **avant** `{{#menu}}`. Vous êtes dans la partie du [layout réservée à l’accueil](/fr/developers/templates/#partager-le-rendu-entre-les-layouts).
+Dans le layout de l’accueil, placez cet extrait là où la recherche doit apparaître. Avec [un seul layout pour les deux index](/fr/developers/templates/#partager-le-rendu-entre-les-layouts), placez-le dans la branche réservée à l’accueil. Dans cet exemple, il s’agit de `_templates/layout/index.hbs`, juste avant `{{#menu}}`.
 
 ```hbs
 <search hidden data-entries>

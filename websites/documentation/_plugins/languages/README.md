@@ -16,12 +16,12 @@
    see `05 Developers/01 First site/02 reference.webt`, which includes
    the same diagram as the first lesson of the beginner course.
    Put a short local title in `name.webt` and what the reader will do or
-   find in `description.webt`. Use the same fictional site as the course
-   unless you are explaining a specific starter.
+   find in `description.webt`. The two courses share example names. Standalone
+   topics introduce any folders they need in the topic itself.
 3. Put the slug in one group in [contents.js](contents.js). Both
-   languages use this order. A course gets numbered lessons and previous
-   and next links. Use the guides for a task and the reference for an
-   exact option, value or hook. Moving a topic only takes an edit here.
+   languages use this order for navigation. The two courses have numbered
+   lessons. The other topics cover content, the app, theme and plugin
+   tasks or a technical reference. Folder names keep links stable.
 4. Keep `##` and `###` headings in the same order and at the same levels
    in both versions. The switch uses their position to find the translated
    section. Link to the actual heading, for example
@@ -57,7 +57,7 @@ extra detail close to the step it explains. Use one or two sentences.
 ```
 
 - `[!NOTE]` explains a useful detail or an alternative.
-- `[!TIP]` helps the reader spot or fix a problem.
+- `[!CHECK]` helps the reader spot or fix a problem.
 - `[!WARNING]` flags a risk such as publishing a draft. State the consequence
   and how to avoid it before the reader takes the action.
 
@@ -72,7 +72,7 @@ blank line and a fenced code block with a language, means a **whole file**.
 The [packager](../../../../scripts/package-manual.ts) reads these files
 directly from the lessons. Use ordinary prose to introduce a fragment.
 For a cartridge, use `export default` followed by a JSON object in
-`webette.config.ts`. The console checks the declared template paths
+`webette.config.ts`. The webette app checks the declared template paths
 without running the file.
 
 The first two lessons with files supply the content and theme. Packaging
@@ -83,6 +83,12 @@ Refresh the sample label screenshots in `_templates/assets/downloads` if
 the entry layout changes.
 
 ## How it works
+
+The languages plugin highlights fenced examples at build time. The
+[local Prism module](vendor/prism.js) contains the minified components
+from `prismjs@1.30.0` in the order listed in its header. The ES module
+export keeps Prism local to this plugin. No browser library or HTTP
+request is needed to read the code.
 
 The helpers `say`, `address`, `home` and `errorPage` select labels, alternate
 links and layouts. `manual` derives the directory, current topic, lesson

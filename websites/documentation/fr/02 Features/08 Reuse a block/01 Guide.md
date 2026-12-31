@@ -1,18 +1,24 @@
-# Réutiliser un bloc sur une autre page
+# Réutiliser un bloc dans une autre entrée
 
-Vous avez déjà [une photo dans Mon entrée](/fr/features/images/#placer-la-photo-dans-le-texte) et [une deuxième entrée](/fr/cookbook/write-a-first-post/#creer-une-deuxieme-entree). Laissez l’original à son emplacement, `Ma collection/01 Mon entrée/02 Photo.jpg`.
+Une photo peut apparaître dans deux [entrées](/fr/reference/glossary/#entree) sans qu’on ait à la copier. Si vous la remplacez, les deux pages changent ensemble.
 
-Choisissez l’une des méthodes suivantes pour le montrer dans **Mon autre entrée**.
+<figure class="example">
+  <div class="files"><b>01 Mon entrée</b><span>01 Texte.md</span><span class="new">02 Photo.jpg</span></div>
+  <div class="files"><b>02 Mon autre entrée</b><span>01 Texte.md</span></div>
+  <figcaption>Ces deux dossiers appartiennent à Ma collection. La photo reste dans Mon entrée. C’est dans Mon autre entrée qu’on indique où la trouver.</figcaption>
+</figure>
+
+Choisissez l’une des deux méthodes selon la place que la photo doit occuper.
 
 ## Dans un texte
 
-Insérez cette ligne entre deux paragraphes de `Ma collection/02 Mon autre entrée/01 Texte.md`.
+Pour afficher la photo **entre deux paragraphes**, ajoutez cette ligne dans le bloc `01 Texte.md` de **Mon autre entrée**.
 
 ```md
 ![Trois pots près de la fenêtre](collection: Ma collection, entry: Mon entrée, block: 02 Photo.jpg)
 ```
 
-Pour proposer un lien vers l’image à la place, retirez `!` et remplacez la description par le texte du lien.
+Pour laisser le lecteur ouvrir la photo s’il le souhaite, retirez `!` et donnez un nom au lien.
 
 ```md
 [Voir la photo](collection: Ma collection, entry: Mon entrée, block: 02 Photo.jpg)
@@ -20,19 +26,21 @@ Pour proposer un lien vers l’image à la place, retirez `!` et remplacez la de
 
 ## Comme bloc indépendant
 
-Pour placer la photo après le texte, créez `Ma collection/02 Mon autre entrée/03 reference.webt`. Écrivez sur une seule ligne la collection, l’[entrée](/fr/reference/glossary/#entree) et le nom complet du fichier d’origine.
+Vous préférez pouvoir déplacer la photo sans modifier le texte ? Dans **Mon autre entrée**, créez `03 reference.webt` à côté de `01 Texte.md`. Inscrivez la provenance du [bloc](/fr/reference/glossary/#bloc) sur une seule ligne.
 
-```text
+```reference
 collection: Ma collection, entry: Mon entrée, block: 02 Photo.jpg
 ```
 
-Le `03` du fichier de référence détermine sa place dans la seconde entrée. Le `02` dans le fichier désigne la photo d’origine. Pour emprunter un [bloc](/fr/reference/glossary/#bloc) à une entrée à la racine, utilisez `collection: root`.
+Le `03` du nom `03 reference.webt` place la photo après le texte. Le `02` de `02 Photo.jpg` fait partie du nom du fichier d’origine.
+
+La même méthode permet de reprendre tout un bloc de texte. Seul le nom du fichier après `block:` change si les deux blocs proviennent de la même entrée.
+
+> [!NOTE]
+> Si le bloc vient d’une entrée située à la racine du site, écrivez `collection: root` à la place du nom de la collection.
 
 ## Vérifier les deux pages
 
-Remplacez la photo d’origine par une autre en gardant son nom, puis relancez **Test**. Les deux pages doivent afficher la nouvelle image.
+Dans l’aperçu, ouvrez d’abord la page de l’entrée d’origine, puis celle qui reprend la photo. Si la photo manque sur la seconde, vérifiez le nom complet du fichier, numéro et extension compris.
 
-Si elle manque dans la version générée, vérifiez que la page source n’est pas [en brouillon](/fr/features/draft-ignore-and-unlisted/#garder-un-brouillon).
-
-> [!TIP]
-> Le manuel utilise cette technique. Le schéma [Comment webette lit vos dossiers](/fr/concept/start/#comment-webette-lit-vos-dossiers) est un bloc Markdown. La [première leçon de développement](/fr/developers/first-site/#comment-webette-lit-vos-dossiers) l’affiche à l’aide de `02 reference.webt`. Une modification du bloc met à jour les deux leçons.
+Si l’aperçu est correct mais que la photo disparaît à la génération, vérifiez que l’entrée d’origine n’est pas [en brouillon](/fr/features/draft-ignore-and-unlisted/#garder-un-brouillon).

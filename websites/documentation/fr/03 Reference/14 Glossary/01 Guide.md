@@ -18,11 +18,11 @@ Un contenu à part entière, par exemple un projet, un article ou une fiche de c
 
 ### Bloc
 
-Un élément de contenu dans une entrée ou un index. Le fichier `01 Texte.md` fournit un bloc de texte. Si vous ajoutez `02 Photo.jpg` à côté, vous obtenez deux blocs. [Suivre un bloc jusqu’au HTML](/fr/concept/the-webette-model/#suivre-un-bloc).
+Un élément que vous assemblez avec d’autres pour composer une entrée ou enrichir un index. Un fichier `01 Texte.md` et une photo `02 Photo.jpg` donnent deux blocs. Les paragraphes et les intertitres du texte font tous partie du premier bloc. [Suivre un bloc jusqu’au HTML](/fr/concept/the-webette-model/#suivre-un-bloc).
 
 ### Index
 
-La vue d’ensemble du site ou d’une collection. webette crée ces index automatiquement. Un dossier `index` permet d’y [ajouter vos propres blocs](/fr/features/navigation-and-indexes/#presenter-une-collection).
+La vue d’ensemble du site ou d’une collection. Par défaut, webette crée ces index automatiquement. Un dossier `index` permet d’y [ajouter vos propres blocs](/fr/features/navigation-and-indexes/#presenter-une-collection).
 
 ### Page
 
@@ -34,7 +34,7 @@ Une façon de mettre en forme du texte avec des signes ordinaires. Dans `01 Text
 
 ### Fichier .webt
 
-Un fichier qui donne une indication à webette. Par exemple, [`name.webt`](/fr/features/names-and-descriptions/#changer-le-titre) définit le titre affiché. D’autres fichiers comme [`draft.webt`](/fr/features/draft-ignore-and-unlisted/#garder-un-brouillon) agissent par leur seule présence.
+Un fichier qui donne une indication à webette. [Chaque fichier .webt](/fr/reference/webette-files/) a son rôle. Par exemple, [`name.webt`](/fr/features/names-and-descriptions/#changer-le-titre) définit le titre affiché. D’autres fichiers comme [`draft.webt`](/fr/features/draft-ignore-and-unlisted/#garder-un-brouillon) agissent par leur seule présence.
 
 ### Tag
 
@@ -44,7 +44,7 @@ Un mot qui permet de retrouver des entrées sur un même sujet. Par exemple, deu
 
 ### Chemin
 
-L’emplacement d’un fichier ou d’un dossier. Dans le cours, `Ma collection/01 Mon entrée/01 Texte.md` se lit à partir du dossier du site. [Lire un chemin](/fr/concept/everything-is-a-folder/#lire-un-chemin).
+L’emplacement d’un fichier ou d’un dossier. Dans le cours, `Ma collection/01 Mon entrée/01 Texte.md` se lit à partir du dossier du site. [Distinguer deux blocs du même nom](/fr/concept/everything-is-a-folder/#deux-blocs-du-meme-nom).
 
 ### Slug
 
@@ -98,19 +98,19 @@ Une ressource dont le thème a besoin, par exemple une police, une image ou un f
 
 ### Console
 
-L’application de bureau de webette. On y choisit le dossier du site pour le tester, le générer ou le publier. [Ouvrir un site dans la console](/fr/features/console/#ouvrir-un-site).
+La **console webette** est l’application de bureau où vous ouvrez un site pour le tester, le générer ou le publier. Les commandes de la CLI, elles, se saisissent dans un terminal. [Ouvrir un site dans l’application](/fr/features/console/#ouvrir-un-site).
 
 ### Moteur
 
-La partie de webette qui lit le dossier du site, prépare les données et génère les fichiers. La console et la [ligne de commande](/fr/reference/command-line/) utilisent le même moteur.
+La partie de webette qui lit le dossier du site, prépare les données et génère les fichiers. L’application et la [ligne de commande](/fr/reference/command-line/) utilisent le même moteur.
 
 ### CLI
 
-L’interface en ligne de commande. Depuis un terminal, la commande [`serve`](/fr/reference/command-line/#lancer-un-apercu) lance un aperçu, comme le bouton **Test** de la console.
+L’interface en ligne de commande. Depuis un terminal, la commande [`serve`](/fr/reference/command-line/#lancer-un-apercu) lance un aperçu, comme le bouton **Test** de l’application.
 
 ### Configuration du site
 
-Les réglages propres à un site. L’auteur les écrit dans [`webette.config.ts`](/fr/reference/site-configuration/#fichier-minimal). La console enregistre [vos choix](/fr/reference/site-settings/#ou-sont-enregistres-mes-choix) dans `webette.settings.json`.
+Les réglages propres à un site. L’auteur les écrit dans [`webette.config.ts`](/fr/reference/site-configuration/#fichier-minimal). L’application enregistre [vos choix](/fr/reference/site-settings/#ou-sont-enregistres-mes-choix) dans `webette.settings.json`.
 
 ### Aperçu
 
@@ -122,11 +122,11 @@ La génération des fichiers du site. Dans le cours, **Générer** écrit le ré
 
 ### Publication
 
-L’envoi des fichiers destinés aux visiteurs chez votre hébergeur. Vous pouvez [préparer une copie](/fr/cookbook/publish-a-folder/#preparer-une-copie) ou publier directement depuis la console.
+L’envoi des fichiers destinés aux visiteurs chez votre hébergeur. Vous pouvez [préparer une copie](/fr/cookbook/publish-a-folder/#preparer-une-copie) ou publier directement depuis l’application.
 
 ### SFTP
 
-Un protocole de transfert de fichiers par SSH. La console l’utilise pour [publier sur un serveur configuré](/fr/cookbook/publish-a-folder/#publier-par-sftp).
+Un protocole de transfert de fichiers par SSH. L’application l’utilise pour [publier sur un serveur configuré](/fr/cookbook/publish-a-folder/#publier-par-sftp).
 
 ## Plugins et cartouches
 
@@ -144,8 +144,8 @@ Une fonction de plugin que webette appelle à un moment précis du build. Par ex
 
 ### Cartouche
 
-Un site complet distribué sous forme de ZIP. L’archive réunit les contenus, le thème, la configuration et les éventuels plugins du site. [Ouvrir une cartouche](/fr/concept/start/#ouvrir-la-cartouche-du-manuel) ou [créer la vôtre](/fr/developers/cartridge/#preparer-le-dossier).
+Un site complet distribué sous forme de ZIP. L’archive réunit les contenus, le thème, la configuration et les éventuels plugins du site. [Ouvrir une cartouche](/fr/concept/learn-more/#inserer-le-zip) ou [créer la vôtre](/fr/developers/cartridge/#preparer-le-dossier).
 
 ### Manifeste
 
-Le fichier `_starter/manifest.json` qui présente la cartouche à la console. Il indique notamment son nom, son étiquette et les plugins inclus. [Consulter les champs du manifeste](/fr/reference/cartridge-format/#manifeste).
+Le fichier `_starter/manifest.json` qui présente la cartouche à l’application. Il indique notamment son nom, son étiquette et les plugins inclus. [Consulter les champs du manifeste](/fr/reference/cartridge-format/#manifeste).

@@ -1,36 +1,40 @@
-# Changer un titre sans changer l’adresse
+# Titres et descriptions
 
-Vous avez partagé `/ma-collection/mon-entree/`. Vous voulez maintenant donner le titre « Mes premiers semis » à cette [entrée](/fr/reference/glossary/#entree). Gardez le dossier `Ma collection/01 Mon entrée` de [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel) et son nom actuel.
+Le dossier s’appelle `01 Mon entrée`. Vous avez déjà partagé le lien vers cette [entrée](/fr/reference/glossary/#entree). Vous voudriez maintenant qu’on lise « Mes premiers semis » en haut de la page.
 
 ## Changer le titre
 
-Créez `name.webt` à côté de `01 Texte.md`. Dans ce [fichier .webt](/fr/reference/glossary/#fichier-webt), écrivez le nouveau titre sur une ligne.
+Laissez le nom du dossier tel quel. À l’intérieur, créez un fichier `name.webt`. Écrivez uniquement le titre que vous voulez afficher.
 
 ```text
 Mes premiers semis
 ```
 
-Dans **Test → Site web → Ma collection**, suivez le lien **Mes premiers semis**. Vous devez retrouver le nouveau titre sur la page et la même adresse dans la barre du navigateur.
+<figure class="example">
+  <div class="files"><b>01 Mon entrée</b><span>01 Texte.md</span><span class="new">name.webt</span></div>
+  <div class="paper"><b>Mes premiers semis</b><span>J’ai réservé un coin de la cuisine pour mes semis.</span></div>
+  <figcaption>Un thème qui utilise le titre personnalisé affiche « Mes premiers semis ». L’adresse se termine toujours par /mon-entree/.</figcaption>
+</figure>
 
-Vous pouvez aussi placer un `name.webt` dans le dossier d’une collection.
+Le même principe s’applique à une collection. Placez `name.webt` dans le dossier de la collection pour lui donner un titre.
 
 ## Ajouter une description
 
-Créez `description.webt` dans ce même dossier. Écrivez une phrase en texte brut. Dans la cartouche du manuel, elle apparaît sous le lien dans la liste.
+Une description résume l’entrée. Pour la renseigner, ajoutez `description.webt` dans le dossier de l’entrée et écrivez une phrase.
 
 ```text
-Le matériel pour faire pousser trois plants sur une étagère.
+Trois pots sur le rebord de la fenêtre, du semis aux premières feuilles.
 ```
 
-## Utiliser les deux champs dans un template
+Le [thème](/fr/reference/glossary/#theme) décide où cette phrase apparaît. Il peut la placer sous le titre dans une liste, l’utiliser pour décrire la page aux moteurs de recherche ou laisser ce champ de côté.
 
-Si votre thème continue à afficher « Mon entrée », cherchez `{{entry.name}}` dans le [layout de l’entrée](/fr/reference/template-context/#entree). Pour montrer le titre personnalisé et ajouter le résumé au-dessus du texte, remplacez le titre par ce bloc.
+Pour qu’une phrase fasse partie du texte de l’entrée, écrivez-la dans un bloc de texte.
 
-```hbs
-<h1>{{displayName entry}}</h1>
-{{#if entry.description}}
-  <p>{{entry.description}}</p>
-{{/if}}
-```
+## Vérifier le titre et le résumé
 
-Pour une collection, utilisez `{{displayName collection}}`. Pour changer aussi l’adresse, consultez [le calcul du slug](/fr/reference/names-and-addresses/#calcul-du-slug) avant de renommer le dossier.
+> [!CHECK]
+> Le résumé s’affiche comme un paragraphe en fin de page ? Le fichier s’appelle peut-être `description.webt.txt`. Avec l’extension `.txt`, webette en fait un bloc de texte. Son nom complet doit être `description.webt`.
+
+Si le titre ou le résumé manque, vérifiez que le fichier est dans le dossier de l’entrée concernée. Regardez aussi l’index de la collection. Certains thèmes y affichent le résumé sans le répéter sur la page de l’entrée.
+
+Si vous développez le thème, voici [comment reprendre le titre et la description dans le layout](/fr/features/templates-and-layouts/#titre-et-description).

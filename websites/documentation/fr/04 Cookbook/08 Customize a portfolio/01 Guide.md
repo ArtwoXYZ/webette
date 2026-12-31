@@ -6,7 +6,7 @@
 
 Téléchargez la [cartouche Portfolio](https://hub.webette.org/fr/starters/portfolio/) et [insérez le ZIP](/fr/concept/learn-more/#inserer-le-zip). Nommez le dossier `mon-portfolio`.
 
-La console signale quatre [plugins](/fr/reference/glossary/#plugin), utilisés pour les dates, les fonds, les vidéos et le logo. Acceptez-les uniquement si vous faites confiance à la [cartouche](/fr/reference/glossary/#cartouche).
+L’application signale quatre [plugins](/fr/reference/glossary/#plugin), utilisés pour les dates, les fonds, les vidéos et le logo. Acceptez-les uniquement si vous faites confiance à la [cartouche](/fr/reference/glossary/#cartouche).
 
 Choisissez **Test → Site web**. Ici, tous les chemins partent de `mon-portfolio`. Vous retrouverez aussi les exercices dans **Réglages → Guide du site**.
 
@@ -16,20 +16,19 @@ Choisissez **Test → Site web**. Ici, tous les chemins partent de `mon-portfoli
 2. Déposez-y deux photos de couleurs bien différentes. Nommez-les d’après ce qu’elles montrent, avec un numéro au début. Le nom sans numéro sert de description aux lecteurs d’écran.
 3. Revenez à l’accueil du portfolio. Ouvrez la première photo. Avec les flèches, vous passez maintenant d’une photo à l’autre dans le projet. **Échap** referme la visionneuse.
 
-```text
-Projets/
-└── 00 Mon projet/
-    ├── 01 Façade bleue.jpg
-    └── 02 Porte jaune.jpg
-```
+<figure class="example">
+  <div class="files"><b>Projets</b><span class="folder new">00 Mon projet</span><span class="inside">01 Façade bleue.jpg</span><span class="inside">02 Porte jaune.jpg</span></div>
+  <div class="swatches" role="img" aria-label="Une façade et une porte sur un fond bleu, comme la première image."><span></span><span></span></div>
+  <figcaption>Dans Portfolio, chaque projet est une entrée de la collection Projets. Sa première image fixe la couleur de fond.</figcaption>
+</figure>
 
-Pour essayer l’autre fond, remplacez `02` par `00` dans le nom de la porte. Après le build, elle passe devant la façade.
+Pour essayer l’autre fond, remplacez `02` par `00` dans le nom de la porte. La porte passe devant la façade et le fond prend sa couleur.
 
 Le [plugin de couleur](https://hub.webette.org/fr/plugins/image-color/) a déjà calculé le nouveau fond quand le navigateur reçoit la page. Rétablissez `02`.
 
 ## Remplir la fiche
 
-Dans `Projets/00 Mon projet`, ajoutez un fichier pour chaque information à afficher. Tous sont facultatifs.
+Dans le dossier de votre projet, ajoutez un fichier pour chaque information à afficher. Tous sont facultatifs.
 
 | Fichier | Ce que vous y écrivez |
 | --- | --- |

@@ -1,18 +1,21 @@
 # Site settings
 
-Open your site. In the [console](/reference/glossary/#console) choose **Settings → Site settings**. After each change, press **Save** and start **Test** or **Build** again.
+Open your site. In the [webette console](/reference/glossary/#console) choose **Settings → Site settings**. After each change, press **Save** and start **Test** or **Build** again.
 
 ## Title and address
 
-In **Site details**, edit **Title**, **Author**, **Language** or **Website URL**. In [My site](/concept/start/#open-the-sample-cartridge), change the title to “My seedlings”. You’ll see that name in the header and in the browser tab.
+**Site details** covers the whole site.
 
-`en` or `en-GB` identifies the language of the content. The console buttons and the words on the pages stay as they are. Leave the address blank for local work. For publication, supply a [full public address](/features/sitemap-and-server-settings/#public-address).
+- **Title** names the site. Your [theme](/reference/glossary/#theme) may display it in the header, browser tab or both. To rename just one entry, use [name.webt](/features/names-and-descriptions/#change-the-title).
+- **Author** names the person behind the site. The theme might include that name in the footer.
+- **Language** identifies the language of your content, such as `en` or `en-GB`. Your words stay as written. To change the language of webette’s menus, choose **Settings → Language**.
+- **Website URL** can stay empty while you work locally. When you publish, supply the [full public address](/features/sitemap-and-server-settings/#public-address).
 
 ## Preview
 
 Under **Preview**, choose a port from 1 to 65,535 or use `0` to find a free one automatically.
 
-**Show drafts in previews** controls whether [unfinished pages](/features/draft-ignore-and-unlisted/#keep-a-draft) appear in **Test**. A normal build still leaves them out.
+**Show drafts in previews** controls whether [unfinished pages](/features/draft-ignore-and-unlisted/#keep-a-draft) appear in **Test**. **Build** still leaves them out.
 
 ## Page layout
 
@@ -23,7 +26,7 @@ Under **Preview**, choose a port from 1 to 65,535 or use `0` to find a free one 
 
 ## Where are my choices saved?
 
-The console saves your choices in `webette.settings.json` next to `webette.config.ts`. A title and port change might produce this file.
+The app saves your choices in `webette.settings.json` next to `webette.config.ts`. A title and port change might produce this file.
 
 ```json
 {

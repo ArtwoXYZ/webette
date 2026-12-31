@@ -88,8 +88,9 @@ for (const pre of document.querySelectorAll(".prose pre")) {
   const file = previous?.querySelector(":scope > strong:only-child > code:only-child");
   const syntax = /language-(\w+)/.exec(code.className)?.[1];
   caption.textContent = file?.textContent ||
-    ({ ts: "TypeScript", js: "JavaScript", sh: "Terminal", md: "Markdown", hbs: "Handlebars" })[syntax] ||
-    (syntax === "text" ? "" : syntax?.toUpperCase());
+    ({ ts: "TypeScript", js: "JavaScript", sh: "Terminal", md: "Markdown", hbs: "Handlebars",
+      navigation: "navigation.webt", reference: "reference.webt", scene: fr ? "Scène · .txt" : "Scene · .txt" })[syntax] ||
+    (syntax === "text" ? (fr ? "Texte" : "Text") : syntax?.toUpperCase());
   if (file && previous.textContent.trim() === file.textContent) previous.remove();
   const copy = document.createElement("button");
   const label = fr ? "Copier" : "Copy";
@@ -126,7 +127,7 @@ if (finder) {
   async function load() {
     const [{ makeSearch }, response] = await Promise.all([
       import("./search.js"),
-      fetch(fr ? "/assets/search-fr.json" : "/assets/search-en.json"),
+      fetch(fr ? "/assets/search-fr.json" : "/assets/search-en.json", { cache: "no-cache" }),
     ]);
     if (!response.ok) throw new Error("Missing index");
     return makeSearch(await response.json());

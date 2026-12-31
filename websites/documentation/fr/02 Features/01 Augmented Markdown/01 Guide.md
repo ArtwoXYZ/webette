@@ -1,17 +1,15 @@
-# Écrire et faire des liens en Markdown
+# Texte et liens en Markdown
 
-Ouvrez `Ma collection/01 Mon entrée/01 Texte.md` dans [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel).
-
-Dans un fichier [Markdown](/fr/reference/glossary/#markdown), quelques signes suffisent pour marquer un titre, une liste ou un lien. Enregistrez puis regardez le résultat dans **Test → Site web**.
+Un fichier `.md` fournit un [bloc](/fr/reference/glossary/#bloc) de texte. Dans ce bloc, vous pouvez écrire plusieurs paragraphes, des intertitres, des listes et des liens. Le [Markdown](/fr/reference/glossary/#markdown) indique à webette comment les afficher.
 
 ## Écrire du texte
 
-Laissez une ligne vide entre deux paragraphes. Le thème affiche le nom du dossier comme titre principal. Utilisez `##` pour les parties de l’[entrée](/fr/reference/glossary/#entree), puis `###` pour les sous-parties.
+Prenons un fichier `01 Texte.md`. On laisse une ligne vide entre deux paragraphes. Pour commencer un intertitre, tapez `##` suivi d’un espace.
 
 ```md
 J’ai réservé un coin de la cuisine pour mes semis.
 
-## Le matériel
+## Mon intertitre
 
 - Un sachet de graines
 - Un peu de terre
@@ -20,49 +18,61 @@ J’ai réservé un coin de la cuisine pour mes semis.
 Je garde le tout *près de la fenêtre*.
 ```
 
-Les astérisques simples donnent de l’italique, les doubles du gras.
+<figure class="example">
+  <div class="files"><b>01 Mon entrée</b><span>01 Texte.md</span></div>
+  <div class="paper"><b>Mon entrée</b><span>J’ai réservé un coin de la cuisine pour mes semis.</span><strong>Mon intertitre</strong><ul><li>Un sachet de graines</li><li>Un peu de terre</li><li><strong>Trois pots</strong></li></ul><span>Je garde le tout <em>près de la fenêtre</em>.</span></div>
+  <figcaption>Le thème affiche le titre de l’entrée. L’intertitre, la liste et les deux paragraphes viennent tous du même bloc.</figcaption>
+</figure>
 
-webette lit aussi les tableaux, notes de bas de page, cases à cocher et passages barrés. Pour déplacer une partie du texte, enregistrez-la dans `02 Suite.md` et changez son numéro.
+Le tiret commence une ligne de liste. Une paire d’astérisques marque l’italique et deux paires, le gras. Pour un niveau de titre supplémentaire, utilisez `###`.
+
+webette reconnaît aussi les tableaux, les notes de bas de page, les cases à cocher et le texte barré.
 
 > [!NOTE]
-> Par défaut, webette lit aussi les blocs `.txt` en Markdown. Pour conserver leur texte brut, décochez **Lire les .txt en Markdown** dans [les réglages du site](/fr/reference/site-settings/#mise-en-page). Vérifiez que le thème affiche les blocs `text`.
-
-Dans une cartouche, utilisez `.md` ou `.txt`. Un site ouvert directement depuis un dossier accepte aussi `.markdown` et `.mdown`.
+> Par défaut, les fichiers `.txt` acceptent les mêmes signes. Vous pouvez [désactiver leur lecture en Markdown](/fr/reference/site-settings/#mise-en-page) si votre thème prend en charge les blocs de texte brut.
 
 ## Lier deux pages
 
-Dans `index/01 Accueil.md`, écrivez ces deux liens dans des paragraphes séparés. Le premier ouvre l’index de la collection. Le second mène directement à l’entrée.
+Pour ouvrir une page à partir d’un bloc de texte, indiquez **le texte du lien** entre crochets et **où le lien mène** entre parenthèses.
 
 ```md
 [Voir la collection](collection: Ma collection)
 
-[Lire la première entrée](collection: Ma collection, entry: Mon entrée)
+[Lire l’entrée](collection: Ma collection, entry: Mon entrée)
 ```
 
-Utilisez les noms des dossiers sans numéro, même si vous avez changé leur [titre affiché](/fr/features/names-and-descriptions/#changer-le-titre). Entre deux entrées de la même collection, `[Lire la première](entry: Mon entrée)` suffit. Pour [une entrée à la racine](/fr/concept/everything-is-a-folder/#creer-ma-page), utilisez `[Me joindre](collection: root, entry: Ma page)`.
+Dans cet exemple, le dossier `Ma collection` contient `01 Mon entrée`. webette retrouve cette entrée avec `entry: 01 Mon entrée` ou `entry: Mon entrée`. La seconde forme permet de changer le numéro sans retoucher le lien.
+
+Si vous changez le [titre affiché](/fr/features/names-and-descriptions/#changer-le-titre) avec `name.webt`, gardez [le nom du dossier dans la destination](/fr/reference/names-and-addresses/#quel-nom-ecrire-dans-un-lien). Le texte entre crochets reste celui que vous écrivez.
+
+- Pour une autre entrée de la même collection, `[Lire la suite](entry: Mon autre entrée)` suffit.
+- Pour une entrée qui se trouve directement dans le dossier du site, écrivez `[Me joindre](collection: root, entry: Ma page)`.
+- Pour un site extérieur, utilisez son adresse, par exemple `[webette](https://webette.org/)`.
 
 ## Viser un intertitre
 
-Pour mener directement au matériel, ajoutez le titre après `#` dans la destination du lien. Écrivez ce lien dans le texte d’accueil.
+Vous voulez ouvrir **Mon entrée** à la ligne `## Mon intertitre` du bloc montré plus haut. Dans le texte qui contient le lien, ajoutez `#Mon intertitre` à la suite du nom de l’entrée.
 
 ```md
-[Voir le matériel](collection: Ma collection, entry: Mon entrée#Le matériel)
+[Aller à ce passage](collection: Ma collection, entry: Mon entrée#Mon intertitre)
 ```
 
-Cliquez dessus. L’adresse se termine par `/ma-collection/mon-entree/#le-materiel`. Dans la page elle-même, utilisez `[Le matériel](#le-materiel)`. Un deuxième titre identique reçoit le suffixe `-2`.
+Le navigateur ouvre la page de l’entrée, puis se place sur l’intertitre. La fin de l’adresse, `#mon-intertitre`, repère ce passage dans la page. C’est une **ancre**.
+
+Dans la même page, le lien court `[Aller à ce passage](#mon-intertitre)` suffit. Si le même titre revient, le second a pour ancre `#mon-intertitre-2`.
 
 ## Insérer une image
 
-Si vous avez déposé `02 Photo.jpg` à côté du texte, utilisez son nom complet. Le point d’exclamation affiche l’image dans la page. Sans lui, un lien permet de l’ouvrir.
+Pour afficher un autre bloc dans le texte, utilisez `block:`. Ici, `02 Photo.jpg` se trouve à côté de `01 Texte.md`.
 
 ```md
 ![Trois pots près de la fenêtre](block: 02 Photo.jpg)
 ```
 
-Vous pouvez aussi [écrire une légende](/fr/features/images/#ajouter-une-legende) et [réutiliser une photo d’une autre entrée](/fr/features/reuse-a-block/#dans-un-texte).
+Le `!` demande d’afficher la photo. Les mots entre crochets la décrivent. Si vous retirez le `!`, ils deviennent un lien vers la photo.
 
 ## Si le lien ne fonctionne pas
 
-Consultez [le journal](/fr/reference/logging/#lire-la-derniere-operation). Vérifiez la collection, l’entrée et l’extension du fichier. Un lien peut fonctionner en aperçu puis casser si la destination est un brouillon.
-
-Les exemples entre accents graves et dans les blocs de code restent littéraux. Le HTML brut peut être rendu dans la page. Vérifiez la provenance des textes que vous ajoutez.
+- **La page ne s’ouvre pas.** Vérifiez le nom du dossier dans la destination. Si le lien fonctionne seulement dans l’aperçu, vérifiez si l’entrée est [en brouillon](/fr/features/draft-ignore-and-unlisted/#garder-un-brouillon).
+- **La page s’ouvre au début.** Vérifiez que le texte après `#` correspond à l’intertitre. Sur une page courte, tout le passage peut déjà être visible.
+- **Vous voyez les crochets et les parenthèses.** Un exemple entouré d’accents graves s’affiche tel quel. Écrivez le lien dans le texte courant. Le [journal](/fr/reference/logging/#lire-la-derniere-operation) peut aussi signaler une destination introuvable.

@@ -51,10 +51,12 @@ Le template utilisera le nom de l’entrée comme titre principal. Vous pouvez d
 ```md
 J’ai réservé un coin de la cuisine pour mes semis.
 
-## Le matériel
+## Mon intertitre
 
 Un sachet de graines, un peu de terre et **trois pots**.
 ```
+
+Ces trois lignes de texte forment un seul **bloc**. La ligne `## Mon intertitre` crée un titre à l’intérieur de ce bloc. Le titre principal viendra du dossier de l’entrée.
 
 ## Indiquer où trouver les templates
 
@@ -293,7 +295,13 @@ bun run packages/engine/src/cli.ts serve ../mon-site --port 0
 
 Ouvrez l’adresse indiquée dans le terminal. Cliquez sur **Ma collection**, puis sur **Mon entrée**. Le titre vient du nom de l’entrée. Dans le bloc de texte, « trois pots » apparaît en gras.
 
-> [!TIP]
+> [!CHECK]
 > Si le build échoue, vérifiez [le dossier du terminal](/fr/reference/command-line/#choisir-le-dossier) et [les cinq chemins de templates](/fr/features/troubleshooting/#un-template-est-introuvable).
 
-Laissez l’aperçu ouvert pour [retrouver cette entrée dans le modèle de données](/fr/concept/the-webette-model/#lire-le-dossier).
+### Comparer le modèle et la page
+
+Dans `_public/_model/entries/ma-collection/mon-entree.json`, cherchez `blocks`. Le premier bloc contient le texte Markdown dans `content.raw` et le paragraphe prêt à afficher dans `content.html`.
+
+Dans le fichier d’origine `01 Texte.md`, remplacez `**trois pots**` par `**quatre pots**`. Le texte en gras change sur la page de l’entrée. Le lien dans la collection garde le même titre. Vous venez de modifier un bloc sans changer le nom de l’entrée.
+
+Rétablissez « trois pots » et arrêtez l’aperçu avec **Ctrl+C**.

@@ -31,7 +31,7 @@ Les arguments disponibles dépendent du [contexte de la page](/fr/reference/temp
 
 Si deux entrées ont le même slug, donnez l’adresse complète. Si la recherche échoue, le bloc reste vide.
 
-Sur l’accueil de [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel), ce code produit un lien « Mon entrée » suivi de « · Ma collection ». Dans `withEntry`, `@collection` désigne la collection de l’entrée trouvée.
+Si le dossier `Ma collection` contient `01 Mon entrée`, ce code affiche un lien « Mon entrée » suivi de « · Ma collection ». Dans `withEntry`, `@collection` désigne la collection de l’entrée trouvée.
 
 ```hbs
 {{#withEntry "/ma-collection/mon-entree/"}}
@@ -77,7 +77,7 @@ Dans `layout/index.hbs`, à l’intérieur de `{{#if collection}}`, cette boucle
 
 Pour filtrer tout le site, passez `(collectAllEntries collections)` à la place de `entries`.
 
-`getSiteTags` et `getCollectionTags collection` donnent les listes de tags. `slugifyTag` renvoie le slug, `tagRoute` l’adresse. [Activez les pages de tags](/fr/features/tags-and-dates/#creer-les-pages-de-tags) avant de les lier.
+`getSiteTags` et `getCollectionTags collection` donnent les listes de tags. `slugifyTag` renvoie le slug, `tagRoute` l’adresse. [Activez les pages de tags](/fr/developers/tags-in-templates/#creer-les-pages-de-tags) avant de les lier.
 
 ## Images et assets
 
@@ -91,11 +91,11 @@ Pour filtrer tout le site, passez `(collectAllEntries collections)` à la place 
 
 `image` accepte `alt`, `class`, `id`, `title`, `loading`, `decoding`, `sizes` et les attributs `data-*`. Avec `figure=true`, `caption` fournit la légende et `figureClass` la classe du conteneur.
 
-`{{asset 'style.css'}}` donne `/assets/style.css` avec la [configuration du cours](/fr/reference/site-configuration/#templates-et-assets). Sans base publique, le helper conserve la chaîne reçue.
+`{{asset 'style.css'}}` donne `/assets/style.css` quand [`templates.assets.publicBase`](/fr/reference/site-configuration/#templates-et-assets) vaut `"/assets"`. Sans base publique, le helper renvoie `style.css`.
 
 ## Document HTML
 
-`{{renderLayout layoutName}}` rend un [partial](/fr/reference/glossary/#partial) avec le contexte racine. Le [wrapper du cours](/fr/reference/template-context/#wrapper) utilise la syntaxe dynamique de Handlebars pour ce même emplacement.
+`{{renderLayout layoutName}}` rend un [partial](/fr/reference/glossary/#partial) avec le contexte racine. Dans un [wrapper](/fr/reference/template-context/#wrapper), on peut aussi choisir le partial de façon dynamique avec `{{> (lookup . "layoutName")}}`.
 
 Dans `<head>`, `{{renderSocialHead}}` fournit les balises de partage Open Graph et Twitter si `site.social` est configuré.
 

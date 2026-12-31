@@ -1,34 +1,40 @@
 # Preview a draft and build the site
 
-**Test** lets you preview a draft [entry](/reference/glossary/#entry). **Build** leaves it out of the site visitors will see. With **Host**, you can prepare a copy to upload.
+You want to publish the first [entry](/reference/glossary/#entry) and keep working on the second. webette can show both in the preview and keep only one in the site you publish.
 
 ## Preview a draft
 
-1. Reopen [the collection with two entries](/cookbook/write-a-first-post/#create-a-second-entry). Start **Test**, then press **Folder**.
-2. Create an empty file named `draft.webt` in `My collection/02 My other entry`. It marks the entire entry as a draft, including all its blocks.
-3. Under **Website → My collection**, open **My other entry**. By default, the preview shows both entries. If one is missing, check that [the preview includes drafts](/reference/site-settings/#preview).
+Open `02 My other entry` in the collection. Create an empty file called `draft.webt`. Its presence marks the entire entry as a draft.
+
+<figure class="example">
+  <div class="files"><b>02 My other entry</b><span>01 Text.md</span><span>description.webt</span><span class="new">draft.webt</span></div>
+  <div class="paper"><b>Test</b><span class="sample-link">My entry</span><span class="sample-link">My other entry</span></div>
+  <figcaption>By default the preview includes drafts so you can read them as you work.</figcaption>
+</figure>
+
+With **Test** running, open **My collection** on the site. Both links are still there. If the second one is missing, check the [preview settings](/reference/site-settings/#preview).
 
 > [!WARNING]
-> With `draft.webt.txt`, the entry can still go live. [Check the full file name](/concept/everything-is-a-folder/#check-the-file-name) and remove the final `.txt` so it reads `draft.webt`.
+> With the name `draft.webt.txt`, the entry will be published. Make sure the file is called exactly `draft.webt`.
 
 ## Check the generated files
 
-Press **Stop**, then **Build**. When the site is ready, choose **Open folder**.
+In the webette app, press **Stop**, then **Build**. Choose **Open folder**. You’re now looking at the files webette has just made.
 
-In `_public/my-collection`, you should see `my-entry`. The `my-other-entry` folder should be absent.
+Open `my-collection`. There’s only one entry folder, `my-entry`. The draft has been left out.
 
-If you still see it, check that `draft.webt` sits next to `01 Text.md` in the entry folder.
+<figure class="example">
+  <div class="files"><b>Your entries</b><span class="folder">01 My entry</span><span class="folder">02 My other entry</span></div>
+  <div class="files"><b>After Build</b><span>index.html</span><span class="folder">my-entry</span></div>
+  <figcaption>In the build, index.html holds the list and my-entry holds the first page. The second entry stays with your originals.</figcaption>
+</figure>
 
-When the entry is ready, remove `draft.webt` from its folder. Press **Build** again.
-
-The second folder appears with an `index.html` file, the page a browser will read. Everything is still on your computer.
+Go back to the originals with **Folder**. Remove `draft.webt` from **My other entry** and press **Build** again. Both entry folders now appear in `my-collection`.
 
 ## Which folder should I keep?
 
-| Folder | What to do with it |
-| --- | --- |
-| `my-site` | Keep it and back it up. Edit your text and pictures here. |
-| `my-site/_public` | Inspect the results of **Test** or **Build**. webette may replace this entire folder. |
-| The copy made by **Host** | Upload its contents to your web host. You can make another copy from the originals. |
+Keep and back up **my-site**. This is your work, including the text, pictures and theme.
 
-Another preview may put drafts back in `_public`. This folder also holds local data. Use [a copy prepared for hosting](/cookbook/publish-a-folder/#prepare-a-copy) to put the site online.
+The `_public` folder holds the output of the last preview or build. If you edit the text there, the next build will overwrite your edits. Go back to the original block to make changes.
+
+**Host** prepares the files for your web host. You can make a copy on your computer first. So far, everything has stayed on your computer.

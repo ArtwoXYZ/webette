@@ -1,6 +1,6 @@
 # Read a Handlebars template
 
-How does the folder `01 My entry` become a link on the index of **My collection**? Follow the expressions from [your first site](/developers/first-site/#read-a-line-of-handlebars) through to the HTML.
+How does the folder `01 My entry` become a link on the index of **My collection**? In these examples the site is called **My site**. `01 My entry` is the first folder in `My collection`.
 
 **Handlebars** provides the template language. It can read a value, repeat some HTML and insert another template.
 
@@ -43,7 +43,7 @@ On the index of **My collection**, webette supplies a list of entries in `entrie
 
 Handlebars changes the [context](/reference/glossary/#context) on each pass. Inside this loop, `this` refers to one entry and `route` means `this.route`.
 
-With the folders from the course, the first pass produces `<a href="/my-collection/my-entry/">My entry</a>`.
+With these folders, the first pass produces `<a href="/my-collection/my-entry/">My entry</a>`.
 
 [Add a second entry](/cookbook/write-a-first-post/#create-a-second-entry) and the same loop will produce two links.
 
@@ -91,7 +91,7 @@ Read `(eq entry.route "/")` first. The `eq` helper from webette compares the add
 
 A [partial](/reference/glossary/#partial) is a template you can insert into another one.
 
-In the [course theme](/developers/templates/#create-a-partial), webette registers `partial/blocks.hbs` under the name `blocks`. Use `{{> blocks}}` to insert it.
+If you [create `partial/blocks.hbs`](/developers/templates/#create-a-partial) inside the templates folder, webette registers it as `blocks`. Use `{{> blocks}}` to insert it.
 
 Notice what the `>` changes. `{{> blocks}}` calls the template. `{{#each blocks}}` loops over the list of blocks.
 

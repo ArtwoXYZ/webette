@@ -7,7 +7,7 @@
   <link rel="preload" href="{{asset 'fonts/DraftingMono/woff2/DraftingMono-Regular.woff2'}}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{asset 'fonts/DraftingMono/woff2/DraftingMono-Bold.woff2'}}" as="font" type="font/woff2" crossorigin>
   <title>{{#unless (home)}}{{#if (eq entry.route collection.route)}}{{displayName collection}}{{else}}{{displayName entry}}{{/if}} · {{/unless}}{{say "webette documentation" "Manuel webette"}}</title>
-  <meta name="description" content="{{#if entry.description}}{{entry.description}}{{else if collection.description}}{{collection.description}}{{else}}{{say site.description 'Créer un site dans la console ou développer un thème, un plugin et une cartouche webette.'}}{{/if}}">
+  <meta name="description" content="{{#if entry.description}}{{entry.description}}{{else if collection.description}}{{collection.description}}{{else}}{{say site.description 'Créer un site dans l’application webette ou développer un thème, un plugin et une cartouche webette.'}}{{/if}}">
   {{#if (errorPage)}}
     <meta name="robots" content="noindex">
   {{else}}
@@ -16,8 +16,9 @@
     <link rel="alternate" hreflang="fr" href="{{site.url}}{{address 'fr'}}">
   {{/if}}
   <link rel="stylesheet" href="{{asset 'css/fonts.css'}}">
-  <link rel="stylesheet" href="{{asset 'css/style.css'}}">
-  <script src="{{asset 'js/contents.js'}}" defer></script>
+  <link rel="stylesheet" href="{{asset 'css/style.css'}}?rev=2">
+  {{#unless (home)}}<link rel="stylesheet" href="{{asset 'css/examples.css'}}">{{/unless}}
+  <script src="{{asset 'js/contents.js'}}?rev=2" defer></script>
   {{{iconsHead}}}
 </head>
 <body>
@@ -53,7 +54,7 @@
     <a href="{{say 'https://webette.org/' 'https://webette.org/fr/'}}">webette.org</a>
     <a href="{{say 'https://hub.webette.org/' 'https://hub.webette.org/fr/'}}">{{say "Cartridges and plugins" "Cartouches et plugins"}}</a>
     <a href="{{say '/reference/glossary/' '/fr/reference/glossary/'}}">{{say "Glossary" "Lexique"}}</a>
-    <a href="{{say '/cookbook/' '/fr/cookbook/'}}">{{say "Worked examples" "Projets et exemples"}}</a>
+    <a href="{{say '/cookbook/' '/fr/cookbook/'}}">{{say "The webette app" "L’application webette"}}</a>
     <a href="https://tangled.org/artwo.xyz/webette/tree/main/websites/documentation{{say '' '/fr'}}">{{say "Source on Tangled" "Source sur Tangled"}} <span aria-hidden="true">↗</span></a>
   </footer>
   {{{liveReloadScript}}}

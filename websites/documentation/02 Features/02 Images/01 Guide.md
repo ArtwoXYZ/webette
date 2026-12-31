@@ -1,57 +1,53 @@
 # Add a photo
 
-In the [My site cartridge](/concept/start/#open-the-sample-cartridge), copy a JPEG photo into `My collection/01 My entry`. For this example, name it `02 Photo.jpg`.
+Put an image file inside the [entry](/reference/glossary/#entry) folder. You can give it a place of its own among the blocks or insert it in the middle of a text.
 
-The photo becomes the second [block](/reference/glossary/#block) in the entry. Under **Test → Website → My collection → My entry**, it appears after the text in `01 Text.md`.
+<figure class="example">
+  <div class="files"><b>01 My entry</b><span>01 Text.md</span><span class="new">02 Photo.jpg</span></div>
+  <div class="paper"><b>My entry</b><span>I’ve set aside a corner of the kitchen for my seedlings.</span><span class="photo" role="img" aria-label="Illustration of three pots by the window"></span></div>
+  <figcaption>The theme in this example displays blocks in file order. The photo comes after the text.</figcaption>
+</figure>
 
 ## Place the photo in the text
 
-In `01 Text.md` add the line beginning with `!` where you want the photo. The brackets contain a description for readers who can’t see the photo. Replace it with a description of yours.
+Suppose you’d like the photo to sit between two paragraphs. Keep both files where they are. In `01 Text.md`, add a line starting with `!` where you want the picture.
 
 ```md
-I’ve saved a corner of the kitchen for my seedlings.
+I’ve set aside a corner of the kitchen for my seedlings.
 
 ![Three pots by the window](block: 02 Photo.jpg)
 
-## Supplies
+The light comes in first thing in the morning.
 ```
 
-The photo should now appear once, before “Supplies”. Use the file name including its number and extension.
+In brackets, describe what the photo shows for readers who can’t see it. After `block:`, put the image file name, including its number and extension.
 
 ## Add a caption
 
-Replace the image line with this one. `figure: true` groups the photo and its caption. The description in brackets remains the alternative text.
+The words in brackets serve as a text alternative to the image. A caption is visible alongside the photo. Replace the image line with this one.
 
 ```md
 ![Three pots by the window](block: 02 Photo.jpg, figure: true, caption: Day 1)
 ```
 
+`figure: true` groups the photo and caption. A typical theme shows the words after `caption:` below the photo.
+
+<figure class="example">
+  <div class="files"><b>01 My entry</b><span class="new">01 Text.md</span><span>02 Photo.jpg</span></div>
+  <div class="paper"><b>My entry</b><span>I’ve set aside a corner of the kitchen for my seedlings.</span><span class="photo" role="img" aria-label="Three pots by the window"></span><small>Day 1</small><span>The light comes in first thing in the morning.</span></div>
+  <figcaption>The image file hasn’t moved. The text block now specifies where to show the photo and what caption to use.</figcaption>
+</figure>
+
 ## Choose a size
 
-Add `variant: small`, `medium`, `large` or `default` inside the parentheses, after a comma following the file name. If a variant is missing, the site may show the original.
+If your site generates several sizes, you can request a smaller image in the text.
 
-To generate variants, add this property alongside `site` in `webette.config.ts` or update the existing `images` property. [Image settings](/reference/media-settings/#images) list the sizes and formats.
-
-```ts
-images: {
-  requiresImageEngine: true,
-  format: "webp",
-  quality: 80,
-},
+```md
+![Three pots by the window](block: 02 Photo.jpg, variant: small)
 ```
+
+Available sizes depend on the [image settings](/reference/media-settings/#images). The size names are `small`, `medium`, `large` and `default`. If a size is missing, you may get the original.
 
 ## If the photo appears twice
 
-The template needs to check whether Markdown has placed the image already. In [the blocks partial](/developers/templates/#create-a-partial), the condition on `content.meta.renderedInline` prevents a second appearance.
-
-Here is the full loop for a layout that only displays pictures.
-
-```hbs
-{{#each blocks}}
-  {{#if (eq type "image")}}
-    {{#unless content.meta.renderedInline}}
-      {{image this alt=name variant="medium"}}
-    {{/unless}}
-  {{/if}}
-{{/each}}
-```
+If the photo appears between the paragraphs **and** after the text, the theme is rendering every block, including those you already placed in the text. The fix belongs in the [template that displays images](/developers/media-in-templates/#show-a-photo-once).

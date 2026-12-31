@@ -2,7 +2,7 @@
 
 Ajoutons « 1 min de lecture » à **Mon entrée**. Le calcul se fera à chaque build. Le navigateur recevra le résultat dans le HTML.
 
-Partez du [thème de la leçon précédente](/fr/developers/templates/#verifier-le-theme) ou décompressez [Mon site (ZIP)](/assets/downloads/mon-site.zip) dans un dossier vide nommé `mon-site`, à côté du [dépôt webette](/fr/developers/first-site/#installer-le-moteur). Arrêtez l’aperçu.
+Reprenez `mon-site` avec [le thème que vous avez écrit](/fr/developers/templates/). Le plugin calculera une valeur pour chaque entrée. C’est le layout de l’entrée qui choisira où l’afficher.
 
 ## Choisir un hook
 
@@ -36,6 +36,8 @@ Estime la durée de lecture des textes à 200 mots par minute.
 - `entry` contient les données de l’entrée ou de l’index. On reconnaît un index à `entry.isIndex`.
 - `ctx` décrit le build en cours. `ctx.readContent` indique si le moteur lit le contenu des fichiers.
 
+Le contexte du hook, `ctx`, sert au plugin pendant la génération. Plus tard, le template reçoit le [contexte de la page](/fr/concept/the-webette-model/#le-contexte-de-chaque-page). Pour que le temps de lecture y soit disponible, le plugin l’ajoute à l’objet `entry`.
+
 **`_plugins/reading-time/reading-time.js`**
 
 ```js
@@ -66,7 +68,7 @@ Pour du code, des légendes ou des sous-dossiers, adaptez la règle à votre sit
 
 Dans votre propre site, ajoutez le chemin du module au tableau `plugins` dans `webette.config.ts`. Le plugin s’exécute avec vos droits sur l’ordinateur. Lisez son code avant de l’activer.
 
-Dans le site du manuel, seul le tableau `plugins` est nouveau. Voici le fichier complet pour que vous puissiez le comparer au vôtre. Gardez les chemins que vous avez choisis pour vos templates.
+Le seul ajout à votre configuration est le tableau `plugins`. Voici le fichier complet pour que vous puissiez le comparer au vôtre. Gardez les chemins que vous avez choisis pour vos templates.
 
 **`webette.config.ts`**
 
@@ -131,5 +133,3 @@ bun run packages/engine/src/cli.ts build ../mon-site
 3. Pour vérifier le calcul, remplacez provisoirement `200` par `10` dans le plugin. Relancez le build. La durée augmente. Rétablissez `200` et relancez le build.
 
 Si le champ manque dans le JSON, [vérifiez le chargement du plugin](/fr/features/troubleshooting/#le-plugin-ne-fait-rien). Si seul le texte manque dans la page, vérifiez le layout et `entry.readingMinutes`.
-
-Vous pouvez [emballer le site et son plugin ensemble](/fr/developers/cartridge/#preparer-le-dossier) ou explorer [les autres hooks](/fr/reference/write-a-plugin/#ordre-des-hooks).

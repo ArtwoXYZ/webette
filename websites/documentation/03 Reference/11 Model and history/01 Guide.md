@@ -6,19 +6,21 @@ Edit the site sources to change the result. The next build replaces the JSON.
 
 ## Find entries and indexes
 
-Open [My site](/concept/start/#open-the-sample-cartridge) and press **Build**. Open the output folder in your file manager, then `_model`. The preview server blocks access to this folder.
+After **Build** or the [`build` command](/reference/command-line/#build-the-site), open `_model` in the output folder. The preview server blocks access to this folder.
+
+Consider a site with a collection called `My collection`, its entry `01 My entry` and a top-level entry called `My page`. The JSON file names use their [slugs](/reference/glossary/#slug).
 
 | Under `_model` | Contents |
 | --- | --- |
 | `site.json` | Overview, configuration, structure, collections, [entry](/reference/glossary/#entry) summaries and loaded plugins. |
 | `entries/my-collection/my-entry.json` | Details for `My collection/01 My entry`. |
 | `indexes/root.json` | Introduction written in `index`. |
-| `root-entries/my-page.json` | Present after you [create My page](/concept/everything-is-a-folder/#create-my-page) at the top level. |
+| `root-entries/my-page.json` | Details of the top-level entry `My page`. |
 | `indexes/collections/my-collection.json` | Present after you [add an introduction](/features/navigation-and-indexes/#introduce-a-collection) in `My collection/index`. |
 
 Open `my-entry.json`. Its `route` is `/my-collection/my-entry/`.
 
-With [the course plugin](/developers/plugin/#choose-a-hook), `readingMinutes` appears at the same level as `route`. A value can be available in the detailed file without appearing in the `site.json` summary.
+With [a plugin that calculates reading time](/developers/plugin/#choose-a-hook), `readingMinutes` appears at the same level as `route`. A value can be available in the detailed file without appearing in the `site.json` summary.
 
 ## Blocks
 

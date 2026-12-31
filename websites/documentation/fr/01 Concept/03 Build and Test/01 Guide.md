@@ -1,34 +1,40 @@
 # Tester un brouillon et générer le site
 
-**Test** vous permet de relire une [entrée](/fr/reference/glossary/#entree) en brouillon. **Générer** l’écarte du site destiné aux visiteurs. Avec **Publier**, vous pouvez préparer une copie pour votre hébergeur.
+Vous voulez publier la première [entrée](/fr/reference/glossary/#entree) et continuer à travailler sur la seconde. webette peut vous montrer les deux dans l’aperçu et n’en garder qu’une dans le site à publier.
 
 ## Tester un brouillon
 
-1. Rouvrez [la collection avec ses deux entrées](/fr/cookbook/write-a-first-post/#creer-une-deuxieme-entree). Lancez **Test**, puis cliquez sur **Dossier**.
-2. Dans `Ma collection/02 Mon autre entrée`, créez un fichier vide nommé `draft.webt`. Sa présence marque toute l’entrée comme brouillon, quel que soit le nombre de blocs.
-3. Dans **Site web → Ma collection**, ouvrez **Mon autre entrée**. Par défaut, l’aperçu affiche les deux entrées. S’il en manque une, vérifiez que [l’aperçu inclut les brouillons](/fr/reference/site-settings/#apercu).
+Dans la collection, ouvrez le dossier `02 Mon autre entrée`. Créez-y un fichier vide nommé `draft.webt`. Sa présence suffit à marquer toute l’entrée comme brouillon.
+
+<figure class="example">
+  <div class="files"><b>02 Mon autre entrée</b><span>01 Texte.md</span><span>description.webt</span><span class="new">draft.webt</span></div>
+  <div class="paper"><b>Test</b><span class="sample-link">Mon entrée</span><span class="sample-link">Mon autre entrée</span></div>
+  <figcaption>Par défaut, l’aperçu inclut les brouillons pour que vous puissiez les relire.</figcaption>
+</figure>
+
+Avec **Test**, ouvrez **Ma collection** sur le site. Les deux liens sont toujours là. Si le second manque, vérifiez [les réglages de l’aperçu](/fr/reference/site-settings/#apercu).
 
 > [!WARNING]
-> Avec `draft.webt.txt`, l’entrée reste publiable. [Vérifiez le nom complet](/fr/concept/everything-is-a-folder/#enregistrer-le-bon-fichier) et retirez le `.txt` final pour obtenir `draft.webt`.
+> Avec le nom `draft.webt.txt`, votre entrée sera publiée. Vérifiez que le fichier s’appelle exactement `draft.webt`.
 
 ## Vérifier les fichiers générés
 
-Cliquez sur **Stop**, puis sur **Générer**. Une fois le site prêt, choisissez **Ouvrir le dossier**.
+Dans l’application webette, cliquez sur **Stop**, puis sur **Générer**. Choisissez **Ouvrir le dossier**. Vous voyez maintenant les fichiers que webette vient de fabriquer.
 
-Dans `_public/ma-collection`, vous devez trouver `mon-entree`. Le dossier `mon-autre-entree` doit être absent.
+Ouvrez `ma-collection`. Il reste un seul dossier d’entrée, `mon-entree`. C’est l’effet du brouillon.
 
-Si vous le voyez encore, vérifiez que `draft.webt` se trouve bien à côté de `01 Texte.md` dans le dossier de l’entrée.
+<figure class="example">
+  <div class="files"><b>Vos entrées</b><span class="folder">01 Mon entrée</span><span class="folder">02 Mon autre entrée</span></div>
+  <div class="files"><b>Après Générer</b><span>index.html</span><span class="folder">mon-entree</span></div>
+  <figcaption>Dans la version générée, index.html contient la liste et mon-entree contient la première page. La seconde entrée reste dans vos originaux.</figcaption>
+</figure>
 
-Quand l’entrée est prête, retirez `draft.webt` de son dossier. Cliquez à nouveau sur **Générer**.
-
-Le second dossier apparaît et contient `index.html`, la page que lira le navigateur. Vous n’avez encore rien envoyé sur Internet.
+Revenez à vos originaux avec **Dossier**. Retirez `draft.webt` de **Mon autre entrée**, puis cliquez à nouveau sur **Générer**. Vous retrouverez les deux dossiers d’entrée dans `ma-collection`.
 
 ## Quel dossier garder ?
 
-| Dossier | Ce que vous en faites |
-| --- | --- |
-| `mon-site` | Conservez-le et sauvegardez-le. Modifiez les textes et les images ici. |
-| `mon-site/_public` | Regardez le résultat de **Test** ou **Générer**. webette peut le remplacer entièrement. |
-| La copie préparée par **Publier** | Envoyez-en le contenu à votre hébergeur. Vous pouvez la recréer depuis vos originaux. |
+Conservez et sauvegardez **mon-site**. C’est votre travail, avec les textes, les images et le thème.
 
-Un nouveau test peut remettre les brouillons dans `_public`. Ce dossier contient aussi des données de travail. Utilisez [la copie destinée à votre hébergeur](/fr/cookbook/publish-a-folder/#preparer-une-copie) pour la mise en ligne.
+Le dossier `_public` contient le résultat du dernier aperçu ou de la dernière génération. Si vous corrigez un texte à cet endroit, la prochaine génération remplacera votre correction. Revenez toujours au bloc d’origine.
+
+**Publier** prépare les fichiers pour votre hébergeur. Vous pouvez d’abord en faire une copie sur votre ordinateur. Jusqu’ici, tout est resté chez vous.

@@ -9,10 +9,16 @@
 {{/with}}
 <article class="prose">{{> body}}</article>
 {{#with (manual)}}
-  {{#if course}}
-    <nav class="steps" aria-label="{{say 'Course' 'Parcours'}}">
-      {{#if prev}}<a href="{{prev.route}}" rel="prev"><span>← {{say "Previous" "Précédent"}}</span>{{prev.displayName}}</a>{{/if}}
-      {{#if next}}<a href="{{next.route}}" rel="next"><span>{{say "Next" "Suivant"}} →</span>{{next.displayName}}</a>{{else}}<a href="{{section.route}}"><span>{{say "All lessons" "Toutes les leçons"}} ↑</span>{{section.title}}</a>{{/if}}
-    </nav>
-  {{/if}}
+  <nav class="steps" aria-label="{{say 'More in this section' 'Dans cette rubrique'}}">
+    {{#if prev}}
+      <a href="{{prev.route}}" rel="prev"><span>← {{say "Previous" "Précédent"}}</span>{{prev.displayName}}</a>
+    {{else}}
+      <a href="{{section.route}}"><span>↑ {{say "Contents" "Sommaire"}}</span>{{section.title}}</a>
+    {{/if}}
+    {{#if next}}
+      <a href="{{next.route}}" rel="next"><span>{{say "Next" "Suivant"}} →</span>{{next.displayName}}</a>
+    {{else}}
+      <a href="{{section.route}}"><span>{{say "Contents" "Sommaire"}} ↑</span>{{section.title}}</a>
+    {{/if}}
+  </nav>
 {{/with}}

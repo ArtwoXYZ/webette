@@ -1,6 +1,8 @@
 # Plugins and hooks
 
-This page describes the functions the engine calls during a build. To write your first [plugin](/reference/glossary/#plugin), follow the [reading time lesson](/developers/plugin/#choose-a-hook). For an existing ZIP from the catalogue, see [Install a plugin](/features/plugins/#install-a-plugin).
+A [plugin](/reference/glossary/#plugin) can take part at several points in a build. Each function the engine calls at a particular point is a [hook](/reference/glossary/#hook). Use the [hook order table](#hook-order) to find a signature.
+
+To write a first plugin, follow the [reading time lesson](/developers/plugin/). To use an existing plugin, see [Add a plugin](/features/plugins/).
 
 ## Load a plugin
 
@@ -83,7 +85,11 @@ The next build gets a fresh instance. `await ctx.readState()` reads the pluginâ€
 
 ### Generating static pages
 
-In a copy of [My site](/assets/downloads/my-site.zip), create `_plugins/credits/README.md` following [the lesson header](/developers/plugin/#describe-the-plugin) with the name Credits. Save the module in `_plugins/credits/credits.js`.
+This plugin adds a `/credits/` page and a `credits.txt` file to an existing site. It reserves the route in `onInit`, provides the page [partial](/reference/glossary/#partial) in `extendTemplates`, then writes both files in `onGeneratePages`.
+
+Create `_plugins/credits/README.md` with the [four plugin fields](/developers/plugin/#describe-the-plugin). Use `Credits` for its name.
+
+**`_plugins/credits/credits.js`**
 
 ```js
 export default {
@@ -114,7 +120,7 @@ plugins: ["_plugins/credits/credits.js"],
 pluginConfig: { credits: { title: "Site credits" } },
 ```
 
-After a build, `_public/credits/index.html` shows the heading **Site credits** and `_public/credits.txt` contains **My site**.
+After a build, `_public/credits/index.html` shows the heading **Site credits** and `_public/credits.txt` contains your site title (`site.title` in the configuration).
 
 Add a link to `/credits/` in your wrapper. The generated page isnâ€™t an entry in the automatic menu.
 

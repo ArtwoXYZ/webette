@@ -1,11 +1,13 @@
 ## Comment webette lit vos dossiers
 
-`Ma collection` et `01 Mon entrée` sont les noms de dossiers choisis pour l’exemple. Vous êtes libre de les appeler autrement, par exemple `Projets` et `01 Affiches`.
-
 <dl class="structure">
-  <div><dt>Ma collection</dt><dd>Une <strong>collection</strong> regroupe des entrées.</dd></div>
-  <div><dt>01 Mon entrée</dt><dd>Une <strong>entrée</strong> réunit les blocs qui s’affichent à la même adresse.</dd></div>
-  <div><dt>01 Texte.md</dt><dd>Ce <strong>bloc</strong> contient du texte. Ajoutez une photo à côté de ce fichier et l’entrée aura deux blocs.</dd></div>
+  <div><dt>Ma collection</dt><dd>Dans la <strong>collection</strong>, on trouve un dossier par entrée.</dd></div>
+  <div><dt>01 Mon entrée</dt><dd>Dans l’<strong>entrée</strong>, on trouve les fichiers qui la composent.</dd></div>
+  <div><dt>01 Texte.md</dt><dd>Ce fichier fournit le premier <strong>bloc</strong> de l’entrée.</dd></div>
 </dl>
 
-Le numéro `01` sert à classer les entrées et les blocs. Il disparaît du titre. Dans le navigateur, vous lirez **Mon entrée**.
+Sur la page, le titre **Mon entrée** vient du nom du dossier. Les phrases en dessous viennent de `01 Texte.md`.
+
+Le numéro `01` sert à ordonner les éléments. webette le retire du titre.
+
+**Ma collection** et **Mon entrée** sont des noms d’exemple. C’est le contenu de chaque dossier qui indique son rôle à webette. Si vous appelez les deux dossiers `Projets` et `01 Affiches`, vous aurez toujours une collection et une entrée.

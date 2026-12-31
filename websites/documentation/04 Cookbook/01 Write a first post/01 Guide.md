@@ -1,13 +1,18 @@
 # Add an entry to a collection
 
-So far, the [index](/reference/glossary/#index) for **My collection** has just one link, **My entry**. Add **My other entry** and you’ll have two links on the index, one for each [entry](/reference/glossary/#entry).
-
-Reopen [My site](/concept/start/#come-back-tomorrow). Start **Test** if needed, then choose **Website → My collection**. Leave this index open in your browser.
+**My page** and **My collection** sit side by side on the home page. This time the new [entry](/reference/glossary/#entry) belongs alongside **My entry** in the collection listing.
 
 ## Create a second entry
 
-1. Press **Folder** in the console. Inside `My collection`, create `02 My other entry` next to `01 My entry`.
-2. Give this entry its first block. Save the text below in `My collection/02 My other entry/01 Text.md`.
+Inside `My collection`, create a folder called `02 My other entry`. It belongs next to `01 My entry`.
+
+<figure class="example">
+  <div class="files"><b>My collection</b><span class="folder">01 My entry</span><span class="folder new">02 My other entry</span></div>
+  <div class="files"><b>02 My other entry</b><span class="new">01 Text.md</span></div>
+  <figcaption>The folder number puts the entry second in the list. Inside it, the first block starts at 01.</figcaption>
+</figure>
+
+Add the file `01 Text.md` to **the new entry** and write this text.
 
 ```md
 I’ve started growing vegetables on the balcony.
@@ -17,31 +22,35 @@ I’ve started growing vegetables on the balcony.
 Three seeds have sprouted in an **egg carton**.
 ```
 
-Open **My other entry** from the index.
+In the preview, follow **My collection**, then **My other entry**.
 
-The title comes from the entry name. Everything below it, including the subheading, comes from one block. In [Markdown](/features/augmented-markdown/#write-text), two `#` characters create a subheading and double asterisks make words bold.
+The title **My other entry** comes from the folder. Both paragraphs and the heading **The first leaves** make up a single block. They all come from the same file. In [Markdown](/features/augmented-markdown/#write-text), `##` starts a heading and `**` on each side of a word makes it bold.
 
 ## Add a summary
 
-A summary describes the entry. The sample theme shows it below the entry title on the collection index. Create `description.webt` next to `01 Text.md` and write this sentence in plain text.
+Go back to **My collection**. The list shows two titles. You’ll add a summary below the second one so readers know what the entry is about before they open it.
+
+In `02 My other entry`, next to `01 Text.md`, create a file called `description.webt`. Write this sentence in it.
 
 ```text
 News from my seedlings.
 ```
 
-Return to **My collection**. The summary appears under **My other entry**. Open the entry and check that its text hasn’t changed.
-
-> [!TIP]
-> Does the summary appear at the end of the text instead? [Check the full file name](/concept/everything-is-a-folder/#check-the-file-name). webette reads `description.webt.txt` as a text block. Rename it to `description.webt`.
-
 ![The index for My collection shows two links. The summary “News from my seedlings.” appears under the second link.](block: 02 Articles.png)
+
+The description tells readers about the entry. This site’s [theme](/reference/glossary/#theme) shows it in the list. If you open the entry, the text is unchanged.
+
+> [!CHECK]
+> If the summary appears at the end of the entry, check the file name. webette reads `description.webt.txt` as a text block. Remove the final `.txt` to get `description.webt`.
 
 ## Change the order
 
-The entry’s address ends in `/my-collection/my-other-entry/`. Change `02` in the folder name to `00`.
+Change `02` to `00` in the folder name `02 My other entry`. Look at the listing in the preview.
 
-Return to the index. The entry now comes first and its address is still the same. Put `02` back for the next lesson.
+<figure class="example sequence">
+  <div class="files"><b>My collection</b><span class="folder new">00 My other entry</span><span class="folder">01 My entry</span></div>
+  <div class="paper"><b>My collection</b><span class="sample-link">My other entry</span><small>News from my seedlings.</small><span class="sample-link">My entry</span></div>
+  <figcaption>The link and its summary move to the top of the list together. The address of the entry stays the same.</figcaption>
+</figure>
 
-In this collection, the folder number sets the order of the entries. To change the title and keep the address, [write the new title in `name.webt`](/features/names-and-descriptions/#change-the-title).
-
-You can now [keep this entry as a draft](/concept/build-and-test/#preview-a-draft).
+Name the folder `02 My other entry` again to restore the original order.

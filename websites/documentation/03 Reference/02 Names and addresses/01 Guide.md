@@ -17,6 +17,18 @@ Changing the number reorders the entry. Changing the words can affect its addres
 
 In a template, the [displayName helper](/reference/template-helpers/#names-and-values) chooses the custom title or ordinary name. Use `route` for links even when you know the [slug](/reference/glossary/#slug).
 
+### Which name goes in a link?
+
+Suppose `name.webt` reads “My first seedlings”. The folder is still called `01 My entry`.
+
+| Where you write the link | Example |
+| --- | --- |
+| In a Markdown block | `[My first seedlings](collection: My collection, entry: My entry)` |
+| In the index template, inside `{{#each entries}}` | `<a href="{{route}}">{{displayName this}}</a>` |
+| Link shown in both cases | **My first seedlings** → `/my-collection/my-entry/` |
+
+In a Markdown destination, webette looks for the full folder name, then the name without its number, then the slug or ID. You choose the words in square brackets. If you change the title later, the template helper picks up the new one. The Markdown link keeps the text you wrote.
+
 ## Reading order
 
 With name sorting, `2. My page` comes before `10. My entry`.
@@ -53,6 +65,6 @@ Cartridges use `_templates` for the theme, `_plugins` for plugins and `_assets` 
 
 ## Portable names
 
-For a folder created by the console or a [cartridge file](/reference/cartridge-format/#rejected-zip), avoid leading and trailing spaces, leading and trailing dots, control characters and `< > : " / \ | ? *`.
+For a folder created by the app or a [cartridge file](/reference/cartridge-format/#rejected-zip), avoid leading and trailing spaces, leading and trailing dots, control characters and `< > : " / \ | ? *`.
 
 The Windows names `CON`, `PRN`, `AUX`, `NUL`, `COM1` to `COM9` and `LPT1` to `LPT9` are reserved even with an extension.

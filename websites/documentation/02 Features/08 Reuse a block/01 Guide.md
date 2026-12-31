@@ -1,18 +1,24 @@
-# Reuse a block on another page
+# Reuse a block in another entry
 
-Start with [a photo in My entry](/features/images/#place-the-photo-in-the-text) and [a second entry](/cookbook/write-a-first-post/#create-a-second-entry). Keep the original in `My collection/01 My entry/02 Photo.jpg`.
+Two [entries](/reference/glossary/#entry) can show the same photo without a second copy of the file. Replace the original and both pages change together.
 
-Pick one of these methods to show it in **My other entry**.
+<figure class="example">
+  <div class="files"><b>01 My entry</b><span>01 Text.md</span><span class="new">02 Photo.jpg</span></div>
+  <div class="files"><b>02 My other entry</b><span>01 Text.md</span></div>
+  <figcaption>Both folders belong to My collection. The photo stays in My entry. In My other entry, you tell webette where to find it.</figcaption>
+</figure>
+
+Choose one of the following methods based on where the photo belongs.
 
 ## In text
 
-Insert this line between two paragraphs in `My collection/02 My other entry/01 Text.md`.
+To show the photo **between two paragraphs**, insert this line in the `01 Text.md` block in **My other entry**.
 
 ```md
 ![Three pots by the window](collection: My collection, entry: My entry, block: 02 Photo.jpg)
 ```
 
-To offer a link to the picture instead, remove `!` and change the description to the link text.
+To let readers open the photo themselves, remove `!` and give the link a label.
 
 ```md
 [View the photo](collection: My collection, entry: My entry, block: 02 Photo.jpg)
@@ -20,19 +26,21 @@ To offer a link to the picture instead, remove `!` and change the description to
 
 ## As a separate block
 
-To place the photo after the text, create `My collection/02 My other entry/03 reference.webt`. Write the collection, [entry](/reference/glossary/#entry) and full name of the source file on one line.
+Want to move the photo without editing the text? In **My other entry**, create `03 reference.webt` next to `01 Text.md`. Give the location of the original [block](/reference/glossary/#block) on one line.
 
-```text
+```reference
 collection: My collection, entry: My entry, block: 02 Photo.jpg
 ```
 
-The `03` in the reference file name controls its position in the second entry. The `02` inside the file identifies the original photo. For a [block](/reference/glossary/#block) in a top-level entry, use `collection: root`.
+The `03` in `03 reference.webt` places the photo after the text. The `02` in `02 Photo.jpg` is part of the original file name.
+
+This also works for an entire text block. If the text and the photo come from the same entry, all you need to change is the file name after `block:`.
+
+> [!NOTE]
+> If the block comes from a top-level entry, write `collection: root` in place of the collection name.
 
 ## Check both pages
 
-Replace the source photo with another picture under the same name and start **Test** again. Both pages should show the new photo.
+Preview the original entry, then open the one that reuses the photo. If the second page is missing the photo, check the full file name, including the number and extension.
 
-If it’s missing from the build, check that the source page isn’t [a draft](/features/draft-ignore-and-unlisted/#keep-a-draft).
-
-> [!TIP]
-> The manual uses this technique. The diagram in [How webette reads your folders](/concept/start/#how-webette-reads-your-folders) is a Markdown block. The [first development lesson](/developers/first-site/#how-webette-reads-your-folders) includes it with `02 reference.webt`. Editing the block updates both lessons.
+If the photo appears in the preview but disappears from the build, check that the source entry isn’t [a draft](/features/draft-ignore-and-unlisted/#keep-a-draft).

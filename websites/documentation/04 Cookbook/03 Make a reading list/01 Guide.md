@@ -1,37 +1,40 @@
 # Make a reading list
 
-Give readers three ways into [My site](/concept/start/#open-the-sample-cartridge). Link to the [entry](/reference/glossary/#entry), its list of supplies and the entire collection. You can add other recommendations as you write.
+A collection [index](/features/navigation-and-indexes/#introduce-a-collection) grows with each new entry. A reading list lets you pick a few links, add your own comments and suggest a reading order.
 
 ## Choose your links
 
-Create a `Reading list` folder next to `My collection`. Save these three lines as `01 Links.md` in that folder.
+Take a collection called `My collection` with a folder called `01 My entry` inside it. In one of the entry’s text blocks, the line `## My heading` marks the start of a section.
+
+That gives you three different places to link to. Create an entry called `Reading list` next to `My collection` and add a block called `01 Links.md`.
 
 ```md
 - [Read the first entry](collection: My collection, entry: My entry)
-- [Gather your supplies](collection: My collection, entry: My entry#Supplies)
-- [Browse all entries](collection: My collection)
+- [Jump to the second part](collection: My collection, entry: My entry#My heading)
+- [Browse the collection](collection: My collection)
 ```
 
-Readers see the words inside the square brackets. Inside the parentheses, give the folder names for `collection` and `entry` without their numbers.
+<figure class="example">
+  <div class="files"><b>Reading list</b><span>01 Links.md</span></div>
+  <div class="paper"><b>Reading list</b><span class="sample-link">Read the first entry</span><span class="sample-link">Jump to the second part</span><span class="sample-link">Browse the collection</span></div>
+  <figcaption>The links lead to an entry, a section of that entry and the collection index. The words in square brackets supply each link’s label.</figcaption>
+</figure>
 
-After `#`, copy the [heading of the passage](/features/augmented-markdown/#link-to-a-heading).
+For the second link, copy the [heading from the block](/features/augmented-markdown/#link-to-a-heading) after `#`. If you edit the heading later, update the link too.
 
 ## Invite readers from the home page
 
-The cartridge menu already includes **Reading list**. To suggest a starting point in the welcome text, add this paragraph to `index/01 Welcome.md`.
+Add a link to the list in a text block in the home page’s `index` folder.
 
 ```md
-New here? [Start with these entries](collection: root, entry: Reading list).
+New here? [Start with this reading list](collection: root, entry: Reading list).
 ```
 
-Here `root` means the `Reading list` folder is at the top level of the site.
+`root` tells webette to look for the `Reading list` entry at the top level of the site, outside any collection.
 
 ## Check the links
 
-In **Test → Website**, follow the link you just added. The address ends in `/reading-list/`. Try the three links, using the browser’s Back button to return to the list each time.
+Open the reading list from your home page. Its address ends in `/reading-list/`. The second link leads to `/my-collection/my-entry/#my-heading`.
 
-The second link should end in `/my-collection/my-entry/#supplies`.
-
-If the page is too short to scroll, check the address. To see the jump, add a few paragraphs above “Supplies” in `01 Text.md`.
-
-For a list that grows with each new entry, [introduce the collection on its index](/features/navigation-and-indexes/#introduce-a-collection).
+> [!NOTE]
+> If the entire block already fits on screen, the browser may have no room to scroll. The end of the address tells you which heading the link points to.

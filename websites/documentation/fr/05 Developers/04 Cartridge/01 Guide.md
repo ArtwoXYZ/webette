@@ -4,7 +4,7 @@ Une [cartouche](/fr/reference/glossary/#cartouche) donne à quelqu’un **le sit
 
 ## Préparer le dossier
 
-Partez de `mon-site` avec son [plugin de temps de lecture](/fr/developers/plugin/#tester-le-plugin). Vous pouvez aussi [récupérer l’exemple terminé](/assets/downloads/mon-site-plugin.zip) et comparer les fichiers. Les commandes se lancent depuis le [dépôt webette](/fr/developers/first-site/#installer-le-moteur), à côté de `mon-site`.
+Partez de `mon-site` avec son [plugin de temps de lecture](/fr/developers/plugin/#tester-le-plugin). Les commandes se lancent depuis le [dépôt webette](/fr/developers/first-site/#installer-le-moteur), à côté de `mon-site`.
 
 > [!WARNING]
 > Le ZIP contient aussi les brouillons, les notes privées et les photos qui n’apparaissent pas sur le site. Travaillez sur une copie et retirez ce que vous ne voulez pas distribuer. Supprimez aussi `webette.settings.json` de la copie.
@@ -28,7 +28,7 @@ mon-site/
 
 Créez `_starter`. Enregistrez [l’étiquette de l’exemple](/assets/downloads/label-fr.png) dans ce dossier sous le nom `label.png`. Pour la vôtre, prenez une capture de votre site, idéalement de 880 × 580 pixels.
 
-Le **[manifeste](/fr/reference/glossary/#manifeste)** décrit la cartouche. La console affiche `name` sur l’étiquette. Le site conserve son propre titre, `title`.
+Le **[manifeste](/fr/reference/glossary/#manifeste)** décrit la cartouche. L’application affiche `name` sur l’étiquette. Le site conserve son propre titre, `title`.
 
 Ici, le site utilise le plugin `reading-time`. On choisit donc le format 2 et on inscrit cet identifiant dans `plugins`.
 
@@ -75,7 +75,7 @@ sous [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 [Manuel](https://doc.webette.org/fr/)
 ```
 
-La console lit chaque page de `_guide` dans **Réglages → Guide du site**. Le premier titre nomme la page. Écrivez le reste en texte simple. Le guide reste dans le projet lorsque vous publiez le site.
+L’application lit chaque page de `_guide` dans **Réglages → Guide du site**. Le premier titre nomme la page. Écrivez le reste en texte simple. Le guide reste dans le projet lorsque vous publiez le site.
 
 **`_guide/fr/01 Accueil.md`**
 
@@ -94,7 +94,7 @@ Vous pouvez ajouter [une autre page ou une traduction](/fr/reference/cartridge-f
 
 Si vous avez suivi la [leçon sur les plugins](/fr/developers/plugin/#activer-le-plugin), votre fichier `webette.config.ts` est déjà prêt. Vérifiez les trois points suivants avant de partager un autre site.
 
-1. Après `export default`, écrivez un objet JSON avec les clés et les chaînes entre guillemets doubles. La console peut ainsi lire la configuration sans l’exécuter.
+1. Après `export default`, écrivez un objet JSON avec les clés et les chaînes entre guillemets doubles. L’application peut ainsi lire la configuration sans l’exécuter.
 2. Faites correspondre `site.title` et `site.lang` au manifeste. Listez les plugins dans le même ordre. Ici, le chemin `_plugins/reading-time/reading-time.js` dans la configuration correspond à l’identifiant `reading-time` dans le manifeste.
 3. Vérifiez les fichiers de votre thème. Avec `"root": "_templates"` et `"layout": "layout/entry.hbs"`, la cartouche doit contenir `_templates/layout/entry.hbs`.
 
@@ -112,7 +112,7 @@ Vous pouvez choisir [vos noms de templates, vos réglages d’images et vos opti
 bun run scripts/pack-cartridge.ts ../mon-site ../mon-site.zip
 ```
 
-Cette commande vérifie la configuration et l’[en-tête du README de chaque plugin](/fr/developers/plugin/#decrire-le-plugin). Elle teste ensuite le ZIP avec le lecteur de la console, sans lancer les plugins.
+Cette commande vérifie la configuration et l’[en-tête du README de chaque plugin](/fr/developers/plugin/#decrire-le-plugin). Elle teste ensuite le ZIP avec le lecteur de l’application, sans lancer les plugins.
 
 Si la cartouche est acceptée, elle écrit `mon-site.zip` à côté de `mon-site`. Si le fichier existe, donnez un autre nom au ZIP.
 

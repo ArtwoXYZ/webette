@@ -415,7 +415,7 @@ async function checkManual(output: string, routes: string[]) {
     assert(context.includes(`href="${glossary}#partial"`), "Explain the partial behind layoutName");
     for (const [url, kind, label, file] of [
       ["/concept/everything-is-a-folder/", "note", fr ? "À noter" : "Note", fr ? "01 Texte.txt" : "01 Text.txt"],
-      ["/cookbook/write-a-first-post/", "tip", fr ? "Astuce" : "Tip", "description.webt.txt"],
+      ["/cookbook/write-a-first-post/", "check", fr ? "À vérifier" : "What to check", "description.webt.txt"],
       ["/concept/build-and-test/", "warning", fr ? "Attention" : "Warning", "draft.webt.txt"],
     ] as const) {
       let note = "";
@@ -424,7 +424,7 @@ async function checkManual(output: string, routes: string[]) {
       }).transform(await page(prefix + url));
       assert(note.includes(label) && note.includes(file), "Missing note about " + file);
     }
-    assert(!JSON.stringify(data).match(/\[!(NOTE|WARNING|TIP)\]/), "Raw note marker in search");
+    assert(!JSON.stringify(data).match(/\[!(NOTE|WARNING|CHECK|TIP)\]/), "Raw note marker in search");
 
     const search = makeSearch(data);
     const syntax = "/reference/handlebars/#";

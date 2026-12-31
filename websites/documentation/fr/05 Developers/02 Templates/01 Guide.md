@@ -1,10 +1,10 @@
-# Créer le thème du site
+# Créer le thème et le menu
 
-Sur [le site de la première leçon](/fr/developers/first-site/#lancer-le-build), `index.hbs` et `entry.hbs` utilisent la même boucle pour afficher les textes. Pour y ajouter les images, il faudrait la modifier deux fois.
+Dans [le site que vous venez de créer](/fr/developers/first-site/#lancer-le-build), `index.hbs` et `entry.hbs` utilisent la même boucle pour afficher les textes. Pour y ajouter les images, il faudrait la modifier deux fois.
 
 Nous allons la déplacer dans un fichier partagé.
 
-Si vous avez lancé `serve`, arrêtez-le avec **Ctrl+C**. Les chemins ci-dessous partent de `mon-site`. Chaque extrait donne le fichier entier.
+Les chemins ci-dessous partent de `mon-site`. Chaque extrait donne le fichier entier.
 
 ## Créer un partial
 
@@ -93,7 +93,7 @@ Sur l’index d’une collection, `entries` contient ses entrées visibles.
 
 ## Relier le CSS au wrapper
 
-Gardez la structure du [wrapper de la première leçon](/fr/developers/first-site/#assembler-le-wrapper). Ajoutez un bandeau et un lien vers la feuille de style.
+Gardez la structure du [wrapper du site](/fr/developers/first-site/#assembler-le-wrapper). Ajoutez un bandeau et un lien vers la feuille de style.
 
 La feuille de style fait partie des [assets](/fr/reference/glossary/#asset) du thème. Le helper `{{asset 'style.css'}}` produit `/assets/style.css` grâce aux [chemins définis dans la config](/fr/reference/site-configuration/#templates-et-assets).
 
@@ -189,5 +189,3 @@ bun run packages/engine/src/cli.ts serve ../mon-site --port 0
 3. Retirez la photo d’essai, puis arrêtez le serveur avec **Ctrl+C**.
 
 ![L’entrée après le retrait de la photo, avec le bandeau Mon site, le lien Ma collection, le titre et les deux paragraphes.](/assets/downloads/label-fr.png)
-
-Vous pouvez comparer vos fichiers à [Mon site (ZIP)](/assets/downloads/mon-site.zip). C’est le même [thème](/fr/reference/glossary/#theme), prêt à ouvrir dans la console. L’étape suivante consiste à [calculer le temps de lecture](/fr/developers/plugin/#choisir-un-hook) avant de rendre l’entrée.

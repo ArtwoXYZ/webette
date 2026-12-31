@@ -1,12 +1,12 @@
 # Ligne de commande (CLI)
 
-La console et la [CLI](/fr/reference/glossary/#cli) utilisent le même [moteur](/fr/reference/glossary/#moteur). **Test** correspond à `serve`, **Générer** à `build`. Les exemples ci-dessous utilisent la CLI du dépôt, que vous pouvez lancer sans installer l’application.
+L’application webette et la [CLI](/fr/reference/glossary/#cli) utilisent le même [moteur](/fr/reference/glossary/#moteur). **Test** correspond à `serve`, **Générer** à `build`. Les exemples ci-dessous utilisent la CLI du dépôt, que vous pouvez lancer sans installer l’application.
 
 ## Choisir le dossier
 
 [Installez Git et Bun et récupérez le dépôt](/fr/developers/first-site/#installer-le-moteur). Placez le terminal dans `webette`.
 
-Pour avoir un site prêt à tester, décompressez [Mon site (ZIP)](/assets/downloads/mon-site.zip) dans `mon-site` à côté de `webette`. Vous devez avoir `../mon-site/webette.config.ts`.
+Les commandes supposent que le dossier du site s’appelle `mon-site` et se trouve à côté du dépôt `webette`. C’est la disposition du [premier site du parcours Développement](/fr/developers/first-site/).
 
 Remplacez `../mon-site` par le chemin de votre dossier pour travailler sur un autre site. Si le chemin comporte des espaces, entourez-le de guillemets. Sans chemin, `serve` et `build` utilisent le dossier courant.
 
@@ -25,7 +25,7 @@ Ouvrez l’adresse affichée. Enregistrez une modification pour actualiser la pa
 | `--no-include-drafts` | Masque les brouillons. Ne combinez pas les deux options. |
 | `--share` | Ouvre l’aperçu aux autres appareils du réseau. Par défaut, seul cet ordinateur y accède. |
 
-Sur un réseau de confiance, combinez `--share` et `--no-include-drafts` pour montrer un travail en cours. Les [entrées hors menu](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse) restent accessibles par leur adresse.
+Sur un réseau de confiance, combinez `--share` et `--no-include-drafts` pour montrer un travail en cours. Les [entrées marquées `unlisted.webt`](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse) restent accessibles par leur adresse.
 
 ## Générer le site
 
@@ -33,7 +33,7 @@ Sur un réseau de confiance, combinez `--share` et `--no-include-drafts` pour mo
 bun run packages/engine/src/cli.ts build ../mon-site
 ```
 
-Le build complet écrit par défaut dans `../mon-site/_public`, exclut les brouillons et appelle [onBuilt](/fr/reference/write-a-plugin/#onbuilt) si un plugin le définit. Lisez [quels fichiers envoyer](/fr/cookbook/publish-a-folder/#verifier-la-mise-en-ligne) avant de copier le résultat sur un serveur.
+Le build complet écrit par défaut dans `../mon-site/_public`, exclut les brouillons et appelle [onBuilt](/fr/reference/write-a-plugin/#onbuilt) si un plugin le définit. Lisez [quels fichiers envoyer](/fr/cookbook/publish-a-folder/#preparer-une-copie) avant de copier le résultat sur un serveur.
 
 ## Exporter les données
 

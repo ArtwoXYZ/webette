@@ -1,10 +1,10 @@
 # Add a title search
 
-Type “other” on the **My site** home page to find **My other entry**. The browser will filter titles without reloading the page.
+A static site can offer search by title. At build time, a plugin writes a file that pairs each title with an address. In the browser, a theme script reads the file and filters the titles as the reader types.
 
-To make this work on a static host, prepare the list of titles at build time.
+The search field goes on the home page. Its results come from one collection. Here the `My collection` folder contains two entries, `01 My entry` and `02 My other entry`. Each has at least one text block.
 
-Start with [the sample site](/concept/start/#open-the-sample-cartridge) and [add the second entry](/cookbook/write-a-first-post/#create-a-second-entry). Check that both titles appear under **My collection**. Stop the preview.
+To use your own collection, replace `my-collection` in the plugin with its [slug](/reference/glossary/#slug).
 
 ## Choose what to publish
 
@@ -63,7 +63,7 @@ Start **Test** and open `_public/entries.json` in your editor. Check both titles
 
 ## Add the search field to the home page
 
-In `_templates/layout/index.hbs`, place the following snippet just **before** `{{#menu}}`. This part of the [layout only runs on the home page](/developers/templates/#share-the-partial-between-layouts).
+In the home page layout, put this snippet where you want the search field to appear. If [both indexes share a layout](/developers/templates/#share-the-partial-between-layouts), use the branch that runs on the home page. In this example that’s just before `{{#menu}}` in `_templates/layout/index.hbs`.
 
 ```hbs
 <search hidden data-entries>

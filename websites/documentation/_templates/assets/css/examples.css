@@ -1,0 +1,230 @@
+/* Each figure pairs the files someone edits with what a reader sees. */
+.example, .locations, .walk, .scope {
+  margin: 1.65rem 0;
+  break-inside: avoid;
+}
+:is(.example, .locations, .walk, .scope) figcaption {
+  grid-column: 1 / -1;
+  font: 400 1.04rem/1.45 var(--text);
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.example, .scope {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: .92rem;
+}
+.example > div {
+  padding: clamp(1rem, 3cqi, 1.42rem);
+  border-radius: .36rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.files {
+  font: 400 .96rem/1.44 var(--mono);
+  background: #131411;
+  border: 1px solid var(--rule);
+  color: var(--paper);
+  gap: .48rem;
+}
+.files b, .files span, .locations span {
+  display: flex;
+  align-items: baseline;
+  position: relative;
+  gap: .66rem;
+}
+.files b { font-weight: 500; }
+.files span { margin-left: 1.48rem; }
+.files .inside { margin-left: 2.96rem; }
+.files span::after {
+  content: "";
+  position: absolute;
+  left: -.94rem;
+  top: -.72rem;
+  width: .66rem;
+  height: 1.37rem;
+  border: solid #696b62;
+  border-width: 0 0 1px 1px;
+  border-bottom-left-radius: .18rem;
+}
+.files span + span:not(.inside)::after, .files .inside + .inside::after {
+  top: -1.25rem;
+  height: 1.9rem;
+}
+.files .inside + span:not(.inside)::after { top: -3.1rem; height: 3.75rem; }
+.files .new { color: #cceab9; font-weight: 500; }
+.files :is(span,b)::before, .locations span::before {
+  content: "";
+  flex: none;
+  width: .85rem;
+  height: 1.05rem;
+  border-radius: .09rem;
+  background: currentColor;
+  margin: 0 .11rem;
+  clip-path: polygon(0 0, 60% 0, 100% 32%, 100% 100%, 0 100%);
+  transform: translateY(.15rem);
+}
+.files :is(.folder,b)::before, .locations .folder::before {
+  width: 1.1rem;
+  height: .88rem;
+  background: var(--gold);
+  border-radius: .11rem;
+  margin: 0;
+  clip-path: polygon(0 0, 40% 0, 54% 17%, 100% 17%, 100% 100%, 0 100%);
+  transform: translateY(.06rem);
+}
+.files .new::before { background: currentColor; }
+
+/* An excerpt of the sample theme, with the same ink, paper and link color. */
+.paper {
+  background: #fff8ea;
+  color: #20342f;
+  font: 1.04rem/1.4 Georgia, serif;
+  gap: .68rem;
+}
+.paper b { font-size: 1.56rem; line-height: 1.1; }
+.paper strong, .paper li::marker { color: inherit; }
+.paper strong { font-weight: 700; }
+.paper > strong { font-size: 1.16rem; }
+.paper ul { padding-left: 1.25rem; margin: 0; }
+.paper li { margin: .13rem 0; padding: 0; }
+.paper small { margin-top: -.42rem; font-size: .99rem; }
+.paper .sample-link { font-weight: bold; color: #ad3926; text-decoration: underline; text-underline-offset: .15em; }
+.paper .photo {
+  background: url(../images/semis.svg) center / cover;
+  aspect-ratio: 21 / 10;
+  border-radius: .15rem;
+}
+.paper .wave {
+  display: flex;
+  align-items: center;
+  gap: .68rem;
+  background: #dfdfcf;
+  color: #233531;
+  font: 500 1rem var(--text);
+  border-radius: 2rem;
+  padding: .6rem 1rem;
+}
+.wave::before {
+  content: "";
+  display: block;
+  width: 2.52rem;
+  height: 1.48rem;
+  background: repeating-linear-gradient(to right,#355849 0 6%, transparent 6% 10%);
+  clip-path: polygon(0 43%,14% 30%,23% 10%,32% 30%,41% 0,56% 45%,70% 22%,80% 30%,90% 15%,100% 45%,100% 55%,90% 85%,80% 70%,70% 78%,56% 55%,41% 100%,32% 70%,23% 90%,14% 70%,0 57%);
+}
+.example .swatches { flex-direction: row; align-items: center; gap: .6rem; background: #6a99b5; }
+.swatches span {
+  width: 44%;
+  aspect-ratio: 3 / 4;
+  background:
+    linear-gradient(#21516b 55%, #cee2f5 55% 61%, #275e7f 61%) 50% 34% / 46% 52%,
+    linear-gradient(28deg, #4984b0 38%, transparent 38%), #aad8f3;
+  background-repeat: no-repeat;
+}
+.swatches span + span {
+  background:
+    radial-gradient(circle at 64% 70%, #775731 2%, transparent 2.5%),
+    linear-gradient(#efb82a 0 48%, #c28927 49% 51%, #efb82a 52%) center bottom / 50% 83%,
+    linear-gradient(133deg, #ffd977 72%, #d69631 72%);
+  background-repeat: no-repeat;
+}
+.assembly label {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  font: 500 1.12rem/1.4 var(--text);
+  cursor: pointer;
+  width: fit-content;
+  color: var(--sage);
+}
+.assembly label:hover { text-decoration: underline; text-underline-offset: .2em; }
+.assembly input { width: 1.22rem; height: 1.22rem; flex-shrink: 0; margin: 0; accent-color: var(--sage); }
+.assembly:has(input:not(:checked)) .extra,
+.assembly:has(input:checked) .listed { display: none; }
+.assembly .paper { justify-content: start; min-height: 10.1rem; }
+.assembly .files { justify-content: start; }
+.assembly .paper .extra { border-left: .21rem solid #659364; padding-left: .6rem; }
+
+/* A path reads from the site folder towards the file. */
+.locations > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .8rem 1.5rem;
+  padding: .97rem 0;
+  border-top: 1px dashed var(--rule);
+}
+.locations span { font: .94rem/1.42 var(--mono); color: var(--paper); }
+.locations span + span::after {
+  content: "›";
+  position: absolute;
+  left: -1.13rem;
+  color: var(--muted);
+}
+.locations em { flex-basis: 100%; color: var(--sage); font: 1.08rem/1.35 var(--text); }
+.locations > div:last-child { border-bottom: 1px dashed var(--rule); }
+
+.walk ol {
+  margin: 0 0 .85rem;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 1.9rem;
+  font: 1.08rem/1.38 var(--text);
+}
+.walk li {
+  --ink: var(--tomato);
+  position: relative;
+  margin: 0;
+  padding: .9rem 0 .45rem;
+  border-top: .22rem solid var(--ink);
+}
+.walk li:nth-child(2) { --ink: var(--gold); }
+.walk li:last-child { --ink: var(--sage); }
+.walk b { color: var(--ink); font: 700 1rem/1.4 var(--mono); display: block; margin-bottom: .42rem; }
+.walk small { display: block; margin-top: .52rem; color: var(--muted); font: .9rem/1.45 var(--mono); }
+.walk li + li::before {
+  content: "→";
+  position: absolute;
+  inset: -.76rem auto auto -1.54rem;
+  font: 1.15rem/1 var(--mono);
+  color: var(--muted);
+}
+.scope div {
+  padding: .9rem;
+  background: #11120f;
+  border-left: .24rem solid var(--gold);
+  line-height: 1.45;
+}
+.scope div div {
+  margin: .82rem 0 0 .36rem;
+  padding: .68rem .82rem;
+  background: #242820;
+  border-color: var(--sage);
+}
+.scope b { font-size: 1.07rem; font-weight: 500; color: var(--gold); }
+.scope div div b { color: var(--sage); }
+.scope code { display: block; margin-top: .24rem; color: var(--paper); font-size: .89rem; }
+
+@container article (max-width: 33rem) {
+  .walk ol { grid-template-columns: 1fr; gap: 1.55rem; }
+  .walk li { border-top: none; border-left: .22rem solid var(--ink); padding: .24rem .86rem; }
+  .walk li + li::before { content: "↓"; inset: -1.42rem auto auto -.66rem; }
+  .walk small { margin-top: .14rem; }
+  .locations > div { flex-direction: column; align-items: flex-start; gap: .5rem; }
+  .locations span + span { margin-left: 1.32rem; }
+  .locations span + span + span { margin-left: 2.64rem; }
+  .locations span + span::after { content: "↳"; }
+  .assembly .files { min-height: 7rem; }
+}
+@media print {
+  .assembly:has(input:not(:checked)) .extra { display: inline; }
+  .assembly:has(input:not(:checked)) .files .extra { display: flex; }
+  .assembly:has(input:not(:checked)) .listed { display: none; }
+  .assembly label { display: none; }
+  .files, .paper, .scope div { background: none; }
+}

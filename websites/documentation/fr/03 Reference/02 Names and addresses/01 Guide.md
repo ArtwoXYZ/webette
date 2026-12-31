@@ -17,6 +17,18 @@ Changer le numéro déplace l’entrée dans la liste. Changer les mots du dossi
 
 Dans un template, le [helper displayName](/fr/reference/template-helpers/#noms-et-valeurs) choisit le titre personnalisé ou le nom ordinaire. Utilisez `route` pour les liens, même si vous connaissez le [slug](/fr/reference/glossary/#slug).
 
+### Quel nom écrire dans un lien ?
+
+Supposons que `name.webt` contienne « Mes premiers semis ». Le dossier s’appelle toujours `01 Mon entrée`.
+
+| Où vous écrivez | Exemple |
+| --- | --- |
+| Dans un bloc Markdown | `[Mes premiers semis](collection: Ma collection, entry: Mon entrée)` |
+| Dans le template de l’index, à l’intérieur de `{{#each entries}}` | `<a href="{{route}}">{{displayName this}}</a>` |
+| Résultat visible dans les deux cas | **Mes premiers semis** → `/ma-collection/mon-entree/` |
+
+Dans la destination Markdown, webette cherche d’abord le nom complet du dossier, puis son nom sans numéro, puis son slug ou son identifiant. Le texte entre crochets est à vous. Si vous modifiez le titre plus tard, le helper du template reprend le nouveau titre. Votre lien Markdown conserve le texte que vous aviez écrit.
+
 ## Ordre de lecture
 
 Avec le tri par nom, `2. Ma page` précède `10. Mon entrée`.
@@ -53,6 +65,6 @@ Les cartouches utilisent notamment `_templates` pour le thème, `_plugins` pour 
 
 ## Noms portables
 
-Pour un dossier créé par la console ou un [fichier de cartouche](/fr/reference/cartridge-format/#zip-refuse), évitez les espaces aux extrémités, les noms commençant ou finissant par un point, les caractères de contrôle et `< > : " / \ | ? *`.
+Pour un dossier créé par l’application ou un [fichier de cartouche](/fr/reference/cartridge-format/#zip-refuse), évitez les espaces aux extrémités, les noms commençant ou finissant par un point, les caractères de contrôle et `< > : " / \ | ? *`.
 
 Les noms Windows `CON`, `PRN`, `AUX`, `NUL`, `COM1` à `COM9` et `LPT1` à `LPT9` sont réservés, même avec une extension.

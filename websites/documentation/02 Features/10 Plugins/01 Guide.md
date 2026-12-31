@@ -1,18 +1,18 @@
 # Add a plugin
 
-A **[plugin](/reference/glossary/#plugin)** is a JavaScript module webette calls during the [build](/reference/glossary/#build). It can set an entry date before sorting the entries or write an RSS feed.
+A [plugin](/reference/glossary/#plugin) runs during the [build](/reference/glossary/#build). The entry dates plugin, for example, reads a file in each entry before webette sorts the entries by date.
 
-It runs on your computer and can access your files. Read its code and README before enabling it.
-
-A [complete cartridge](/concept/learn-more/#choose-a-cartridge) already includes its plugins. When working on an existing site, install just the ones you need.
+For an interaction after the page opens, such as a button that enlarges the text, use [a theme script](/features/templates-and-layouts/#respond-to-a-click-in-the-browser).
 
 ## Install a plugin
 
-To give **My entry** a publication date, start from [My site](/concept/start/#open-the-sample-cartridge). Stop **Test** and make a copy of the site folder.
+Suppose you have a collection called `My collection` and want to set a publication date for `01 My entry`. First check whether the site already uses `entry-dates`. Look for the `plugins` field in `webette.config.ts`.
 
-1. Download the [entry dates plugin ZIP](https://hub.webette.org/assets/downloads/plugin-entry-dates.zip). Extract the archive.
-2. Create `_plugins` next to `webette.config.ts` if needed. Move the `entry-dates` folder into it. Check the exact path to the `.js` file.
-3. Open `README.md` and `entry-dates.js`. If you trust the plugin, enable it in the [site configuration](/reference/glossary/#site-configuration).
+> [!WARNING]
+> A plugin runs on your computer with access to your files. Stop the preview before installation. Check the source, code and README before putting a plugin in your site.
+
+1. Extract the [entry dates plugin archive](https://hub.webette.org/assets/downloads/plugin-entry-dates.zip) outside the site. Read `README.md` and `entry-dates.js`.
+2. If you trust the plugin, put the `entry-dates` folder inside `_plugins` next to `webette.config.ts`. This gives you the path to tell webette about.
 
 ```text
 my-site/
@@ -37,7 +37,7 @@ plugins: ["_plugins/entry-dates/entry-dates.js"],
 
 [Set the entry date](/features/tags-and-dates/#set-a-date). Press **Build**.
 
-Read **Settings → Activity log**, then check `createdAt` in `_public/_model/entries/my-collection/my-entry.json`. The date can change even when the theme leaves it off the page.
+In the [data model](/reference/model-and-history/), check `createdAt` in `_public/_model/entries/my-collection/my-entry.json`. The date can change even when the theme leaves it off the page.
 
 In case of an error, [check the plugin files](/features/troubleshooting/#the-plugin-does-nothing). To disable the plugin, remove its path from the array. If the site scans the whole directory, move the plugin out of `_plugins`. Build again.
 
@@ -53,32 +53,3 @@ In case of an error, [check the plugin files](/features/troubleshooting/#the-plu
 | Request snapshots of your pages | [Wayback Machine](https://hub.webette.org/plugins/wayback/) prepares `.webette/plugins/wayback.json` from the sitemap. |
 
 The last two plugins prepare data locally by default. Review destinations and content before enabling uploads as described in their READMEs. Keep credentials outside the site folder.
-
-## Respond to a click in the browser
-
-To enlarge text **after** a page opens, the script needs to travel with the site. Add these two lines before `<main>` in the [course wrapper](/reference/template-context/#wrapper).
-
-```hbs
-<button hidden data-reading aria-pressed="false">Large text</button>
-<script src="{{asset 'reading.js'}}" defer></script>
-```
-
-Save this script in `_templates/assets/reading.js`.
-
-```js
-const button = document.querySelector("[data-reading]")
-if (button) {
-  button.hidden = false
-  button.addEventListener("click", () => {
-    const large = button.getAttribute("aria-pressed") !== "true"
-    button.setAttribute("aria-pressed", String(large))
-    document.body.style.fontSize = large ? "1.5rem" : ""
-  })
-}
-```
-
-Open a page and click **Large text** twice. The text grows and returns to its normal size without a new build. If the script is missing, the button stays hidden and the text remains readable.
-
-To calculate a value **before** the browser receives the HTML, [write your first plugin](/developers/plugin/#choose-a-hook).
-
-To connect a plugin to a theme script, [add a title search](/cookbook/search-articles/#choose-what-to-publish).

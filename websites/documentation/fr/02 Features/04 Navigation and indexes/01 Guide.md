@@ -1,41 +1,40 @@
 # Organiser le menu et les index
 
-Ouvrez [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel). Dans le **menu** de l’accueil, cliquez sur **Ma collection**. Son **[index](/fr/reference/glossary/#index)** liste les [entrées](/fr/reference/glossary/#entree) de la collection. Ajoutez une entrée et son lien apparaîtra dans cette liste.
+Le **menu** donne accès aux différentes parties du site. L’**[index d’une collection](/fr/reference/glossary/#index)** est la page où l’on retrouve ses entrées.
+
+Par exemple, dans un portfolio, le menu peut contenir un lien « Projets ». La page qui s’ouvre quand on suit ce lien présente la collection et liste les projets.
 
 ## Présenter une collection
 
-1. Dans le dossier `Ma collection`, créez un dossier `index` à côté de `01 Mon entrée`.
-2. Enregistrez le texte ci-dessous dans `Ma collection/index/01 Introduction.md`.
-3. Dans **Test → Site web**, ouvrez **Ma collection**.
+Pour ajouter une introduction au-dessus de la liste, créez un dossier nommé `index` **dans** la collection. Placez-y un bloc de texte.
+
+<figure class="example">
+  <div class="files"><b>Ma collection</b><span class="folder new">index</span><span class="inside">01 Introduction.md</span><span class="folder">01 Mon entrée</span></div>
+  <div class="paper"><b>Ma collection</b><span>Je raconte ici ce que je fais pousser dans ma cuisine.</span><span class="sample-link">Mon entrée</span></div>
+  <figcaption>Le dossier index apporte du contenu à la page de la collection. Il n’ajoute aucune entrée à la liste.</figcaption>
+</figure>
+
+Le texte de `01 Introduction.md` dans cet exemple est le suivant.
 
 ```md
 Je raconte ici ce que je fais pousser dans ma cuisine.
 ```
 
-La phrase apparaît entre le titre **Ma collection** et le premier lien de la liste. Il n’y a pas de lien « index » dans le menu.
+Le nom `index` est réservé. Au premier niveau du site, ce dossier fournit les blocs de l’accueil. Dans une collection, il fournit les blocs de son index. C’est le [thème](/fr/reference/glossary/#theme) qui décide où les afficher.
 
-```text
-Ma collection/
-├── index/
-│   └── 01 Introduction.md
-└── 01 Mon entrée/
-    └── 01 Texte.md
-```
-
-Si la liste disparaît, vérifiez l’emplacement du fichier.
-
-Du texte directement dans `Ma collection` peut transformer cette collection en **entrée**. Les dossiers qu’elle contient deviennent alors des groupes de blocs.
-
-Placez le texte de présentation dans `Ma collection/index` pour retrouver la liste.
+> [!CHECK]
+> La liste a disparu ? Un bloc de texte posé directement dans le dossier de la collection peut en faire une entrée. Déplacez le bloc dans son sous-dossier `index`.
 
 ## Choisir les liens du menu
 
-- Pour [ajouter Ma page](/fr/concept/everything-is-a-folder/#creer-ma-page) à l’accueil, créez son dossier à côté de `Ma collection`.
-- Pour afficher **Mes textes** à la place de **Ma collection**, écrivez ce titre dans `Ma collection/name.webt`. L’adresse reste `/ma-collection/`.
-- Pour changer l’ordre des entrées, [numérotez les dossiers](/fr/cookbook/write-a-first-post/#changer-l-ordre). Pour retirer une entrée de la liste et garder son adresse, [ajoutez `unlisted.webt`](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse).
+Avec un menu automatique, webette part de l’organisation du site. Le thème choisit combien de niveaux montrer.
+
+- Pour ajouter une page au premier niveau, placez le dossier de l’entrée à côté de vos collections.
+- Pour afficher un autre titre, donnez à l’entrée ou à la collection un [fichier name.webt](/fr/features/names-and-descriptions/#changer-le-titre).
+- Pour garder une entrée accessible par son adresse tout en la retirant des listes, utilisez [unlisted.webt](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse).
 
 ## Choisir soi-même l’ordre des liens
 
-Pour proposer une sélection indépendante du menu, [écrivez une liste de lecture en Markdown](/fr/cookbook/make-a-reading-list/#choisir-les-liens).
+Par défaut, le numéro au début du nom d’un dossier fixe sa position dans la liste. Par exemple, `01 Mon entrée` précède `02 Mon autre entrée`.
 
-Vous développez un thème ? Le [helper `menu`](/fr/reference/navigation-plans/#menu-automatique) construit la liste à partir du site. Pour donner à l’auteur la main sur les intitulés et les niveaux, faites aussi afficher [les blocs `navigation.webt`](/fr/reference/navigation-plans/#liste-manuelle) dans le template.
+Si le thème propose un menu écrit à la main, c’est son [plan de navigation](/fr/reference/navigation-plans/) qui définit les liens et leur ordre. Une autre possibilité consiste à réunir quelques liens choisis dans un bloc de texte.

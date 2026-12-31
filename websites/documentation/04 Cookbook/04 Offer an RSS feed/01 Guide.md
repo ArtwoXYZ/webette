@@ -1,8 +1,8 @@
 # Offer an RSS feed
 
-An RSS feed lets people follow new [entries](/reference/glossary/#entry) in a feed reader.
+Readers can subscribe to an RSS feed to follow new entries without visiting the site. The webette RSS plugin writes `feed.xml` on each build.
 
-In [My site](/concept/start/#open-the-sample-cartridge), we’ll include the twelve latest entries in **My collection**. Top-level entries such as **My page** will stay out of the feed.
+This example includes the twelve latest entries in **My collection**. Substitute your collection name and site address.
 
 ## Prepare the site
 

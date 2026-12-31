@@ -6,12 +6,12 @@ Once inserted, you work in your own folder. The same ZIP can start another indep
 
 ## Choose a cartridge
 
-To learn the basics without picking a theme, [open My site](/concept/start/#open-the-sample-cartridge). This small cartridge from the manual has a home page and one entry in English.
+Each cartridge in the [catalogue](https://hub.webette.org/) gives you a site you can adapt. Think about what an entry represents on your site. Readers browse projects differently from notes or lessons.
 
 | What you want to do | Where to start |
 | --- | --- |
-| Show projects full screen | [Portfolio](https://hub.webette.org/starters/portfolio/) · [Visit Mica](https://hub.webette.org/assets/portfolio/) and [add your own images](/cookbook/customize-a-portfolio/#add-a-project). |
-| Write a branching story | [Visual novel](https://hub.webette.org/starters/game/) · [Play The Night Line](https://hub.webette.org/assets/game/) and [write a scene](/cookbook/write-a-visual-novel/#create-the-scene). |
+| Show projects full screen | [Portfolio](https://hub.webette.org/starters/portfolio/) · [Visit Mica](https://hub.webette.org/assets/portfolio/) and [add your own images](/cookbook/customize-a-portfolio/). |
+| Write a branching story | [Visual novel](https://hub.webette.org/starters/game/) · [Play The Night Line](https://hub.webette.org/assets/game/) and [write a scene](/cookbook/write-a-visual-novel/). |
 | Publish notes over time | [Blog](https://hub.webette.org/starters/blog/) · A list of posts and one page per post. |
 | Combine pictures and short captions | [Image feed](https://hub.webette.org/starters/feed/) · Several posts on one page. |
 | Tell a travel story | [Travel journal](https://hub.webette.org/starters/carnet/) · The postcards from the webette demo. |
@@ -19,19 +19,21 @@ To learn the basics without picking a theme, [open My site](/concept/start/#open
 
 The game supports both languages. Mica and the travel journal have French copy. The blog, image feed and documentation starter have English copy.
 
-Changing the console language leaves the site content in its original language.
+Changing the app language leaves the site content in its original language.
 
 ## Insert the ZIP
 
-1. Download the ZIP from the cartridge page. Leave it zipped.
-2. In **Folder → Insert a cartridge…**, open the ZIP and press **Insert**. If the console lists plugins, they can run code on your computer. Choose **Trust cartridge** only if you accept the whole project. Otherwise choose **Eject**.
-3. Name the new folder and press **Choose location…**. Select the folder that should contain it.
-4. Choose **Test → Website**. In the console, **Folder** opens your files. **Settings → Site guide** opens the guide when the author supplied one.
+1. Download the ZIP from the cartridge page. Keep the archive intact.
+2. In the webette app, choose **Folder → Insert a cartridge…**, select the ZIP and click **Insert**.
 
-To return later, use **Folder → Recent folders**. [Cartridge rejected?](/reference/cartridge-format/#rejected-zip)
+> [!WARNING]
+> If a cartridge includes [plugins](/reference/glossary/#plugin), webette lists them before creating the site. They can run code on your computer. **Trust** applies to the whole cartridge. If you’re unsure, choose **Eject**.
 
-## Explore the source
+3. Name your site folder. Click **Choose location…** and select the parent folder.
+4. Choose **Test → Website**. You can now compare what you see in the browser with the files you open using **Folder** in the app.
 
-In the console, **Folder → Tutorial** opens the Playground, a practice site you can edit. To see how the webette website, the catalogue and this manual work, [open their sources from Git](/cookbook/open-from-git/#open-the-webette-sites).
+If the author included a guide, open it under **Settings → Site guide**.
 
-To make a cartridge of your own, follow the [developer course](/developers/) or go straight to [preparing the ZIP](/developers/cartridge/#prepare-the-folder) if your site is ready.
+To resume your work, choose your site under **Folder → Recent folders**. You only need the ZIP to start a new copy.
+
+If webette refuses to insert the cartridge, see [Cartridge format](/reference/cartridge-format/#rejected-zip).

@@ -1,12 +1,15 @@
 # webette.config.ts
 
-Ce fichier TypeScript à la racine du site exporte un objet par défaut. webette le recharge au moment du [build](/fr/reference/glossary/#build). Comme il peut exécuter du code sur votre ordinateur, lisez-le avant de tester un site reçu de quelqu’un.
+`webette.config.ts` décrit un site. Il associe ses templates aux pages, active les plugins et détermine comment classer les entrées. Ce fichier se trouve à la racine du site, à côté des dossiers de contenu.
+
+> [!WARNING]
+> Le moteur charge ce fichier TypeScript à chaque [build](/fr/reference/glossary/#build). Il peut exécuter du code sur votre ordinateur. Lisez-le avant de lancer un site reçu de quelqu’un.
 
 ## Fichier minimal
 
-Cette configuration suffit pour un dossier qui contient déjà le [thème du cours](/fr/developers/templates/#verifier-le-theme). Elle déclare les cinq templates pour que le build passe sans avertissement.
+Le fichier exporte un objet par défaut. Cet exemple utilise un thème rangé dans `_templates`. Chaque chemin de `default` doit correspondre à un fichier de votre thème.
 
-Pour partir d’un dossier vide, [créez d’abord les fichiers du site](/fr/developers/first-site/#installer-le-moteur).
+Pour créer ces fichiers en partant de zéro, suivez [la deuxième leçon de développement](/fr/developers/first-site/).
 
 ```ts
 export default {
@@ -29,7 +32,7 @@ export default {
 Les extraits suivants sont des **champs de cet objet**. Remplacez la clé correspondante si elle existe.
 
 > [!NOTE]
-> Pour [distribuer le site en cartouche](/fr/reference/cartridge-format/#configuration-du-site), écrivez l’objet après `export default` en JSON, avec des guillemets doubles autour des clés et sans virgule finale. La console peut ainsi vérifier les chemins sans exécuter le fichier.
+> Pour [distribuer le site en cartouche](/fr/reference/cartridge-format/#configuration-du-site), écrivez l’objet après `export default` en JSON, avec des guillemets doubles autour des clés et sans virgule finale. L’application peut ainsi vérifier les chemins sans exécuter le fichier.
 
 ## Site et collections
 
@@ -54,7 +57,7 @@ collections: {
 
 Par défaut, le tri suit le nom en ordre croissant, préfixes numériques compris. `sorting.collections`, `sorting.entries` et `sorting.blocks` permettent de régler séparément chaque niveau.
 
-Pour montrer les entrées révisées le plus récemment en premier, sans inverser leurs paragraphes, utilisez cette règle sur le site d’origine. `ma-collection` est ici le slug de la collection.
+Pour afficher les entrées les plus récemment modifiées en premier, ciblez uniquement `entries`. Les blocs de chaque entrée garderont leur ordre. Dans cet exemple, la collection a pour slug `ma-collection`. Si vous avez choisi `journal` plus haut, reprenez ce slug ici.
 
 ```ts
 sorting: {
@@ -86,7 +89,7 @@ Les chemins de `default` sont relatifs à `templates.root`. Sans configuration d
 
 ## Tags
 
-Avec `tags.generatePages: false`, les tags restent disponibles sur les entrées. Le moteur active leur génération par défaut. [Créez les deux layouts](/fr/features/tags-and-dates/#creer-les-pages-de-tags) avant de l’activer sur le thème du cours.
+Par défaut, webette génère les pages de tags. Si votre thème ne fournit pas encore [les deux layouts de tags](/fr/developers/tags-in-templates/#creer-les-pages-de-tags), choisissez `tags.generatePages: false`. Les tags restent disponibles dans `entry.tags`.
 
 `tags.pages` accepte les booléens `siteIndex` et `siteTag` pour le site, `collectionIndex` et `collectionTag` pour chaque collection.
 
@@ -100,4 +103,4 @@ Avec `tags.generatePages: false`, les tags restent disponibles sur les entrées.
 
 Un fichier absent laisse les valeurs par défaut. Une erreur de syntaxe ou un export invalide interrompt le build.
 
-Si un changement reste sans effet, vérifiez les [choix enregistrés par la console](/fr/reference/site-settings/#ou-sont-enregistres-mes-choix). Pour le port ou le dossier de sortie, consultez la [configuration de l’outil](/fr/reference/tool-configuration/#quel-fichier-est-lu).
+Si un changement reste sans effet, vérifiez les [choix enregistrés par l’application](/fr/reference/site-settings/#ou-sont-enregistres-mes-choix). Pour le port ou le dossier de sortie, consultez la [configuration de l’outil](/fr/reference/tool-configuration/#quel-fichier-est-lu).

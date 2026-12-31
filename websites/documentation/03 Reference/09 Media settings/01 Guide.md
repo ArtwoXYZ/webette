@@ -2,6 +2,8 @@
 
 In `webette.config.ts`, `images`, `audio` and `video` sit [alongside `site`](/reference/site-configuration/#minimal-file). In templates, use `route` for public links. The `path` field refers to a file on the build machine.
 
+To display media in a theme, see [the image loop](/developers/media-in-templates/#show-a-photo-once) or [the audio and video players](/developers/media-in-templates/#add-controls-to-a-theme).
+
 ## Images
 
 webette recognizes `.jpg`, `.jpeg`, `.png`, `.gif`, `.webp`, `.avif`, `.svg`, `.ico` and `.apng`. By default it copies the source into `assets/images`.

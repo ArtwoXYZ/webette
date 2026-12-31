@@ -1,8 +1,8 @@
 # Proposer un flux RSS
 
-Un flux RSS permet de suivre les nouvelles [entrées](/fr/reference/glossary/#entree) dans un lecteur de flux.
+Un flux RSS permet à vos lecteurs de recevoir les nouvelles entrées dans leur lecteur de flux. Le plugin RSS de webette écrit le fichier `feed.xml` à chaque build.
 
-Dans [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel), le flux reprendra les douze dernières entrées de **Ma collection**. Les entrées hors collection, comme **Ma page**, en seront absentes.
+Dans cet exemple, le flux contient les douze dernières entrées de **Ma collection**. Adaptez ce nom et l’adresse du site à votre projet.
 
 ## Préparer le site
 
@@ -37,4 +37,4 @@ Cliquez sur **Générer** et ouvrez `_public/feed.xml` dans un éditeur de texte
 
 L’adresse sert aussi d’identifiant permanent. Un changement d’adresse peut faire apparaître une entrée comme nouvelle.
 
-Les brouillons et les entrées hors menu sont exclus. Le plugin produit un fichier en local. Après [publication du site](/fr/cookbook/publish-a-folder/#preparer-une-copie), ouvrez `/feed.xml` sur votre domaine et ajoutez cette adresse à un lecteur RSS.
+Les brouillons et les entrées marquées `unlisted.webt` sont exclus du flux. Le plugin produit un fichier en local. Après [publication du site](/fr/cookbook/publish-a-folder/#preparer-une-copie), ouvrez `/feed.xml` sur votre domaine et ajoutez cette adresse à un lecteur RSS.

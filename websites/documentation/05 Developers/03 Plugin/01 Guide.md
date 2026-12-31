@@ -2,7 +2,7 @@
 
 Let’s add “1 min read” to **My entry**. The build will do the calculation. The browser will receive the result in the HTML.
 
-Start with [the theme from the previous lesson](/developers/templates/#check-the-theme) or extract [My site (ZIP)](/assets/downloads/my-site.zip) into an empty `my-site` folder next to the [webette repository](/developers/first-site/#install-the-engine). Stop the preview.
+Continue in `my-site` with [the theme you wrote](/developers/templates/). The plugin will calculate a value for each entry. The entry layout will decide where to show it.
 
 ## Choose a hook
 
@@ -36,6 +36,8 @@ Create this module next to the README. Its `transformEntry` hook takes two argum
 - `entry` holds the data for an entry or an index. Check `entry.isIndex` to tell them apart.
 - `ctx` describes the current build. Check `ctx.readContent` to see whether the engine reads file contents.
 
+The plugin uses the hook context, `ctx`, during the build. Later, the template receives the [page context](/concept/the-webette-model/#the-context-of-each-page). The plugin attaches the reading time to `entry` so the template can read it there.
+
 **`_plugins/reading-time/reading-time.js`**
 
 ```js
@@ -66,7 +68,7 @@ Adjust the rule for sites with code, captions or nested folders.
 
 In your own site, add the module path to the `plugins` array in `webette.config.ts`. A plugin runs with your permissions on this computer. Read its code before enabling it.
 
-The `plugins` array is the only addition to the sample site configuration. Here’s the complete file so you can compare it with yours. Keep the paths you chose for your templates.
+The `plugins` array is the only addition to your configuration. Here’s the complete file so you can compare it with yours. Keep the paths you chose for your templates.
 
 **`webette.config.ts`**
 
@@ -131,5 +133,3 @@ bun run packages/engine/src/cli.ts build ../my-site
 3. To verify the calculation, temporarily replace `200` with `10` in the plugin. Build again. Reading time goes up. Restore `200` and build again.
 
 If the field is missing from JSON, [check that the plugin loaded](/features/troubleshooting/#the-plugin-does-nothing). If only the HTML is missing the text, check the layout and `entry.readingMinutes`.
-
-Next, [package the site with its plugin](/developers/cartridge/#prepare-the-folder) or browse [the other hooks](/reference/write-a-plugin/#hook-order).

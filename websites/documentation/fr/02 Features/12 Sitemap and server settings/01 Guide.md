@@ -6,17 +6,17 @@ Votre site fonctionne en local et vous connaissez son futur domaine. Avant d’e
 
 1. Dans **Réglages → Réglages du site → Informations du site**, complétez **Adresse du site**. Pour cet exemple, prenez `https://example.org`. Pour publier, remplacez-le par votre vrai domaine avec `https://`.
 2. Cliquez sur **Enregistrer** puis **Générer**. Ouvrez `_public/sitemap.xml` dans un éditeur de texte.
-3. Pour [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel), cherchez la ligne de **Mon entrée**.
+3. Cherchez une page publiée. Pour une entrée `Mon entrée` de la collection `Ma collection`, la balise `<loc>` contient le domaine suivi de la [route](/fr/reference/glossary/#route) de l’entrée.
 
 ```xml
 <loc>https://example.org/ma-collection/mon-entree/</loc>
 ```
 
-Si la ligne commence directement par `/ma-collection/`, l’adresse publique manque. Elle sert aussi au [flux RSS](/fr/cookbook/offer-an-rss-feed/#preparer-le-site). La remplir dans la console ne réserve aucun domaine et ne transfère aucun fichier.
+Si la ligne commence directement par `/ma-collection/`, l’adresse publique manque. Elle sert aussi au [flux RSS](/fr/cookbook/offer-an-rss-feed/#preparer-le-site). La remplir dans l’application ne réserve aucun domaine et ne transfère aucun fichier.
 
 ## Pages et dates
 
-Vérifiez qu’une entrée publiée apparaît dans le sitemap et qu’un [brouillon ou une entrée hors menu](/fr/features/draft-ignore-and-unlisted/#choisir-un-fichier) en est absent. Une page hors menu reste accessible par son adresse.
+Vérifiez qu’une entrée publiée apparaît dans le sitemap et qu’un [brouillon ou une entrée marquée `unlisted.webt`](/fr/features/draft-ignore-and-unlisted/#choisir-un-fichier) en est absent. Une page marquée `unlisted.webt` reste accessible par son adresse.
 
 `lastmod` indique la dernière modification connue. Une page inchangée conserve la date enregistrée lors du [build](/fr/reference/glossary/#build) précédent, y compris dans une copie pour l’hébergeur.
 
@@ -35,9 +35,9 @@ Sur un hébergement statique géré, vérifiez directement les options de l’h�
 
 ## Tester une erreur 404
 
-webette crée `404.html` à partir du template `layout/not-found.hbs` du site d’exemple.
+Par défaut, webette génère `404.html` à partir du [template](/fr/reference/site-configuration/#templates-et-assets) déclaré pour les pages introuvables. Configurez votre hébergeur pour servir ce fichier aux adresses inconnues.
 
-Une fois [le site en ligne](/fr/cookbook/publish-a-folder/#envoyer-les-fichiers-a-un-hebergeur), ouvrez `/cette-page-n-existe-pas/` sur votre domaine. Attendez-vous à voir la page d’erreur avec un lien vers l’accueil.
+Une fois [le site en ligne](/fr/cookbook/publish-a-folder/#envoyer-les-fichiers-a-un-hebergeur), ouvrez `/cette-page-n-existe-pas/` sur votre domaine. Vous devriez voir la page d’erreur de votre thème.
 
 Dans l’onglet **Réseau** des outils du navigateur, rechargez cette adresse. Le premier document doit répondre avec le statut HTTP **404**.
 

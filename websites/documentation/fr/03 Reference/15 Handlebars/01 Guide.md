@@ -1,6 +1,6 @@
 # Lire un template Handlebars
 
-Comment le dossier `01 Mon entrée` devient-il un lien dans la page de **Ma collection** ? Suivons les expressions du [premier site](/fr/developers/first-site/#lire-une-ligne-de-handlebars) jusqu’au HTML.
+Comment le dossier `01 Mon entrée` devient-il un lien dans la page de **Ma collection** ? Le site de ces exemples s’appelle **Mon site**. `01 Mon entrée` est le premier dossier de `Ma collection`.
 
 **Handlebars** fournit le langage des templates. Il sait lire une valeur, répéter du HTML et insérer un autre template.
 
@@ -43,7 +43,7 @@ Sur l’index de **Ma collection**, webette fournit les entrées dans `entries`.
 
 À chaque tour, Handlebars change de [contexte](/fr/reference/glossary/#contexte). Dans la boucle, `this` désigne une entrée et `route` se lit comme `this.route`.
 
-Avec les dossiers du cours, le premier tour donne `<a href="/ma-collection/mon-entree/">Mon entrée</a>`.
+Avec ces dossiers, le premier tour donne `<a href="/ma-collection/mon-entree/">Mon entrée</a>`.
 
 [Ajoutez une deuxième entrée](/fr/cookbook/write-a-first-post/#creer-une-deuxieme-entree) et la même boucle produira deux liens.
 
@@ -91,7 +91,7 @@ Le résultat de la comparaison sert d’argument à `unless`.
 
 Un [partial](/fr/reference/glossary/#partial) est un template qu’on insère dans un autre.
 
-Dans le [thème du cours](/fr/developers/templates/#creer-un-partial), webette enregistre `partial/blocks.hbs` sous le nom `blocks`. Écrivez `{{> blocks}}` pour l’insérer.
+Si vous [créez le fichier `partial/blocks.hbs`](/fr/developers/templates/#creer-un-partial) dans le dossier des templates, webette l’enregistre sous le nom `blocks`. Écrivez `{{> blocks}}` pour l’insérer.
 
 Le signe `>` change la lecture du nom. `{{> blocks}}` appelle le template. `{{#each blocks}}` parcourt la liste des blocs.
 

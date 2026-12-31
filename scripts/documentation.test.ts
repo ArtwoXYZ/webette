@@ -73,9 +73,9 @@ for (const lang of ["en", "fr"] as const) {
     const scene = folder + (fr ? "09 Le kiosque/01 Journal.txt" : "09 The kiosk/01 Paper.txt");
     const first = folder + (fr ? "01 Le quai/02 Minuit.txt" : "01 Platform nine/02 Midnight.txt");
     const board = folder + (fr ? "02 Le tableau/01 Les lettres.txt" : "02 The board/01 The letters.txt");
-    site.write(scene, script("text"));
-    site.write(first, await readFile(join(site.root, first), "utf8") + "\n" + script("text", 1));
-    const extra = script("text", 2);
+    site.write(scene, script("scene"));
+    site.write(first, await readFile(join(site.root, first), "utf8") + "\n" + script("scene", 1));
+    const extra = script("scene", 2);
     site.write(board, (await readFile(join(site.root, board), "utf8")).replace("@shake screen", extra + "\n@shake screen"));
     await buildClean(site.root);
     const home = site.read("index.html");
@@ -107,7 +107,7 @@ for (const lang of ["en", "fr"] as const) {
   const secondFolder = join(collection, "02 " + second);
   const secondRoute = fr ? "/ma-collection/mon-autre-entree/" : "/my-collection/my-other-entry/";
   const secondPage = secondRoute.slice(1) + "index.html";
-  const heading = fr ? "le-materiel" : "supplies";
+  const heading = fr ? "mon-intertitre" : "my-heading";
   const theme = async () => ({
     ...await lessonFiles(lang, "01 First site"),
     ...await lessonFiles(lang, "02 Templates"),
@@ -305,7 +305,7 @@ for (const lang of ["en", "fr"] as const) {
       [join(collection, "index/01 Introduction.md")]: introduction("md"),
       "_templates/layout/entry.hbs": "<h1>{{entry.name}}</h1>" + nav("hbs", 2),
       "_templates/partial/navigation-items.hbs": nav("hbs", 1),
-      [plan]: nav("text"),
+      [plan]: nav("navigation"),
     });
     await buildClean(site.root);
     expect(site.read(listing)).toContain(introduction("md"));
@@ -314,7 +314,7 @@ for (const lang of ["en", "fr"] as const) {
     expect(html).toContain(fr ? "Préparer les pots" : "Prepare the pots");
     expect(html).toContain(`href="/${collectionSlug}/"`);
     expect(html).toContain(`href="${route}"`);
-    site.write(plan, nav("text", 1));
+    site.write(plan, nav("navigation", 1));
     await buildClean(site.root);
     expect(site.read(page)).toContain(`href="${route}"`);
     expect(site.read(page)).not.toContain(`href="/${collectionSlug}/"`);
@@ -375,7 +375,7 @@ for (const lang of ["en", "fr"] as const) {
   }, 15000);
 
   test(`${lang} tag links and plugin dates work in both the collection and the site`, async () => {
-    const tags = await lesson("02 Features/11 Tags and dates");
+    const tags = await lesson("05 Developers/06 Tags in templates");
     const plugins = await lesson("02 Features/10 Plugins");
     const helper = await lesson("03 Reference/07 Template helpers");
     const tag = fr ? "semis" : "seedlings";
@@ -412,6 +412,7 @@ for (const lang of ["en", "fr"] as const) {
   }, 15000);
   test(`${lang} one photo can be shown inline, reused by reference and rendered at a chosen size`, async () => {
     const images = await lesson("02 Features/02 Images");
+    const picture = await lesson("05 Developers/05 Media in templates");
     const cover = await lesson("02 Features/07 Collection assets");
     const reuse = await lesson("02 Features/08 Reuse a block");
     const media = await lesson("03 Reference/09 Media settings");
@@ -424,7 +425,7 @@ for (const lang of ["en", "fr"] as const) {
     using site = testSite(await theme());
     const settings = await readFile(join(site.root, config), "utf8");
     const layout = await readFile(join(site.root, index), "utf8");
-    site.write(config, settings.replace("export default {", "export default {\n" + images("ts")));
+    site.write(config, settings.replace("export default {", "export default {\n" + picture("ts")));
     site.write(index, layout.replace("{{#each entries}}", cover("hbs") + "\n{{#each entries}}"));
     site.write(join(collection, "_assets", fr ? "01 Ma couverture.jpg" : "01 My cover.jpg"), photo);
     site.write(join(folder, text), images("md"));
@@ -446,7 +447,7 @@ for (const lang of ["en", "fr"] as const) {
 
     site.write(config, settings.replace("export default {", "export default {\n" + media("ts")));
     site.write(join(secondFolder, text), "...");
-    site.write(join(secondFolder, "03 reference.webt"), reuse("text"));
+    site.write(join(secondFolder, "03 reference.webt"), reuse("reference"));
     site.write(join(folder, text), images("md", 1));
     await buildClean(site.root);
     expect(site.read(page)).toContain("<figcaption>");
@@ -461,11 +462,11 @@ for (const lang of ["en", "fr"] as const) {
   test(`${lang} the wrapper loads a browser script and links to the previous and next entries`, async () => {
     const templates = await lesson("03 Reference/06 Template context");
     const helper = await lesson("03 Reference/07 Template helpers");
-    const browser = await lesson("02 Features/10 Plugins");
+    const browser = await lesson("02 Features/09 Templates and layouts");
     using site = testSite({
       ...await theme(),
       [join(secondFolder, text)]: "...",
-      "_templates/wrapper/wrapper.hbs": templates("hbs").replace("<main>", browser("hbs") + "\n<main>"),
+      "_templates/wrapper/wrapper.hbs": templates("hbs").replace("<main>", browser("hbs", 2) + "\n<main>"),
       "_templates/assets/reading.js": browser("js"),
       "_templates/layout/entry.hbs": "<h1>{{displayName entry}}</h1>" + templates("hbs", 1),
       "_templates/layout/index.hbs": "<h1>{{site.title}}</h1>" + helper("hbs"),

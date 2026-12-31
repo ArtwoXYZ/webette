@@ -1,12 +1,12 @@
 # Command line (CLI)
 
-The console and [CLI](/reference/glossary/#cli) use the same [engine](/reference/glossary/#engine). **Test** corresponds to `serve` and **Build** to `build`. These commands use the CLI from the repository. You can run them without installing the desktop app.
+The webette app and [CLI](/reference/glossary/#cli) use the same [engine](/reference/glossary/#engine). **Test** corresponds to `serve` and **Build** to `build`. These commands use the CLI from the repository. You can run them without installing the desktop app.
 
 ## Choose the folder
 
 [Install Git and Bun and clone the repository](/developers/first-site/#install-the-engine). Keep your terminal in `webette`.
 
-For a working example, extract [My site (ZIP)](/assets/downloads/my-site.zip) into `my-site` next to `webette`. You should have `../my-site/webette.config.ts`.
+These commands assume your site folder is called `my-site` and sits alongside the `webette` repository, as in the [developer course](/developers/first-site/).
 
 To work on another site, replace `../my-site` with your site path. Put quotes around paths containing spaces. Without a path, `serve` and `build` use the current folder.
 
@@ -33,7 +33,7 @@ On a trusted network, combine `--share` and `--no-include-drafts` to show work i
 bun run packages/engine/src/cli.ts build ../my-site
 ```
 
-A full build writes to `../my-site/_public` by default, excludes drafts and calls [onBuilt](/reference/write-a-plugin/#onbuilt) if a plugin defines it. Check [which files to upload](/cookbook/publish-a-folder/#check-the-live-site) before copying anything to a server.
+A full build writes to `../my-site/_public` by default, excludes drafts and calls [onBuilt](/reference/write-a-plugin/#onbuilt) if a plugin defines it. Check [which files to upload](/cookbook/publish-a-folder/#prepare-a-copy) before copying anything to a server.
 
 ## Export data
 

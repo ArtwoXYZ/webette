@@ -24,7 +24,7 @@ To run one command in English in a POSIX shell, put `WEBETTE_LANG=en` before `bu
 
 Each line of `.webette/logs.jsonl` is a JSON object. `level` gives severity, `scope` the component, `messageKey` the message and `params` the values.
 
-The console can translate the same event. Set the folder and minimum level under [logging](/reference/tool-configuration/#logging).
+The app can translate the same event. Set the folder and minimum level under [logging](/reference/tool-configuration/#logging).
 
 ## From a plugin
 
@@ -34,6 +34,6 @@ The [local API](https://tangled.org/artwo.xyz/webette/blob/main/docs/local-api.m
 
 ## Report a problem
 
-In [webette issues](https://tangled.org/artwo.xyz/webette/issues), include the version, steps to reproduce, expected and actual results and the first error. If possible, reproduce the problem in a copy of [My site](/assets/downloads/my-site.zip).
+When [filing a webette issue](https://tangled.org/artwo.xyz/webette/issues), include your webette version, steps to reproduce, expected and actual results and the first error. If possible, include a small example with just the files needed to reproduce the problem.
 
 Share only the necessary files. Remove personal paths, credentials, tokens and private writing from any copy of the log.

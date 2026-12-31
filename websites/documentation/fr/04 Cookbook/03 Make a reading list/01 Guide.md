@@ -1,37 +1,40 @@
 # Créer une liste de lecture
 
-Proposez trois façons de lire [Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel). Le premier lien ouvre l’[entrée](/fr/reference/glossary/#entree), le deuxième va directement au matériel et le dernier affiche toute la collection. Vous pourrez ensuite compléter la liste à votre rythme.
+L’[index](/fr/features/navigation-and-indexes/#presenter-une-collection) d’une collection s’allonge à chaque nouvelle entrée. Une liste de lecture vous permet de sélectionner quelques liens, de les commenter et de les présenter dans l’ordre de votre choix.
 
 ## Choisir les liens
 
-Créez un dossier `Liste de lecture` à côté de `Ma collection`. Dans ce dossier, enregistrez les trois lignes suivantes sous le nom `01 Liens.md`.
+Prenons une collection nommée `Ma collection`. Elle contient le dossier `01 Mon entrée`. Dans l’un des blocs de texte de cette entrée, la ligne `## Mon intertitre` marque le début d’une section.
+
+Vous pouvez déjà pointer vers trois endroits différents. Créez une entrée `Liste de lecture` à côté de `Ma collection` et ajoutez-y le bloc `01 Liens.md`.
 
 ```md
 - [Lire la première entrée](collection: Ma collection, entry: Mon entrée)
-- [Préparer le matériel](collection: Ma collection, entry: Mon entrée#Le matériel)
-- [Parcourir les entrées](collection: Ma collection)
+- [Aller à la deuxième partie](collection: Ma collection, entry: Mon entrée#Mon intertitre)
+- [Parcourir la collection](collection: Ma collection)
 ```
 
-Le texte entre crochets est celui que les lecteurs voient. Dans les parenthèses, indiquez les noms des dossiers de la collection (`collection`) et de l’entrée (`entry`), sans leurs numéros.
+<figure class="example">
+  <div class="files"><b>Liste de lecture</b><span>01 Liens.md</span></div>
+  <div class="paper"><b>Liste de lecture</b><span class="sample-link">Lire la première entrée</span><span class="sample-link">Aller à la deuxième partie</span><span class="sample-link">Parcourir la collection</span></div>
+  <figcaption>Une entrée, un passage de cette entrée et l’index de la collection. Le texte entre crochets donne son intitulé à chaque lien.</figcaption>
+</figure>
 
-Après `#`, recopiez le [titre du passage](/fr/features/augmented-markdown/#viser-un-intertitre).
+Pour le deuxième lien, recopiez [l’intertitre du bloc](/fr/features/augmented-markdown/#viser-un-intertitre) après `#`. Si le texte de cet intertitre change, pensez à modifier aussi le lien.
 
 ## Guider le lecteur depuis l’accueil
 
-Le menu de cette cartouche inclut déjà **Liste de lecture**. Pour inviter à commencer par cette page dans le texte d’accueil, ajoutez ce paragraphe dans `index/01 Accueil.md`.
+Dans un bloc de texte du dossier `index` de l’accueil, ajoutez un lien vers votre liste.
 
 ```md
-Si vous débutez, [voici mes conseils de lecture](collection: root, entry: Liste de lecture).
+Vous arrivez ici pour la première fois ? [Voici par où commencer](collection: root, entry: Liste de lecture).
 ```
 
-Ici, `root` indique que `Liste de lecture` se trouve à la racine du site.
+`root` indique à webette que l’entrée `Liste de lecture` se trouve à la racine du site, en dehors des collections.
 
 ## Vérifier les destinations
 
-Dans **Test → Site web**, suivez le lien que vous venez d’ajouter. L’adresse se termine par `/liste-de-lecture/`. Essayez les trois liens et revenez à la liste avec le bouton précédent du navigateur.
+Depuis l’accueil, ouvrez la liste de lecture. Son adresse se termine par `/liste-de-lecture/`. Le deuxième lien mène à `/ma-collection/mon-entree/#mon-intertitre`.
 
-Le deuxième doit mener à `/ma-collection/mon-entree/#le-materiel`.
-
-Si le texte est trop court pour défiler, vérifiez l’adresse. Pour rendre l’effet visible, ajoutez quelques paragraphes au-dessus de « Le matériel » dans `01 Texte.md`.
-
-Pour une liste qui grandit avec chaque nouvelle entrée, [présentez la collection sur son index](/fr/features/navigation-and-indexes/#presenter-une-collection).
+> [!NOTE]
+> Si le bloc tient déjà en entier à l’écran, le navigateur n’a pas besoin de faire défiler la page. La fin de l’adresse indique quel intertitre le lien a visé.

@@ -8,7 +8,7 @@ To hand-pick links without editing the theme, [write a reading list](/cookbook/m
 
 ## Automatic menu
 
-After creating the partial, put this block in the wrapper for a menu on every page. In [My site](/concept/start/#open-the-sample-cartridge), remove the `{{#menu}}…{{/menu}}` block from the `index.hbs` layout to avoid a second menu on the home page.
+First create the [partial that renders the links](#render-links). Add this call to the [wrapper](/reference/glossary/#wrapper) to show the menu on every page. If a layout already includes a `{{#menu}}…{{/menu}}` block, remove it to avoid a second menu.
 
 ```hbs
 {{#menu}}
@@ -24,9 +24,11 @@ With no numbers, different directions or date sorting, entries come before colle
 
 ## Manual list
 
-In `My collection/01 My entry/navigation.webt`, this example creates a group label, a collection link and a nested link to the entry under a different title. First [add navigation block support](#display-a-navigation-block) to the course theme.
+Take the folder `01 My entry` in `My collection`. Create `navigation.webt` inside it to add a menu to the entry. Check that the theme can [display a navigation block](#display-a-navigation-block).
 
-```text
+This menu has a group heading, a link to the collection and another link to the entry. Each link can have a label of its own.
+
+```navigation
 name: Reading list
 - title: My seedlings
   - collection: My collection
@@ -43,7 +45,7 @@ At the top of the file, the first non-empty `name:` sets `content.data.name`. An
 
 For an automatic list limited to the current collection, replace the example above with the following lines.
 
-```text
+```navigation
 name: In this collection
 mode: collection
 collection: current

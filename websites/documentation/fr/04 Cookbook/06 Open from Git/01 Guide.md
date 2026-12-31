@@ -1,10 +1,10 @@
 # Ouvrir un site depuis Git
 
-Un dépôt Git rassemble les fichiers d’un projet et leur historique. La [console](/fr/reference/glossary/#console) peut en faire une copie sur votre ordinateur, puis récupérer les changements.
+Un dépôt Git rassemble les fichiers d’un projet et leur historique. La [console webette](/fr/reference/glossary/#console) peut en faire une copie sur votre ordinateur, puis récupérer les changements.
 
 Vous pouvez fermer webette et continuer à modifier vos fichiers hors ligne.
 
-Si vous avez déjà un dossier et voulez seulement voir son contenu, choisissez **Dossier → Choisir un dossier…**. Pour suivre les changements d’un dépôt dans la console, [installez Git](https://git-scm.com/install/) et relancez webette.
+Si vous avez déjà un dossier et voulez seulement voir son contenu, choisissez **Dossier → Choisir un dossier…**. Pour suivre les changements d’un dépôt dans l’application, [installez Git](https://git-scm.com/install/) et relancez webette.
 
 ## Ouvrir une copie locale
 
@@ -45,7 +45,7 @@ Cette opération met à jour la copie locale. Pour modifier ce que voient les vi
 ## Si le site manque ou si Git s’arrête
 
 - **Aucun site détecté**. webette cherche les fichiers `webette.config.ts` suivis par Git sans les exécuter. Vérifiez la branche et si le fichier fait partie du dépôt. Pour un site sans configuration, sélectionnez **Utiliser ce dossier**.
-- **Modifications locales**. Consultez la liste et enregistrez votre travail dans Git. Si les deux copies ont avancé séparément, réunissez les historiques dans votre outil Git. La console peut avancer sur une branche quand les versions se suivent directement.
+- **Modifications locales**. Consultez la liste et enregistrez votre travail dans Git. Si les deux copies ont avancé séparément, réunissez les historiques dans votre outil Git. L’application peut avancer sur une branche quand les versions se suivent directement.
 - **Fichiers générés dans la liste**. Si vous gérez le dépôt, ajoutez ces lignes dans `.gitignore`. Elles concernent les nouveaux fichiers. Pour retrouver les réglages du site sur plusieurs ordinateurs, vous pouvez suivre `webette.settings.json`.
 
 ```text

@@ -14,15 +14,15 @@ A group of entries in one folder. A portfolio might keep its work in `Projects`.
 
 ### Entry
 
-One item such as a project, a blog post or a contact sheet. Its folder holds its blocks. An entry can also [sit outside a collection](/concept/everything-is-a-folder/#create-my-page).
+One item such as a project, a blog post or a contact page. Its folder holds its blocks. An entry can also [sit outside a collection](/concept/everything-is-a-folder/#create-my-page).
 
 ### Block
 
-One piece of content in an entry or an index. The file `01 Text.md` provides a text block. Put `02 Photo.jpg` next to it and you have two blocks. [Follow a block into the HTML](/concept/the-webette-model/#follow-a-block).
+One of the parts you put together to make an entry or add content to an index. A `01 Text.md` file and a `02 Photo.jpg` image give you two blocks. All the paragraphs and headings in the text belong to the first block. [Follow a block into the HTML](/concept/the-webette-model/#follow-a-block).
 
 ### Index
 
-An overview of a site or a collection. webette creates these indexes automatically. Use an `index` folder to [add blocks of your own](/features/navigation-and-indexes/#introduce-a-collection).
+An overview of a site or a collection. By default, webette creates these indexes automatically. Use an `index` folder to [add blocks of your own](/features/navigation-and-indexes/#introduce-a-collection).
 
 ### Page
 
@@ -34,7 +34,7 @@ A way to format plain text with familiar punctuation. Write `**three pots**` in 
 
 ### .webt file
 
-A file that gives webette an instruction. For example, [`name.webt`](/features/names-and-descriptions/#change-the-title) sets the title to display. Other files such as [`draft.webt`](/features/draft-ignore-and-unlisted/#keep-a-draft) take effect just by being there.
+A file that gives webette an instruction. [Each .webt file](/reference/webette-files/) has a specific role. For example, [`name.webt`](/features/names-and-descriptions/#change-the-title) sets the title to display. Other files such as [`draft.webt`](/features/draft-ignore-and-unlisted/#keep-a-draft) take effect just by being there.
 
 ### Tag
 
@@ -44,7 +44,7 @@ A label for finding entries about the same subject. For example, two entries in 
 
 ### Path
 
-The location of a file or folder. In the course, read `My collection/01 My entry/01 Text.md` starting in the site folder. [Read a path](/concept/everything-is-a-folder/#read-a-path).
+The location of a file or folder. In the course, read `My collection/01 My entry/01 Text.md` starting in the site folder. [Tell two blocks with the same name apart](/concept/everything-is-a-folder/#two-blocks-with-the-same-name).
 
 ### Slug
 
@@ -98,19 +98,19 @@ A file a theme needs, such as a font, an image or a style sheet. In the course, 
 
 ### Console
 
-The webette desktop app. Choose a site folder to preview, build or publish it. [Open a site in the console](/features/console/#open-a-site).
+The **webette console** is the desktop app where you open a site to preview, build or publish it. You type CLI commands in a terminal. [Open a site in the app](/features/console/#open-a-site).
 
 ### Engine
 
-The part of webette that reads the site folder, prepares the data and generates files. The console and the [command line](/reference/command-line/) share the same engine.
+The part of webette that reads the site folder, prepares the data and generates files. The app and the [command line](/reference/command-line/) share the same engine.
 
 ### CLI
 
-Short for command-line interface. From a terminal, [`serve`](/reference/command-line/#start-a-preview) starts a preview just like the **Test** button on the console.
+Short for command-line interface. From a terminal, [`serve`](/reference/command-line/#start-a-preview) starts a preview just like the **Test** button on the app.
 
 ### Site configuration
 
-The settings for a particular site. The author writes them in [`webette.config.ts`](/reference/site-configuration/#minimal-file). The console saves [your choices](/reference/site-settings/#where-are-my-choices-saved) in `webette.settings.json`.
+The settings for a particular site. The author writes them in [`webette.config.ts`](/reference/site-configuration/#minimal-file). The app saves [your choices](/reference/site-settings/#where-are-my-choices-saved) in `webette.settings.json`.
 
 ### Preview
 
@@ -122,11 +122,11 @@ The process of generating site files. In the course, **Build** writes the result
 
 ### Publishing
 
-Sending the files meant for visitors to your web host. You can [prepare a copy](/cookbook/publish-a-folder/#prepare-a-copy) or publish directly from the console.
+Sending the files meant for visitors to your web host. You can [prepare a copy](/cookbook/publish-a-folder/#prepare-a-copy) or publish directly from the app.
 
 ### SFTP
 
-A protocol for transferring files over SSH. The console uses it to [publish to a server you’ve set up](/cookbook/publish-a-folder/#publish-via-sftp).
+A protocol for transferring files over SSH. The app uses it to [publish to a server you’ve set up](/cookbook/publish-a-folder/#publish-via-sftp).
 
 ## Plugins and cartridges
 
@@ -144,8 +144,8 @@ A function in a plugin that webette calls at a particular point in the build. Fo
 
 ### Cartridge
 
-A complete site distributed as a ZIP file. It includes the content, theme, configuration and any plugins the site needs. [Open a cartridge](/concept/start/#open-the-sample-cartridge) or [create your own](/developers/cartridge/#prepare-the-folder).
+A complete site distributed as a ZIP file. It includes the content, theme, configuration and any plugins the site needs. [Open a cartridge](/concept/learn-more/#insert-the-zip) or [create your own](/developers/cartridge/#prepare-the-folder).
 
 ### Manifest
 
-The `_starter/manifest.json` file that describes a cartridge for the console. It specifies the name, label and any plugins included. [Read the manifest fields](/reference/cartridge-format/#manifest).
+The `_starter/manifest.json` file that describes a cartridge for the app. It specifies the name, label and any plugins included. [Read the manifest fields](/reference/cartridge-format/#manifest).
