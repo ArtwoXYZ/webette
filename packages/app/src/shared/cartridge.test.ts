@@ -25,7 +25,7 @@ function fixture() {
     "_starter/label.png": image,
     "_templates/wrapper/wrapper.hbs": bytes("wrapper"),
     "_templates/layout/index.hbs": bytes("index"),
-    "_templates/layout/post.hbs": bytes("post"),
+    "_templates/layout/entry.hbs": bytes("entry"),
     "_templates/layout/not-found.hbs": bytes("404"),
     "_templates/layout/access-forbidden.hbs": bytes("403"),
     "Posts/Été/01.md": bytes("Hello!"),
@@ -42,6 +42,7 @@ function withPlugins(f: ReturnType<typeof fixture>) {
   f.files["_starter/manifest.json"] = bytes(JSON.stringify(manifest));
   f.files["webette.config.ts"] = bytes(starterConfig(manifest));
   for (const id of manifest.plugins) {
+    f.files[`_plugins/${id}/README.md`] = bytes("Plugin documentation");
     f.files[`_plugins/${id}/${id}.js`] = bytes('throw new Error("Never run code during insertion")');
   }
   f.files["_templates/assets/portfolio.js"] = bytes("throw new Error()");
@@ -109,7 +110,7 @@ test("ejecting, reopening or changing a plugin requires a new decision", async (
   expect(readdirSync(f.parent)).toEqual(["demo.zip"]);
 });
 
-test("the plugin list must match the folder and the literal configuration", async () => {
+test("the plugin list must match the files and the configured order", async () => {
   using f = fixture();
   const manifest = withPlugins(f);
   const reject = async (overrides: Record<string, Uint8Array>) => {
@@ -231,4 +232,87 @@ test("retry after a name conflict, protect existing files and clean up a partial
   if (!bad.ok) throw new Error(bad.reason);
   expect((await f.slot.create(f.parent, "Partial", bad.data.token)).ok).toBeFalse();
   expect(readdirSync(f.parent)).not.toContain("Partial");
+});
+
+test("each role and custom layout must point to a real file inside the theme", async () => {
+  using f = fixture();
+  const config = JSON.parse(starterConfig(f.manifest).slice("export default ".length, -2));
+  const insert = async (value: unknown) => {
+    f.files["webette.config.ts"] = bytes("export default " + JSON.stringify(value));
+    await f.save();
+    return (await f.slot.insert(f.file)).ok;
+  };
+  const { templates } = config;
+  const path = "layout/series.hbs";
+  const custom = {
+    index: { root: path, collections: path, collection: { Photos: path } },
+    entry: { Photos: path },
+  };
+  for (const key of Object.keys(templates.default)) {
+    const missing = { ...templates.default, [key]: "layout/missing.hbs" };
+    expect(await insert({ ...config, templates: { ...templates, default: missing } })).toBeFalse();
+  }
+  for (const change of [{ entry: custom.entry }, { index: { root: path } }, { index: { collections: path } },
+    { index: { collection: { Photos: path } } }]) {
+    expect(await insert({ ...config, templates: { ...templates, custom: change } })).toBeFalse();
+  }
+  f.files["_templates/" + path] = bytes("");
+  expect(await insert({ ...config, templates: { ...templates, custom } })).toBeFalse();
+  f.files["_templates/" + path] = bytes("Gallery");
+  expect(await insert({ ...config, templates: { ...templates, custom } })).toBeTrue();
+  for (const file of ["../README.md", "layout/../../other.hbs", "/layout/entry.hbs", "C:/outside.hbs",
+    "layout\\entry.hbs", "layout/Entry.hbs", "layout/entry.hbs ", "", false, {}]) {
+    expect(await insert({ ...config, templates: { ...templates, default: { ...templates.default, layout: file } } })).toBeFalse();
+  }
+  for (const root of ["/_templates", "../_templates", "_templates/../_templates", null]) {
+    expect(await insert({ ...config, templates: { ...templates, root } })).toBeFalse();
+  }
+  for (const source of ["../photo.png", { favicon: { light: "/photo.png" } }, "missing.png"]) {
+    expect(await insert({ ...config, site: { ...config.site, icons: { source } } })).toBeFalse();
+  }
+  expect(await insert({ ...config, images: { outputDir: "../private" } })).toBeFalse();
+  expect(await insert({ ...config, site: { ...config.site, lang: "it" } })).toBeFalse();
+  expect(await insert({ ...config, plugins: ["_plugins/hello/hello.js"] })).toBeFalse();
+});
+
+test("insertion reads a default JSON object and never runs module code", async () => {
+  using f = fixture();
+  const config = starterConfig(f.manifest);
+  const marker = join(f.parent, "ran");
+  const run = "await Bun.write(" + JSON.stringify(marker) + ", 'ran')";
+  for (const source of [run + ";\n" + config, config + run, config.replace("{", "{ ...(" + run + "),"),
+    config.replace("{", '{"__proto__": {"plugins": ["extra.js"]},'), config.replace("export default", "module.exports ="),
+    config.replace("{", "{ /* not JSON */"), config.replace("{", "{ get value() { return 1 },")]) {
+    f.files["webette.config.ts"] = bytes(source);
+    await f.save();
+    expect((await f.slot.insert(f.file)).ok).toBeFalse();
+  }
+  expect(await Bun.file(marker).exists()).toBeFalse();
+});
+
+test("a plugin directory uses its actual folder names and cannot load browser scripts", async () => {
+  using f = fixture();
+  const manifest = withPlugins(f);
+  const config = JSON.parse(starterConfig(manifest).slice("export default ".length, -2));
+  for (const name of Object.keys(f.files)) {
+    if (!name.startsWith("_plugins/")) continue;
+    const dest = name.replace("_plugins/", "_tools/").replace(/\/[^/]+\.js$/, "/index.js");
+    f.files[dest] = f.files[name]!;
+    delete f.files[name];
+  }
+  const insert = async (dir: string) => {
+    f.files["webette.config.ts"] = bytes("export default " + JSON.stringify({ ...config, plugins: { dir } }));
+    await f.save();
+    return f.slot.insert(f.file);
+  };
+  const result = await insert("_tools");
+  if (!result.ok) throw new Error(result.reason);
+  expect(result.data.plugins).toEqual(["first", "second"]);
+  expect((await insert("_templates/assets")).ok).toBeFalse();
+  expect((await insert("../_tools")).ok).toBeFalse();
+  f.files["_tools/second/extra.js"] = bytes("Unlisted script");
+  expect((await insert("_tools")).ok).toBeFalse();
+  delete f.files["_tools/second/extra.js"];
+  delete f.files["_tools/first/README.md"];
+  expect((await insert("_tools")).ok).toBeFalse();
 });

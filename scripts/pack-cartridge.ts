@@ -6,6 +6,7 @@ import { copyFile, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { cartridgeSlot, packFiles, starterConfig, type StarterManifest } from "../packages/app/src/shared/cartridge";
+import { checkCartridgeConfig } from "../packages/app/src/shared/cartridge-config";
 import { checkDestination } from "../packages/engine/src/core/build/public";
 import { pluginHeader } from "../packages/engine/src/plugins/loader";
 import { folderContents } from "./package-hub";
@@ -18,8 +19,7 @@ export async function packCartridge(source: string, destination: string) {
         manifest.format === 2 && Array.isArray(manifest.plugins) && manifest.plugins.length)) {
     throw new Error("Check title, lang, format and plugins in _starter/manifest.json. Only format 2 takes a non-empty list of plugins.");
   }
-  const config = starterConfig(manifest);
-  if (destination === "--config") return config;
+  if (destination === "--config") return starterConfig(manifest);
 
   if (!destination.endsWith(".zip")) throw new Error("Choose a new .zip file outside the site folder.");
   const output = await checkDestination(root, destination);
@@ -27,14 +27,8 @@ export async function packCartridge(source: string, destination: string) {
   if (files["webette.settings.json"]) {
     throw new Error("Personal settings found. Remove webette.settings.json from the copy you intend to share.");
   }
-  if (new TextDecoder().decode(files["webette.config.ts"]).replaceAll("\r\n", "\n") !== config) {
-    throw new Error("webette.config.ts differs from the cartridge configuration. Use --config to see the required file.");
-  }
-  for (const id of manifest.plugins ?? []) {
-    const readme = `_plugins/${id}/README.md`;
-    for (const path of [`_plugins/${id}/${id}.js`, readme]) {
-      if (!files[path]?.length) throw new Error(`Missing plugin file: ${path}`);
-    }
+  const config = checkCartridgeConfig(files, manifest);
+  for (const { readme } of config.plugins) {
     const { missing } = pluginHeader(new TextDecoder().decode(files[readme]));
     if (missing.length) throw new Error(`${readme} is missing these header fields: ${missing.join(", ")}`);
   }

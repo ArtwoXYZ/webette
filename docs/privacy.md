@@ -159,8 +159,9 @@ asking for a destination. Eject returns to the folder menu without
 writing. Create always makes a new directory. It refuses to merge into
 an existing folder, even an empty one.
 
-Inspection checks the [starter format](starters.md) without loading a
-configuration or running a plugin. When a cartridge includes plugins,
+The console reads the [settings](starters.md#site-configuration) as
+data. It checks template paths and plugin names without executing the
+configuration or importing a plugin. When a cartridge includes plugins,
 the console shows their names and asks whether you trust the entire
 cartridge. The decision applies to this insertion only. The app compares
 the ZIP with the one it showed you before creating the folder. A change

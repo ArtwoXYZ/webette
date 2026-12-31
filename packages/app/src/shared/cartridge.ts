@@ -1,4 +1,5 @@
 /** A starter is a small, ready-to-open site with a label. Never run code to inspect it. */
+import { checkCartridgeConfig } from "./cartridge-config";
 import { portableName } from "./portable-name";
 import * as path from "node:path";
 import { lstat, mkdir, readFile, rmdir, unlink, writeFile } from "node:fs/promises";
@@ -28,8 +29,7 @@ export type Cartridge = StarterManifest & { picture: string; token: string; hasG
 export type StarterResult<T> = { ok: true; data: T } |
   { ok: false; reason: "invalid" | "version" | "name" | "exists" | "write" | "changed" | "untrusted" };
 
-// Use one reproducible, data-only configuration for every starter. Existing
-// sites and personal edits still use the full TypeScript loader as usual.
+// A starting point for authors running the packager with --config.
 export function starterConfig({ title, lang, plugins }: Pick<StarterManifest, "title" | "lang"> & { plugins?: string[] }) {
   const config = {
     site: { title, lang },
@@ -37,7 +37,7 @@ export function starterConfig({ title, lang, plugins }: Pick<StarterManifest, "t
       root: "_templates",
       assets: { dir: "assets", publicBase: "/assets" },
       default: {
-        wrapper: "wrapper/wrapper.hbs", layout: "layout/post.hbs", index: "layout/index.hbs",
+        wrapper: "wrapper/wrapper.hbs", layout: "layout/entry.hbs", index: "layout/index.hbs",
         notFound: "layout/not-found.hbs", accessForbidden: "layout/access-forbidden.hbs",
       },
     },
@@ -70,14 +70,12 @@ function portablePath(name: string) {
 
 // Only the declared entry points may run during a build. Browser scripts
 // live with the template and never enter the plugin list.
-function allowedFile(name: string, plugins?: string[]) {
+function allowedFile(name: string, { plugins, assets }: ReturnType<typeof checkCartridgeConfig>) {
   if (/^_(public|model)(?:\/|$)/i.test(name)) return false;
-  if (/^_plugins(?:\/|$)/i.test(name)) {
-    const [root, id, file, extra] = name.split("/");
-    return root === "_plugins" && id && plugins?.includes(id) && !extra &&
-      (file === id + ".js" || file === "README.md" || file === "LICENSE.txt" || file === "NOTICE.txt");
-  }
-  if (plugins && (/^_templates\/assets\/.+\.js$/.test(name) ||
+  if (plugins.some(({ file, folder, readme }) => name === file || name === readme ||
+      name === folder + "LICENSE.txt" || name === folder + "NOTICE.txt")) return true;
+  if (/^_plugins(?:\/|$)/i.test(name)) return false;
+  if (plugins.length && ((assets && name.startsWith(assets) && name.endsWith(".js")) ||
       /^_logo\/(?:icone|logo|symbole)\.svg$/i.test(name) ||
       /\.(?:mp4|webm|mp3|wav|ogg|flac|m4a|aac)$/i.test(name))) return true;
   return name === "webette.config.ts" || name === manifestPath ||
@@ -122,15 +120,11 @@ function unpack(bytes: Uint8Array) {
   const plugins = manifest.plugins;
   if (manifest.format === 2) {
     if (!Array.isArray(plugins) || !plugins.length || new Set(plugins).size !== plugins.length ||
-        !plugins.every(id => slug(id) && files[`_plugins/${id}/${id}.js`]?.length)) throw new Error("plugins");
+        !plugins.every(slug)) throw new Error("plugins");
   } else if (manifest.format !== 1 || plugins !== undefined) throw new Error("format");
-  for (const name of sizes.keys()) if (!allowedFile(name, plugins)) throw new Error("path");
-
-  for (const required of [
-    "README.md", "_templates/wrapper/wrapper.hbs", "_templates/layout/post.hbs",
-    "_templates/layout/index.hbs", "_templates/layout/access-forbidden.hbs", "_templates/layout/not-found.hbs",
-  ]) if (!files[required]?.length) throw new Error("incomplete");
-  if (decode("webette.config.ts").replaceAll("\r\n", "\n") !== starterConfig(manifest)) throw new Error("config");
+  if (!files["README.md"]?.length) throw new Error("incomplete");
+  const config = checkCartridgeConfig(files, manifest);
+  for (const name of sizes.keys()) if (!allowedFile(name, config)) throw new Error("path");
 
   const image = files[labelPath];
   if (!image || image.length < 24 || image.length > 1024 * 1024 ||

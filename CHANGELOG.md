@@ -164,6 +164,10 @@ The format and the release steps are described in
 
 ### Fixed
 
+- Cartridges can use their own template names, asset folders and site
+  settings. The console checks the files listed in the configuration.
+  The packaging command identifies a missing template by its path.
+
 - Keep the accents in folder names when extracting a download with
   Linux's `unzip` command.
 

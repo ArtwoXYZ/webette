@@ -2,7 +2,8 @@
 import assert from "node:assert/strict";
 import { mkdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { packFiles, starterConfig, type StarterManifest } from "../packages/app/src/shared/cartridge";
+import { packFiles, type StarterManifest } from "../packages/app/src/shared/cartridge";
+import { checkCartridgeConfig } from "../packages/app/src/shared/cartridge-config";
 
 const repo = join(import.meta.dir, "..");
 export const manual = join(repo, "websites/documentation");
@@ -41,8 +42,8 @@ export async function lessonDownloads(locale: "en" | "fr") {
     "LICENSE.txt": await readFile(join(repo, "LICENSE")),
     "NOTICE.txt": await readFile(join(repo, "NOTICE")),
   };
-  assert.equal(new TextDecoder().decode(site["webette.config.ts"]), starterConfig(simple));
-  assert.equal(new TextDecoder().decode(plugin["webette.config.ts"]), starterConfig(label));
+  checkCartridgeConfig(shared, simple);
+  checkCartridgeConfig({ ...shared, ...plugin }, label);
   return {
     [label.id + ".zip"]: packFiles({ ...shared, [manifest]: bytes(JSON.stringify(simple, null, 2) + "\n") }),
     [label.id + "-plugin.zip"]: packFiles({ ...shared, ...plugin }),

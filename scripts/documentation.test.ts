@@ -24,7 +24,8 @@ test("the author tool checks a cartridge before writing and never imports the pr
   const site = project.data;
   const output = join(parent.root, "site.zip");
   const write = (file: string, contents: string) => parent.write("site/" + file, contents);
-  const config = await packCartridge(site, "--config");
+  const config = await readFile(join(site, "webette.config.ts"), "utf8");
+  expect(await packCartridge(site, "--config")).toContain("layout/entry.hbs");
   const readme = "_plugins/reading-time/README.md";
   const header = await readFile(join(site, readme), "utf8");
   const js = "_plugins/reading-time/reading-time.js";
@@ -157,7 +158,6 @@ for (const lang of ["en", "fr"] as const) {
       expect((await siteGuide({ root, locale: lang }))[0]?.body).toContain(welcome.split("/")[1]!);
       const output = await buildClean(root);
       expect((await readFile(join(output, page), "utf8")).includes("1 min")).toBe(plugin);
-      expect(await packCartridge(root, "--config")).toBe(await readFile(join(root, "webette.config.ts"), "utf8"));
       const repacked = join(parent.root, "copy-" + file);
       await packCartridge(root, repacked);
       expect(Buffer.compare(bytes, await readFile(repacked))).toBe(0);
