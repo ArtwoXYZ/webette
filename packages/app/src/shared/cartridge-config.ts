@@ -137,6 +137,9 @@ function checkMedia(files: Files, config: Record<string, unknown>, site: Record<
 export function checkCartridgeConfig(files: Files, manifest: StarterManifest) {
   const config = readConfig(files["webette.config.ts"]);
   const site = object(config.site, "site");
+  if (site.publicModel !== undefined && typeof site.publicModel !== "boolean") {
+    throw new Error("Set site.publicModel to true or false.");
+  }
   if (site.title !== manifest.title || site.lang !== manifest.lang) {
     throw new Error("Match site.title and site.lang to title and lang in _starter/manifest.json.");
   }

@@ -546,7 +546,7 @@ body:not(.powered-off) #console-panel[inert] .fx-blink::after {
 .starter .cartridge:active { scale: 1; cursor: grabbing; }
 .starter .cartridge:disabled { cursor: default; opacity: 1; }
 .starter-details { line-height: 1.42; gap: 0.55em; }
-.starter-details small { font-size: max(14px, 0.83em); color: var(--subtle); }
+.starter-details small, #public-model-hint { font-size: max(14px, 0.83em); color: var(--subtle); }
 .starter-details .starter-hint { color: var(--gold); font-weight: 600; margin-top: 0.7em; }
 .starter-plugins {
     display: grid;
