@@ -49,9 +49,11 @@ Vous apprendrez à ajouter une page, à écrire un article et à publier le site
   [Le guide Git](https://doc.webette.org/fr/cookbook/open-from-git/)
   explique le cas des dépôts qui contiennent plusieurs sites.
 
-**Générer** écrit le site dans `_public/`. **Publier** prépare
-[une copie pour votre hébergeur](https://doc.webette.org/fr/cookbook/publish-a-folder/)
-ou l’envoie [par SFTP](docs/hosting.md). Une mise à jour Git laisse le site en ligne intact.
+**Test** garde l’aperçu et les brouillons à part. Cliquez sur **Stop**, puis
+sur **Générer**. Envoyez tout le contenu de `_public/` avec l’outil de
+votre hébergeur ou choisissez [**Publier → Publier par SFTP…**](docs/hosting.md)
+pour vérifier et envoyer cette génération. Une mise à jour Git laisse le site
+en ligne intact.
 
 ## Partez d’un exemple
 

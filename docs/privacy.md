@@ -25,9 +25,10 @@ can open the site. webette logs the addresses to use and a warning. Anyone on th
 preview, including drafts unless you also use `--no-include-drafts`. Only
 use it on a network you trust.
 
-The preview does not serve the exported model (`_model/`), dotfiles,
-`nginx.conf` or symbolic links. These files can still exist in `_public/`.
-When publishing, exclude local build data from the upload.
+Each preview has a temporary `.webette/preview-…/` folder. Its `site/`
+can include drafts. Its sibling `model/` stays private. The server refuses
+dotfiles, `nginx.conf` and symbolic links. Stop removes the session after
+the last render. A crash can leave a session folder in the journal.
 
 The desktop app never shares a preview. Programs driving the control API can
 ask for it with `options.share` in `POST /serve`.
@@ -56,9 +57,15 @@ previews it starts. Keep it for networks you trust.
 - The engine writes the output (`_public/`) and journal (`.webette/`) inside
   the site folder. A hidden `.webette-build-…` folder next to the output holds
   the next render. It is cleaned up when the command finishes.
-- The previous site is preserved until the next render succeeds. Full builds
-  switch folders. Previews update the files inside the output. Use a separate
-  output folder and keep your own files elsewhere.
+- Build replaces the visitor files only after rendering succeeds. Keep
+  your own files elsewhere. The journal holds the working model under
+  `build/model/`, an inventory under `build/files.json` and, if requested,
+  the example `build/nginx.conf`. Explicitly enabled Apache rules go into
+  `.htaccess` in the output. A model-only export uses `export/`.
+- The first successful build of an older site moves the old `_model/`
+  from the output to `previous-model/` in the journal. Keep this folder
+  private. An earlier Test may have included drafts in it.
+
 - Saving site settings writes `webette.settings.json` at the site root
   and a backup in `.webette/settings.previous.json`. Both files stay
   outside the generated pages. Sharing the site folder shares these
@@ -131,21 +138,21 @@ see ordinary network information such as your IP address. The app sends
 no site files or settings. **Restart and install** replaces Nightly after
 the preview stops. The browser preview has no access to the updater.
 
-## Host
+## Publish
 
-**Prepare a copy** renders directly from the site to a new local folder.
-The app leaves out drafts, the model, settings, dotfiles, logs and server
-examples. **Unlisted** pages remain public to anyone with their address.
-Check everything in your assets and plugin output. The app skips the
-`onBuilt` hook when preparing a version. Other plugin hooks and the site
-configuration can still run code, so only open sites you trust.
+Upload the contents of a fresh build. The engine excludes drafts, local
+settings, logs, the working model and server examples. **Unlisted** pages
+remain public to anyone with their address. Check the contents of your
+assets and anything your plugins write. Site configuration and plugin
+hooks run code when building, so only open sites you trust.
 
-**Check changes** uses your SSH alias to read version information from
-the selected server. For a publication the app keeps the prepared files
-in a private temporary directory until you cancel, confirm, close the
-app or let ten minutes pass. A crash can leave these files in the system
-temporary folder. **Publish** sends the entire prepared copy over SFTP.
-**Restore** switches back to an existing version on that server.
+**Check changes** takes a snapshot of the last build and verifies it against
+the local inventory. It then uses your SSH alias to read version information
+from the selected server. The app keeps the snapshot in a private temporary
+directory until you cancel, confirm, close the app or let ten minutes pass.
+A crash can leave these files in the system temporary folder. **Publish**
+sends the reviewed files over SFTP. **Restore** switches back to an
+existing version on that server. Neither action runs the site or its plugins.
 
 The app never asks for a password or a private key. It uses OpenSSH
 configuration on this computer and never saves the alias in the site.

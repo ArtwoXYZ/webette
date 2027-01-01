@@ -44,7 +44,7 @@ branch and revision under **Folder → Git repository**. If it tracks
 `dev`, keep it for development and open a separate copy on `main`.
 
 Under **websites**, choose the site folder from the table. Use **Test →
-Website** for a final check, then **Stop → Host → Publish via SFTP…**.
+Website** for a final check, then **Stop → Build → Publish → Publish via SFTP…**.
 Use the publication alias configured on this computer and the matching
 domain. Review the changes, confirm, then verify the public pages.
 Use **Folder → Git repository → Choose another site** to change folders.
@@ -58,7 +58,7 @@ Keep the same revision for related transfers.
 
 For the first upload, prepare the destinations with the
 [SFTP setup](hosting.md). For later uploads, publish only the changed
-sites. Use **Host → Previous version…** to restore a previous upload.
+sites. Use **Publish → Previous version…** to restore a previous upload.
 The server keeps a copy for rollback at each transfer.
 
 ## Check the files and keep a backup
@@ -82,7 +82,8 @@ The ZIP for each domain is named after it, for example `doc.webette.org.zip`.
 For a manual deployment, extract the ZIP outside the live directory.
 Its `index.html` goes at the top level, with `assets/` beside it. Keep
 the previous directory for rollback. Never copy the whole checkout,
-the original ZIP or the working `_public/` folder to the document root.
+the original ZIP or the enclosing `_public/` directory to the document root.
+When using a local build, upload the contents of `_public/`.
 
 ## Check the public site
 
@@ -98,7 +99,7 @@ redirects to `webette.org` with the original path and query.
 
 If a check fails, restore the previous upload using the same method
 that published it. A manual deployment can switch a directory link
-atomically. In the console, **Host** manages that link for you.
+atomically. In the console, **Publish** manages that link for you.
 
 ## Serving with Caddy
 

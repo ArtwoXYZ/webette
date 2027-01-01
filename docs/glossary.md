@@ -21,11 +21,11 @@ in the documentation home page. Each word names something they can see.
 - A **collection** groups **entries**. An **entry** contains **blocks**.
   An **index** can have its own blocks. A **template** renders these data
   into HTML. Use **page** for what someone opens in a browser.
-- **Test**: open the site in a browser while working on it, with automatic
-  refresh. The app's button; the CLI command is `serve`.
-- **Build**: write the finished site into `_public/`. The app's button and
-  the CLI command `build`.
-- **Host**: prepare a copy of the site for visitors, or publish it to a prepared server over SFTP.
+- **Test** opens a temporary preview that refreshes as you edit. The CLI
+  command is `serve`. Drafts are visible by default.
+- **Build** writes the complete site for visitors into `_public/` by default.
+  The CLI command is `build`.
+- **Publish** checks the last build and sends it to a prepared server over SFTP.
 - A **starter** is a ready-made site folder to begin from. Its **cartridge**
   is the ZIP you insert in the console, with a label, the site and any
   plugins it needs. A **site guide** is a set of private instructions
@@ -114,9 +114,9 @@ The folder where generated HTML and copied/generated assets are written.
 
 Export of the in-memory model.
 
-- Absolute path: `<outputDir>/_model` (default `_public/_model`)
+- A full build uses `<site root>/<logging.dirName>/build/model/` (default `.webette/build/model/`).
 - Contains: `site.json` (site/config + collections + entry summaries) plus one file per entry (`entries/<collection>/<entry>.json`, `root-entries/<entry>.json` for root entries, `indexes/root.json` and `indexes/collections/<collection>.json` for index folders), each carrying `createdAt`, `updatedAt`, and a `fingerprint` on site/collections/entries/blocks
-- Written on every build; `--export-model-only` skips HTML generation but still writes the export
+- `--export-model-only` and `--skip-content` write to `.webette/export/` and leave the full build alone. A preview keeps its own model beside its temporary pages.
 
 ---
 

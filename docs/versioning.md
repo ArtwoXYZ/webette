@@ -139,7 +139,8 @@ Each release carries one installer per system:
 - `bun run package:app` builds the installer of the current system into
   `packages/app/artifacts/`, then `bun run check:app` installs it as a person
   would. With a temporary profile, the installed console opens its tutorial,
-  sets a free port, starts a preview, reads the activity log, stops, builds and prepares a clean public copy.
+  sets a free port, builds, previews a draft, reads the activity log, stops,
+  builds again and reviews the publication offline.
   The build machine needs Git. The check opens a temporary repository
   and switches between two sites in the installed app, offline.
   It fetches the page requested by Website and checks the path passed

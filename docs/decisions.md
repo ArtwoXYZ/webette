@@ -75,7 +75,7 @@ choice would otherwise be re-debated; remove one when it stops being true.
   24 MiB of converted images and 8 MiB of HTML in memory. Up to 32 MiB
   of original images can be held during a single build. Beyond that,
   the converter reads the file directly. Stopping the preview clears the
-  cache. Build and Host always work directly from the site folder.
+  cache. Build reads the originals. Publish reads the last build.
 - **`favicon.ico` is built by hand**: a 32×32 PNG wrapped in an ICO container.
   Reason: sharp cannot write the ico format.
 - **TypeScript 7 (native).** Each `tsconfig.json` must declare
@@ -177,11 +177,17 @@ choice would otherwise be re-debated; remove one when it stops being true.
   the latest stable release. The person chooses when to check, download and
   restart. Regular releases still contain just the installers.
 
-- **Host works without a webette account.** Prepare a fresh copy for any
-  static host. The optional desktop transfer uses the installed OpenSSH
-  client and an explicit, reviewed version. Only a separate confirmation
-  can replace the active site. Credentials, target names and the decision
-  to publish stay out of site folders and starter ZIPs. See [hosting](hosting.md).
+- **Test, Build and Publish have separate jobs.** A temporary preview can
+  include drafts and reload scripts without changing the last build. Build
+  keeps its working model and file hashes in the journal so the complete
+  output folder is suitable for visitors. A failed render leaves the
+  previous pages and dates available.
+- **Publish uses the reviewed build.** The desktop checks and holds the
+  files before talking to the server. Rebuilding for an upload could run
+  plugins again or include an edit the author never checked. The installed
+  OpenSSH client sends the reviewed files after a separate confirmation.
+  Credentials and target names stay out of site folders and starter ZIPs.
+  See [hosting](hosting.md).
 
 ## Websites
 

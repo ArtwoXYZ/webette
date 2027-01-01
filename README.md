@@ -49,10 +49,10 @@ publishing your site.
   Review the files before updating. This affects the whole checkout,
   including its other sites. [How Git works in webette](https://doc.webette.org/cookbook/open-from-git/).
 
-**Build** writes the finished pages to `_public/`. **Host** prepares
-[a copy for visitors](https://doc.webette.org/cookbook/publish-a-folder/)
-or [publishes via SFTP](docs/hosting.md). Git updates and publishing are
-separate actions.
+**Test** keeps the live preview and drafts separate. Press **Stop**, then
+**Build**. Upload everything inside `_public/` with your host's tool or
+choose [**Publish → Publish via SFTP…**](docs/hosting.md) to review and
+send that build. Updating a Git repository leaves the live site alone.
 
 ## Make something of your own
 

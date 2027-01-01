@@ -98,15 +98,16 @@ webette/
 - Rendered HTML is reflowed: spaces outside `<pre>` are collapsed, so text art in templates belongs in a `<pre>`.
 - Image variants require `sharp`; if missing, variants alias to default and re-encode is skipped.
 - Audio metadata requires `music-metadata`; if missing, only base metadata is emitted.
-- Both modes render next to the output first. `replace-all` swaps folders. `replace-files` updates the existing folder and prunes unexpected files.
+- Build stages pages and private data next to the output. `replace-all` swaps folders. `replace-files` updates the existing folder and removes unexpected files. Both undo moves if installation fails.
+- Test renders in `.webette/preview-…/`. Publish verifies the last build against `.webette/build/files.json` before reviewing a frozen snapshot. See `core/build/public.ts` and `packages/app/src/bun/publication.ts`.
 - `webette.config.ts` / `webette.tool.ts` are loaded via Bun build; Node-only environments won't load them.
 - `serve` includes drafts by default; `build` excludes drafts and unlisted affects indexes/sitemap.
 - `bun --cwd` requires an absolute path; use `bun run packages/engine/src/cli.ts` from root instead.
 - TypeScript 7 (native) no longer ships `lib.*.d.ts` in `node_modules/typescript/lib`: editors must use their bundled TypeScript (`.zed/settings.json` disables `autoUseWorkspaceTsdk`), and each `tsconfig.json` must declare `"types": ["bun"]`.
 - `sharp` cannot write `.ico`: `generateIco` wraps a 32×32 PNG in an ICO container by hand (`core/build/utils/icons.ts`).
 - Block resolution is fully parallel and `resolveReference` re-resolves the target block, so asset writes go through a single-flight cache (`utils/single-flight.ts`) cleared on every `resolveBlocks` pass.
-- Timestamps are only as stable as the model export: an entry that is not written under `_model/` (see `core/export/write-model.ts`) is dated again on every build.
-- `bun run check:tutorial` empties the tutorial's `_public/` before building, and needs `sharp`: the reference is recorded with image variants.
+- The engine reads dates from `.webette/build/model/` (see `core/export/write-model.ts`). An older output’s `_model/` is saved as `.webette/previous-model/` on the first successful build.
+- `bun run check:tutorial` clears the tutorial's `_public/` and build history before building, and needs `sharp`: the reference is recorded with image variants.
 - `sharp`'s JavaScript is bundled into the app's main process but its native binaries are not: `packages/app/electrobun.config.ts` copies the installed `@img/sharp-*` packages to `Resources/app/node_modules/@img`. The app must therefore be built on the platform it targets.
 - `electrobun.config.ts` must not call Bun's resolver (`Bun.resolveSync`): the Electrobun CLI then fails to resolve `webette` when bundling.
 - Electrobun's build tools are ordinary Linux programs that expect the system loader in `/lib64`: `package:app` does not run in a Nixery image (Tangled pipelines) without linking it first.
