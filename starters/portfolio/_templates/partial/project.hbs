@@ -23,7 +23,7 @@
     {{#if dateLabel}}<time datetime="{{createdAt}}">{{dateLabel}}</time>{{/if}}
     <h2 id="info-title">{{displayName}}</h2>
     {{#if description}}<p>{{description}}</p>{{/if}}
-    {{> text}}
+    <div{{#if searchable}} data-webette-text{{/if}}>{{> text}}</div>
     <div class="tags">{{#each tags}}<button type="button" data-tag="{{this}}">#{{this}}</button>{{/each}}</div>
   </dialog>
   <noscript><h2>{{displayName}}</h2><p>{{description}}</p>{{> text}}</noscript>

@@ -2,7 +2,7 @@
   "format": 1,
   "id": "guide",
   "name": "Documentation",
-  "description": "A handbook with chapters and a table of contents.",
+  "description": "A handbook with a table of contents and a search box that opens the matching lesson section.",
   "author": "webette",
   "license": "Apache-2.0 + CC BY 4.0",
   "webette": "2026.10.0",

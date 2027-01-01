@@ -24,6 +24,11 @@ a:hover { text-decoration-thickness: .14em }
 .book { display: grid; grid-template-columns: minmax(12rem, 24%) minmax(0, 40rem); gap: 7%; align-items: start }
 #contents { grid-row: 1; grid-column: 1; border-left: 1px solid var(--line); font: .95rem/1.42 system-ui,sans-serif }
 #contents ol { margin: 0; padding: 0; list-style: none }
+#contents search { margin-bottom: 1.4rem }
+#contents label, #contents [role=status] { display: block; padding: 0 .9rem }
+#contents label { font-weight: 680 }
+#contents input { display: block; width: 100%; margin: .5rem 0; padding: .5rem; border: 1px solid var(--line); background: white; color: var(--ink); font: 1rem system-ui, sans-serif }
+#contents #results a { color: var(--link); text-decoration: underline }
 #contents a { display: block; padding: .36rem .9rem; color: var(--ink); text-decoration: none }
 #contents a:hover { color: var(--link); text-decoration: underline }
 #contents [aria-current] { color: var(--link); background: #e6efff; border-left: .2rem solid; margin-left: -.1rem }

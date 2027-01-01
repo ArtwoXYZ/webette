@@ -79,7 +79,7 @@ function demoPage(bytes: Uint8Array, demo: string) {
   // where an HTML parser treats the fallback menu as a text node.
   const page = new TextDecoder().decode(bytes)
     .replace("</head>", '<meta name="robots" content="noindex"></head>')
-    .replace(/\b(href|src|poster|data-route|data-motion|content|srcset)="([^"]*)"/g,
+    .replace(/\b(href|src|poster|data-route|data-motion|data-model|content|srcset)="([^"]*)"/g,
       (_, key: string, value: string) => {
         const path = key === "srcset" ? value.split(/,\s+/).map(url).join(", ") : url(value);
         return key + '="' + path + '"';

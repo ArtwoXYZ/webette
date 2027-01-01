@@ -5,11 +5,9 @@ const all = selector => Array.from(document.querySelectorAll(selector));
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const menu = $("#menu");
 const viewer = $("#viewer");
-const projects = all("[data-project]").map(link => ({
-  link,
-  route: link.getAttribute("href"),
-  tags: Array.from(link.querySelectorAll("[data-category]"), item => item.dataset.category),
-}));
+const search = $("#find-project");
+const modelURL = document.currentScript.dataset.model;
+const projects = [];
 let media = [];
 let mediaIndex = 0;
 let moving = false;
@@ -21,6 +19,69 @@ let pendingRoute;
 function announce(text) {
   $("#announcement").textContent = text;
 }
+
+const fold = text => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replaceAll("œ", "oe");
+
+function mediaNames(blocks) {
+  return blocks.flatMap(block => [block.name, ...mediaNames(block.subBlocks ?? [])]);
+}
+
+function searchProjects() {
+  const terms = fold(search.value).match(/[\p{L}\d]+/gu) ?? [];
+  let count = 0;
+  for (const project of projects) {
+    project.link.hidden = Boolean(selection && !project.tags.includes(selection)) ||
+      !terms.every(term => project.text.includes(term));
+    if (!project.link.hidden) count++;
+  }
+  $(".filter [role=status]").textContent = !terms.length ? "" : !count ? "Aucun projet trouvé." :
+    count === 1 ? "1 projet trouvé" : count + " projets trouvés";
+}
+
+async function loadProjects() {
+  if (!modelURL) return;
+  const response = await fetch(modelURL, { cache: "no-cache" });
+  if (!response.ok) return;
+  const model = await response.json();
+  const directory = $("#projects");
+  const tags = new Set();
+  for (const collection of model.collections) {
+    for (const entry of collection.entries) {
+      // The hub hosts the same site under /assets/portfolio/.
+      const route = new URL("." + entry.route, response.url).pathname;
+      const link = document.createElement("a");
+      link.dataset.project = "";
+      link.href = route;
+      link.textContent = entry.name;
+      directory.append(link);
+      for (const tag of entry.tags) tags.add(tag);
+      const text = fold([entry.name, entry.description, ...entry.tags, ...mediaNames(entry.blocks),
+        ...(entry.passages ?? []).map(p => p.heading + " " + p.text)].join(" "));
+      projects.push({ route, link, tags: entry.tags, text });
+    }
+  }
+  if (!projects.length) return;
+  for (const tag of [...tags].sort((a, b) => a.localeCompare(b, "fr"))) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.tag = tag;
+    button.textContent = tag;
+    $(".filter .tags").append(button);
+  }
+  $(".filter .tags").hidden = !tags.size;
+  $(".filter").hidden = directory.hidden = false;
+  document.documentElement.classList.add("indexed");
+  selectFromLocation(new URL(location.href));
+}
+
+search.addEventListener("input", searchProjects);
+search.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.isComposing) $("#projects a:not([hidden])")?.click();
+});
+menu.addEventListener("close", () => {
+  search.value = "";
+  searchProjects();
+});
 
 function glassTone(color) {
   const values = color.slice(1).match(/../g).map(pair => parseInt(pair, 16) / 255);
@@ -131,11 +192,11 @@ function selectTag(tag) {
   const index = active.findIndex(project => project.route === route);
   selection = tag;
   for (const project of projects) {
-    project.link.hidden = !active.includes(project);
     project.link.setAttribute("href", address(project.route, tag));
     if (project.route === route) project.link.setAttribute("aria-current", "page");
     else project.link.removeAttribute("aria-current");
   }
+  searchProjects();
   for (const button of all("[data-tag]")) {
     const on = button.dataset.tag === tag;
     button.setAttribute("aria-pressed", String(on));
@@ -144,6 +205,7 @@ function selectTag(tag) {
       button.setAttribute("aria-label", button.textContent + (on ? " · Enlever le filtre" : " · Filtrer les projets"));
     }
   }
+  if (index < 0) return;
   for (const arrow of all(".stage .arrow")) {
     const target = active[index + (arrow.matches(".next") ? 1 : -1)];
     arrow.hidden = index === -1 || active.length < 2;
@@ -163,13 +225,17 @@ function selectTag(tag) {
   fitTags();
 }
 
+function selectFromLocation(url) {
+  const tag = url.searchParams.get("tag") || "";
+  selectTag(matches(tag).some(p => p.route === $("#main").dataset.route) ? tag : "");
+}
+
 function mount(url) {
   const main = $("#main");
   const tone = main.style.getPropertyValue("--image").trim() || "#ecece7";
   menu.style.setProperty("--tone", tone);
   menu.style.setProperty("--menu-ink", glassTone(tone));
-  const tag = url.searchParams.get("tag") || "";
-  selectTag(matches(tag).some(p => p.route === main.dataset.route) ? tag : "");
+  if (projects.length) selectFromLocation(url);
   media = all(".work");
   resize.disconnect();
   const wall = $(".gallery");
@@ -263,6 +329,11 @@ async function visit(url, { historyStep = true, direction = 0, focus = "" } = {}
 function step(direction, instant = false) {
   const list = matches(selection);
   const index = list.findIndex(item => item.route === (pendingRoute || $("#main").dataset.route));
+  if (index < 0 && !pendingRoute) {
+    const link = $(direction > 0 ? ".stage .next[href]" : ".stage .prev[href]");
+    if (link) visit(new URL(link.href), { direction });
+    return;
+  }
   const project = list[index + direction];
   if (index < 0 || !project) return;
   const focus = document.activeElement.matches(".stage .arrow") ? (direction > 0 ? "next" : "prev") : "";
@@ -410,5 +481,7 @@ window.addEventListener("popstate", () => {
 reduced.addEventListener("change", () => motion(!reduced.matches));
 document.documentElement.classList.add("ready");
 mount(new URL(location.href));
+// The ordinary project links stay usable if the public model is disabled or unavailable.
+loadProjects().catch(() => {});
 // A font swap can change the width of every tag without resizing the footer.
 document.fonts.ready.then(fitTags);

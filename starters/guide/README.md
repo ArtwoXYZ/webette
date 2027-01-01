@@ -13,6 +13,12 @@ To start a new chapter, create another numbered folder beside these two
 and put at least one lesson folder in it. Edit `index` for the introduction.
 When you rename or remove a lesson, check any links you wrote to it.
 
+Type a word from a lesson in **Search lessons**. The links take you to
+the section where the word appears. The theme shares lesson titles,
+summaries, text, tags and media names in `webette.json`. To keep just the
+table of contents, turn off **Share site data for search and filters**
+in **Settings → Site**, then build again.
+
 ## Make it yours
 
 Change the site title and language in **Settings → Site**. Use **Test** to

@@ -18,6 +18,12 @@ Press **Test**, then **Website**. In `Projets`, create a folder called
 See **Settings → Site guide** for five short edits. You can also read them
 in [English](_guide/en) or [French](_guide/fr) in any text editor.
 
+Open the menu and type `tourner` to find the film by its file name.
+The menu uses `webette.json` for project titles, summaries, dates, tags,
+media names and the text in the details panel. Anyone can read this file.
+If you turn off **Share site data for search and filters** in **Settings →
+Site**, the project pages and arrows still work without search or filters.
+
 - The number at the start of each file or folder name sets the order.
   The rest of a picture's name describes it to people using a screen reader.
 - Add a film with `01 Film.mp4` and choose its cover with `01 Film.jpg`.
