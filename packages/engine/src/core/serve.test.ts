@@ -14,7 +14,31 @@ const options = { verbose: false, port: 0 };
 const sessions = (root: string, journal = ".webette") =>
   readdirSync(join(root, journal)).filter(name => name.startsWith("preview-"));
 
-test("serve reports the actual port, decodes assets, hides the model and returns real 404s", async () => {
+test("the preview can serve the public model without publishing its drafts or changing the last build", async () => {
+  using site = testSite({ ...files, "_templates/layout/post.hbs": '<article data-webette-text>{{#each blocks}}{{{content.html}}}{{/each}}</article>' });
+  site.configure({ site: { publicModel: true } });
+  await site.build();
+  const built = site.read("webette.json");
+  site.write("Notes/Hello/start.md", "Preview edit");
+  const handle = await serve(site.root, options, testLogger);
+  try {
+    const get = (route: string) => fetch(`http://127.0.0.1:${handle.port}${route}`);
+    const response = await get("/webette.json");
+    expect(response.status).toBe(200);
+    expect(response.headers.get("content-type")).toContain("application/json");
+    const json = await response.text();
+    expect(json).toContain("Preview edit");
+    expect(json).not.toMatch(/Not yet|Later|__webette-version/);
+    expect(await (await get("/notes/later/")).text()).toContain("Not yet");
+    expect((await get("/.webette/build/model/site.json")).status).toBe(404);
+    expect((await get("/_model/site.json")).status).toBe(404);
+  } finally {
+    await handle.stop();
+  }
+  expect(site.read("webette.json")).toBe(built);
+});
+
+test("serve reports the actual port, decodes assets, hides the working model and returns real 404s", async () => {
   using site = testSite(files);
   const handle = await serve(site.root, options, testLogger);
   try {
@@ -32,7 +56,7 @@ test("serve reports the actual port, decodes assets, hides the model and returns
     expect(await (await get("/", "HEAD")).text()).toBe("");
     expect((await get("/%zz")).status).toBe(400);
     mkdirSync(join(site.root, dir, "empty"));
-    for (const route of ["/empty/", "/missing", "/_model/site.json", "/%5fmodel/site.json", "/nginx.conf", "/.htaccess"]) {
+    for (const route of ["/empty/", "/missing", "/webette.json", "/_model/site.json", "/%5fmodel/site.json", "/nginx.conf", "/.htaccess"]) {
       expect((await get(route)).status, route).toBe(404);
     }
     expect(await (await get("/missing")).text()).toContain("Page missing");

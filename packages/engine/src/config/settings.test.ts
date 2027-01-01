@@ -37,10 +37,11 @@ test("all six groups survive a new process and undo restores inherited values", 
   await using api = await consoleApi(site.root);
   const old = await api.request();
   expect(old.values.site!.title).toBe("Paper");
+  expect(old.values.site!.publicModel).toBeFalse();
   expect(JSON.stringify(old)).not.toContain("private");
   expect(old.layouts).toContain("layout/story.hbs");
   const changes = {
-    site: { title: "Journal", url: "https://example.net", lang: "fr" },
+    site: { title: "Journal", url: "https://example.net", lang: "fr", publicModel: true },
     templates: { layout: "layout/story.hbs" },
     build: { writeHtaccess: true, prettyPrint: false },
     serve: { port: 0, includeDrafts: false },
@@ -56,6 +57,7 @@ test("all six groups survive a new process and undo restores inherited values", 
   expect(site.read("posts/first/index.html")).toContain("Journal");
   expect(site.read("posts/first/index.html")).toContain("<h2");
   expect(site.exists(".htaccess")).toBeTrue();
+  expect(JSON.parse(site.read("webette.json")).site.title).toBe("Journal");
   const preview = await serve(site.root, { verbose: false }, testLogger);
   try {
     expect(preview.port).toBeGreaterThan(0);
@@ -75,6 +77,7 @@ test("reject invalid settings, unknown paths and stale writes before touching th
   const { revision } = await api.request();
   for (const changes of [
     { site: { url: "file:///etc" } }, { site: { title: "  " } }, { site: { lang: "?" } },
+    { site: { publicModel: "yes" } },
     { templates: { layout: "../elsewhere.hbs" } }, { templates: { index: "layout/missing.hbs" } },
     { serve: { share: true } }, { serve: { port: "1000" } }, { serve: { port: 65536 } },
     { build: { outputDirName: "Posts" } }, { build: { writeHtaccess: 1 } },

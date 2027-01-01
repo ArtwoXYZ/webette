@@ -16,6 +16,7 @@ import { createTemplateFileResolver } from "../../templates/resolve-file";
 import { findPrevNextEntry } from "./prev-next";
 import { DEFAULT_PAGE_FILENAME, renderToFile, type TemplateRenderer } from "./render-to-file";
 import { normalizeRouteSlashes } from "../../../utils/path";
+import { publicPassages, type Passage } from "../../export/passages";
 
 export async function renderSite(options: {
   rootDir: string;
@@ -34,6 +35,7 @@ export async function renderSite(options: {
   siteTemplatesRoot?: string;
   includeDrafts: boolean;
   generateIndex: boolean;
+  collectPublicModel: boolean;
   layoutPartialName: string;
   accessForbiddenLayoutName: string;
   notFoundLayoutName: string;
@@ -42,7 +44,7 @@ export async function renderSite(options: {
   templateRenderer: TemplateRenderer;
   renderBaseContext: Record<string, unknown>;
   logger: Logger;
-}): Promise<{ renderedPages: number }> {
+}) {
   const {
     rootDir,
     outputDir,
@@ -64,6 +66,7 @@ export async function renderSite(options: {
   } = options;
 
   let renderedPages = 0;
+  const pages = options.collectPublicModel ? new Map<string, Passage[]>() : undefined;
 
   // Every build starts in an empty staging directory. A second page here
   // would replace an earlier page or asset, e.g. after a custom route.
@@ -83,7 +86,17 @@ export async function renderSite(options: {
         kind: "duplicateRoute", ...params,
       });
     }
-    return renderToFile({ templateRenderer, context, targetDir, fileName, formatHtml, writeIfChanged });
+    const entry = context.entry as Entry | undefined;
+    return renderToFile({
+      templateRenderer, context, targetDir, fileName, writeIfChanged,
+      formatHtml(html, filePath) {
+        // Capture the theme's text before formatting, without reading the page back.
+        if (pages && fileName === DEFAULT_PAGE_FILENAME && entry?.route && !entry.isDraft && !entry.isUnlisted) {
+          pages.set(entry.route, entry.blocks ? publicPassages(html) : []);
+        }
+        return formatHtml(html, filePath);
+      },
+    });
   };
 
   const layoutNameFor = parseTemplateName;
@@ -311,5 +324,5 @@ export async function renderSite(options: {
     await writeRenderedPage(notFoundContext, outputDir, "404.html");
   }
 
-  return { renderedPages };
+  return { renderedPages, pages };
 }

@@ -51,6 +51,7 @@ const fields: Record<string, Record<string, (v: unknown) => boolean>> = {
     author: text,
     lang: v => typeof v === "string" && /^[a-z]{2,8}(-[a-z0-9]{1,8})*$/i.test(v),
     url: siteUrl,
+    publicModel: bool,
   },
   templates: { layout, index: layout },
   build: { generateIndex: bool, prettyPrint: bool, protectAssets: bool, writeHtaccess: bool, writeNginxSample: bool },
@@ -158,6 +159,7 @@ export async function editSettings(
     site: {
       title: String(site?.title ?? "My Webette site"), author: String(site?.author ?? ""),
       lang: String(site?.lang ?? "en"), url: String(site?.url ?? ""),
+      publicModel: site?.publicModel === true,
     },
     templates: { index: templates.default.index, layout: templates.default.layout },
     build: {

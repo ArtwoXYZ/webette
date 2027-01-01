@@ -8,6 +8,7 @@
 export { build } from "./core/build";
 export { inventory, reviewBuild } from "./core/build/public";
 export type { BuildOptions, BuildReport, BuildResult } from "./core/build";
+export type { PublicModel } from "./core/export/public-model";
 
 export { serve } from "./core/serve";
 export type { ServeOptions, ServeHandle } from "./core/serve";
