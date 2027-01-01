@@ -253,6 +253,12 @@ function mergeEnv(defaults: WebetteEnv, overrides: WebetteEnvOverrides, warnings
       : {}),
   };
 
+  // The logger can open a file before the first render, even when a preview fails.
+  const logs = logging.dirName.replaceAll("\\", "/").toLowerCase() + "/";
+  const output = build.outputDirName.replaceAll("\\", "/").toLowerCase() + "/";
+  if (logs.startsWith(output) || output.startsWith(logs)) {
+    throw new Error("Choose separate folders for the generated site and the journal.");
+  }
   return { logging, serve, build, templates: defaults.templates };
 }
 

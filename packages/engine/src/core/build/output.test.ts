@@ -9,27 +9,27 @@ const first = new Date("2025-01-02T03:04:05Z");
 const next = new Date("2026-02-03T04:05:06Z");
 const note = "Notes/Hello/start.md";
 const html = "notes/hello/index.html";
-const model = "_model/entries/notes/hello.json";
+const model = "entries/notes/hello.json";
 
 test("replace-all saves the last successful pages and dates until the next render succeeds", async () => {
   using site = testSite({ [note]: "One" });
   site.tool({ build: { overwrite: "replace-all", writeNginxSample: true } });
   await site.build({ now: first });
   const before = site.read(html);
-  const oldModel = site.read(model);
+  const oldModel = site.readModel(model);
   site.write("_public/old-page.txt", "Remove me after success");
   site.write(note, "Two");
   site.write("_templates/layout/post.hbs", "{{#if}}");
   await expect(site.build({ now: next })).rejects.toThrow();
   expect(site.read(html)).toBe(before);
-  expect(site.read(model)).toBe(oldModel);
+  expect(site.readModel(model)).toBe(oldModel);
   expect(site.exists("old-page.txt")).toBeTrue();
   site.write("_templates/layout/post.hbs", "{{#each blocks}}{{{content.html}}}{{/each}}");
   await site.build({ now: next });
   expect(site.read(html)).toContain("Two");
   expect(site.exists("old-page.txt")).toBeFalse();
-  expect(JSON.parse(site.read(model))).toMatchObject({ createdAt: first.toISOString(), updatedAt: next.toISOString() });
-  expect(site.read("nginx.conf")).not.toContain(site.root);
+  expect(JSON.parse(site.readModel(model))).toMatchObject({ createdAt: first.toISOString(), updatedAt: next.toISOString() });
+  expect(await Bun.file(join(site.root, ".webette/build/nginx.conf")).text()).not.toContain(site.root);
   expect(readdirSync(site.root).filter(name => name.startsWith(".webette-build-"))).toEqual([]);
 });
 
@@ -45,7 +45,7 @@ test("model-only and structure-only runs leave the pages and static files untouc
     await site.build(options);
     expect(site.read(html)).toBe(before);
     expect(site.read("static/logo.txt")).toBe("Old");
-    expect(site.exists(model)).toBeTrue();
+    expect(await Bun.file(join(site.model, model)).exists()).toBeTrue();
   }
 });
 
@@ -86,17 +86,17 @@ test("none refuses an existing output, nested output folders stay out of the sca
   await expect(site.build()).rejects.toThrow();
   site.tool({ build: { overwrite: "replace-files", outputDirName: "out/site" } });
   await site.build();
-  const data = await Bun.file(join(site.root, "out/site/_model/site.json")).json();
+  const data = await Bun.file(join(site.model, "site.json")).json();
   expect(data.collections.map((item: any) => item.slug)).toEqual(["notes"]);
 });
 
-test("failed previews do not replace pages, model or assets and unchanged pages retain their date", async () => {
+test("failed incremental builds do not replace pages, model or assets and unchanged pages retain their date", async () => {
   using site = testSite({ [note]: "One", "_templates/assets/logo.txt": "Old" });
   site.tool({ build: { overwrite: "replace-files" } });
   site.configure({ templates: { root: "_templates", assets: { dir: "assets", publicBase: "/static" } } });
   await site.build({ now: first });
   const before = site.read(html);
-  const oldModel = site.read(model);
+  const oldModel = site.readModel(model);
   const date = Bun.file(join(site.output, html)).lastModified;
   await site.build({ now: next });
   expect(Bun.file(join(site.output, html)).lastModified).toBe(date);
@@ -105,6 +105,6 @@ test("failed previews do not replace pages, model or assets and unchanged pages 
   site.write("_templates/layout/post.hbs", "{{#if}}");
   await expect(site.build({ now: next })).rejects.toThrow();
   expect(site.read(html)).toBe(before);
-  expect(site.read(model)).toBe(oldModel);
+  expect(site.readModel(model)).toBe(oldModel);
   expect(site.read("static/logo.txt")).toBe("Old");
 });

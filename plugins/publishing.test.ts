@@ -62,8 +62,9 @@ test("RSS selects collections, respects publication dates and never leaks drafts
   });
   const base = { site, plugins: plugins("entry-dates", "rss"), tags: { generatePages: false } };
   blog.configure({ ...base, pluginConfig: { rss: { collections: ["posts"] } } });
-  await blog.build({ now, liveReload: true });
-  const text = blog.read("feed.xml");
+  await using preview = await blog.preview({ now });
+  await preview.render();
+  const text = preview.read("feed.xml");
   expect(text).toContain('<rss version="2.0"');
   expect(text).toContain("<title>Rock &amp; ink</title>");
   expect(text).toContain("<title>Nature &amp; &lt;cities&gt;</title>");

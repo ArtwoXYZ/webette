@@ -15,7 +15,7 @@ import { checkLocalPath } from "../utils/fs";
 import { editSettings, SettingsChanged } from "../config/settings";
 import { loadConfigFile } from "../config/site";
 import { getEnv } from "../config/env";
-import { build, type BuildOptions, type BuildReport } from "./build";
+import { build, type BuildOptions, type BuildReport, type BuildResult } from "./build";
 import { serve, type ServeHandle, type ServeOptions } from "./serve";
 import { createProjectLogger, ReportedError, type Logger } from "../logging/logger";
 import { loadVersion } from "../version";
@@ -44,8 +44,7 @@ export type BuildSummary = {
   at: string;
   durationMs: number;
   errors: string[];
-  outputDir: string;
-} & ({ ok: true; report: BuildReport } | { ok: false; problem?: SiteProblem });
+} & ({ ok: true; report: BuildReport; outputDir: string | null; exportDir: string } | { ok: false; problem?: SiteProblem });
 
 interface ApiState {
   activeSite: string | null;
@@ -302,7 +301,7 @@ export async function startApiServer(
       return state.activeSite === rootDir
         ? fail(
           "serve_already_running",
-          "A serve is running on this site; concurrent writes to the output are not allowed. POST /stop first.",
+          "Stop the preview with POST /stop before building.",
           409
         )
         : fail(
@@ -317,12 +316,12 @@ export async function startApiServer(
     const at = new Date().toISOString();
     const errors: string[] = [];
     let problem: SiteProblem | undefined;
-    let report: BuildReport | undefined;
+    let result: BuildResult | undefined;
 
     let logger: Logger | undefined;
     try {
       logger = await siteLogger(rootDir, "build");
-      report = await build(rootDir, { verbose, ...buildOptions }, logger);
+      result = await build(rootDir, { verbose, ...buildOptions }, logger);
     } catch (error) {
       errors.push(error instanceof Error ? error.message : String(error));
       problem = siteProblem(error);
@@ -333,10 +332,13 @@ export async function startApiServer(
 
     const summary: BuildSummary = {
       at,
-      ...(report ? { ok: true, report } : { ok: false, problem }),
+      ...(result ? {
+        ok: true,
+        outputDir: result.outputDir, exportDir: result.exportDir,
+        report: { pages: result.pages, draftsSkipped: result.draftsSkipped },
+      } : { ok: false, problem }),
       durationMs: Math.round(performance.now() - startedAt),
       errors,
-      outputDir: path.join(rootDir, toolEnv.build.outputDirName),
     };
     state.lastBuild = summary;
     return ok(summary);

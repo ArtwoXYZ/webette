@@ -1,6 +1,6 @@
 /** A typo must never turn a config error into a successful, empty build. */
 import { expect, test } from "bun:test";
-import { existsSync, realpathSync } from "node:fs";
+import { existsSync, readdirSync, realpathSync } from "node:fs";
 import { join } from "node:path";
 import { cli, testSite } from "./test-site";
 
@@ -94,3 +94,50 @@ test("entry layouts stay in their own collection when page names repeat", async 
   expect(site.read("photos/welcome/index.html")).toContain("Photo layout");
   expect(site.read("welcome/index.html")).toContain("Home page");
 });
+
+test("the CLI exports separately and never enables drafts in build", async () => {
+  using site = testSite({ "Public/start.md": "First", "Draft/text.md": "Secret", "Draft/draft.webt": "" });
+  site.tool({ build: { includeDrafts: true } });
+  expect((await cli(["build", "."], site.root)).code).toBe(0);
+  expect(site.exists("draft")).toBeFalse();
+  expect(site.exists("_model")).toBeFalse();
+  const saved = site.readModel("root-entries/public.json");
+  site.write("Public/start.md", "Edited");
+  for (const flag of ["--export-model-only", "--skip-content"]) {
+    expect((await cli(["build", ".", flag], site.root)).code).toBe(0);
+    const exported = await Bun.file(join(site.root, ".webette/export/root-entries/public.json")).text();
+    expect(exported.includes("Edited")).toBe(flag === "--export-model-only");
+    expect(site.readModel("root-entries/public.json")).toBe(saved);
+    expect(site.read("public/index.html")).toContain("First");
+  }
+}, 15000);
+
+test.skipIf(process.platform === "win32")("the CLI removes previews on SIGINT and SIGTERM", async () => {
+  using site = testSite({ "Draft/start.md": "Secret", "Draft/draft.webt": "", "_public/keep.txt": "Previous" });
+  site.tool({ build: { overwrite: "none" } });
+  for (const [signal, flag, status] of [["SIGINT", "--include-drafts", 200], ["SIGTERM", "--no-include-drafts", 404]] as const) {
+    const child = Bun.spawn([process.execPath, join(import.meta.dir, "../cli.ts"), "serve", ".", flag, "--port", "0"], {
+      cwd: site.root, stdout: "pipe", stderr: "pipe", timeout: 8000, killSignal: "SIGKILL",
+    });
+    try {
+      let log = "";
+      for await (const chunk of child.stdout) {
+        log += new TextDecoder().decode(chunk);
+        const port = log.match(/localhost:(\d+)/)?.[1];
+        if (!port) continue;
+        const response = await fetch(`http://127.0.0.1:${port}/draft/`);
+        expect(response.status).toBe(status);
+        await response.text();
+        break;
+      }
+      expect(log).toContain("localhost:");
+      child.kill(signal);
+      expect(await child.exited).toBe(0);
+      expect(readdirSync(join(site.root, ".webette")).some(name => name.startsWith("preview-"))).toBeFalse();
+      expect(site.read("keep.txt")).toBe("Previous");
+      expect(site.exists("draft")).toBeFalse();
+    } finally {
+      if (child.exitCode === null) child.kill("SIGKILL");
+    }
+  }
+}, 20000);

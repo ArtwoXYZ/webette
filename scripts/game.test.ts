@@ -2,8 +2,7 @@
 import { expect, test } from "bun:test";
 import { cpSync, renameSync, rmSync, symlinkSync } from "node:fs";
 import { join } from "node:path";
-import { createPreviewBuilder } from "../packages/engine/src/core/build";
-import { testLogger, testSite } from "../packages/engine/src/core/test-site";
+import { testSite } from "../packages/engine/src/core/test-site";
 import { Journey } from "../starters/game/_templates/assets/journey.js";
 
 const source = join(import.meta.dir, "../starters/game");
@@ -77,8 +76,8 @@ test("Test shows the source and disconnected scenes, then follows a file edit an
     "index/02 Morning/01 Bell.txt": "Ring\n@end Morning",
     "_media/Quai bleu.webp": "original",
   });
-  const preview = createPreviewBuilder(site.root, { verbose: false, liveReload: true }, testLogger);
-  const home = () => site.read("index.html");
+  await using preview = await site.preview();
+  const home = () => preview.read("index.html");
   await preview.render();
   expect(home()).toContain("showSceneMap");
   expect(readStory(home()).fr.scenes[1].problem).toBe("unreachable");
@@ -88,14 +87,15 @@ test("Test shows the source and disconnected scenes, then follows a file edit an
   site.write("_media/Art/marker.txt", "");
   renameSync(join(site.root, "_media/Quai bleu.webp"), join(site.root, "_media/Art/Quai bleu.webp"));
   await preview.render();
-  expect(site.read("assets/media/Quai bleu.webp")).toBe("original");
+  expect(preview.read("assets/media/Quai bleu.webp")).toBe("original");
   expect(readStory(home()).fr.scenes[0].lines[0].text).toBe("The pier");
   site.write("_media/Art/Quai bleu.webp", "new");
   await preview.render();
-  expect(site.read("assets/media/Quai bleu.webp")).toBe("new");
+  expect(preview.read("assets/media/Quai bleu.webp")).toBe("new");
   await site.build();
-  expect(home()).not.toContain("showSceneMap");
-  expect(home()).toContain("Quai%20bleu.webp");
+  expect(site.read("index.html")).not.toContain("showSceneMap");
+  expect(site.read("index.html")).toContain("Quai%20bleu.webp");
+  expect(home()).toContain("showSceneMap");
 });
 
 test("the author gets the source of a mistake and the last working build stays playable", async () => {

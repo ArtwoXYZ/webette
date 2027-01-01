@@ -6,7 +6,7 @@
  *   bun run check:tutorial --accept   # record the current output as the reference
  *
  * The build runs with a fixed clock and in UTC, and starts from an empty
- * `_public/`, so the same sources always give the same output.
+ * output and history, so the same sources always give the same output.
  */
 
 process.env.TZ = "UTC";
@@ -18,6 +18,7 @@ import { openTutorial } from "../packages/app/src/shared/tutorial";
 import * as path from "node:path";
 import { checkPages } from "./check-sites";
 import { buildClean } from "./site-build";
+import { checkLocalPath } from "../packages/engine/src/utils/fs";
 import { loadSharp } from "../packages/engine/src/core/block-types/image/sharp-loader";
 import { diffReference, formatReference, type OutputFile } from "./tutorial-reference";
 
@@ -60,6 +61,8 @@ async function checkFirstLesson(output: string, locale: "fr" | "en") {
     return targets;
   };
   const home = await page("/");
+  assert(!await Bun.file(path.join(output, "_model/site.json")).exists());
+  assert(!home.includes("data-webette-preview"));
   assert(home.includes(`<html lang="${locale}">`));
   const start = fr ? "/playground/changer-un-mot/" : "/playground/change-a-word/";
   assert.deepEqual(links(home, "main a.button"), [start]);
@@ -84,6 +87,9 @@ if (!(await loadSharp())) {
   process.exit(1);
 }
 
+if (await checkLocalPath(siteDir, ".webette/build/files.json")) {
+  await rm(path.join(siteDir, ".webette", "build"), { recursive: true });
+}
 await rm(outputDir, { recursive: true, force: true });
 await buildClean(siteDir, { now: buildClock });
 const { pages, links, external } = await checkPages(outputDir);

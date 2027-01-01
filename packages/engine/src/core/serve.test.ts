@@ -1,6 +1,6 @@
 /** Run the preview against a temporary site. No network sharing or fixed ports. */
 import { expect, test } from "bun:test";
-import { mkdirSync, renameSync, rmSync, symlinkSync } from "node:fs";
+import { existsSync, readdirSync, mkdirSync, renameSync, rmSync, symlinkSync } from "node:fs";
 import { join } from "node:path";
 import { serve } from "./serve";
 import { testLogger, testSite } from "./test-site";
@@ -11,6 +11,8 @@ const files = {
   "Notes/Later/article.md": "Not yet",
 };
 const options = { verbose: false, port: 0 };
+const sessions = (root: string, journal = ".webette") =>
+  readdirSync(join(root, journal)).filter(name => name.startsWith("preview-"));
 
 test("serve reports the actual port, decodes assets, hides the model and returns real 404s", async () => {
   using site = testSite(files);
@@ -21,23 +23,28 @@ test("serve reports the actual port, decodes assets, hides the model and returns
     expect(await (await get("/")).text()).toContain("__webette-version");
     expect(await (await get("/notes/hello/")).text()).toContain("First post");
     expect(await (await get("/notes/later/")).text()).toContain("Not yet");
-    site.write("_public/Été en ville.txt", "été");
+    expect(existsSync(site.output)).toBeFalse();
+    expect(sessions(site.root)).toHaveLength(1);
+    const dir = join(".webette", sessions(site.root)[0]!, "site");
+    site.write(join(dir, "Été en ville.txt"), "été");
     expect(await (await get("/%C3%89t%C3%A9%20en%20ville.txt")).text()).toBe("été");
     expect((await get("/", "POST")).status).toBe(405);
     expect(await (await get("/", "HEAD")).text()).toBe("");
     expect((await get("/%zz")).status).toBe(400);
-    mkdirSync(join(site.output, "empty"));
+    mkdirSync(join(site.root, dir, "empty"));
     for (const route of ["/empty/", "/missing", "/_model/site.json", "/%5fmodel/site.json", "/nginx.conf", "/.htaccess"]) {
       expect((await get(route)).status, route).toBe(404);
     }
     expect(await (await get("/missing")).text()).toContain("Page missing");
     if (process.platform !== "win32") {
-      symlinkSync(join(site.root, "webette.config.ts"), join(site.output, "private.txt"));
+      symlinkSync(join(site.root, "webette.config.ts"), join(site.root, dir, "private.txt"));
       expect((await get("/private.txt")).status).toBe(404);
     }
   } finally {
     await Promise.all([handle.stop(), handle.stop()]);
   }
+  expect(sessions(site.root)).toEqual([]);
+  expect(existsSync(site.output)).toBeFalse();
 });
 
 test("serve can exclude drafts and recovers after an invalid edit without a rebuild loop", async () => {
@@ -100,7 +107,7 @@ test("a page sees its own next save and detaches when its preview stops or a por
     const initial = stamp(page)!;
     expect(initial).toBeTruthy();
     expect(page.match(/<script data-webette-preview/g)).toHaveLength(1);
-    expect(stamp(first.read("home/index.html"))).toBeUndefined();
+    expect(existsSync(first.output)).toBeFalse();
     const checking = watch(initial);
     first.write("Home/text.md", "Café de l’été");
     current = await (await checking).text();
@@ -131,3 +138,50 @@ test("a page sees its own next save and detaches when its preview stops or a por
   await first.build();
   expect(first.read("home/index.html")).not.toContain("data-webette-preview");
 }, 12000);
+
+test("failed starts, reloads and Stop leave a custom build and its history unchanged", async () => {
+  using site = testSite(files);
+  const output = "out/site";
+  const journal = ".local/data";
+  site.tool({ build: { outputDirName: output, overwrite: "none" }, logging: { dirName: journal }, serve: { watcherDebounceMs: 40 } });
+  const result = await site.build();
+  const published = join(site.root, output);
+  const receipt = join(site.root, journal, "build/files.json");
+  const targets = [join(published, "notes/hello/index.html"), join(result.exportDir, "site.json"), receipt];
+  const snapshot = () => Promise.all(targets.map(async path => {
+    const file = Bun.file(path);
+    return { text: await file.text(), time: file.lastModified };
+  }));
+  const before = await snapshot();
+  const assertUnchanged = async () => {
+    expect(await snapshot()).toEqual(before);
+    expect(existsSync(join(published, "notes/later"))).toBeFalse();
+    expect(existsSync(site.output)).toBeFalse();
+  };
+
+  site.write("_templates/layout/post.hbs", "{{#if}}");
+  await expect(serve(site.root, options, testLogger)).rejects.toThrow();
+  expect(sessions(site.root, journal)).toEqual([]);
+  await assertUnchanged();
+  site.write("_templates/layout/post.hbs", "{{#each blocks}}{{{content.html}}}{{/each}}");
+  const handle = await serve(site.root, options, testLogger);
+  try {
+    const get = async (route: string) => (await fetch(`http://127.0.0.1:${handle.port}/${route}`)).text();
+    expect(await get("notes/later/")).toContain("Not yet");
+    await expect(serve(site.root, { ...options, port: handle.port }, testLogger)).rejects.toThrow();
+    expect(sessions(site.root, journal)).toHaveLength(1);
+    const stamp = await get("__webette-version");
+    site.write("Notes/Hello/start.md", "Edited during Test");
+    const until = Date.now() + 4500;
+    while (await get("__webette-version") === stamp && Date.now() < until) await Bun.sleep(50);
+    expect(await get("notes/hello/")).toContain("Edited during Test");
+    site.write("_templates/layout/post.hbs", "{{#if}}");
+    await Bun.sleep(250);
+    expect(await get("notes/hello/")).toContain("Edited during Test");
+    await assertUnchanged();
+  } finally {
+    await handle.stop();
+  }
+  expect(sessions(site.root, journal)).toEqual([]);
+  await assertUnchanged();
+}, 15000);

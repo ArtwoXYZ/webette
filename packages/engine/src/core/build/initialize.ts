@@ -13,13 +13,14 @@ import { resolveTemplatesConfig } from '../templates/config'
 import { writeIfChanged as writeIfChangedFs } from '../../utils/fs'
 import { createExpectedOutputsRegistry } from './utils/prune'
 import type { Logger } from '../../logging/logger'
-import type { BuildOptions, BuildConfig } from './types'
+import type { PreviewOptions, BuildConfig } from './types'
 import { readTagsConfig, normalizeAssetsBase, parseTemplateName } from './types'
 
 export async function initializeBuild(
   rootDir: string,
-  options: BuildOptions,
+  options: PreviewOptions,
   logger: Logger,
+  preview?: BuildConfig['preview'],
 ): Promise<BuildConfig> {
   const scoped = logger.child('build')
 
@@ -35,7 +36,7 @@ export async function initializeBuild(
   const buildTime = options.now ?? new Date()
   const prettyPrint =
     typeof options.prettyPrint === 'boolean' ? options.prettyPrint : toolEnv.build.prettyPrint
-  const includeDrafts = options.liveReload
+  const includeDrafts = preview
     ? (options.includeDrafts ?? toolEnv.build.includeDrafts)
     : false
   const generateIndex =
@@ -135,17 +136,19 @@ export async function initializeBuild(
     typeof options.readContent === 'boolean' ? options.readContent : toolEnv.build.readContent
 
   const outputDir = path.join(rootDir, toolEnv.build.outputDirName)
-  const overwrite: 'replace-all' | 'replace-files' | 'none' =
-    options.liveReload === true
-      ? 'replace-files'
-      : toolEnv.build.overwrite as 'replace-all' | 'replace-files' | 'none'
-
+  const overwrite = toolEnv.build.overwrite
+  const journalDir = path.join(rootDir, toolEnv.logging.dirName)
+  const only = !readContent || (options.exportModel?.only ?? toolEnv.build.exportModel.only)
+  if (preview && only) throw new Error("A preview needs HTML. Enable content reading and turn off model-only export.")
+  // A structure-only export has different fingerprints. Never use it to date a page.
   const exportModel = {
-    dir: path.join(outputDir, '_model'),
-    only: !readContent || (options.exportModel?.only ?? toolEnv.build.exportModel.only),
+    dir: only ? path.join(journalDir, 'export') : path.join(journalDir, 'build', 'model'),
+    only,
   }
 
   return {
+    preview,
+    journalDir,
     rootDir,
     options,
     scoped,

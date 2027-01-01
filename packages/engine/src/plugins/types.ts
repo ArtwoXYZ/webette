@@ -18,7 +18,6 @@ import type { SharpModule } from "../core/block-types/image/sharp-loader";
  * - `context` — extra data merged on top of `renderBaseContext`; `layoutName` always wins.
  *
  * Returns `true` if the file was written (content changed), `false` otherwise.
- * Also calls `addExpectedOutput` internally so pruneOrphans keeps the page.
  */
 export type RenderPage = (opts: {
   route: string
@@ -31,7 +30,9 @@ export type PluginContext = {
   env: WebetteEnv;
   logger: Logger;
   readContent: boolean;
+  /** Working folders for this render. The JSON is ready when templates are extended. */
   exportDir: string;
+  outputDir: string;
   preview: boolean;
   modelOnly: boolean;
   /** Reuse the image library shipped with the console, if available. */
@@ -39,6 +40,7 @@ export type PluginContext = {
   /** Add a new file to this build, with a path relative to the output folder. */
   writeOutput: (relativePath: string, content: string | Uint8Array) => Promise<void>;
   pluginId: string;
+  /** Check that a file or directory written directly exists in this render. */
   addExpectedOutput: (relativePath: string) => void;
   addExpectedDir: (relativeDir: string) => void;
   /**
@@ -62,6 +64,9 @@ export type PluginContext = {
 
 type LocalState = { readState: () => Promise<unknown> };
 export type PublishedContext = Pick<PluginContext, "pluginId" | "rootDir" | "logger" | "thisPluginConfig"> & LocalState & {
+  /** Final folders, after the pages and the model have both been installed. */
+  outputDir: string;
+  exportDir: string;
   sitemap: readonly SitemapUrl[];
   saveState: (value: unknown) => Promise<void>;
 };

@@ -1,8 +1,11 @@
-/** Deliver one newly rendered tree to a new folder outside the author's project. */
-import { constants } from "node:fs";
-import { copyFile, mkdir, readdir, realpath, stat } from "node:fs/promises";
+/** Only files from a complete build may be reviewed for publication. */
+import { createHash } from "node:crypto";
+import { constants, createReadStream } from "node:fs";
+import { chmod, copyFile, lstat, mkdir, readdir, readFile, realpath, rm } from "node:fs/promises";
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
-import { rmWithRetries } from "../../utils/fs";
+import { getEnv } from "../../config/env";
+import { checkLocalPath } from "../../utils/fs";
+import { checkOutputName } from "../../utils/path";
 
 export async function checkDestination(rootDir: string, destination: string) {
   const source = await realpath(rootDir);
@@ -14,34 +17,89 @@ export async function checkDestination(rootDir: string, destination: string) {
   return target;
 }
 
-const privateFiles = new Set(["_model", "_templates", "_plugins", "nginx.conf", "webette.config.ts", "webette.settings.json"]);
+const privateNames = new Set([
+  "_model", "_templates", "_plugins", "_guide", "_starter", "_public",
+  "webette.config.ts", "webette.settings.json", "webette.tool.ts",
+  "logs.jsonl", "settings.previous.json", "nginx.conf",
+]);
 
-async function copyTree(from: string, to: string) {
-  for (const item of await readdir(from, { withFileTypes: true })) {
-    const name = item.name.toLowerCase();
-    if (name.startsWith(".") || name.endsWith(".log") || privateFiles.has(name)) continue;
-    const source = join(from, item.name);
-    const target = join(to, item.name);
-    if (item.isDirectory()) {
-      await mkdir(target);
-      await copyTree(source, target);
-    } else if (item.isFile()) {
-      await copyFile(source, target, constants.COPYFILE_EXCL);
-    } else {
-      throw new Error("Unexpected link or special file in site output.");
-    }
-  }
+export function privateName(name: string) {
+  const lower = name.toLowerCase();
+  return lower.startsWith(".") || lower.endsWith(".log") || lower.endsWith(".webt") || privateNames.has(lower);
 }
 
-export async function copyPublicFiles(from: string, to: string) {
-  const index = await stat(join(from, "index.html")).catch(() => undefined);
-  if (!index?.isFile()) throw new Error("The site needs a home page before it can be published.");
-  // mkdir is exclusive. Never remove a folder that was already there.
-  await mkdir(to);
-  try {
-    await copyTree(from, to);
-  } catch (error) {
-    await rmWithRetries(to, { recursive: true, force: true });
-    throw error;
+/** Theme assets and plugin files follow the same rules as generated pages. */
+export async function cleanOutput(root: string, htaccess: boolean) {
+  async function visit(dir: string) {
+    for (const item of await readdir(dir, { withFileTypes: true })) {
+      const file = join(dir, item.name);
+      if (!item.isDirectory() && !item.isFile()) throw new Error(`Unexpected link or special file: ${file}`);
+      if (htaccess && dir === root && item.isFile() && item.name === ".htaccess") continue;
+      if (privateName(item.name)) await rm(file, { recursive: true });
+      else {
+        checkOutputName(item.name);
+        if (item.isDirectory()) await visit(file);
+      }
+    }
   }
+  await visit(root);
+}
+
+/** Hash the actual bytes of the review, including large media, without loading a whole site into memory. */
+export function inventory(root: string) {
+  return listFiles(root);
+}
+
+async function listFiles(root: string, snapshot?: string) {
+  const entries: [string, string][] = [];
+  // OpenSSH copies local modes. Only the snapshot inside the private review needs public access.
+  const setModes = snapshot && process.platform !== "win32";
+  async function visit(dir: string, prefix: string) {
+    if (!(await lstat(dir)).isDirectory()) throw new Error(`Expected a folder: ${dir}`);
+    if (snapshot) {
+      await mkdir(join(snapshot, prefix));
+      if (setModes) await chmod(join(snapshot, prefix), 0o755);
+    }
+    for (const item of await readdir(dir, { withFileTypes: true })) {
+      const file = join(dir, item.name);
+      const name = prefix + item.name;
+      if (name !== ".htaccess" || !item.isFile()) {
+        checkOutputName(item.name);
+        if (privateName(item.name)) throw new Error(`Private file in the build: ${name}`);
+      }
+      if (item.isDirectory()) await visit(file, name + "/");
+      else if (item.isFile()) {
+        const target = snapshot ? join(snapshot, name) : file;
+        if (snapshot) {
+          await copyFile(file, target, constants.COPYFILE_EXCL);
+          if (setModes) await chmod(target, 0o644);
+        }
+        const hash = createHash("sha256");
+        for await (const chunk of createReadStream(target)) hash.update(chunk);
+        entries.push([name, hash.digest("hex")]);
+      } else throw new Error(`Unexpected link or special file: ${file}`);
+    }
+  }
+  await visit(root, "");
+  return Object.fromEntries(entries);
+}
+
+/** No site code runs here. An old preview, an extra file or a changed page needs another Build. */
+export async function reviewBuild(rootDir: string, snapshot: string) {
+  const { env } = await getEnv();
+  const output = env.build.outputDirName;
+  checkOutputName(output);
+  const record = join(env.logging.dirName, "build", "files.json");
+  if (!(await checkLocalPath(rootDir, record))?.isFile() ||
+      !(await checkLocalPath(rootDir, output))?.isDirectory()) throw new Error("Build the site first.");
+  const saved = JSON.parse(await readFile(join(rootDir, record), "utf8"));
+  if (saved?.output !== output || !saved.files || !Object.hasOwn(saved.files, "index.html")) {
+    throw new Error("Build the site with a home page first.");
+  }
+  const files = await listFiles(join(rootDir, output), await checkDestination(rootDir, snapshot));
+  if (Object.keys(files).length !== Object.keys(saved.files).length ||
+      Object.entries(files).some(([name, hash]) => saved.files[name] !== hash)) {
+    throw new Error("The generated files have changed. Build the site again.");
+  }
+  return { files, output };
 }

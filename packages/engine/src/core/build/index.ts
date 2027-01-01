@@ -1,18 +1,21 @@
 /** Build the site, then report only the version that actually reached the output. */
+import { mkdir, mkdtemp } from 'node:fs/promises'
+import { join } from 'node:path'
+import { getEnv } from '../../config/env'
 import type { Logger } from '../../logging/logger'
+import { checkLocalPath, rmWithRetries } from '../../utils/fs'
 import { loadPreviousState, entryChanges } from '../export/history'
 import { runOnBuilt } from '../../plugins/runner'
 import { initializeBuild } from './initialize'
 import { loadAndInitPlugins } from './plugins'
 import { scanAndValidate } from './scan'
 import { withBuildOutput } from './output'
-import { checkDestination, copyPublicFiles } from './public'
 import { resolveAndTransform } from './transform'
 import { renderAndFinalize } from './finalize'
 import { PreviewCache, PreviewPass } from './preview-cache'
-import type { BuildConfig, BuildOptions, BuildReport } from './types'
+import type { BuildConfig, BuildOptions, BuildResult, PreviewOptions } from './types'
 
-export type { BuildOptions, BuildReport } from './types'
+export type { BuildOptions, BuildReport, BuildResult, PreviewOptions } from './types'
 
 async function renderVersion(working: BuildConfig, history: string) {
   const previous = await loadPreviousState(history)
@@ -27,51 +30,55 @@ async function renderVersion(working: BuildConfig, history: string) {
   }
 }
 
-/** Build only the files for visitors, leaving any preview and external services alone. */
-export async function buildPublic(rootDir: string, destination: string, logger: Logger): Promise<BuildReport> {
-  const target = await checkDestination(rootDir, destination)
+/** Keep all temporary paths on the site's drive, even when Windows uses a different drive for TEMP. */
+export async function createPreviewBuilder(rootDir: string, options: PreviewOptions, logger: Logger) {
+  const { env } = await getEnv()
+  await checkLocalPath(rootDir, env.logging.dirName)
+  const journal = join(rootDir, env.logging.dirName)
+  await mkdir(journal, { recursive: true })
+  const folder = await mkdtemp(join(journal, 'preview-'))
+  const cache = new PreviewCache()
+  const outputDir = join(folder, 'site')
+  const exportDir = join(folder, 'model')
+  async function clear() {
+    cache.clear()
+    await rmWithRetries(folder, { recursive: true, force: true })
+  }
+  return {
+    outputDir, exportDir, clear, [Symbol.asyncDispose]: clear,
+    async render() {
+      const config = await initializeBuild(rootDir, { ...options, quiet: true }, logger, new PreviewPass(cache))
+      const { report, changes } = await withBuildOutput(config, renderVersion, folder)
+      config.scoped.info('serve.rendered', { path: outputDir, ...report, ...changes })
+      return report
+    },
+  }
+}
+
+/** Repository archives use disposable sites. Keep packaging time and external services out of them. */
+export async function buildForArchive(rootDir: string, logger: Logger) {
   const config = await initializeBuild(rootDir, {
     verbose: false, readContent: true, exportModel: { only: false },
     writeHtaccess: false, writeNginxSample: false,
   }, logger)
-  return withBuildOutput(config, async working => {
-    // A copy does not save its model. Keep its temporary timestamps out of
-    // the sitemap so publishing twice can report an unchanged site.
-    working.unsavedDates = new Set()
-    const { report } = await renderVersion(working, config.exportModel.dir)
-    await copyPublicFiles(working.outputDir, target)
-    return report
-  }, { temporary: true })
+  config.unsavedDates = new Set()
+  await withBuildOutput(config, renderVersion)
+  return config.outputDir
 }
 
-export function createPreviewBuilder(rootDir: string, options: BuildOptions, logger: Logger) {
-  const cache = new PreviewCache()
-  const live = { ...options, liveReload: true, quiet: true }
-  return {
-    render: () => buildLocal(rootDir, live, logger, new PreviewPass(cache)),
-    clear: () => cache.clear(),
-  }
-}
-
-export function build(rootDir: string, options: BuildOptions, logger: Logger) {
-  return buildLocal(rootDir, options, logger)
-}
-
-async function buildLocal(rootDir: string, options: BuildOptions, logger: Logger, preview?: PreviewPass): Promise<BuildReport> {
+export async function build(rootDir: string, options: BuildOptions, logger: Logger): Promise<BuildResult> {
   const start = performance.now()
   if (!options.quiet) logger.info('build.started', { rootDir })
   const config = await initializeBuild(rootDir, options, logger)
-  config.preview = preview
   const { scoped, outputDir, exportModel } = config
-  const result = await withBuildOutput(config, working => renderVersion(working, exportModel.dir))
-  // Only a completed local publication may trigger an external service.
-  if (!options.liveReload && !exportModel.only && config.readContent) {
-    await runOnBuilt(result.plugins.plugins, result.site, result.plugins.pluginContextBase, result.sitemap)
-  }
-  scoped.info('build.exportModel.success', { path: exportModel.dir })
+  const result = await withBuildOutput(config, renderVersion)
+  const exportDir = exportModel.dir
+  scoped.info('build.exportModel.success', { path: exportDir })
   if (exportModel.only) {
-    if (!options.quiet) scoped.info('build.exportOnly.success', { path: exportModel.dir })
+    if (!options.quiet) scoped.info('build.exportOnly.success', { path: exportDir })
   } else {
+    // Only a completed local build may trigger an external service.
+    await runOnBuilt(result.plugins.plugins, result.site, result.plugins.pluginContextBase, result.sitemap, { outputDir, exportDir })
     scoped.info('build.success', { path: outputDir, ...result.report, ...result.changes })
   }
   if (!options.quiet) {
@@ -79,5 +86,5 @@ async function buildLocal(rootDir: string, options: BuildOptions, logger: Logger
     const duration = durationMs < 1000 ? durationMs + ' ms' : (durationMs / 1000).toFixed(1) + 's'
     logger.info('build.done', { duration, durationMs })
   }
-  return result.report
+  return { ...result.report, outputDir: exportModel.only ? null : outputDir, exportDir }
 }

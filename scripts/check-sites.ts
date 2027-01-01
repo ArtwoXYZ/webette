@@ -481,8 +481,7 @@ async function checkWebsite(temp: string, folder: string, host: string) {
   const root = join(temp, host);
   await mkdir(root, { recursive: true });
   await copySite(resolve(import.meta.dir, "../websites", folder), root);
-  // Use the same public copy as the desktop console.
-  const output = await buildClean(root, { destination: join(temp, host + "-public") });
+  const output = await buildClean(root, { archive: true });
   const { pages, links, routes, outgoing, files: paths } = await checkPages(output, host);
   console.log(`${host}: ${pages} pages, ${links} references`);
   await checkLanguages(output, host, routes);

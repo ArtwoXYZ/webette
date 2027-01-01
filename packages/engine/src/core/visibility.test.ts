@@ -19,15 +19,16 @@ test("a draft home page and nested drafts are absent from a build, including the
     "Notes/Letters/Secret/draft.webt": "",
     "Notes/Letters/Published/intro.md": "Public",
   });
-  await site.build({ liveReload: true, includeDrafts: true });
-  expect(site.read("index.html")).toContain("Work in progress");
-  expect(site.read("_model/site.json")).toContain("Notes/Letters/Secret");
+  await using preview = await site.preview({ includeDrafts: true });
+  await preview.render();
+  expect(preview.read("index.html")).toContain("Work in progress");
+  expect(preview.readModel("site.json")).toContain("Notes/Letters/Secret");
   await site.build();
   expect(site.read("index.html")).not.toContain("Work in progress");
-  expect(site.exists("_model/indexes/root.json")).toBe(false);
-  expect(site.read("_model/site.json")).not.toContain("Notes/Letters/Secret");
-  expect(site.read("_model/site.json")).not.toContain("Hidden");
-  expect(site.read("_model/site.json")).toContain("Notes/Letters/Published");
+  expect(await Bun.file(site.model + "/indexes/root.json").exists()).toBe(false);
+  expect(site.readModel("site.json")).not.toContain("Notes/Letters/Secret");
+  expect(site.readModel("site.json")).not.toContain("Hidden");
+  expect(site.readModel("site.json")).toContain("Notes/Letters/Published");
 });
 
 test("unlisted pages stay reachable without appearing in tag lists, helpers or the sitemap", async () => {

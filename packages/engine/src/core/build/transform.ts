@@ -34,7 +34,6 @@ export async function resolveAndTransform(
   const {
     rootDir,
     scoped,
-    options,
     toolEnv,
     readContent,
     remarkPlugins,
@@ -161,7 +160,7 @@ export async function resolveAndTransform(
     }
   }
 
-  const liveReloadScript = options.liveReload ? liveReload : ''
+  const liveReloadScript = config.preview ? liveReload : ''
 
   const withReferences = await finalizeMarkdown(resolvedSiteWithPlugins, scoped)
   const resolvedSiteWithHistory = await applyHistory(withReferences, {

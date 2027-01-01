@@ -3,19 +3,21 @@ import assert from "node:assert/strict";
 import { copyFile, mkdir, mkdtemp, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { build, buildPublic, Logger } from "../packages/engine/src/index";
+import { buildForArchive } from "../packages/engine/src/core/build";
+import { build, Logger } from "../packages/engine/src/index";
 
-export async function buildClean(root: string, options: { now?: Date; destination?: string } = {}) {
+export async function buildClean(root: string, options: { now?: Date; archive?: boolean } = {}) {
   const temp = await mkdtemp(join(tmpdir(), "webette-log-"));
   try {
     const log = join(temp, "check.jsonl");
     const logger = new Logger({ locale: "en", scope: "site", logFilePath: log, minLevel: "warn" });
-    if (options.destination) await buildPublic(root, options.destination, logger);
-    else await build(root, { verbose: false, includeDrafts: false, now: options.now }, logger);
+    const output = options.archive ? await buildForArchive(root, logger)
+      : (await build(root, { verbose: false, now: options.now }, logger)).outputDir;
+    assert(output, "Expected a full site build");
     if (await Bun.file(log).exists()) {
       assert.equal(await Bun.file(log).text(), "", `Build warnings in ${root}`);
     }
-    return options.destination ?? join(root, "_public");
+    return output;
   } finally {
     await rm(temp, { recursive: true, force: true });
   }

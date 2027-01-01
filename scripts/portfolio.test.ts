@@ -2,9 +2,8 @@
 import { expect, test } from "bun:test";
 import { cpSync, readFileSync, readdirSync, renameSync, rmSync, symlinkSync } from "node:fs";
 import { join } from "node:path";
-import { buildPublic, createPreviewBuilder } from "../packages/engine/src/core/build";
 import { loadSharp } from "../packages/engine/src/core/block-types/image/sharp-loader";
-import { testLogger, testSite } from "../packages/engine/src/core/test-site";
+import { testSite } from "../packages/engine/src/core/test-site";
 
 const mica = join(import.meta.dir, "../starters/portfolio");
 
@@ -31,15 +30,15 @@ test("a rename, a replacement and a transparent first picture update the preview
     [folder + "created.webt"]: "2025-07-10",
     "Projets/02 Lisière/Photo.png": await png(255, 0, 0, 255, 0, 0, 255, 255),
   });
-  const preview = createPreviewBuilder(site.root, { verbose: false }, testLogger);
-  const home = () => site.read("index.html");
+  await using preview = await site.preview();
+  const home = () => preview.read("index.html");
   await preview.render();
   expect(home()).toContain("--image: #eb7850");
   expect(home()).toContain('data-tag="Culture"');
   expect(home()).toContain('<time datetime="2025-07-10');
   expect(home()).toContain("10 juillet 2025</time>");
   expect(home()).toContain('href="/projets/lisiere/"');
-  const second = site.read("projets/lisiere/index.html");
+  const second = preview.read("projets/lisiere/index.html");
   expect(second).toContain("--image: #800080");
   expect(second).not.toContain("<time");
 
@@ -49,7 +48,7 @@ test("a rename, a replacement and a transparent first picture update the preview
   expect(home()).toMatch(/alt="Blue".*alt="Red"/s);
   site.write(folder + "00 Blue.png", await png(0, 255, 0, 255));
   await preview.render();
-  expect(site.read("projets/ondes/index.html")).toContain("--image: #00ff00");
+  expect(preview.read("projets/ondes/index.html")).toContain("--image: #00ff00");
   site.write(folder + "00 Blue.png", await png(0, 255, 0, 0));
   rmSync(join(site.root, folder, "created.webt"));
   site.write(folder + "updated.webt", "2025-08-03");
@@ -83,9 +82,8 @@ test("a film and its cover take one place, a film without a cover still opens", 
     "Projets/Écho/03 Matin.png": await png(12, 45, 99, 255),
     "01 Contact/Adresse.md": "[Contact](mailto:bonjour@mica.example)",
   });
-  using out = testSite();
-  const destination = join(out.root, "site");
-  await buildPublic(site.root, destination, testLogger);
+  await site.build();
+  const destination = site.output;
   const home = readFileSync(join(destination, "index.html"), "utf8");
   expect(home).toContain("--image: #6e1ebe");
   expect(home.match(/class="work\b/g)).toHaveLength(3);
@@ -138,8 +136,8 @@ test("the signature follows the files, keeping the home link and tab title named
     "webette.settings.json": JSON.stringify({ site: { title: "Lune & Orme" } }),
     "_logo/symbole.svg": '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><circle cx="10" cy="10" r="8"/></svg>',
   });
-  const preview = createPreviewBuilder(site.root, { verbose: false }, testLogger);
-  const home = () => site.read("index.html");
+  await using preview = await site.preview();
+  const home = () => preview.read("index.html");
   await preview.render();
   expect(home()).toContain('class="symbol" src="/assets/logo/symbole.png"');
   expect(home()).toContain('rel="icon" href="/assets/logo/symbole.png"');
@@ -151,19 +149,19 @@ test("the signature follows the files, keeping the home link and tab title named
   await preview.render();
   const sharp = (await loadSharp())!;
   expect(home()).toContain('rel="icon" href="/assets/logo/symbole.png"');
-  expect(await sharp(join(site.output, "assets/logo/symbole.png")).raw().toBuffer())
+  expect(await sharp(join(preview.output, "assets/logo/symbole.png")).raw().toBuffer())
     .toEqual(Buffer.from([4, 17, 214, 255]));
 
   site.write("_logo/logo.svg", '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="80"><rect width="640" height="80"/></svg>');
   await preview.render();
   for (const page of ["index.html", "contact/index.html", "projets/print/index.html", "404.html"]) {
-    const html = site.read(page);
+    const html = preview.read(page);
     expect(html).toMatch(/class="brand"[^>]+aria-label="Lune &#x26; Orme, accueil">\s*<img class="logo" src="\/assets\/logo\/logo.png" alt="Lune &#x26; Orme">\s*<\/a>/);
     expect(html).not.toContain('rel="icon"');
   }
-  const meta = await sharp(join(site.output, "assets/logo/logo.png")).metadata();
+  const meta = await sharp(join(preview.output, "assets/logo/logo.png")).metadata();
   expect(meta.width! / meta.height!).toBe(8);
-  expect(site.exists("assets/logo/symbole.png")).toBeFalse();
+  expect(preview.exists("assets/logo/symbole.png")).toBeFalse();
   expect(home()).toContain("<title>Lune &#x26; Orme</title>");
 
   site.write("_logo/icone.png", mark);
@@ -173,7 +171,7 @@ test("the signature follows the files, keeping the home link and tab title named
   await preview.render();
   expect(home()).toMatch(/class="brand"[^>]+>\s*Lune &#x26; Orme\s*<\/a>/);
   expect(home()).not.toContain('rel="icon"');
-  expect(site.exists("assets/logo/logo.png")).toBeFalse();
+  expect(preview.exists("assets/logo/logo.png")).toBeFalse();
 }, 15000);
 
 test("a broken logo or a link outside the site leaves a usable text signature", async () => {
@@ -189,8 +187,8 @@ test("a broken logo or a link outside the site leaves a usable text signature", 
   expect(site.exists("assets/logo/logo.png")).toBeFalse();
   rmSync(join(site.root, "_logo"), { recursive: true });
   symlinkSync(outside.root, join(site.root, "_logo"), "junction");
-  const destination = join(outside.root, "public");
-  await buildPublic(site.root, destination, testLogger);
+  await site.build();
+  const destination = site.output;
   const home = readFileSync(join(destination, "index.html"), "utf8");
   expect(home).not.toContain("assets/logo/");
   expect(readdirSync(destination)).not.toContain("_logo");

@@ -1,10 +1,9 @@
 /** A quick rebuild must write the same files as a fresh preview. */
 import { expect, test } from "bun:test";
-import { readFileSync, renameSync, utimesSync } from "node:fs";
+import { readFileSync, renameSync, utimesSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { createPreviewBuilder } from "./index";
 import { PreviewCache, PreviewPass, RecentResults } from "./preview-cache";
-import { testLogger, testSite } from "../test-site";
+import { testSite } from "../test-site";
 import { loadSharp } from "../block-types/image/sharp-loader";
 
 test("the preview bounds retained bytes, refreshes hits and accounts for replacements", () => {
@@ -68,18 +67,19 @@ test("each preview rechecks its inputs and writes all its outputs from scratch",
     images: { requiresImageEngine: true, reencodeDefault: true, format: "png", sizes: { small: size } },
   });
   settings(16);
-  const preview = createPreviewBuilder(site.root, { verbose: false, now: new Date("2026-01-01") }, testLogger);
+  const now = new Date("2026-01-01");
+  await using preview = await site.preview({ now });
   const variant = "assets/images/news/this-week/badge@small.png";
   const original = "assets/images/news/this-week/badge@default.png";
   const icon = "assets/icon/favicon.ico";
   const page = "news/this-week/index.html";
-  const bytes = (file: string) => readFileSync(join(site.output, file));
+  const bytes = (file: string) => readFileSync(join(preview.output, file));
   await preview.render();
   const before = [variant, original, icon].map(bytes);
-  site.write("_public/" + variant, "Damaged file");
+  writeFileSync(join(preview.output, variant), "Damaged file");
   site.write("News/This week/01 Story.md", "Second line");
   await preview.render();
-  expect(site.read(page)).toContain("Second line");
+  expect(preview.read(page)).toContain("Second line");
   expect([variant, original, icon].map(bytes)).toEqual(before);
 
   site.write("News/This week/02 Badge.svg", blue);
@@ -91,13 +91,14 @@ test("each preview rechecks its inputs and writes all its outputs from scratch",
   expect(bytes(variant)).not.toEqual(blueImage);
   const files = [variant, original, icon, page, "index.html", "404.html"];
   const warm = files.map(bytes);
-  await createPreviewBuilder(site.root, { verbose: false, now: new Date("2026-01-01") }, testLogger).render();
-  expect(files.map(bytes)).toEqual(warm);
+  await using cold = await site.preview({ now });
+  await cold.render();
+  expect(files.map(file => readFileSync(join(cold.output, file)))).toEqual(warm);
 
   site.configure({ site: { title: "New title" } });
   renameSync(join(site.root, "News/This week"), join(site.root, "News/Next week"));
   await preview.render();
-  expect(site.exists(page)).toBeFalse();
-  expect(site.exists(variant)).toBeFalse();
-  expect(site.read("news/next-week/index.html")).toContain("New title");
+  expect(preview.exists(page)).toBeFalse();
+  expect(preview.exists(variant)).toBeFalse();
+  expect(preview.read("news/next-week/index.html")).toContain("New title");
 }, 15000);

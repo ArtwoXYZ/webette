@@ -17,7 +17,7 @@ try {
   await mkdir(project);
   await copySite(resolve(import.meta.dir, "../starters", id), project);
   const files = await folderContents(project);
-  const output = await buildClean(project, { destination: join(temp, "public") });
+  const output = await buildClean(project, { archive: true });
   const { routes, links } = await checkPages(output);
   const site = await folderContents(output);
   for (const name of Object.keys(site)) {

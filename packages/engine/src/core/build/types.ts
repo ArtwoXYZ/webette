@@ -21,9 +21,7 @@ export interface BuildReport {
 
 export interface BuildOptions {
   verbose: boolean
-  liveReload?: boolean
   quiet?: boolean
-  includeDrafts?: boolean
   exportModel?: {
     only?: boolean
   }
@@ -36,6 +34,16 @@ export interface BuildOptions {
   // Clock of the build: the date given to new or changed content.
   // Defaults to the current time; set it to get a reproducible output.
   now?: Date
+}
+
+export interface BuildResult extends BuildReport {
+  /** Absent for an export that left the finished site alone. */
+  outputDir: string | null
+  exportDir: string
+}
+
+export interface PreviewOptions extends BuildOptions {
+  includeDrafts?: boolean
 }
 
 // ── Tags config ─────────────────────────────────────────────────
@@ -87,6 +95,7 @@ type ResolvedTemplatesConfig = ReturnType<typeof resolveTemplatesConfig>
 export interface BuildConfig {
   preview?: PreviewPass
   unsavedDates?: Set<string>
+  journalDir: string
   rootDir: string
   options: BuildOptions
   scoped: Logger

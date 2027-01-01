@@ -63,8 +63,9 @@ test("root and collection indexes receive transforms and plugins see the current
   site.configure({ plugins });
   await site.build();
   expect(site.read("feed.xml").split("|").filter(s => s.startsWith("Build "))).toHaveLength(3);
-  await site.build({ liveReload: true });
-  expect(site.read("feed.xml").split("|").filter(s => s.startsWith("Preview "))).toHaveLength(3);
+  await using preview = await site.preview();
+  await preview.render();
+  expect(preview.read("feed.xml").split("|").filter(s => s.startsWith("Preview "))).toHaveLength(3);
   site.write(extra, 'export default { onGeneratePages(site, ctx) { return ctx.writeOutput("../elsewhere", "hidden") } };');
   await expect(site.build()).rejects.toThrow("elsewhere");
   site.write(extra, 'export default { onGeneratePages(site, ctx) { return ctx.renderPage({route:"/posts/one/", layoutName:"post"}) } };');
@@ -84,7 +85,8 @@ test("publication hooks only see finished local builds and store receipts outsid
   });
   site.configure({ site: { url: "https://example.test/notes" }, plugins });
   const state = () => Bun.file(join(site.root, ".webette/plugins/example.json"));
-  await site.build({ liveReload: true });
+  await using preview = await site.preview();
+  await preview.render();
   await site.build({ exportModel: { only: true } });
   await site.build({ readContent: false });
   expect(await state().exists()).toBeFalse();
@@ -98,3 +100,46 @@ test("publication hooks only see finished local builds and store receipts outsid
   await expect(site.build()).rejects.toThrow();
   expect((await state().json()).count).toBe(2);
 }, 20000);
+
+test("plugins read this render's pages and private JSON, including during a draft preview", async () => {
+  using site = testSite({
+    "Posts/One/start.md": "First",
+    "Posts/Draft/start.md": "Secret",
+    "Posts/Draft/draft.webt": "",
+    "_plugins/example/README.md": metadata,
+    [extra]: `import { readFileSync, existsSync } from "node:fs";
+      import { join } from "node:path";
+      const text = (dir, file) => readFileSync(join(dir, file), "utf8");
+      export default {
+        extendTemplates(_, ctx) {
+          if (JSON.parse(text(ctx.exportDir, "site.json")).collections[0].entries.length !==
+              (ctx.env.build.includeDrafts ? 2 : 1)) throw new Error("Wrong model");
+        },
+        onGeneratePages(_, ctx) {
+          if (join(ctx.rootDir, ctx.env.build.outputDirName) !== ctx.outputDir ||
+              ctx.exportDir.startsWith(ctx.outputDir) || existsSync(join(ctx.outputDir, "_model"))) {
+            throw new Error("Wrong working paths");
+          }
+          return ctx.writeOutput("titles.txt", text(ctx.outputDir, "posts/one/index.html").includes("First")
+            ? (ctx.env.build.includeDrafts ? "Two" : "One") : "Missing");
+        },
+        onBuilt(_, ctx) {
+          const titles = text(ctx.outputDir, "titles.txt");
+          JSON.parse(text(ctx.exportDir, "site.json"));
+          return ctx.saveState({ titles, output: ctx.outputDir, model: ctx.exportDir });
+        },
+      }`,
+  });
+  site.configure({ plugins });
+  await using preview = await site.preview();
+  await preview.render();
+  expect(preview.read("titles.txt")).toBe("Two");
+  await site.build();
+  expect(site.read("titles.txt")).toBe("One");
+  expect(await Bun.file(join(site.root, ".webette/plugins/example.json")).json()).toEqual({
+    titles: "One", output: site.output, model: site.model,
+  });
+  site.write(extra, 'export default { onGeneratePages(_, ctx) { ctx.addExpectedOutput("missing.txt") } };');
+  await expect(site.build()).rejects.toThrow("missing.txt");
+  expect(site.read("titles.txt")).toBe("One");
+});

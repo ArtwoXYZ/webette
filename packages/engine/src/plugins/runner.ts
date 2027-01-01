@@ -184,13 +184,14 @@ export async function runOnGeneratePages(
 }
 
 export async function runOnBuilt(
-  plugins: LoadedPlugin[], site: Site, ctx: PluginContext, sitemap: SitemapUrl[]
+  plugins: LoadedPlugin[], site: Site, ctx: PluginContext, sitemap: SitemapUrl[],
+  folders: { outputDir: string; exportDir: string },
 ) {
   for (const { onBuilt, pluginId } of plugins) {
     if (!onBuilt) continue;
     try {
       await onBuilt(site, {
-        rootDir: ctx.rootDir, logger: ctx.logger, pluginId, sitemap,
+        ...folders, rootDir: ctx.rootDir, logger: ctx.logger, pluginId, sitemap,
         thisPluginConfig: ctx.pluginConfig?.[pluginId] as Record<string, unknown> | undefined,
         ...pluginState(ctx, pluginId),
       });
