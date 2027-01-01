@@ -77,14 +77,17 @@ test("serve can exclude drafts and recovers after an invalid edit without a rebu
   const handle = await serve(site.root, { ...options, includeDrafts: false }, testLogger);
   const get = (route: string) => fetch(`http://127.0.0.1:${handle.port}${route}`);
   const version = async () => (await get("/__webette-version")).text();
-  const waitForChange = async (before: string) => {
+  const waitForSave = async (before: string) => {
     const until = Date.now() + 4000;
     while (Date.now() < until) {
       await Bun.sleep(35);
       const current = await version();
-      if (current !== before) return current;
+      if (current === before) continue;
+      // Windows can report the files and their parent folder in separate batches.
+      await Bun.sleep(200);
+      if (await version() === current) return current;
     }
-    throw new Error("The preview did not pick up a save");
+    throw new Error("The preview did not settle after a save");
   };
   try {
     expect((await get("/notes/later/")).status).toBe(404);
@@ -95,18 +98,21 @@ test("serve can exclude drafts and recovers after an invalid edit without a rebu
     expect(await (await get("/notes/hello/")).text()).toContain("First post");
     site.configure({ site: { title: "Fixed title" } });
     site.write("Notes/Hello/start.md", "Edited post");
-    const edited = await waitForChange(initial);
+    const edited = await waitForSave(initial);
     const html = await (await get("/notes/hello/")).text();
     expect(html).toContain("Edited post");
     expect(html).toContain("Fixed title");
 
     renameSync(join(site.root, "Notes/Hello"), join(site.root, "Notes/Goodbye"));
-    const renamed = await waitForChange(edited);
+    const renamed = await waitForSave(edited);
     expect((await get("/notes/hello/")).status).toBe(404);
     expect((await get("/notes/goodbye/")).status).toBe(200);
     rmSync(join(site.root, "Notes/Goodbye"), { recursive: true });
-    const removed = await waitForChange(renamed);
+    const removed = await waitForSave(renamed);
     expect((await get("/notes/goodbye/")).status).toBe(404);
+    // Neither the preview's own files nor a separate build should trigger a reload.
+    site.write(join(".webette", sessions(site.root)[0]!, "model", "local.txt"), "Private");
+    site.write("_public/generated.txt", "Built");
     await Bun.sleep(300);
     expect(await version()).toBe(removed);
   } finally {
