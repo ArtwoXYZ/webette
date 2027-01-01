@@ -18,7 +18,7 @@
    Put a short local title in `name.webt` and what the reader will do or
    find in `description.webt`. The two courses share example names. Standalone
    topics introduce any folders they need in the topic itself.
-3. Put the slug in one group in [contents.js](contents.js). Both
+3. Put the slug in one group in [directory.js](../../_templates/assets/js/directory.js). Both
    languages use this order for navigation. The two courses have numbered
    lessons. The other topics cover content, the app, theme and plugin
    tasks or a technical reference. Folder names keep links stable.
@@ -99,7 +99,7 @@ links and layouts. `manual` derives the directory, current topic, lesson
 links and outline from the model. The sidebar, in-page links and courses
 are HTML. The language switch links to the matching page without JavaScript.
 
-`onGeneratePages` writes one search index per language. The browser only
-requests the current index when someone searches. Add a short alias in
-[languages.js](languages.js) for common wording missing from the entry.
-Search terms stay in the browser.
+The theme marks each article with `data-webette-text`. When someone searches,
+the browser loads `webette.json` once and searches the current language.
+Add common terms that do not appear in the article to the aliases in
+[search.js](../../_templates/assets/js/search.js). Queries stay in the browser.

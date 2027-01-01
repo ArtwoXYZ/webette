@@ -8,6 +8,12 @@ The format and the release steps are described in
 
 ### Added
 
+- Let visitors search and filter a site using one `webette.json` file.
+  Portfolio and the handbook cartridge include search. In **Settings →
+  Site settings → Site details**, choose whether to share the file.
+  The working model stays on your computer. RSS and Standard.site use
+  the same listed entries even when the file is switched off.
+
 - Open a site with **Folder → Open from Git…**. One local checkout can
   hold several sites. With Git installed, check changes in the entire
   checkout and choose when to update it. Your edits stay on your computer

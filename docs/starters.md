@@ -137,15 +137,17 @@ For an uncropped picture, use 880 × 580 pixels. The console and the hub
 fill the label from the top centre, cropping any excess at the bottom or
 sides. Leave the name out of the picture. It appears just underneath.
 
-Use format 1 for a site without plugins. The recipient can edit the
-site and add plugins after installation.
+Use format 1 for a site without plugins. The theme can include browser
+scripts (`.js`) under the configured template assets directory. A script
+there cannot serve as a build plugin. The recipient can edit the site
+and add plugins after installation.
 
 Limits are 16 MiB compressed, 64 MiB uncompressed and 256 ZIP entries.
 Use regular files only, with distinct, portable names up to 96 characters
 per component and 220 per path. Use at most 12 components. The accepted
 extensions are `.md`, `.txt`, `.webt`, `.hbs`, `.css`, `.woff2`, `.jpg`,
-`.jpeg`, `.png`, `.webp`, `.gif`, `.avif`, and `.ico`, plus the exact
-manifest and configuration above. Leave out hidden files, `_public`,
+`.jpeg`, `.png`, `.webp`, `.gif`, `.avif`, and `.ico`, plus the browser
+scripts, manifest and configuration above. Leave out hidden files, `_public`,
 `_model` and `_plugins`. Include licences, notices and image credits.
 
 ## Format 2 for sites with plugins

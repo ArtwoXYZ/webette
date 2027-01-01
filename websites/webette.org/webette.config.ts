@@ -2,6 +2,7 @@
 // the copy lives in `index/`, the look in `_templates/`.
 export default {
   site: {
+    publicModel: true,
     title: 'webette',
     lang: 'en',
     author: 'Artwo',

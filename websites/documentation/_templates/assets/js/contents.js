@@ -125,12 +125,12 @@ if (finder) {
   let revision = 0;
 
   async function load() {
-    const [{ makeSearch }, response] = await Promise.all([
-      import("./search.js"),
-      fetch(fr ? "/assets/search-fr.json" : "/assets/search-en.json", { cache: "no-cache" }),
+    const [{ makeSearch, searchTopics }, response] = await Promise.all([
+      import("./search.js?rev=3"),
+      fetch("/webette.json", { cache: "no-cache" }),
     ]);
     if (!response.ok) throw new Error("Missing index");
-    return makeSearch(await response.json());
+    return makeSearch(searchTopics(await response.json(), fr ? "fr" : "en"));
   }
   async function update() {
     const request = ++revision;

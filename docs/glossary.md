@@ -110,6 +110,14 @@ The folder where generated HTML and copied/generated assets are written.
 
 ---
 
+## Public model (`ctx.publicModel`)
+
+The listed collections and entries in a render, with their routes,
+metadata, media and the passages selected by the theme. Plugins share
+this read-only view after rendering. When `site.publicModel` is true,
+webette also writes it to `webette.json` at the root of the output.
+See [what is shared](privacy.md#what-goes-into-webettejson).
+
 ## Model export directory (`exportDir`)
 
 Export of the in-memory model.

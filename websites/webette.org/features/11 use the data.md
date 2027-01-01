@@ -2,7 +2,9 @@
 
 ### Your content as JSON
 
-webette also makes each page’s data available as JSON. It can power a search box, a catalogue of works or a separate app.
+How do you find a project by the name of a photo? The Portfolio cartridge searches `webette.json`. If you enable sharing, webette gathers titles, summaries, tags, dates, media names and the text selected by your theme in this public file.
+
+[Open this site’s webette.json](/webette.json)
 
 ### From the command line
 

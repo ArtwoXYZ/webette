@@ -11,6 +11,12 @@ catalogue serves [Mica](../starters/portfolio) at `/assets/portfolio/`
 and [The Night Line](../starters/game) at `/assets/game/`. Building the
 catalogue itself needs only its static assets.
 
+Keep `site.publicModel` enabled on the three websites. The manual uses
+`webette.json` for both languages, the hub uses it to filter the catalogue
+and the home site links to it as an example. The embedded Portfolio
+demo has its own file at `/assets/portfolio/webette.json`. Its project
+addresses are relative to the demo's site root.
+
 Run `bun run package:showcase` next. The home site includes two pictures
 from Mica, a copy of the console's cartridge artwork, three starter labels
 and Artwo's four MIDI parts with their synthesizer. Commit the updated

@@ -23,6 +23,11 @@ choice would otherwise be re-debated; remove one when it stops being true.
   the whole cartridge keeps the author's site intact. The console checks
   the archive again before creating a folder. People adding a plugin to
   an existing site can still download it separately.
+- **One public model per render.** A search box, feed and gallery need
+  the same listed entries. Choose the fields to share explicitly, take
+  text only from the parts of rendered pages the theme selects, then
+  share the result across plugins. Writing `webette.json` is a separate
+  site setting. A plugin that runs locally needs no public download.
 - **A scene is a folder inside the home page.** The visual novel plugin
   reads ordered text blocks in `index` and embeds the story in one page.
   Readers can go back within the story without changing the address or

@@ -30,6 +30,25 @@ The [Markdown pass](architecture-markdown.md) resolves internal links and images
 
 webette renders entries, automatic indexes, error pages and enabled tag pages. `onGeneratePages` can use `renderPage` or `writeOutput`. Read the rendered pages in `ctx.outputDir` and the private JSON in `ctx.exportDir`. Those paths belong to this render. Only write information intended for visitors to the output. Use `addExpectedOutput` or `addExpectedDir` to check files written directly by a plugin. Each render starts empty. The sitemap and optional server files follow. Directory guards are generated for protected asset folders.
 
+### Use the public model in a plugin
+
+`onGeneratePages` and `onBuilt` share the same frozen `ctx.publicModel`.
+It contains listed entries that have a rendered page. Plugin pages and
+tag pages stay outside that list. A plugin can read it even when the site
+does not publish `webette.json`. Set `site.publicModel` to `true` if the
+browser also needs the file. Model-only exports skip this step.
+
+Use `ctx.publicModel.rootEntries` for entries outside a collection and
+`collection.entries` for each collection in `ctx.publicModel.collections`.
+An entry has `name`, `slug`, `route`, `tags`, media `blocks` and optional
+`description`, `createdAt`, `updatedAt` and `passages`. A folder of media
+has `subBlocks`. A theme can select text with `data-webette-text` and
+exclude a descendant with `data-webette-ignore`. The renderer takes the
+plain text and section headings from that HTML once, before formatting.
+
+See the [public model](../packages/engine/src/core/export/public-model.ts)
+and [privacy guide](privacy.md#what-goes-into-webettejson).
+
 ## 6. Finish locally
 
 The overwrite policy determines how to install the completed output. `replace-all` switches directories. `replace-files` updates files in place and prunes missing files. `none` refuses an existing output directory. The engine filters private files and writes the relative output path and SHA-256 hashes to `.webette/build/files.json`. If installation fails, it undoes the moves. On an older site the first successful build moves the original `_model/` intact to `.webette/previous-model/`.

@@ -5,6 +5,16 @@
   </div>
   <img src="{{asset 'images/bebette-read.svg'}}" alt="" width="160" height="131">
 </header>
+{{#if site.publicModel}}
+  <search class="finder" hidden>
+    <label>
+      <span class="sr-only">{{say "Search this list" "Rechercher dans cette liste"}}</span>
+      <input type="search" autocomplete="off" placeholder="{{#if (home)}}{{say 'Search cartridges and plugins' 'Chercher une cartouche ou un plugin'}}{{else}}{{say 'Search this list' 'Rechercher dans cette liste'}}{{/if}}">
+    </label>
+    <span role="status" data-none="{{say 'No results' 'Aucun résultat'}}" data-one="{{say '1 result' '1 résultat'}}" data-many="{{say 'results' 'résultats'}}"></span>
+  </search>
+  <script defer src="{{asset 'js/catalogue.js'}}"></script>
+{{/if}}
 {{#if (home)}}
   {{#each (sections)}}
     <section aria-labelledby="{{sectionId this}}">

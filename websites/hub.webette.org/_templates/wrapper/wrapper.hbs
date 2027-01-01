@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{#unless (home)}}{{#if (eq entry.route collection.route)}}{{displayName collection}}{{else}}{{displayName entry}}{{/if}} · {{/unless}}{{say "webette hub" "Catalogue webette"}}</title>
-  <meta name="description" content="{{#if entry.description}}{{entry.description}}{{else if collection.description}}{{collection.description}}{{else}}{{say site.description 'Téléchargez un modèle de site ou ajoutez une extension à votre site webette.'}}{{/if}}">
+  <meta name="description" content="{{#if entry.description}}{{entry.description}}{{else if collection.description}}{{collection.description}}{{else}}{{say site.description 'Téléchargez une cartouche ou ajoutez un plugin à votre site webette.'}}{{/if}}">
   {{#if (eq layoutName "lost")}}
     <meta name="robots" content="noindex">
   {{else}}

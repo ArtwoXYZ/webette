@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Chats · Mica</title>
     <link rel="stylesheet" href="/assets/portfolio/assets/portfolio.css">
-    <script defer src="/assets/portfolio/assets/portfolio.js"></script>
+    <script defer src="/assets/portfolio/assets/portfolio.js" data-model="/assets/portfolio/webette.json"></script>
   <meta name="robots" content="noindex"></head>
   <body><a class="skip" href="#main">Aller au contenu</a>
     <header class="mast"><a class="brand" href="/assets/portfolio/" aria-label="Mica, accueil">Mica
@@ -32,8 +32,10 @@
       <dialog id="info" class="sheet" aria-labelledby="info-title"><button class="close" type="button" data-close="" aria-label="Fermer les informations" autofocus></button>
         <h2 id="info-title">Chats</h2>
         <p>À l’affiche du cabaret, le chat nous regarde de haut. Deux ans plus tôt, pour une laiterie, Steinlen en dessinait trois, les yeux rivés sur un bol.</p>
-        <p class="webt-md">Théophile Alexandre Steinlen, 1896 et 1894. Domaine public.</p>
-        <p class="webt-md"><a href="https://commons.wikimedia.org/wiki/File:Steinlein-chatnoir.jpg" rel="noopener noreferrer" target="_blank" class="webt-md">Tournée du Chat noir</a> · <a href="https://commons.wikimedia.org/wiki/File:Lait_pur_de_la_Vingeanne_st%C3%A9rilis%C3%A9_affiche,_Steinlen.jpg" rel="noopener noreferrer" target="_blank" class="webt-md">Lait pur de la Vingeanne</a></p>
+        <div data-webette-text="">
+          <p class="webt-md">Théophile Alexandre Steinlen, 1896 et 1894. Domaine public.</p>
+          <p class="webt-md"><a href="https://commons.wikimedia.org/wiki/File:Steinlein-chatnoir.jpg" rel="noopener noreferrer" target="_blank" class="webt-md">Tournée du Chat noir</a> · <a href="https://commons.wikimedia.org/wiki/File:Lait_pur_de_la_Vingeanne_st%C3%A9rilis%C3%A9_affiche,_Steinlen.jpg" rel="noopener noreferrer" target="_blank" class="webt-md">Lait pur de la Vingeanne</a></p>
+        </div>
         <div class="tags"><button type="button" data-tag="Affiche">#Affiche</button><button type="button" data-tag="Animaux">#Animaux</button></div>
       </dialog><noscript><h2>Chats</h2><p>À l’affiche du cabaret, le chat nous regarde de haut. Deux ans plus tôt, pour une laiterie, Steinlen en dessinait trois, les yeux rivés sur un bol.</p><p class="webt-md">Théophile Alexandre Steinlen, 1896 et 1894. Domaine public.</p><p class="webt-md"><a href="https://commons.wikimedia.org/wiki/File:Steinlein-chatnoir.jpg" rel="noopener noreferrer" target="_blank" class="webt-md">Tournée du Chat noir</a> · <a href="https://commons.wikimedia.org/wiki/File:Lait_pur_de_la_Vingeanne_st%C3%A9rilis%C3%A9_affiche,_Steinlen.jpg" rel="noopener noreferrer" target="_blank" class="webt-md">Lait pur de la Vingeanne</a></p></noscript>
     </main>
@@ -44,21 +46,12 @@
           <a href="/assets/portfolio/contact/">Contact</a>
           <a href="/assets/portfolio/projets/">Projets</a>
         </nav>
-        <section class="filter">
-          <h2>Filtrer les projets</h2>
-          <div class="tags">
-            <button type="button" data-tag="">Tout voir</button>
-            <button type="button" data-tag="Affiche">Affiche</button><button type="button" data-tag="Animaux">Animaux</button><button type="button" data-tag="Botanique">Botanique</button><button type="button" data-tag="Cinéma">Cinéma</button><button type="button" data-tag="Motif">Motif</button><button type="button" data-tag="Mouvement">Mouvement</button><button type="button" data-tag="Paysage">Paysage</button><button type="button" data-tag="Photographie">Photographie</button>
-          </div>
+        <section class="filter" hidden>
+          <h2><label for="find-project">Chercher un projet</label></h2><input type="search" id="find-project" placeholder="Titre, tag, image, vidéo…" autocomplete="off" aria-controls="projects">
+          <div class="tags"><button type="button" data-tag="">Tout voir</button></div>
+          <p role="status"></p>
         </section>
-        <nav class="directory" aria-label="Projets">
-          <a href="/assets/portfolio/projets/see-america/" data-project="">See America<span hidden data-category="Affiche"></span><span hidden data-category="Paysage"></span></a>
-          <a href="/assets/portfolio/projets/chats/" data-project="">Chats<span hidden data-category="Affiche"></span><span hidden data-category="Animaux"></span></a>
-          <a href="/assets/portfolio/projets/herbier/" data-project="">Herbier<span hidden data-category="Photographie"></span><span hidden data-category="Botanique"></span></a>
-          <a href="/assets/portfolio/projets/danse-serpentine/" data-project="">Danse serpentine<span hidden data-category="Mouvement"></span><span hidden data-category="Cinéma"></span><span hidden data-category="Affiche"></span></a>
-          <a href="/assets/portfolio/projets/galop/" data-project="">Galop<span hidden data-category="Photographie"></span><span hidden data-category="Animaux"></span><span hidden data-category="Mouvement"></span></a>
-          <a href="/assets/portfolio/projets/ornements/" data-project="">Ornements<span hidden data-category="Botanique"></span><span hidden data-category="Motif"></span></a>
-        </nav>
+        <nav id="projects" class="directory" aria-label="Projets" hidden></nav>
         <p class="shortcuts">
           <span><kbd>←</kbd> <kbd>→</kbd> Parcourir</span>
           <span><kbd>↑</kbd> Agrandir</span>

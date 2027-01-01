@@ -26,9 +26,9 @@
       <p class="install">{{say "Extract the ZIP into" "Décompressez le ZIP dans"}} <code>_plugins</code>. {{say "Read the README and check the code before running it." "Lisez le README et vérifiez le code avant de l’exécuter."}}</p>
     {{/if}}
   </header>
-  <div class="detail">
+  <div class="detail" data-webette-text>
     {{#if (eq (sectionId collection) "starters")}}
-      <a class="picture" href="{{#if (demoLabel entry.slug)}}{{asset entry.slug}}/{{else}}{{asset 'previews'}}/{{entry.slug}}.png{{/if}}">
+      <a class="picture" data-webette-ignore href="{{#if (demoLabel entry.slug)}}{{asset entry.slug}}/{{else}}{{asset 'previews'}}/{{entry.slug}}.png{{/if}}">
         <span class="cartridge-slot loaded">
           <span class="cartridge"><span class="sticker">
             <img width="880" height="580" src="{{asset 'previews'}}/{{entry.slug}}.png" alt="{{#with (firstBlockOfType blocks 'text')}}{{content.raw}}{{/with}}">

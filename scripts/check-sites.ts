@@ -8,7 +8,7 @@ import { siteGuide } from "../packages/app/src/shared/site-guide";
 import { Journey } from "../starters/game/_templates/assets/journey.js";
 import { buildClean, copySite, publicPath } from "./site-build";
 import { t } from "../packages/engine/src/logging/i18n";
-import { makeSearch } from "../websites/documentation/_templates/assets/js/search.js";
+import { makeSearch, searchTopics } from "../websites/documentation/_templates/assets/js/search.js";
 import { lessonDownloads } from "./package-manual";
 import { assets, buildDownloads, demos, folderContents, plugins, starters } from "./package-hub";
 
@@ -180,8 +180,21 @@ async function downloads(temp: string) {
     const out = await buildClean(root);
     const { pages, links, routes } = await checkPages(out);
     console.log(`${id}: ${pages} pages, ${links} references`);
+    const shared = Bun.file(join(out, "webette.json"));
+    assert.equal(await shared.exists(), id === "portfolio" || id === "guide", "Unexpected sharing setting for " + id);
+    if (id === "guide") {
+      const lesson = (await shared.json()).collections[0].entries[0];
+      assert.equal(lesson.passages[1].id, "gather-your-materials");
+      assert(lesson.passages[1].text.includes("pencil and a ruler"));
+      assert((await Bun.file(join(out, "index.html")).text()).includes('src="/assets/search.js"'));
+    }
     if (id === "portfolio") {
       assert.equal(routes.length, 10);
+      const projects = (await shared.json()).collections[0].entries;
+      assert.equal(projects.length, 6);
+      assert.equal(projects[3].blocks[0].name, "La danseuse fait tourner sa robe");
+      assert(projects[3].tags.includes("Cinéma"));
+      assert(projects[3].passages[0].text.includes("Lumière"));
       const source = await Bun.file(join(root, "_starter/SOURCES.md")).text();
       const files = await folderContents(root);
       assert.equal(Object.keys(files).filter(name => /^Projets\/[^/]+\/Sources\.md$/.test(name)).length, 6);
@@ -331,13 +344,15 @@ async function checkHub(output: string) {
     assert(Buffer.from(built).equals(zip), `Broken ZIP on the hub: ${file}`);
   }
   assert((await page("/assets/portfolio")).includes('data-route="/assets/portfolio/projets/see-america/"'));
+  assert((await page("/assets/portfolio")).includes('data-model="/assets/portfolio/webette.json"'));
+  assert(await Bun.file(join(output, "assets/portfolio/webette.json")).exists());
   await checkGame(join(output, "assets/game"));
   for (const id of demos) {
     const demo = "/assets/" + id;
     assert((await page(demo)).includes('<meta name="robots" content="noindex">'));
     for (const file of new Bun.Glob("**/index.html").scanSync({ cwd: join(output, demo) })) {
       const html = await Bun.file(join(output, demo, file)).text();
-      for (const [, url] of html.matchAll(/(?:href|src|poster|data-motion|data-route)="(\/[^"]*)"/g)) {
+      for (const [, url] of html.matchAll(/(?:href|src|poster|data-motion|data-route|data-model)="(\/[^"]*)"/g)) {
         assert(url!.startsWith(demo + "/"), `Link leaves ${id} demo: ${file} → ${url}`);
       }
     }
@@ -347,11 +362,13 @@ async function checkHub(output: string) {
 /** Check what a reader can reach by search, by lesson and by switching languages. */
 async function checkManual(output: string, routes: string[]) {
   const page = (route: string) => Bun.file(join(output, route, "index.html")).text();
+  const manual = await Bun.file(join(output, "webette.json")).json();
   const topics = routes.filter(route => /^\/(?!fr\/)[^/]+\/[^/]+\/$/.test(route));
   for (const locale of ["en", "fr"] as const) {
     const fr = locale === "fr";
     const prefix = fr ? "/fr" : "";
-    const data = await Bun.file(join(output, "assets/search-" + locale + ".json")).json();
+    const data = searchTopics(manual, locale);
+    assert(!await Bun.file(join(output, "assets/search-" + locale + ".json")).exists());
     const ids = new Map<string, string[]>();
     for (const topic of data) {
       assert(topic.description && topic.title && topic.passages.length > 1, topic.route);
@@ -483,6 +500,10 @@ async function checkWebsite(temp: string, folder: string, host: string) {
   await copySite(resolve(import.meta.dir, "../websites", folder), root);
   const output = await buildClean(root, { archive: true });
   const { pages, links, routes, outgoing, files: paths } = await checkPages(output, host);
+  const shared = await Bun.file(join(output, "webette.json")).json();
+  const listed = [...shared.rootEntries, ...shared.collections.flatMap((c: { entries: unknown[] }) => c.entries)];
+  assert(listed.length > 0 && listed.every(page => routes.includes(page.route) && page.passages?.length),
+    "Check the public entries and theme selection for " + host);
   console.log(`${host}: ${pages} pages, ${links} references`);
   await checkLanguages(output, host, routes);
   if (host === "hub.webette.org") await checkHub(output);
@@ -490,7 +511,7 @@ async function checkWebsite(temp: string, folder: string, host: string) {
   const files = await folderContents(output);
   for (const [file, bytes] of Object.entries(files)) {
     assert(publicPath(file) && !file.endsWith(".log"), "Private build file in " + host + "/" + file);
-    if (file.endsWith(".html") || file.endsWith(".xml")) {
+    if (file.endsWith(".html") || file.endsWith(".xml") || file.endsWith(".json")) {
       assert(!Buffer.from(bytes).includes(root), "Local path in " + host + "/" + file);
     }
   }

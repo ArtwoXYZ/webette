@@ -4,7 +4,7 @@
   "08 for tinkerers.md") opens a part of the page; every other block is one
   group, with its title on the left and its items on the right.
 --}}
-<main id="main" class="page">
+<main id="main" class="page" data-webette-text>
   {{#each blocks}}
     {{#if (eq type "markdown")}}
       {{#if @first}}
@@ -46,7 +46,7 @@
     {{/if}}
   {{/each}}
 
-  <p class="page-back"><a href="{{say '/' '/fr/'}}">{{say "Back to the home page" "Retour à l’accueil"}}</a></p>
+  <p class="page-back" data-webette-ignore><a href="{{say '/' '/fr/'}}">{{say "Back to the home page" "Retour à l’accueil"}}</a></p>
 </main>
 
 {{> footer}}

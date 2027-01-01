@@ -1,6 +1,7 @@
 // The manual uses the same site structure as the folders it explains.
 export default {
   site: {
+    publicModel: true,
     title: "webette documentation",
     lang: "en",
     url: "https://doc.webette.org",

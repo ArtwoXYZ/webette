@@ -1,6 +1,7 @@
 // The hub is an ordinary site folder. Run bun run package:hub to update the ZIPs.
 export default {
   site: {
+    publicModel: true,
     title: "webette hub",
     author: "Artwo",
     lang: "en",
