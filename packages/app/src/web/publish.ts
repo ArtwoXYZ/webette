@@ -1,8 +1,8 @@
-/** Host always asks for a separate confirmation before switching versions. */
+/** Publish always asks for a separate confirmation before switching versions. */
 import type { ReviewRequest } from "../bun/publication";
 import { host } from "./host";
 import { t } from "./i18n";
-import { folderName, popupActions, resultPanel, showMenu, showOutput, showPopup, type MenuItem } from "./popup";
+import { popupActions, resultPanel, showMenu, showPopup } from "./popup";
 import { playError, playSuccess } from "./sounds";
 
 function info(text: string) {
@@ -12,35 +12,15 @@ function info(text: string) {
   return panel;
 }
 
-export function openHosting(
-  root: string, desktop: boolean, work: <T>(action: () => Promise<T>) => Promise<T>,
-  openFolder: (folder: string) => void,
-) {
+export function openPublishing(root: string, work: <T>(action: () => Promise<T>) => Promise<T>) {
   const close = { label: t("common.close") };
   const back = { label: t("common.back"), onClick: menu };
 
   function menu() {
-    const actions: MenuItem[] = [{ label: t("host.copy"), detail: t("host.copyHint"), onClick: copy }];
-    if (desktop) actions.push(
+    showMenu(t("label.host"), [
       { label: t("host.remote"), detail: t("host.remoteHint"), onClick: () => destination("publish") },
       { label: t("host.previousMenu"), detail: t("host.restoreHint"), onClick: () => destination("restore") },
-    );
-    showMenu(t("label.host"), actions);
-  }
-
-  async function copy() {
-    const result = await work(() => host.prepareCopy({ root }));
-    if (!result) return menu();
-    if (!result.ok) {
-      playError();
-      return showPopup(t("host.copyFailed"), [back, close]);
-    }
-    playSuccess();
-    showOutput({
-      title: t("host.ready"), name: t("host.copyName", { name: folderName(root) }),
-      path: result.path, report: result.report,
-      hint: t("host.copyNext"), open: openFolder,
-    });
+    ]);
   }
 
   function destination(action: ReviewRequest["action"], alias = "", domain = "") {
@@ -61,7 +41,7 @@ export function openHosting(
     }
     const server = field("alias", t("host.alias"), alias, "webette", 63);
     const site = field("domain", t("host.domain"), domain, "example.org", 253);
-    form.append(info(t("host.setup")));
+    form.append(info(t(action === "publish" ? "host.setup" : "host.restoreSetup")));
     showPopup(t(action === "publish" ? "host.remote" : "host.previousMenu"), [
       { label: t("host.review"), onClick: () => review({
         action, root, alias: server.value.trim(), domain: site.value.trim().toLowerCase(),
@@ -108,6 +88,7 @@ export function openHosting(
     };
     const summary = [
       t("host.target", { domain, alias }),
+      ...(result.data.output ? [t("host.source", { output: result.data.output })] : []),
       t("host.summary", { added, changed, removed }), ...examples,
     ].join("\n");
     const panel = info(summary);

@@ -213,6 +213,17 @@ export async function checkConsole(frameless: boolean) {
     await action("common.back");
     await action("common.close");
 
+    async function checkOutput() {
+      const counts = await waitFor("page count", () => element(".output-counts"));
+      if (!Number.parseInt(counts.textContent ?? "")) throw new Error("Missing tutorial pages");
+      if (element(".output details[open]")) throw new Error("The full path is visible on arrival");
+      await click(".output summary");
+      if (!element(".output details[open] code")?.textContent) throw new Error("Missing folder location");
+      if (!counts.textContent?.includes(t("output.draft"))) throw new Error("Missing draft count");
+    }
+    await click("#build");
+    await checkOutput();
+    await action("common.close");
     await pressTest(false);
     await click("#open-website.next-action");
     await waitFor("browser", () => element("#open-website:not([aria-busy])"));
@@ -226,19 +237,22 @@ export async function checkConsole(frameless: boolean) {
     await pressTest(true);
     await waitFor("stopped preview", () => element("#dev.next-action"));
     if (element("#dev.btn-glow")) throw new Error("Test light stayed on after Stop");
-    async function checkOutput() {
-      const counts = await waitFor("page count", () => element(".output-counts"));
-      if (!Number.parseInt(counts.textContent ?? "")) throw new Error("Missing tutorial pages");
-      if (element(".output details[open]")) throw new Error("The full path is visible on arrival");
-      await click(".output summary");
-      if (!element(".output details[open] code")?.textContent) throw new Error("Missing folder location");
-      return counts.textContent;
-    }
     await click("#build");
-    const built = await checkOutput();
+    await checkOutput();
     await action("output.host");
-    await action("host.copy");
-    if (await checkOutput() !== built) throw new Error("The copy and build have different page counts");
+    if (document.querySelectorAll(".menu-list button").length !== 2) throw new Error("Unexpected publishing action");
+    await action("host.remote");
+    const field = (name: string) => document.querySelector<HTMLInputElement>(`.hosting input[name=${name}]`)!;
+    field("alias").value = "offline";
+    field("domain").value = "example.test";
+    await action("host.review");
+    const transfer = await waitFor("publication review", () => element(".transfer-review"));
+    if (!transfer.textContent?.includes("example.test") || !transfer.textContent.includes("_public") ||
+        document.activeElement?.textContent === t("host.publish")) throw new Error("Incomplete publication review");
+    await action("common.cancel");
+    await click("#host");
+    await action("host.previousMenu");
+    await action("common.back");
     await action("common.close");
     await host.reportCheck({ ok: true });
   } catch (error) {

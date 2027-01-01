@@ -44,31 +44,34 @@ async function assembleFrench(root: string, temp: string) {
   await fs.promises.cp(path.join(root, "tutorial-fr"), temp, { recursive: true });
 }
 
-// Only the untouched stylesheet from the first edition of these lessons qualifies.
-// Leave the backup beside the site. Restoring it by hand must stick on the next open.
+// Replace only a known original. Restoring its backup by hand must stick on the next open.
 const originalStyle = "3ff802fcd76226eb404d1819dc1fe5e804a7e2460fe3c89e726e86202423acb2";
+const originalChecklist = {
+  en: "6a87716878e027efcd99902cf620720aa446c4ba675ddc688e202726a18269f2",
+  fr: "e69b2165c7a11d3a29e0496a580f0df67f7164ddc4945df78fc23b819eabc266",
+};
 
-function refreshStyle(root: string, profile: string, name: string) {
-  const parent = path.join(profile, "Playground");
-  const backup = path.join(parent, `${name}.2026.12.30.1.css`);
-  const relative = path.join("_templates", "assets", "css", "style.css");
+function refreshFile(
+  parent: string, name: string, relative: string, original: string, source: string, backupName: string,
+) {
+  const backup = path.join(parent, name + "." + backupName);
   const file = path.join(parent, name, relative);
   try {
-    let dir = profile;
-    for (const part of ["Playground", name, "_templates", "assets", "css"]) {
+    let dir = path.dirname(parent);
+    for (const part of ["Playground", name, ...path.dirname(relative).split(path.sep)]) {
       dir = path.join(dir, part);
       if (!fs.lstatSync(dir).isDirectory()) return;
     }
     const stat = fs.lstatSync(file);
     if (!stat.isFile() || stat.nlink !== 1 || stat.size > 32_768 || fs.existsSync(backup)) return;
     const before = fs.readFileSync(file, "utf8");
-    if (createHash("sha256").update(before.replaceAll("\r\n", "\n")).digest("hex") !== originalStyle) return;
+    if (createHash("sha256").update(before.replaceAll("\r\n", "\n")).digest("hex") !== original) return;
 
     fs.accessSync(file, fs.constants.W_OK);
-    const temp = fs.mkdtempSync(path.join(parent, ".style-"));
+    const temp = fs.mkdtempSync(path.join(parent, ".lesson-"));
     try {
-      const next = path.join(temp, "style.css");
-      fs.copyFileSync(path.join(root, "tutorial", relative), next);
+      const next = path.join(temp, path.basename(relative));
+      fs.copyFileSync(path.join(source, relative), next);
       fs.writeFileSync(backup, before, { flag: "wx" });
       if (fs.readFileSync(file, "utf8") === before) fs.renameSync(next, file);
     } finally {
@@ -87,7 +90,12 @@ export async function openTutorial(root: string, locale: Locale, userData?: stri
   const parent = path.join(userData ?? path.join(root, ".cache"), "Playground");
   const copy = path.join(parent, name);
   if (fs.statSync(copy, { throwIfNoEntry: false })?.isDirectory()) {
-    if (userData) refreshStyle(root, userData, name);
+    if (userData) {
+      refreshFile(parent, name, path.join("_templates", "assets", "css", "style.css"), originalStyle,
+        path.join(root, "tutorial"), "2026.12.30.1.css");
+      refreshFile(parent, name, path.join("_templates", "layout", "checklist.hbs"), originalChecklist[locale],
+        path.join(root, name), "2026.12.31.4.checklist.hbs");
+    }
     return copy;
   }
   await fs.promises.mkdir(parent, { recursive: true });

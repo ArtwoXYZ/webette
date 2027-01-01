@@ -93,3 +93,20 @@ test("an interrupted first copy leaves no partial site and can be retried", asyn
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+test("the publication checklist describes the shipped menu and preserves local edits", async () => {
+  const profile = mkdtempSync(join(tmpdir(), "webette-lesson-"));
+  try {
+    for (const locale of ["fr", "en"] as const) {
+      const file = join(await openTutorial(app, locale, profile), "_templates/layout/checklist.hbs");
+      const content = await Bun.file(file).text();
+      expect(content).toContain(locale === "fr" ? "Publier → Publier par SFTP…" : "Publish → Publish via SFTP…");
+      expect(content).toContain(locale === "fr" ? "Voir les changements" : "Check changes");
+      await Bun.write(file, "My own checklist");
+      await openTutorial(app, locale, profile);
+      expect(await Bun.file(file).text()).toBe("My own checklist");
+    }
+  } finally {
+    rmSync(profile, { recursive: true, force: true });
+  }
+});

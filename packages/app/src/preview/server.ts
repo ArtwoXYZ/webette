@@ -21,7 +21,6 @@
 
 import { hasTutorial, openTutorial, previousTutorials } from "../shared/tutorial";
 import { audioSettings } from "../shared/audio-settings";
-import { saveCopy } from "../shared/site-copy";
 import { rememberFolder } from "../shared/recent-folders";
 import { cartridgeSlot } from "../shared/cartridge";
 import { siteGuide } from "../shared/site-guide";
@@ -77,7 +76,7 @@ const hostRequests: Record<string, (params: unknown) => unknown> = {
   apiFetch: params => bridge.apiFetch(params as HostRequests["apiFetch"]["params"]),
   getBootstrap: () => ({
     events: bridge.events,
-    hosting: shared ? "off" : "copy",
+    publishing: false,
     hasTutorial: hasTutorial(tutorialRoot),
     previousTutorials: shared ? {} : previousTutorials(tutorialRoot),
     recentFolders,
@@ -89,10 +88,6 @@ const hostRequests: Record<string, (params: unknown) => unknown> = {
     return openTutorial(tutorialRoot, normalizeLocale(locale));
   },
   // Only a local preview can substitute typed paths for native file dialogs.
-  prepareCopy: (params) => {
-    const { root, parent } = params as HostRequests["prepareCopy"]["params"];
-    return shared || !parent ? null : saveCopy(root, parent, logger);
-  },
   insertStarter: (params) => shared ? null : slot.insert((params as { archive: string }).archive),
   siteGuide: params => shared ? [] : siteGuide(params as HostRequests["siteGuide"]["params"]),
   createFromStarter: (params) => {
@@ -202,7 +197,8 @@ const server = Bun.serve({
 console.log(`webette app preview: http://${server.hostname}:${server.port}/`);
 console.log("Add ?frameless=1 to see the frameless (Windows and macOS) layout.");
 
-process.on("SIGINT", () => {
-  server.stop(true);
-  void api.stop().finally(() => process.exit(0));
-});
+function closePreview() {
+  void Promise.all([server.stop(true), api.stop()]).finally(() => process.exit(0));
+}
+process.on("SIGINT", closePreview);
+process.on("SIGTERM", closePreview);

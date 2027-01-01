@@ -36,10 +36,6 @@ export const host: Host = {
   setLocale: (params) => ask("setLocale", params),
 
   reportCheck: async () => false,
-  prepareCopy: async ({ root }) => {
-    const parent = window.prompt("Absolute path to the parent folder for a new copy")?.trim();
-    return parent ? ask("prepareCopy", { root, parent }) : null;
-  },
   // The HTTP preview has no route to the desktop's SSH client.
   reviewPublication: async () => ({ ok: false, reason: "client" }),
   confirmPublication: async () => ({ ok: false, reason: "client" }),

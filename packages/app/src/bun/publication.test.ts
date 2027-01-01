@@ -1,10 +1,9 @@
-/** The desktop can prepare a copy without an account. No test ever connects to a network host. */
+/** Review and transfer real builds without connecting to a network host. */
 import { expect, test } from "bun:test";
 import { chmodSync, existsSync, mkdtempSync, readFileSync, readdirSync, readlinkSync, realpathSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
-import { testLogger, testSite } from "../../../engine/src/core/test-site";
-import { saveCopy } from "../shared/site-copy";
+import { testSite } from "../../../engine/src/core/test-site";
 import { publisher, type ReviewRequest } from "./publication";
 import { validDestination } from "./sftp";
 
@@ -16,17 +15,62 @@ function folder() {
   return { path, [Symbol.dispose]() { rmSync(path, { force: true, recursive: true }); } };
 }
 
-test("Host prepares a separate, visitor-only copy and never exports into the site", async () => {
+test("refuse missing, legacy, changed and incomplete builds before even opening SSH", async () => {
   using site = testSite({ "Notes/First/text.md": "Hello" });
-  using out = folder();
-  const copy = await saveCopy(site.root, out.path, testLogger);
-  if (!copy.ok) throw new Error("Missing public copy");
-  expect(copy.report).toEqual({ pages: 3, draftsSkipped: 0 });
-  expect(existsSync(join(copy.path, "index.html"))).toBe(true);
-  expect(existsSync(join(copy.path, "_model"))).toBe(false);
-  expect(existsSync(site.output)).toBe(false);
-  expect(await saveCopy(site.root, site.root, testLogger)).toEqual({ ok: false });
-  expect(await saveCopy(site.root, "../relative", testLogger)).toEqual({ ok: false });
+  let opened = 0;
+  const host = publisher(async () => { opened++; throw new Error("Unexpected connection"); });
+  const denied = async () => {
+    expect(await host.review({ ...target, root: site.root, action: "publish" })).toEqual({ ok: false, reason: "build" });
+    expect(opened).toBe(0);
+  };
+  await denied();
+  site.write("_public/index.html", "<script data-webette-preview></script>");
+  site.write("_public/_model/site.json", "{}");
+  site.write("_public/draft/index.html", "An old preview");
+  await denied();
+  await site.build({ exportModel: { only: true } });
+  await denied();
+  await site.build({ generateIndex: false });
+  await denied();
+  await site.build();
+  site.write("_public/notes/first/index.html", "Edited outside webette");
+  await denied();
+  await site.build();
+  site.write("_public/extra.html", "An unreviewed page");
+  await denied();
+  await site.build();
+  site.write("_public/.env", "private");
+  await denied();
+  await site.build();
+  rmSync(join(site.output, "sitemap.xml"));
+  await denied();
+  await site.build();
+  site.write(".webette/build/files.json", "{");
+  await denied();
+});
+
+test("review reads the configured build without running the site again", async () => {
+  using site = testSite({ "Page/text.md": "Built" });
+  site.tool({ build: { outputDirName: "out/visitors" }, logging: { dirName: "private/data" } });
+  await site.build();
+  site.write("Page/text.md", "Never built");
+  site.write("webette.config.ts", 'throw new Error("Do not load the site during a review")');
+  let dir = "";
+  const host = publisher(async (_, work) => async () => {
+    dir = work;
+    await Bun.write(join(work, "active.json"), JSON.stringify(initial));
+  });
+  const request: ReviewRequest = { ...target, root: site.root, action: "publish" };
+  try {
+    expect(await host.review(request)).toMatchObject({ ok: true, data: { output: "out/visitors" } });
+    expect(readFileSync(join(dir, "site/page/index.html"), "utf8")).toContain("Built");
+    expect(readFileSync(join(dir, "site/page/index.html"), "utf8")).not.toContain("Never built");
+    expect(existsSync(join(dir, "site/_model"))).toBeFalse();
+    expect(existsSync(join(dir, "site/private"))).toBeFalse();
+  } finally {
+    host.discard();
+  }
+  expect(existsSync(dir)).toBeFalse();
 });
 
 test("use a literal SSH alias and one domain, never a path, option or batch command", () => {
@@ -41,7 +85,7 @@ test("use a literal SSH alias and one domain, never a path, option or batch comm
 
 test("a server response cannot supply the next batch command", async () => {
   const commands: string[] = [];
-  const host = publisher(testLogger, async (_, dir) => async batch => {
+  const host = publisher(async (_, dir) => async batch => {
     commands.push(...batch);
     await Bun.write(join(dir, "active.json"), JSON.stringify({
       ...initial, id: crypto.randomUUID(), previous: "bad\nquit", files: { "index.html": "a".repeat(64) },
@@ -58,8 +102,9 @@ test.skipIf(process.platform === "win32")("only the staged visitor files get pub
   site.configure({ templates: { root: "_templates", assets: { dir: "assets", publicBase: "/assets" } } });
   const source = join(site.root, "_templates", asset);
   chmodSync(source, 0o600);
+  await site.build();
   let dir = "";
-  const host = publisher(testLogger, async (_, cwd) => async () => {
+  const host = publisher(async (_, cwd) => async () => {
     dir = cwd;
     await Bun.write(join(cwd, "active.json"), JSON.stringify(initial));
   });
@@ -79,11 +124,12 @@ test.skipIf(process.platform === "win32")("only the staged visitor files get pub
 
 test("confirmation is single-use, checks both versions again and only releases our own lock", async () => {
   using site = testSite({ "Notes/First/text.md": "Hello" });
+  await site.build();
   const request: ReviewRequest = { ...target, root: site.root, action: "publish" };
   let dir = "";
   let failure: "busy" | "changed" | "transfer" = "busy";
   let commands: string[] = [];
-  const host = publisher(testLogger, async (_, work) => {
+  const host = publisher(async (_, work) => {
     dir = work;
     return async batch => {
       commands.push(...batch);
@@ -149,7 +195,7 @@ test.skipIf(!client || !server || process.getuid?.() === 0)("OpenSSH publishes a
   const base = join(remote.path, "sites", target.domain);
   const current = () => readlinkSync(join(base, "current"));
   const text = () => readFileSync(join(base, "current/site/posts/one/index.html"), "utf8");
-  const host = publisher(testLogger, async (_, cwd) => async commands => {
+  const host = publisher(async (_, cwd) => async commands => {
     const input = ["cd ../" + basename(remote.path) + "/sites/" + target.domain, ...commands, ""].join("\n");
     const process = Bun.spawn([client!, "-D", server!, "-b", "-"], { cwd, stdin: new Blob([input]), stdout: "ignore" });
     if (await process.exited !== 0) throw new Error("Transfer failed");
@@ -159,6 +205,7 @@ test.skipIf(!client || !server || process.getuid?.() === 0)("OpenSSH publishes a
     if (!result.ok) throw new Error(result.reason);
     return result.data.token;
   }
+  await site.build({ writeHtaccess: true });
   const first = await review("publish");
   expect(readdirSync(join(base, "releases"))).toEqual(["initial"]);
   expect((await host.confirm(first)).ok).toBe(true);
@@ -167,17 +214,19 @@ test.skipIf(!client || !server || process.getuid?.() === 0)("OpenSSH publishes a
   expect(existsSync(join(base, "current/site/posts/hidden"))).toBe(false);
   expect(existsSync(join(base, "current/site/assets/Café au lait/notes.txt"))).toBe(true);
   expect(await host.review({ ...target, root: site.root, action: "publish" })).toEqual({ ok: false, reason: "unchanged" });
-  expect(existsSync(site.output)).toBe(false);
+  expect(existsSync(join(base, "current/site/.htaccess"))).toBe(true);
+  expect(existsSync(join(base, "current/site/_model"))).toBe(false);
   site.write("Posts/One/start.md", "Second version");
   await site.build();
   const second = await review("publish");
-  // The pending version stays frozen even if the source changes during review.
+  // A new build during review cannot replace the files the author checked.
   site.write("Posts/One/start.md", "A later edit");
+  await site.build();
   expect((await host.confirm(second)).ok).toBe(true);
   const b = current();
   expect(text()).toContain("Second version");
-  site.write("Posts/One/start.md", "Second version");
-  expect(await host.review({ ...target, root: site.root, action: "publish" })).toEqual({ ok: false, reason: "unchanged" });
+  expect(site.read("posts/one/index.html")).toContain("A later edit");
+  rmSync(site.output, { recursive: true });
   expect((await host.confirm(await review("restore"))).ok).toBe(true);
   expect(current()).toBe(a);
   expect(text()).toContain("First version");

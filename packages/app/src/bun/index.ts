@@ -4,7 +4,6 @@ import { audioSettings, type AudioSettings } from "../shared/audio-settings";
 import { publisher } from "./publication";
 import { gitSites, repositoryRoot } from "./git";
 import { nightlyUpdates } from "./nightly";
-import { saveCopy } from "../shared/site-copy";
 import { MAX_RECENT_FOLDERS, rememberFolder } from "../shared/recent-folders";
 import { cartridgeSlot } from "../shared/cartridge";
 import { siteGuide } from "../shared/site-guide";
@@ -21,7 +20,7 @@ import {
 } from "electrobun/main";
 import * as fs from "node:fs";
 import * as path from "node:path";
-import { startApiServer, Logger, type ApiHandle } from "webette";
+import { inventory, startApiServer, Logger, type ApiHandle } from "webette";
 import { normalizeLocale, desktopLocale, type Locale } from "../shared/locale";
 
 // ── Engine API (in-process) ─────────────────────────────────────
@@ -219,9 +218,13 @@ const windowRequests: string[] = [];
 const slot = cartridgeSlot();
 // The installed self-check ejects the first two cartridges before accepting one.
 const checkStarters = ["carnet", "portfolio", "portfolio", "game"];
-const publications = publisher(logger);
+// The installed self-check can only read an empty local manifest. It never starts OpenSSH.
+const publications = publisher(selfCheckFile ? async (target, dir) => async commands => {
+  if (target.alias !== "offline" || target.domain !== "example.test" ||
+      commands.join() !== "get current/manifest.json active.json") throw new Error("Unexpected transfer");
+  await Bun.write(path.join(dir, "active.json"), JSON.stringify({ version: 1, id: "initial", previous: null, files: {} }));
+} : undefined);
 const repos = gitSites(pickFolder, async () => !!(await apiStatus()).serve);
-let copyPath: string | undefined;
 
 async function pickFolder() {
   const picked = await Utils.openFileDialog({
@@ -248,7 +251,7 @@ const rpc = defineElectrobunRPC<AppRPC>("bun", {
         return {
           hasTutorial: !!tutorialRoot,
           previousTutorials: tutorialRoot ? previousTutorials(tutorialRoot, installed ? userData : undefined) : {},
-          events: bridge.events, hosting: "desktop", git: true, selfCheck: !!selfCheckFile, nightly: nightly?.edition, ...state,
+          events: bridge.events, publishing: true, git: true, selfCheck: !!selfCheckFile, nightly: nightly?.edition, ...state,
         };
       },
       updateNightly: async (params: unknown) => {
@@ -277,14 +280,6 @@ const rpc = defineElectrobunRPC<AppRPC>("bun", {
       gitReview: (params: unknown) => repos.review((params as { folder: string }).folder),
       gitApply: (params: unknown) => repos.apply((params as { token: string }).token),
       gitCancel: () => repos.cancel(),
-      prepareCopy: async (params: unknown) => {
-        const { root } = params as HostRequests["prepareCopy"]["params"];
-        const parent = selfCheckFile ? path.dirname(selfCheckFile) : await pickFolder();
-        if (!parent) return null;
-        const copy = await saveCopy(root, parent, logger);
-        if (selfCheckFile && copy.ok) copyPath = copy.path;
-        return copy;
-      },
       reviewPublication: (params: unknown) => publications.review(params as HostRequests["reviewPublication"]["params"]),
       confirmPublication: (params: unknown) =>
         publications.confirm((params as HostRequests["confirmPublication"]["params"]).token),
@@ -341,7 +336,17 @@ const rpc = defineElectrobunRPC<AppRPC>("bun", {
         if (!port || url !== `http://localhost:${port}`) return false;
         const page = await fetch(`http://127.0.0.1:${port}/`, { redirect: "error" });
         const lang = checkedTutorial?.endsWith("tutorial-fr") ? "fr" : "en";
-        previewOpened = page.ok && (await page.text()).includes(`<html lang="${lang}">`);
+        if (!checkedTutorial) return false;
+        const draft = lang === "fr" ? "un-brouillon" : "this-is-just-a-draft";
+        const preview = await fetch(`http://127.0.0.1:${port}/playground/${draft}/`);
+        const output = path.join(checkedTutorial, "_public");
+        const saved = await Bun.file(path.join(checkedTutorial, ".webette/build/files.json")).json();
+        const built = await inventory(output);
+        previewOpened = page.ok && (await page.text()).includes(`<html lang="${lang}">`) &&
+          preview.ok && (await preview.text()).includes("data-webette-preview") &&
+          !fs.existsSync(path.join(output, "playground", draft)) &&
+          Object.keys(built).length === Object.keys(saved.files).length &&
+          Object.entries(built).every(([name, hash]) => saved.files[name] === hash);
         return previewOpened;
       },
       openPath: async (params: unknown) => {
@@ -382,13 +387,14 @@ getWindowFrame = () => win.getFrame();
 setWindowFrame = ({ x, y, width, height }) =>
   win.setFrame(x, y, width, height);
 
-// Graceful shutdown: stop an active serve + the API before the
-// default exit-on-last-window-closed kicks in.
-win.on("close", () => {
-  repos.cancel();
-  publications.discard();
-  uiServer.stop(true);
-  void api.stop();
+// Allow the last preview render to finish and remove its temporary files before quitting.
+win.on("close", async () => {
+  try {
+    repos.cancel();
+    publications.discard();
+  } finally {
+    await Promise.all([uiServer.stop(true), api.stop()]).finally(() => Utils.quit());
+  }
 });
 
 // ── Self-check ──────────────────────────────────────────────────
@@ -424,11 +430,16 @@ async function runSelfCheck(resultFile: string): Promise<void> {
     const { serve, lastBuild } = await apiStatus();
     result.previewStopped = !serve;
     result.build = lastBuild;
-    result.copyPrepared = !!copyPath && fs.existsSync(path.join(copyPath, "index.html")) &&
-      fs.existsSync(path.join(copyPath, "sitemap.xml")) && !fs.existsSync(path.join(copyPath, "_model")) &&
-      !fs.existsSync(path.join(copyPath, "webette.config.ts"));
     result.homePageBuilt = lastBuild?.ok === true &&
-      fs.existsSync(path.join(lastBuild.outputDir, "index.html"));
+      fs.existsSync(path.join(lastBuild.outputDir, "index.html")) &&
+      fs.existsSync(path.join(lastBuild.outputDir, "sitemap.xml")) &&
+      !fs.existsSync(path.join(lastBuild.outputDir, "_model")) &&
+      !fs.existsSync(path.join(lastBuild.outputDir, "webette.config.ts"));
+    if (checkedTutorial) {
+      const journal = path.join(checkedTutorial, ".webette");
+      result.privateModel = fs.existsSync(path.join(journal, "build/model/site.json")) &&
+        !fs.readdirSync(journal).some(name => name.startsWith("preview-"));
+    }
   } catch (error) {
     result.error = error instanceof Error ? error.message : String(error);
   }

@@ -1,4 +1,4 @@
-import { openHosting } from "./publish";
+import { openPublishing } from "./publish";
 import { openGit } from "./git";
 import type { Repository } from "../shared/git";
 import { showNightly } from "./nightly";
@@ -110,7 +110,7 @@ type UiState =
 interface AppState {
   ui: UiState;
   nightly?: string;
-  hosting: "desktop" | "copy" | "off";
+  publishing: boolean;
   git: boolean;
   repository?: string;
   siteDir: string | null;
@@ -124,7 +124,7 @@ interface AppState {
 
 const state: AppState = {
   ui: "booting",
-  hosting: "off",
+  publishing: false,
   git: false,
   siteDir: null,
   guide: [],
@@ -213,7 +213,7 @@ function render(): void {
   // Physical buttons (subtle disable, clicks still captured).
   setEnabled(els.test, ui === "mounted" || ui === "serving");
   setEnabled(els.build, ui === "mounted");
-  setEnabled(els.host, ui === "mounted" && state.hosting !== "off");
+  setEnabled(els.host, ui === "mounted" && state.publishing);
   setEnabled(els.settings, ui !== "hosting");
   setEnabled(els.mute, true);
   setEnabled(els.muteCompact, true);
@@ -453,12 +453,19 @@ async function runBuild(): Promise<void> {
   if (summary.ok) {
     playSuccess();
     if (isPopupOpen()) return;
+    if (!summary.outputDir) {
+      showPopup(t("build.model"), [
+        { label: t("folder.open"), onClick: () => openFolder(summary.exportDir) },
+        { label: t("common.close") },
+      ], textPanel(summary.exportDir));
+      return;
+    }
     showOutput({
       title: t("build.completed", { duration: buildTime(summary.durationMs) }),
       name: folderName(root), path: summary.outputDir, report: summary.report, open: openFolder,
-      hint: t(summary.report.pages ? "build.local" : "build.empty"),
-      host: state.hosting === "off" || !summary.report.pages ? undefined
-        : () => openHosting(root, state.hosting === "desktop", hostWork, openFolder),
+      hint: summary.report.pages ? t("build.local", { folder: folderName(summary.outputDir) }) : t("build.empty"),
+      host: !state.publishing || !summary.report.pages ? undefined
+        : () => openPublishing(root, hostWork),
     });
   } else {
     playError();
@@ -574,12 +581,12 @@ els.build.addEventListener("click", () => {
 });
 
 els.host.addEventListener("click", () => {
-  if (state.hosting === "off") return rejectAction(t("host.desktop"));
+  if (!state.publishing) return rejectAction(t("host.desktop"));
   if (state.ui === "serving") return rejectAction(t("host.stop"));
   if (!state.siteDir) return rejectAction(t("action.chooseFolder"));
   if (state.ui !== "mounted") return rejectAction(t("action.operationRunning"));
   playClick();
-  openHosting(state.siteDir, state.hosting === "desktop", hostWork, openFolder);
+  openPublishing(state.siteDir, hostWork);
 });
 
 async function hostWork<T>(action: () => Promise<T>) {
@@ -768,7 +775,7 @@ async function prepareApp(): Promise<void> {
 
   if (bootstrap.selfCheck) void appReady.then(() => checkConsole(isFrameless));
   activity.connect(bootstrap.events);
-  state.hosting = bootstrap.hosting;
+  state.publishing = bootstrap.publishing;
   state.git = !!bootstrap.git;
   state.nightly = bootstrap.nightly;
   state.hasTutorial = bootstrap.hasTutorial;
