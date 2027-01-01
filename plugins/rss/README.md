@@ -2,7 +2,7 @@
 
 **Name**: RSS
 **Author**: webette
-**Version**: 1.0.0
+**Version**: 1.1.0
 **License**: Apache-2.0
 
 Let people follow new posts from a feed reader. Copy this folder into
@@ -27,7 +27,9 @@ browsers discover it, add this line to the head of the wrapper.
 The [RSS 2.0 feed](https://www.rssboard.org/rss-specification) lists up to
 20 posts by default, newest first. Adjust `limit` from 1 to 500. A post's
 `description.webt` provides its summary. The link is also its permanent
-identifier. Drafts and unlisted entries stay out, even in a preview.
+identifier. RSS reads the shared public model in memory. Drafts and
+unlisted entries stay out, even in a preview. You can use RSS without
+sharing the model as a separate `webette.json` file.
 
 Omit `collections` for all listed collections and root entries. With a
 selection, add `includeRoot: true` to include entries outside collections.
