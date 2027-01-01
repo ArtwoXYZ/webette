@@ -20,7 +20,9 @@ try {
   const output = await buildClean(project, { archive: true });
   const { routes, links } = await checkPages(output);
   const site = await folderContents(output);
+  assert.equal(Object.hasOwn(site, "webette.json"), id === "portfolio", "Check public sharing for " + id);
   for (const name of Object.keys(site)) {
+    if (name === "webette.json") continue;
     assert(!name.startsWith("_") && !name.startsWith("webette."), "Private file in the public copy: " + name);
   }
   const dist = resolve(import.meta.dir, "../dist", id);

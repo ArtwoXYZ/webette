@@ -41,3 +41,5 @@ steps:
     command: |
       export LD_LIBRARY_PATH="$(dirname "$(ls /nix/store/*/lib/libstdc++.so.6 | head -n 1)")"
       bun run check:sites
+      bun run package:portfolio
+      bun run package:game
