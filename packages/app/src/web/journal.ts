@@ -14,7 +14,7 @@ interface Entry {
 }
 
 export function reactionFor(entry: Entry, warnings = false): Reaction | null {
-  if (["build.failed", "serve.rebuildError", "serve.startFailed"].includes(entry.messageKey)) return "failure";
+  if (["build.failed", "build.afterFailed", "serve.rebuildError", "serve.startFailed"].includes(entry.messageKey)) return "failure";
   if (entry.messageKey !== "build.success" && entry.messageKey !== "serve.rendered") return null;
   const details = entry.params;
   if (details?.first === true) return "first";
@@ -33,6 +33,9 @@ export function explain(problem: SiteProblem) {
     case "duplicateRoute": return {
       title: t("problem.duplicateRoute", { route: problem.route }),
       hint: t("problem.chooseRoute", { source: problem.source }),
+    };
+    case "afterBuild": return {
+      title: t("problem.afterBuild", { plugin: problem.pluginId }), hint: t("problem.checkPlugin"),
     };
     case "busyPort": return {
       title: t("problem.busyPort", { port: problem.port }), hint: t("problem.temporaryPort"),

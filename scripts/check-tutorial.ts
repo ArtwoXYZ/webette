@@ -87,7 +87,7 @@ if (!(await loadSharp())) {
   process.exit(1);
 }
 
-if (await checkLocalPath(siteDir, ".webette/build/files.json")) {
+if ((await checkLocalPath(siteDir, ".webette/build/files.json"))?.isFile()) {
   await rm(path.join(siteDir, ".webette", "build"), { recursive: true });
 }
 await rm(outputDir, { recursive: true, force: true });

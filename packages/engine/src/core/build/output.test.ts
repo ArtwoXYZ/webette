@@ -1,6 +1,6 @@
 /** A failed build, or a request for the model alone, must not break a published site. */
 import { expect, test } from "bun:test";
-import { readdirSync, symlinkSync } from "node:fs";
+import { readdirSync, renameSync, symlinkSync } from "node:fs";
 import { join } from "node:path";
 import { createProjectLogger } from "../../logging/logger";
 import { testSite } from "../test-site";
@@ -62,10 +62,39 @@ test("refuse destinations that overlap templates, logs, internal folders or esca
     await expect(site.build()).rejects.toThrow();
   }
   site.configure({});
-  for (const outputDirName of ["_templates", "_templates/web", ".git", ".webette", ".webette/logs"]) {
+  for (const outputDirName of ["_templates", "_templates/web", "_TEMPLATES", "_guide", "_starter", "_plugins/js",
+    ".git", ".webette", ".webette/logs"]) {
     site.tool({ build: { outputDirName } });
     await expect(site.build()).rejects.toThrow();
   }
+});
+
+test("configured folders cannot expose the site or replace plugins and local data", async () => {
+  using site = testSite({ [note]: "Private", "Tools/saved.txt": "Important" });
+  for (const dir of ["..", "../Notes", "."]) {
+    site.configure({ templates: { root: "_templates", assets: { dir, publicBase: "/static" } } });
+    await expect(site.build()).rejects.toThrow("assets folder");
+  }
+  site.configure({ plugins: { dir: "Tools" } });
+  site.tool({ build: { outputDirName: "Tools" } });
+  await expect(site.build()).rejects.toThrow("plugins");
+  expect(await Bun.file(join(site.root, "Tools/saved.txt")).text()).toBe("Important");
+  site.tool({ build: { outputDirName: "out/site" }, logging: { dirName: "out/site/logs" } });
+  await expect(createProjectLogger(site.root, "test", true)).rejects.toThrow("separate folders");
+});
+
+test("replace-files installs case-only renames and accepts Windows folder separators", async () => {
+  using site = testSite({ [note]: "One", "_templates/assets/photo.txt": "Public" });
+  site.tool({ build: { outputDirName: "out\\site", overwrite: "replace-files" }, logging: { dirName: "local\\data" } });
+  site.configure({ templates: { root: "_templates", assets: { dir: "assets", publicBase: "/static" } } });
+  const first = await site.build();
+  expect(first.outputDir).toBe(join(site.root, "out/site"));
+  expect(first.exportDir).toBe(join(site.root, "local/data/build/model"));
+  const assets = join(site.root, "_templates/assets");
+  renameSync(join(assets, "photo.txt"), join(assets, "temp.txt"));
+  renameSync(join(assets, "temp.txt"), join(assets, "Photo.txt"));
+  await site.build();
+  expect(readdirSync(join(site.root, "out/site/static"))).toEqual(["Photo.txt"]);
 });
 
 test("refuse symlinks in output and log paths", async () => {

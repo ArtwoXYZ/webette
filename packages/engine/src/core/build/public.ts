@@ -20,7 +20,7 @@ export async function checkDestination(rootDir: string, destination: string) {
 const privateNames = new Set([
   "_model", "_templates", "_plugins", "_guide", "_starter", "_public",
   "webette.config.ts", "webette.settings.json", "webette.tool.ts",
-  "logs.jsonl", "settings.previous.json", "nginx.conf",
+  "logs.jsonl", "settings.previous.json", "nginx.conf", "thumbs.db", "desktop.ini",
 ]);
 
 export function privateName(name: string) {
@@ -63,6 +63,8 @@ async function listFiles(root: string, snapshot?: string) {
     for (const item of await readdir(dir, { withFileTypes: true })) {
       const file = join(dir, item.name);
       const name = prefix + item.name;
+      // Opening the build in Finder or Explorer can create local metadata. Never copy it.
+      if (snapshot && item.isFile() && /^(?:\.DS_Store|Thumbs\.db|desktop\.ini)$/i.test(item.name)) continue;
       if (name !== ".htaccess" || !item.isFile()) {
         checkOutputName(item.name);
         if (privateName(item.name)) throw new Error(`Private file in the build: ${name}`);

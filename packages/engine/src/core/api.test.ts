@@ -421,3 +421,20 @@ test("the API reports finished paths, keeps Test separate, and never offers a mo
   expect(failed).not.toHaveProperty("outputDir");
   expect(failed).not.toHaveProperty("exportDir");
 });
+
+test("a failed final plugin action reports the plugin and leaves a complete local build", async () => {
+  using fixture = testSite({
+    "Page/start.md": "Here",
+    "_plugins/sample/README.md": "**Name**: Sample\n**Version**: 1.0\n**Author**: Example\n**License**: MIT",
+    "_plugins/sample/sample.js": 'export default { onBuilt() { throw new Error("Could not save receipt") } }',
+  });
+  fixture.configure({ plugins: { dir: "_plugins" } });
+  const result = await (await command("build", fixture.root)).json();
+  expect(result).toMatchObject({ data: {
+    ok: false, problem: { kind: "afterBuild", pluginId: "sample" },
+    errors: [expect.stringContaining("Could not save receipt")],
+  } });
+  expect(fixture.read("page/index.html")).toContain("Here");
+  expect(fixture.readModel("root-entries/page.json")).toContain("Here");
+  expect((await pollLogs()).entries.at(-1)).toMatchObject({ messageKey: "build.afterFailed" });
+});

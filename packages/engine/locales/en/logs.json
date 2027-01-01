@@ -1,4 +1,5 @@
 {
+  "build.afterFailed": "Site built in {path}. Plugin {pluginId} could not finish. {error}",
   "build.failed": "Build failed. {error}",
   "api.logReadFailed": "Cannot read the site log. {error}",
   "build.start": "Starting build in {rootDir}…",

@@ -118,9 +118,14 @@ export async function publishFiles(
 ) {
   async function update(source: string, target: string) {
     const old = new Map((await readdir(target, { withFileTypes: true })).map(item => [item.name, item]));
-    for (const file of await readdir(source, { withFileTypes: true })) {
+    const files = await readdir(source, { withFileTypes: true });
+    const names = new Set(files.map(item => item.name));
+    // On a case-insensitive volume a stale name can also refer to the new file.
+    for (const name of old.keys()) {
+      if (!names.has(name)) await move(path.join(target, name));
+    }
+    for (const file of files) {
       const previous = old.get(file.name);
-      old.delete(file.name);
       const from = path.join(source, file.name);
       const to = path.join(target, file.name);
       if (file.isDirectory() && previous?.isDirectory()) {
@@ -136,7 +141,6 @@ export async function publishFiles(
       if (previous) await move(to);
       await move(from, to);
     }
-    for (const file of old.values()) await move(path.join(target, file.name));
   }
   await update(staged, outputDir);
 }

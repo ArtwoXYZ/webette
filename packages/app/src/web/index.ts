@@ -470,7 +470,8 @@ async function runBuild(): Promise<void> {
   } else {
     playError();
     react("failure");
-    showProblem(t("build.failed"), summary.problem, summary.errors.join("\n"));
+    showProblem(t(summary.problem?.kind === "afterBuild" ? "build.saved" : "build.failed"),
+      summary.problem, summary.errors.join("\n"));
   }
 }
 

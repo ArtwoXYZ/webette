@@ -4,6 +4,7 @@
 
 import type { Block, Collection, Entry, Site } from "../core/model";
 import type { LoadedPlugin, PluginContext, RenderPage } from "./types";
+import { ReportedError } from "../logging/logger";
 import { pluginState } from "./state";
 import type { SitemapUrl } from "../core/sitemap";
 import type Handlebars from "handlebars";
@@ -196,7 +197,9 @@ export async function runOnBuilt(
         ...pluginState(ctx, pluginId),
       });
     } catch (error) {
-      logError(ctx.logger, pluginId, "onBuilt", error);
+      // The visitor files and the model are already installed. An external action can still fail.
+      ctx.logger.error("build.afterFailed", { pluginId, path: folders.outputDir, error: String(error) });
+      throw new ReportedError(`${pluginId}.onBuilt: ${String(error)}`, { kind: "afterBuild", pluginId }, { cause: error });
     }
   }
 }

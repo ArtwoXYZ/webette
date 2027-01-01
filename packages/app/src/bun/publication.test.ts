@@ -53,6 +53,9 @@ test("review reads the configured build without running the site again", async (
   using site = testSite({ "Page/text.md": "Built" });
   site.tool({ build: { outputDirName: "out/visitors" }, logging: { dirName: "private/data" } });
   await site.build();
+  site.write("out/visitors/.DS_Store", "Local metadata");
+  site.write("out/visitors/page/Thumbs.db", "Local metadata");
+  site.write("out/visitors/page/desktop.ini", "Local metadata");
   site.write("Page/text.md", "Never built");
   site.write("webette.config.ts", 'throw new Error("Do not load the site during a review")');
   let dir = "";
@@ -67,6 +70,8 @@ test("review reads the configured build without running the site again", async (
     expect(readFileSync(join(dir, "site/page/index.html"), "utf8")).not.toContain("Never built");
     expect(existsSync(join(dir, "site/_model"))).toBeFalse();
     expect(existsSync(join(dir, "site/private"))).toBeFalse();
+    expect(existsSync(join(dir, "site/.DS_Store"))).toBeFalse();
+    expect(readdirSync(join(dir, "site/page"))).toEqual(["index.html"]);
   } finally {
     host.discard();
   }

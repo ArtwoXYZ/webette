@@ -1,4 +1,5 @@
 {
+  "build.afterFailed": "Site généré dans {path}. L’extension {pluginId} n’a pas pu terminer. {error}",
   "build.failed": "Impossible de générer le site. {error}",
   "api.logReadFailed": "Impossible de lire le journal du site. {error}",
   "build.start": "Génération du site à partir de {rootDir}…",

@@ -87,7 +87,7 @@ export async function removeEmptyDirectories(dir: string, root: string): Promise
  * Recursively copies `sourceDir` into `targetDir`, creating directories as needed.
  */
 export async function copyDirectory(sourceDir: string, targetDir: string): Promise<void> {
-  const entries = await readdir(sourceDir, { withFileTypes: true }).catch(() => []);
+  const entries = await readdir(sourceDir, { withFileTypes: true });
   await mkdir(targetDir, { recursive: true });
   for (const entry of entries) {
     const srcPath = path.join(sourceDir, entry.name);
