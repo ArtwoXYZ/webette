@@ -100,6 +100,52 @@ test("Test, Build and plugin hooks agree on the same listed entries, tags and ma
   expect(site.read("titles.txt")).toBe("");
 });
 
+test("a marked index or entry cannot put a draft or an unlisted neighbour back in search", async () => {
+  const lists = `{{#each entries}} {{name}}{{/each}}
+    {{#each rootEntries}} {{name}}{{/each}}
+    {{#each collections}} {{name}} {{#each entries}} {{name}}{{/each}}{{/each}}
+    {{#each collection.entries}} {{name}}{{/each}}
+    {{#each model.collections}} {{name}} {{#each entries}} {{name}}{{/each}}{{/each}}
+    {{#each model.indexes.collections}} {{displayName}}{{/each}}
+    {{#each model.rootEntries}} {{name}}{{/each}}
+    {{nextEntry.name}}`;
+  const page = `<main data-webette-text>{{#each blocks}}{{{content.html}}}{{/each}}${lists}</main>`;
+  using site = testSite({
+    "_templates/layout/index.hbs": page,
+    "_templates/layout/post.hbs": page,
+    "index/Intro.md": "Home introduction",
+    "Articles/index/Start.md": "Article list",
+    "Articles/01 News/Start.md": "Some news",
+    "Articles/02 Unfinished/Start.md": "Future article",
+    "Articles/02 Unfinished/draft.webt": "",
+    "Articles/03 Invitation/Start.md": "By invitation",
+    "Articles/03 Invitation/unlisted.webt": "",
+    "Friends/Hello/First.md": "Hello",
+    "Friends/unlisted.webt": "",
+    "Friends/index/name.webt": "Invitation list",
+    "Friends/index/Start.md": "For friends",
+    "Later/Start.md": "Not yet",
+    "Later/draft.webt": "",
+    "Hidden/Start.md": "Not on the menu",
+    "Hidden/unlisted.webt": "",
+  });
+  site.configure(config);
+  await using preview = await site.preview({ now });
+  await preview.render();
+  expect(preview.read("articles/index.html")).toContain("Unfinished");
+  expect(preview.read("index.html")).toContain("Later");
+  await site.build({ now });
+  for (const json of [preview.read("webette.json"), site.read("webette.json")]) {
+    expect(json).not.toMatch(/Unfinished|Invitation|Friends|Later|Hidden/i);
+    const model = JSON.parse(json);
+    expect(model.index.passages[0].text).toContain("Home introduction");
+    const [collection] = model.collections;
+    expect(collection.passages[0].text).toContain("Article list");
+    expect(collection.passages[0].text).toContain("News");
+    expect(collection.entries[0].passages[0].text).toContain("Some news");
+  }
+});
+
 test("a media block keeps its name and working address after a rename in Test", async () => {
   using site = testSite({
     "Guide/01 Écouter/01 Voix.wav": "audio fixture",

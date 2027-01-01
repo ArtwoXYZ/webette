@@ -17,6 +17,42 @@ import { findPrevNextEntry } from "./prev-next";
 import { DEFAULT_PAGE_FILENAME, renderToFile, type TemplateRenderer } from "./render-to-file";
 import { normalizeRouteSlashes } from "../../../utils/path";
 import { publicPassages, type Passage } from "../../export/passages";
+import { collectSiteTags, tagSlugs } from "../../tag-filter";
+
+// A marked passage can include a list of neighbours, even on an entry page.
+// Keep the preview intact and reuse one filtered set of links for shared text.
+function listedNavigation(site: Site) {
+  const listed = (item: Entry) => !item.isDraft && !item.isUnlisted;
+  const hidden = (entry: Entry) => !listed(entry);
+  const indexes = Object.entries(site.indexes?.collections ?? {});
+  if (!site.rootEntries?.some(hidden) &&
+      !(site.indexes?.root && hidden(site.indexes.root)) && !indexes.some(([, entry]) => hidden(entry)) &&
+      !site.collections?.some(c => c.isUnlisted || c.entries.some(hidden))) return;
+  const collections = (site.collections ?? []).filter(c => !c.isUnlisted)
+    .map(c => ({ ...c, entries: c.entries.filter(listed) }));
+  const rootEntries = site.rootEntries?.filter(listed);
+  const bySlug = new Map(collections.map(c => [c.slug, c]));
+  const model = {
+    ...site, collections, rootEntries, structure: undefined,
+    indexes: {
+      root: site.indexes?.root && listed(site.indexes.root) ? site.indexes.root : undefined,
+      collections: Object.fromEntries(indexes.filter(([slug, entry]) => bySlug.has(slug) && listed(entry))),
+    },
+  };
+  const tags = tagSlugs(collectSiteTags(collections, rootEntries));
+  return (context: Record<string, unknown>, entry: Entry) => {
+    const source = context.collection as Collection | undefined;
+    const collection = source && bySlug.get(source.slug);
+    const neighbours = !entry.isIndex && (context.prevEntry || context.nextEntry)
+      ? findPrevNextEntry({ site: model, entry, renderCollection: collection, includeDrafts: false }) : {};
+    return {
+      ...context, model, collections, collection, tagSlugs: tags,
+      entries: context.entries && collection?.entries,
+      rootEntries: context.rootEntries && rootEntries,
+      prevEntry: neighbours.prevEntry, nextEntry: neighbours.nextEntry,
+    };
+  };
+}
 
 export async function renderSite(options: {
   rootDir: string;
@@ -67,6 +103,7 @@ export async function renderSite(options: {
 
   let renderedPages = 0;
   const pages = options.collectPublicModel ? new Map<string, Passage[]>() : undefined;
+  const forSharing = pages && listedNavigation(site);
 
   // Every build starts in an empty staging directory. A second page here
   // would replace an earlier page or asset, e.g. after a custom route.
@@ -92,7 +129,12 @@ export async function renderSite(options: {
       formatHtml(html, filePath) {
         // Capture the theme's text before formatting, without reading the page back.
         if (pages && fileName === DEFAULT_PAGE_FILENAME && entry?.route && !entry.isDraft && !entry.isUnlisted) {
-          pages.set(entry.route, entry.blocks ? publicPassages(html) : []);
+          let passages: Passage[] = [];
+          if (entry.blocks && html.includes("data-webette-text")) {
+            const source = forSharing ? templateRenderer.render(forSharing(context, entry)) : html;
+            passages = publicPassages(source);
+          }
+          pages.set(entry.route, passages);
         }
         return formatHtml(html, filePath);
       },
@@ -303,6 +345,7 @@ export async function renderSite(options: {
       const ctx = {
         ...renderBaseContext,
         layoutName: collectionIndexLayoutName,
+        collections: visibleCollections,
         entry: indexEntry
           ? { ...indexEntry, route: collection.route ?? `/${collection.slug || collection.id}/` }
           : { name: collection.name, route: collection.route },

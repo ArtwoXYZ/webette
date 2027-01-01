@@ -44,7 +44,11 @@ An entry has `name`, `slug`, `route`, `tags`, media `blocks` and optional
 `description`, `createdAt`, `updatedAt` and `passages`. A folder of media
 has `subBlocks`. A theme can select text with `data-webette-text` and
 exclude a descendant with `data-webette-ignore`. The renderer takes the
-plain text and section headings from that HTML once, before formatting.
+plain text and section headings from that HTML before formatting.
+If the site contains drafts or unlisted entries, a marked layout can
+include their names in a list of neighbours. In that case the renderer
+evaluates the layout for search with filtered lists. It reuses the
+resolved blocks, writes no extra page and keeps drafts visible in Test.
 
 See the [public model](../packages/engine/src/core/export/public-model.ts)
 and [privacy guide](privacy.md#what-goes-into-webettejson).
