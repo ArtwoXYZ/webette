@@ -35,6 +35,11 @@ test("a rename, a replacement and a transparent first picture update the preview
   await preview.render();
   expect(home()).toContain("--image: #eb7850");
   expect(home()).toContain('data-tag="Culture"');
+  expect(home()).toContain('data-model="/webette.json"');
+  expect(home()).not.toContain("data-category=");
+  const project = () => JSON.parse(preview.read("webette.json")).collections[0].entries[0];
+  expect(project().tags).toEqual(["Affiche", "Culture"]);
+  expect(project().blocks.map((block: { name: string }) => block.name)).toEqual(["Red", "Blue"]);
   expect(home()).toContain('<time datetime="2025-07-10');
   expect(home()).toContain("10 juillet 2025</time>");
   expect(home()).toContain('href="/projets/lisiere/"');
@@ -46,6 +51,7 @@ test("a rename, a replacement and a transparent first picture update the preview
   await preview.render();
   expect(home()).toContain("--image: #0020ff");
   expect(home()).toMatch(/alt="Blue".*alt="Red"/s);
+  expect(project().blocks[0].name).toBe("Blue");
   site.write(folder + "00 Blue.png", await png(0, 255, 0, 255));
   await preview.render();
   expect(preview.read("projets/ondes/index.html")).toContain("--image: #00ff00");
@@ -72,6 +78,11 @@ test("the project index skips ignored pictures and finds grouped media", async (
   expect(index).toContain("/folder/print@");
   expect(index).toContain("/film/itineraire.mp4");
   expect(site.read("projets/prints/index.html")).toContain("--image: #245aea");
+  const model = JSON.parse(site.read("webette.json"));
+  const prints = model.collections[0].entries.find((entry: { slug: string }) => entry.slug === "prints");
+  expect(prints.blocks).toMatchObject([{ type: "folder", name: "Folder", subBlocks: [{ type: "image", name: "Print" }] }]);
+  expect(prints.passages).toEqual([{ heading: "", id: "", text: "A blue print." }]);
+  expect(JSON.stringify(model)).not.toContain("Omit");
 });
 
 test("a film and its cover take one place, a film without a cover still opens", async () => {
@@ -90,6 +101,13 @@ test("a film and its cover take one place, a film without a cover still opens", 
   const cover = home.match(/class="work film"[^>]+nuit\.mp4[^>]*><img src="\/([^"]+\.png)"/)?.[1];
   expect(cover).toBeDefined();
   expect(await Bun.file(join(destination, cover!)).exists()).toBeTrue();
+  const [film] = JSON.parse(site.read("webette.json")).collections[0].entries;
+  expect(film.blocks).toMatchObject([
+    { type: "video", name: "Nuit", poster: "/" + cover },
+    { type: "video", name: "Jour" },
+    { type: "image", name: "Matin" },
+  ]);
+  expect(film.blocks[1]).not.toHaveProperty("poster");
   expect(home).toMatch(/<video [^>]+jour\.mp4/);
   expect(home).toContain('href="/contact/"');
   expect(readFileSync(join(destination, "contact/index.html"), "utf8")).toContain("mailto:bonjour@mica.example");

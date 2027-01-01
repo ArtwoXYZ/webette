@@ -2,7 +2,7 @@
 
 **Name**: Standard.site
 **Author**: webette
-**Version**: 1.0.0
+**Version**: 1.1.0
 **License**: Apache-2.0
 
 Prepare one [Standard.site document](https://standard.site/docs/lexicons/document)
@@ -31,7 +31,16 @@ exports skip the publishing step.
 | title | `name.webt` or the entry name |
 | publishedAt and updatedAt | Build history or dates set with the Entry dates plugin |
 | description and tags | `description.webt` and `tag.webt` |
-| textContent | Plain text and readable text from Markdown, excluding ignored blocks |
+| textContent | The parts of the page marked with `data-webette-text` in the theme |
+
+This plugin reads webette’s public model in memory. You can leave
+`site.publicModel` off if visitors do not need a JSON file. To include
+the body of a post in the document, mark its content in your entry
+layout. Without a marked passage, the document omits `textContent`.
+
+```hbs
+<article data-webette-text>{{> blocks}}</article>
+```
 
 This first version publishes documents for a website or an existing
 [publication](https://standard.site/docs/lexicons/publication). It leaves the

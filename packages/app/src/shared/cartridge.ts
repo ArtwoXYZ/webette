@@ -76,8 +76,8 @@ function allowedFile(name: string, { plugins, assets }: ReturnType<typeof checkC
   if (plugins.some(({ file, folder, readme }) => name === file || name === readme ||
       name === folder + "LICENSE.txt" || name === folder + "NOTICE.txt")) return true;
   if (/^_plugins(?:\/|$)/i.test(name)) return false;
-  if (plugins.length && ((assets && name.startsWith(assets) && name.endsWith(".js")) ||
-      /^_logo\/(?:icone|logo|symbole)\.svg$/i.test(name) ||
+  if (assets && name.startsWith(assets) && name.endsWith(".js")) return true;
+  if (plugins.length && (/^_logo\/(?:icone|logo|symbole)\.svg$/i.test(name) ||
       /\.(?:mp4|webm|mp3|wav|ogg|flac|m4a|aac)$/i.test(name))) return true;
   return name === "webette.config.ts" || name === manifestPath ||
     /\.(?:md|txt|webt|hbs|css|woff2|jpg|jpeg|png|webp|gif|avif|ico)$/i.test(name);

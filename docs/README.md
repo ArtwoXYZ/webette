@@ -28,7 +28,7 @@ an empty folder to see how the engine builds it.
 The [manual](../websites/documentation) is a webette site. Each entry
 has an English folder and the same path under [fr](../websites/documentation/fr).
 Edit both editions together. Keep the public path when moving an entry
-in the [contents](../websites/documentation/_plugins/languages/contents.js).
+in the [contents](../websites/documentation/_templates/assets/js/directory.js).
 The [language plugin](../websites/documentation/_plugins/languages/README.md)
 explains headings, cross-references, the search index and lesson downloads.
 

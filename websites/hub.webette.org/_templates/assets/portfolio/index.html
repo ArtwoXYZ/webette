@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Mica</title>
     <link rel="stylesheet" href="/assets/portfolio/assets/portfolio.css">
-    <script defer src="/assets/portfolio/assets/portfolio.js"></script>
+    <script defer src="/assets/portfolio/assets/portfolio.js" data-model="/assets/portfolio/webette.json"></script>
   <meta name="robots" content="noindex"></head>
   <body><a class="skip" href="#main">Aller au contenu</a>
     <header class="mast"><a class="brand" href="/assets/portfolio/" aria-label="Mica, accueil">Mica
@@ -33,8 +33,10 @@
       <dialog id="info" class="sheet" aria-labelledby="info-title"><button class="close" type="button" data-close="" aria-label="Fermer les informations" autofocus></button>
         <h2 id="info-title">See America</h2>
         <p>Deux silhouettes au pied des stalactites, deux cavaliers au bord de l’eau, un dernier à l’entrée du bois. Sur ces trois affiches, il faut chercher les voyageurs.</p>
-        <p class="webt-md">Federal Art Project, WPA, années 1930. Library of Congress, domaine public aux États-Unis.</p>
-        <p class="webt-md"><a href="https://commons.wikimedia.org/wiki/File:See_America,_WPA_poster,_ca._1937.jpg" rel="noopener noreferrer" target="_blank" class="webt-md">Alexander Dux</a> · <a href="https://commons.wikimedia.org/wiki/File:See_America,_WPA_poster,_ca._1938.jpg" rel="noopener noreferrer" target="_blank" class="webt-md">Frank S. Nicholson</a> · <a href="https://commons.wikimedia.org/wiki/File:See_America,_Welcome_to_Montana,_WPA_poster,_ca._1937.jpg" rel="noopener noreferrer" target="_blank" class="webt-md">M. Weitzman</a></p>
+        <div>
+          <p class="webt-md">Federal Art Project, WPA, années 1930. Library of Congress, domaine public aux États-Unis.</p>
+          <p class="webt-md"><a href="https://commons.wikimedia.org/wiki/File:See_America,_WPA_poster,_ca._1937.jpg" rel="noopener noreferrer" target="_blank" class="webt-md">Alexander Dux</a> · <a href="https://commons.wikimedia.org/wiki/File:See_America,_WPA_poster,_ca._1938.jpg" rel="noopener noreferrer" target="_blank" class="webt-md">Frank S. Nicholson</a> · <a href="https://commons.wikimedia.org/wiki/File:See_America,_Welcome_to_Montana,_WPA_poster,_ca._1937.jpg" rel="noopener noreferrer" target="_blank" class="webt-md">M. Weitzman</a></p>
+        </div>
         <div class="tags"><button type="button" data-tag="Affiche">#Affiche</button><button type="button" data-tag="Paysage">#Paysage</button></div>
       </dialog><noscript><h2>See America</h2><p>Deux silhouettes au pied des stalactites, deux cavaliers au bord de l’eau, un dernier à l’entrée du bois. Sur ces trois affiches, il faut chercher les voyageurs.</p><p class="webt-md">Federal Art Project, WPA, années 1930. Library of Congress, domaine public aux États-Unis.</p><p class="webt-md"><a href="https://commons.wikimedia.org/wiki/File:See_America,_WPA_poster,_ca._1937.jpg" rel="noopener noreferrer" target="_blank" class="webt-md">Alexander Dux</a> · <a href="https://commons.wikimedia.org/wiki/File:See_America,_WPA_poster,_ca._1938.jpg" rel="noopener noreferrer" target="_blank" class="webt-md">Frank S. Nicholson</a> · <a href="https://commons.wikimedia.org/wiki/File:See_America,_Welcome_to_Montana,_WPA_poster,_ca._1937.jpg" rel="noopener noreferrer" target="_blank" class="webt-md">M. Weitzman</a></p></noscript>
     </main>
@@ -45,21 +47,12 @@
           <a href="/assets/portfolio/contact/">Contact</a>
           <a href="/assets/portfolio/projets/">Projets</a>
         </nav>
-        <section class="filter">
-          <h2>Filtrer les projets</h2>
-          <div class="tags">
-            <button type="button" data-tag="">Tout voir</button>
-            <button type="button" data-tag="Affiche">Affiche</button><button type="button" data-tag="Animaux">Animaux</button><button type="button" data-tag="Botanique">Botanique</button><button type="button" data-tag="Cinéma">Cinéma</button><button type="button" data-tag="Motif">Motif</button><button type="button" data-tag="Mouvement">Mouvement</button><button type="button" data-tag="Paysage">Paysage</button><button type="button" data-tag="Photographie">Photographie</button>
-          </div>
+        <section class="filter" hidden>
+          <h2><label for="find-project">Chercher un projet</label></h2><input type="search" id="find-project" placeholder="Titre, tag, image, vidéo…" autocomplete="off" aria-controls="projects">
+          <div class="tags"><button type="button" data-tag="">Tout voir</button></div>
+          <p role="status"></p>
         </section>
-        <nav class="directory" aria-label="Projets">
-          <a href="/assets/portfolio/projets/see-america/" data-project="">See America<span hidden data-category="Affiche"></span><span hidden data-category="Paysage"></span></a>
-          <a href="/assets/portfolio/projets/chats/" data-project="">Chats<span hidden data-category="Affiche"></span><span hidden data-category="Animaux"></span></a>
-          <a href="/assets/portfolio/projets/herbier/" data-project="">Herbier<span hidden data-category="Photographie"></span><span hidden data-category="Botanique"></span></a>
-          <a href="/assets/portfolio/projets/danse-serpentine/" data-project="">Danse serpentine<span hidden data-category="Mouvement"></span><span hidden data-category="Cinéma"></span><span hidden data-category="Affiche"></span></a>
-          <a href="/assets/portfolio/projets/galop/" data-project="">Galop<span hidden data-category="Photographie"></span><span hidden data-category="Animaux"></span><span hidden data-category="Mouvement"></span></a>
-          <a href="/assets/portfolio/projets/ornements/" data-project="">Ornements<span hidden data-category="Botanique"></span><span hidden data-category="Motif"></span></a>
-        </nav>
+        <nav id="projects" class="directory" aria-label="Projets" hidden></nav>
         <p class="shortcuts">
           <span><kbd>←</kbd> <kbd>→</kbd> Parcourir</span>
           <span><kbd>↑</kbd> Agrandir</span>

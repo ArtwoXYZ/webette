@@ -7,6 +7,7 @@ import type { LoadedPlugin, PluginContext, RenderPage } from "./types";
 import { ReportedError } from "../logging/logger";
 import { pluginState } from "./state";
 import type { SitemapUrl } from "../core/sitemap";
+import type { PublicModel } from "../core/export/public-model";
 import type Handlebars from "handlebars";
 
 const logError = (logger: PluginContext["logger"], pluginId: string, hook: string, error: unknown) => {
@@ -163,6 +164,7 @@ export async function runOnGeneratePages(
   site: Site,
   ctx: PluginContext,
   renderPage: RenderPage,
+  publicModel: PublicModel,
 ): Promise<void> {
   const tooLateAddReservedRoute = (segment: string) => {
     ctx.logger.warn("plugin.addReservedRoute.tooLate", { segment });
@@ -175,7 +177,7 @@ export async function runOnGeneratePages(
         pluginId: plugin.pluginId,
         thisPluginConfig: ctx.pluginConfig?.[plugin.pluginId] as Record<string, unknown> | undefined,
         addReservedRoute: tooLateAddReservedRoute,
-        renderPage,
+        renderPage, publicModel,
       };
       await plugin.onGeneratePages(site, pluginCtx);
     } catch (err) {
@@ -186,19 +188,19 @@ export async function runOnGeneratePages(
 
 export async function runOnBuilt(
   plugins: LoadedPlugin[], site: Site, ctx: PluginContext, sitemap: SitemapUrl[],
-  folders: { outputDir: string; exportDir: string },
+  publication: { outputDir: string; exportDir: string; publicModel: PublicModel },
 ) {
   for (const { onBuilt, pluginId } of plugins) {
     if (!onBuilt) continue;
     try {
       await onBuilt(site, {
-        ...folders, rootDir: ctx.rootDir, logger: ctx.logger, pluginId, sitemap,
+        ...publication, rootDir: ctx.rootDir, logger: ctx.logger, pluginId, sitemap,
         thisPluginConfig: ctx.pluginConfig?.[pluginId] as Record<string, unknown> | undefined,
         ...pluginState(ctx, pluginId),
       });
     } catch (error) {
       // The visitor files and the model are already installed. An external action can still fail.
-      ctx.logger.error("build.afterFailed", { pluginId, path: folders.outputDir, error: String(error) });
+      ctx.logger.error("build.afterFailed", { pluginId, path: publication.outputDir, error: String(error) });
       throw new ReportedError(`${pluginId}.onBuilt: ${String(error)}`, { kind: "afterBuild", pluginId }, { cause: error });
     }
   }

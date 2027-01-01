@@ -69,6 +69,29 @@ test("one decision covers the complete cartridge, without loading its code", asy
   expect(await f.slot.create(f.parent, "Again", token, true)).toEqual({ ok: false, reason: "changed" });
 });
 
+test("a theme can read webette.json in the browser without running a plugin", async () => {
+  using f = fixture();
+  const config = starterConfig(f.manifest).replace('"site": {', '"site": { "publicModel": true,');
+  f.files["webette.config.ts"] = bytes(config);
+  f.files["_templates/assets/search.js"] = bytes('throw new Error("Not for the installer")');
+  await f.save();
+  const result = await f.slot.insert(f.file);
+  if (!result.ok) throw new Error(result.reason);
+  const site = await f.slot.create(f.parent, "Handbook", result.data.token);
+  if (!site.ok) throw new Error(site.reason);
+  expect(await Bun.file(join(site.data, "_templates/assets/search.js")).text()).toContain("Not for the installer");
+  expect(await Bun.file(join(site.data, "webette.config.ts")).text()).toContain('"publicModel": true');
+  for (const name of ["_templates/scripts/search.js", "_templates/assets-other/app.js", "_plugins/search/search.js", "search.js"]) {
+    await Bun.write(f.file, packFiles({ ...f.files, [name]: bytes("ignored") }));
+    expect(await f.slot.insert(f.file)).toEqual({ ok: false, reason: "invalid" });
+  }
+  for (const invalid of [config.replace('"publicModel": true', '"publicModel": "yes"'),
+    config.replace('export default {', 'export default { "plugins": ["_templates/assets/search.js"],')]) {
+    await Bun.write(f.file, packFiles({ ...f.files, "webette.config.ts": bytes(invalid) }));
+    expect(await f.slot.insert(f.file)).toEqual({ ok: false, reason: "invalid" });
+  }
+});
+
 test("a complete cartridge can carry music and sound cues alongside its videos", async () => {
   using f = fixture();
   for (const ext of ["mp3", "wav", "ogg", "flac", "m4a", "aac"]) {

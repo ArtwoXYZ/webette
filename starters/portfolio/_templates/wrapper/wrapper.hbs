@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="{{asset 'portfolio.css'}}">
   {{#if site.tabIcon}}<link rel="icon" href="{{site.tabIcon}}" type="image/png">{{/if}}
   {{{renderSocialHead this}}}
-  <script defer src="{{asset 'portfolio.js'}}"></script>
+  <script defer src="{{asset 'portfolio.js'}}"{{#if site.publicModel}} data-model="/webette.json"{{/if}}></script>
 </head>
 <body>
   <a class="skip" href="#main">Aller au contenu</a>
@@ -36,17 +36,14 @@
           <a href="{{route}}">{{#if (eq kind "collection")}}{{displayName collection}}{{else}}{{displayName entry}}{{/if}}</a>
         {{/each}}{{/menu}}
       </nav>
-      <section class="filter">
-        <h2>Filtrer les projets</h2>
+      <section class="filter" hidden>
+        <h2><label for="find-project">Chercher un projet</label></h2>
+        <input type="search" id="find-project" placeholder="Titre, tag, image, vidéo…" autocomplete="off" aria-controls="projects">
         <div class="tags"><button type="button" data-tag="">Tout voir</button>
-          {{#each (getSiteTags)}}<button type="button" data-tag="{{this}}">{{this}}</button>{{/each}}
         </div>
+        <p role="status"></p>
       </section>
-      <nav class="directory" aria-label="Projets">
-        {{#each collections}}{{#unless isUnlisted}}{{#each entries}}{{#unless isUnlisted}}
-          <a href="{{route}}" data-project>{{displayName}}{{#each tags}}<span hidden data-category="{{this}}"></span>{{/each}}</a>
-        {{/unless}}{{/each}}{{/unless}}{{/each}}
-      </nav>
+      <nav id="projects" class="directory" aria-label="Projets" hidden></nav>
       <p class="shortcuts">
         <span><kbd>←</kbd> <kbd>→</kbd> Parcourir</span>
         <span><kbd>↑</kbd> Agrandir</span>

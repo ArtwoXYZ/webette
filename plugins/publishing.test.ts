@@ -77,6 +77,7 @@ test("RSS selects collections, respects publication dates and never leaks drafts
   expect(text).not.toMatch(/hidden|draft|photos|sky|about|private|secret/i);
   await blog.build({ now });
   expect(blog.read("feed.xml")).toBe(text);
+  expect(blog.exists("webette.json")).toBeFalse();
 
   blog.configure({ ...base, pluginConfig: { rss: { limit: 1, collections: ["posts"] } } });
   await blog.build({ now });

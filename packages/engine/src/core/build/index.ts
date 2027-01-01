@@ -22,9 +22,9 @@ async function renderVersion(working: BuildConfig, history: string) {
   const plugins = await loadAndInitPlugins(working)
   const scanned = await scanAndValidate(working, plugins)
   const transformed = await resolveAndTransform(working, plugins, scanned, previous)
-  const { pages, sitemap } = await renderAndFinalize(working, plugins, transformed)
+  const { pages, sitemap, shared } = await renderAndFinalize(working, plugins, transformed)
   return {
-    plugins, sitemap, site: transformed.finalSite,
+    plugins, sitemap, shared, site: transformed.finalSite,
     report: { pages, draftsSkipped: scanned.draftsSkipped },
     changes: entryChanges(previous, transformed.finalSite),
   }
@@ -78,7 +78,10 @@ export async function build(rootDir: string, options: BuildOptions, logger: Logg
     if (!options.quiet) scoped.info('build.exportOnly.success', { path: exportDir })
   } else {
     // Only a completed local build may trigger an external service.
-    await runOnBuilt(result.plugins.plugins, result.site, result.plugins.pluginContextBase, result.sitemap, { outputDir, exportDir })
+    if (result.shared) {
+      await runOnBuilt(result.plugins.plugins, result.site, result.plugins.pluginContextBase, result.sitemap,
+        { outputDir, exportDir, publicModel: result.shared })
+    }
     scoped.info('build.success', { path: outputDir, ...result.report, ...result.changes })
   }
   if (!options.quiet) {

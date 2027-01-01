@@ -7,13 +7,13 @@ function xml(value) {
 
 function item(entry, base) {
   const link = xml(new URL(entry.route.replace(/^\/+/, ""), base).href);
-  const title = xml(entry.displayName || entry.name);
+  const title = xml(entry.name);
   return [
     "    <item>",
     `      <title>${title}</title>`,
     `      <link>${link}</link>`,
     `      <guid isPermaLink="true">${link}</guid>`,
-    `      <pubDate>${new Date(entry.createdAt).toUTCString()}</pubDate>`,
+    ...(entry.createdAt ? [`      <pubDate>${new Date(entry.createdAt).toUTCString()}</pubDate>`] : []),
     ...(entry.description ? [`      <description>${xml(entry.description)}</description>`] : []),
     ...(entry.tags ?? []).map(tag => `      <category>${xml(tag)}</category>`),
     "    </item>",
@@ -37,12 +37,12 @@ export default {
     }
     if (!base.pathname.endsWith("/")) base.pathname += "/";
 
-    const entries = (model.collections ?? [])
-      .filter(c => !c.isUnlisted && (!collections || collections.includes(c.slug)))
+    const entries = ctx.publicModel.collections
+      .filter(c => !collections || collections.includes(c.slug))
       .flatMap(c => c.entries);
-    if (includeRoot) entries.push(...(model.rootEntries ?? []));
-    const posts = entries.filter(e => e.route && !e.isDraft && !e.isUnlisted && !e.isIndex)
-      .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt) || a.route.localeCompare(b.route, "en"))
+    if (includeRoot) entries.push(...ctx.publicModel.rootEntries);
+    const posts = entries
+      .sort((a, b) => (b.createdAt ?? "").localeCompare(a.createdAt ?? "") || a.route.localeCompare(b.route, "en"))
       .slice(0, limit);
 
     await ctx.writeOutput("feed.xml", [

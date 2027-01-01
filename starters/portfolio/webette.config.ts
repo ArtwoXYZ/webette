@@ -1,7 +1,8 @@
 export default {
   "site": {
     "title": "Mica",
-    "lang": "fr"
+    "lang": "fr",
+    "publicModel": true
   },
   "templates": {
     "root": "_templates",

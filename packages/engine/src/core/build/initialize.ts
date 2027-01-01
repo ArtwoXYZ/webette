@@ -164,6 +164,7 @@ export async function initializeBuild(
     writeHtaccess,
     shouldWriteNginxSample,
     readContent,
+    sharePublicModel: site.site.publicModel === true,
     site,
     remarkPlugins,
     tagsConfig,

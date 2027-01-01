@@ -6,7 +6,7 @@ import { popupActions, showMenu, showPopup } from "./popup";
 import { playClick, playError } from "./sounds";
 
 const fields = {
-  site: ["title", "author", "lang", "url"],
+  site: ["title", "author", "lang", "url", "publicModel"],
   templates: ["layout", "index"],
   build: ["generateIndex", "prettyPrint", "protectAssets", "writeHtaccess", "writeNginxSample"],
   serve: ["port", "includeDrafts"],
@@ -85,6 +85,13 @@ function menu(api: WebetteApi, root: string, settings: SettingsSnapshot, parent:
       controls.set(field, input);
       label.append(t(`edit.${field}`), input);
       form.append(label);
+      if (field === "publicModel") {
+        const hint = document.createElement("small");
+        hint.id = "public-model-hint";
+        hint.textContent = t("edit.publicModelHint");
+        input.setAttribute("aria-describedby", hint.id);
+        form.append(hint);
+      }
     }
     const error = document.createElement("p");
     error.setAttribute("role", "alert");

@@ -45,6 +45,7 @@
   "scan.blockIgnored": "Block {block} in entry {entry} marked skip-render (listed in ignore.webt).",
   "build.exportModel.start": "Exporting in-memory model to {path}…",
   "build.exportModel.success": "Model exported to {path}.",
+  "build.publicModel": "Public site data saved in webette.json.",
   "build.exportModel.error": "Failed to export model to {path}: {error}",
   "build.exportOnly.success": "Model saved in {path}. The built site is unchanged.",
   "build.pluginsLoaded": "Loaded {count} plugins: {ids}",

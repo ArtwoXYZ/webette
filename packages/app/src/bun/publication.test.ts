@@ -189,7 +189,7 @@ test.skipIf(!client || !server || process.getuid?.() === 0)("OpenSSH publishes a
     "Posts/One/start.md": "First version", "Posts/Hidden/draft.webt": "", "Posts/Hidden/text.md": "A draft",
     "_templates/assets/Café au lait/notes.txt": "Public",
   });
-  site.configure({ templates: { root: "_templates", assets: { dir: "assets", publicBase: "/assets" } } });
+  site.configure({ site: { publicModel: true }, templates: { root: "_templates", assets: { dir: "assets", publicBase: "/assets" } } });
   using remote = folder();
   const init = (domain: string) => Bun.spawnSync(["sh", resolve(import.meta.dir, "../../../../scripts/init-host.sh"), domain], {
     cwd: remote.path, stdout: "ignore", stderr: "ignore",
@@ -221,7 +221,12 @@ test.skipIf(!client || !server || process.getuid?.() === 0)("OpenSSH publishes a
   expect(await host.review({ ...target, root: site.root, action: "publish" })).toEqual({ ok: false, reason: "unchanged" });
   expect(existsSync(join(base, "current/site/.htaccess"))).toBe(true);
   expect(existsSync(join(base, "current/site/_model"))).toBe(false);
+  const shared = join(base, "current/site/webette.json");
+  const original = site.read("webette.json");
+  expect(readFileSync(shared, "utf8")).toBe(original);
+  expect(original).not.toMatch(/hidden|A draft/i);
   site.write("Posts/One/start.md", "Second version");
+  site.write("webette.settings.json", '{"site":{"publicModel":false}}');
   await site.build();
   const second = await review("publish");
   // A new build during review cannot replace the files the author checked.
@@ -230,10 +235,12 @@ test.skipIf(!client || !server || process.getuid?.() === 0)("OpenSSH publishes a
   expect((await host.confirm(second)).ok).toBe(true);
   const b = current();
   expect(text()).toContain("Second version");
+  expect(existsSync(shared)).toBe(false);
   expect(site.read("posts/one/index.html")).toContain("A later edit");
   rmSync(site.output, { recursive: true });
   expect((await host.confirm(await review("restore"))).ok).toBe(true);
   expect(current()).toBe(a);
+  expect(readFileSync(shared, "utf8")).toBe(original);
   expect(text()).toContain("First version");
   expect(existsSync(join(base, b, "site/index.html"))).toBe(true);
   expect(existsSync(join(base, "publish-lock"))).toBe(false);

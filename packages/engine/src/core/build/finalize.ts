@@ -10,6 +10,7 @@ import { createTemplateRenderer } from '../templates/engine'
 import { writeSitemap } from '../sitemap'
 import { runOnGeneratePages } from '../../plugins/runner'
 import { writeModelExport } from '../export/write-model'
+import { publicModel } from '../export/public-model'
 import { formatHtml as formatHtmlFs } from './utils/html'
 import { buildIcons } from './utils/icons'
 import { renderSite } from './utils/render'
@@ -56,7 +57,7 @@ export async function renderAndFinalize(
   scoped.debug('build.exportModel.start', { path: exportDir })
   await writeModelExport({ exportDir, site: finalSite, logger: scoped })
 
-  if (exportModel.only) return { pages: 0, sitemap: [] }
+  if (exportModel.only) return { pages: 0, sitemap: [], shared: undefined }
 
   const iconsResult = await buildIcons({
     preview: config.preview,
@@ -124,7 +125,8 @@ export async function renderAndFinalize(
     return wrote
   }
 
-  const { renderedPages } = await renderSite({
+  const { renderedPages, pages } = await renderSite({
+    collectPublicModel: config.sharePublicModel || plugins.some(p => p.onGeneratePages || p.onBuilt),
     rootDir,
     outputDir,
     env: toolEnv,
@@ -154,8 +156,13 @@ export async function renderAndFinalize(
     })
   }
 
-  if (plugins.length) {
-    await runOnGeneratePages(plugins, finalSite, pluginContextBase, renderSyntheticPage)
+  const shared = pages && publicModel(finalSite, pages, outputDir, !!config.unsavedDates)
+  if (shared && config.sharePublicModel) {
+    await pluginContextBase.writeOutput('webette.json', JSON.stringify(shared))
+    scoped.info('build.publicModel')
+  }
+  if (shared && plugins.length) {
+    await runOnGeneratePages(plugins, finalSite, pluginContextBase, renderSyntheticPage, shared)
   }
 
   const sitemap = await writeSitemap({
@@ -185,5 +192,5 @@ export async function renderAndFinalize(
     writeIfChanged,
   })
 
-  return { pages: renderedPages + generatedPages, sitemap }
+  return { pages: renderedPages + generatedPages, sitemap, shared }
 }

@@ -97,7 +97,8 @@ test("Standard.site exports public documents offline, links confirmed records an
     ...fixtures, "Posts/One/created.webt": "2022-10-10",
     "Posts/One/tag.webt": "#City\nSea", "Posts/One/description.webt": "Letter from the sea.",
     "Posts/One/ignore.webt": "hidden.md", "Posts/One/hidden.md": "Do not include",
-    "_templates/layout/post.hbs": '<link rel="site.standard.document" href="{{standardDocument entry}}">',
+    "_templates/layout/post.hbs": '<link rel="site.standard.document" href="{{standardDocument entry}}">' +
+      '<article data-webette-text>{{#each blocks}}{{{content.html}}}{{/each}}</article><div>Not in the article</div>',
     "Misc/Sky/start.md": "Elsewhere", "About/start.md": "Root page",
   });
   const pluginConfig = { "standard-site": { did, collections: ["posts"] } };
@@ -113,6 +114,7 @@ test("Standard.site exports public documents offline, links confirmed records an
   expect(requests).toHaveLength(0);
   expect(state().documents).toHaveLength(1);
   const post = state().documents[0];
+  expect(blog.exists("webette.json")).toBeFalse();
   rkey = post.rkey;
   expect(rkey).toMatch(/^[234567a-j][2-7a-z]{12}$/);
   expect(post.record).toEqual({
@@ -148,6 +150,17 @@ test("Standard.site exports public documents offline, links confirmed records an
   await blog.build({ now });
   expect(await requests[5]!.json()).toMatchObject({ rkey, swapRecord: "receipt-1" });
 }, 25000);
+
+test("Standard.site omits unmarked text even when the site shares its public model", async () => {
+  using blog = testSite(fixtures);
+  blog.configure({ site: { ...site, publicModel: true }, plugins: [plugin("standard-site")] });
+  using mock = offline({ WEBETTE_STANDARD_PUBLISH: "" }, () => { throw new Error("Offline"); });
+  await blog.build({ now });
+  const saved = readFileSync(join(blog.root, ".webette/plugins/standard-site.json"), "utf8");
+  expect(JSON.parse(saved).documents[0].record).not.toHaveProperty("textContent");
+  expect(saved).not.toMatch(/Read me|Unlisted|Sensitive/);
+  expect(blog.read("webette.json")).not.toMatch(/Read me|Unlisted|Sensitive/);
+});
 
 test("Standard.site refuses to publish from the wrong account and never follows a redirect", async () => {
   using blog = testSite(fixtures);

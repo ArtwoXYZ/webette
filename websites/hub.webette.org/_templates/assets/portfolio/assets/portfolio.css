@@ -292,6 +292,22 @@ dialog::backdrop { background: rgb(20 18 23 / 54%); backdrop-filter: blur(13px);
   letter-spacing: -.068em;
 }
 .filter h2 { font-size: 1rem; letter-spacing: -.02em; margin-bottom: 14px; }
+.filter input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: .68em .9em;
+  margin-bottom: 1em;
+  font: inherit;
+  font-size: 1rem;
+  border: 1px solid currentColor;
+  border-radius: .4em;
+  color: inherit;
+  background: transparent;
+}
+.filter input::placeholder { color: inherit; opacity: .8; }
+.filter [role="status"]:not(:empty) { margin-top: 1em; }
+html:not(.indexed) .tools .tags, html:not(.indexed) .sheet .tags { display: none; }
 .directory { counter-reset: item; }
 .directory a:not([hidden]) {
   counter-increment: item;

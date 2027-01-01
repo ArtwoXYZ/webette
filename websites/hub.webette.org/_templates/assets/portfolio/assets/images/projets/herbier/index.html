@@ -21,11 +21,12 @@ Retour aux projets</a>
     <dialog id="menu" class="menu" aria-label="Menu"><button class="close" type="button" data-close="" aria-label="Fermer le menu" autofocus></button>
       <div class="menu-body">
         <nav class="pages" aria-label="Pages"></nav>
-        <section class="filter">
-          <h2>Filtrer les projets</h2>
+        <section class="filter" hidden>
+          <h2><label for="find-project">Chercher un projet</label></h2><input type="search" id="find-project" placeholder="Titre, tag, image, vidéo…" autocomplete="off" aria-controls="projects">
           <div class="tags"><button type="button" data-tag="">Tout voir</button></div>
+          <p role="status"></p>
         </section>
-        <nav class="directory" aria-label="Projets"></nav>
+        <nav id="projects" class="directory" aria-label="Projets" hidden></nav>
         <p class="shortcuts">
           <span><kbd>←</kbd> <kbd>→</kbd> Parcourir</span>
           <span><kbd>↑</kbd> Agrandir</span>

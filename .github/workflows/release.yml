@@ -81,9 +81,11 @@ jobs:
           bun test
           packages/app/src/bun/git.test.ts
           packages/app/src/bun/publication.test.ts
+          packages/app/src/shared/cartridge.test.ts
           packages/engine/src/core/build/migration.test.ts
           packages/engine/src/core/build/output.test.ts
           packages/engine/src/core/build/public.test.ts
+          packages/engine/src/core/export/public-model.test.ts
           packages/engine/src/core/serve.test.ts
       - run: bun run package:app
 

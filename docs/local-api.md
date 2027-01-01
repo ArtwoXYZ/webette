@@ -68,7 +68,7 @@ again, send `null` for it. To revert the last save, send
 
 | Section | Editable fields |
 | --- | --- |
-| site | title, author, lang, url (HTTP or HTTPS) |
+| site | title, author, lang, url (HTTP or HTTPS), publicModel (boolean) |
 | templates | layout and index from the site's layout folder |
 | build | generateIndex, prettyPrint, protectAssets, writeHtaccess, writeNginxSample |
 | serve | port (0 selects a free port), includeDrafts |

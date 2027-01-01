@@ -1,4 +1,12 @@
 <nav id="contents" aria-label="Handbook">
+  {{#if @root.site.publicModel}}
+    <search hidden>
+      <label>Search lessons<input type="search" autocomplete="off" aria-controls="results"></label>
+      <span role="status"></span>
+      <ol id="results"></ol>
+    </search>
+    <script defer src="{{asset 'search.js'}}"></script>
+  {{/if}}
   <a href="/"{{#if (eq entry.route "/")}} aria-current="page"{{/if}}>Introduction</a>
   {{#menu}}
     {{#each items}}

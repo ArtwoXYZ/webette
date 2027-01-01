@@ -79,6 +79,29 @@ starter you did not write. The media folders and template assets use
 relative destinations inside the output. The live journal passes through a
 local, per-launch URL. The console keeps the latest 200 entries in memory.
 
+## What goes into webette.json
+
+The site setting `site.publicModel` defaults to `false`. A cartridge can
+turn it on. Check **Settings → Site settings → Site details** to see
+the current choice. When it is on, anyone who can open the site can
+also download `webette.json`, even if the theme shows no search box.
+
+The file includes the site title and language, listed collections and
+entries, their titles, addresses, descriptions, tags and dates, and the
+names and addresses of published media. A theme can include plain text
+from parts of a page marked with `data-webette-text`. Inspect the file
+before publishing, especially if your theme brings material from another
+entry onto a page. A caption, tag or filename can itself be personal.
+
+The engine leaves out drafts, unlisted entries and collections, ignored
+blocks, working paths, raw block data, settings and plugin state. An
+unlisted page still has a public address. Plugins have access to the full
+model and control their own output. Turning off this file leaves feeds
+and other plugin output in place.
+
+After changing the setting, build and publish again. If you update your
+host by copying files, remove the old `webette.json` there as well.
+
 ## Open from Git
 
 The desktop app uses your installed Git client. Use repositories you

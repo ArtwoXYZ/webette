@@ -173,6 +173,8 @@ export interface ResolvedBlockContent {
     year?: number;                   // tag (audio)
     genre?: string[];                // tag (audio)
     alt?: string;                    // preferred fallback alt text for images
+    still?: string;                  // local still for an animated image
+    poster?: string;                 // local cover paired with a video
   };
   variants?: ImageVariant[];         // generated/resolved variants for media (images)
   ast?: unknown;                     // structured representation (e.g. mdast)

@@ -2,7 +2,9 @@
 
 ### Le contenu en JSON
 
-webette fournit aussi les données de chaque page en JSON. Elles peuvent alimenter une recherche sur le site, un index d’œuvres ou une autre application.
+Comment retrouver un projet à partir du nom d’une photo ? Dans la cartouche Portfolio, la recherche utilise le fichier `webette.json`. Si vous activez le partage, webette y regroupe les titres, résumés, tags, dates, noms des médias et textes choisis par votre thème.
+
+[Ouvrir le fichier public de ce site](/webette.json)
 
 ### En ligne de commande
 

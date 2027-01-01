@@ -107,6 +107,7 @@ webette/
 - `sharp` cannot write `.ico`: `generateIco` wraps a 32×32 PNG in an ICO container by hand (`core/build/utils/icons.ts`).
 - Block resolution is fully parallel and `resolveReference` re-resolves the target block, so asset writes go through a single-flight cache (`utils/single-flight.ts`) cleared on every `resolveBlocks` pass.
 - The engine reads dates from `.webette/build/model/` (see `core/export/write-model.ts`). An older output’s `_model/` is saved as `.webette/previous-model/` on the first successful build.
+- `core/export/public-model.ts` selects fields for `ctx.publicModel` and the optional `webette.json`. `core/export/passages.ts` takes plain text from `data-webette-text` in rendered pages. Keep the public model independent from the files used for history.
 - `bun run check:tutorial` clears the tutorial's `_public/` and build history before building, and needs `sharp`: the reference is recorded with image variants.
 - `sharp`'s JavaScript is bundled into the app's main process but its native binaries are not: `packages/app/electrobun.config.ts` copies the installed `@img/sharp-*` packages to `Resources/app/node_modules/@img`. The app must therefore be built on the platform it targets.
 - `electrobun.config.ts` must not call Bun's resolver (`Bun.resolveSync`): the Electrobun CLI then fails to resolve `webette` when bundling.

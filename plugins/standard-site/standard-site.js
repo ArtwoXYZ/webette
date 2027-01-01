@@ -24,28 +24,12 @@ function checkLength(name, value, max) {
   return value;
 }
 
-function plain(node) {
-  if (!node) return "";
-  if (["text", "code", "inlineCode"].includes(node.type)) return node.value ?? "";
-  if (node.type === "break") return "\n";
-  if (node.type === "image") return node.alt ?? "";
-  if (!node.children) return "";
-  return node.children.map(plain).join(["root", "list", "listItem", "blockquote"].includes(node.type) ? "\n" : "");
-}
-
-function content(blocks) {
-  return blocks.filter(block => !block.skipRender)
-    .map(block => block.subBlocks?.length ? content(block.subBlocks) :
-      block.type === "text" ? block.content?.raw : plain(block.content?.ast))
-    .filter(Boolean).join("\n\n").trim();
-}
-
 function documentFor(entry, publication) {
   const tags = [...new Set((entry.tags ?? []).map(tag => tag.replace(/^#+/, "").trim()).filter(Boolean))];
-  const textContent = content(entry.blocks);
+  const textContent = entry.passages?.flatMap(p => [p.heading, p.text]).filter(Boolean).join("\n");
   const record = {
     $type: collection, site: publication, path: entry.route,
-    title: checkLength(entry.route, entry.displayName || entry.name, 500),
+    title: checkLength(entry.route, entry.name, 500),
     publishedAt: entry.createdAt,
     ...(entry.updatedAt && entry.updatedAt !== entry.createdAt ? { updatedAt: entry.updatedAt } : {}),
     ...(entry.description ? { description: checkLength("description", entry.description, 3000) } : {}),
@@ -127,13 +111,13 @@ export default {
     }
     const prior = new Map(receipts.map(item => [item.path, item]));
     for (const item of previous?.documents ?? []) prior.set(item.record.path, item);
-    const entries = (model.collections ?? []).filter(c => !c.isUnlisted && (!collections || collections.includes(c.slug)))
+    const entries = ctx.publicModel.collections.filter(c => !collections || collections.includes(c.slug))
       .flatMap(c => c.entries);
-    if (includeRoot) entries.push(...(model.rootEntries ?? []));
+    if (includeRoot) entries.push(...ctx.publicModel.rootEntries);
     const visible = new Set(ctx.sitemap.map(page => page.loc));
     const nextId = identifiers();
     const documents = entries
-      .filter(e => !e.isDraft && !e.isUnlisted && !e.isIndex && visible.has(siteUrl + e.route))
+      .filter(e => visible.has(siteUrl + e.route))
       .map(entry => {
         const old = prior.get(entry.route);
         prior.delete(entry.route);

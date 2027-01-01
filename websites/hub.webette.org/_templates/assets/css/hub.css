@@ -37,6 +37,16 @@ body::after {
   background-size: 427px 427px;
 }
 main { min-height: 65vh; }
+[hidden] { display: none !important; }
+.finder { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-bottom: 2rem; }
+.finder label { flex: 0 1 32rem; min-width: 0; }
+.finder input {
+  display: block; width: 100%; padding: .65rem .95rem; border: 1px solid var(--rule);
+  border-radius: .3rem; background: var(--deep); color: var(--paper); font: 1.125rem var(--text);
+  color-scheme: dark;
+}
+.finder input::placeholder { color: var(--muted); opacity: 1; }
+.finder [role=status] { color: var(--sage); }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration-thickness: .075em; text-underline-offset: .21em; }
 a:hover { color: var(--sage); text-decoration-thickness: .13em; }

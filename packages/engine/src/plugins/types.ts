@@ -3,6 +3,7 @@
  */
 
 import type { SitemapUrl } from "../core/sitemap";
+import type { PublicModel } from "../core/export/public-model";
 import type { Logger } from "../logging/logger";
 import type { Site, Collection, Entry, Block } from "../core/model";
 import Handlebars from "handlebars";
@@ -68,6 +69,7 @@ export type PublishedContext = Pick<PluginContext, "pluginId" | "rootDir" | "log
   outputDir: string;
   exportDir: string;
   sitemap: readonly SitemapUrl[];
+  publicModel: PublicModel;
   saveState: (value: unknown) => Promise<void>;
 };
 
@@ -89,7 +91,7 @@ export interface Plugin {
   // Once the build is on disk. Never called on a preview, a model export or a failed render.
   onBuilt?: (site: Site, ctx: PublishedContext) => Promise<void> | void;
   // Called after tag pages, before sitemap. Use ctx.renderPage to generate static pages.
-  onGeneratePages?: (site: Site, ctx: PluginContext & { renderPage: RenderPage }) => Promise<void> | void;
+  onGeneratePages?: (site: Site, ctx: PluginContext & { renderPage: RenderPage; publicModel: PublicModel }) => Promise<void> | void;
 }
 
 export type LoadedPlugin = Plugin & {

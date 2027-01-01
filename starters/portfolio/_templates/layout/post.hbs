@@ -1,9 +1,9 @@
 {{#if collection}}
-  {{> project entry blocks=blocks previous=prevEntry following=nextEntry}}
+  {{> project entry blocks=blocks previous=prevEntry following=nextEntry searchable=true}}
 {{else}}
   <main id="main" tabindex="-1" class="page">
-    <article>
-      <h1>{{displayName entry}}</h1>
+    <article data-webette-text>
+      <h1 data-webette-ignore>{{displayName entry}}</h1>
       {{#each blocks}}
         {{#if (eq type "markdown")}}{{{content.html}}}
         {{else if (eq type "text")}}<p class="plain">{{content.raw}}</p>
@@ -11,7 +11,7 @@
         {{else if (eq type "video")}}<video src="{{route}}" controls playsinline preload="metadata"></video>
         {{/if}}
       {{/each}}
-      <a href="/" class="home">{{> arrow}}Retour aux projets</a>
+      <a href="/" class="home" data-webette-ignore>{{> arrow}}Retour aux projets</a>
     </article>
   </main>
 {{/if}}

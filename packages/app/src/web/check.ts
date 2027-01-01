@@ -205,6 +205,12 @@ export async function checkConsole(frameless: boolean) {
     await action("music.console");
     await action("common.back");
     await action("settings.site");
+    await action("edit.site");
+    const share = await waitFor("site sharing", () => document.querySelector<HTMLInputElement>("#site-settings [name=publicModel]"));
+    if (share.checked || !element("#public-model-hint")?.textContent?.includes("webette.json")) {
+      throw new Error("Site data must be private by default and the setting must explain what it shares");
+    }
+    await action("common.back");
     await action("edit.serve");
     const port = await waitFor("port", () => document.querySelector<HTMLInputElement>("#site-settings [name=port]"));
     port.value = "0";

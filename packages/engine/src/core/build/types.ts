@@ -111,6 +111,7 @@ export interface BuildConfig {
   writeHtaccess: boolean
   shouldWriteNginxSample: boolean
   readContent: boolean
+  sharePublicModel: boolean
   site: Site
   remarkPlugins: unknown[]
   tagsConfig: TagsConfig

@@ -1,5 +1,6 @@
 export default {
   "site": {
+    "publicModel": true,
     "title": "Small Editions",
     "lang": "en"
   },

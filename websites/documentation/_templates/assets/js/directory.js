@@ -57,7 +57,7 @@ function anchor(label) {
 export function directory(model, lang) {
   const prefix = lang === "fr" ? "/fr/" : "/";
   const collections = model.collections.filter(c =>
-    c.route !== "/fr/" && c.route.startsWith("/fr/") === (lang === "fr"));
+    c.route && c.route !== "/fr/" && c.route.startsWith("/fr/") === (lang === "fr"));
   const entries = new Map(collections.flatMap(folder => folder.entries.map(page => [page.slug, page])));
   const sections = contents.map(({ path, groups, ...label }) => {
     const route = prefix + path + "/";

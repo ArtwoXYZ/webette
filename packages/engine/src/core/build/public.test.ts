@@ -41,12 +41,13 @@ for (const overwrite of ["replace-files", "replace-all"]) {
     });
     site.tool({ build: { overwrite, includeDrafts: true, writeNginxSample: true } });
     site.configure({
+      site: { publicModel: true },
       plugins: { dir: "_plugins" }, templates: { root: "_templates", assets: { dir: "assets", publicBase: "/assets" } },
     });
     const result = await site.build();
     expect(result).toMatchObject({ pages: 4, draftsSkipped: 1, outputDir: site.output, exportDir: site.model });
     const files = await inventory(site.output);
-    for (const file of ["index.html", "archive/index.html", "assets/picture.txt", "sitemap.xml", "feed.xml"]) {
+    for (const file of ["index.html", "archive/index.html", "assets/picture.txt", "sitemap.xml", "feed.xml", "webette.json"]) {
       expect(files).toHaveProperty([file]);
     }
     expect(Object.keys(files).join("\n")).not.toMatch(/_model|\.env|\.git|trace\.log|\.htaccess|nginx\.conf|unrelated|secret|removed/i);
@@ -56,6 +57,15 @@ for (const overwrite of ["replace-files", "replace-all"]) {
     expect(site.readModel("site.json")).not.toContain("Secret");
     expect(await Bun.file(join(site.root, ".webette/build/nginx.conf")).exists()).toBeTrue();
     expect(await Bun.file(join(site.root, ".webette/build/files.json")).json()).toEqual({ output: "_public", files });
+    using outside = testSite({});
+    const snapshot = join(outside.root, "publish");
+    await reviewBuild(site.root, snapshot);
+    expect(await Bun.file(join(snapshot, "webette.json")).text()).toBe(site.read("webette.json"));
+    site.write("webette.settings.json", '{"site":{"publicModel":false}}');
+    await site.build();
+    expect(site.exists("webette.json")).toBeFalse();
+    const review = await reviewBuild(site.root, join(outside.root, "without-model"));
+    expect(review.files).not.toHaveProperty(["webette.json"]);
   });
 }
 

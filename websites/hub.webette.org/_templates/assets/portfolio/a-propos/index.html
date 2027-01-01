@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>À propos · Mica</title>
     <link rel="stylesheet" href="/assets/portfolio/assets/portfolio.css">
-    <script defer src="/assets/portfolio/assets/portfolio.js"></script>
+    <script defer src="/assets/portfolio/assets/portfolio.js" data-model="/assets/portfolio/webette.json"></script>
   <meta name="robots" content="noindex"></head>
   <body><a class="skip" href="#main">Aller au contenu</a>
     <header class="mast"><a class="brand" href="/assets/portfolio/" aria-label="Mica, accueil">Mica
 </a><button class="burger js" type="button" aria-label="Ouvrir le menu" aria-keyshortcuts="M" aria-haspopup="dialog" aria-controls="menu" data-open="menu"><span></span><span></span><span></span></button><noscript><nav><a href="/assets/portfolio/a-propos/">À propos</a><a href="/assets/portfolio/contact/">Contact</a><a href="/assets/portfolio/projets/">Projets</a></nav></noscript></header>
     <main id="main" tabindex="-1" class="page">
-      <article>
-        <h1>À propos</h1>
+      <article data-webette-text="">
+        <h1 data-webette-ignore="">À propos</h1>
         <p class="webt-md">Mica rassemble des images d’archives qui gagnent à être vues côte à côte. On y croise des voyageurs minuscules, des algues imprimées par le soleil et une robe qui change de couleur à chaque tour.</p>
         <p class="webt-md">Les œuvres viennent de collections publiques. Ouvrez la fiche d’un projet pour retrouver les originaux.</p>
-        <p class="webt-md"><a href="/assets/portfolio/contact/" class="webt-md">Contact</a></p><a href="/assets/portfolio/" class="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <p class="webt-md"><a href="/assets/portfolio/contact/" class="webt-md">Contact</a></p><a href="/assets/portfolio/" class="home" data-webette-ignore=""><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M6 3.5a1 1 0 0 1 1.55-.84l13 8.5a1 1 0 0 1 0 1.68l-13 8.5A1 1 0 0 1 6 20.5Z"></path>
           </svg>
 Retour aux projets</a>
@@ -28,21 +28,12 @@ Retour aux projets</a>
           <a href="/assets/portfolio/contact/">Contact</a>
           <a href="/assets/portfolio/projets/">Projets</a>
         </nav>
-        <section class="filter">
-          <h2>Filtrer les projets</h2>
-          <div class="tags">
-            <button type="button" data-tag="">Tout voir</button>
-            <button type="button" data-tag="Affiche">Affiche</button><button type="button" data-tag="Animaux">Animaux</button><button type="button" data-tag="Botanique">Botanique</button><button type="button" data-tag="Cinéma">Cinéma</button><button type="button" data-tag="Motif">Motif</button><button type="button" data-tag="Mouvement">Mouvement</button><button type="button" data-tag="Paysage">Paysage</button><button type="button" data-tag="Photographie">Photographie</button>
-          </div>
+        <section class="filter" hidden>
+          <h2><label for="find-project">Chercher un projet</label></h2><input type="search" id="find-project" placeholder="Titre, tag, image, vidéo…" autocomplete="off" aria-controls="projects">
+          <div class="tags"><button type="button" data-tag="">Tout voir</button></div>
+          <p role="status"></p>
         </section>
-        <nav class="directory" aria-label="Projets">
-          <a href="/assets/portfolio/projets/see-america/" data-project="">See America<span hidden data-category="Affiche"></span><span hidden data-category="Paysage"></span></a>
-          <a href="/assets/portfolio/projets/chats/" data-project="">Chats<span hidden data-category="Affiche"></span><span hidden data-category="Animaux"></span></a>
-          <a href="/assets/portfolio/projets/herbier/" data-project="">Herbier<span hidden data-category="Photographie"></span><span hidden data-category="Botanique"></span></a>
-          <a href="/assets/portfolio/projets/danse-serpentine/" data-project="">Danse serpentine<span hidden data-category="Mouvement"></span><span hidden data-category="Cinéma"></span><span hidden data-category="Affiche"></span></a>
-          <a href="/assets/portfolio/projets/galop/" data-project="">Galop<span hidden data-category="Photographie"></span><span hidden data-category="Animaux"></span><span hidden data-category="Mouvement"></span></a>
-          <a href="/assets/portfolio/projets/ornements/" data-project="">Ornements<span hidden data-category="Botanique"></span><span hidden data-category="Motif"></span></a>
-        </nav>
+        <nav id="projects" class="directory" aria-label="Projets" hidden></nav>
         <p class="shortcuts">
           <span><kbd>←</kbd> <kbd>→</kbd> Parcourir</span>
           <span><kbd>↑</kbd> Agrandir</span>
