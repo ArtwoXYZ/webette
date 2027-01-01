@@ -56,7 +56,8 @@ export async function loadAndInitPlugins(config: BuildConfig): Promise<PluginRes
     logger: scoped,
     readContent,
     exportDir,
-    preview: !!config.options.liveReload,
+    outputDir: config.outputDir,
+    preview: !!config.preview,
     modelOnly: exportModel.only,
     loadSharp: () => loadSharp(scoped),
     async writeOutput(name, content) {

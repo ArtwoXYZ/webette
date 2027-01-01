@@ -141,6 +141,23 @@ function printHelp(locale: Locale, version: string): void {
   console.log();
 }
 
+// Let a save finish and remove its temporary files before exiting the CLI.
+async function untilStopped(start: Promise<{ stop(): Promise<void> }>) {
+  let finish: () => void;
+  const stopped = new Promise<void>(resolve => { finish = resolve; });
+  const close = () => finish();
+  process.on("SIGINT", close);
+  process.on("SIGTERM", close);
+  try {
+    const handle = await start;
+    await stopped;
+    await handle.stop();
+  } finally {
+    process.off("SIGINT", close);
+    process.off("SIGTERM", close);
+  }
+}
+
 async function main() {
   // Resolve locale before any output so all user-visible strings are in the right language.
   const { env: toolEnv, warnings: envWarnings } = await getEnv();
@@ -169,11 +186,10 @@ async function main() {
       apiLogger.warn(w.key, w.params);
     }
     try {
-      await startApiServer(
+      await untilStopped(startApiServer(
         { port: options.port, verbose: options.verbose },
         apiLogger
-      );
-      // Bun.serve keeps the process alive; Ctrl+C stops it.
+      ));
     } catch (error) {
       apiLogger.error("error.unexpected", {
         error: error instanceof Error ? error.message : String(error),
@@ -204,10 +220,7 @@ async function main() {
         break;
 
       case "serve":
-        await serve(rootDir, options, logger);
-        // Keep the CLI process alive: the serve handle owns the server
-        // and watchers; Ctrl+C remains the way to stop.
-        await new Promise<void>(() => { });
+        await untilStopped(serve(rootDir, options, logger));
         break;
 
     }

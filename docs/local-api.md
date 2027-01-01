@@ -25,6 +25,7 @@ the user's language. Keep the error message available for other failures.
 | `missingTemplates` | `path` of the missing folder, relative to the site |
 | `template` | `template` file and, when known, `line` (starting at 1) |
 | `busyPort` | Requested `port` number |
+| `afterBuild` | `pluginId` of the plugin whose final action failed after the site was saved |
 
 ## Endpoints
 
@@ -137,6 +138,17 @@ The two commands accept boolean flags for `verbose`, `prettyPrint`, `generateInd
 default), `includeDrafts` and a port from 0 to 65535. Port 0 picks a free port.
 Unknown options and wrong types return `invalid_options` (400). A second write
 while another command is in progress returns 409. Stop the preview before building.
+
+Build always excludes drafts. A successful response includes `data.outputDir`
+and `data.exportDir`. These point to the finished site and its private
+model (by default `_public/` and `.webette/build/model/`). With
+`readContent: false` or `exportModel: { only: true }`, `outputDir` is
+`null` and `exportDir` points to `.webette/export/`. Both options leave
+the last full build intact. Failed builds omit both paths.
+
+Serve uses a temporary folder, includes drafts by default and logs
+`serve.rendered`. It keeps the same site's `lastBuild` summary intact.
+Stop removes the temporary pages and model.
 
 Check `data.ok` on a build response. A completed request can report a failed
 build, with details in `data.errors`. The last build belongs to the active site.

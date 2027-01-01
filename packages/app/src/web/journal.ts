@@ -14,8 +14,8 @@ interface Entry {
 }
 
 export function reactionFor(entry: Entry, warnings = false): Reaction | null {
-  if (["build.failed", "serve.rebuildError", "serve.startFailed"].includes(entry.messageKey)) return "failure";
-  if (entry.messageKey !== "build.success") return null;
+  if (["build.failed", "build.afterFailed", "serve.rebuildError", "serve.startFailed"].includes(entry.messageKey)) return "failure";
+  if (entry.messageKey !== "build.success" && entry.messageKey !== "serve.rendered") return null;
   const details = entry.params;
   if (details?.first === true) return "first";
   if (Number(details?.added) > 0) return "new";
@@ -33,6 +33,9 @@ export function explain(problem: SiteProblem) {
     case "duplicateRoute": return {
       title: t("problem.duplicateRoute", { route: problem.route }),
       hint: t("problem.chooseRoute", { source: problem.source }),
+    };
+    case "afterBuild": return {
+      title: t("problem.afterBuild", { plugin: problem.pluginId }), hint: t("problem.checkPlugin"),
     };
     case "busyPort": return {
       title: t("problem.busyPort", { port: problem.port }), hint: t("problem.temporaryPort"),
@@ -56,7 +59,7 @@ export function describe(entry: Entry) {
   if (entry.messageKey === "serve.portInUse" && typeof params.port === "number") {
     return `${t("problem.busyPort", { port: params.port })}. ${t("problem.changePort")}`;
   }
-  if (entry.messageKey === "build.success") return t("logs.pages", { count: Number(params.pages) });
+  if (entry.messageKey === "serve.rendered" || entry.messageKey === "build.success") return t("logs.pages", { count: Number(params.pages) });
   if (entry.messageKey === "build.exportModel.success") return t("logs.model");
   if (entry.messageKey === "build.sitemap") return t("logs.sitemap");
   if (entry.messageKey === "serve.rebuildSuccess") return t("logs.refreshed");
@@ -144,7 +147,7 @@ export function journal(onReaction: (reaction: Reaction) => void) {
     if (entry.level === "warn") warnings = true;
     const reaction = reactionFor(entry, warnings);
     if (reaction) onReaction(reaction);
-    if (reaction || entry.messageKey === "build.success") warnings = false;
+    if (reaction || entry.messageKey === "build.success" || entry.messageKey === "serve.rendered") warnings = false;
 
     entries.push(entry);
     const dropped = entries.length > 200 ? entries.shift() : undefined;

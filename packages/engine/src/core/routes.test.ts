@@ -14,9 +14,10 @@ test("a literal suffix keeps its address beside repeated names, even on a draft"
     "Posts/03 Cafe-2/draft.webt": "",
     "Posts/04 Cafe/Text.md": "Last post",
   });
-  await site.build({ liveReload: true, includeDrafts: true });
+  await using preview = await site.preview({ includeDrafts: true });
+  await preview.render();
   for (const [slug, text] of [["cafe", "First"], ["cafe-3", "Second"], ["cafe-2", "Third"], ["cafe-4", "Last"]]) {
-    expect(site.read(`posts/${slug}/index.html`)).toContain(text + " post");
+    expect(preview.read(`posts/${slug}/index.html`)).toContain(text + " post");
   }
   await site.build();
   expect(site.exists("posts/cafe-2/index.html")).toBe(false);
@@ -59,7 +60,7 @@ test("identically named collections in different branches keep independent index
     "_templates/layout/index.hbs": "{{#each blocks}}{{{content.html}}}{{/each}}",
   });
   await site.build();
-  const model = JSON.parse(site.read("_model/site.json")) as Site;
+  const model = JSON.parse(site.readModel("site.json")) as Site;
   const folders = model.collections!.filter(c => c.name === "Photos");
   expect(new Set(folders.map(c => c.slug)).size).toBe(2);
   expect(new Set(folders.map(c => c.id)).size).toBe(2);
@@ -103,9 +104,9 @@ test("moving an album in a different branch cannot take over another album’s d
   site.write("Personal/02 Photos/index/Hello.md", "Second album cover");
   await site.build({ now: new Date("2026-04-01") });
   const readPersonal = () => {
-    const model = JSON.parse(site.read("_model/site.json")) as Site;
+    const model = JSON.parse(site.readModel("site.json")) as Site;
     const album = model.collections!.find(c => c.route === "/personal/photos/")!;
-    const index = JSON.parse(site.read("_model/indexes/collections/" + album.slug + ".json"));
+    const index = JSON.parse(site.readModel("indexes/collections/" + album.slug + ".json"));
     return [album, album.entries[0]!, index].map(item => [item.createdAt, item.updatedAt]);
   };
   const before = readPersonal();

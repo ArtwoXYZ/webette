@@ -4,6 +4,7 @@
 
 import type { Block, Collection, Entry, Site } from "../core/model";
 import type { LoadedPlugin, PluginContext, RenderPage } from "./types";
+import { ReportedError } from "../logging/logger";
 import { pluginState } from "./state";
 import type { SitemapUrl } from "../core/sitemap";
 import type Handlebars from "handlebars";
@@ -184,18 +185,21 @@ export async function runOnGeneratePages(
 }
 
 export async function runOnBuilt(
-  plugins: LoadedPlugin[], site: Site, ctx: PluginContext, sitemap: SitemapUrl[]
+  plugins: LoadedPlugin[], site: Site, ctx: PluginContext, sitemap: SitemapUrl[],
+  folders: { outputDir: string; exportDir: string },
 ) {
   for (const { onBuilt, pluginId } of plugins) {
     if (!onBuilt) continue;
     try {
       await onBuilt(site, {
-        rootDir: ctx.rootDir, logger: ctx.logger, pluginId, sitemap,
+        ...folders, rootDir: ctx.rootDir, logger: ctx.logger, pluginId, sitemap,
         thisPluginConfig: ctx.pluginConfig?.[pluginId] as Record<string, unknown> | undefined,
         ...pluginState(ctx, pluginId),
       });
     } catch (error) {
-      logError(ctx.logger, pluginId, "onBuilt", error);
+      // The visitor files and the model are already installed. An external action can still fail.
+      ctx.logger.error("build.afterFailed", { pluginId, path: folders.outputDir, error: String(error) });
+      throw new ReportedError(`${pluginId}.onBuilt: ${String(error)}`, { kind: "afterBuild", pluginId }, { cause: error });
     }
   }
 }

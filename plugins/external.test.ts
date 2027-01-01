@@ -51,7 +51,8 @@ test("Wayback separates planning, queuing and confirmation and offers an archive
   expect(blog.read("posts/one/index.html")).toContain("https://web.archive.org/web/*/https://example.org/source");
   expect(blog.read("posts/one/index.html")).not.toContain("javascript");
   process.env.WEBETTE_WAYBACK = "submit";
-  await blog.build({ now, liveReload: true });
+  await using preview = await blog.preview({ now });
+  await preview.render();
   await blog.build({ now, exportModel: { only: true } });
   expect(calls).toHaveLength(0);
   await blog.build({ now });
@@ -120,7 +121,8 @@ test("Standard.site exports public documents offline, links confirmed records an
     tags: ["City", "Sea"], publishedAt: "2022-10-10T00:00:00.000Z", updatedAt: now.toISOString(),
   });
   process.env.WEBETTE_STANDARD_PUBLISH = "1";
-  await blog.build({ now, liveReload: true });
+  await using preview = await blog.preview({ now });
+  await preview.render();
   expect(requests).toHaveLength(0);
   await blog.build({ now });
   expect(requests).toHaveLength(2);
@@ -132,7 +134,7 @@ test("Standard.site exports public documents offline, links confirmed records an
   expect(requests).toHaveLength(2);
   expect(blog.read("posts/one/index.html")).toContain(`at://${did}/site.standard.document/${rkey}`);
   expect(JSON.stringify(state())).not.toContain("sample-secret");
-  expect(blog.read("_model/site.json")).not.toContain("sample-secret");
+  expect(blog.readModel("site.json")).not.toContain("sample-secret");
   blog.write("Posts/One/start.md", "Another post");
   await blog.build({ now });
   expect(await requests[3]!.json()).toMatchObject({ rkey, swapRecord: "receipt-1", record: { textContent: "Another post" } });

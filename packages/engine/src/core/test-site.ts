@@ -2,10 +2,19 @@
 import * as fs from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { build, type BuildOptions } from "./build";
+import { build, createPreviewBuilder, type BuildOptions, type PreviewOptions } from "./build";
 import { Logger } from "../logging/logger";
 
 export const testLogger = new Logger({ locale: "en", scope: "test", minLevel: "error" });
+
+function filesAt(output: string, model: string) {
+  return {
+    output, model,
+    read: (file: string) => fs.readFileSync(join(output, file), "utf8"),
+    readModel: (file: string) => fs.readFileSync(join(model, file), "utf8"),
+    exists: (file: string) => fs.existsSync(join(output, file)),
+  };
+}
 
 export function testSite(files: Record<string, string | Uint8Array> = {}) {
   const previous = process.env.WEBETTE_TOOL_CONFIG;
@@ -26,9 +35,11 @@ export function testSite(files: Record<string, string | Uint8Array> = {}) {
     ...files,
   })) write(name, value);
   return {
-    root, output, write,
-    read: (file: string) => fs.readFileSync(join(output, file), "utf8"),
-    exists: (file: string) => fs.existsSync(join(output, file)),
+    root, write, ...filesAt(output, join(root, ".webette/build/model")),
+    preview: async (options?: Partial<PreviewOptions>) => {
+      const session = await createPreviewBuilder(root, { verbose: false, ...options }, testLogger);
+      return { ...session, ...filesAt(session.outputDir, session.exportDir) };
+    },
     build: (options?: Partial<BuildOptions>) => build(root, { verbose: false, ...options }, testLogger),
     configure: (config: object) => write("webette.config.ts", `export default ${JSON.stringify({ templates: { root: "_templates" }, ...config })};`),
     tool: (config: object) => {

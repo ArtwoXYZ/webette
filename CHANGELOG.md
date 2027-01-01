@@ -43,13 +43,22 @@ The format and the release steps are described in
   in **Settings → Music**. Set the music volume separately from button
   sounds. The console remembers your choices, including **Mute**.
 
-- **Host** prepares a new folder with just the files for visitors. In
-  the desktop app you can also check changes, publish over SFTP and
-  restore the previous version on a server set up for webette.
+- **Test** opens a temporary preview. Editing a draft, reloading the
+  preview or pressing **Stop** leaves the last build intact.
+
+- **Build** puts the complete site for visitors in `_public/` or your
+  chosen output folder. You can upload everything inside it. Drafts,
+  the working model and local settings stay on your computer. Build an
+  older site once before uploading it. webette keeps the dates and
+  saves the old model in `.webette/previous-model/`.
+
+- **Publish → Publish via SFTP…** checks the last build against your
+  server and sends the files you reviewed. To include later edits, build
+  again. **Previous version…** lets you restore the previous upload.
 
 - After **Build**, see how many pages webette made and how many drafts
   it left out. Open the folder, reveal its location or go straight to
-  the hosting choices. The report counts home pages, collection indexes,
+  the publishing choices. The report counts home pages, collection indexes,
   tags and pages rendered by plugins.
 
 - Six starter sites are available as separate ZIPs. Start a blog or a travel
@@ -138,7 +147,9 @@ The format and the release steps are described in
 
 - A site no longer inherits another site's helpers or layouts. Changing
   an imported plugin file takes effect on the next build. If a plugin
-  fails, webette keeps the last working site.
+  fails during rendering, webette keeps the last working site. If its
+  final action fails after the build, the console names the plugin and
+  tells you the site was saved.
 
 - The desktop app uses Electrobun 2 and Bebette’s pixel icon. Installed
   copies keep their tutorial edits, language and recent folders.
@@ -172,9 +183,8 @@ The format and the release steps are described in
 - Keep the accents in folder names when extracting a download with
   Linux's `unzip` command.
 
-- **Host** no longer lists an unchanged sitemap on every upload when you
-  have not used **Build**. The public copy keeps dates from saved versions
-  and dates you set with `updated.webt`.
+- Checking changes for publication leaves the sitemap and page dates
+  untouched, including dates you set with `updated.webt`.
 
 - On smaller screens the console opens within the available desktop space,
   keeping the power button and the bottom row clear of the dock or taskbar.

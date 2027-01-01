@@ -166,7 +166,7 @@ function siteFolderName(
   defaultVal: string
 ): string {
   if (typeof value !== "string" || value === "") return defaultVal;
-  if (isSiteFolderName(value)) return value;
+  if (isSiteFolderName(value)) return value.split(/[\\/]/).filter(Boolean).join("/");
   warnInvalid(warnings, field, value, "a folder name inside the site folder", defaultVal);
   return defaultVal;
 }
@@ -253,6 +253,12 @@ function mergeEnv(defaults: WebetteEnv, overrides: WebetteEnvOverrides, warnings
       : {}),
   };
 
+  // The logger can open a file before the first render, even when a preview fails.
+  const logs = logging.dirName.toLowerCase() + "/";
+  const output = build.outputDirName.toLowerCase() + "/";
+  if (logs.startsWith(output) || output.startsWith(logs)) {
+    throw new Error("Choose separate folders for the generated site and the journal.");
+  }
   return { logging, serve, build, templates: defaults.templates };
 }
 

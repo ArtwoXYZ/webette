@@ -17,6 +17,7 @@ export class ReportedError extends Error {
     readonly problem:
       | { kind: "missingTemplates"; path: string }
       | { kind: "duplicateRoute"; route: string; source: string }
+      | { kind: "afterBuild"; pluginId: string }
       | { kind: "busyPort"; port: number },
     options?: ErrorOptions
   ) {

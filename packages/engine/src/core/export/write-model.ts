@@ -1,5 +1,5 @@
 /**
- * Writes the exported JSON model to `<outputDir>/_model`.
+ * Writes the exported JSON model outside the site for visitors.
  *
  * Emits `site.json` plus one JSON per entry: `entries/<collection>/` for
  * collection entries, `root-entries/` for root entries and `indexes/` for

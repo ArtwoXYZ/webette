@@ -76,7 +76,15 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
       # Use the runner's real temp directory, including Windows short names.
-      - run: bun test packages/app/src/bun/git.test.ts
+      - name: Check Git, build migration, previews and offline publication
+        run: >-
+          bun test
+          packages/app/src/bun/git.test.ts
+          packages/app/src/bun/publication.test.ts
+          packages/engine/src/core/build/migration.test.ts
+          packages/engine/src/core/build/output.test.ts
+          packages/engine/src/core/build/public.test.ts
+          packages/engine/src/core/serve.test.ts
       - run: bun run package:app
 
       # The libraries the Linux app asks of the system, a screen, and a way

@@ -50,7 +50,7 @@ export async function buildDownloads(destination: string) {
       const root = path.join(temp, "site");
       await mkdir(root);
       await copySite(path.join(repo, "starters", id), root);
-      const output = await buildClean(root, { destination: path.join(temp, "public") });
+      const output = await buildClean(root, { archive: true });
       const pages = await folderContents(output);
       await rm(path.join(destination, id), { recursive: true, force: true });
       for (const [name, contents] of Object.entries(pages)) {

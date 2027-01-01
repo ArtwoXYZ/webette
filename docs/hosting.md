@@ -1,9 +1,16 @@
 # Publish with webette
 
-For most hosts choose **Host → Prepare a copy…**. Select a location
-outside your site folder. Open the new dated folder, check its contents
-and use your host's usual upload tool. Its `index.html` belongs at
-the top of the public directory.
+Stop the preview, choose **Build** and check the files in `_public/`
+or your configured output folder. You can upload everything inside this
+folder with your host's usual tool. Put `index.html` at the top of the
+public directory. Keep the original site folder and its journal for your
+next edit.
+
+Build an older site once before uploading it. Its old output may still
+contain a draft or a working model. The first successful build preserves
+the old `_model/` in `.webette/previous-model/` and keeps the new model in
+`.webette/build/model/`. If you configured `logging.dirName`, look there
+instead of `.webette/`.
 
 ## Optional desktop transfer
 
@@ -43,12 +50,13 @@ Host webette
    already known host and a non-interactive login. It rejects the account
    names `root`, `0` and `Administrator`. The administrator must still
    check the actual permissions.
-5. In webette, open the site folder and check its public URL. Use **Host →
+5. In webette, check the public URL and build the site. Open **Publish →
    Publish via SFTP…**, enter `webette` and `example.org`, then choose
-   **Check changes**. Inspect the destination, file counts and examples.
-   Choose **Cancel** to leave the server alone, or **Publish** to send
-   exactly this copy. A review expires after ten minutes. If you have
-   edited your site again, start another review to include those edits.
+   **Check changes**. Inspect the output folder, destination, file counts
+   and examples. Choose **Cancel** to leave the server alone, or **Publish**
+   to send the files you reviewed. A review expires after ten minutes.
+   To include later edits, cancel, build again and start another review.
+
 6. Have your administrator serve only `sites/example.org/current/site/`
    over HTTPS. A [Caddy example](websites.md#serving-with-caddy) uses a
    read-only mount of the parent directory. Verify the live home page,
@@ -78,12 +86,12 @@ The source files keep their permissions. The SFTP server can restrict
 those modes further. Check that the web server can read the uploaded
 files and traverse their parent directories.
 
-The public sitemap keeps the last change recorded by a local build
-for unchanged pages and respects an author's `updated.webt` date.
-Preparing a copy does not save a new model. If the only time known
-for a page is the time of this export, webette leaves out the optional
-[`lastmod` field](https://www.sitemaps.org/protocol.html). Templates and
-plugins that print the current time can still produce different files.
+**Check changes** verifies the folder and the SHA-256 hashes recorded in
+`.webette/build/files.json` before connecting. A changed, missing or added page or
+asset requires a new build. Finder and Explorer metadata stays local. The app keeps the reviewed files in a private
+temporary folder and checks them again when you confirm. It never runs
+the site or its plugins during the transfer. The sitemap and all page dates
+remain exactly as built.
 
 **Publish** reserves the site with a `publish-lock` directory, checks
 the active manifest again, uploads a complete new folder and verifies
@@ -91,7 +99,7 @@ its manifest and home page are present. It replaces the `current` link
 in a single rename. A failed transfer leaves the old site active. If the
 connection fails during the switch, check the active link and the site
 before retrying. An upload has six minutes to finish. For a larger site,
-use a local copy with your usual transfer tool and a separate document root.
+use your usual transfer tool with the finished build and a separate document root.
 
 **Previous version…** follows the recorded previous version. Check
 the target and choose **Restore** to switch back. The empty initial
@@ -108,4 +116,4 @@ was. Restoring a version does not recover the source files.
   `next-…` link can be left by an interrupted switch.
 
 See the OpenSSH manuals for [client configuration](https://man.openbsd.org/ssh_config)
-and [SFTP](https://man.openbsd.org/sftp), and [what webette opens and writes](privacy.md#host).
+and [SFTP](https://man.openbsd.org/sftp), and [what webette opens and writes](privacy.md#publish).

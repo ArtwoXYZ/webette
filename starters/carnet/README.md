@@ -27,9 +27,12 @@ décrit la photo pour les personnes qui utilisent un lecteur d’écran.
 `description.webt` ajoute une courte légende. Ici, on y a mis les dates.
 
 Changez « Mon site » dans **Réglages → Réglages du site → Informations du site**.
-Avec **Stop**, fermez l’aperçu. **Générer** prépare les pages dans `_public`.
-Pour les envoyer à votre hébergeur, choisissez **Publier → Préparer une copie**.
-Gardez le dossier du site pour pouvoir le modifier.
+Cliquez sur **Stop**, puis sur **Générer**. Vérifiez le contenu de `_public`.
+Pour envoyer cette version à votre hébergeur, choisissez **Publier → Publier
+par SFTP…**, puis **Voir les changements**. Vérifiez la liste avant de
+confirmer. Vous pouvez aussi envoyer tout le contenu de `_public` avec
+l’outil de votre hébergeur. Gardez le dossier du site pour vos prochaines
+modifications.
 
 Les textes et images d’exemple se remplacent librement. Si vous gardez
 des photos, conservez leurs crédits dans la page À propos.

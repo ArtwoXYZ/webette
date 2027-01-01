@@ -2,7 +2,7 @@
  * Build phase 6: model export, rendering, and finalization.
  *
  * Exports model, builds icons, prepares templates, renders all pages
- * (entries, tags, plugin pages), writes sitemap, prunes orphans,
+ * (entries, tags, plugin pages), writes sitemap,
  * writes server files, protects asset dirs.
  */
 
@@ -18,7 +18,7 @@ import { collectSiteTags, tagSlugs } from '../tag-filter'
 import { createRenderPage, type RenderPage } from './utils/render-synthetic-page'
 import { collectProtectedDirs } from './utils/prune'
 import { protectAssetDirs } from './utils/protect-assets'
-import { writeNginxSampleFile, writeRootHtaccessFile } from './utils/server-files'
+import { writeRootHtaccessFile } from './utils/server-files'
 import type { BuildConfig, PluginResult, TransformResult } from './types'
 
 export async function renderAndFinalize(
@@ -29,7 +29,6 @@ export async function renderAndFinalize(
   const {
     rootDir,
     scoped,
-    options,
     toolEnv,
     writeIfChanged,
     pluginExpected,
@@ -39,7 +38,6 @@ export async function renderAndFinalize(
     generateIndex,
     protectAssets,
     writeHtaccess,
-    shouldWriteNginxSample,
     templates,
     siteTemplatesRoot,
     templatesCustom,
@@ -101,7 +99,7 @@ export async function renderAndFinalize(
   }
 
   const injectLiveReload = (rawHtml: string): string => {
-    if (!options.liveReload || !liveReloadScript) return rawHtml
+    if (!liveReloadScript) return rawHtml
     if (rawHtml.includes('<script data-webette-preview')) return rawHtml
     const closeBodyIndex = rawHtml.lastIndexOf('</body>')
     if (closeBodyIndex === -1) return `${rawHtml}${liveReloadScript}`
@@ -170,16 +168,10 @@ export async function renderAndFinalize(
   })
   const protectedDirs = collectProtectedDirs({
     outputDir,
-    exportDir,
     site: finalSite,
     includeDrafts,
   })
   await writeRootHtaccessFile({ outputDir, writeHtaccess, writeIfChanged })
-  await writeNginxSampleFile({
-    outputDir,
-    writeNginxSample: shouldWriteNginxSample,
-    writeIfChanged,
-  })
   await protectAssetDirs({
     outputDir,
     protectAssets,

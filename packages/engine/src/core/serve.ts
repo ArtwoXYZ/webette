@@ -1,5 +1,5 @@
 /**
- * Dev server (`serve`): rebuilds on change and serves `_public/`.
+ * Dev server (`serve`): serves the last successful render from its temporary folder.
  *
  * Private by default: it only answers this machine (127.0.0.1). Sharing
  * it with the local network is an explicit choice (`share`).
@@ -13,14 +13,15 @@ import { watch, type FSWatcher } from "node:fs";
 import { getEnv } from "../config/env";
 import { markPreview, PreviewUpdates } from "./live-reload";
 import { createPreviewBuilder } from "./build";
-import type { BuildOptions } from "./build";
+import type { PreviewOptions } from "./build";
+import { privateName } from "./build/public";
 import { ReportedError, type Logger } from "../logging/logger";
 import { resolveTemplatesRoots, templateLocation } from "./templates/engine";
 import { siteEnvironment } from "../config/settings";
 import { createSite } from "../config/site";
 import { resolveTemplatesConfig } from "./templates/config";
 
-export interface ServeOptions extends BuildOptions {
+export interface ServeOptions extends PreviewOptions {
   /** Also answer other devices on the local network (default: this machine only). */
   share?: boolean;
   /** Use 0 to let the OS choose a free port. */
@@ -70,8 +71,7 @@ async function previewResponse(
     return new Response("Bad request", { status: 400 });
   }
   const parts = pathname.split("/").filter(Boolean);
-  if (parts.some((part) => part.startsWith(".") || /[\\:\0]|[. ]$/.test(part))
-    || ["_model", "nginx.conf"].includes(parts[0]?.toLowerCase() ?? "")) {
+  if (parts.some((part) => privateName(part) || /[\\:\0]|[. ]$/.test(part))) {
     return new Response("Not found", { status: 404 });
   }
 
@@ -119,7 +119,7 @@ export async function serve(
   if ((options.exportModel?.only ?? toolEnv.build.exportModel.only) || !(options.readContent ?? toolEnv.build.readContent)) {
     throw new Error("A preview needs HTML. Enable content reading and turn off model-only export.");
   }
-  const outputDir = path.join(rootDir, toolEnv.build.outputDirName);
+  const published = path.join(rootDir, toolEnv.build.outputDirName);
   const { siteTemplatesRoot: templatesRoot } =
     await resolveTemplatesRoots({
       rootDir,
@@ -130,14 +130,12 @@ export async function serve(
 
   scoped.info("serve.initialBuild", { rootDir });
 
-  const preview = createPreviewBuilder(rootDir, options, logger);
-  await preview.render();
-
-  const updates = new PreviewUpdates();
-  scoped.debug("serve.initialBuildDone", { version: updates.version });
-
-  // 2. HTTP Server
+  const preview = await createPreviewBuilder(rootDir, options, logger);
   try {
+    await preview.render();
+    const updates = new PreviewUpdates();
+    scoped.debug("serve.initialBuildDone", { version: updates.version });
+    const outputDir = preview.outputDir;
     const server = Bun.serve({
       hostname: options.share ? "0.0.0.0" : "127.0.0.1",
       port: requestedPort,
@@ -145,21 +143,8 @@ export async function serve(
     });
     const port = server.port ?? requestedPort;
 
-    scoped.info("serve.listening", {
-      url: `http://localhost:${port}`,
-      port,
-      rootDir,
-    });
-    if (options.share) {
-      scoped.warn("serve.shared", {
-        urls: networkAddresses()
-          .map((address) => `http://${address}:${port}`)
-          .join(", "),
-      });
-    }
-
     const watchLogger = scoped.child("watch");
-    const ignored = [outputDir, path.join(rootDir, toolEnv.logging.dirName)].map((dir) =>
+    const ignored = [published, path.join(rootDir, toolEnv.logging.dirName)].map((dir) =>
       path.resolve(dir)
     );
     let rebuildTimer: ReturnType<typeof setTimeout> | undefined;
@@ -201,10 +186,23 @@ export async function serve(
 
     const watchers: FSWatcher[] = [];
     try {
+      scoped.info("serve.listening", {
+        url: `http://localhost:${port}`,
+        port,
+        rootDir,
+      });
+      if (options.share) {
+        scoped.warn("serve.shared", {
+          urls: networkAddresses()
+            .map((address) => `http://${address}:${port}`)
+            .join(", "),
+        });
+      }
+
       for (const watchPath of watchPaths) {
         const watcher = watch(watchPath, { recursive: true }, (eventType, filename) => {
           const full = path.resolve(watchPath, filename?.toString() ?? "");
-          if (path.relative(path.dirname(outputDir), full).startsWith(".webette-build-")) return;
+          if (path.relative(path.dirname(published), full).startsWith(".webette-build-")) return;
           if (ignored.some((dir) => full === dir || full.startsWith(dir + path.sep))) return;
           watchLogger.debug("serve.watchEvent", { eventType, filename, base: watchPath });
           scheduleRebuild();
@@ -212,15 +210,16 @@ export async function serve(
         watcher.on("error", (error) => watchLogger.error("serve.watchError", { error: String(error) }));
         watchers.push(watcher);
       }
+      watchLogger.debug("serve.watchReady", { rootDir, templatesRoot });
+      scoped.info("serve.stopHint");
     } catch (error) {
+      stopped = true;
+      clearTimeout(rebuildTimer);
       for (const watcher of watchers) watcher.close();
       updates.close();
       await server.stop(true);
       throw error;
     }
-
-    watchLogger.debug("serve.watchReady", { rootDir, templatesRoot });
-    scoped.info("serve.stopHint");
 
     let closing: Promise<void> | undefined;
     return {
@@ -234,14 +233,14 @@ export async function serve(
         // Let pending version checks finish, without waiting on paused media downloads.
         const force = setTimeout(() => void server.stop(true), 250);
         const drained = server.stop().finally(() => clearTimeout(force));
-        closing = Promise.all([drained, running]).then(() => {
-          preview.clear();
+        closing = Promise.all([drained, running]).finally(preview.clear).then(() => {
           scoped.info("serve.stopped", { port });
         });
         return closing;
       },
     };
   } catch (error) {
+    await preview.clear();
     const message = error instanceof Error ? error.message : String(error);
     const inUse = (error as NodeJS.ErrnoException).code === "EADDRINUSE" ||
       /EADDRINUSE|Is port \d+ in use/.test(message);

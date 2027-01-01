@@ -384,9 +384,57 @@ test("switching between preview and publication never reports drafts as added or
   await command("stop", fixture.root);
   await command("build", fixture.root);
   const logs = (await pollLogs()).entries as { messageKey: string; params: object }[];
+  expect(logs.filter(log => log.messageKey === "serve.rendered").map(log => log.params)).toMatchObject([
+    { first: false, added: 0, removed: 0, entries: 1 },
+  ]);
   expect(logs.filter(log => log.messageKey === "build.success").map(log => log.params)).toMatchObject([
     { first: true, added: 1, removed: 0, entries: 1 },
     { first: false, added: 0, removed: 0, entries: 1 },
-    { first: false, added: 0, removed: 0, entries: 1 },
   ]);
 }, 15000);
+
+test("the API reports finished paths, keeps Test separate, and never offers a model as the site", async () => {
+  using fixture = testSite({ "Page/start.md": "First", "Draft/draft.webt": "", "Draft/text.md": "Secret" });
+  fixture.tool({ build: { outputDirName: "out/site" } });
+  const outputDir = path.join(fixture.root, "out/site");
+  const finished = { ok: true, outputDir, exportDir: fixture.model, report: { pages: 2, draftsSkipped: 1 } };
+  const status = async () => (await (await fetch(base + "/status")).json() as { data: { lastBuild: unknown } }).data;
+  const build = async (options?: unknown) =>
+    (await (await command("build", fixture.root, options)).json() as { data: { ok: boolean } }).data;
+  expect(await build()).toMatchObject(finished);
+  expect((await command("serve", fixture.root, { port: 0 })).ok).toBeTrue();
+  expect((await status()).lastBuild).toMatchObject(finished);
+  expect((await command("stop", fixture.root)).ok).toBeTrue();
+  expect((await status()).lastBuild).toMatchObject(finished);
+  fixture.write("Page/start.md", "Changed");
+  for (const options of [{ exportModel: { only: true } }, { readContent: false }]) {
+    const result = await build(options);
+    expect(result).toMatchObject({
+      ok: true, outputDir: null, exportDir: path.join(fixture.root, ".webette/export"),
+      report: { pages: 0, draftsSkipped: 1 },
+    });
+    expect(await Bun.file(path.join(outputDir, "page/index.html")).text()).toContain("First");
+  }
+  fixture.write("_templates/layout/post.hbs", "{{#if}}");
+  const failed = await build();
+  expect(failed.ok).toBeFalse();
+  expect(failed).not.toHaveProperty("outputDir");
+  expect(failed).not.toHaveProperty("exportDir");
+});
+
+test("a failed final plugin action reports the plugin and leaves a complete local build", async () => {
+  using fixture = testSite({
+    "Page/start.md": "Here",
+    "_plugins/sample/README.md": "**Name**: Sample\n**Version**: 1.0\n**Author**: Example\n**License**: MIT",
+    "_plugins/sample/sample.js": 'export default { onBuilt() { throw new Error("Could not save receipt") } }',
+  });
+  fixture.configure({ plugins: { dir: "_plugins" } });
+  const result = await (await command("build", fixture.root)).json();
+  expect(result).toMatchObject({ data: {
+    ok: false, problem: { kind: "afterBuild", pluginId: "sample" },
+    errors: [expect.stringContaining("Could not save receipt")],
+  } });
+  expect(fixture.read("page/index.html")).toContain("Here");
+  expect(fixture.readModel("root-entries/page.json")).toContain("Here");
+  expect((await pollLogs()).entries.at(-1)).toMatchObject({ messageKey: "build.afterFailed" });
+});

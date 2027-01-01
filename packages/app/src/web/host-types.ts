@@ -9,7 +9,6 @@
  */
 
 import type { PublicationResult, Review, ReviewRequest } from "../bun/publication";
-import type { CopyResult } from "../shared/site-copy";
 import type { Cartridge, StarterResult } from "../shared/cartridge";
 import type { GuidePage } from "../shared/site-guide";
 import type { AudioSettings } from "../shared/audio-settings";
@@ -32,7 +31,7 @@ export type HostRequests = {
       selfCheck?: boolean;
       nightly?: string;
       git?: boolean;
-      hosting: "desktop" | "copy" | "off";
+      publishing: boolean;
       recentFolders: string[];
       locale: Locale | null;
       audio: AudioSettings;
@@ -51,7 +50,6 @@ export type HostRequests = {
     response: StarterResult<string> | null;
   };
   ejectStarter: { params: undefined; response: boolean };
-  prepareCopy: { params: { root: string; parent?: string }; response: CopyResult | null };
   reviewPublication: { params: ReviewRequest; response: PublicationResult<Review> };
   confirmPublication: { params: { token: string }; response: PublicationResult<{ unlocked: boolean }> };
   cancelPublication: { params: { token: string }; response: boolean };

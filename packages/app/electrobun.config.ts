@@ -56,6 +56,7 @@ export default {
   },
   // Only Nightly can contact the preview release, always at the same address.
   ...(nightly ? { release: { baseUrl: NIGHTLY.baseUrl, generatePatch: false } } : {}),
+  runtime: { exitOnLastWindowClosed: false },
   build: {
     mainProcess: "bun",
     mac: { icons: "icons/icon.iconset" },

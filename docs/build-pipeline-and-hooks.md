@@ -8,7 +8,7 @@ The entry point is [build/index.ts](../packages/engine/src/core/build/index.ts).
 
 ## 2. Prepare a working directory
 
-`withBuildOutput` prepares a fresh working directory next to the destination. The engine reads the previous model before writing the new one. The local output remains available during rendering. A model-only build replaces the model alone. This also applies when reading structure without content.
+`withBuildOutput` prepares a fresh working directory next to the destination. The engine reads the previous model before writing the new one. The local output remains available during rendering. A full build uses `.webette/build/model/` for history. A model-only or structure-only run writes to `.webette/export/` and leaves the full build intact. All journal paths follow `logging.dirName`.
 
 ## 3. Scan
 
@@ -28,17 +28,17 @@ The [Markdown pass](architecture-markdown.md) resolves internal links and images
 
 `renderAndFinalize` writes the model. A model-only request ends here. A full render prepares icons and a fresh Handlebars environment. Plugins extend this instance through `extendTemplates`. An entry layout receives its collection when it has one. IDs can repeat in other collections, so use the page route when identifying a current page.
 
-webette renders entries, automatic indexes, error pages and enabled tag pages. `onGeneratePages` can use `renderPage` or `writeOutput`. Register any extra plugin-owned files so pruning knows what to keep. The sitemap and optional server files follow. Directory guards are generated for protected asset folders.
+webette renders entries, automatic indexes, error pages and enabled tag pages. `onGeneratePages` can use `renderPage` or `writeOutput`. Read the rendered pages in `ctx.outputDir` and the private JSON in `ctx.exportDir`. Those paths belong to this render. Only write information intended for visitors to the output. Use `addExpectedOutput` or `addExpectedDir` to check files written directly by a plugin. Each render starts empty. The sitemap and optional server files follow. Directory guards are generated for protected asset folders.
 
 ## 6. Finish locally
 
-The overwrite policy determines how to install the completed output. `replace-all` switches directories. `replace-files` updates files in place and prunes missing files. `none` refuses an existing output directory. Failed renders discard their working directory.
+The overwrite policy determines how to install the completed output. `replace-all` switches directories. `replace-files` updates files in place and prunes missing files. `none` refuses an existing output directory. The engine filters private files and writes the relative output path and SHA-256 hashes to `.webette/build/files.json`. If installation fails, it undoes the moves. On an older site the first successful build moves the original `_model/` intact to `.webette/previous-model/`.
 
-A successful full build calls `onBuilt` after installing the local files. The final hook can store plugin state or contact an external service if a plugin has been configured to do so. Preview and model-only builds skip this hook. If it fails, the local result remains on disk and the command reports the error. See [privacy](privacy.md).
+A successful full build calls `onBuilt` with the final `outputDir` and `exportDir` after installing the local files. The final hook can store plugin state or contact an external service if a plugin has been configured to do so. Preview and model-only builds skip this hook. If it fails, the local result remains on disk and the command reports the error. See [privacy](privacy.md).
 
 ## 7. Preview
 
-`serve` watches the site folder and serializes rebuilds. It keeps serving the last successful output while a change is being rendered. Each preview has a new session ID. The server marks the page with that ID and its version as it sends it. The generated files and the HTML cache stay independent of the session.
+`serve` watches the site folder and serializes rebuilds. It keeps serving the last successful output while a change is being rendered. Each preview has a new session ID and its own `.webette/preview-…/` folder with `site/` and `model/` inside. Only the first render reads the last build’s history. Stop drains the current render and removes the session. The server marks the page with that ID and its version as it sends it. The generated files and the HTML cache stay independent of the session.
 
 A visible tab keeps one request open until the next successful build or the `liveReloadIntervalMs` timeout. A hidden tab cancels its request and checks the original version when it becomes visible. Stopping the preview ends the check. Starting another site on the same port cannot make an earlier tab reload into it.
 

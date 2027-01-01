@@ -17,9 +17,10 @@ Replace the note in `index`, the sample pins and their credits in
 Change the site title and language in **Settings → Site**. Use **Test** to
 see your changes in the browser. Save a file and the preview refreshes.
 Stop the preview, then use **Build** to write the site into `_public`.
-Upload the pages and assets to the root of your web host. Leave `_model/`,
-`.htaccess` and `nginx.conf` on your computer. Keep
-the original site folder on your computer for your next edit.
+Check the files there. Choose **Publish → Publish via SFTP…**, then
+**Check changes**. Review the list before you confirm. You can also use
+your host’s own tool to upload everything inside `_public`. Keep the
+original site folder on your computer for your next edit.
 
 Leave `_templates` and `webette.config.ts` in place. The former contains
 the layouts and the latter tells webette how to use them. This README

@@ -1,56 +1,43 @@
 /** Asset directory protection and incremental output publication. */
-import { mkdir, readdir, rename } from "node:fs/promises";
+import { lstat, readdir } from "node:fs/promises";
 import * as path from "node:path";
-import type { BuildConfig } from "../types";
 import type { Block, Entry, Site } from "../../model";
-import { rmWithRetries } from "../../../utils/fs";
-import { checkOutputName } from "../../../utils/path";
+import { checkOutputName, normalizePosixPath } from "../../../utils/path";
 
-export type ExpectedOutputsRegistry = {
-  addExpectedOutput: (relativePath: string) => void;
-  addExpectedDir: (relativeDir: string) => void;
-  expectedOutputs: Set<string>;
-  expectedPrefixes: Set<string>;
-};
-
-export function createExpectedOutputsRegistry(): ExpectedOutputsRegistry {
-  const expectedOutputs = new Set<string>();
-  const expectedPrefixes = new Set<string>();
-
-  const addExpectedOutput = (relativePath: string) => {
-    if (typeof relativePath !== "string") return;
-    const normalized = path.normalize(relativePath).replace(/^[/\\]+/, "").trim();
-    if (!normalized) return;
-    expectedOutputs.add(normalized);
+/** A plugin can write large files directly. Check that the files it declared made it into this render. */
+export function createExpectedOutputsRegistry() {
+  const outputs = new Map<string, "file" | "directory">();
+  function add(relative: string, type: "file" | "directory") {
+    const name = normalizePosixPath(relative).replace(/\/$/, "");
+    checkOutputName(name);
+    outputs.set(name, type);
+  }
+  return {
+    addExpectedOutput: (name: string) => add(name, "file"),
+    addExpectedDir: (name: string) => add(name, "directory"),
+    async check(outputDir: string) {
+      for (const [name, type] of outputs) {
+        const file = await lstat(path.join(outputDir, name)).catch(() => undefined);
+        if (type === "file" ? !file?.isFile() : !file?.isDirectory()) {
+          throw new Error(`Missing generated ${type}: ${name}`);
+        }
+      }
+    },
   };
-
-  const addExpectedDir = (relativeDir: string) => {
-    if (typeof relativeDir !== "string") return;
-    const normalized = path
-      .normalize(relativeDir)
-      .replace(/^[/\\]+/, "")
-      .replace(/[/\\]+$/, "")
-      .trim();
-    if (!normalized) return;
-    expectedPrefixes.add(normalized + path.sep);
-  };
-
-  return { addExpectedOutput, addExpectedDir, expectedOutputs, expectedPrefixes };
 }
+
+export type ExpectedOutputsRegistry = ReturnType<typeof createExpectedOutputsRegistry>;
 
 export function collectProtectedDirs(options: {
   outputDir: string;
-  exportDir: string;
   site: Site;
   includeDrafts: boolean;
 }): Set<string> {
-  const { outputDir, exportDir, site, includeDrafts } = options;
-  const exportSegment = path.relative(outputDir, exportDir).replace(/^[/\\]+/, "");
+  const { outputDir, site, includeDrafts } = options;
   const assetSegments = [
     (site.config?.images?.outputDir as string | undefined) ?? "assets/images",
     (site.config?.audio?.outputDir as string | undefined) ?? "assets/audio",
     (site.config?.video?.outputDir as string | undefined) ?? "assets/video",
-    exportSegment,
   ]
     .map((seg) => seg.replace(/^[/\\]+/, ""))
     .filter(Boolean);
@@ -125,32 +112,24 @@ export function collectProtectedDirs(options: {
   return dirsToCover;
 }
 
-/**
- * A preview keeps its output folder and unchanged pages. The finished
- * build tells us which files to keep, including media produced by plugins.
- */
-export async function publishFiles(config: BuildConfig, staged: string) {
-  const { outputDir, scoped, pluginExpected } = config;
-  const { expectedOutputs, expectedPrefixes } = pluginExpected;
-  const keep = (file: string) =>
-    expectedOutputs.has(file) || [...expectedPrefixes].some(prefix => file.startsWith(prefix));
-
-  async function update(relative: string) {
-    const source = path.join(staged, relative);
-    const target = path.join(outputDir, relative);
-    const files = await readdir(source, { withFileTypes: true }).catch((error: NodeJS.ErrnoException) => {
-      if (error.code === "ENOENT") return [];
-      throw error;
-    });
+/** Keep unchanged files in place. Move the others aside until the model is installed too. */
+export async function publishFiles(
+  outputDir: string, staged: string, move: (from: string, to?: string) => Promise<void>,
+) {
+  async function update(source: string, target: string) {
     const old = new Map((await readdir(target, { withFileTypes: true })).map(item => [item.name, item]));
+    const files = await readdir(source, { withFileTypes: true });
+    const names = new Set(files.map(item => item.name));
+    // On a case-insensitive volume a stale name can also refer to the new file.
+    for (const name of old.keys()) {
+      if (!names.has(name)) await move(path.join(target, name));
+    }
     for (const file of files) {
       const previous = old.get(file.name);
-      old.delete(file.name);
-      const name = path.join(relative, file.name);
       const from = path.join(source, file.name);
       const to = path.join(target, file.name);
       if (file.isDirectory() && previous?.isDirectory()) {
-        await update(name);
+        await update(from, to);
         continue;
       }
       if (previous?.isFile() && file.isFile()) {
@@ -158,24 +137,10 @@ export async function publishFiles(config: BuildConfig, staged: string) {
         const next = Bun.file(from);
         if (next.size <= 1024 * 1024 && next.size === Bun.file(to).size &&
             Buffer.compare(await next.bytes(), await Bun.file(to).bytes()) === 0) continue;
-      } else if (previous) {
-        await rmWithRetries(to, { recursive: true, force: true });
       }
-      await rename(from, to);
-    }
-    for (const file of old.values()) {
-      const name = path.join(relative, file.name);
-      if (keep(name)) continue;
-      const to = path.join(target, file.name);
-      if (file.isDirectory()) {
-        await update(name);
-        if ((await readdir(to)).length) continue;
-      }
-      await rmWithRetries(to, { recursive: file.isDirectory(), force: true });
-      scoped.debug("build.outputPruned", { path: to });
+      if (previous) await move(to);
+      await move(from, to);
     }
   }
-
-  await mkdir(outputDir, { recursive: true });
-  await update("");
+  await update(staged, outputDir);
 }

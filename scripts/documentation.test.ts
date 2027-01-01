@@ -100,7 +100,7 @@ for (const lang of ["en", "fr"] as const) {
   const folder = join(collection, fr ? "01 Mon entrée" : "01 My entry");
   const text = fr ? "01 Texte.md" : "01 Text.md";
   const welcome = fr ? "index/01 Accueil.md" : "index/01 Welcome.md";
-  const entryFile = `_model/entries/${collectionSlug}/${entrySlug}.json`;
+  const entryFile = `entries/${collectionSlug}/${entrySlug}.json`;
   const route = `/${collectionSlug}/${entrySlug}/`;
   const page = route.slice(1) + "index.html";
   const second = fr ? "Mon autre entrée" : "My other entry";
@@ -126,20 +126,20 @@ for (const lang of ["en", "fr"] as const) {
     await add("01 First site");
     const first = await lesson("05 Developers/01 First site");
     expect(site.read(listing)).toContain(first("html"));
-    const entry = JSON.parse(site.read(entryFile));
+    const entry = JSON.parse(site.readModel(entryFile));
     expect(entry.route).toBe(route);
     expect(entry.blocks[0].content.html).toMatch(fr ? /<strong[^>]*>trois pots<\/strong>/ : /<strong[^>]*>three pots<\/strong>/);
     await add("02 Templates");
     expect(site.read(page)).toContain('href="/assets/style.css"');
-    expect(JSON.parse(site.read(entryFile)).fingerprint).toBe(entry.fingerprint);
+    expect(JSON.parse(site.readModel(entryFile)).fingerprint).toBe(entry.fingerprint);
     await add("03 Plugin");
     expect(site.read(page)).toContain(fr ? "1 min de lecture" : "1 min read");
-    expect(site.read("_model/site.json")).not.toContain("readingMinutes");
-    expect(site.read("_model/indexes/root.json")).not.toContain("readingMinutes");
+    expect(site.readModel("site.json")).not.toContain("readingMinutes");
+    expect(site.readModel("indexes/root.json")).not.toContain("readingMinutes");
     for (const count of [200, 201]) {
       site.write(join(folder, text), "word ".repeat(count));
       await buildClean(site.root);
-      const changed = JSON.parse(site.read(entryFile));
+      const changed = JSON.parse(site.readModel(entryFile));
       expect(changed.readingMinutes).toBe(Math.ceil(count / 200));
       expect(changed.fingerprint).not.toBe(entry.fingerprint);
       expect(changed.createdAt).toBe(entry.createdAt);
@@ -249,7 +249,7 @@ for (const lang of ["en", "fr"] as const) {
     expect(site.read(page)).toContain(fr ? "**trois pots**" : "**three pots**");
   }, 20000);
 
-  test(`${lang} no-code lessons create a top-level entry, reorder a collection, omit a draft and prepare a public copy`, async () => {
+  test(`${lang} no-code lessons create a top-level entry, reorder a collection, keep a draft out of the finished site`, async () => {
     using site = testSite(await theme());
     const edit = await lesson("01 Concept/00 Start");
     const contact = await lesson("01 Concept/01 Everything is a folder");
@@ -283,11 +283,12 @@ for (const lang of ["en", "fr"] as const) {
     expect(order()).toBeLessThan(0);
     await rename(join(site.root, moved), join(site.root, secondFolder));
     site.write(join(secondFolder, "draft.webt"));
-    expect((await site.build({ liveReload: true, includeDrafts: true })).pages).toBe(5);
-    expect((await site.build({ includeDrafts: false })).pages).toBe(4);
+    await using preview = await site.preview();
+    expect((await preview.render()).pages).toBe(5);
+    expect(preview.exists(secondPage)).toBe(true);
+    expect((await site.build()).pages).toBe(4);
     expect(site.exists(secondPage)).toBe(false);
-    using target = testSite();
-    const output = await buildClean(site.root, { destination: join(target.root, "public") });
+    const output = site.output;
     expect(await Bun.file(join(output, page)).exists()).toBe(true);
     expect(await Bun.file(join(output, secondPage)).exists()).toBe(false);
     expect(await Bun.file(join(output, listing)).text()).not.toContain(second);
@@ -393,7 +394,7 @@ for (const lang of ["en", "fr"] as const) {
     await buildClean(site.root);
     expect(site.read(page)).toContain(`<span>#${tag}</span>`);
     expect(site.exists("tag/index.html")).toBe(false);
-    const data = JSON.parse(site.read(entryFile));
+    const data = JSON.parse(site.readModel(entryFile));
     expect(data.createdAt).toBe("2025-03-08T00:00:00.000Z");
     expect(data.updatedAt).toBe("2025-03-15T11:30:00.000Z");
     expect(site.read(page)).toContain(`<time datetime="${data.createdAt}">`);
@@ -450,7 +451,7 @@ for (const lang of ["en", "fr"] as const) {
     expect(site.read(listing)).toContain("@medium.webp");
     expect(site.read(listing)).toContain(`alt="${alt}"`);
     expect(site.read("index.html")).not.toContain("<img");
-    const variants = JSON.parse(site.read(entryFile)).blocks[1].content.variants;
+    const variants = JSON.parse(site.readModel(entryFile)).blocks[1].content.variants;
     const variant = (name: string) => variants.find((v: { name: string }) => v.name === name);
     const original = variant("default").route;
     expect(site.read(secondPage)).toContain(`src="${original}"`);
@@ -521,11 +522,11 @@ for (const lang of ["en", "fr"] as const) {
     site.write(join(secondFolder, "unlisted.webt"));
     site.write(join(collection, "03 Draft/draft.webt"));
     site.write(join(collection, "03 Draft/01 Text.md"), "Still a draft.");
-    await site.build({ liveReload: true, includeDrafts: true });
-    expect(data()).toEqual(expected.slice(0, 1));
+    await using preview = await site.preview({ includeDrafts: true });
+    await preview.render();
+    expect(JSON.parse(preview.read("entries.json"))).toEqual(expected.slice(0, 1));
     site.write(join(folder, "name.webt"), "Café");
-    using target = testSite();
-    const output = await buildClean(site.root, { destination: join(target.root, "public") });
+    const output = await buildClean(site.root);
     expect(await Bun.file(join(output, "entries.json")).json()).toEqual([{ ...expected[0], title: "Café" }]);
     expect(await Bun.file(join(output, "_model/site.json")).exists()).toBe(false);
     site.write(join(collection, "unlisted.webt"));
