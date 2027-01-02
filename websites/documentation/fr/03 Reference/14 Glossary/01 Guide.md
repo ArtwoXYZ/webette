@@ -44,7 +44,7 @@ Entrée marquée [`draft.webt`](/fr/reference/webette-files/#draft-webt), visibl
 
 ### Non listé
 
-Une entrée ou une collection marquée [`unlisted.webt`](/fr/reference/webette-files/#unlisted-webt) disparaît des listes automatiques. Sa page reste accessible par son adresse.
+Une entrée ou une collection marquée [`unlisted.webt`](/fr/reference/webette-files/#unlisted-webt) disparaît des listes automatiques. Chaque [entrée reste accessible par son adresse](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse). L’index d’une collection non listée affiche la page d’accès refusé.
 
 ### Tag
 

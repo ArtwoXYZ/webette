@@ -1,6 +1,6 @@
 # Home and collection indexes
 
-The site [index](/reference/glossary/#index) is the home page. A collection index lists its entries. webette creates these pages even when you supply no introductory text.
+The site [index](/reference/glossary/#index) is the home page. A collection index lists its entries. By default, webette creates both pages even without an `index/` folder. [Generate index pages](/reference/site-settings/#build) controls both.
 
 ## Introduce a collection
 

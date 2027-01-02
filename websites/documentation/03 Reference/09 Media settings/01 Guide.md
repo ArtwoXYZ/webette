@@ -72,7 +72,18 @@ For `sharp-missing`, check the app installation for your system and processor. I
 
 ## Audio
 
-`audio.outputDir` receives original files. Depending on the file, `content.meta` provides size, type, duration, bitrate, sample rate, channels, codec, title, artist, album, year and genres.
+`audio.outputDir` receives the original files. In an [audio block](/developers/media-in-templates/#add-controls-to-a-theme), `{{content.meta.duration}}` displays the duration in seconds. Available fields depend on the file.
+
+| Field | Value |
+| --- | --- |
+| `content.meta.duration` | Duration in seconds |
+| `content.meta.bitrate` | Bitrate in bits per second |
+| `content.meta.sampleRate` | Sample rate in Hz |
+| `content.meta.channels` | Number of channels |
+| `content.meta.size`, `content.meta.mime` | Size in bytes, MIME type |
+| `content.meta.codec` | Audio codec |
+| `content.meta.title`, `content.meta.artist`, `content.meta.album` | Track title, artist, album |
+| `content.meta.year`, `content.meta.genre` | Year, array of genres |
 
 ## Video
 

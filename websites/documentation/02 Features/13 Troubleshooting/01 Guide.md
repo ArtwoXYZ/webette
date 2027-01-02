@@ -23,7 +23,8 @@
 | --- | --- |
 | Empty folder or no blocks | No entry |
 | `draft.webt` | Entry visible only in previews with drafts enabled |
-| `unlisted.webt` | Entry or collection hidden from lists, entry page reachable by URL |
+| `unlisted.webt` in the entry | Page accessible by URL, omitted from automatic lists |
+| `unlisted.webt` in the collection | Access denied on the index. Individual entries are still accessible by URL |
 | [`navigation.webt`](/reference/navigation-plans/) | The manual list or filters can exclude the link |
 
 [Entry visibility](/features/draft-ignore-and-unlisted/)
@@ -38,7 +39,7 @@ In [`webette.config.ts`](/reference/site-configuration/#templates-and-assets), r
 
 ## The plugin does nothing
 
-After **Build**, look for its `pluginId` in `plugins` in the local `.webette/build/model/site.json` file.
+After **Build**, open `.webette/build/model/site.json`. In the `plugins` list, look for an `id` matching the module’s `pluginId`.
 
 - Missing ID — check [the module path and README](/reference/write-a-plugin/#load-a-plugin).
 - ID present — check the [options](/plugins/plugin-settings/) and [hook](/reference/write-a-plugin/#hook-order). **Test** skips `onBuilt`.
@@ -46,6 +47,10 @@ After **Build**, look for its `pluginId` in `plugins` in the local `.webette/bui
 ## A cartridge is rejected
 
 Insert the original ZIP. An extra folder around its contents can invalidate a cartridge. [ZIP format and limits](/reference/cartridge-format/)
+
+## Cannot publish without a home page
+
+**Publish** checks for `_public/index.html`. In **Site settings → Build**, select [Generate index pages](/reference/site-settings/#build), save and press **Build**.
 
 ## My changes are missing from the live site
 

@@ -72,7 +72,18 @@ Pour `sharp-missing`, vérifiez l’installation de l’application pour votre s
 
 ## Audio
 
-`audio.outputDir` reçoit les fichiers d’origine. Selon le fichier, `content.meta` fournit la taille, le type, la durée, le débit, la fréquence d’échantillonnage, les canaux, le codec, le titre, l’artiste, l’album, l’année et les genres.
+`audio.outputDir` reçoit les fichiers d’origine. Dans un [bloc audio](/fr/developers/media-in-templates/#ajouter-les-controles-au-theme), `{{content.meta.duration}}` affiche la durée en secondes. Les champs disponibles dépendent du fichier.
+
+| Champ | Valeur |
+| --- | --- |
+| `content.meta.duration` | Durée en secondes |
+| `content.meta.bitrate` | Débit en bits par seconde |
+| `content.meta.sampleRate` | Fréquence d’échantillonnage en Hz |
+| `content.meta.channels` | Nombre de canaux |
+| `content.meta.size`, `content.meta.mime` | Taille en octets, type MIME |
+| `content.meta.codec` | Codec audio |
+| `content.meta.title`, `content.meta.artist`, `content.meta.album` | Titre, artiste, album |
+| `content.meta.year`, `content.meta.genre` | Année, tableau des genres |
 
 ## Vidéo
 

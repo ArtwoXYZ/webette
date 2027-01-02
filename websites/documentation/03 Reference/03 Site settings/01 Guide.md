@@ -13,9 +13,9 @@
 
 ## Search and filters
 
-**Share site data for search and filters** · `site.publicModel`
+**Site details → Share site data for search and filters** · `site.publicModel`
 
-This option creates [`webette.json`](/reference/model-and-history/#the-public-model). The theme provides the search field and filters. The Guide and Portfolio cartridges already use this file.
+This option creates [`webette.json`](/reference/model-and-history/#the-public-model). Themes can use this file to [provide search](/cookbook/search-articles/) or filters, as the Documentation and Portfolio cartridges do.
 
 **Anyone can read the published file.** It includes titles, summaries, addresses, tags, dates, media names and passages selected by the theme. Drafts and unlisted content are excluded.
 
@@ -26,19 +26,46 @@ This option creates [`webette.json`](/reference/model-and-history/#the-public-mo
 
 | Option | Key | Values |
 | --- | --- | --- |
-| Port | `serve.port` | `0` for a free port, or 1 to 65,535 |
+| Port (0 = automatic) | `serve.port` | Leave `0` for a free port or enter a number from 1 to 65,535 |
 | Show drafts in previews | `serve.includeDrafts` | Affects **Test** only. **Build** excludes drafts |
 
 ## Page layout
 
-| Group | Options in `webette.settings.json` |
-| --- | --- |
-| Templates | `templates.layout`, `templates.index` · [Layout precedence](/reference/template-context/#layout-selection) |
-| Build | `build.generateIndex`, `build.prettyPrint`, `build.protectAssets`, [`build.writeHtaccess`, `build.writeNginxSample`](/features/sitemap-and-server-settings/#server-files) |
-| Markdown | `markdown.treatTxtAsMarkdown`, `markdown.headingShift` (−5 to 5) |
-| Images | `images.format`, `images.quality` (1 to 100), [`images.reencodeDefault`](/reference/media-settings/#images) |
+| Templates | Key | Default layout |
+| --- | --- | --- |
+| Entries | `templates.layout` | Entry page |
+| Collections | `templates.index` | Home page and collection indexes |
 
-**Hide asset directory listings** adds an `index.html` to media folders. Individual files remain accessible by their direct URLs.
+[Custom layouts](/reference/template-context/#layout-selection) still take precedence.
+
+## Build
+
+| Option | Key | Effect |
+| --- | --- | --- |
+| Generate index pages | `build.generateIndex` | Creates the home page and collection indexes |
+| Format HTML | `build.prettyPrint` | Indents the HTML in generated pages |
+| Hide asset directory listings | `build.protectAssets` | Adds an `index.html` to media folders. Individual files remain accessible by URL |
+| Create .htaccess | `build.writeHtaccess` | Adds `_public/.htaccess` for Apache |
+| Create an Nginx example | `build.writeNginxSample` | Writes `.webette/build/nginx.conf` on your computer |
+
+If you clear **Generate index pages**, webette skips the home page and collection indexes even when their `index/` folders contain blocks. [Publish requires `index.html` at the root of `_public`](/features/troubleshooting/#cannot-publish-without-a-home-page).
+
+[Apache and Nginx files](/features/sitemap-and-server-settings/#server-files)
+
+## Markdown
+
+| Option | Key | Effect |
+| --- | --- | --- |
+| Read .txt as Markdown | `markdown.treatTxtAsMarkdown` | Applies [Markdown formatting](/features/augmented-markdown/#write-text) to `.txt` files |
+| Shift headings (−5 to 5) | `markdown.headingShift` | With `1`, `#` becomes `<h2>` and `##` becomes `<h3>` |
+
+## Images
+
+| Option | Key | Effect |
+| --- | --- | --- |
+| Image format | `images.format` | Output format for converted images · `webp`, `png`, `jpeg` or `avif` |
+| Quality (1–100) | `images.quality` | Higher values can preserve more detail and increase file size |
+| Convert images by default | `images.reencodeDefault` | Also converts the [full-size version](/reference/media-settings/#images) |
 
 ## Where are my choices saved?
 
@@ -46,7 +73,7 @@ This option creates [`webette.json`](/reference/model-and-history/#the-public-mo
 
 Highest priority first — [command line](/reference/command-line/) → `webette.settings.json` → `webette.config.ts` → defaults.
 
-Keep `webette.settings.json` when moving computers. For a [cartridge](/reference/cartridge-format/), move shared settings into the configuration and leave this file out of the copy.
+Keep `webette.settings.json` when moving computers. For a cartridge, [transfer the settings you want to share](/reference/cartridge-format/#transfer-console-settings) before creating the ZIP.
 
 ## Undo a change
 

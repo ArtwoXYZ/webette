@@ -28,7 +28,9 @@ The module’s default export is an object containing `pluginId` and the hooks. 
 
 In each subfolder, webette looks for a `.js` or `.mjs` module matching the folder name, then `index`, then the first module by name. Duplicate IDs stop the build.
 
-The `README.md` next to the module must include `Name`, `Author`, `Version` and `License`. A missing field produces a warning and skips the plugin. Review the code before installation since the module may already have loaded by this point.
+Place `README.md` next to the module. Start it with the [four header lines](#generate-a-page-with-a-plugin). Keep the labels in bold (`**Name**:`) with no blank lines between them.
+
+If a field is missing, webette logs a warning and skips the plugin. The module may already have loaded, so review its code before installation.
 
 ## onInit
 
@@ -79,6 +81,15 @@ Each build gets a fresh Handlebars instance.
 
 ### Generate a page with a plugin
 
+**`_plugins/credits/README.md`**
+
+```md
+**Name**: Credits
+**Version**: 1.0.0
+**Author**: webette
+**License**: Apache-2.0
+```
+
 **`_plugins/credits/credits.js`**
 
 ```js
@@ -116,27 +127,29 @@ Generated files — `credits/index.html` and `credits.txt`. `renderPage` writes 
 
 Runs after a successful build. **Test**, **Publish** and model-only exports skip this hook. Errors are reported and generated files stay in place.
 
-| `ctx` | Value |
+| Field | Value |
 | --- | --- |
-| `rootDir`, `logger`, `pluginId`, `thisPluginConfig` | Site folder, log, plugin ID and options |
-| `outputDir`, `exportDir` | Final page and local model folders |
-| `publicModel` | Same object as in `onGeneratePages` |
-| `sitemap` | List of `{ loc, source, lastmod? }` |
+| `ctx.rootDir`, `ctx.logger`, `ctx.pluginId`, `ctx.thisPluginConfig` | Site folder, log, plugin ID and options |
+| `ctx.outputDir`, `ctx.exportDir` | Final page and local model folders |
+| `ctx.publicModel` | Same object as in `onGeneratePages` |
+| `ctx.sitemap` | List of `{ loc, source, lastmod? }` |
 | `await ctx.readState()` | JSON state or `undefined` on first use |
 | `await ctx.saveState(value)` | Replaces the contents of `.webette/plugins/<pluginId>.json` |
 
 ## Context for other hooks
 
-| Field on `ctx` | Use |
+| Field | Use |
 | --- | --- |
-| `rootDir`, `outputDir`, `exportDir` | Site folder, working folder for pages and folder for the local model |
-| `env`, `logger` | Tool settings and [log](/reference/logging/#from-a-plugin) |
-| `webetteConfig`, `siteConfig` | Full configuration and its `site` section |
-| `pluginId`, `pluginConfig`, `thisPluginConfig` | ID, all plugin settings and this plugin’s settings |
-| `preview`, `modelOnly`, `readContent` | Live preview, model-only export and whether the engine reads files |
-| `tags` | Functions for [filtering entries by tag](#filter-entries-with-ctx-tags) |
-| `loadSharp()` | Promise for the image library or `null` if unavailable |
-| `addExpectedOutput(path)`, `addExpectedDir(folder)` | Check that a file or directory written directly by the plugin exists in this build |
+| `ctx.rootDir`, `ctx.outputDir`, `ctx.exportDir` | Site folder, working folder for pages and folder for the local model |
+| `ctx.env`, `ctx.logger` | Tool settings and [log](/reference/logging/#from-a-plugin) |
+| `ctx.webetteConfig`, `ctx.siteConfig` | Full configuration and its `site` section |
+| `ctx.pluginId` | Current plugin ID |
+| `ctx.pluginConfig` | Settings for all plugins, keyed by ID |
+| `ctx.thisPluginConfig` | [Current plugin settings](/plugins/plugin-settings/#read-options-inside-a-hook), or `undefined` |
+| `ctx.preview`, `ctx.modelOnly`, `ctx.readContent` | Live preview, model-only export and whether the engine reads files |
+| `ctx.tags` | Functions for [filtering entries by tag](#filter-entries-with-ctx-tags) |
+| `ctx.loadSharp()` | Promise for the image library or `null` if unavailable |
+| `ctx.addExpectedOutput(path)`, `ctx.addExpectedDir(folder)` | Check that a file or directory written directly by the plugin exists in this build |
 
 Use `ctx.writeOutput` in `onGeneratePages` for public files. Writing pages is disabled when `ctx.modelOnly` is `true`.
 

@@ -1,6 +1,6 @@
 # Reuse a block
 
-Keep one source file for a block used in more than one entry. The next build will pick up edits wherever the block appears.
+Use [`reference.webt`](#as-a-separate-block) to display the same text or media file in several entries. The next build picks up edits wherever the block appears.
 
 ## In text
 
@@ -10,11 +10,13 @@ Use `collection:` and `entry:` for the source folders, then `block:` for the ful
 ![Three pots by the window](collection: Photos, entry: Interiors, block: 02 Photo.jpg)
 ```
 
-The form without `!` links to the file.
+Without `!`, the link opens the image.
 
 ```md
 [View photo](collection: Photos, entry: Interiors, block: 02 Photo.jpg)
 ```
+
+For text, [link to a heading](/features/augmented-markdown/#link-to-a-heading).
 
 ## As a separate block
 

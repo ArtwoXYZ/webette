@@ -398,6 +398,12 @@ th, td { padding: .65rem .5rem; border-bottom: 1px solid var(--rule); vertical-a
 th { color: var(--sage); font-weight: 600; }
 @container article (width > 32rem) {
   td:first-child:nth-last-child(3) { width: 25%; }
+  /* Size the middle column for a key or expression, leaving room for its explanation. */
+  .reference td:nth-child(2):nth-last-child(2) > code:only-child {
+    display: inline-block;
+    max-width: max(27ch, 39cqw);
+    overflow-wrap: break-word;
+  }
   /* Leave room for fields such as templates.assetsBase beside the outline. */
   td:first-child:nth-last-child(2) { width: clamp(35%, 13rem, 42%); }
 }

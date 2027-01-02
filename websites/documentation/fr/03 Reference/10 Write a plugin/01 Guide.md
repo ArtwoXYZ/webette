@@ -28,7 +28,9 @@ Le module exporte par défaut un objet qui contient `pluginId` et les hooks. Dan
 
 Dans chaque sous-dossier, webette cherche un module `.js` ou `.mjs` du même nom, puis `index`, puis le premier module par nom. Deux identifiants identiques interrompent la génération.
 
-Le `README.md` à côté du module doit indiquer `Name`, `Author`, `Version` et `License`. Un champ manquant entraîne un avertissement et le plugin est ignoré. Vérifiez le code avant l’installation, car le module peut déjà être chargé à cette étape.
+À côté du module, commencez `README.md` par les [quatre lignes de l’en-tête](#creer-une-page). Gardez les libellés en gras (`**Name**:`) et sans ligne vide entre eux.
+
+Si un champ manque, webette affiche un avertissement et ignore le plugin. Le module peut déjà avoir été chargé. Vérifiez son code avant l’installation.
 
 ## onInit
 
@@ -79,6 +81,15 @@ Chaque génération utilise une nouvelle instance Handlebars.
 
 ### Créer une page
 
+**`_plugins/credits/README.md`**
+
+```md
+**Name**: Crédits
+**Version**: 1.0.0
+**Author**: webette
+**License**: Apache-2.0
+```
+
 **`_plugins/credits/credits.js`**
 
 ```js
@@ -116,27 +127,29 @@ Résultat dans le site généré — `credits/index.html` et `credits.txt`. `ren
 
 Uniquement après une génération réussie. **Test**, **Publier** et l’export du modèle seul ne déclenchent pas ce hook. Une erreur est signalée sans retirer les fichiers générés.
 
-| `ctx` | Valeur |
+| Champ | Valeur |
 | --- | --- |
-| `rootDir`, `logger`, `pluginId`, `thisPluginConfig` | Dossier du site, journal, identifiant et options du plugin |
-| `outputDir`, `exportDir` | Dossiers définitifs des pages et du modèle local |
-| `publicModel` | Même objet que dans `onGeneratePages` |
-| `sitemap` | Liste de `{ loc, source, lastmod? }` |
+| `ctx.rootDir`, `ctx.logger`, `ctx.pluginId`, `ctx.thisPluginConfig` | Dossier du site, journal, identifiant et options du plugin |
+| `ctx.outputDir`, `ctx.exportDir` | Dossiers définitifs des pages et du modèle local |
+| `ctx.publicModel` | Même objet que dans `onGeneratePages` |
+| `ctx.sitemap` | Liste de `{ loc, source, lastmod? }` |
 | `await ctx.readState()` | État JSON ou `undefined` au premier appel |
 | `await ctx.saveState(value)` | Remplace le contenu de `.webette/plugins/<pluginId>.json` |
 
 ## Contexte des autres hooks
 
-| Champ de `ctx` | Utilisation |
+| Champ | Utilisation |
 | --- | --- |
-| `rootDir`, `outputDir`, `exportDir` | Dossier du site, dossier de travail des pages et dossier du modèle local |
-| `env`, `logger` | Réglages de l’outil et [journal](/fr/reference/logging/#depuis-un-plugin) |
-| `webetteConfig`, `siteConfig` | Configuration complète et section `site` |
-| `pluginId`, `pluginConfig`, `thisPluginConfig` | Identifiant, réglages de tous les plugins et de celui-ci |
-| `preview`, `modelOnly`, `readContent` | Aperçu actif, export seul, lecture des fichiers autorisée |
-| `tags` | Fonctions de [sélection par tags](#filtrer-des-entrees-avec-ctx-tags) |
-| `loadSharp()` | Renvoie une promesse pour la bibliothèque d’images ou `null` si elle manque |
-| `addExpectedOutput(chemin)`, `addExpectedDir(dossier)` | Vérifient qu’un fichier ou un dossier écrit directement par le plugin existe dans le site généré |
+| `ctx.rootDir`, `ctx.outputDir`, `ctx.exportDir` | Dossier du site, dossier de travail des pages et dossier du modèle local |
+| `ctx.env`, `ctx.logger` | Réglages de l’outil et [journal](/fr/reference/logging/#depuis-un-plugin) |
+| `ctx.webetteConfig`, `ctx.siteConfig` | Configuration complète et section `site` |
+| `ctx.pluginId` | Identifiant du plugin en cours |
+| `ctx.pluginConfig` | Options de tous les plugins, par identifiant |
+| `ctx.thisPluginConfig` | [Options du plugin en cours](/fr/plugins/plugin-settings/#lire-les-options-dans-un-hook), ou `undefined` |
+| `ctx.preview`, `ctx.modelOnly`, `ctx.readContent` | Aperçu actif, export seul, lecture des fichiers autorisée |
+| `ctx.tags` | Fonctions de [sélection par tags](#filtrer-des-entrees-avec-ctx-tags) |
+| `ctx.loadSharp()` | Renvoie une promesse pour la bibliothèque d’images ou `null` si elle manque |
+| `ctx.addExpectedOutput(chemin)`, `ctx.addExpectedDir(dossier)` | Vérifient qu’un fichier ou un dossier écrit directement par le plugin existe dans le site généré |
 
 Pour les fichiers publics, utilisez `ctx.writeOutput` dans `onGeneratePages`. Aucune page ne peut être écrite quand `ctx.modelOnly` vaut `true`.
 

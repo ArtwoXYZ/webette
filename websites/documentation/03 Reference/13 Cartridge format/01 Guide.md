@@ -89,6 +89,17 @@ Label · PNG up to 1 MiB and 1600 × 1200 px. Recommended size is 880 × 580 px.
 
 During a build, the engine uses the exported `pluginId` first to read [`pluginConfig`](/plugins/plugin-settings/). Use the same ID in the module and manifest.
 
+### Transfer console settings
+
+A cartridge cannot include [`webette.settings.json`](/reference/site-settings/). In a copy of the site, transfer the values you want to share to `webette.config.ts`, then remove `webette.settings.json` from the copy.
+
+| In `webette.settings.json` | In `webette.config.ts` |
+| --- | --- |
+| `site`, `images`, `markdown` | Same key in the same section. Keep `site.title` and `site.lang` consistent with the manifest |
+| `templates.layout` | `templates.default.layout` |
+| `templates.index` | `templates.default.index` |
+| `build`, `serve` | Local build and preview settings. Leave them out of the cartridge |
+
 ## Create the ZIP
 
 From the [webette repository](/developers/first-site/#install-the-engine) root, supply the site folder and a new ZIP path outside it.
@@ -97,7 +108,7 @@ From the [webette repository](/developers/first-site/#install-the-engine) root, 
 bun run scripts/pack-cartridge.ts "/path/to/site" "/path/to/site.zip"
 ```
 
-The script checks files before writing the ZIP. It skips `_public`, names starting with a dot and `.log` files. It rejects `webette.settings.json`. Move any [settings you want to share](/reference/site-settings/) to `webette.config.ts`.
+The script checks files before writing the ZIP. It skips `_public`, names starting with a dot and `.log` files.
 
 ### Print a sample configuration
 
@@ -128,5 +139,5 @@ bun run scripts/pack-cartridge.ts "/path/to/site" --config
 | Duplicates | Case and equivalent Unicode spellings do not distinguish paths. |
 | **File missing from the cartridge** | Check the ZIP root, configured path and capitalization. |
 | **Empty file in the cartridge** | Restore the required file’s contents. Marker files such as `draft.webt` may be empty. |
-| Incomplete plugin header | [`README.md`](/developers/plugin/#describe-the-plugin) · `Name`, `Version`, `Author`, `License` on four consecutive lines |
+| Incomplete plugin header | [`README.md` header](/reference/write-a-plugin/#generate-a-page-with-a-plugin) · Four bold labels with no blank lines between them |
 | Disallowed file | Remove symbolic links, local data, dependencies and unsupported file types. |

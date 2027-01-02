@@ -1,6 +1,6 @@
 # Réutiliser un bloc
 
-Un bloc peut servir dans plusieurs entrées. Conservez un seul fichier d’origine. À la prochaine génération, ses modifications se répercuteront partout où il est utilisé.
+[`reference.webt`](#comme-bloc-independant) permet d’afficher le même texte ou le même média dans plusieurs entrées. Chaque modification s’applique partout à la prochaine génération.
 
 ## Dans un texte
 
@@ -10,11 +10,13 @@ Indiquez les dossiers d’origine avec `collection:` et `entry:`, puis le nom co
 ![Des fauteuils jaunes autour d’une table ronde](collection: Photos, entry: Intérieurs, block: 02 Le salon jaune.webp)
 ```
 
-La forme sans `!` crée un lien vers le fichier.
+Sans `!`, le lien ouvre l’image.
 
 ```md
 [Voir la photo](collection: Photos, entry: Intérieurs, block: 02 Le salon jaune.webp)
 ```
+
+Pour un texte, [faites un lien vers son intertitre](/fr/features/augmented-markdown/#viser-un-intertitre).
 
 ## Comme bloc indépendant
 

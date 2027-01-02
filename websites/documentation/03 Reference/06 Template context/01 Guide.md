@@ -43,6 +43,8 @@ A partial inherits the context of its caller. `{{> card entry}}` sets the entry 
 
 The [wrapper](/reference/glossary/#wrapper) receives the same data as the layout. `{{> (lookup . "layoutName")}}` inserts the [selected layout](#layout-selection). The stylesheet `style.css` is in [theme assets](/themes/theme-assets/).
 
+On a collection index, `entry.route` and `collection.route` match. Use `{{displayName collection}}` for the tab title to show the collection name even when `index/` has its own blocks.
+
 ```hbs
 <!doctype html>
 <html lang="{{site.lang}}">
@@ -51,11 +53,17 @@ The [wrapper](/reference/glossary/#wrapper) receives the same data as the layout
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>
     {{#unless (eq entry.route "/")}}
-      {{displayName entry}} ·
+      {{#if (eq entry.route collection.route)}}
+        {{#if collection.isUnlisted}}Access denied{{else}}{{displayName collection}}{{/if}}
+      {{else}}
+        {{displayName entry}}
+      {{/if}}
+      ·
     {{/unless}}
     {{site.title}}
   </title>
   {{{iconsHead}}}
+  {{renderSocialHead}}
   <link rel="stylesheet" href="{{asset 'style.css'}}">
 </head>
 <body>
@@ -129,10 +137,10 @@ Media folders receive only `site.title`, `site.lang`, `layoutName`, `entry.name`
 
 ### Customize the tab title
 
-In the wrapper’s `<title>` in place of `{{displayName entry}} ·`.
+In the wrapper’s `<title>` in place of `{{displayName entry}}`.
 
 ```hbs
-{{#if (eq entry.route "/404")}}Page not found{{else}}{{displayName entry}}{{/if}} ·
+{{#if (eq entry.route "/404")}}Page not found{{else}}{{displayName entry}}{{/if}}
 ```
 
 ## Layout selection

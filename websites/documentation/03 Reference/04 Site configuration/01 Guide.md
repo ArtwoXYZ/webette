@@ -35,6 +35,8 @@ The following fragments are properties of the exported object. [Cartridges](/ref
 | --- | --- |
 | `site.title`, `site.lang` | Default to `"My Webette site"` and `"en"`. Use `{{site.title}}` and `{{site.lang}}` in templates. |
 | `site.url` | [Public site address](/features/sitemap-and-server-settings/#public-address), such as `"https://example.org"`. |
+| `site.icons.source` | Source image for the favicon, e.g. `"_templates/assets/icon.png"`. The path starts at the site folder. Put `{{{iconsHead}}}` in the [wrapper](/reference/template-context/#wrapper). |
+| `site.social.image` | Public URL of the sharing image, e.g. `"/assets/share.jpg"`. In `<head>`, [`{{renderSocialHead}}`](/reference/template-helpers/#html-document) uses `site.url` to complete the URL. |
 | `site.publicModel` | Defaults to `false`. Set to `true` for the theme to read the [public model](/reference/model-and-history/#the-public-model) at `/webette.json`. The [checkbox in the console](/reference/site-settings/#search-and-filters) controls this same setting. |
 | `site.author` and custom fields | Available to templates. Keep passwords and tokens out of the model. |
 | `collections` | Folder-specific rules. The key or its `path` field matches the relative path, including any numeric prefix. |
