@@ -3,6 +3,8 @@ body { margin: 0; overflow-wrap: anywhere }
 .skip { position: absolute; left: 1rem; top: -10rem; z-index: 1; background: white; color: black; padding: .6rem }
 .skip:focus { top: 1rem }
 a { color: inherit; text-underline-offset: .18em }
+.draft { display: inline-block; padding: .2em .5em; border-radius: .2rem; background: var(--stamp); color: var(--paper); font: bold .8rem/1.35 system-ui, sans-serif; letter-spacing: 0; vertical-align: middle }
+article > .draft { margin-top: 1.25rem }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 4px }
 figure { margin: 1.4em 0 }
 img, video, audio { display: block; max-width: 100%; height: auto }

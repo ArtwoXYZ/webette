@@ -23,7 +23,7 @@
     <button class="burger js" type="button" aria-label="Ouvrir le menu" aria-keyshortcuts="M" aria-haspopup="dialog" aria-controls="menu" data-open="menu">
       <span></span><span></span><span></span>
     </button>
-    <noscript><nav>{{#menu}}{{#each items}}<a href="{{route}}">{{#if (eq kind "collection")}}{{displayName collection}}{{else}}{{displayName entry}}{{/if}}</a>{{/each}}{{/menu}}</nav></noscript>
+    <noscript><nav>{{#menu}}{{#each items}}<a href="{{route}}">{{#if (eq kind "collection")}}{{displayName collection}}{{else}}{{displayName entry}}{{/if}}{{> draft entry}}</a>{{/each}}{{/menu}}</nav></noscript>
   </header>
 
   {{> (lookup . "layoutName")}}
@@ -33,7 +33,7 @@
     <div class="menu-body">
       <nav class="pages" aria-label="Pages">
         {{#menu}}{{#each items}}
-          <a href="{{route}}">{{#if (eq kind "collection")}}{{displayName collection}}{{else}}{{displayName entry}}{{/if}}</a>
+          <a href="{{route}}">{{#if (eq kind "collection")}}{{displayName collection}}{{else}}{{displayName entry}}{{/if}}{{> draft entry}}</a>
         {{/each}}{{/menu}}
       </nav>
       <section class="filter" hidden>

@@ -11,7 +11,7 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast"><a href="/" class="mark">{{site.title}}</a>
-    <nav aria-label="Pages">{{#menu}}{{#each items}}<a href="{{route}}"{{#if isCurrent}} aria-current="page"{{/if}}>{{#if title}}{{title}}{{else if (eq kind "collection")}}{{displayName collection}}{{else}}{{displayName entry}}{{/if}}</a>{{/each}}{{/menu}}</nav>
+    <nav aria-label="Pages">{{#menu}}{{#each items}}<a href="{{route}}"{{#if isCurrent}} aria-current="page"{{/if}}>{{#if title}}{{title}}{{else if (eq kind "collection")}}{{displayName collection}}{{else}}{{displayName entry}}{{/if}}{{> draft entry}}</a>{{/each}}{{/menu}}</nav>
   </header>
   {{> (lookup . "layoutName")}}
   <footer><a href="/">Back home</a> <a href="https://tangled.org/artwo.xyz/webette">webette</a></footer>

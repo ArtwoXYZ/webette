@@ -5,6 +5,8 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { cartridgeSlot, packFiles } from "../packages/app/src/shared/cartridge";
 import { siteGuide } from "../packages/app/src/shared/site-guide";
+import { createPreviewBuilder } from "../packages/engine/src/core/build";
+import { testLogger } from "../packages/engine/src/core/test-site";
 import { Journey } from "../starters/game/_templates/assets/journey.js";
 import { buildClean, copySite, publicPath } from "./site-build";
 import { t } from "../packages/engine/src/logging/i18n";
@@ -150,6 +152,30 @@ async function checkGame(root: string) {
   }
 }
 
+/** Try the theme shipped in each ZIP, after the checks on its original files. */
+async function checkDraftLabels(root: string, id: string) {
+  const game = id === "game";
+  const folder = game ? "Extra" : "Sample/01 Extra";
+  const label = ["carnet", "portfolio", "game"].includes(id) ? "Brouillon" : "Draft";
+  const marker = join(root, folder, "draft.webt");
+  await Bun.write(join(root, folder, "01 Text.md"), "An unfinished entry.");
+  await Bun.write(marker, "");
+  await using preview = await createPreviewBuilder(root, { verbose: false }, testLogger);
+  const entry = game ? "extra" : "sample/extra";
+  const check = async (draft: boolean) => {
+    await preview.render();
+    for (const route of game ? [entry] : [entry, "sample"]) {
+      const html = await Bun.file(join(preview.outputDir, route, "index.html")).text();
+      let text = "";
+      new HTMLRewriter().on("main .draft", { text(chunk) { text += chunk.text; } }).transform(html);
+      assert.equal(text.includes(label), draft, `${id}: wrong draft label on /${route}/`);
+    }
+  };
+  await check(true);
+  await rm(marker);
+  await check(false);
+}
+
 async function downloads(temp: string) {
   const generated = join(temp, "generated");
   await buildDownloads(generated);
@@ -220,6 +246,7 @@ async function downloads(temp: string) {
       assert((await siteGuide({ root, locale: "en" }))[0]?.body.includes("01 The ticket.txt"));
       await checkGame(out);
     }
+    await checkDraftLabels(root, id);
   }
   for (const id of plugins) {
     const result = await cartridgeSlot().insert(join(assets, "downloads", `plugin-${id}.zip`));

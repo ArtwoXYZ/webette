@@ -1,5 +1,6 @@
 <main id="main" class="project" tabindex="-1" data-route="{{route}}"{{#if imageColor}} style="--image: {{imageColor}}"{{/if}}>
   <h1 class="sr">{{displayName}}</h1>
+  {{> draft}}
   <div class="stage">
     <a class="arrow prev" aria-label="Projet précédent" aria-keyshortcuts="ArrowLeft" {{#if previous.route}}href="{{previous.route}}"{{else}}hidden{{/if}}>{{> arrow}}</a>
     <div class="gallery">
@@ -21,6 +22,7 @@
   <dialog id="info" class="sheet" aria-labelledby="info-title">
     <button class="close" type="button" data-close aria-label="Fermer les informations" autofocus></button>
     {{#if dateLabel}}<time datetime="{{createdAt}}">{{dateLabel}}</time>{{/if}}
+    {{> draft}}
     <h2 id="info-title">{{displayName}}</h2>
     {{#if description}}<p>{{description}}</p>{{/if}}
     <div{{#if searchable}} data-webette-text{{/if}}>{{> text}}</div>

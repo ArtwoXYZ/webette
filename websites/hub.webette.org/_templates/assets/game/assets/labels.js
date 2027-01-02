@@ -1,6 +1,7 @@
 /** Words on the controls. The story itself lives in index. */
 export const labels = {
   fr: {
+    draft: "Brouillon",
     begin: "Commencer", resume: "Continuer", new: "Nouvelle partie", credits: "Crédits",
     load: "Charger", save: "Sauvegarder", back: "Retour", history: "Historique", auto: "Auto",
     settings: "Réglages", close: "Fermer", menu: "Menu", advance: "Suite", reveal: "Afficher toute la phrase",
@@ -21,6 +22,7 @@ export const labels = {
     creditCopy: ["Un jeu de webette.", "Illustrations originales pour La Ligne de nuit. Musique et bruitages réalisés avec Sound.", "Caractères · Fraunces et DM Sans."],
   },
   en: {
+    draft: "Draft",
     begin: "Start", resume: "Continue", new: "New game", credits: "Credits",
     load: "Load", save: "Save", back: "Back", history: "History", auto: "Auto",
     settings: "Settings", close: "Close", menu: "Menu", advance: "Next", reveal: "Show the whole line",

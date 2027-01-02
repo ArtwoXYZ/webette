@@ -3,6 +3,7 @@
 {{else}}
   <main id="main" tabindex="-1" class="page">
     <article data-webette-text>
+      {{> draft entry}}
       <h1 data-webette-ignore>{{displayName entry}}</h1>
       {{#each blocks}}
         {{#if (eq type "markdown")}}{{{content.html}}}

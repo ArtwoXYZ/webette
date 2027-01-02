@@ -1,8 +1,9 @@
 <main id="main" class="page">
   {{#if collection}}<a href="{{collection.route}}">← {{displayName collection}}</a>{{/if}}
   <article data-webette-text>
+    {{> draft entry}}
     <h1 data-webette-ignore>{{displayName entry}}</h1>
-    {{#if entry.isDraft}}<p class="subtitle" data-webette-ignore>Brouillon</p>{{else if entry.description}}<p class="subtitle" data-webette-ignore>{{entry.description}}</p>{{/if}}
+    {{#if entry.description}}<p class="subtitle" data-webette-ignore>{{entry.description}}</p>{{/if}}
     {{> blocks}}
   </article>
   {{#if nextEntry}}<a class="next" href="{{nextEntry.route}}">{{displayName nextEntry}} →</a>{{/if}}

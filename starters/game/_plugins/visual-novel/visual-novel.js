@@ -211,7 +211,7 @@ export default {
   async onResolved(site, ctx) {
     if (!ctx.readContent || ctx.modelOnly) return;
     const root = site.indexes?.root;
-    if (!root) fail("index", "Create the index folder with one folder per scene.");
+    if (!root) fail("index", "Check that the index folder contains the story. If you marked the whole game as a draft, remove index/draft.webt when it’s ready to publish.");
     const media = await library(ctx);
     const blocks = visible(root.blocks);
     const lang = ctx.siteConfig?.lang?.split("-")[0] ?? "en";

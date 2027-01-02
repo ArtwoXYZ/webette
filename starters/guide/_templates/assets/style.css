@@ -38,6 +38,8 @@ h1 { margin: 0 0 .45em; font-size: clamp(2.4rem,5vw,4.2rem) }
 h2 { margin: 1.75em 0 .75em; font-size: 1.55rem }
 h2 a { color: inherit; text-decoration: none }
 h2 a:hover { color: var(--link); text-decoration: underline }
+.draft { display: inline-block; padding: .2em .5em; border-radius: .2rem; background: var(--ink); color: var(--paper); font: bold .8rem/1.35 system-ui, sans-serif; vertical-align: middle }
+main > .draft { display: block; width: fit-content; margin-bottom: .6rem }
 .lead { font: 1.4rem/1.5 Georgia, serif }
 .lessons { padding: 0; margin: 0; list-style: none; counter-reset: step }
 .lessons li { position: relative; padding: .85rem 0 .85rem 2.8rem; border-top: 1px solid var(--line); counter-increment: step }

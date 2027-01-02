@@ -14,11 +14,11 @@
         <a class="chapter" href="{{route}}"{{#if (eq route @root.entry.route)}} aria-current="page"{{/if}}>{{displayName collection}}</a>
         <ol>
           {{#each children}}
-            <li><a href="{{route}}"{{#if (eq route @root.entry.route)}} aria-current="page"{{/if}}>{{displayName entry}}</a></li>
+            <li><a href="{{route}}"{{#if (eq route @root.entry.route)}} aria-current="page"{{/if}}>{{displayName entry}}{{> draft entry}}</a></li>
           {{/each}}
         </ol>
       {{else}}
-        <a href="{{route}}">{{displayName entry}}</a>
+        <a href="{{route}}">{{displayName entry}}{{> draft entry}}</a>
       {{/if}}
     {{/each}}
   {{/menu}}
