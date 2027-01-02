@@ -5,7 +5,7 @@ Une [cartouche](/fr/reference/glossary/#cartouche) contient les fichiers d’un 
 Vous pouvez examiner les deux versions de **Mon site** dans le tableau ci-dessous. La première contient le site et son thème. La seconde ajoute le plugin qui calcule le temps de lecture. La [leçon de création d’une cartouche](/fr/developers/cartridge/) montre comment réunir les fichiers.
 
 > [!WARNING]
-> Les fichiers d’une entrée marquée `draft.webt` ou `unlisted.webt` peuvent se retrouver dans une cartouche valide. [Dupliquez le dossier du site](/fr/developers/cartridge/#preparer-le-dossier) et retirez ce qui doit rester privé.
+> Les fichiers d’une entrée marquée `draft.webt` ou `unlisted.webt` peuvent se retrouver dans une cartouche valide. [Préparez un dossier à part](/fr/developers/cartridge/#preparer-le-dossier) et vérifiez tout ce que vous y copiez.
 
 ## Choisir le format
 
@@ -48,17 +48,15 @@ Tous les champs ci-dessous sont requis, sauf `plugins` qui dépend du format. Le
 
 Le PNG de l’étiquette doit peser au plus 1 Mio et mesurer au plus 1 600 × 1 200 pixels. La fenêtre affiche le haut de l’image, centrée horizontalement. Utilisez 880 × 580 et gardez le titre pour `name`.
 
-À l’insertion, l’application compare les trois nombres de `webette` à ceux de son moteur. Si la cartouche demande `2026.10.0`, un moteur `2026.9.0` est trop ancien. Un moteur `2026.10.0` ou plus récent passe ce contrôle. [Choisir la version minimale](/fr/developers/cartridge/#decrire-la-cartouche).
+Le champ `webette` indique la version la plus ancienne du moteur avec laquelle vous avez testé la cartouche. Pour connaître la vôtre, lancez `bun run packages/engine/src/cli.ts --version` depuis le [dossier `webette`](/fr/developers/first-site/#installer-le-moteur). Recopiez les trois nombres, sans le `v`. Le numéro à quatre parties de **Webette Nightly** désigne l’application.
+
+À l’insertion, l’application compare ces trois nombres à ceux de son moteur. Si la cartouche demande `2026.10.0`, un moteur `2026.9.0` est trop ancien. Un moteur `2026.10.0` ou plus récent passe ce contrôle.
 
 ## Configuration du site
 
-Dans une cartouche, `webette.config.ts` contient `export default` suivi d’un objet JSON. Le point-virgule final est facultatif.
+Quand vous [créez le ZIP](/fr/developers/cartridge/#creer-le-zip), webette lit `webette.config.ts` sans l’exécuter. Dans la copie à partager, gardez `export default` suivi d’un objet JSON. Mettez les clés et les chaînes entre guillemets doubles. L’ordre des clés et l’indentation sont libres. Le point-virgule final est facultatif.
 
-Utilisez des guillemets doubles pour les clés et les chaînes. L’ordre des clés et l’indentation sont libres.
-
-L’application lit cet objet sans exécuter le fichier.
-
-La [commande `--config`](/fr/developers/cartridge/#verifier-la-configuration) affiche un exemple à partir du manifeste. Elle ne convertit pas votre configuration. Remplacez les calculs par leurs résultats et retirez les imports dans la copie à distribuer. Pour modifier le Markdown avec du code, [placez la transformation dans un plugin](/fr/reference/site-configuration/#transformer-les-titres-dans-une-cartouche) et déclarez-le au format 2.
+Si votre configuration utilise du code, remplacez les calculs par leurs résultats et retirez les imports. Pour modifier le Markdown, [placez la transformation dans un plugin](/fr/reference/site-configuration/#transformer-les-titres-dans-une-cartouche) et déclarez-le au format 2.
 
 | Clé | Ce que vérifie webette |
 | --- | --- |
@@ -73,6 +71,18 @@ Les chemins des templates partent de `templates.root`. Le moteur charge les [lay
 Dans **Mon site**, `"root": "_templates"` et `"layout": "layout/entry.hbs"` indiquent que le fichier à inclure est `_templates/layout/entry.hbs`. Si vous appelez votre dossier de thème `_theme`, changez aussi la valeur de `root`. Le wrapper peut se trouver dans un autre sous-dossier du thème.
 
 Conservez vos [options de site](/fr/reference/site-configuration/#templates-et-assets), par exemple les tailles d’images, le tri ou `pluginConfig`. Gardez les scripts destinés au navigateur dans le dossier des assets, séparés des [plugins](/fr/reference/glossary/#plugin).
+
+### Afficher un exemple de configuration
+
+Si vous avez déjà écrit `_starter/manifest.json`, vous pouvez vous en servir pour obtenir un exemple de `webette.config.ts`. Depuis le [dossier `webette`](/fr/developers/first-site/#installer-le-moteur), remplacez le chemin entre guillemets par celui du dossier qui contient `_starter`.
+
+```sh
+bun run scripts/pack-cartridge.ts "/chemin/vers/mon-site-partage" --config
+```
+
+L’option `--config` affiche dans le terminal un exemple qui reprend le titre, la langue et les éventuels plugins du manifeste. Les chemins des templates sont ceux du thème d’exemple. Adaptez-les à vos fichiers si vous reprenez ce texte.
+
+Cette commande laisse votre configuration intacte. C’est [la création du ZIP](/fr/developers/cartridge/#creer-le-zip) qui vérifie votre fichier `webette.config.ts`.
 
 ### Identifiants des plugins
 
@@ -102,6 +112,12 @@ _templates/layout/access-forbidden.hbs
 - Les deux formats acceptent `.md`, `.txt`, `.webt`, `.hbs`, `.css`, `.woff2`, `.jpg`, `.jpeg`, `.png`, `.webp`, `.gif`, `.avif` et `.ico`. Les scripts `.js` du navigateur doivent se trouver dans le dossier du thème défini par `templates.assets.dir`.
 - En format 2, ajoutez si besoin `.mp4`, `.webm`, `.mp3`, `.wav`, `.ogg`, `.flac`, `.m4a` ou `.aac`. Les SVG admis sont `_logo/icone.svg`, `_logo/logo.svg` et `_logo/symbole.svg`.
 - Dans chaque dossier de `_plugins`, placez le module et son [README](/fr/developers/plugin/#decrire-le-plugin). Vous pouvez aussi y inclure `LICENSE.txt` et `NOTICE.txt`. Regroupez les dépendances dans le module avant distribution.
+
+### Fichiers à laisser sur votre ordinateur
+
+La [commande de création du ZIP](/fr/developers/cartridge/#creer-le-zip) ignore `_public`, les noms qui commencent par un point, dont `.webette`, et ceux qui se terminent par `.log`. Si vous générez le site dans un autre dossier, laissez-le en dehors de la copie.
+
+La commande refuse `webette.settings.json` à côté de `webette.config.ts`. Pour transmettre certains [réglages du site](/fr/reference/site-settings/#ou-sont-enregistres-mes-choix), reportez-les dans `webette.config.ts` et retirez `webette.settings.json` de la copie.
 
 ## Guide du site
 
@@ -144,4 +160,4 @@ La commande de création de webette vérifie ces quatre lignes. Avec un autre ou
 3. Vérifiez les limites de 256 éléments, dossiers du ZIP compris, 16 Mio compressés et 64 Mio décompressés.
 4. Comparez [le manifeste](#manifeste) et [la configuration](#configuration-du-site). Si l’application demande une mise à jour, vérifiez la version minimale du moteur avant de recommencer l’insertion.
 
-La lecture de l’étiquette ne lance aucun plugin. L’installation vérifie que le ZIP n’a pas changé entre la lecture et la création du dossier. [Testez ensuite le site](/fr/developers/cartridge/#tester-comme-un-destinataire) avant de le diffuser.
+La lecture de l’étiquette ne lance aucun plugin. L’installation vérifie que le ZIP n’a pas changé entre la lecture et la création du dossier. [Essayez la cartouche](/fr/developers/cartridge/#essayer-la-cartouche) avant de la diffuser.

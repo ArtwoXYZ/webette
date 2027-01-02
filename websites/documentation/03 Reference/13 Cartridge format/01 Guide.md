@@ -5,7 +5,7 @@ A [cartridge](/reference/glossary/#cartridge) is a ZIP with the site files at th
 The [cartridge lesson](/developers/cartridge/) shows how to put the files together. Both ZIPs below are complete examples you can inspect.
 
 > [!WARNING]
-> A valid cartridge can contain the files of an entry marked `draft.webt` or `unlisted.webt`. [Duplicate the site folder](/developers/cartridge/#prepare-the-folder) and remove anything private.
+> A valid cartridge can contain the files of an entry marked `draft.webt` or `unlisted.webt`. [Prepare a separate folder](/developers/cartridge/#prepare-the-folder) and check everything you copy into it.
 
 ## Choose a format
 
@@ -48,17 +48,15 @@ All fields below are required except `plugins`, which depends on the format. Str
 
 The PNG label must be at most 1 MiB and 1,600 × 1,200 pixels. The window shows the top center of the image. Use 880 × 580 and put the title in `name`.
 
-At insertion the app compares the three numbers in `webette` to those of its engine. If a cartridge requires `2026.10.0`, engine `2026.9.0` is too old. Engine `2026.10.0` or newer passes this check. [Choose a minimum version](/developers/cartridge/#describe-the-cartridge).
+Set `webette` to the oldest engine version you’ve tested the cartridge with. In the [`webette` folder](/developers/first-site/#install-the-engine), run `bun run packages/engine/src/cli.ts --version`. Copy the three numbers without the `v`. **Webette Nightly** uses a separate four-part version for the app.
+
+At insertion the app compares these three numbers with its engine version. If a cartridge requires `2026.10.0`, engine `2026.9.0` is too old. Engine `2026.10.0` or newer passes this check.
 
 ## Site configuration
 
-In a cartridge, `webette.config.ts` contains `export default` followed by a JSON object. The final semicolon is optional.
+When you [create the ZIP](/developers/cartridge/#create-the-zip), webette reads `webette.config.ts` without executing it. In the copy you intend to share, keep `export default` followed by a JSON object. Use double quotes around keys and strings. Choose any indentation and key order. The final semicolon is optional.
 
-Use double quotes around keys and strings. Choose any indentation and key order.
-
-The app reads the object without executing the file.
-
-The [`--config` command](/developers/cartridge/#check-the-configuration) prints an example based on the manifest. It doesn’t convert your configuration. Replace calculations with their results and remove imports in the copy you intend to share. To change Markdown with code, [move the transformation into a plugin](/reference/site-configuration/#change-headings-in-a-cartridge) and declare it in format 2.
+If your configuration uses code, replace calculations with their results and remove imports. To change Markdown, [move the transformation into a plugin](/reference/site-configuration/#change-headings-in-a-cartridge) and declare it in format 2.
 
 | Key | What webette checks |
 | --- | --- |
@@ -74,6 +72,18 @@ With `"root": "_theme"` and `"layout": "layout/project.hbs"`, include `_theme/la
 
 Keep your [site settings](/reference/site-configuration/#templates-and-assets), including image sizes, sorting and `pluginConfig`. Keep browser scripts in the assets folder, separate from plugins.
 
+### Show a sample configuration
+
+If you’ve already written `_starter/manifest.json`, you can use it to get a sample `webette.config.ts`. Run this command from the [`webette` folder](/developers/first-site/#install-the-engine). Replace the path in quotes with the path to the folder containing `_starter`.
+
+```sh
+bun run scripts/pack-cartridge.ts "/path/to/my-site-share" --config
+```
+
+The `--config` option prints an example in the terminal using the title, language and any plugins from your manifest. The template paths match the sample theme. Adjust them to match your files if you use the example.
+
+This command leaves your configuration untouched. webette checks your actual `webette.config.ts` when you [create the ZIP](/developers/cartridge/#create-the-zip).
+
 ### Plugin IDs
 
 - With a list of paths, the filename without `.js` gives the ID. For instance, `_plugins/reading-time/reading-time.js` corresponds to `reading-time`.
@@ -85,10 +95,13 @@ Use the same ID for the folder, module name, `pluginId` and manifest. If your [r
 
 ## Files to include
 
-Include a top-level `README.md`, the configuration, manifest, label and all declared templates. These files must be present and nonempty. This example uses `_templates` for the theme folder. The template names come from `webette.config.ts`.
+These are the required files for the format 1 cartridge **My site**. Each file must have some content. For your own theme, use the paths you set in `webette.config.ts`.
 
 ```text
 README.md
+webette.config.ts
+_starter/manifest.json
+_starter/label.png
 _templates/wrapper/wrapper.hbs
 _templates/layout/index.hbs
 _templates/layout/entry.hbs
@@ -99,6 +112,12 @@ _templates/layout/access-forbidden.hbs
 - Both formats accept `.md`, `.txt`, `.webt`, `.hbs`, `.css`, `.woff2`, `.jpg`, `.jpeg`, `.png`, `.webp`, `.gif`, `.avif` and `.ico`. Browser scripts must end in `.js` and live in the theme folder set by `templates.assets.dir`.
 - In format 2, you can also use `.mp4`, `.webm`, `.mp3`, `.wav`, `.ogg`, `.flac`, `.m4a` and `.aac`. Supported SVG files are `_logo/icone.svg`, `_logo/logo.svg` and `_logo/symbole.svg`.
 - In each plugin folder under `_plugins`, include the module and its [README](/developers/plugin/#describe-the-plugin). You can also include `LICENSE.txt` and `NOTICE.txt`. Bundle any dependencies into the module before distribution.
+
+### Files to keep on your computer
+
+The [command that creates the ZIP](/developers/cartridge/#create-the-zip) skips `_public`, names that start with a dot such as `.webette`, and names ending in `.log`. If you build your site into a different folder, leave it out of the copy.
+
+The command rejects `webette.settings.json` next to `webette.config.ts`. To share some of your [site settings](/reference/site-settings/#where-are-my-choices-saved), put them in `webette.config.ts` and remove `webette.settings.json` from your copy.
 
 ## Site guide
 
@@ -141,4 +160,4 @@ The webette packaging command checks those four lines. If you use another tool, 
 3. Check the limits of 256 entries including folder records, 16 MiB compressed and 64 MiB uncompressed.
 4. Compare the [manifest](#manifest) with the [configuration](#site-configuration). If the app asks for an update, check the minimum engine version before inserting again.
 
-Reading the label runs no plugins. Installation checks that the ZIP has stayed the same since the initial review. [Test the installed site](/developers/cartridge/#test-it-as-a-recipient) before distributing it.
+Reading the label runs no plugins. Installation checks that the ZIP has stayed the same since the initial review. [Try the cartridge](/developers/cartridge/#try-the-cartridge) before distributing it.

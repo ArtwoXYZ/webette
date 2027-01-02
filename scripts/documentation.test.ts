@@ -25,7 +25,6 @@ test("the author tool checks a cartridge before writing and never imports the pr
   const output = join(parent.root, "site.zip");
   const write = (file: string, contents: string) => parent.write("site/" + file, contents);
   const config = await readFile(join(site, "webette.config.ts"), "utf8");
-  expect(await packCartridge(site, "--config")).toContain("layout/entry.hbs");
   const readme = "_plugins/reading-time/README.md";
   const header = await readFile(join(site, readme), "utf8");
   const js = "_plugins/reading-time/reading-time.js";
@@ -33,6 +32,7 @@ test("the author tool checks a cartridge before writing and never imports the pr
   write(js, failIfLoaded);
   await expect(packCartridge(site, join(site, "self.zip"))).rejects.toThrow("outside");
   write("webette.config.ts", failIfLoaded);
+  expect(await packCartridge(site, "--config")).toContain("layout/entry.hbs");
   await expect(packCartridge(site, output)).rejects.toThrow("--config");
   write("webette.config.ts", config);
   write("webette.settings.json", "{}");
@@ -215,13 +215,14 @@ for (const lang of ["en", "fr"] as const) {
 
   test(`${lang} downloads match the lessons, reopen in the console and can be packed again`, async () => {
     using parent = testSite();
-    const archives = await lessonDownloads(lang);
-    expect(Object.keys(archives)).toEqual([id + ".zip", id + "-plugin.zip"]);
-    for (const [file, bytes] of Object.entries(archives)) {
+    const files = await lessonDownloads(lang);
+    expect(Object.keys(files)).toEqual(["LICENSE.txt", "NOTICE.txt", id + ".zip", id + "-plugin.zip"]);
+    for (const [file, bytes] of Object.entries(files)) {
+      const path = join(downloads, file);
+      expect(Buffer.compare(bytes, await readFile(path))).toBe(0);
+      if (!file.endsWith(".zip")) continue;
       const slot = cartridgeSlot();
-      const zip = join(downloads, file);
-      expect(Buffer.compare(bytes, await readFile(zip))).toBe(0);
-      const inserted = await slot.insert(zip);
+      const inserted = await slot.insert(path);
       if (!inserted.ok) throw new Error(file + " · " + inserted.reason);
       const { token, format, hasGuide } = inserted.data;
       const plugin = file.endsWith("-plugin.zip");
