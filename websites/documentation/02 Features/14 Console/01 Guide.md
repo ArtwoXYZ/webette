@@ -1,8 +1,6 @@
 # Install and use webette
 
-The **webette console** is the desktop app. Use **Folder** to pick a site to work on and **Test** to preview it in your browser.
-
-**Build** creates the pages on your computer. When you’re ready to [put the site online](/cookbook/publish-a-folder/), choose **Host**. You can prepare a copy for your web host or send the files directly.
+The **webette console** is the desktop app you use to open, preview, build and publish a site.
 
 ## Install Webette Nightly
 
@@ -22,7 +20,7 @@ Mac and Windows may display a warning or block this test build. Check where the 
 
 Open Webette Nightly. If the screen is off, press the red button at the top right. Wait until you see **Folder**. In this example, someone has already opened the `my-site` folder.
 
-![The app with Folder on the screen, Test at the bottom left and Settings on the right.](block: 02 Console.jpg)
+![The webette console showing my-site on the screen, Test on the left and Build and Publish on the right.](block: 02 Console.jpg)
 
 The **Folder** button changes while **Test** is running. It opens the site folder on your computer. Press **Stop** to get the menu back and choose another site.
 
@@ -41,6 +39,16 @@ Here from lesson one? [Return to the My site cartridge](/concept/start/#open-the
 
 **Folder → Tutorial** opens a different site, the **Playground**. Press **Test → Website** to try its exercises. Your changes stay in a separate folder for each language when you return.
 
+## Test, build and publish
+
+| Button | What happens |
+| --- | --- |
+| **Test** | Press **Website** to [preview your changes](/concept/build-and-test/#preview-a-draft). The preview can show drafts and leaves your last build intact. |
+| **Build** | webette writes the site files to `_public`, leaving out drafts. Press **Open folder** to see them or [upload them yourself](/cookbook/publish-a-folder/#upload-to-a-web-host). |
+| **Publish** | On a server set up for webette, you can [send your last build via SFTP](/cookbook/publish-a-folder/#publish-via-sftp) or restore the previous version. |
+
+While previewing, press **Stop** to use **Build** or **Publish**. If you’ve edited your site since the last build, press **Build** again before uploading it.
+
 ## Update the webette console
 
 You can skip Nightly editions. When you check for updates, the webette console offers the latest available edition.
@@ -50,3 +58,6 @@ You can skip Nightly editions. When you check for updates, the webette console o
 3. Save your work. If the **Test** button says **Stop**, press it to stop the [preview](/reference/glossary/#preview). Return to **Updates** and choose **Restart and install**.
 
 After the restart you’ll see the date and edition number below the screen. Find your site under **Folder → Recent folders**.
+
+> [!WARNING]
+> If your previous version used `_public` for **Test**, press **Build** once before uploading any files. The old folder may still contain drafts and the working model.

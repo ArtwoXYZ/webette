@@ -2,7 +2,7 @@
 
 Le [contexte](/fr/reference/glossary/#contexte) est l’ensemble des données que webette transmet à Handlebars pour afficher une page. Les champs disponibles dépendent de la page, puis de l’endroit où vous vous trouvez dans le template.
 
-Prenons un site intitulé **Mon site**. Il contient la collection **Ma collection** et l’entrée **Mon entrée** avec un premier bloc Markdown.
+Dans **Mon site**, la collection **Ma collection** contient l’entrée **Mon entrée**. Pour afficher son titre dans une liste, le template parcourt les entrées de la collection. Pour afficher son texte, il parcourt les blocs de l’entrée.
 
 <figure class="scope">
   <div><b>Index de la collection</b><code>collection.name → Ma collection</code><code>entries → liste des entrées</code>
@@ -24,10 +24,10 @@ Ce tableau décrit les pages du site. Les dossiers de médias protégés reçoiv
 | --- | --- |
 | `site` | Les champs de `site` dans la configuration, plus `createdAt`, `updatedAt` et `fingerprint`. |
 | `entry` | L’entrée ou l’index en cours de rendu. Pour un index automatique, cet objet peut se limiter à `name` et `route`. |
-| `collections` | Les collections du site. La liste de l’accueil est filtrée. |
-| `model` | Le [modèle complet](/fr/reference/model-and-history/#retrouver-les-entrees-et-les-index), y compris les entrées marquées `unlisted.webt`. Pour les liens publics, préférez [`menu`](/fr/reference/navigation-plans/#menu-automatique). |
+| `collections` | Les collections du site. Sur la page d’accueil et les index de collection, cette liste écarte les collections et les entrées non listées. |
+| `model` | Le [modèle complet](/fr/reference/model-and-history/#retrouver-les-entrees-et-les-index) qui sert à créer la page. Il contient aussi les entrées marquées `unlisted.webt`. Pour les liens publics, utilisez [`menu`](/fr/reference/navigation-plans/#menu-automatique). |
 | `layoutName` | Le nom du [partial](/fr/reference/glossary/#partial) choisi comme layout. Pour `layout/entry.hbs`, c’est `entry`. |
-| `buildTime` | La date et l’heure du [build](/fr/reference/glossary/#build). Pour afficher la date, utilisez [`{{formatDate buildTime}}`](/fr/reference/template-helpers/#dates-et-calculs). |
+| `buildTime` | La date et l’heure de la [génération](/fr/reference/glossary/#build). Pour afficher la date, utilisez [`{{formatDate buildTime}}`](/fr/reference/template-helpers/#dates-et-calculs). |
 | `templates.assetsBase` | Le chemin public des ressources du thème, par exemple `/assets`. |
 | `iconsHead` | Les balises des icônes à insérer dans `<head>`. |
 | `liveReloadScript` | Le script qui actualise l’aperçu. Ce champ est vide quand vous générez le site à publier. |
@@ -48,10 +48,12 @@ Pour le premier bloc de **Mon entrée**, ces trois expressions donnent `markdown
 
 Un partial reçoit le contexte de l’endroit où vous l’appelez. Par exemple, dans le layout d’une entrée, `{{> blocks}}` donne au [partial `blocks.hbs`](/fr/developers/templates/#creer-un-partial) accès à la liste `blocks`. Dans ce fichier, une boucle `{{#each blocks}}` peut donc parcourir les blocs de l’entrée.
 
-Pour préciser la liste à passer depuis le layout, écrivez `{{> blocks blocks=blocks}}`. Ici, `{{> blocks}}` suffit. Les deux appels transmettent les blocs destinés à l’affichage.
+L’appel `{{> blocks}}` suffit donc pour afficher les blocs. Vous pouvez aussi préciser la liste à transmettre avec `{{> blocks blocks=blocks}}`.
 
 > [!WARNING]
 > `entry.blocks` contient aussi les blocs écartés par [`ignore.webt`](/fr/features/draft-ignore-and-unlisted/#ecarter-un-bloc). Avec le partial du cours, passer cette liste complète réafficherait ces blocs.
+
+Pour retrouver des entrées dans le navigateur, utilisez [le modèle public](/fr/reference/model-and-history/#le-modele-public). Le réglage `site.publicModel` permet au thème de savoir si `webette.json` sera disponible. La leçon [Ajouter une recherche par titre](/fr/cookbook/search-articles/) montre comment afficher le champ de recherche quand ce réglage est actif.
 
 ## Wrapper
 
@@ -85,11 +87,13 @@ Les [triples accolades](/fr/reference/handlebars/#inserer-du-html) insèrent les
 
 ## Entrée
 
-`entry` donne notamment `name`, `description`, `tags`, `route` et les champs ajoutés par les plugins. `collection` existe si l’entrée appartient à une collection.
+Sur la page de **Mon entrée**, `entry.name` donne `Mon entrée` et `collection.name` donne `Ma collection`. Pour une entrée hors collection, comme **Contact**, le champ `collection` est absent.
+
+Vous retrouvez aussi dans `entry` les champs `description`, `tags`, `route` et ceux que les plugins ont ajoutés.
 
 La liste `blocks` écarte les blocs marqués `skipRender`. `entry.blocks` conserve les données que la boucle habituelle laisse de côté.
 
-`prevEntry` et `nextEntry` reprennent l’ordre des entrées visibles. La première n’a pas d’entrée précédente, la dernière n’a pas d’entrée suivante.
+`prevEntry` et `nextEntry` reprennent l’ordre des entrées visibles. Pour la première entrée, `nextEntry` contient les données de la suivante et `prevEntry` est absent. Pour la dernière, c’est l’inverse.
 
 Pour ajouter les liens en bas de chaque entrée, placez cet extrait dans le layout d’entrée, après la liste des blocs. Il faut au moins deux entrées visibles dans la collection pour voir un lien.
 
@@ -135,20 +139,20 @@ Dans le `<title>` du wrapper du cours, remplacez la ligne `{{displayName entry}}
 {{#if (eq entry.route "/404")}}Page introuvable{{else}}{{displayName entry}}{{/if}} ·
 ```
 
-Le test porte sur `entry.route`. Après le build, l’onglet de `404.html` affiche **Page introuvable · Mon site**. Les autres entrées gardent leur titre.
+Le test porte sur `entry.route`. Une fois le site généré, l’onglet de `404.html` affiche **Page introuvable · Mon site**. Les autres entrées gardent leur titre.
 
 ## Choix du layout
 
-Ajoutez ce champ à `templates` dans [`webette.config.ts`](/fr/reference/site-configuration/#templates-et-assets). Créez les fichiers référencés sous `_templates/layout` ou gardez seulement les règles qui vous intéressent.
+Le champ `templates.custom` de [`webette.config.ts`](/fr/reference/site-configuration/#templates-et-assets) permet de choisir un layout pour une page ou un groupe de pages. Dans `templates`, ajoutez les règles dont vous avez besoin et créez les fichiers correspondants dans `_templates/layout`. Les noms de fichiers sont au choix.
 
 ```ts
 "custom": {
   "index": {
     "root": "layout/home.hbs",
-    "collections": "layout/section.hbs",
-    "collection": { "ma-collection": "layout/archive.hbs" }
+    "collections": "layout/collections.hbs",
+    "collection": { "ma-collection": "layout/ma-collection.hbs" }
   },
-  "entry": { "ma-collection/mon-entree": "layout/project.hbs" }
+  "entry": { "ma-collection/mon-entree": "layout/mon-entree.hbs" }
 },
 ```
 
@@ -157,8 +161,8 @@ Ajoutez ce champ à `templates` dans [`webette.config.ts`](/fr/reference/site-co
 | `/` | `custom.index.root` puis `default.index` |
 | `/ma-collection/` | `custom.index.collection["ma-collection"]`, `custom.index.collections` puis `default.index` |
 | `/ma-collection/mon-entree/` | `custom.entry["ma-collection/mon-entree"]` puis `default.layout` |
-| `/ma-page/` à la racine | `default.layout` |
+| `/contact/`, entrée hors collection | `default.layout` |
 
 Les clés de collection et d’entrée utilisent des [slugs](/fr/reference/glossary/#slug). La clé d’entrée combine les deux slugs, sans `/` au début ou à la fin. Pour essayer une seule règle, [changez le layout de l’accueil](/fr/cookbook/change-the-home-page/#affecter-le-layout-a-l-accueil).
 
-`custom.entry` s’applique uniquement aux entrées d’une collection. Pour distinguer une entrée à la racine, vous pouvez tester son adresse dans le layout par défaut avec `{{#if (eq entry.route "/ma-page/")}}…{{/if}}`.
+`custom.entry` s’applique uniquement aux entrées d’une collection. Pour réserver une partie du layout par défaut à **Contact**, vous pouvez tester son adresse avec `{{#if (eq entry.route "/contact/")}}…{{/if}}`.

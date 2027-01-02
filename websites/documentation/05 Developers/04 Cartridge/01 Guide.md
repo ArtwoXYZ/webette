@@ -1,6 +1,6 @@
 # Create a cartridge
 
-A [cartridge](/reference/glossary/#cartridge) gives someone **an editable site**. It contains the text, the [theme](/reference/glossary/#theme) and the plugins that the theme needs. To let people read the site online, use a [copy prepared for hosting](/cookbook/publish-a-folder/#prepare-a-copy).
+A [cartridge](/reference/glossary/#cartridge) gives someone **an editable site**. It contains the text, the [theme](/reference/glossary/#theme) and the plugins that the theme needs. To [put your site online](/cookbook/publish-a-folder/), build the site and send the contents of `_public` to your host.
 
 ## Prepare the folder
 
@@ -66,7 +66,7 @@ This site uses the `reading-time` plugin, so choose format 2 and list its ID und
 
 `webette` is the **minimum engine version** you’ve verified the cartridge with. Run `bun run packages/engine/src/cli.ts --version` to see the version in the repository. Copy the three numbers without the `v`. **Webette Nightly** has a separate four-part version for the app.
 
-For a site with just the text, pictures and theme from the templates lesson, use [format 1](/reference/cartridge-format/#choose-a-format). If you’ve also added a browser script or an MP3, [check the limits of both formats](/reference/cartridge-format/#share-a-site-without-plugins). Adjust the ID, author, titles and licenses to match the files you share.
+For a site with just the text, pictures and theme from the templates lesson, use [format 1](/reference/cartridge-format/#choose-a-format). This format also accepts [browser scripts](/reference/cartridge-format/#share-a-site-without-plugins) in the theme’s assets folder. Adjust the ID, author, titles and licenses to match the files you share.
 
 ## Guide the first edit
 

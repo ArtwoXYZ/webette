@@ -384,16 +384,18 @@ blockquote { margin: 1.3rem 0; padding: .1rem 1.4rem; border-left: .25rem solid 
 table { width: 100%; border-collapse: collapse; font-size: 1.14rem; }
 th, td { padding: .65rem .5rem; border-bottom: 1px solid var(--rule); vertical-align: top; text-align: left; }
 th { color: var(--sage); font-weight: 600; }
-td:first-child { width: 35%; }
-/* Leave room for fields such as templates.assetsBase beside the outline. */
-td:first-child:nth-last-child(2) { width: clamp(35%, 13rem, 42%); }
+@container article (width > 32rem) {
+  td:first-child { width: 35%; }
+  /* Leave room for fields such as templates.assetsBase beside the outline. */
+  td:first-child:nth-last-child(2) { width: clamp(35%, 13rem, 42%); }
+}
 /* Narrow screens keep the field names alongside each record. */
 @container article (max-width: 32rem) {
   table, tbody, tr, td { display: block; }
   thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
   tbody tr { padding: .8rem 0; border-top: 1px solid var(--rule); }
   tbody tr:last-child { border-bottom: 1px solid var(--rule); }
-  tbody tr td:nth-child(n) { width: auto; padding: 0; border: 0; }
+  tbody td { padding: 0; border: 0; }
   td + td { margin-top: .55rem; }
   td::before {
     content: attr(data-label);

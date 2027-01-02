@@ -1,13 +1,12 @@
 ## Une entrée et deux index
 
-webette crée automatiquement deux [index](/fr/reference/glossary/#index) pour ce site. Les templates déterminent ce qu’ils affichent.
+Avec une seule entrée, vous allez obtenir trois [pages](/fr/reference/glossary/#page). webette crée automatiquement deux [index](/fr/reference/glossary/#index). Vos templates indiquent ce qui s’affiche sur chaque page.
 
-- L’**index du site** sert d’accueil. Il affichera un message de bienvenue et un lien vers **Ma collection**.
-- L’**index de la collection** listera ses entrées. Pour le moment, il n’y aura qu’un lien, **Mon entrée**.
+1. L’**index du site** est la page d’accueil. Vous y verrez un message de bienvenue et un lien vers **Ma collection**.
+2. L’**index de la collection** affiche la liste des entrées. Pour le moment, elle ne contient qu’un lien, **Mon entrée**.
+3. La **page de l’entrée** affiche son titre et le texte de `01 Texte.md`.
 
-Ce lien ouvre la troisième [page](/fr/reference/glossary/#page), celle de l’entrée. Le texte viendra du bloc `01 Texte.md`.
-
-Le nom `index` est réservé. Un dossier `index` à la racine du site permet d’ajouter des blocs à l’accueil. Dans une collection, il permet d’enrichir l’index de cette collection.
+Un index peut avoir ses propres blocs. Le nom de dossier `index` est réservé à cet usage. À côté de `Ma collection`, ce dossier fournit les blocs de l’accueil. Dans `Ma collection`, il fournit les blocs de l’index de cette collection.
 
 Pour suivre la leçon, il suffit de connaître les bases du HTML et de savoir ouvrir un terminal. Les mots soulignés en pointillé renvoient au [lexique](/fr/reference/glossary/).
 
@@ -24,9 +23,9 @@ bun run packages/engine/src/cli.ts --version
 
 La dernière commande affiche la version du [moteur](/fr/reference/glossary/#moteur). Si vous avez déjà un clone à jour, ouvrez le terminal dans `webette` et reprenez à `bun install`.
 
-Gardez le terminal dans **webette** pour toutes les leçons. Créez un dossier **mon-site** vide à côté du dépôt, dans le même dossier de travail. Depuis le dépôt, son chemin est `../mon-site`.
+Gardez le terminal ouvert dans `webette` pour la suite du parcours. Sur votre ordinateur, créez un dossier vide nommé `mon-site` à côté de `webette`. Depuis le terminal, le chemin du site est donc `../mon-site`.
 
-Si vous avez déjà fait le parcours sans code, gardez votre premier site à part. Ici, on écrit aussi les fichiers que fournissait la cartouche.
+Si vous avez déjà suivi le parcours sans code, gardez votre première copie de `mon-site` à part.
 
 ```text
 atelier/
@@ -36,7 +35,7 @@ atelier/
 
 ## Créer les deux blocs de texte
 
-Les chemins des exemples partent de `mon-site`. Créez les dossiers indiqués et enregistrez chaque fichier en UTF-8. Commencez par le bloc de texte de l’index du site.
+Tous les chemins en gras partent du dossier `mon-site`. Créez les dossiers indiqués, puis enregistrez chaque fichier en UTF-8. Commencez par le bloc de texte de l’accueil.
 
 **`index/01 Accueil.md`**
 
@@ -44,21 +43,19 @@ Les chemins des exemples partent de `mon-site`. Créez les dossiers indiqués et
 Bienvenue sur mon site.
 ```
 
-Créez maintenant `Ma collection`, puis sa première entrée, `01 Mon entrée`. Ajoutez un bloc de texte à cette entrée.
-
-Le template utilisera le nom de l’entrée comme titre principal. Vous pouvez donc commencer les intertitres du bloc à `##`.
+Créez maintenant `Ma collection` à côté de `index`. Dans `Ma collection`, créez le dossier `01 Mon entrée` et ajoutez-y ce fichier.
 
 **`Ma collection/01 Mon entrée/01 Texte.md`**
 
 ```md
-J’ai réservé un coin de la cuisine pour mes semis.
+Pour modifier ce texte, ouvrez le fichier 01 Texte.md.
 
 ## Mon intertitre
 
-Un sachet de graines, un peu de terre et **trois pots**.
+Pour écrire **en gras**, ajoutez deux astérisques de chaque côté du texte.
 ```
 
-Ces trois lignes de texte forment un seul **bloc**. La ligne `## Mon intertitre` crée un titre à l’intérieur de ce bloc. Le titre principal viendra du dossier de l’entrée.
+Les deux paragraphes et l’intertitre forment un seul **bloc**. En [Markdown](/fr/features/augmented-markdown/#ecrire-du-texte), `##` introduit un titre de deuxième niveau. Le template affichera le titre principal de la page à partir du nom de l’entrée.
 
 ## Indiquer où trouver les templates
 
@@ -66,9 +63,7 @@ Un [template](/fr/reference/glossary/#template) décrit comment afficher les don
 
 Dans `webette.config.ts`, `templates.root` désigne le dossier des templates. Les chemins de `templates.default` partent de ce dossier.
 
-Nous avons choisi `entry.hbs` pour le layout des entrées. C’est la ligne `"layout": "layout/entry.hbs"` qui lui donne ce rôle.
-
-Dans un portfolio, vous pourriez appeler le fichier `project.hbs` et indiquer `"layout": "layout/project.hbs"`.
+Ici, `"layout": "layout/entry.hbs"` indique à webette d’utiliser `_templates/layout/entry.hbs` pour les entrées. Vous choisissez le nom du fichier. Si vous l’appelez `entree.hbs`, modifiez aussi le chemin en `"layout": "layout/entree.hbs"`. Pour suivre le cours, gardez les noms ci-dessous.
 
 **`webette.config.ts`**
 
@@ -100,7 +95,7 @@ export default {
 
 ## Lire une ligne de Handlebars
 
-Vous venez de donner un titre à votre site dans la configuration. Comment le faire apparaître en haut de chaque page ?
+Dans la configuration, vous avez donné le titre **Mon site** à votre site web. Pour le faire apparaître sur toutes les pages, vous pouvez le lire directement dans le template.
 
 Un fichier `.hbs` contient du HTML et des expressions [Handlebars](/fr/reference/handlebars/). Quand webette génère la page, Handlebars remplace chaque expression entre doubles accolades par sa valeur.
 
@@ -108,9 +103,9 @@ Un fichier `.hbs` contient du HTML et des expressions [Handlebars](/fr/reference
 | --- | --- |
 | `<a href="/">{{site.title}}</a>` | `<a href="/">Mon site</a>` |
 
-Le point dans `site.title` se lit de gauche à droite. Dans l’objet `site`, prenez la valeur de `title`. Vous retrouverez aussi `site.lang` pour la langue.
+Dans `site.title`, le point indique que vous lisez le champ `title` de `site`. De la même façon, `site.lang` donne `fr`.
 
-**D’où viennent ces noms ?** webette fournit les données de la page à Handlebars. Ces données forment le [contexte](/fr/reference/glossary/#contexte). Vous pouvez consulter les [champs disponibles pour chaque page](/fr/reference/template-context/#contexte-commun).
+Les accolades et le point font partie du langage Handlebars. C’est webette qui lui fournit [les données de la page](/fr/reference/template-context/#contexte-commun), son [contexte](/fr/reference/glossary/#contexte).
 
 > [!NOTE]
 > Handlebars est déjà intégré à webette. Pour approfondir, consultez le [guide officiel de Handlebars](https://handlebarsjs.com/guide/) en anglais.
@@ -136,7 +131,7 @@ Dans la boucle, `content.html` contient le HTML du bloc Markdown. Les trois acco
 {{/each}}
 ```
 
-Dans notre texte, webette transforme `**trois pots**` en `<strong class="webt-md">trois pots</strong>`. Le navigateur affiche donc **trois pots** en gras.
+Dans `01 Texte.md`, webette transforme `**en gras**` en `<strong class="webt-md">en gras</strong>`. Vous verrez donc les deux mots **en gras** dans votre navigateur.
 
 Avec deux accolades, on lirait les balises à l’écran. Gardez les doubles accolades pour du texte et [réservez les triples au HTML de confiance](/fr/reference/handlebars/#inserer-du-html).
 
@@ -144,7 +139,7 @@ Avec deux accolades, on lirait les balises à l’écran. Gardez les doubles acc
 
 Lisez `{{#each entries}}` comme « pour chaque entrée de la collection ».
 
-Dans `index.hbs`, il suffit d’écrire le HTML d’un seul lien. La boucle le répète pour chaque entrée de **Ma collection**.
+Voici la boucle qui affichera les liens dans `index.hbs`. Vous la retrouverez dans le fichier complet à l’étape suivante.
 
 ```hbs
 {{#each entries}}
@@ -160,7 +155,7 @@ Pour notre unique entrée, la boucle produit une seule ligne de HTML.
 <li><a href="/ma-collection/mon-entree/">Mon entrée</a></li>
 ```
 
-Et si vous avez besoin du titre du site à cet endroit ? Le [contexte du template](/fr/reference/template-context/#lire-les-donnees-dans-une-boucle) explique comment retrouver les données de la page depuis la boucle.
+Pour afficher aussi le titre du site à cet endroit, vous pouvez [retrouver les données de la page depuis la boucle](/fr/reference/template-context/#lire-les-donnees-dans-une-boucle).
 
 ### Distinguer les deux index
 
@@ -228,13 +223,13 @@ Lisez `{{#unless (eq entry.route "/")}}` en commençant par les [parenthèses](/
 
 Le nom du site vient après la condition. Il apparaît donc toujours.
 
-D’où vient `entry` sur un index ? À l’accueil, webette reprend l’entrée du dossier `index` et lui donne l’adresse `/` pour le rendu. Le test écarte donc son nom.
+Sur un index, webette fournit aussi un objet `entry` au wrapper. Pour l’accueil, cet objet reprend les données du dossier `index` et reçoit l’adresse `/`. Le test sur `entry.route` laisse donc uniquement le titre du site dans l’onglet.
 
 **Ma collection** n’a pas de dossier `index`. Pour son index automatique, webette fournit au wrapper un objet `entry` avec le nom et l’adresse de la collection. L’onglet affiche **Ma collection · Mon site**.
 
 ### Assembler le wrapper
 
-Le dernier emplacement, `{{{liveReloadScript}}}`, permet à webette d’actualiser l’aperçu quand vous enregistrez un fichier.
+À la fin du wrapper, `{{{liveReloadScript}}}` permet à webette d’actualiser l’aperçu quand vous enregistrez un fichier.
 
 **`_templates/wrapper/wrapper.hbs`**
 
@@ -275,16 +270,16 @@ Le wrapper contient déjà un lien vers l’accueil. Les deux derniers layouts d
 <h1>Accès refusé</h1>
 ```
 
-## Lancer le build
+## Générer le site
 
-Depuis `webette`, lancez la génération du site, aussi appelée [build](/fr/reference/glossary/#build).
+Dans le terminal, depuis le dossier `webette`, lancez la commande [`build`](/fr/reference/command-line/#generer-le-site).
 
 ```sh
 bun run packages/engine/src/cli.ts build ../mon-site
 ```
 
 > [!CHECK]
-> Si le build échoue, vérifiez [le dossier du terminal](/fr/reference/command-line/#choisir-le-dossier) et [les cinq chemins de templates](/fr/features/troubleshooting/#un-template-est-introuvable).
+> Si la génération échoue, vérifiez [le dossier du terminal](/fr/reference/command-line/#choisir-le-dossier) et [les cinq chemins de templates](/fr/features/troubleshooting/#un-template-est-introuvable).
 
 Retrouvez les deux index et l’entrée dans `mon-site/_public`.
 
@@ -304,12 +299,12 @@ Le nom anglais vient de l’objet `entry` que le moteur fournit pour cette erreu
 bun run packages/engine/src/cli.ts serve ../mon-site --port 0
 ```
 
-Ouvrez l’adresse indiquée dans le terminal. Cliquez sur **Ma collection**, puis sur **Mon entrée**. Le titre vient du nom de l’entrée. Dans le bloc de texte, « trois pots » apparaît en gras.
+Ouvrez l’adresse indiquée dans le terminal. Cliquez sur **Ma collection**, puis sur **Mon entrée**. Le titre vient du dossier `01 Mon entrée`. Dans le dernier paragraphe, les mots « en gras » apparaissent en caractères gras.
 
 ### Comparer le modèle et la page
 
-Dans `_public/_model/entries/ma-collection/mon-entree.json`, cherchez `blocks`. Le premier bloc contient le texte Markdown dans `content.raw` et le paragraphe prêt à afficher dans `content.html`.
+Dans `.webette/build/model/entries/ma-collection/mon-entree.json`, cherchez `blocks`. Le premier bloc contient le texte Markdown dans `content.raw` et le paragraphe prêt à afficher dans `content.html`.
 
-Dans le fichier d’origine `01 Texte.md`, remplacez `**trois pots**` par `**quatre pots**`. Le texte en gras change sur la page de l’entrée. Le lien dans la collection garde le même titre. Vous venez de modifier un bloc sans changer le nom de l’entrée.
+Dans le fichier d’origine `01 Texte.md`, remplacez le dernier paragraphe par `Je peux aussi écrire *en italique*.` et enregistrez. Les mots « en italique » s’affichent en italique sur la page. Dans `content.html`, ils sont maintenant entourés d’une balise `<em>`.
 
-Rétablissez « trois pots » et arrêtez l’aperçu avec **Ctrl+C**.
+Rétablissez le paragraphe d’origine pour la suite du parcours, enregistrez et arrêtez l’aperçu avec **Ctrl+C**.

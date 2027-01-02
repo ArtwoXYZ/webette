@@ -89,7 +89,7 @@ The engine interprets Markdown. The template decides where the result goes on th
 
 ## Open the entry data
 
-After a local build, inspect a copy of the model in `_public/_model`. This helps when a value in your template differs from what you expected.
+After **Build**, inspect the [data model](/reference/model-and-history/#find-entries-and-indexes) in `.webette/build/model`. You can check the text of each block as the template receives it. The pages for visitors are in `_public`.
 
 - `site.json` gives you [an overview of the site](/reference/model-and-history/#find-entries-and-indexes).
 - `entries/my-collection/my-entry.json` describes this entry. Its first block is in `blocks[0]`.

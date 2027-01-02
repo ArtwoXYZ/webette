@@ -6,51 +6,51 @@ Dans le manuel, les mots soulignés en pointillé mènent à leur définition. P
 
 ### webette
 
-Un outil qui lit les dossiers d’un site et en génère les pages HTML. La [console webette](#console) et la [CLI](#cli) utilisent le même [moteur](#moteur). Une fois les pages en ligne, les visiteurs peuvent les lire sans installer webette.
+webette crée des sites web statiques à partir de vos dossiers. La [console webette](#console) et la [ligne de commande](#cli) utilisent le même [moteur](#moteur) pour préparer les fichiers HTML. Vos visiteurs peuvent ensuite ouvrir les pages dans leur navigateur.
 
 ### Dossier du site
 
-Le dossier qui contient tout ce qu’il faut pour refaire votre site. Dans le cours, c’est `mon-site`. Vous y trouverez `webette.config.ts`, les contenus et le thème. [Repérer le dossier à conserver](/fr/concept/build-and-test/#quel-dossier-garder).
+Le dossier qui contient votre site web. Dans le manuel, il s’appelle `mon-site`. Il regroupe vos dossiers de contenu, votre thème et le fichier de configuration `webette.config.ts`. [Repérer le dossier à conserver](/fr/concept/build-and-test/#quel-dossier-garder).
 
 ### Collection
 
-Un ensemble d’entrées réunies dans un dossier. Dans un portfolio, on peut regrouper les réalisations dans `Projets`. Dans le cours, on a choisi le nom `Ma collection`. [Voir les dossiers de l’exemple](/fr/concept/start/#comment-webette-lit-vos-dossiers).
+Un dossier qui regroupe des entrées. Il peut aussi contenir d’autres collections. Vous choisissez son nom. Dans le manuel, `Ma collection` contient l’entrée `01 Mon entrée`. [Voir les dossiers de l’exemple](/fr/concept/start/#comment-webette-lit-vos-dossiers).
 
 ### Entrée
 
-Un contenu à part entière, par exemple un projet, un article ou une fiche de contact. Son dossier rassemble ses blocs. Une entrée peut aussi [exister hors d’une collection](/fr/concept/everything-is-a-folder/#creer-ma-page).
+Des blocs réunis dans un même dossier. Une entrée peut faire partie d’une collection ou se trouver [directement dans le dossier du site](/fr/concept/everything-is-a-folder/#creer-une-page-de-contact). Dans un blog, chaque article peut être une entrée. Dans un portfolio, chaque projet peut être une entrée.
 
 ### Bloc
 
-Un élément que vous assemblez avec d’autres pour composer une entrée ou enrichir un index. Un fichier `01 Texte.md` et une photo `02 Photo.jpg` donnent deux blocs. Les paragraphes et les intertitres du texte font tous partie du premier bloc. [Suivre un bloc jusqu’au HTML](/fr/concept/the-webette-model/#suivre-un-bloc).
+Un élément qui compose une entrée ou un index. Le fichier `01 Texte.md` est un bloc de texte, même s’il contient plusieurs paragraphes. Ajoutez une image `02 Image.jpg` à côté et vous aurez deux blocs. [Suivre un bloc jusqu’au HTML](/fr/concept/the-webette-model/#suivre-un-bloc).
 
 ### Index
 
-La vue d’ensemble du site ou d’une collection. Par défaut, webette crée ces index automatiquement. Un dossier `index` permet d’y [ajouter vos propres blocs](/fr/features/navigation-and-indexes/#presenter-une-collection).
+L’index du site est sa page d’accueil. Celui d’une collection présente la liste de ses entrées. Par défaut, webette crée ces deux types d’index automatiquement. Le nom de dossier `index` est réservé pour y [ajouter des blocs](/fr/features/navigation-and-indexes/#presenter-une-collection).
 
 ### Page
 
-Ce qui s’ouvre à une adresse dans le navigateur. La page peut présenter une entrée ou un index. Dans le premier site, [une entrée et deux index](/fr/developers/first-site/#une-entree-et-deux-index) donnent trois pages HTML.
+Le résultat que vous voyez dans le navigateur à une adresse donnée. Une page peut afficher une entrée, plusieurs entrées ou un index. Dans **Mon site**, [une entrée et deux index](/fr/developers/first-site/#une-entree-et-deux-index) donnent trois pages HTML.
 
 ### Markdown
 
-Une façon de mettre en forme du texte avec des signes ordinaires. Dans `01 Texte.md`, écrivez `**trois pots**` pour afficher **trois pots**. [Écrire un premier bloc](/fr/features/augmented-markdown/#ecrire-du-texte).
+Une façon de mettre en forme du texte directement dans un fichier. Dans `01 Texte.md`, écrivez `**en gras**` pour afficher **en gras**. [Écrire un premier bloc](/fr/features/augmented-markdown/#ecrire-du-texte).
 
 ### Fichier .webt
 
-Un fichier qui donne une indication à webette. [Chaque fichier .webt](/fr/reference/webette-files/) a son rôle. Par exemple, [`name.webt`](/fr/features/names-and-descriptions/#changer-le-titre) définit le titre affiché. D’autres fichiers comme [`draft.webt`](/fr/features/draft-ignore-and-unlisted/#garder-un-brouillon) agissent par leur seule présence.
+Un fichier dont [le nom indique le rôle](/fr/reference/webette-files/) à webette. Par exemple, [`name.webt`](/fr/features/names-and-descriptions/#changer-le-titre) définit le titre affiché. D’autres fichiers comme [`draft.webt`](/fr/features/draft-ignore-and-unlisted/#garder-un-brouillon) agissent par leur seule présence.
 
 ### Brouillon
 
-Une entrée que vous pouvez relire dans l’aperçu et qui sera absente de la prochaine copie à publier. [Placez `draft.webt` dans l’entrée](/fr/features/draft-ignore-and-unlisted/#garder-un-brouillon). Une cartouche peut encore transmettre ses fichiers.
+Une entrée que vous pouvez relire avec **Test** et que webette écarte quand vous cliquez sur **Générer**. Pour la garder en brouillon, [ajoutez `draft.webt` dans son dossier](/fr/features/draft-ignore-and-unlisted/#garder-un-brouillon). Si vous partagez le dossier du site dans une cartouche, ses fichiers y restent.
 
 ### Non listé
 
-Une entrée non listée garde sa page publique. Son lien disparaît des listes automatiques. [Voir l’effet de `unlisted.webt`](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse) sur une entrée ou une collection.
+La page d’une entrée non listée reste accessible à toute personne qui connaît son adresse. Son lien disparaît des listes automatiques. [Voir l’effet de `unlisted.webt`](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse) sur une entrée ou une collection.
 
 ### Tag
 
-Un mot qui permet de retrouver des entrées sur un même sujet. Par exemple, deux entrées de collections différentes peuvent porter le tag `semis`. [Associer un tag à une entrée](/fr/features/tags-and-dates/#associer-un-tag-a-une-entree).
+Un mot-clé qui permet de regrouper des entrées par sujet. Deux entrées de collections différentes peuvent porter le même tag, par exemple `texte`. [Associer un tag à une entrée](/fr/features/tags-and-dates/#associer-un-tag-a-une-entree).
 
 ## Noms et adresses
 
@@ -64,7 +64,7 @@ La forme courte d’un nom utilisée dans une adresse. Pour `01 Mon entrée`, we
 
 ### Route
 
-Le chemin public depuis la racine du site. La route de **Mon entrée** est `/ma-collection/mon-entree/`. Utilisez le [champ `route`](/fr/reference/names-and-addresses/#champs-a-utiliser) pour écrire un lien dans un template.
+La partie de l’adresse d’une page ou d’un média qui suit le nom de domaine. La route de **Mon entrée** est `/ma-collection/mon-entree/`. Utilisez le [champ `route`](/fr/reference/names-and-addresses/#champs-a-utiliser) pour écrire un lien dans un template.
 
 ## Thèmes et templates
 
@@ -74,7 +74,7 @@ L’ensemble des fichiers qui donnent au site sa présentation. Dans le cours, l
 
 ### Template
 
-Un fichier qui décrit comment afficher des données. Dans le cours, `entry.hbs` indique où mettre le titre et les blocs de chaque entrée. [Lire une ligne de template](/fr/developers/first-site/#lire-une-ligne-de-handlebars).
+Un fichier qui décrit comment afficher les données du site en HTML. Dans **Mon site**, `entry.hbs` indique où placer le titre et les blocs de chaque entrée. [Lire une ligne de template](/fr/developers/first-site/#lire-une-ligne-de-handlebars).
 
 ### Handlebars
 
@@ -140,7 +140,7 @@ La génération des fichiers du site. Dans le cours, **Générer** écrit le ré
 
 ### Publication
 
-L’envoi des fichiers destinés aux visiteurs chez votre hébergeur. Vous pouvez [préparer une copie](/fr/cookbook/publish-a-folder/#preparer-une-copie) ou publier directement depuis l’application.
+La mise en ligne du site. Une fois les fichiers générés, [envoyez le contenu de `_public`](/fr/cookbook/publish-a-folder/#envoyer-les-fichiers-a-un-hebergeur) à votre hébergeur ou utilisez le bouton [**Publier**](/fr/cookbook/publish-a-folder/#publier-par-sftp) pour les envoyer par SFTP.
 
 ### SFTP
 
@@ -150,7 +150,11 @@ Un protocole de transfert de fichiers par SSH. L’application l’utilise pour 
 
 ### Modèle de données
 
-La description du site que le moteur construit à partir des dossiers. Elle rassemble les collections, les entrées, les index et leurs blocs. [Examiner les fichiers JSON](/fr/reference/model-and-history/#retrouver-les-entrees-et-les-index).
+Pour créer les pages de votre site, webette rassemble vos collections, vos entrées, vos index et leurs blocs dans un modèle de données. Après **Générer**, vous pouvez [consulter ce modèle](/fr/reference/model-and-history/#retrouver-les-entrees-et-les-index) dans `.webette/build/model`.
+
+### Modèle public
+
+Les données du site que webette réunit pour les plugins et les thèmes, par exemple les titres, les tags et les noms des médias. Si vous [activez le partage](/fr/reference/site-settings/#recherche-et-filtres), vos visiteurs peuvent les lire dans le fichier [`webette.json`](/fr/reference/model-and-history/#le-modele-public).
 
 ### Plugin
 
@@ -158,11 +162,11 @@ Un module de code qui ajoute une fonction à webette. Le [plugin du cours](/fr/d
 
 ### Hook
 
-Une fonction de plugin que webette appelle à un moment précis du build. Par exemple, [`transformEntry`](/fr/reference/write-a-plugin/#transformentry) permet d’ajouter une donnée à l’entrée avant que le template la lise.
+Une fonction de plugin que webette appelle à un moment précis de la génération du site. Par exemple, [`transformEntry`](/fr/reference/write-a-plugin/#transformentry) permet d’ajouter une donnée à l’entrée avant que le template la lise.
 
 ### Cartouche
 
-Un site complet distribué sous forme de ZIP. L’archive réunit les contenus, le thème, la configuration et les éventuels plugins du site. [Ouvrir une cartouche](/fr/concept/learn-more/#inserer-le-zip) ou [créer la vôtre](/fr/developers/cartridge/#preparer-le-dossier).
+Un fichier ZIP contenant un site web complet, avec son contenu, son thème, sa configuration et ses éventuels plugins. Quand vous insérez la cartouche dans la console, webette crée une copie du site que vous pouvez modifier. [Ouvrir une cartouche](/fr/concept/learn-more/#inserer-le-zip) ou [créer la vôtre](/fr/developers/cartridge/#preparer-le-dossier).
 
 ### Manifeste
 

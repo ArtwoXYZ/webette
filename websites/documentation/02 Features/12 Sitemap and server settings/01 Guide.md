@@ -22,18 +22,18 @@ If you put `unlisted.webt` in **My collection**, look for `/my-collection/my-ent
 
 At the collection address, webette writes the [`accessForbidden` layout](/reference/template-context/#error-pages). An “Access denied” message can therefore come with the ordinary HTTP 200 status. The server controls whether to return a 403 status or require authentication.
 
-`lastmod` gives the last known modification date. Unchanged pages retain the date recorded by the last [build](/reference/glossary/#build), including in the hosting copy.
+`lastmod` gives the last known modification date. Unchanged pages retain the date recorded by the last [build](/reference/glossary/#build).
 
 With the dates plugin, [`updated.webt`](/features/tags-and-dates/#set-a-date) takes precedence. If the date is unknown, the sitemap contains only the address.
 
 ## Server files
 
-Under **Settings → Site settings → Build**, two options generate files in `_public`. The [hosting copy](/cookbook/publish-a-folder/#prepare-a-copy) excludes both.
+Under **Settings → Site settings → Build**, enable the option that matches your server. Both are off by default.
 
-| File | When to use it |
+| After **Build** | When to use it |
 | --- | --- |
-| `.htaccess` | For Apache, if the host allows these directives. This is a hidden file. Compare the rules with the server’s existing ones before transferring it separately. |
-| `nginx.conf` | An example for the Nginx administrator. Set the domain and folder in the server configuration. Keep it outside the public files. |
+| `_public/.htaccess` | For Apache, if the host allows these directives. This hidden file goes with the site. Check the rules before uploading. |
+| `.webette/build/nginx.conf` | An example for the Nginx administrator to adapt to your domain and folder. The sample stays on your computer. |
 
 On managed static hosting, check the host’s own settings for error pages and folder URLs.
 

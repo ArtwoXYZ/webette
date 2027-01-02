@@ -21,7 +21,7 @@ Les arguments disponibles dépendent du [contexte de la page](/fr/reference/temp
 | --- | --- |
 | `displayName entry` | Titre de [`name.webt`](/fr/features/names-and-descriptions/#changer-le-titre) ou à défaut `name`. Sans argument, utilise l’objet courant. |
 | `eq a b`, `neq a b` | Égalité stricte ou inégalité stricte. |
-| `in "semis" entry.tags` | Vrai si le tableau contient `"semis"`. |
+| `in "texte" entry.tags` | Vrai si le tableau contient `"texte"`. |
 | `first entries` | Premier élément du tableau. |
 | `firstBlockOfType blocks "image"` | Premier bloc de ce type au niveau donné. |
 
@@ -31,9 +31,9 @@ Les arguments disponibles dépendent du [contexte de la page](/fr/reference/temp
 
 Ces helpers cherchent dans le modèle complet. Ils retrouvent donc aussi une entrée ou une collection [non listée](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse). Deux collections peuvent contenir une entrée de même slug. Dans ce cas, `withEntry` retient la première correspondance. Donnez l’adresse complète pour lever l’ambiguïté.
 
-Si deux entrées ont le même slug, donnez l’adresse complète. Si la recherche échoue, le bloc reste vide.
+Si la recherche échoue, le bloc reste vide.
 
-Si le dossier `Ma collection` contient `01 Mon entrée`, ce code affiche un lien « Mon entrée » suivi de « · Ma collection ». Dans `withEntry`, `@collection` désigne la collection de l’entrée trouvée.
+Dans **Mon site**, ce code affiche le lien **Mon entrée** suivi de « · Ma collection ». Dans `withEntry`, `@collection` désigne la collection de l’entrée trouvée.
 
 ```hbs
 {{#withEntry "/ma-collection/mon-entree/"}}
@@ -42,22 +42,22 @@ Si le dossier `Ma collection` contient `01 Mon entrée`, ce code affiche un lien
 {{/withEntry}}
 ```
 
-Supposons que `Archives` contienne la collection `Photos` et son entrée `Mon entrée`. Si vous placez `unlisted.webt` dans **Archives**, le menu automatique écarte toute cette branche. `{{#withEntry "/archives/photos/mon-entree/"}}` retrouve encore l’entrée. Pour la retirer aussi de vos propres listes, [vérifiez sa visibilité](/fr/reference/write-a-plugin/#filtrer-des-entrees-avec-ctx-tags).
+Si vous placez `unlisted.webt` dans **Ma collection**, le menu automatique écarte la collection et ses entrées. Le lien créé par `withEntry` ci-dessus reste visible. Pour tenir compte de ce réglage dans une liste créée par un plugin, [vérifiez la visibilité des entrées et des collections](/fr/reference/write-a-plugin/#filtrer-des-entrees-avec-ctx-tags).
 
 Pour construire plusieurs niveaux de liens, consultez [`menu` et ses options](/fr/reference/navigation-plans/#menu-automatique).
 
 ## Texte et HTML
 
 - `upper` et `lower` changent la casse de toute la chaîne. `capitalize` met la première lettre en majuscule, `titleCase` applique la transformation mot par mot.
-- `{{truncate entry.description 90}}` garde les 90 premiers caractères d’une description plus longue, puis ajoute un point. Le point vient **en plus**. Par exemple, `{{truncate "Semis" 3}}` donne `Sem.`. Un texte qui tient dans la limite reste intact.
-- `{{match "Entrée 24" "([0-9]+)"}}` renvoie `24`. Le troisième argument reçoit les flags de la regex. Le helper renvoie le premier groupe capturé, sinon la correspondance entière, ou une chaîne vide en cas d’échec.
+- `{{truncate entry.description 90}}` garde les 90 premiers caractères d’une description plus longue, puis ajoute un point. Le point vient **en plus**. Par exemple, `{{truncate "Introduction" 5}}` donne `Intro.`. Un texte qui tient dans la limite reste intact.
+- `{{match "Entrée 24" "([0-9]+)"}}` renvoie `24`. Le troisième argument permet de préciser les options de l’expression régulière. Le helper renvoie le premier groupe capturé, sinon la correspondance entière, ou une chaîne vide en cas d’échec.
 - `safe` insère du HTML brut. `nl2br` remplace les retours à la ligne par `<br>` et laisse passer le reste du HTML. Réservez ces deux helpers aux contenus de confiance. Pour préserver les retours à la ligne d’un texte ordinaire, combinez `{{content.raw}}` et `white-space: pre-line` en CSS.
 
 ## Dates et calculs
 
 `formatDate` utilise la langue du site, sauf si vous passez `locale`. `dateStyle` et `timeStyle` acceptent `short`, `medium`, `long` ou `full`.
 
-`fromNow` calcule une durée relative au moment du build. Un « hier » restera donc « hier » jusqu’au prochain build.
+`fromNow` calcule le temps écoulé au moment où webette génère la page. Si la page indique « hier », elle gardera cette mention jusqu’à la prochaine génération.
 
 ```hbs
 {{formatDate entry.createdAt dateStyle="long"}}
@@ -69,23 +69,23 @@ Pour construire plusieurs niveaux de liens, consultez [`menu` et ses options](/f
 
 ## Tags
 
-Dans `layout/index.hbs`, à l’intérieur de `{{#if collection}}`, cette boucle sélectionne les entrées qui portent **les deux** tags.
+Dans `layout/index.hbs`, à l’intérieur de `{{#if collection}}`, cette boucle sélectionne les entrées qui portent **les deux** tags `texte` et `markdown`.
 
 ```hbs
-{{#each (filterByTag entries tags="semis,cuisine" mode="and")}}
+{{#each (filterByTag entries tags="texte,markdown" mode="and")}}
   <a href="{{route}}">{{displayName this}}</a>
 {{/each}}
 ```
 
 `filterByTag` accepte un tableau ou une liste de tags séparés par des virgules. Avec `mode="or"`, valeur par défaut, un seul tag suffit.
 
-Pour filtrer à l’échelle du site, appelez `(collectAllEntries collections)` **dans le contexte de la page**, à la place de `entries`. Le helper rassemble les entrées des collections données et ajoute celles qui sont à la racine via `model.rootEntries`. Il écarte les entrées et les collections non listées.
+Pour filtrer à l’échelle du site, appelez `(collectAllEntries collections)` **dans le contexte de la page**, à la place de `entries`. Le helper rassemble les entrées des collections données et ajoute les entrées hors collection à partir de `model.rootEntries`. Il écarte les entrées et les collections non listées.
 
 À l’intérieur d’une boucle, `this` change. Préparez cette liste avant d’entrer dans la boucle pour garder l’accès au modèle. Pendant **Test**, la liste peut inclure des brouillons.
 
 `getSiteTags` et `getCollectionTags collection` donnent les listes de tags. `slugifyTag` renvoie le slug, `tagRoute` l’adresse. [Activez les pages de tags](/fr/developers/tags-in-templates/#creer-les-pages-de-tags) avant de les lier.
 
-Si `tags.pages.collectionTag` vaut `false`, `{{tagRoute this}}` donne une adresse globale comme `/tag/semis/`. Donner explicitement une collection à `tagRoute` demande une adresse locale même si la page manque. [Choisir la destination des liens](/fr/developers/tags-in-templates/#choisir-la-destination-des-liens).
+Si `tags.pages.collectionTag` vaut `false`, `{{tagRoute this}}` donne une adresse globale comme `/tag/texte/`. Donner explicitement une collection à `tagRoute` demande une adresse locale même si la page manque. [Choisir la destination des liens](/fr/developers/tags-in-templates/#choisir-la-destination-des-liens).
 
 ## Images et assets
 
@@ -93,7 +93,7 @@ Si `tags.pages.collectionTag` vaut `false`, `{{tagRoute this}}` donne une adress
 
 ```hbs
 {{#with (firstBlockOfType blocks "image")}}
-  {{image this variant="medium" alt="Trois pots près de la fenêtre" figure=true caption="Le jour des semis"}}
+  {{image this variant="medium" alt="La console webette" figure=true caption="Le bouton Test se trouve en bas à gauche."}}
 {{/with}}
 ```
 
@@ -116,7 +116,7 @@ Dans `webette.config.ts`, complétez le champ `site`. Le helper reprend cette de
   "title": "Mon site",
   "lang": "fr",
   "social": {
-    "defaultDescription": "Mes semis au fil des saisons",
+    "defaultDescription": "Mon premier site avec webette",
     "injectHead": true
   }
 },
@@ -128,7 +128,7 @@ Avec cet exemple, webette retient la première valeur disponible dans cet ordre.
 
 1. Le contenu de `description.webt` dans l’entrée.
 2. La description de sa collection.
-3. `site.social.defaultDescription`, ici « Mes semis au fil des saisons ».
+3. `site.social.defaultDescription`, ici « Mon premier site avec webette ».
 4. `site.description`.
 
 Pour proposer un extrait du premier bloc de texte avant la valeur par défaut, ajoutez `"excerptFromFirstTextBlock": true` à `site.social`. Si le modèle fournit une description dédiée au partage (`entry.social.description` ou, à défaut, `collection.social.description`), elle passe avant la description de l’entrée. Un `site.social.descriptionTemplate` qui produit du texte remplace le résultat final.

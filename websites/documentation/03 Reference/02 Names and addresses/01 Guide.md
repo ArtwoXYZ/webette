@@ -67,7 +67,7 @@ Before sharing a link, choose folder names with distinct slugs, such as `Harbour
 
 A collection takes priority over an entry beside it. If you assign the same [route](/reference/glossary/#route) to two collections, the build stops. Give them [distinct addresses in the configuration](/reference/site-configuration/#site-and-collections) or remove one of the rules.
 
-Take two collections called **Photos** in different folders. On a site with just these two branches, here’s what you’ll find in `_public/_model/site.json`.
+Take two collections called **Photos** in different folders. On a site with just these two branches, here’s what you’ll find in `.webette/build/model/site.json`.
 
 | Folder | `slug` | `routeSlug` | `route` |
 | --- | --- | --- | --- |

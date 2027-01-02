@@ -1,8 +1,6 @@
 # Installer et utiliser webette
 
-La **console webette** est l’application de bureau. Avec **Dossier**, vous choisissez le site sur lequel travailler. **Test** vous en donne un aperçu dans le navigateur.
-
-**Générer** crée les pages sur votre ordinateur. Pour [mettre le site en ligne](/fr/cookbook/publish-a-folder/), choisissez **Publier**. Vous pourrez préparer une copie pour votre hébergeur ou lui envoyer les fichiers directement.
+La **console webette** est l’application de bureau qui vous permet d’ouvrir un site, de le tester et de le publier.
 
 ## Installer Webette Nightly
 
@@ -22,7 +20,7 @@ Sur Mac et Windows, le système peut signaler ou bloquer cette version de test. 
 
 Ouvrez Webette Nightly. Si l’écran est éteint, cliquez sur le bouton rouge en haut à droite. Attendez que le bouton **Dossier** apparaisse. Sur cette capture, on a déjà ouvert le dossier `mon-site`.
 
-![L’application avec Dossier au centre, Test en bas à gauche et les réglages à droite.](block: 02 Console.jpg)
+![La console webette avec le dossier mon-site à l’écran, Test à gauche, Générer et Publier à droite.](block: 02 Console.jpg)
 
 **Dossier** change de rôle pendant **Test**. Il ouvre alors le dossier du site sur votre ordinateur. Cliquez sur **Stop** pour retrouver le menu qui permet de choisir un autre site.
 
@@ -37,9 +35,19 @@ Ouvrez Webette Nightly. Si l’écran est éteint, cliquez sur le bouton rouge e
 | Un site webette sur l’ordinateur | Dans **Dossier → Choisir un dossier…**, choisissez le dossier qui contient `webette.config.ts`. |
 | Un lien vers un dépôt Git | [Copiez le dépôt sur votre ordinateur](/fr/cookbook/open-from-git/#cloner-un-depot) depuis le menu **Dossier**. |
 
-Vous venez de la première leçon ? [Reprenez à l’insertion de Mon site](/fr/concept/start/#ouvrir-la-cartouche-du-manuel). Le ZIP se trouve à l’étape 2.
+Pour suivre les leçons de ce manuel, [téléchargez la cartouche **Mon site**](/assets/downloads/mon-site.zip) et [ouvrez-la dans la console](/fr/concept/start/#ouvrir-la-cartouche-du-manuel).
 
-**Dossier → Tutoriel** ouvre un autre site, le **Playground**. Cliquez sur **Test → Site web** pour découvrir ses exercices. Vous conservez vos essais d’une session à l’autre, dans un dossier par langue.
+Le menu **Dossier → Tutoriel** ouvre le **Playground**, un autre site avec ses propres exercices. La console conserve vos essais d’une session à l’autre, dans un dossier par langue.
+
+## Tester, générer et publier
+
+| Bouton | Ce qui se passe |
+| --- | --- |
+| **Test** | Cliquez sur **Site web** pour voir [vos changements en direct](/fr/concept/build-and-test/#tester-un-brouillon). L’aperçu peut afficher vos brouillons. Il laisse les fichiers déjà générés intacts. |
+| **Générer** | webette crée les fichiers du site dans `_public`, sans les brouillons. Cliquez sur **Ouvrir le dossier** pour les voir ou [les envoyer vous-même](/fr/cookbook/publish-a-folder/#envoyer-les-fichiers-a-un-hebergeur). |
+| **Publier** | Sur un serveur configuré pour webette, vous pouvez [envoyer la dernière génération par SFTP](/fr/cookbook/publish-a-folder/#publier-par-sftp) ou rétablir la version précédente. |
+
+Pendant l’aperçu, cliquez sur **Stop** pour retrouver l’accès à **Générer** et **Publier**. Si vous avez modifié votre site depuis la dernière génération, cliquez sur **Générer** avant de l’envoyer.
 
 ## Mettre à jour la console webette
 
@@ -50,3 +58,6 @@ Inutile d’installer chaque Nightly à sa sortie. Quand vous lancez une mise à
 3. Enregistrez votre travail. Si **Stop** apparaît à la place de **Test**, arrêtez l’[aperçu](/fr/reference/glossary/#apercu). Revenez dans **Mises à jour** et cliquez sur **Installer et redémarrer**.
 
 Après le redémarrage, la date et le numéro de l’édition figurent sous l’écran. Retrouvez votre site dans **Dossier → Dossiers récents**.
+
+> [!WARNING]
+> Si vous utilisiez une version où **Test** écrivait dans `_public`, cliquez une première fois sur **Générer** avant d’envoyer ce dossier à votre hébergeur. Il peut encore contenir vos brouillons et l’ancien modèle de données.

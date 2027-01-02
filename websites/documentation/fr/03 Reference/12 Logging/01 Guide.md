@@ -6,9 +6,9 @@ Le journal garde la trace des [aperçus](/fr/reference/glossary/#apercu) et des 
 
 Dans l’application webette, ouvrez **Réglages → Journal** et repérez le dernier test ou la dernière génération. Commencez par la première erreur de cette opération. Elle donne souvent le chemin du fichier et, pour un template, le numéro de ligne.
 
-Corrigez la source puis enregistrez. Si l’aperçu est arrêté, relancez **Test**.
+Ouvrez le fichier indiqué dans le dossier du site. Corrigez-le et enregistrez-le. Si l’aperçu est arrêté, relancez **Test**.
 
-Si le [build](/fr/reference/glossary/#build) a réussi, lisez aussi les avertissements. Par exemple, si webette [ignore un plugin qui calcule le temps de lecture](/fr/features/troubleshooting/#le-plugin-ne-fait-rien), l’entrée apparaît sans la durée sous son titre.
+Une [génération](/fr/reference/glossary/#build) réussie peut aussi comporter des avertissements. Par exemple, si **Mon entrée** s’affiche sans la mention **1 min de lecture**, cherchez le nom du [plugin de temps de lecture](/fr/developers/plugin/) dans le journal.
 
 ## Terminal
 
@@ -24,13 +24,13 @@ Pour une commande en français dans un terminal POSIX, placez `WEBETTE_LANG=fr` 
 
 Chaque ligne de `.webette/logs.jsonl` est un objet JSON. `level` donne le niveau, `scope` le composant, `messageKey` le message et `params` les valeurs utiles.
 
-Par exemple, quand le plugin `credits` n’a pas de README, le journal contient cette ligne.
+Par exemple, si le [plugin de l’exemple des crédits](/fr/reference/write-a-plugin/#creer-une-page) n’a pas de README, voici la ligne correspondante dans le journal.
 
 ```json
 {"timestamp":"2026-12-31T18:29:34.377Z","level":"warn","scope":"webette.cli.build.build","messageKey":"build.pluginMissingReadme","params":{"folder":"credits"}}
 ```
 
-Le message français est « Ajoutez un fichier README.md à « credits » pour que webette charge cette extension. » La clé `build.pluginMissingReadme` identifie le problème dans les deux langues. `params.folder` donne le nom du dossier à examiner.
+Dans le journal de la console, vous lirez *Ajoutez un fichier README.md à « credits » pour que webette charge cette extension.* La clé `build.pluginMissingReadme` identifie le problème dans les deux langues. Le champ `params.folder` donne le nom du dossier à examiner. Dans cet exemple, vérifiez la présence de `_plugins/credits/README.md`.
 
 [Choisir le dossier du journal et le niveau minimum](/fr/reference/tool-configuration/#logging).
 

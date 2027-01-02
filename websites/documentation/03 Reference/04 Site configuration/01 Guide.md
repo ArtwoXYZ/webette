@@ -40,6 +40,7 @@ The next examples add **fields to this object**. Insert a field just after `expo
 | --- | --- |
 | `site.title`, `site.lang` | Default to `"My Webette site"` and `"en"`. Use `{{site.title}}` and `{{site.lang}}` in templates. |
 | `site.url` | [Public site address](/features/sitemap-and-server-settings/#public-address), such as `"https://example.org"`. |
+| `site.publicModel` | Defaults to `false`. Set to `true` for the theme to read the [public model](/reference/model-and-history/#the-public-model) at `/webette.json`. The [checkbox in the console](/reference/site-settings/#search-and-filters) controls this same setting. |
 | `site.author` and custom fields | Available to templates. Keep passwords and tokens out of the model. |
 | `collections` | Folder-specific rules. The key or its `path` field matches the relative path, including any numeric prefix. |
 

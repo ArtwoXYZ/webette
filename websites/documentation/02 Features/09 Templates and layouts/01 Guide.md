@@ -80,4 +80,4 @@ Click **Large text**. Paragraphs inherit the new `body` size. In the course them
 The choice lasts for the current page. Follow a link to another page and the original size returns. If the script is missing, the button stays hidden.
 
 > [!NOTE]
-> `reading.js` runs in the browser. You can publish the site with this script. Sharing it as a cartridge requires format 2, which also requires a plugin. If the site has none, [share a regular archive](/reference/cartridge-format/#share-a-site-without-plugins).
+> You can include `reading.js` in a [cartridge without plugins](/reference/cartridge-format/#share-a-site-without-plugins). Keep it in the theme’s `assets` folder. The script runs in the visitor’s browser.

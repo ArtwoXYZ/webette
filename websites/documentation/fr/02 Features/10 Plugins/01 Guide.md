@@ -1,18 +1,19 @@
 # Ajouter un plugin
 
-Un [plugin](/fr/reference/glossary/#plugin) intervient pendant le [build](/fr/reference/glossary/#build). Le plugin de dates, par exemple, lit un fichier de chaque entrée avant que webette ne classe les entrées par date.
+Un [plugin](/fr/reference/glossary/#plugin) ajoute une fonction à webette. Ici, vous allez choisir la date de publication d’une entrée. À chaque [génération du site](/fr/reference/glossary/#build), le plugin `entry-dates` lit la date que vous avez écrite dans le dossier de l’entrée.
 
 Pour une interaction après l’ouverture de la page, comme un bouton qui agrandit le texte, utilisez plutôt [un script du thème](/fr/features/templates-and-layouts/#reagir-a-un-clic-dans-le-navigateur).
 
 ## Installer un plugin
 
-Prenons une collection `Ma collection` et une entrée `01 Mon entrée` à laquelle vous voulez donner une date de publication. Vérifiez d’abord si le site utilise déjà le plugin `entry-dates`. La liste figure dans le champ `plugins` de `webette.config.ts`.
+Dans le dossier de votre site, ouvrez `webette.config.ts`. Le champ `plugins` indique quels plugins webette doit charger. Si `entry-dates` est déjà installé, vous pouvez passer à [la vérification](#verifier-et-retirer-le-plugin).
 
 > [!WARNING]
 > Le code d’un plugin s’exécute sur votre ordinateur avec accès à vos fichiers. Arrêtez l’aperçu avant l’installation. Vérifiez la provenance du plugin, son code et son README avant de le placer dans le site.
 
-1. Décompressez [l’archive du plugin de dates](https://hub.webette.org/assets/downloads/plugin-entry-dates.zip) en dehors de votre site. Ouvrez `README.md` et `entry-dates.js`.
-2. Si vous faites confiance au plugin, placez le dossier `entry-dates` dans `_plugins`, à côté de `webette.config.ts`. Voici l’emplacement que vous indiquerez à webette.
+1. Téléchargez [le plugin de dates](https://hub.webette.org/assets/downloads/plugin-entry-dates.zip) et décompressez le ZIP en dehors du site. Lisez `README.md` et `entry-dates.js`.
+2. Dans le dossier du site, créez un dossier `_plugins` à côté de `webette.config.ts` s’il n’existe pas encore.
+3. Si vous faites confiance au plugin, glissez le dossier `entry-dates` dans `_plugins`. Vérifiez que vous retrouvez les fichiers à ces emplacements.
 
 ```text
 mon-site/
@@ -25,23 +26,23 @@ mon-site/
         └── NOTICE.txt
 ```
 
-Ajoutez ce champ juste après `export default {` dans `webette.config.ts`. Conservez les autres champs.
-
-Si `plugins` est déjà un tableau, ajoutez le chemin à ce tableau. Si `plugins` vaut `{ dir: "_plugins" }`, tous les plugins du dossier sont déjà détectés. [Comprendre l’ordre de chargement](/fr/reference/write-a-plugin/#charger-un-plugin).
+Si `webette.config.ts` ne contient pas encore de champ `plugins`, ajoutez cette ligne juste après `export default {`.
 
 ```ts
 "plugins": ["_plugins/entry-dates/entry-dates.js"],
 ```
 
+Si `plugins` contient déjà une liste de fichiers, ajoutez le chemin du plugin à cette liste. Avec `plugins: { dir: "_plugins" }`, webette charge déjà tous les plugins du dossier. [Comment webette charge les plugins](/fr/reference/write-a-plugin/#charger-un-plugin).
+
 ## Vérifier et retirer le plugin
 
-[Fixez la date de l’entrée](/fr/features/tags-and-dates/#fixer-une-date). Cliquez sur **Générer**.
+Dans le dossier `Ma collection/01 Mon entrée`, créez un fichier `created.webt`. Pour [fixer la date](/fr/features/tags-and-dates/#fixer-une-date) au 8 mars 2025, écrivez `2025-03-08` dans ce fichier. Enregistrez-le et cliquez sur **Générer**.
 
-Dans le [modèle de données](/fr/reference/model-and-history/), vérifiez la valeur de `createdAt` dans `_public/_model/entries/ma-collection/mon-entree.json`. Un thème peut omettre la date même si le plugin l’a bien changée.
+Le thème de **Mon site** n’affiche pas les dates. Pour vérifier le résultat, ouvrez le fichier de l’entrée dans le [modèle de données](/fr/reference/model-and-history/), `.webette/build/model/entries/ma-collection/mon-entree.json`. La valeur de `createdAt` doit commencer par `2025-03-08`.
 
 En cas d’erreur, [vérifiez les fichiers du plugin](/fr/features/troubleshooting/#le-plugin-ne-fait-rien).
 
-Pour désactiver le plugin, retirez son chemin du tableau `plugins`. Si le site détecte tout le dossier, il n’y a pas d’interrupteur par plugin. Déplacez le dossier `entry-dates` hors du site ou remplacez la détection automatique par la liste des plugins à charger. Relancez le build.
+Pour désactiver le plugin, retirez son chemin du tableau `plugins`. Si webette charge tous les plugins du dossier `_plugins`, déplacez `entry-dates` en dehors du site. Cliquez à nouveau sur **Générer**.
 
 ## Plugins du catalogue
 

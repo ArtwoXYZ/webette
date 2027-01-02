@@ -1,8 +1,8 @@
 # Menus et navigation.webt
 
-Il y a deux sources possibles pour les liens d’un [thème](/fr/reference/glossary/#theme).
+Un **plan de navigation** décrit les liens, leur ordre et leurs niveaux. Le [thème](/fr/reference/glossary/#theme) utilise ce plan pour afficher un menu.
 
-Avec `{{#menu}}`, le développeur construit le menu à partir des dossiers du site. Avec `navigation.webt`, l’auteur de la page choisit aussi les liens, l’ordre et les niveaux. Les deux fournissent un tableau `items` que le [même partial](#rendu-des-liens) peut afficher.
+Pour reprendre automatiquement l’organisation de vos dossiers, utilisez `{{#menu}}` dans un template. Pour choisir les liens depuis une entrée ou un index, vous pouvez y ajouter un fichier `navigation.webt`. Dans les deux cas, vous obtenez une liste `items` que le [même partial](#rendu-des-liens) peut afficher.
 
 Pour une simple sélection de liens sans toucher au thème, [écrivez une liste de lecture](/fr/cookbook/make-a-reading-list/#choisir-les-liens).
 
@@ -20,7 +20,7 @@ Le [helper](/fr/reference/glossary/#helper) fournit `items`, les données de nav
 
 **Ordre.** Si les entrées et les collections sont [triées par nom](/fr/reference/site-configuration/#tri) dans le même sens, un seul dossier numéroté suffit pour les classer ensemble à ce niveau.
 
-Avec le tri croissant, `01 Ma collection` précède `02 Ma page`. Les dossiers sans numéro viennent ensuite, par ordre alphabétique. Le tri décroissant inverse cet ordre.
+Avec le tri croissant, `01 Ma collection` précède `02 Contact`. Les dossiers sans numéro viennent ensuite, par ordre alphabétique. Le tri décroissant inverse cet ordre.
 
 Si aucun dossier n’a de numéro à ce niveau, si les deux tris vont en sens opposé ou si l’un des deux se fait par date, les entrées précèdent les collections.
 
@@ -34,16 +34,16 @@ Ce menu contient un titre de groupe, un lien vers la collection et un autre vers
 
 ```navigation
 name: À lire
-- title: Mes semis
+- title: Dans ce site
   - collection: Ma collection
-    - title: Préparer les pots, entry: Mon entrée
+    - title: Mettre du texte en gras, entry: Mon entrée
 ```
 
 Commencez à la marge. Un tiret ouvre un élément. Deux espaces de plus créent un niveau.
 
 `title` seul est un intitulé sans lien. `collection` et `entry` acceptent le nom ou le slug. Une entrée hérite de la collection la plus proche. L’ordre est celui des lignes.
 
-Et si vous avez aussi **Mon entrée** à la racine du site ? Ajoutez `- entry: Mon entrée` à la marge gauche, sous la dernière ligne. Sans collection indiquée ni héritée, webette cherche cette entrée à la racine.
+Pour ajouter l’entrée hors collection **Contact**, écrivez `- entry: Contact` sur une nouvelle ligne, sans espace avant le tiret. Comme aucune collection n’est indiquée à ce niveau, webette cherche `Contact` directement dans le dossier du site.
 
 ## Options et filtres
 
@@ -71,7 +71,7 @@ Vous pouvez remplacer `current` par `Ma collection`. Placez les options avant le
 | `include drafts: false` | `includeDrafts=false` | Retire les brouillons du menu en aperçu. |
 | `include unlisted: true` | `includeUnlisted=true` | Inclut les entrées marquées `unlisted.webt`. À réserver aux listes qui doivent les montrer. |
 
-Pour essayer les filtres, rétablissez la [liste manuelle](#liste-manuelle) dans **Mon autre entrée**. Placez `unlisted.webt` dans **Mon entrée**. Le lien **Préparer les pots** disparaît de la page de **Mon autre entrée**, même si vous l’avez écrit vous-même.
+Pour essayer les filtres, rétablissez la [liste manuelle](#liste-manuelle) dans **Mon autre entrée**. Placez `unlisted.webt` dans **Mon entrée**. Le lien **Mettre du texte en gras** disparaît de la page de **Mon autre entrée**, même si vous l’avez écrit vous-même.
 
 Pour afficher ce lien volontairement, ajoutez `include unlisted: true` au début de `navigation.webt`. Cette option vaut pour le plan entier. Un lien saisi dans un paragraphe Markdown échappe à ces filtres.
 
@@ -104,7 +104,7 @@ Le numéro d’un bloc fixe sa position dans les données. Le thème choisit où
 
 Dans `_templates/layout/entry.hbs`, placez la boucle suivante après `{{> blocks}}`. Ici, le partial du cours affiche d’abord les textes et les médias. La seconde boucle affiche ensuite les menus. Même `01 navigation.webt` apparaît donc après `02 Texte.md`.
 
-Avec la liste manuelle ci-dessus, ouvrez **Mon autre entrée** et vérifiez que **Préparer les pots** mène à `/ma-collection/mon-entree/`.
+Avec la liste manuelle ci-dessus, ouvrez **Mon autre entrée** et vérifiez que **Mettre du texte en gras** mène à `/ma-collection/mon-entree/`.
 
 ```hbs
 {{#each blocks}}

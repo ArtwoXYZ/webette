@@ -1,20 +1,22 @@
 # Donner une couverture à une collection
 
-Pour afficher une photo sur `/ma-collection/` au-dessus de la liste des entrées, rangez-la dans la collection. Le [thème](/fr/reference/glossary/#theme) doit aussi prévoir une place pour cette photo.
+Une image de couverture peut présenter toute une collection. Vous allez la ranger dans le dossier de la collection, puis indiquer dans votre [thème](/fr/reference/glossary/#theme) où l’afficher sur l’[index](/fr/reference/glossary/#index).
 
 ## Préparer le dossier
 
-À l’intérieur de la collection, créez un dossier `_assets` et placez-y une photo. Ce nom réservé indique à webette de ranger l’image dans `collection.assets`. La liste `entries` garde uniquement les entrées de la collection.
+Dans `Ma collection`, créez le dossier `_assets` et placez-y une image. Pour cet exemple, vous pouvez <a href="/assets/images/fr/features/console/console.jpg" download="01 La console webette.jpg">télécharger la capture de la console</a> et l’appeler `01 La console webette.jpg`.
+
+Le nom `_assets` est réservé. webette y repère les médias de la collection et les regroupe dans `collection.assets`. La liste `entries` contient toujours les entrées de la collection.
 
 <figure class="example">
-  <div class="files"><b>Ma collection</b><span class="folder new">_assets</span><span class="inside">01 Trois pots près de la fenêtre.jpg</span><span class="folder">01 Mon entrée</span></div>
-  <div class="paper"><b>Ma collection</b><span class="photo" role="img" aria-label="Trois pots près de la fenêtre"></span><span class="sample-link">Mon entrée</span></div>
+  <div class="files"><b>Ma collection</b><span class="folder new">_assets</span><span class="inside">01 La console webette.jpg</span><span class="folder">01 Mon entrée</span></div>
+  <div class="paper"><b>Ma collection</b><img src="/assets/images/fr/features/console/console.jpg" width="1060" height="708" alt="La console webette"><span class="sample-link">Mon entrée</span></div>
   <figcaption>La couverture appartient à la collection. Le layout de l’index lui donne une place entre le titre et la liste.</figcaption>
 </figure>
 
 ## Afficher la première image
 
-Dans [le layout d’index](/fr/developers/templates/#partager-le-rendu-entre-les-layouts), ouvrez `_templates/layout/index.hbs`. Ajoutez cet extrait juste **avant** `{{#each entries}}`, à l’intérieur de la condition `{{#if collection}}`.
+Dans **Mon site**, ouvrez [le layout des index](/fr/developers/templates/#partager-le-rendu-entre-les-layouts), `_templates/layout/index.hbs`. Ajoutez cet extrait juste **avant** `{{#each entries}}`, à l’intérieur de la condition `{{#if collection}}`.
 
 ```hbs
 {{#with (firstBlockOfType collection.assets "image")}}
@@ -22,9 +24,9 @@ Dans [le layout d’index](/fr/developers/templates/#partager-le-rendu-entre-les
 {{/with}}
 ```
 
-Le helper `firstBlockOfType` choisit le premier bloc image de `collection.assets`. Si le dossier ne contient aucune photo, `{{#with}}` n’affiche rien.
+Le helper `firstBlockOfType` choisit le premier bloc image de `collection.assets`. Si le dossier ne contient aucune image, `{{#with}}` n’affiche rien.
 
-`alt=name` reprend le nom du bloc sans le numéro ni l’extension. Le fichier `01 Trois pots près de la fenêtre.jpg` fournit donc « Trois pots près de la fenêtre » comme texte de remplacement.
+`alt=name` reprend le nom du bloc sans le numéro ni l’extension. Le fichier `01 La console webette.jpg` fournit donc « La console webette » comme texte de remplacement.
 
 Ouvrez **Ma collection**, puis **Mon entrée**. La couverture apparaît uniquement sur l’index de la collection.
 

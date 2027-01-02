@@ -1,1 +1,1 @@
-Write a plugin that lists public entries in a collection. Filter the titles in the browser.
+Add a search field to the home page using the entry titles and tags webette collects in webette.json.

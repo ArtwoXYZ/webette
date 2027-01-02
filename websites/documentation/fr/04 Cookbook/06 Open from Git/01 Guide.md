@@ -1,13 +1,13 @@
 # Ouvrir un site depuis Git
 
-Un dépôt Git rassemble les fichiers d’un projet et leur historique. La [console webette](/fr/reference/glossary/#console) peut en faire une copie sur votre ordinateur, puis récupérer les changements.
+Un dépôt Git conserve les fichiers d’un site et l’historique de leurs modifications. Vous pouvez en faire une copie sur votre ordinateur depuis la [console webette](/fr/reference/glossary/#console). Cette opération s’appelle le **clonage**.
 
-Vous pouvez fermer webette et continuer à modifier vos fichiers hors ligne.
+Une fois le site sur votre ordinateur, vous pouvez modifier ses textes et ses images comme ceux de n’importe quel autre site webette, même hors ligne. Quand quelqu’un ajoute une entrée au dépôt, vous pouvez [récupérer ses changements](#recuperer-les-changements) depuis la console.
 
-Si vous avez déjà un dossier et voulez seulement voir son contenu, choisissez **Dossier → Choisir un dossier…**. Pour suivre les changements d’un dépôt dans l’application, [installez Git](https://git-scm.com/install/) et relancez webette.
+Pour utiliser les commandes Git de la console, [installez Git](https://git-scm.com/install/) et relancez webette. Si vous voulez simplement ouvrir un site qui est déjà sur votre ordinateur, choisissez **Dossier → Choisir un dossier…**.
 
 > [!NOTE]
-> **Vous changez d’ordinateur ?** Git conserve l’historique des fichiers suivis. Si `_public` est exclu du dépôt, les dates automatiques de webette restent sur l’ancien ordinateur. Pour les garder, arrêtez l’ancien aperçu. Sur le nouvel ordinateur, avec les mêmes sources, [transférez en privé tout le dossier `_public/_model`](/fr/reference/model-and-history/#changer-d-ordinateur) avant de cliquer sur **Test** ou **Générer** pour la première fois.
+> **Vous changez d’ordinateur ?** Si Git ignore le dossier `.webette`, vos dates automatiques restent sur l’ancien ordinateur. [Copiez aussi le dossier `.webette/build/model`](/fr/reference/model-and-history/#changer-d-ordinateur) en privé avant de générer le site sur le nouvel ordinateur.
 
 ## Ouvrir une copie locale
 
@@ -43,7 +43,7 @@ Après **Stop**, choisissez **Dossier → Dépôt Git → Changer de site** pour
 3. Relisez la branche et dépliez la liste des fichiers. La mise à jour concerne **tout le dépôt**, y compris les autres sites. **Annuler** laisse les fichiers de travail intacts.
 4. Cliquez sur **Mettre à jour le dossier**, puis **Test**. Vérifiez la phrase ou l’image que vous aviez modifiée.
 
-Cette opération met à jour la copie locale. Pour modifier ce que voient les visiteurs, [publiez le site](/fr/cookbook/publish-a-folder/#preparer-une-copie).
+Cette opération met à jour la copie locale. Pour que les visiteurs voient vos changements, cliquez sur **Stop**, puis sur **Générer** et [publiez le site](/fr/cookbook/publish-a-folder/).
 
 ## Si le site manque ou si Git s’arrête
 

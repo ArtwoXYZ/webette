@@ -1,16 +1,16 @@
 # Créer le thème et le menu
 
-Dans [le site que vous venez de créer](/fr/developers/first-site/#lancer-le-build), `index.hbs` et `entry.hbs` utilisent la même boucle pour afficher les textes. Pour y ajouter les images, il faudrait la modifier deux fois.
+Le **[thème](/fr/reference/glossary/#theme)** de votre site réunit les templates, la feuille de style et les autres fichiers qui lui donnent sa présentation.
 
-Nous allons la déplacer dans un fichier partagé.
+Dans [le site que vous venez de créer](/fr/developers/first-site/#generer-le-site), `index.hbs` et `entry.hbs` utilisent la même boucle pour afficher les blocs de texte. Vous allez la placer dans un fichier commun. Vous pourrez alors ajouter les images, le son et les vidéos au même endroit pour toutes les pages.
 
-Les chemins ci-dessous partent de `mon-site`. Chaque extrait donne le fichier entier.
+Chaque extrait donne le fichier entier. Les chemins partent du dossier `mon-site`.
 
 ## Créer un partial
 
 Un [partial](/fr/reference/glossary/#partial) est un template qu’on appelle par son nom. Le [wrapper](/fr/reference/glossary/#wrapper) s’en sert déjà pour [insérer le bon layout](/fr/developers/first-site/#inserer-le-bon-layout). Cette fois, les deux [layouts](/fr/reference/glossary/#layout) appelleront le même fichier, `blocks.hbs`.
 
-Comment choisir entre un paragraphe, une image et un lecteur ? Le champ `type` indique ce que contient le bloc en cours.
+Pour savoir s’il faut afficher du texte, une image ou un lecteur, le template lit le champ `type` de chaque bloc.
 
 Dans `{{#if (eq type "image")}}`, le helper `eq` compare ce champ à `"image"` et `if` utilise le résultat du test.
 
@@ -36,13 +36,16 @@ Créez le dossier `partial` au singulier dans `_templates`. Ajoutez-y ce fichier
 {{/each}}
 ```
 
-Pour une image, `unless` vérifie que le texte n’affiche pas déjà la photo. Si `content.meta.renderedInline` vaut `true`, la boucle passe à la suite.
+Pour une image, `unless` vérifie que le texte ne l’affiche pas déjà. Si `content.meta.renderedInline` vaut `true`, la boucle passe à la suite.
 
 Sinon, le [helper `image` de webette](/fr/reference/template-helpers/#images-et-assets) crée la balise HTML. `this` lui donne le bloc et `alt=name` lui passe le nom de l’image comme texte alternatif.
 
 ## Partager le rendu entre les layouts
 
-Dans `{{> blocks}}`, `blocks` est le nom du fichier `partial/blocks.hbs` sans son extension. Le partial reçoit le [contexte du layout](/fr/reference/template-context/#lire-les-donnees-dans-une-boucle). Sa boucle `{{#each blocks}}` parcourt la liste des blocs de ce contexte.
+Le même mot, `blocks`, sert ici à deux choses.
+
+- Dans les layouts, `{{> blocks}}` insère le template `partial/blocks.hbs`. Vous avez choisi ce nom en créant le fichier.
+- Dans le partial, `{{#each blocks}}` parcourt la liste des blocs que webette fournit dans le [contexte du layout](/fr/reference/template-context/#lire-les-donnees-dans-une-boucle).
 
 Remplacez les deux layouts. Sur la page de l’entrée, le lien de retour s’affiche seulement si l’entrée appartient à une collection.
 
@@ -58,7 +61,7 @@ Remplacez les deux layouts. Sur la page de l’entrée, le lien de retour s’af
 </article>
 ```
 
-Sur l’index d’une collection, `entries` contient ses entrées visibles.
+Sur l’index de la collection, la boucle sur `entries` affiche un lien par entrée visible, suivi de sa description si elle en a une.
 
 À l’accueil, le [helper `menu`](/fr/reference/navigation-plans/#menu-automatique) rassemble les entrées hors collection et les collections. Ici, on n’affiche que le premier niveau.
 
@@ -95,7 +98,7 @@ Sur l’index d’une collection, `entries` contient ses entrées visibles.
 
 Gardez la structure du [wrapper du site](/fr/developers/first-site/#assembler-le-wrapper). Ajoutez un bandeau et un lien vers la feuille de style.
 
-La feuille de style fait partie des [assets](/fr/reference/glossary/#asset) du thème. Le helper `{{asset 'style.css'}}` produit `/assets/style.css` grâce aux [chemins définis dans la config](/fr/reference/site-configuration/#templates-et-assets).
+La feuille de style fait partie des [assets](/fr/reference/glossary/#asset) du thème. Le helper `{{asset 'style.css'}}` produit `/assets/style.css` grâce aux [chemins définis dans la configuration](/fr/reference/site-configuration/#templates-et-assets).
 
 **`_templates/wrapper/wrapper.hbs`**
 
@@ -184,8 +187,8 @@ Depuis le terminal ouvert dans `webette`, relancez l’aperçu.
 bun run packages/engine/src/cli.ts serve ../mon-site --port 0
 ```
 
-1. Sur l’accueil crème, cliquez sur **Ma collection**, puis sur **Mon entrée**. Le bandeau doit rester en haut des trois pages.
-2. Ajoutez une photo, par exemple `Ma collection/01 Mon entrée/02 Photo.jpg`. Vérifiez qu’elle apparaît sous le texte. Pour la déplacer, [insérez-la dans le Markdown](/fr/features/images/#placer-la-photo-dans-le-texte).
-3. Si vous avez inséré l’image dans le Markdown, retirez la ligne ajoutée. Retirez ensuite le fichier de la photo et arrêtez le serveur avec **Ctrl+C**.
+1. Sur la page d’accueil, cliquez sur **Ma collection**, puis sur **Mon entrée**. Le bandeau doit rester en haut des trois pages.
+2. Ajoutez une image JPEG dans `Ma collection/01 Mon entrée` et nommez-la `02 Image.jpg`. Vérifiez qu’elle apparaît sous le texte. Pour la placer entre deux paragraphes, [insérez-la dans le Markdown](/fr/features/images/#placer-l-image-dans-le-texte).
+3. Si vous avez inséré l’image dans le Markdown, retirez la ligne ajoutée. Retirez ensuite `02 Image.jpg` et arrêtez le serveur avec **Ctrl+C**.
 
-![L’entrée après le retrait de la photo, avec le bandeau Mon site, le lien Ma collection, le titre et les deux paragraphes.](/assets/downloads/label-fr.png)
+![L’entrée après le retrait de l’image, avec le bandeau Mon site, le lien Ma collection, le titre et les deux paragraphes.](/assets/downloads/label-fr.png)

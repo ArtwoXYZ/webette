@@ -27,7 +27,7 @@ Open the address printed by the command. Save an edit to refresh the page. Press
 
 On a trusted network, combine `--share` and `--no-include-drafts` to show work in progress. [Unlisted pages](/features/draft-ignore-and-unlisted/#share-a-page-by-address) remain accessible by address.
 
-Even with `--share`, the preview server blocks requests to `/_model/`, including those from other devices. This protection belongs to webette’s server. If you upload `_public` as it stands, your web host may serve the JSON files.
+`serve` uses a temporary folder inside `.webette`. Your preview leaves the last build in `_public` intact. If you [enabled sharing](/reference/site-settings/#search-and-filters), you can also open `/webette.json` in the preview.
 
 ## Build the site
 
@@ -35,7 +35,11 @@ Even with `--share`, the preview server blocks requests to `/_model/`, including
 bun run packages/engine/src/cli.ts build ../my-site
 ```
 
-A full build writes to `../my-site/_public` by default, excludes drafts and calls [onBuilt](/reference/write-a-plugin/#onbuilt) if a plugin defines it. The folder contains both pages and local data. To publish without the webette app, [prepare a copy with Bun](#prepare-a-public-copy-with-bun).
+webette writes the files ready to upload to `../my-site/_public`. The page for **My entry** is in `my-collection/my-entry/index.html`. To publish, [upload the contents of `_public`](/cookbook/publish-a-folder/#upload-to-a-web-host) to your host.
+
+`build` excludes drafts. The `--include-drafts` and `--no-include-drafts` options are for `serve` only.
+
+webette saves the [local model](/reference/model-and-history/#find-entries-and-indexes) in `.webette/build/model`. Once the files are in place, it calls [onBuilt](/reference/write-a-plugin/#onbuilt) if a plugin defines it.
 
 ## Export data
 
@@ -43,15 +47,12 @@ A full build writes to `../my-site/_public` by default, excludes drafts and call
 bun run packages/engine/src/cli.ts build ../my-site --export-model-only
 ```
 
-Both options below replace [`_model`](/reference/model-and-history/#find-entries-and-indexes) and leave existing HTML files in place. Choose one to put at the end of the command.
+To inspect the site data without rendering pages, choose one of the following options. Both write to `.webette/export`. The pages and [dates of your last build](/reference/model-and-history/#trace-a-change) stay intact.
 
 | Option | What the plugin receives | Model contents |
 | --- | --- | --- |
 | `--export-model-only` | `ctx.modelOnly` is `true` | Structure and block content with the usual settings. |
 | `--skip-content` | `ctx.modelOnly` is `true` and `ctx.readContent` is `false` | Structure alone. |
-
-> [!NOTE]
-> For an entry containing text, `--skip-content` can change `updatedAt` twice, once on export and again when the next build reads the text. To inspect structure alone while preserving [the site’s dates](/reference/model-and-history/#trace-a-change), work on a copy.
 
 webette still calls `onInit`, `onScan`, `onResolved`, `transformBlock` and `transformEntry` for the relevant items. A [plugin](/reference/write-a-plugin/#hook-order) should check `ctx.readContent` before reading a block’s text.
 
@@ -59,32 +60,22 @@ The build stops after the JSON export. It skips `extendTemplates`, `onGeneratePa
 
 Run a full build to refresh the site.
 
-## Prepare a public copy with Bun
+## Build from a script
 
-The CLI has no publishing command. The engine’s `buildPublic` function prepares the same copy as [Host → Prepare a copy](/cookbook/publish-a-folder/#prepare-a-copy). It works from the sources, even if you haven’t run `build`.
-
-With the course folders, save this script as `work/publish.ts`, alongside `webette` and `my-site`.
+To run the same build from a Bun script, create `build.ts` alongside the `webette` and `my-site` folders.
 
 ```ts
 import { join } from "node:path"
-import { buildPublic, createProjectLogger } from "./webette/packages/engine/src/index.ts"
+import { build, createProjectLogger } from "./webette/packages/engine/src/index.ts"
 
 const site = join(import.meta.dir, "my-site")
-const destination = join(import.meta.dir, "upload")
-const logger = await createProjectLogger(site, "publish", false)
-
-await buildPublic(site, destination, logger)
+const logger = await createProjectLogger(site, "build", false)
+const result = await build(site, { verbose: false }, logger)
+console.log(result.pages, result.draftsSkipped)
+console.log(result.outputDir, result.exportDir)
 ```
 
-Run the script from the `webette` repository.
-
-```sh
-bun ../publish.ts
-```
-
-A new `work/upload` folder contains `index.html` and the files to send. If the folder exists, even if it’s empty, the copy fails and leaves it untouched. Choose a new name for the next copy. Keep the destination outside the site.
-
-`buildPublic` omits drafts, `_model`, template sources, plugins, webette configuration files, hidden files, `.log` files and the server files `.htaccess` and `nginx.conf`. This operation skips `onBuilt`. Check the contents before [sending them to your host](/cookbook/publish-a-folder/#upload-to-a-web-host).
+From your terminal in `webette`, run `bun ../build.ts`. The script prints the page count, the number of drafts left out and the paths to the built site (`outputDir`) and the local model (`exportDir`). For a model-only export, `outputDir` is `null`.
 
 ## Help and diagnostics
 

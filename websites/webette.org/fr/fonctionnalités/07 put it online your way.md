@@ -10,4 +10,4 @@ webette crée le plan du site pour les moteurs de recherche. Même la page d’e
 
 ### La publication depuis la console
 
-La console prépare une copie prête à envoyer. Sur un serveur configuré pour webette, elle peut aussi publier directement par SFTP. Vous voyez les changements avant l’envoi et pouvez rétablir la version précédente.
+Cliquez sur **Générer** pour préparer les fichiers à envoyer à votre hébergeur. Si votre serveur est configuré pour webette, le bouton **Publier** vous permet de vérifier les changements, d’envoyer votre dernière génération par SFTP et de rétablir la version précédente.

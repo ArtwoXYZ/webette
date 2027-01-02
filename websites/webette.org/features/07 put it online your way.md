@@ -10,4 +10,4 @@ webette builds a sitemap for search engines. Even the page that greets visitors 
 
 ### Straight from the console
 
-The console prepares a copy ready to upload. With a server set up for webette, you can publish directly over SFTP, review the changes before sending them and restore the previous version.
+Press **Build** to prepare the files for your web host. If your server is set up for webette, **Publish** lets you review changes, upload your last build over SFTP and restore the previous version.

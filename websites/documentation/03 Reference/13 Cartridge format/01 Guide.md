@@ -5,25 +5,29 @@ A [cartridge](/reference/glossary/#cartridge) is a ZIP with the site files at th
 The [cartridge lesson](/developers/cartridge/) shows how to put the files together. Both ZIPs below are complete examples you can inspect.
 
 > [!WARNING]
-> A valid cartridge can contain the files of an entry marked `draft.webt` or `unlisted.webt`. [Prepare a copy for sharing](/developers/cartridge/#prepare-the-folder) and remove anything private.
+> A valid cartridge can contain the files of an entry marked `draft.webt` or `unlisted.webt`. [Duplicate the site folder](/developers/cartridge/#prepare-the-folder) and remove anything private.
 
 ## Choose a format
 
 | Version | Manifest and contents |
 | --- | --- |
-| [Format 1 · ZIP](/assets/downloads/my-site.zip) | `"format": 1`. Omit the `plugins` key. Text, pictures, fonts, templates and CSS. |
+| [Format 1 · ZIP](/assets/downloads/my-site.zip) | `"format": 1`. Omit the `plugins` key. The site uses no plugins. |
 | [Format 2 · ZIP](/assets/downloads/my-site-plugin.zip) | `"format": 2` and a nonempty `plugins` array with no duplicates. The app lists the [plugins](/reference/glossary/#plugin) and asks for approval once for the whole project on each insertion. |
 
-Format 2 also supports browser scripts in the folder set by `templates.assets.dir` and audio and video files. Both formats allow a guide.
+Both formats accept a guide and JavaScript for the browser. Format 2 also accepts audio and video files.
 
 Install a [standalone plugin ZIP](/reference/write-a-plugin/#distribute-a-plugin) manually in an existing site.
 
 ### Share a site without plugins
 
-A site with just text, images and an HTML and CSS theme fits format 1. With an `.mp3` file or the [`reading.js` script](/features/templates-and-layouts/#respond-to-a-click-in-the-browser), **neither format works if the site has no plugins**. Format 1 rejects these files and format 2 requires at least one plugin.
+The **Guide** cartridge uses format 1. Its theme adds [a search field](/cookbook/search-articles/) with `_templates/assets/search.js`. This script runs in the visitor’s browser and reads the `webette.json` file webette creates at build time.
+
+When sharing a theme that uses the public model, set [`site.publicModel`](/reference/site-configuration/#site-and-collections) to `true` in `webette.config.ts`. Settings saved in `webette.settings.json` stay on your computer.
+
+If your site includes audio or video files and uses no plugins, you can share it in two ways.
 
 - To let someone **edit the site**, share the source folder in [a Git repository](/cookbook/open-from-git/) or a regular archive. Leave drafts, private data, `_public` and `.webette` out of the copy. The recipient extracts the folder, checks its origin and configuration, then uses **Folder → Choose a folder…**.
-- To let people **visit the site**, [prepare a public copy](/cookbook/publish-a-folder/#prepare-a-copy). Cartridge rules don’t limit the files the engine can publish.
+- To let people **visit the site**, [build and publish the site](/cookbook/publish-a-folder/). Cartridge rules don’t limit the files the engine can publish.
 
 ## Manifest
 
@@ -92,8 +96,8 @@ _templates/layout/not-found.hbs
 _templates/layout/access-forbidden.hbs
 ```
 
-- Both formats accept `.md`, `.txt`, `.webt`, `.hbs`, `.css`, `.woff2`, `.jpg`, `.jpeg`, `.png`, `.webp`, `.gif`, `.avif` and `.ico`.
-- In format 2, you can also use `.mp4`, `.webm`, `.mp3`, `.wav`, `.ogg`, `.flac`, `.m4a` and `.aac`. Supported SVG files are `_logo/icone.svg`, `_logo/logo.svg` and `_logo/symbole.svg`. Browser scripts must end in `.js`.
+- Both formats accept `.md`, `.txt`, `.webt`, `.hbs`, `.css`, `.woff2`, `.jpg`, `.jpeg`, `.png`, `.webp`, `.gif`, `.avif` and `.ico`. Browser scripts must end in `.js` and live in the theme folder set by `templates.assets.dir`.
+- In format 2, you can also use `.mp4`, `.webm`, `.mp3`, `.wav`, `.ogg`, `.flac`, `.m4a` and `.aac`. Supported SVG files are `_logo/icone.svg`, `_logo/logo.svg` and `_logo/symbole.svg`.
 - In each plugin folder under `_plugins`, include the module and its [README](/developers/plugin/#describe-the-plugin). You can also include `LICENSE.txt` and `NOTICE.txt`. Bundle any dependencies into the module before distribution.
 
 ## Site guide
@@ -132,7 +136,7 @@ The webette packaging command checks those four lines. If you use another tool, 
 
 ### Other reasons for rejection
 
-1. Check the top level and [required files](#files-to-include). Keep out `_public`, `_model`, hidden files, symbolic links and dependency folders.
+1. Check the top level and [required files](#files-to-include). Keep out `_public`, `.webette`, hidden files, symbolic links and dependency folders.
 2. Check names. Maximum 96 characters per component, 220 per path, 12 components. Two names differing only in case or the encoding of an accent will clash. Avoid [reserved names](/reference/names-and-addresses/#portable-names).
 3. Check the limits of 256 entries including folder records, 16 MiB compressed and 64 MiB uncompressed.
 4. Compare the [manifest](#manifest) with the [configuration](#site-configuration). If the app asks for an update, check the minimum engine version before inserting again.

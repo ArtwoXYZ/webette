@@ -14,11 +14,11 @@ The folder that holds everything you need to rebuild your site. In the course it
 
 ### Collection
 
-A group of entries in one folder. A portfolio might keep its work in `Projects`. The course uses the name `My collection`. [See the sample folders](/concept/start/#how-webette-reads-your-folders).
+A folder that groups entries. It can also contain other collections. You choose the folder name. In the course, `My collection` holds the entry `01 My entry`. [See the sample folders](/concept/start/#how-webette-reads-your-folders).
 
 ### Entry
 
-One item such as a project, a blog post or a contact page. Its folder holds its blocks. An entry can also [sit outside a collection](/concept/everything-is-a-folder/#create-my-page).
+A set of blocks in one folder. An entry can belong to a collection or [sit directly in the site folder](/concept/everything-is-a-folder/#create-my-page). A blog post or a portfolio project can each be an entry.
 
 ### Block
 
@@ -42,7 +42,7 @@ A file that gives webette an instruction. [Each .webt file](/reference/webette-f
 
 ### Draft
 
-An entry you can read in the preview that will be left out of the next public copy. [Put `draft.webt` in the entry](/features/draft-ignore-and-unlisted/#keep-a-draft). A cartridge can still include its files.
+An entry you can preview with **Test** that webette leaves out when you press **Build**. [Put `draft.webt` in the entry](/features/draft-ignore-and-unlisted/#keep-a-draft). A cartridge can still include its files.
 
 ### Unlisted
 
@@ -140,7 +140,7 @@ The process of generating site files. In the course, **Build** writes the result
 
 ### Publishing
 
-Sending the files meant for visitors to your web host. You can [prepare a copy](/cookbook/publish-a-folder/#prepare-a-copy) or publish directly from the app.
+Making a site available online. After a build, [upload the contents of `_public`](/cookbook/publish-a-folder/#upload-to-a-web-host) to your host or use the [**Publish** button](/cookbook/publish-a-folder/#publish-via-sftp) to send them over SFTP.
 
 ### SFTP
 
@@ -150,7 +150,11 @@ A protocol for transferring files over SSH. The app uses it to [publish to a ser
 
 ### Data model
 
-The description of the site that the engine builds from the folders. It brings together collections, entries, indexes and their blocks. [Explore the JSON files](/reference/model-and-history/#find-entries-and-indexes).
+The collections, entries, indexes and blocks webette gathers to build your pages. After **Build**, you can [inspect the model](/reference/model-and-history/#find-entries-and-indexes) in `.webette/build/model`.
+
+### Public model
+
+The site data webette gathers for plugins and themes, such as titles, tags and media names. When you [enable sharing](/reference/site-settings/#search-and-filters), visitors can read this data in [`webette.json`](/reference/model-and-history/#the-public-model).
 
 ### Plugin
 

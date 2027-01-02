@@ -4,19 +4,19 @@ L’[index](/fr/features/navigation-and-indexes/#presenter-une-collection) d’u
 
 ## Choisir les liens
 
-Prenons une collection nommée `Ma collection`. Elle contient le dossier `01 Mon entrée`. Dans l’un des blocs de texte de cette entrée, la ligne `## Mon intertitre` marque le début d’une section.
+Dans **Mon site**, ouvrez `Ma collection/01 Mon entrée/01 Texte.md`. La ligne `## Mon intertitre` précède le paragraphe qui explique comment mettre du texte en gras.
 
-Vous pouvez déjà pointer vers trois endroits différents. Créez une entrée `Liste de lecture` à côté de `Ma collection` et ajoutez-y le bloc `01 Liens.md`.
+Vous pouvez proposer un lien vers l’entrée entière, un autre vers ce paragraphe et un dernier vers la collection. Créez un dossier `Liste de lecture` à côté de `Ma collection`. Ajoutez-y un bloc de texte, `01 Liens.md`, et copiez ces trois lignes.
 
 ```md
 - [Lire la première entrée](collection: Ma collection, entry: Mon entrée)
-- [Aller à la deuxième partie](collection: Ma collection, entry: Mon entrée#Mon intertitre)
+- [Mettre du texte en gras](collection: Ma collection, entry: Mon entrée#Mon intertitre)
 - [Parcourir la collection](collection: Ma collection)
 ```
 
 <figure class="example">
   <div class="files"><b>Liste de lecture</b><span>01 Liens.md</span></div>
-  <div class="paper"><b>Liste de lecture</b><span class="sample-link">Lire la première entrée</span><span class="sample-link">Aller à la deuxième partie</span><span class="sample-link">Parcourir la collection</span></div>
+  <div class="paper"><b>Liste de lecture</b><span class="sample-link">Lire la première entrée</span><span class="sample-link">Mettre du texte en gras</span><span class="sample-link">Parcourir la collection</span></div>
   <figcaption>Aperçu de la liste. Sur votre site, ces trois liens ouvrent l’entrée, son intertitre et l’index de la collection.</figcaption>
 </figure>
 
@@ -27,10 +27,10 @@ Pour le deuxième lien, recopiez [l’intertitre du bloc](/fr/features/augmented
 Dans un bloc de texte du dossier `index` de l’accueil, ajoutez un lien vers votre liste.
 
 ```md
-Vous arrivez ici pour la première fois ? [Voici par où commencer](collection: root, entry: Liste de lecture).
+[Voir la liste de lecture](collection: root, entry: Liste de lecture)
 ```
 
-`root` indique à webette que l’entrée `Liste de lecture` se trouve à la racine du site, en dehors des collections.
+`root` indique à webette que l’entrée `Liste de lecture` se trouve directement dans le dossier du site, en dehors des collections.
 
 ## Vérifier les destinations
 

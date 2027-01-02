@@ -19,7 +19,7 @@ You’ve written an [entry](/reference/glossary/#entry). Is the page ready to pu
 
 With `draft.webt`, you can still open the entry in the preview when [drafts are included](/reference/site-settings/#preview). When you press **Build**, webette leaves out the entry. Even with the address, a visitor won’t be able to open its page in the new version of the site.
 
-Remove `draft.webt` when the entry is ready. Publish the site again to make the page available.
+When the entry is ready, remove `draft.webt`. Press **Build**, then [publish the site again](/cookbook/publish-a-folder/).
 
 > [!WARNING]
 > If an earlier version of this entry is already online, marking your local copy as a draft leaves the old page on the server. Check which files will be removed when you next publish.
@@ -37,9 +37,9 @@ In this example, both entries are published. You want to keep the second page on
 
 Try this with an entry that’s already public. Open it in the preview and copy its address. Add an empty `unlisted.webt` file to the entry folder. The link disappears from the list.
 
-Paste the address into your browser. The page still opens. To put the link back in the listing, remove `unlisted.webt`.
+Paste the address into your browser. The page still opens. If you’ve turned on [sharing for search and filters](/reference/site-settings/#search-and-filters), the entry also disappears from `webette.json`.
 
-After publishing, share the page’s address on your live site. The preview address only works on your computer.
+To share the page, build and publish your site. Send your readers the page’s address on the live site. To restore the link in the listing, remove `unlisted.webt`, then build and publish again.
 
 > [!WARNING]
 > This page is public. Anyone with the address can pass it on. Links you wrote in the text still work too.

@@ -1,10 +1,10 @@
 # Afficher les médias dans un thème
 
-Un [bloc](/fr/reference/glossary/#bloc) image, audio ou vidéo a une adresse publique. Le thème décide s’il faut l’afficher, à quelle taille et à quelle place. Les exemples ci-dessous utilisent la liste `blocks` d’une entrée.
+Dans le dossier d’une entrée, chaque fichier image, audio ou vidéo forme un [bloc](/fr/reference/glossary/#bloc). Pour afficher ces médias, votre [thème](/fr/reference/glossary/#theme) parcourt la liste `blocks` de l’entrée. Le champ `type` indique de quel média il s’agit et `route` donne l’adresse de son fichier sur le site.
 
-## Afficher une photo une seule fois
+## Afficher une image une seule fois
 
-Une photo présente dans le dossier peut déjà apparaître entre deux paragraphes grâce au [lien Markdown](/fr/features/images/#placer-la-photo-dans-le-texte). webette marque alors le bloc image avec `content.meta.renderedInline`.
+Si vous avez [inséré une image dans un bloc de texte](/fr/features/images/#placer-l-image-dans-le-texte), elle fait déjà partie du HTML du texte. webette donne alors la valeur `true` à `content.meta.renderedInline` sur le bloc image.
 
 Dans la boucle, testez ce champ avant d’appeler le [helper image](/fr/reference/template-helpers/#images-et-assets).
 
@@ -18,9 +18,9 @@ Dans la boucle, testez ce champ avant d’appeler le [helper image](/fr/referenc
 {{/each}}
 ```
 
-Cette boucle ne traite que les photos. Pour garder également les textes et les lecteurs, reprenez la condition sur `renderedInline` dans la branche `image` de votre [partial](/fr/developers/templates/#creer-un-partial).
+Cette boucle affiche uniquement les images qui ne figurent pas déjà dans le texte. Pour garder également les textes et les lecteurs, reprenez la condition sur `renderedInline` dans la branche `image` de votre [partial](/fr/developers/templates/#creer-un-partial).
 
-Ce marquage vaut pour l’entrée en cours. Si **Mon autre entrée** [reprend la photo de **Mon entrée**](/fr/features/reuse-a-block/#dans-un-texte), la photo peut toujours s’afficher seule sur sa page d’origine.
+Ce marquage vaut pour l’entrée en cours. Si **Mon autre entrée** [réutilise l’image de **Mon entrée**](/fr/features/reuse-a-block/#dans-un-texte), l’image peut toujours s’afficher seule sur sa page d’origine.
 
 ## Générer les tailles d’image
 
@@ -34,7 +34,7 @@ Ce marquage vaut pour l’entrée en cours. Si **Mon autre entrée** [reprend la
 },
 ```
 
-Relancez le build. Inspectez `content.variants` sur le bloc pour retrouver les tailles produites. Une variante peut reprendre l’original si l’image est déjà assez petite. [Largeurs et formats disponibles](/fr/reference/media-settings/#images).
+Relancez la génération et ouvrez [les données du bloc](/fr/reference/model-and-history/#blocs). Avec la capture de la console de 1 060 pixels, vous trouverez dans `content.variants` une variante `medium` de 960 pixels. La variante `large` reprend l’original, car sa largeur est déjà inférieure à 1 440 pixels. [Largeurs et formats disponibles](/fr/reference/media-settings/#images).
 
 ## Ajouter les contrôles au thème
 
@@ -76,10 +76,10 @@ Dans le thème du cours, créez `_templates/assets/entretien.fr.vtt` en UTF-8. G
 WEBVTT
 
 00:00:00.500 --> 00:00:02.500
-Où avez-vous semé le basilic ?
+Où faut-il placer la vidéo ?
 
 00:00:03.000 --> 00:00:05.000
-Dans la cuisine, près de la fenêtre.
+Dans le dossier de l’entrée.
 ```
 
 Dans la branche `video` de la boucle, remplacez la balise `<video>…</video>` par ce lecteur. La condition réserve la piste à la vidéo dont `route` correspond à l’entretien.

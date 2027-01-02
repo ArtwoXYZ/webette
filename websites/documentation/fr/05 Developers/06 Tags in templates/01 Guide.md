@@ -1,19 +1,17 @@
 # Afficher les tags et les dates
 
-Le [fichier tag.webt](/fr/reference/webette-files/#tag-webt) d’une entrée fournit une liste de mots. Le template peut les afficher tels quels ou faire de chaque tag un lien.
+Le fichier [`tag.webt`](/fr/reference/webette-files/#tag-webt) d’une entrée contient ses [tags](/fr/reference/glossary/#tag). Le template peut les afficher tels quels ou faire de chaque tag un lien vers la liste des entrées qui le partagent.
 
-Prenons une collection `Ma collection` et l’entrée `01 Mon entrée`. Les exemples utilisent `_templates/layout/entry.hbs` pour la page de l’entrée. Si votre thème a choisi un autre fichier, cherchez son nom dans [`templates.default.layout`](/fr/reference/site-configuration/#templates-et-assets).
-
-Dans le dossier de l’entrée, créez `tag.webt` avec ces deux lignes.
+Dans **Mon site**, ouvrez le dossier `Ma collection/01 Mon entrée`. Créez `tag.webt` avec ces deux lignes.
 
 ```text
-semis
-cuisine
+texte
+markdown
 ```
 
 ## Afficher les tags
 
-Dans `_templates/layout/entry.hbs`, placez cette boucle juste après le titre `</h1>`.
+Ouvrez le layout des entrées. Dans **Mon site**, il s’agit de `_templates/layout/entry.hbs`. Pour un autre thème, vérifiez le chemin indiqué dans [`templates.default.layout`](/fr/reference/site-configuration/#templates-et-assets). Placez cette boucle juste après le titre, sous `</h1>`.
 
 ```hbs
 {{#each entry.tags}}
@@ -21,7 +19,7 @@ Dans `_templates/layout/entry.hbs`, placez cette boucle juste après le titre `<
 {{/each}}
 ```
 
-Dans l’aperçu, ouvrez **Ma collection**, puis **Mon entrée**. Vous devez lire **#semis #cuisine** sous le titre. Pour afficher les tags sans en faire des liens, cette boucle suffit.
+Dans l’aperçu, ouvrez **Ma collection**, puis **Mon entrée**. Vous devez lire **#texte #markdown** sous le titre. Pour afficher les tags sans en faire des liens, cette boucle suffit.
 
 ## Créer les pages de tags
 
@@ -65,11 +63,11 @@ Dans le layout de l’entrée, remplacez la boucle précédente par celle-ci.
 {{/each}}
 ```
 
-Relancez **Test** et cliquez sur **#semis**. Vous arrivez sur `/ma-collection/tag/semis/`, qui liste les entrées de cette collection.
+Relancez **Test** et cliquez sur **#texte**. Vous arrivez sur `/ma-collection/tag/texte/`, qui liste les entrées de cette collection portant le tag `texte`.
 
-Pour réunir toutes les collections, ouvrez `/tag/semis/`. Les index sont `/ma-collection/tag/` et `/tag/`.
+Pour retrouver les entrées de toutes les collections qui portent ce tag, ouvrez `/tag/texte/`. Les index de tous les tags se trouvent à `/ma-collection/tag/` pour la collection et à `/tag/` pour le site.
 
-Par exemple, une entrée porte les tags `C#` et `C++`. Si ce sont les deux seuls tags du site, les liens locaux se terminent par `/tag/c/` et `/tag/c-2/`. Le tri des libellés place `C#` en premier. Gardez `tagRoute` pour construire les liens, car un autre tag peut modifier cette attribution.
+Gardez le helper `tagRoute` pour les liens. Si deux tags donnent le même [slug](/fr/reference/glossary/#slug), webette ajoute un numéro à l’un des deux pour leur donner des adresses distinctes.
 
 Les [entrées non listées](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse) restent absentes des listes. Pour limiter les pages générées, consultez [la configuration des tags](/fr/reference/site-configuration/#tags).
 
@@ -84,7 +82,7 @@ Avec les réglages par défaut, `{{tagRoute this}}` renvoie à la page du tag da
 }
 ```
 
-Le lien **#semis** pointe maintenant vers `/tag/semis/`. Désactiver `collectionTag` change aussi la destination implicite. En revanche, `{{tagRoute this ../collection}}` demande explicitement la page locale si la collection est fournie.
+Le lien **#texte** pointe maintenant vers `/tag/texte/`. Désactiver `collectionTag` change aussi la destination implicite. En revanche, `{{tagRoute this ../collection}}` demande explicitement la page locale si la collection est fournie.
 
 ### Garder uniquement les pages de chaque collection
 
@@ -97,7 +95,7 @@ Si vous préférez les pages locales, remplacez le champ `tags` par celui-ci.
 }
 ```
 
-Une entrée à la racine n’appartient à aucune collection. Ses tags n’ont donc plus de page. Dans la boucle du layout, `@root.tagPagesEnabled` indique si les pages de tags sont activées pour cette entrée. Testez aussi la présence de `@root.collection` avant de créer le lien.
+Une entrée hors collection, comme **Contact**, n’a alors plus de page pour ses tags. Dans la boucle du layout, `@root.tagPagesEnabled` indique si les pages de tags sont activées pour cette entrée. Testez aussi la présence de `@root.collection` avant de créer le lien.
 
 ```hbs
 {{#each entry.tags}}
@@ -111,15 +109,15 @@ Une entrée à la racine n’appartient à aucune collection. Ses tags n’ont d
 {{/each}}
 ```
 
-Avec ce réglage, le tag **#semis** ouvre `/ma-collection/tag/semis/` depuis **Mon entrée**. Sur une entrée à la racine, le même tag apparaît en texte simple.
+Avec ce réglage, le tag **#texte** ouvre `/ma-collection/tag/texte/` depuis **Mon entrée**. Sur la page de **Contact**, le même tag apparaît en texte simple.
 
 ## Fixer une date
 
 Le moteur mémorise la première génération et la dernière modification. Pour reprendre une entrée plus ancienne, [installez le plugin de dates](/fr/features/plugins/#installer-un-plugin).
 
 1. Dans `Ma collection/01 Mon entrée`, créez `created.webt` contenant uniquement `2025-03-08`.
-2. Si vous connaissez la date de révision, écrivez-la dans `updated.webt`. Exemple avec l’heure et le fuseau, `2025-03-15T12:30:00+01:00`. La révision doit être postérieure ou égale à la publication.
-3. Dans `_templates/layout/entry.hbs`, ajoutez cette ligne sous le titre, puis relancez le build.
+2. Si vous connaissez la date de révision, écrivez-la dans `updated.webt`. Vous pouvez préciser l’heure et le décalage par rapport à UTC, par exemple `2025-03-15T12:30:00+01:00`. La révision doit être postérieure ou égale à la publication.
+3. Dans `_templates/layout/entry.hbs`, ajoutez cette ligne sous le titre, puis générez le site.
 
 ```hbs
 <time datetime="{{entry.createdAt}}">{{formatDate entry.createdAt dateStyle="long"}}</time>
@@ -127,6 +125,6 @@ Le moteur mémorise la première génération et la dernière modification. Pour
 
 Vérifiez la date sur l’entrée et la valeur `createdAt` dans [son fichier JSON](/fr/reference/model-and-history/#retrouver-les-entrees-et-les-index).
 
-Une date sans heure vaut minuit UTC. Selon le fuseau de l’ordinateur du build, la date affichée peut tomber la veille. Pour une heure locale précise, indiquez le décalage comme pour la révision.
+Une date sans heure vaut minuit UTC. Selon le fuseau horaire de l’ordinateur qui génère le site, la date affichée peut tomber la veille. Pour une heure locale précise, indiquez le décalage comme pour la révision.
 
 Ces dates servent au tri et au sitemap. Retirez le fichier correspondant pour retrouver la date automatique.

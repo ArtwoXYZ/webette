@@ -19,7 +19,7 @@ To let webette choose every time, [set the port to 0](/reference/site-settings/#
 
 Open the entry folder. Look for a file named exactly `draft.webt` alongside the blocks. Putting that file in the collection leaves its entries public. The `unlisted.webt` marker [removes the link from listings](/features/draft-ignore-and-unlisted/#share-a-page-by-address) and keeps the page accessible.
 
-Prepare a fresh copy and make sure it has no folder for that entry. If an earlier version is already online, [replace it on the host](/cookbook/publish-a-folder/#check-the-live-site) and check the old address.
+Press **Build** and check that the entry’s folder is gone from `_public`. If the page was already online, [publish the site again](/cookbook/publish-a-folder/#check-the-live-site) and check the old address. When uploading by hand, you may need to remove the old folder on your host.
 
 ## A page is missing from the menu
 
@@ -50,15 +50,21 @@ If the file exists, check the [template settings in the app](/reference/site-set
 
 Start with the **Build** log. Look for the plugin name and its first error. If you use a cartridge, you can send this message to its author.
 
-If you develop the site, open the [local model](/reference/model-and-history/#find-entries-and-indexes). The copy prepared by **Host** excludes this folder.
+Press **Build**, then open the [local model](/reference/model-and-history/#find-entries-and-indexes) to check what the plugin added.
 
-1. Check the path in `plugins`. In `_public/_model/site.json`, look for the plugin’s ID (`pluginId`) in the `plugins` list.
+1. Check the path in `plugins`. In `.webette/build/model/site.json`, look for the plugin’s ID (`pluginId`) in the `plugins` list.
 2. If it’s missing, [check the README and the module](/reference/write-a-plugin/#load-a-plugin). The app may accept a ZIP even though the engine skips a plugin with an incomplete README.
 3. If present, check [when the hook runs](/reference/write-a-plugin/#hook-order). In particular, `onBuilt` does not run during **Test**.
 
 ## A cartridge is rejected
 
 Choose the original ZIP without extracting or repacking it inside an extra folder. If it’s your own ZIP, [check the format and limits](/reference/cartridge-format/#rejected-zip).
+
+## My changes are missing from the live site
+
+**Test** shows your latest edits. **Publish** sends the files from the last build. If you’ve edited anything since, press **Stop** to close the preview, then **Build** and [publish the site again](/cookbook/publish-a-folder/).
+
+If webette asks you to rebuild a site you already built, check that you have the right site open. Adding, editing or removing a file directly in `_public` can also block the upload. Make your changes in the original blocks and rebuild.
 
 ## The published site lost its styles
 

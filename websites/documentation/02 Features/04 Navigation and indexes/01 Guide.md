@@ -2,7 +2,7 @@
 
 The **menu** links to different parts of the site. A **[collection index](/reference/glossary/#index)** is a page that lists the entries in one collection.
 
-On a portfolio, for example, the menu might include a “Projects” link. Following it opens a page that introduces the collection and lists the projects.
+In **My site**, follow the **My collection** link on the home page to open the collection index. You’ll find one link for each entry.
 
 ## Introduce a collection
 

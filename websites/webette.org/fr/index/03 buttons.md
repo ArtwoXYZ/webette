@@ -1,15 +1,15 @@
 ## Les boutons de la console
 
-La console vous sert à voir et à publier le site. Vous continuez à écrire et à retoucher vos images avec vos outils habituels. Appuyez sur les trois touches ci-dessous pour voir ce qu’elles font.
+Vous écrivez vos textes et retouchez vos images avec vos outils habituels. Cliquez sur les boutons ci-dessous pour voir à quoi sert la console webette.
 
 ### [Test](/assets/images/app-test-fr.jpg "La touche Test devient Stop. Choisissez « Site web » pour ouvrir l’aperçu dans votre navigateur.")
 
-Appuyez sur **Test**, puis sur **Site web**. L’aperçu s’ouvre dans le navigateur et s’actualise chaque fois que vous enregistrez un fichier.
+Appuyez sur **Test**, puis sur **Site web**. L’aperçu s’actualise à chaque enregistrement. Vous pouvez même y relire vos brouillons sans toucher à la dernière génération.
 
 ### [Générer](/assets/images/app-build-fr.jpg "Cliquez sur « Ouvrir le dossier » pour voir les fichiers de votre site dans _public.")
 
-Fermez l’aperçu avec **Stop**, puis appuyez sur **Générer**. webette rassemble les pages HTML, les images et les styles dans le dossier `_public`.
+Cliquez sur **Stop**, puis sur **Générer**. webette crée votre site sans les brouillons. Vous pouvez envoyer tout le contenu du dossier `_public` à votre hébergeur.
 
-### [Publier](/assets/images/app-host-fr.jpg "« Préparer une copie » enregistre le site sur votre ordinateur. Vous pourrez choisir un hébergeur plus tard.")
+### [Publier](/assets/images/app-host-fr.jpg "Publiez le site par SFTP ou rétablissez la version précédente.")
 
-Préparez une copie à envoyer à votre hébergeur. Si votre serveur est configuré pour webette, vous pouvez aussi publier directement par SFTP.
+Si votre serveur est configuré pour webette, cliquez sur **Publier** pour envoyer la dernière génération par SFTP. Vous pouvez vérifier les changements avant de confirmer l’envoi.

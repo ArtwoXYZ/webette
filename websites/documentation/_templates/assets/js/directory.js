@@ -12,9 +12,9 @@ const contents = [
       { course: true, en: "Build a site", fr: "Construire un site",
         pages: ["the-webette-model", "first-site", "templates", "plugin", "cartridge"] },
       { en: "Adapt a theme", fr: "Adapter un thème",
-        pages: ["templates-and-layouts", "change-the-home-page", "media-in-templates", "collection-assets", "tags-in-templates"] },
+        pages: ["templates-and-layouts", "change-the-home-page", "media-in-templates", "collection-assets", "tags-in-templates", "search-articles"] },
       { en: "Use a plugin", fr: "Intégrer un plugin",
-        pages: ["plugins", "offer-an-rss-feed", "search-articles"] },
+        pages: ["plugins", "offer-an-rss-feed"] },
     ],
   },
   {

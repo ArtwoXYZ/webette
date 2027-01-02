@@ -54,11 +54,11 @@ export default {
 | --- | --- |
 | `"none"` | Refuse to replace it. |
 | `"replace-all"` | Built-in default. Prepare the new version alongside it, then switch folders on success. |
-| `"replace-files"` | Update files in place after rendering and remove obsolete output. Previews also use this mode. |
+| `"replace-files"` | Update files in place after rendering and remove obsolete output. |
 
-[Plugins that create output](/reference/write-a-plugin/#ongeneratepages) must register their files to keep them through cleanup.
+**Test** creates its own temporary folder in `.webette` even if `overwrite` is `"none"`. **Publish** uses the files from the last build in the folder named by `build.outputDirName`.
 
-These choices apply to local build output. In the app, [Prepare a copy](/cookbook/publish-a-folder/#prepare-a-copy) creates a new subfolder. The [`buildPublic` function](/reference/command-line/#prepare-a-public-copy-with-bun) requires a destination that doesn’t exist yet.
+The folder chosen with `logging.dirName` also holds the local model (`build/model`), the last build’s inventory (`build/files.json`) and model-only exports (`export`). If you change this setting, [move your history too](/reference/model-and-history/#move-to-another-computer).
 
 ## Other build options
 
@@ -69,6 +69,6 @@ These choices apply to local build output. In the app, [Prepare a copy](/cookboo
 
 ## Why is the port 4173?
 
-In a clone, [the repository’s tool file](https://tangled.org/artwo.xyz/webette/blob/main/packages/engine/webette.tool.ts) selects `4173`, a `300` ms delay for grouping edits and `replace-files`. It enables both server files.
+In a clone, [the repository’s tool file](https://tangled.org/artwo.xyz/webette/blob/main/packages/engine/webette.tool.ts) selects `4173`, a `300` ms delay for grouping edits and `replace-files`. The Apache and Nginx options are off.
 
 [App settings](/reference/site-settings/#where-are-my-choices-saved) can override the corresponding values for one site. [CLI](/reference/glossary/#cli) flags take precedence for one command.

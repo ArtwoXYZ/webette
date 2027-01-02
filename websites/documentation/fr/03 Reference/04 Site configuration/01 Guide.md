@@ -1,13 +1,13 @@
 # webette.config.ts
 
-`webette.config.ts` décrit un site. Il associe ses templates aux pages, active les plugins et détermine comment classer les entrées. Ce fichier se trouve à la racine du site, à côté des dossiers de contenu.
+Le fichier `webette.config.ts` se trouve dans le [dossier du site](/fr/reference/glossary/#dossier-du-site), à côté de vos collections. Il permet de choisir les templates de chaque type de page, d’activer des plugins et de régler l’ordre des entrées.
 
 > [!WARNING]
-> Le moteur charge ce fichier TypeScript à chaque [build](/fr/reference/glossary/#build). Il peut exécuter du code sur votre ordinateur. Lisez-le avant de lancer un site reçu de quelqu’un.
+> Le moteur charge ce fichier TypeScript à chaque [génération](/fr/reference/glossary/#build). Il peut exécuter du code sur votre ordinateur. Lisez-le avant de lancer un site reçu de quelqu’un.
 
 ## Fichier minimal
 
-Le fichier exporte un objet par défaut. Cet exemple utilise un thème rangé dans `_templates`. Chaque chemin de `default` doit correspondre à un fichier de votre thème.
+Le fichier commence ici par `export default` suivi d’un objet. Dans **Mon site**, `templates.root` indique le dossier `_templates`. Les chemins de `templates.default` partent de ce dossier. Chaque chemin doit correspondre à un fichier du thème.
 
 Pour créer ces fichiers en partant de zéro, suivez [la deuxième leçon de développement](/fr/developers/first-site/).
 
@@ -40,10 +40,11 @@ Les exemples suivants ajoutent des **champs à cet objet**. Pour insérer un cha
 | --- | --- |
 | `site.title`, `site.lang` | Valeurs par défaut `"My Webette site"` et `"en"`. Accessibles dans les templates avec `{{site.title}}` et `{{site.lang}}`. |
 | `site.url` | [Adresse publique du site](/fr/features/sitemap-and-server-settings/#adresse-publique), par exemple `"https://example.org"`. |
+| `site.publicModel` | `false` par défaut. Avec `true`, le thème peut lire le [modèle public](/fr/reference/model-and-history/#le-modele-public) dans `/webette.json`. La [case à cocher de la console](/fr/reference/site-settings/#recherche-et-filtres) règle cette même option. |
 | `site.author` et champs personnels | Disponibles dans les templates. Gardez les mots de passe et jetons hors du modèle. |
 | `collections` | Règles par dossier. La clé ou son champ `path` correspond au chemin relatif avec son préfixe numérique éventuel. |
 
-Pour servir le dossier `Ma collection` à l’adresse `/journal/`, donnez-lui un nom et un slug explicites. Les adresses de ses entrées changent aussi. Pour modifier uniquement un intitulé, utilisez [`name.webt`](/fr/features/names-and-descriptions/#changer-le-titre).
+Pour donner à `Ma collection` le titre **Journal** et l’adresse `/journal/` sans renommer son dossier, ajoutez cette règle. Les adresses de ses entrées changeront aussi. Pour modifier uniquement un intitulé, utilisez [`name.webt`](/fr/features/names-and-descriptions/#changer-le-titre).
 
 ```ts
 "collections": {
@@ -51,9 +52,11 @@ Pour servir le dossier `Ma collection` à l’adresse `/journal/`, donnez-lui un
 },
 ```
 
-Pour choisir une autre adresse sans toucher au slug, ajoutez `"route": "archives"` à la règle de `journal`. La collection garde le slug `journal` et passe à `/archives/`. Donner aussi `"route": "archives"` à une autre collection au même niveau créerait un conflit.
+Le champ `path` indique le dossier à lire et `name` donne son nom à la collection. Le [slug](/fr/reference/glossary/#slug), ici `journal`, sert à construire son adresse. Vous le retrouverez aussi dans les règles de tri.
 
-Pour une **entrée**, il n’existe pas de champ `route` à régler dans ce fichier. Son adresse suit celle de sa collection et le [slug de son dossier](/fr/reference/names-and-addresses/#calcul-du-slug). Ainsi `01 Mon entrée` est maintenant à `/archives/mon-entree/`.
+Pour choisir une autre adresse sans modifier le slug, ajoutez `"route": "archives"` à cette règle. La collection garde le slug `journal` et passe à `/archives/`. Réservez cette adresse à une seule collection au même niveau.
+
+Pour une **entrée**, il n’existe pas de champ `route` à régler dans ce fichier. Son adresse suit celle de sa collection et le [slug de son dossier](/fr/reference/names-and-addresses/#calcul-du-slug). Avec la règle ci-dessus, la page de `01 Mon entrée` se trouve à `/journal/mon-entree/`. Si vous ajoutez le champ `route`, elle passe à `/archives/mon-entree/`.
 
 ## Tri
 
@@ -79,7 +82,7 @@ Les chemins de `default` sont relatifs à `templates.root`. Sans configuration d
 
 [Le fichier minimal](#fichier-minimal) utilise `_templates`. Son `wrapper` contient le document HTML, `layout` affiche les entrées, `index` les listes. `notFound` correspond à une page introuvable et `accessForbidden` à un accès refusé.
 
-`templates.assets` copie le contenu de `_templates/assets`. Le [helper `asset`](/fr/reference/template-helpers/#images-et-assets) utilise `publicBase` pour former les URL. `templates.custom` [affecte un layout à un index ou à une entrée](/fr/reference/template-context/#choix-du-layout).
+Dans cet exemple, `templates.assets.dir` indique à webette de copier le contenu de `_templates/assets`. Le [helper `asset`](/fr/reference/template-helpers/#images-et-assets) utilise `publicBase` pour former les URL. `templates.custom` [affecte un layout à un index ou à une entrée](/fr/reference/template-context/#choix-du-layout).
 
 ## Markdown et médias
 
@@ -144,10 +147,10 @@ Par défaut, `tagRoute` utilise la collection en cours quand `collectionTag` est
 
 ## Priorité des réglages
 
-Un fichier absent laisse les valeurs par défaut. Une erreur de syntaxe ou un export invalide interrompt le build.
+Un fichier absent laisse les valeurs par défaut. Une erreur de syntaxe ou un export invalide interrompt la génération.
 
 Si un changement reste sans effet, vérifiez les [choix enregistrés par l’application](/fr/reference/site-settings/#ou-sont-enregistres-mes-choix). Pour le port ou le dossier de sortie, consultez la [configuration de l’outil](/fr/reference/tool-configuration/#quel-fichier-est-lu).
 
-Par exemple, `site.title` vaut « Mon site » ici et « Mes semis » dans `webette.settings.json`. Le template affiche **Mes semis**. Remettre le titre par défaut dans l’application lui rend la valeur **Mon site**.
+Si `site.title` vaut « Mon site » dans `webette.config.ts` et « Mon premier site » dans `webette.settings.json`, le template affiche **Mon premier site**. Pour retrouver **Mon site**, ouvrez **Informations du site** dans la console et choisissez **Par défaut**. Cette action rétablit tous les réglages de la rubrique.
 
 Pour le port, la première valeur vient de `webette.tool.ts`. S’il indique `4173` et que l’application a enregistré `4200`, **Test** demande `4200`. La commande `serve ../mon-site --port 4300` demande `4300` pour ce lancement. Le prochain **Test** demandera à nouveau `4200`.

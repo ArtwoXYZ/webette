@@ -1,12 +1,12 @@
 # Réglages des médias
 
-Dans `webette.config.ts`, `images`, `audio` et `video` sont au [même niveau que `site`](/fr/reference/site-configuration/#fichier-minimal). Dans un template, utilisez `route` pour un lien public. Le champ `path` désigne le fichier sur l’ordinateur du build.
+Dans `webette.config.ts`, `images`, `audio` et `video` sont au [même niveau que `site`](/fr/reference/site-configuration/#fichier-minimal). Dans un template, utilisez `route` pour un lien public. Le champ `path` indique où se trouve le fichier dans le dossier du site.
 
-Pour afficher un média dans un thème, consultez [la boucle qui rend les images](/fr/developers/media-in-templates/#afficher-une-photo-une-seule-fois) ou [les lecteurs audio et vidéo](/fr/developers/media-in-templates/#ajouter-les-controles-au-theme).
+Pour afficher un média dans un thème, consultez [la boucle qui affiche les images](/fr/developers/media-in-templates/#afficher-une-image-une-seule-fois) ou [les lecteurs audio et vidéo](/fr/developers/media-in-templates/#ajouter-les-controles-au-theme).
 
 ## Images
 
-Les extensions reconnues sont `.jpg`, `.jpeg`, `.png`, `.gif`, `.webp`, `.avif`, `.svg`, `.ico` et `.apng`. Par défaut webette copie la source dans `assets/images`.
+Les extensions reconnues sont `.jpg`, `.jpeg`, `.png`, `.gif`, `.webp`, `.avif`, `.svg`, `.ico` et `.apng`. Par défaut, webette copie le fichier d’origine dans `assets/images`.
 
 Le [bloc](/fr/reference/glossary/#bloc) contient sa taille, son type et, si disponibles, ses dimensions dans `content.meta`.
 
@@ -30,18 +30,18 @@ Voici les valeurs par défaut, avec un seul changement. `requiresImageEngine: tr
 | `format` | `webp`, `jpeg`, `png` ou `avif` pour les images converties. |
 | `quality` | De 1 à 100. Le résultat dépend de l’encodeur. |
 | `fit` | `cover` recadre, `contain` complète le cadre, `fill` étire. `inside` et `outside` conservent les proportions et adaptent les dimensions. |
-| `outputDir` | Dossier des images dans le résultat du build. |
+| `outputDir` | Dossier des images dans le site généré. |
 | `reencodeDefault` | Avec `true`, la version `default` est aussi convertie, à sa taille d’origine. |
 
 ## Choisir une variante
 
-Pour la photo `02 Photo.jpg`, vérifiez le tableau `content.variants` du [bloc image](/fr/reference/model-and-history/#blocs). Chaque élément indique `name`, `route` et les dimensions disponibles.
+Pour l’image `02 Image.jpg`, vérifiez le tableau `content.variants` du [bloc image](/fr/reference/model-and-history/#blocs). Chaque élément indique `name`, `route` et les dimensions disponibles.
 
 Dans la boucle sur les blocs, demandez la variante explicitement.
 
 ```hbs
 {{#if (eq type "image")}}
-  {{image this variant="medium" alt="Trois pots près de la fenêtre"}}
+  {{image this variant="medium" alt="La console webette"}}
 {{/if}}
 ```
 
@@ -62,7 +62,7 @@ Ces deux réglages ont des rôles différents. Le champ `images` à la racine de
 "images": { "requiresImageEngine": true },
 ```
 
-Pour une photo de 880 pixels de large, `{{imageSrc this}}` donne alors l’adresse de la variante `small` de 480 pixels. `{{imageSrc this variant="default"}}` redonne l’adresse de la version pleine taille. Si une variante demandée manque, le helper essaie la préférence du thème, puis l’adresse du bloc.
+Pour la capture de la console de 1 060 pixels de large, `{{imageSrc this}}` donne alors l’adresse de la variante `small` de 480 pixels. `{{imageSrc this variant="default"}}` redonne l’adresse de la version pleine taille. Si une variante demandée manque, le helper essaie la préférence du thème, puis l’adresse du bloc.
 
 ### Comprendre un résultat inattendu
 
@@ -73,9 +73,9 @@ Une petite source (`source-too-small`), des dimensions inconnues (`dimensions-un
 Si vous lisez `sharp-missing`, le moteur n’a pas pu charger Sharp sur l’ordinateur qui génère le site.
 
 - Dans l’application, les composants natifs de Sharp accompagnent normalement le téléchargement. Vérifiez que vous avez la version complète pour votre système et votre processeur. Si le message persiste, [joignez l’avertissement du journal](/fr/reference/logging/#signaler-un-probleme) à votre signalement.
-- Avec la CLI du dépôt, relancez `bun install --frozen-lockfile` depuis `webette` sur la machine du build, puis redémarrez l’aperçu. Vérifiez `content.variants` avec une photo plus large que 960 pixels.
+- Avec la CLI du dépôt, relancez `bun install --frozen-lockfile` depuis `webette` sur l’ordinateur qui génère le site, puis redémarrez l’aperçu. Vérifiez `content.variants` avec une photo plus large que 960 pixels.
 
-Pour placer la photo dans le texte, suivez [Ajouter une photo](/fr/features/images/#placer-la-photo-dans-le-texte).
+Pour insérer l’image entre deux paragraphes, suivez [Ajouter une image](/fr/features/images/#placer-l-image-dans-le-texte).
 
 > [!WARNING]
 > Même si le thème affiche une image réduite, l’original copié dans `assets/images` peut rester accessible. Vérifiez ses métadonnées, en particulier les coordonnées GPS. Si vous voulez les garder privées, utilisez une copie de la photo sans ces données avant la génération.

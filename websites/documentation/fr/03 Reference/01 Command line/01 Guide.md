@@ -6,7 +6,7 @@ L’application webette et la [CLI](/fr/reference/glossary/#cli) utilisent le m�
 
 [Installez Git et Bun et récupérez le dépôt](/fr/developers/first-site/#installer-le-moteur). Placez le terminal dans `webette`.
 
-Les commandes supposent que le dossier du site s’appelle `mon-site` et se trouve à côté du dépôt `webette`. C’est la disposition du [premier site du parcours Développement](/fr/developers/first-site/).
+Dans les exemples, les dossiers `webette` et `mon-site` se trouvent [côte à côte](/fr/developers/first-site/#installer-le-moteur). Vous lancez la commande depuis `webette`. Le chemin `../mon-site` indique à webette de remonter d’un dossier, puis d’ouvrir `mon-site`.
 
 Remplacez `../mon-site` par le chemin de votre dossier pour travailler sur un autre site. Si le chemin comporte des espaces, entourez-le de guillemets. Sans chemin, `serve` et `build` utilisent le dossier courant.
 
@@ -16,7 +16,7 @@ Remplacez `../mon-site` par le chemin de votre dossier pour travailler sur un au
 bun run packages/engine/src/cli.ts serve ../mon-site --port 0
 ```
 
-Ouvrez l’adresse affichée. Enregistrez une modification pour actualiser la page. **Ctrl+C** arrête le serveur.
+Ouvrez l’adresse affichée dans le terminal. Dans `mon-site/index/01 Accueil.md`, modifiez la phrase de bienvenue et enregistrez le fichier. La page d’accueil s’actualise dans votre navigateur. Pour arrêter le serveur, appuyez sur **Ctrl+C** dans le terminal.
 
 | Option de `serve` | Effet |
 | --- | --- |
@@ -27,7 +27,7 @@ Ouvrez l’adresse affichée. Enregistrez une modification pour actualiser la pa
 
 Sur un réseau de confiance, combinez `--share` et `--no-include-drafts` pour montrer un travail en cours. Les [entrées marquées `unlisted.webt`](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse) restent accessibles par leur adresse.
 
-Même avec `--share`, le serveur d’aperçu refuse les requêtes vers `/_model/`, y compris depuis un autre appareil. Cette protection concerne le serveur de webette. Si vous déposez `_public` tel quel chez un hébergeur, celui-ci peut servir les fichiers JSON.
+`serve` utilise un dossier temporaire dans `.webette`. Vos essais laissent la dernière génération dans `_public` intacte. Si vous avez [activé le partage](/fr/reference/site-settings/#recherche-et-filtres), l’aperçu permet aussi de consulter `/webette.json`.
 
 ## Générer le site
 
@@ -35,7 +35,11 @@ Même avec `--share`, le serveur d’aperçu refuse les requêtes vers `/_model/
 bun run packages/engine/src/cli.ts build ../mon-site
 ```
 
-Le build complet écrit par défaut dans `../mon-site/_public`, exclut les brouillons et appelle [onBuilt](/fr/reference/write-a-plugin/#onbuilt) si un plugin le définit. Le dossier contient les pages et le modèle local. Pour publier sans la console webette, [préparez une copie avec Bun](#preparer-une-copie-publique-avec-bun).
+webette crée les fichiers prêts à mettre en ligne dans `../mon-site/_public`. La page de **Mon entrée** se trouve dans `ma-collection/mon-entree/index.html`. Pour publier, [envoyez le contenu de `_public`](/fr/cookbook/publish-a-folder/#envoyer-les-fichiers-a-un-hebergeur) à votre hébergeur.
+
+`build` exclut les brouillons. Les options `--include-drafts` et `--no-include-drafts` sont réservées à `serve`.
+
+Le [modèle local](/fr/reference/model-and-history/#retrouver-les-entrees-et-les-index) est enregistré dans `.webette/build/model`. Une fois les fichiers en place, webette appelle [onBuilt](/fr/reference/write-a-plugin/#onbuilt) si un plugin le définit.
 
 ## Exporter les données
 
@@ -43,48 +47,35 @@ Le build complet écrit par défaut dans `../mon-site/_public`, exclut les broui
 bun run packages/engine/src/cli.ts build ../mon-site --export-model-only
 ```
 
-Les deux options suivantes remplacent [`_model`](/fr/reference/model-and-history/#retrouver-les-entrees-et-les-index) et laissent les fichiers HTML existants en place. Choisissez celle à mettre à la fin de la commande.
+Pour examiner les données du site sans créer les pages, choisissez une des deux options ci-dessous. Toutes deux écrivent dans `.webette/export`. Les pages et [les dates de la dernière génération](/fr/reference/model-and-history/#suivre-une-modification) restent intactes.
 
 | Option | Ce que le plugin reçoit | Contenu du modèle |
 | --- | --- | --- |
 | `--export-model-only` | `ctx.modelOnly` vaut `true` | Structure et contenu des blocs avec les réglages habituels. |
 | `--skip-content` | `ctx.modelOnly` vaut `true` et `ctx.readContent` vaut `false` | Structure seule. |
 
-> [!NOTE]
-> Sur une entrée qui contient du texte, `--skip-content` peut modifier `updatedAt` deux fois, à l’export puis au retour du texte lors du prochain build. Pour inspecter la structure seule en conservant [les dates du site](/fr/reference/model-and-history/#suivre-une-modification), travaillez sur une copie.
-
 webette appelle encore `onInit`, `onScan`, `onResolved`, `transformBlock` et `transformEntry` pour les éléments concernés. Le [plugin](/fr/reference/write-a-plugin/#ordre-des-hooks) doit vérifier `ctx.readContent` avant de lire le texte d’un bloc.
 
 La génération s’arrête après l’export JSON. Ni `extendTemplates`, ni `onGeneratePages`, ni `onBuilt` ne s’exécutent.
 
-Relancez un build complet pour actualiser le site.
+Pour actualiser les pages du site, relancez `build` sans ces options.
 
-## Préparer une copie publique avec Bun
+## Générer le site depuis un script
 
-La CLI n’a pas de commande de publication. La fonction `buildPublic` du moteur prépare la même copie que [Publier → Préparer une copie](/fr/cookbook/publish-a-folder/#preparer-une-copie). Elle travaille depuis les sources, même si vous n’avez pas lancé `build`.
-
-Avec les dossiers du cours, placez ce script dans `atelier/publier.ts`, à côté de `webette` et de `mon-site`.
+Pour lancer la même génération dans un script Bun, créez `generer.ts` à côté des dossiers `webette` et `mon-site`.
 
 ```ts
 import { join } from "node:path"
-import { buildPublic, createProjectLogger } from "./webette/packages/engine/src/index.ts"
+import { build, createProjectLogger } from "./webette/packages/engine/src/index.ts"
 
 const site = join(import.meta.dir, "mon-site")
-const destination = join(import.meta.dir, "a-publier")
-const logger = await createProjectLogger(site, "publish", false)
-
-await buildPublic(site, destination, logger)
+const logger = await createProjectLogger(site, "build", false)
+const result = await build(site, { verbose: false }, logger)
+console.log(result.pages, result.draftsSkipped)
+console.log(result.outputDir, result.exportDir)
 ```
 
-Depuis le dépôt `webette`, lancez le script.
-
-```sh
-bun ../publier.ts
-```
-
-Un nouveau dossier `atelier/a-publier` contient `index.html` et les fichiers à envoyer. Si ce dossier existe déjà, même vide, la copie échoue et laisse le dossier intact. Choisissez un nouveau nom pour la prochaine copie. La destination doit être hors du site.
-
-`buildPublic` laisse de côté les brouillons, `_model`, les templates sources, les plugins, les fichiers de configuration de webette, les fichiers cachés, les logs `.log` et les fichiers serveur `.htaccess` et `nginx.conf`. Cette opération n’appelle pas `onBuilt`. Vérifiez le contenu avant de [l’envoyer chez votre hébergeur](/fr/cookbook/publish-a-folder/#envoyer-les-fichiers-a-un-hebergeur).
+Dans le terminal ouvert dans `webette`, lancez `bun ../generer.ts`. Le script affiche le nombre de pages, le nombre de brouillons écartés, puis les chemins du site généré (`outputDir`) et du modèle local (`exportDir`). Lors d’un export du modèle seul, `outputDir` vaut `null`.
 
 ## Aide et diagnostic
 
@@ -97,4 +88,4 @@ bun run packages/engine/src/cli.ts --version
 
 ## API locale
 
-`api --port 0` démarre le service de contrôle local. Il peut lancer des builds et modifier des fichiers. Les commandes précédentes fonctionnent seules. Pour écrire un client, consultez [le protocole de l’API locale](https://tangled.org/artwo.xyz/webette/blob/main/docs/local-api.md).
+`api --port 0` démarre le service de contrôle local. Il peut générer un site et modifier des fichiers. Les commandes précédentes fonctionnent seules. Pour écrire un client, consultez [le protocole de l’API locale](https://tangled.org/artwo.xyz/webette/blob/main/docs/local-api.md).

@@ -1,22 +1,22 @@
 # Changer la page d’accueil
 
-La page d’accueil et les index de collection peuvent partager un [layout](/fr/reference/glossary/#layout). Dans ce cas, modifier ce fichier affecte plusieurs pages.
+Vous souhaitez changer la phrase de bienvenue sur la page d’accueil ou modifier la présentation de toute la page ? Dans le premier cas, ouvrez le bloc de texte de l’accueil. Dans le second, vous aurez besoin d’un [layout](/fr/reference/glossary/#layout).
 
-Prenons un site dont l’accueil affiche un texte de bienvenue et un lien vers **Ma collection**. La collection contient une entrée, **Mon entrée**.
+Dans **Mon site**, l’accueil et la liste des entrées de **Ma collection** sont deux [index](/fr/reference/glossary/#index). Ils utilisent [le même layout](/fr/developers/templates/#partager-le-rendu-entre-les-layouts), `_templates/layout/index.hbs`. Si vous modifiez ce fichier, vous risquez de changer les deux pages à la fois.
 
-Le texte de bienvenue est un bloc du dossier `index`. La présentation des deux index vient du [layout](/fr/developers/templates/#partager-le-rendu-entre-les-layouts) `_templates/layout/index.hbs`. Si votre thème lui donne un autre nom, vous le trouverez dans `templates.default.index`.
+Pour connaître le nom de ce fichier dans votre thème, consultez `templates.default.index` dans `webette.config.ts`.
 
 ## Changer le texte seul
 
-Dans le dossier `index` situé à la racine du site, modifiez le bloc de bienvenue, ici `01 Accueil.md`. Ouvrez l’aperçu avec **Test → Site web**.
+Ouvrez `index/01 Accueil.md` dans le dossier du site. Modifiez la phrase de bienvenue et enregistrez le fichier. Dans la console, cliquez sur **Test**, puis sur **Site web**.
 
-L’accueil affiche votre nouveau texte. L’index de **Ma collection** garde le sien. Pour changer le texte, c’est tout ce qu’il faut faire.
+Vous voyez la nouvelle phrase à l’accueil. Cliquez sur **Ma collection** pour vérifier que la liste des entrées est restée telle quelle.
 
 ## Créer un layout
 
-Pour donner à l’accueil sa propre mise en page, créez `_templates/layout/home.hbs`. Les lignes dans `{{#each collections}}` se répètent pour chaque collection du site.
+Pour modifier uniquement la présentation de l’accueil, créez `_templates/layout/home.hbs`. Dans cet exemple, nous allons ajouter le mot **Explorer** et une flèche au lien de chaque collection.
 
-Dans cet exemple, `{{> blocks}}` affiche le texte de bienvenue. Si votre thème n’a pas de [partial `blocks`](/fr/developers/templates/#creer-un-partial), remplacez cette ligne par le code qui affiche les blocs dans votre layout actuel.
+La ligne `{{> blocks}}` affiche les blocs de l’accueil. La boucle `{{#each collections}}` répète le lien pour chaque collection. Si votre thème n’a pas de [partial `blocks`](/fr/developers/templates/#creer-un-partial), reprenez le code qui affiche les blocs dans votre layout actuel.
 
 ```hbs
 <h1>{{site.title}}</h1>
@@ -29,7 +29,7 @@ Dans cet exemple, `{{> blocks}}` affiche le texte de bienvenue. Si votre thème 
 {{/each}}
 ```
 
-La deuxième boucle garde les liens vers les entrées placées à la racine, par exemple la page de contact. Si le site n’en a aucune, elle n’affiche rien. Ce layout regroupe donc les collections avant les entrées indépendantes.
+La boucle sur `rootEntries` ajoute ensuite les liens des entrées hors collection, comme **Contact**. Si vous n’en avez pas, elle n’affiche rien.
 
 Enregistrez le fichier. L’accueil reste identique pour l’instant, car il utilise encore `index.hbs`.
 

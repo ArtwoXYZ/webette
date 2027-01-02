@@ -54,6 +54,12 @@ If you added `tag.webt`, the tags appear both in the panel and at the bottom of 
 
 If the tags don’t fit on one line, the **+** button with a number opens the full list in the panel. **M** opens the portfolio menu.
 
+## Find a project
+
+Open the portfolio menu and type `tourner` in the search field. You’ll find **Danse serpentine**. The word “tourner” comes from the name of the video block, **La danseuse fait tourner sa robe**.
+
+The theme also looks up project titles, details and tags. Search and filters in the menu both use `webette.json`. You can [check what you’re sharing](/reference/site-settings/#search-and-filters) before publishing your portfolio.
+
 ## Add a film and its cover
 
 Put `03 My film.mp4` and `03 My film.jpg` beside your pictures. The two names must match up to the extension, including the number. The cover appears once and opens the film.
@@ -75,4 +81,4 @@ Edit `01 À propos/01 Collection.md` and `02 Contact/01 Adresse.md`. Replace the
 
 Remove the italic note. Open **Contact** from the menu and check the email recipient.
 
-Before you [prepare a public copy](/cookbook/publish-a-folder/#prepare-a-copy), move unused examples **outside `my-portfolio`**. If they sit alongside `Projets`, webette can still turn them into pages. Keep the credits required by works you use.
+Before you [publish your portfolio](/cookbook/publish-a-folder/), move unused examples **outside `my-portfolio`**. If they sit alongside `Projets`, webette can still turn them into pages. Keep the credits required by works you use.

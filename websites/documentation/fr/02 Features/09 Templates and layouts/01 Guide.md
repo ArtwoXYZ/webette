@@ -1,10 +1,12 @@
 # Modifier un thème
 
-Ouvrez une entrée puis l’index de sa collection. Le bandeau du site est commun aux deux pages. Le titre et le contenu changent. Pour savoir où intervenir, commencez par repérer quelle partie du HTML vous voulez modifier.
+Le [thème](/fr/reference/glossary/#theme) détermine comment vos pages s’affichent. Ouvrez **Mon entrée**, puis cliquez sur **Ma collection** pour revenir à la liste. Le bandeau de **Mon site** reste en haut des deux pages. Le titre et le contenu changent.
 
 ## Trouver le bon template
 
-Dans [webette.config.ts](/fr/reference/site-configuration/#templates-et-assets), `templates.root` situe les fichiers du thème. Les chemins ci-dessous sont ceux du [cours](/fr/developers/templates/). Un [template](/fr/reference/glossary/#template) est un fichier `.hbs` que webette remplit avec les données du site. L’ensemble de ces fichiers, du CSS et des autres ressources forme le [thème](/fr/reference/glossary/#theme).
+Pour modifier le bandeau, vous n’aurez qu’un seul fichier à ouvrir. C’est un [template](/fr/reference/glossary/#template), un fichier `.hbs` que webette remplit avec les données du site.
+
+Dans **Mon site**, ouvrez le dossier `_templates`. Vous y trouverez les fichiers du tableau. Si vous travaillez sur un autre site, regardez dans [webette.config.ts](/fr/reference/site-configuration/#templates-et-assets) quel dossier est indiqué dans `templates.root`.
 
 | Je veux changer… | Fichier de ce thème |
 | --- | --- |
@@ -16,7 +18,7 @@ Dans [webette.config.ts](/fr/reference/site-configuration/#templates-et-assets),
 
 ## Titre et description
 
-Pour afficher le titre de [name.webt et le résumé de description.webt](/fr/features/names-and-descriptions/), remplacez le titre du layout d’entrée par cet extrait.
+Avec le thème de **Mon site**, la description d’une entrée apparaît dans la liste de la collection. Pour la retrouver aussi sous le titre de la page, [donnez un titre et une description à l’entrée](/fr/features/names-and-descriptions/), puis remplacez la ligne `<h1>{{displayName entry}}</h1>` dans `_templates/layout/entry.hbs` par cet extrait.
 
 ```hbs
 <h1>{{displayName entry}}</h1>
@@ -25,7 +27,9 @@ Pour afficher le titre de [name.webt et le résumé de description.webt](/fr/fea
 {{/if}}
 ```
 
-Le helper prend d’abord `entry.displayName`, puis `entry.name` si l’auteur n’a pas donné de titre. La condition évite de produire un paragraphe vide. Sur un index de collection, utilisez `{{displayName collection}}` pour le titre.
+Vous devriez maintenant lire **Mettre du texte en gras**, puis « Deux astérisques de chaque côté du texte à mettre en gras. »
+
+Le [helper](/fr/reference/glossary/#helper) `displayName` utilise le titre de `name.webt` (`entry.displayName`) quand il existe. Sinon, il reprend le nom du dossier sans numéro (`entry.name`). La condition `{{#if entry.description}}` évite d’ajouter un paragraphe vide aux entrées sans résumé. Pour le titre d’une collection, utilisez `{{displayName collection}}`.
 
 ## Ajouter la collection au titre de l’entrée
 
@@ -40,7 +44,7 @@ Dans `_templates/layout/entry.hbs`, remplacez le titre par cet extrait.
 </h1>
 ```
 
-Par exemple, une entrée nommée **Mon entrée** dans **Ma collection** aura pour titre **Ma collection · Mon entrée**.
+Avec le titre que vous venez de choisir, vous lirez **Ma collection · Mettre du texte en gras**. Sans `name.webt`, vous lirez **Ma collection · Mon entrée**.
 
 Pour une entrée hors collection, `collection` est absent. Le titre se limite au nom de l’entrée.
 
@@ -52,7 +56,7 @@ Enregistrez et vérifiez le lien **Ma collection** sur l’accueil. Les autres l
 
 ## Réagir à un clic dans le navigateur
 
-Le build se termine avant que le lecteur ne visite le site. Pour lui proposer un bouton qui agrandit le texte, chargez un script sur la page elle-même.
+Quand votre lecteur ouvre la page, webette a déjà généré le fichier HTML. Pour lui proposer un bouton qui agrandit le texte, ajoutez un script à la page.
 
 Dans le [wrapper](/fr/reference/template-context/#wrapper), juste avant `<main>`, ajoutez ces deux lignes.
 
@@ -80,4 +84,4 @@ Cliquez sur **Grands caractères**. Les paragraphes héritent de la nouvelle tai
 Ce choix dure le temps de la page. En suivant un lien vers une autre page, vous retrouvez la taille d’origine. Si le script manque, le bouton reste caché.
 
 > [!NOTE]
-> `reading.js` s’exécute dans le navigateur. Vous pouvez publier le site avec ce script. Pour le partager en cartouche, il faut le format 2, qui exige aussi un plugin. Si votre site n’en utilise aucun, [partagez une archive ordinaire](/fr/reference/cartridge-format/#partager-un-site-sans-plugin).
+> Vous pouvez inclure `reading.js` dans une [cartouche sans plugin](/fr/reference/cartridge-format/#partager-un-site-sans-plugin). Laissez-le dans le dossier `assets` du thème. Le script s’exécute dans le navigateur des visiteurs.

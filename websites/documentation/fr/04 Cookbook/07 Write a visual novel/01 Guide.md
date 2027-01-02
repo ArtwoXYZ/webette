@@ -1,14 +1,14 @@
 # Écrire un jeu narratif
 
-[Jouez à La Ligne de nuit](https://hub.webette.org/assets/game/) jusqu’au premier choix. Sur le quai, on peut consulter le tableau des départs ou parler à Ada.
+La cartouche **Jeu narratif** permet d’écrire une histoire que vos lecteurs parcourent en faisant des choix. [Essayez le jeu La Ligne de nuit](https://hub.webette.org/assets/game/) jusqu’au premier choix. Sur le quai, vous pouvez consulter le tableau des départs ou parler à Ada.
 
-Vous allez proposer une troisième option, acheter le journal. Ce détour changera une phrase de la scène suivante.
+Vous allez ajouter un troisième choix, **Acheter le journal**. Une phrase s’affichera ensuite uniquement si vous avez acheté le journal.
 
 ## Se repérer dans le scénario
 
 Téléchargez la [cartouche Jeu narratif](https://hub.webette.org/fr/starters/game/) et [insérez le ZIP](/fr/concept/learn-more/#inserer-le-zip). Elle inclut le [plugin](/fr/reference/glossary/#plugin) `visual-novel`.
 
-Le scénario de cet exercice se trouve dans `index/fr`. Les noms comme « Le quai » désignent les scènes de ce jeu. Vous pourrez choisir d’autres noms dans le vôtre.
+Dans cette cartouche, le jeu entier s’affiche sur la page d’accueil. Le plugin lit les scènes en français dans `index/fr`. Chaque scène a son propre dossier. Vous choisissez son nom.
 
 1. Appuyez sur **Test → Site web**. Choisissez **FR** et commencez une partie.
 2. Appuyez sur **M** pour ouvrir le **Plan**. Au-dessus du dessin, lisez le chemin du fichier et le numéro de la réplique. Sélectionnez **Le quai** pour repartir du début de la scène.
@@ -20,7 +20,7 @@ Le scénario de cet exercice se trouve dans `index/fr`. Les noms comme « Le qua
   <figcaption>Le quai est une scène en deux fichiers. La nouvelle scène, Le kiosque, tient dans un seul fichier. Les deux dossiers vont dans le même dossier de langue.</figcaption>
 </figure>
 
-Chaque dossier numéroté dans `index/fr` correspond à une scène. La partie commence dans le **premier dossier** dans l’ordre des numéros, ici `01 Le quai`.
+La partie commence dans le premier dossier de scène, ici `01 Le quai`.
 
 Les numéros des fichiers donnent l’ordre des répliques **dans** la scène. À la fin du dernier fichier, une flèche ou les choix du joueur désignent la scène suivante. On peut donc passer de la scène 01 à la scène 09, puis revenir à la 02.
 
@@ -39,7 +39,7 @@ C’est l’édition de demain. En première page, une photo de nous deux, sur c
 -> Le tableau
 ```
 
-Les quatre premières lignes installent le décor, la musique, Malo et un son de cloche.
+Les quatre premières lignes choisissent le décor, lancent la musique, placent Malo à gauche et font sonner la cloche.
 
 Les crochets indiquent qui parle. Une ligne sans nom est lue comme une narration.
 
@@ -126,8 +126,8 @@ Cliquez sur **Sauvegarder**, changez de scène, puis faites **Charger**. La part
 
 Changer le nom d’une scène ou le parcours de l’histoire peut rendre une ancienne sauvegarde inutilisable.
 
-Arrêtez **Test** puis cliquez sur **Générer**. Le build signale les scènes isolées et les boucles dont aucune branche ne mène à une fin. Une boucle avec une sortie est possible.
+Arrêtez **Test** puis cliquez sur **Générer**. webette signale les scènes inaccessibles depuis le début du jeu et les boucles dont on ne peut pas sortir. Une boucle avec une sortie est possible.
 
-[Publiez le jeu](/fr/cookbook/publish-a-folder/#preparer-une-copie) à la racine du domaine. Les lecteurs gardent la même adresse du début à la fin.
+[Publiez le jeu](/fr/cookbook/publish-a-folder/) à la racine du domaine. Les lecteurs gardent la même adresse du début à la fin.
 
 Le plan, le guide et les chemins des sources restent chez vous. Le scénario entier fait partie de la page, y compris les fins encore à découvrir.

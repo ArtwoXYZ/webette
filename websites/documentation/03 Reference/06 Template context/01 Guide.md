@@ -24,8 +24,8 @@ This table describes site pages. Protected media folders get a [smaller context]
 | --- | --- |
 | `site` | The configured `site` fields plus `createdAt`, `updatedAt` and `fingerprint`. |
 | `entry` | The entry or index being rendered. An automatic index may only have a `name` and a `route`. |
-| `collections` | The site’s collections. The home page gets a filtered list. |
-| `model` | The [full model](/reference/model-and-history/#find-entries-and-indexes), including unlisted entries. Prefer [`menu`](/reference/navigation-plans/#automatic-menu) for public links. |
+| `collections` | The site’s collections. On the home page and collection indexes, this list leaves out unlisted collections and entries. |
+| `model` | The [full model](/reference/model-and-history/#find-entries-and-indexes) used to create the page. It includes unlisted entries. Use [`menu`](/reference/navigation-plans/#automatic-menu) for public links. |
 | `layoutName` | The name of the [partial](/reference/glossary/#partial) selected as the layout. For `layout/entry.hbs` this is `entry`. |
 | `buildTime` | The date and time of the [build](/reference/glossary/#build). Use [`{{formatDate buildTime}}`](/reference/template-helpers/#dates-and-calculations) to display the date. |
 | `templates.assetsBase` | The public path to theme assets, for example `/assets`. |
@@ -52,6 +52,8 @@ To name the list explicitly in the layout, write `{{> blocks blocks=blocks}}`. H
 
 > [!WARNING]
 > `entry.blocks` also includes blocks left out by [`ignore.webt`](/features/draft-ignore-and-unlisted/#leave-out-a-block). Passing this full list to the course partial would show those blocks again.
+
+For a search field in the browser, use the [public model](/reference/model-and-history/#the-public-model). The `site.publicModel` setting tells the theme whether `webette.json` will be available. [Add a title search](/cookbook/search-articles/) shows how to display the field when this setting is on.
 
 ## Wrapper
 

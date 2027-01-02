@@ -126,7 +126,7 @@ if (finder) {
 
   async function load() {
     const [{ makeSearch, searchTopics }, response] = await Promise.all([
-      import("./search.js?rev=3"),
+      import("./search.js?rev=4"),
       fetch("/webette.json", { cache: "no-cache" }),
     ]);
     if (!response.ok) throw new Error("Missing index");

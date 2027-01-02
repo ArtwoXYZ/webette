@@ -1,10 +1,8 @@
 # Lire un template Handlebars
 
-Comment le dossier `01 Mon entrée` devient-il un lien dans la page de **Ma collection** ? Le site de ces exemples s’appelle **Mon site**. `01 Mon entrée` est le premier dossier de `Ma collection`.
+**Handlebars** est le langage qui vous permet d’utiliser les données de votre site dans vos [templates](/fr/reference/glossary/#template). Avec quelques expressions entre accolades, vous pouvez afficher un titre, répéter un lien pour chaque entrée ou insérer un autre template.
 
-**Handlebars** fournit le langage des templates. Il sait lire une valeur, répéter du HTML et insérer un autre template.
-
-**webette** lit les dossiers. Pour chaque page, il prépare les [données du template](/fr/reference/template-context/#contexte-commun), choisit le [layout](/fr/reference/glossary/#layout) et ajoute des [helpers](/fr/reference/template-helpers/#noms-et-valeurs) comme `displayName` et `eq`.
+webette lit vos dossiers, prépare [les données de chaque page](/fr/reference/template-context/#contexte-commun) et choisit le [layout](/fr/reference/glossary/#layout). Il ajoute aussi à Handlebars des fonctions appelées [helpers](/fr/reference/template-helpers/#noms-et-valeurs), comme `displayName` et `eq`.
 
 ## `{{ }}` Lire une valeur
 
@@ -27,7 +25,7 @@ Comparez les deux expressions sur la page de **Mon entrée**.
 
 Dans la seconde ligne, `displayName` est un [helper](/fr/reference/glossary/#helper), une fonction que webette ajoute à Handlebars. Il reçoit l’objet `entry` en argument.
 
-Pour voir la différence, [donnez un autre titre à l’entrée](/fr/features/names-and-descriptions/#changer-le-titre) avec `name.webt`. Seule la deuxième expression suit ce changement. Retirez le `name.webt` que vous venez de créer pour retrouver **Mon entrée** dans les exemples suivants.
+Dans le dossier `Ma collection/01 Mon entrée`, [créez `name.webt`](/fr/features/names-and-descriptions/#changer-le-titre) et écrivez-y `Mettre du texte en gras`. La première expression donne toujours **Mon entrée**. La seconde donne maintenant **Mettre du texte en gras**. Retirez le fichier que vous venez de créer pour retrouver le titre d’origine.
 
 ## `{{# }}` `{{/ }}` Parcourir une liste
 
@@ -43,7 +41,7 @@ Sur l’index de **Ma collection**, webette fournit les entrées dans `entries`.
 
 À chaque tour, Handlebars change de [contexte](/fr/reference/glossary/#contexte). Dans la boucle, `this` désigne une entrée et `route` se lit comme `this.route`.
 
-Avec ces dossiers, le premier tour donne `<a href="/ma-collection/mon-entree/">Mon entrée</a>`.
+Pour le dossier `01 Mon entrée` dans `Ma collection`, la boucle produit `<a href="/ma-collection/mon-entree/">Mon entrée</a>`.
 
 [Ajoutez une deuxième entrée](/fr/cookbook/write-a-first-post/#creer-une-deuxieme-entree) et la même boucle produira deux liens.
 
@@ -113,12 +111,12 @@ Si vous [choisissez un autre layout](/fr/reference/template-context/#choix-du-la
 
 ## `{{{ }}}` Insérer du HTML
 
-Le texte `**trois pots**` du bloc Markdown devient `<strong class="webt-md">trois pots</strong>` dans `content.html`. Que voit le lecteur pour ce passage ?
+Dans `01 Texte.md`, webette transforme `**en gras**` en `<strong class="webt-md">en gras</strong>`. Le bloc contient ce HTML dans `content.html`. Le nombre d’accolades change ce que vous voyez dans la page.
 
 | Dans la boucle sur les blocs | Dans le navigateur |
 | --- | --- |
-| `{{content.html}}` | `<strong class="webt-md">trois pots</strong>`, balises comprises |
-| `{{{content.html}}}` | **trois pots** |
+| `{{content.html}}` | `<strong class="webt-md">en gras</strong>`, balises comprises |
+| `{{{content.html}}}` | **en gras** |
 
 Avec deux accolades, Handlebars [échappe le HTML](https://handlebarsjs.com/guide/expressions.html#html-escaping) pour l’afficher comme du texte. Avec trois, il l’insère tel quel. C’est aussi le rôle de `{{{liveReloadScript}}}` dans l’aperçu.
 

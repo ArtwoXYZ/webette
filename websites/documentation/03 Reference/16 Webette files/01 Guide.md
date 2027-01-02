@@ -30,7 +30,7 @@ Write `seedlings` for the tag “seedlings”. Here a `#` would become part of t
 
 To keep two entries as drafts, put a `draft.webt` file in **each** entry folder. A single file in their collection has no effect on the entries.
 
-Leave the file empty. The preview can [include drafts](/reference/site-settings/#preview). **Build** and **Host** leave them out.
+Leave the file empty. The preview can [include drafts](/reference/site-settings/#preview). **Build** leaves them out.
 
 ## unlisted.webt
 

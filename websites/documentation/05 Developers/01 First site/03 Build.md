@@ -66,9 +66,7 @@ A [template](/reference/glossary/#template) describes how to turn site data into
 
 In `webette.config.ts`, `templates.root` names the folder for these files. All paths in `templates.default` start there.
 
-We chose `entry.hbs` for the entry layout. The line `"layout": "layout/entry.hbs"` assigns it that role.
-
-For a portfolio, you could name the file `project.hbs` and set `"layout": "layout/project.hbs"`.
+Here, `"layout": "layout/entry.hbs"` tells webette to use `_templates/layout/entry.hbs` for entries. You choose the file name. If you call it `article.hbs`, change the setting to `"layout": "layout/article.hbs"` too. To follow the lessons, keep the names below.
 
 **`webette.config.ts`**
 
@@ -308,7 +306,7 @@ Open the address printed in the terminal. Follow **My collection**, then **My en
 
 ### Compare the model and the page
 
-Find `blocks` in `_public/_model/entries/my-collection/my-entry.json`. The first block holds the Markdown in `content.raw` and the paragraph ready for display in `content.html`.
+Find `blocks` in `.webette/build/model/entries/my-collection/my-entry.json`. The first block holds the Markdown in `content.raw` and the paragraph ready for display in `content.html`.
 
 In the original `01 Text.md`, replace `**three pots**` with `**four pots**`. The bold text on the entry page changes. The link in the collection keeps its title. You’ve edited a block without changing the name of the entry it belongs to.
 

@@ -37,7 +37,7 @@ If `plugins` is already an array, add the path to the array. If `plugins` is `{ 
 
 [Set the entry date](/features/tags-and-dates/#set-a-date). Press **Build**.
 
-In the [data model](/reference/model-and-history/), check `createdAt` in `_public/_model/entries/my-collection/my-entry.json`. The date can change even when the theme leaves it off the page.
+In the [data model](/reference/model-and-history/), check `createdAt` in `.webette/build/model/entries/my-collection/my-entry.json`. The date can change even when the theme leaves it off the page.
 
 If something goes wrong, [check the plugin files](/features/troubleshooting/#the-plugin-does-nothing).
 

@@ -1,14 +1,12 @@
 # Écrire un plugin
 
-Ajoutons « 1 min de lecture » à **Mon entrée**. Le calcul se fera à chaque build. Le navigateur recevra le résultat dans le HTML.
+Dans **Mon site**, vous allez afficher **1 min de lecture** sous le titre de **Mon entrée**. Quand vous ajouterez du texte, webette recalculera cette durée à chaque génération du site.
 
-Reprenez `mon-site` avec [le thème que vous avez écrit](/fr/developers/templates/). Le plugin calculera une valeur pour chaque entrée. C’est le layout de l’entrée qui choisira où l’afficher.
-
-Le module est écrit en JavaScript. Pour le modifier, il est utile de savoir lire une fonction et parcourir un tableau. Vous pouvez déjà suivre le calcul avec le texte de **Mon entrée**.
+Pour cela, vous allez écrire un [plugin](/fr/reference/glossary/#plugin) en JavaScript. Il calculera la durée à partir des blocs de texte de chaque entrée. Dans [le thème que vous venez de créer](/fr/developers/templates/), vous indiquerez ensuite où l’afficher.
 
 ## Choisir un hook
 
-Un **[plugin](/fr/reference/glossary/#plugin)** est un module JavaScript que webette charge pendant le build. Un **[hook](/fr/reference/glossary/#hook)** est une fonction que le moteur appelle à un moment précis de ce build.
+Un **[plugin](/fr/reference/glossary/#plugin)** est un module JavaScript que webette charge pour générer le site. Un **[hook](/fr/reference/glossary/#hook)** est une fonction que le moteur appelle à un moment précis de la génération.
 
 Pour estimer la durée de lecture, il faut connaître tous les blocs de texte d’une entrée. À quel moment sont-ils disponibles ?
 
@@ -18,7 +16,7 @@ Pour estimer la durée de lecture, il faut connaître tous les blocs de texte d�
 
 ## Décrire le plugin
 
-Dans `mon-site`, créez `_plugins/reading-time`. Le chargeur lit quatre champs dans l’en-tête du README. Laissez leurs noms en anglais et ne sautez aucune ligne entre eux.
+Dans `mon-site`, créez `_plugins/reading-time`. Pour reconnaître le plugin, webette lit quatre champs au début du fichier `README.md`. Laissez leurs noms en anglais et ne sautez aucune ligne entre eux.
 
 **`_plugins/reading-time/README.md`**
 
@@ -33,10 +31,10 @@ Estime la durée de lecture des textes à 200 mots par minute.
 
 ## Calculer la durée
 
-À côté du README, créez le module suivant. Son hook `transformEntry` reçoit deux arguments.
+Créez `reading-time.js` à côté de `README.md`. Le hook `transformEntry` reçoit deux arguments.
 
 - `entry` contient les données de l’entrée. Le hook reçoit aussi les index qui ont un dossier `index`, reconnaissables à `entry.isIndex`. Un index automatique sans dossier n’est créé que pour le rendu et ne passe pas dans ce hook.
-- `ctx` décrit le build en cours. `ctx.readContent` indique si le moteur lit le contenu des fichiers.
+- `ctx` décrit la génération en cours. `ctx.readContent` indique si le moteur lit le contenu des fichiers.
 
 Le contexte du hook, `ctx`, sert au plugin pendant la génération. Plus tard, le template reçoit le [contexte de la page](/fr/concept/the-webette-model/#le-contexte-de-chaque-page). Pour que le temps de lecture y soit disponible, le plugin l’ajoute à l’objet `entry`.
 
@@ -65,8 +63,8 @@ La première condition arrête le calcul pour un index ou quand le moteur ne lit
 | JavaScript | Ce qui se passe pour ce bloc |
 | --- | --- |
 | `.filter(…)` | On garde le bloc car il contient du Markdown et `skipRender` n’est pas activé. Une photo serait écartée. |
-| `.map(…)` | On remplace chaque bloc de la liste par son texte source. `?.` permet de lire `raw` même si `content` manque. `?? ""` fournit alors une chaîne vide. |
-| `.join(" ")` | On réunit les textes en les séparant par une espace. Ici, il n’y en a qu’un. |
+| `.map(…)` | Pour chaque bloc, on récupère le texte du fichier avec `content?.raw`. Si le texte manque, `?? ""` renvoie une chaîne vide. |
+| `.join(" ")` | On réunit les textes en les séparant par un espace. Ici, il n’y en a qu’un. |
 | `text.match(/\S+/g)` | On relève chaque groupe de caractères sans espace. `##` compte pour un groupe. Notre bloc en donne **24**. |
 
 `?.length ?? 0` donne le nombre de groupes, ou zéro si le texte n’en contient aucun.
@@ -75,9 +73,9 @@ La première condition arrête le calcul pour un index ou quand le moteur ne lit
 
 ## Activer le plugin
 
-Dans votre propre site, ajoutez le chemin du module au tableau `plugins` dans `webette.config.ts`. Le plugin s’exécute avec vos droits sur l’ordinateur. Lisez son code avant de l’activer.
+Dans `mon-site/webette.config.ts`, ajoutez le tableau `plugins` avec le chemin du fichier JavaScript. Voici le fichier complet du cours. Si vous avez choisi d’autres chemins pour vos templates, conservez-les.
 
-Le seul ajout à votre configuration est le tableau `plugins`. Voici le fichier complet pour que vous puissiez le comparer au vôtre. Gardez les chemins que vous avez choisis pour vos templates.
+Un plugin s’exécute sur votre ordinateur avec les mêmes droits que vous. Avant d’activer un plugin écrit par quelqu’un d’autre, vérifiez sa provenance et son code.
 
 **`webette.config.ts`**
 
@@ -112,7 +110,7 @@ export default {
 
 ## Afficher le résultat
 
-Le champ `readingMinutes` vient du plugin. Le bloc `{{#if}}` évite d’afficher une durée sur une page composée uniquement de photos.
+Dans le layout de l’entrée, ajoutez les trois lignes qui vont de `{{#if entry.readingMinutes}}` à `{{/if}}`, juste après le titre. La condition évite d’afficher une durée si l’entrée ne contient que des images.
 
 **`_templates/layout/entry.hbs`**
 
@@ -131,15 +129,17 @@ Le champ `readingMinutes` vient du plugin. Le bloc `{{#if}}` évite d’afficher
 
 ## Tester le plugin
 
-Depuis `webette`, lancez le build.
+Dans le terminal, depuis le dossier `webette`, générez le site.
 
 ```sh
 bun run packages/engine/src/cli.ts build ../mon-site
 ```
 
-1. Dans `_public/_model/entries/ma-collection/mon-entree.json`, cherchez `"readingMinutes": 1`. Le résumé dans `site.json` ne contient pas ce champ.
+1. Dans `.webette/build/model/entries/ma-collection/mon-entree.json`, cherchez `"readingMinutes": 1`. Le résumé dans `site.json` ne contient pas ce champ.
 2. Dans `_public/ma-collection/mon-entree/index.html`, cherchez `1 min de lecture` sous le titre.
-3. Dans le plugin, remplacez `200` par `10`. Relancez le build. Avec les 24 groupes de l’exercice, le titre est maintenant suivi de **3 min de lecture**. Rétablissez `200` et relancez le build pour retrouver **1 min de lecture**.
+3. Dans le plugin, remplacez `200` par `10`. Générez à nouveau le site. Avec les 24 groupes de l’exercice, le titre est maintenant suivi de **3 min de lecture**. Rétablissez `200` et générez le site pour retrouver **1 min de lecture**.
+
+![La page de Mon entrée affiche « 1 min de lecture » entre le titre et le premier paragraphe.](/assets/downloads/label-plugin-fr.png)
 
 Si le champ manque dans le JSON, [vérifiez le chargement du plugin](/fr/features/troubleshooting/#le-plugin-ne-fait-rien). Si seul le texte manque dans la page, vérifiez le layout et `entry.readingMinutes`.
 

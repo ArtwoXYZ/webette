@@ -1,10 +1,10 @@
 # Ajouter du son ou une vidéo
 
-Un enregistrement et une vidéo sont des [blocs](/fr/reference/glossary/#bloc). Pour les ajouter à une entrée, placez le fichier audio ou vidéo à côté des autres blocs. Votre thème doit prévoir un lecteur pour ce type de fichier.
+Un fichier audio ou vidéo forme un [bloc](/fr/reference/glossary/#bloc). Glissez-le dans le dossier de l’entrée où vous voulez l’écouter ou le regarder. Le [thème](/fr/reference/glossary/#theme) de **Mon site** affiche un lecteur pour chacun de ces deux types de blocs.
 
 ## Placer le lecteur
 
-Pour une interview, vous pouvez assembler une introduction, un enregistrement et sa transcription dans la même entrée.
+Pour placer un enregistrement entre deux blocs de texte, numérotez les trois fichiers dans l’ordre où vous voulez les voir. Voici comment présenter un entretien avec sa transcription.
 
 <figure class="example">
   <div class="files"><b>01 Mon entrée</b><span>01 Introduction.md</span><span class="new">02 Entretien.mp3</span><span>03 Transcription.md</span></div>
@@ -16,12 +16,12 @@ Pour un entretien filmé, remplacez l’enregistrement par `02 Entretien.mp4`. L
 
 ## Retrouver le fichier généré
 
-Après **Générer**, ouvrez le dossier du site généré. Avec les réglages par défaut, le dossier `assets` contient un dossier `audio` pour le son ou `video` pour le film.
+Dans la console, cliquez sur **Générer**, puis sur **Ouvrir le dossier**. Avec les réglages par défaut, webette copie vos fichiers dans `_public/assets/audio` pour le son et `_public/assets/video` pour la vidéo.
 
-Pour l’entretien de **Mon entrée** dans **Ma collection**, vous y trouverez l’un de ces fichiers.
+Si le dossier `01 Mon entrée` se trouve dans `Ma collection`, voici où retrouver le fichier de l’entretien.
 
-- Son seul → `audio/ma-collection/mon-entree/entretien.mp3`
-- Film → `video/ma-collection/mon-entree/entretien.mp4`
+- Son seul → `_public/assets/audio/ma-collection/mon-entree/entretien.mp3`
+- Film → `_public/assets/video/ma-collection/mon-entree/entretien.mp4`
 
 Pour remplacer l’enregistrement, modifiez le fichier d’origine dans l’entrée. webette refait la copie à chaque génération.
 

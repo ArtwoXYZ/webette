@@ -1,33 +1,35 @@
 # Ajouter des tags et une date
 
-Une entrée sur vos semis peut avoir sa place dans une collection de photos et parler à la fois de jardinage et de cuisine. Les [tags](/fr/reference/glossary/#tag) permettent de retrouver les autres entrées qui parlent de ces sujets, même dans une autre collection.
+Un **[tag](/fr/reference/glossary/#tag)** est un mot-clé que vous pouvez associer à plusieurs [entrées](/fr/reference/glossary/#entree). Vous pouvez ainsi retrouver les entrées qui parlent du même sujet, même si elles appartiennent à des collections différentes.
 
 ## Associer un tag à une entrée
 
-Créez `tag.webt` dans le dossier de l’entrée. Écrivez un mot ou une expression par ligne.
+Dans **Mon site**, la première entrée explique comment mettre du texte en gras avec le Markdown. Dans `Ma collection/01 Mon entrée`, créez `tag.webt` et écrivez un tag par ligne.
 
 ```text
-semis
-cuisine
+texte
+markdown
 ```
 
-Le dossier de l’entrée reste en place. Vous pouvez donner les mêmes tags à d’autres entrées, par exemple à un texte sur la germination.
+Vous choisissez les tags. Pour regrouper toutes vos entrées sur la mise en forme du texte, ajoutez `texte` dans le fichier `tag.webt` de chacune. Le nom du fichier est réservé et s’écrit au singulier.
 
 ## Retrouver les entrées par tag
 
-Un thème peut afficher les tags sous chaque entrée. Si **semis** est un lien, ouvrez-le pour voir les autres entrées qui portent ce tag. Selon le site, la liste couvre la collection en cours ou toutes les collections.
+Le [thème](/fr/reference/glossary/#theme) choisit comment utiliser les tags. Si vous voyez un lien **#texte** sur la page d’une entrée, cliquez dessus. Selon le site, vous y trouverez les entrées qui portent ce tag dans la collection ou sur tout le site.
 
-Certains thèmes affichent les tags en texte simple. D’autres les utilisent uniquement pour filtrer les entrées.
+La cartouche **Mon site** enregistre les tags sans les afficher. Vous pouvez les retrouver dans les [données de l’entrée](/fr/reference/model-and-history/#retrouver-les-entrees-et-les-index).
 
 Si vous développez le site, voyez [comment afficher les tags et générer les listes](/fr/developers/tags-in-templates/#creer-les-pages-de-tags).
 
 ## Fixer une date
 
-Par défaut, webette date l’entrée la première fois qu’elle apparaît dans une génération locale. **Test** compte aussi, même si l’entrée est en brouillon. Une correction dans le texte met à jour la date de modification. Changer seulement les tags la laisse intacte.
+Vous commencez une entrée lundi et vous la relisez avec **Test**. Mercredi, vous retirez `draft.webt` et cliquez sur **Générer**. Pour webette, la date de création de l’entrée est celle du mercredi. C’est la première fois qu’elle fait partie du site généré.
 
-La date de création peut donc précéder la mise en ligne. Elle peut aussi repartir de zéro [si le site perd son historique local](/fr/reference/model-and-history/#changer-d-ordinateur).
+Si vous corrigez le texte, webette actualise la date de modification à la prochaine génération. Si vous ajoutez seulement un tag, les deux dates restent les mêmes.
 
-Vous importez des archives ? Pour garder la date de publication de chaque entrée dans ses fichiers, utilisez le [plugin de dates](/fr/features/plugins/#installer-un-plugin).
+La date de création peut donc précéder la mise en ligne. Si vous changez d’ordinateur, [copiez aussi l’historique du site](/fr/reference/model-and-history/#changer-d-ordinateur) pour conserver les dates de vos entrées.
+
+Pour choisir vous-même la date de publication, utilisez le [plugin de dates](/fr/features/plugins/#installer-un-plugin).
 
 Dans ce cas, créez `created.webt` dans le dossier de l’entrée. Pour le 8 mars 2025, écrivez `2025-03-08`. Si vous connaissez la date de révision, indiquez-la dans `updated.webt`.
 

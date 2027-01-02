@@ -1,5 +1,3 @@
 # Créer un site à partir de zéro
 
-Vous allez créer une **[collection](/fr/reference/glossary/#collection)** avec une seule **[entrée](/fr/reference/glossary/#entree)**, puis écrire les templates qui affichent ses **[blocs](/fr/reference/glossary/#bloc)**.
-
-Vous allez relier trois pages. L’accueil mène à l’index de **Ma collection**. La liste qu’on y trouve mène à la page de **Mon entrée**.
+Dans cette leçon, vous allez créer **Mon site** à partir d’un dossier vide. Vous écrirez les textes, puis les [templates](/fr/reference/glossary/#template) qui indiquent à webette comment les afficher. Vous obtiendrez les trois pages de la cartouche du manuel.

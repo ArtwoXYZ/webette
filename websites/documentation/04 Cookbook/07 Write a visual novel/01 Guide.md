@@ -128,6 +128,6 @@ Renaming scenes or changing story paths can make an old save unusable.
 
 Stop **Test** and press **Build**. The build flags unreachable scenes and loops with no path to an ending. A loop with an exit is fine.
 
-[Publish the game](/cookbook/publish-a-folder/#prepare-a-copy) at the root of your domain. The URL stays the same throughout the story.
+[Publish the game](/cookbook/publish-a-folder/) at the root of your domain. The URL stays the same throughout the story.
 
 The map, guide and source locations stay in your project. The entire script ships in the page, including every ending.

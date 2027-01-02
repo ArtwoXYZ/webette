@@ -4,12 +4,12 @@ Use the console to preview your site and publish it. Keep writing and editing pi
 
 ### [Test](/assets/images/app-test.jpg "The Test key now reads Stop. Choose Website to open the preview in your browser.")
 
-Press **Test**, then **Website** to see a preview in your browser. The page refreshes whenever you save a file.
+Press **Test**, then **Website** to see a preview in your browser. The page refreshes whenever you save. You can preview drafts without changing the last build.
 
 ### [Build](/assets/images/app-build.jpg "Choose Open folder to see the files webette has just put in _public.")
 
-Press **Stop** to close the preview, then **Build** to write the finished pages, images and styles to a folder called `_public`.
+Press **Stop**, then **Build**. webette creates your site without the drafts. You can upload everything inside `_public` to your web host.
 
-### [Host](/assets/images/app-host.jpg "Choose Prepare a copy to save the site on your computer. You can decide where to host it later.")
+### [Publish](/assets/images/app-host.jpg "Send your site via SFTP or restore the previous version.")
 
-Prepare a copy to upload to your web host. If you’ve set up your own server for webette, you can publish straight from the app over SFTP.
+If your server is set up for webette, press **Publish** to send the last build over SFTP. Review the changes before confirming the upload.

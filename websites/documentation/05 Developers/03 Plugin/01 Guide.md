@@ -137,7 +137,7 @@ From `webette`, run a build.
 bun run packages/engine/src/cli.ts build ../my-site
 ```
 
-1. In `_public/_model/entries/my-collection/my-entry.json`, look for `"readingMinutes": 1`. The summary in `site.json` leaves out this field.
+1. In `.webette/build/model/entries/my-collection/my-entry.json`, look for `"readingMinutes": 1`. The summary in `site.json` leaves out this field.
 2. In `_public/my-collection/my-entry/index.html`, look for `1 min read` below the title.
 3. In the plugin, replace `200` with `10`. Build again. With the 23 groups in this example, the title is now followed by **3 min read**. Restore `200` and build again to get **1 min read**.
 

@@ -15,6 +15,8 @@ The plugin sorts by creation date (`createdAt`), newest first, and breaks ties b
 
 ## Choose entries for the feed
 
+The plugin reads titles, descriptions, tags, dates and addresses from the [public model](/reference/model-and-history/#the-public-model). You can leave the sharing option off. Feed readers get `feed.xml` even when you don’t publish `webette.json`.
+
 For a site with no other plugins, add these two fields after `export default {` in `webette.config.ts`.
 
 If `plugins` is already a list, add the RSS path to it. If webette discovers plugins in a folder, keep that setting. In either case, add `rss` to the options in `pluginConfig`.
@@ -31,7 +33,7 @@ Without `collections`, the feed includes all collections and top-level entries. 
 `limit` accepts 1 to 500 and defaults to 20.
 
 > [!NOTE]
-> **A draft you publish today might be missing from the feed.** If the entry kept its January date and twelve newer entries precede it, it falls outside the limit. Check its [creation date in the local model](/reference/model-and-history/#trace-a-change). To set it to the day of publication, use the [dates plugin](/features/tags-and-dates/#set-a-date).
+> **Missing an entry?** If you built it in January and uploaded it in March, its [creation date](/reference/model-and-history/#trace-a-change) is still in January. Twelve newer entries would push it out of this feed. To choose a date, use the [dates plugin](/features/tags-and-dates/#set-a-date).
 
 In `_templates/wrapper/wrapper.hbs`, add this line before `</head>` so feed readers can discover the feed from the page.
 
@@ -45,4 +47,4 @@ Press **Build** and open `_public/feed.xml` in a text editor. In the `<item>` el
 
 The URL also serves as a permanent ID. Changing it can make an old entry appear new.
 
-The feed omits drafts and unlisted entries. The plugin writes a local file. After [publishing the site](/cookbook/publish-a-folder/#prepare-a-copy), open `/feed.xml` on your domain and add the URL to a feed reader.
+The feed omits drafts and unlisted entries. The plugin writes a local file. After [publishing the site](/cookbook/publish-a-folder/), open `/feed.xml` on your domain and add the URL to a feed reader.

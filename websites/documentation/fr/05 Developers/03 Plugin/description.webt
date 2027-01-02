@@ -1,1 +1,1 @@
-Calculez le temps de lecture de chaque entrée à partir de ses blocs de texte avec le hook transformEntry.
+Calculez le temps de lecture d’une entrée à partir de ses blocs de texte et affichez-le sous le titre.

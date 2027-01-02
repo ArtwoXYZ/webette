@@ -6,7 +6,7 @@ Après insertion, vous travaillez dans votre propre dossier. Vous pouvez reparti
 
 ## Choisir une cartouche
 
-Dans le [catalogue](https://hub.webette.org/fr/), chaque cartouche présente un site que vous pourrez adapter. Le choix dépend surtout de ce qu’une entrée représente pour vous. Un projet, une leçon ou une note se parcourent différemment.
+Que voulez-vous mettre sur votre site ? Dans la cartouche **Blog**, chaque [entrée](/fr/reference/glossary/#entree) est un article. Dans **Portfolio**, c’est un projet qui peut réunir plusieurs photos, un film et un texte. Vous trouverez ces deux cartouches et d’autres modèles de sites dans le [catalogue](https://hub.webette.org/fr/).
 
 | Ce que vous voulez faire | Point de départ |
 | --- | --- |
@@ -17,24 +17,23 @@ Dans le [catalogue](https://hub.webette.org/fr/), chaque cartouche présente un 
 | Raconter un voyage | [Carnet de voyage](https://hub.webette.org/fr/starters/carnet/) · Les cartes postales de la démonstration de webette. |
 | Organiser des leçons avec un sommaire | [Manuel](https://hub.webette.org/fr/starters/guide/) · Une collection par série de leçons. |
 
-Le jeu propose les deux langues. Les textes de Mica et du carnet sont en français. Ceux du blog, du mur et du manuel sont en anglais.
-
-La langue de l’application ne traduit pas le contenu du site.
+Le jeu est en français et en anglais. Le portfolio et le carnet sont en français. Les exemples du blog, du mur et du manuel sont en anglais. Vous pouvez remplacer leurs textes par les vôtres, quelle que soit la langue de l’application.
 
 ## Insérer le ZIP
 
-1. Sur la fiche de la cartouche, téléchargez le ZIP. Gardez-le tel quel.
-2. Dans l’application webette, choisissez **Dossier → Insérer une cartouche…**, sélectionnez le ZIP puis cliquez sur **Insérer**.
+Sur la fiche de la cartouche, téléchargez le ZIP. Gardez-le tel quel.
 
-Avant de confirmer, vérifiez qui a publié le ZIP et d’où vient votre copie. Comparez les identifiants de **Plugins inclus** à ceux qu’annonce l’auteur. La console webette affiche leurs noms. Elle ne montre pas leur code et ne garantit pas ce qu’ils font.
+Vérifiez qui a publié la cartouche. Si elle contient des [plugins](/fr/reference/glossary/#plugin), repérez leurs noms sur la fiche. Vous pourrez les comparer à la liste **Plugins inclus** dans la console.
 
-Pour examiner un plugin avant de décider, ouvrez le ZIP avec votre lecteur d’archives. Dans `_plugins`, cherchez le dossier du plugin. Lisez son `README.md` et son fichier `.js` comme du texte. Un en-tête correct indique seulement que webette reconnaît le plugin.
+Pour examiner un plugin, ouvrez le ZIP avec votre lecteur d’archives. Dans `_plugins`, cherchez le dossier du plugin. Vous pouvez lire son `README.md` et son fichier `.js` dans un éditeur de texte.
 
 > [!WARNING]
-> Si la cartouche contient des [plugins](/fr/reference/glossary/#plugin), webette vous les présente avant de créer le site. Ils peuvent exécuter du code sur votre ordinateur. **Faire confiance** vaut pour la cartouche entière. En cas de doute, choisissez **Éjecter**.
+> Les plugins peuvent exécuter du code sur votre ordinateur. Le bouton **Faire confiance** vaut pour toute la cartouche. En cas de doute, choisissez **Éjecter**.
 
-3. Nommez le dossier de votre site et cliquez sur **Choisir l’emplacement…**. Sélectionnez le dossier qui l’accueillera.
-4. Cliquez sur **Test → Site web**. Vous pouvez maintenant comparer le résultat dans le navigateur et les fichiers que le bouton **Dossier** ouvre dans l’application.
+1. Dans la console webette, choisissez **Dossier → Insérer une cartouche…**. Sélectionnez le ZIP, puis cliquez sur **Insérer**.
+2. Si webette vous présente une liste de plugins, vérifiez les noms avant de confirmer.
+3. Nommez le dossier de votre site et cliquez sur **Choisir l’emplacement…**. Choisissez où le créer sur votre ordinateur.
+4. Cliquez sur **Test**, puis sur **Site web** pour voir le résultat dans votre navigateur. Cliquez sur **Dossier** pour ouvrir les fichiers à modifier.
 
 Quand l’auteur a prévu un guide pour sa cartouche, vous le trouverez dans **Réglages → Guide du site**.
 

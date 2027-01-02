@@ -82,8 +82,14 @@ The next build gets a fresh instance. `await ctx.readState()` reads the plugin�
 
 `onGeneratePages(site, ctx)` runs after ordinary pages and tag pages, before the sitemap. Routes have already been assigned.
 
+Use [`ctx.publicModel`](/reference/model-and-history/#the-public-model) for entries visitors can find in listings. webette prepares this model once and shares it read-only with plugins. `ctx.publicModel.collections` holds the collections and `ctx.publicModel.rootEntries` the entries outside collections. It already leaves out drafts and unlisted entries.
+
+The first argument, `site`, gives you the full model. Use it when your plugin needs the original Markdown or a field another plugin added. Choose which data to publish before writing a file.
+
+During this hook, `ctx.outputDir` holds the pages being built and `ctx.exportDir` their local data model. Both folders are temporary.
+
 - `await ctx.renderPage({ route, layoutName, context })` puts `index.html` at the chosen address. `layoutName` is the [partial](/reference/glossary/#partial) name, such as `entry` for `layout/entry.hbs`. Optional `context` fields extend the [base context](/reference/template-context/#shared-context). `layoutName` takes precedence.
-- `await ctx.writeOutput("credits.txt", text)` writes text or bytes at a relative path. Both functions refuse an occupied destination and register their output for cleanup.
+- `await ctx.writeOutput("credits.txt", text)` writes text or bytes at a relative path. Both functions refuse an occupied destination.
 
 ### Generating static pages
 
@@ -122,19 +128,21 @@ Add the following properties to the object exported by `webette.config.ts`. The 
 "pluginConfig": { "credits": { "title": "Site credits" } },
 ```
 
-After a build, `_public/credits/index.html` shows the heading **Site credits** and `_public/credits.txt` contains your site title (`site.title` in the configuration).
+Start **Test** and open `/credits/` in the preview. You should see **Site credits** followed by the site title. Press **Stop**, then **Build**. The file `_public/credits.txt` contains just the site title (`site.title`).
 
 Link to `/credits/` from your wrapper. `renderPage` writes HTML without creating an entry in the model. The page stays out of the automatic menu and `sitemap.xml`. It has no `lastmod` in `ctx.sitemap` either.
 
-To produce a file for the browser to read, [write a list of entries as JSON](/cookbook/search-articles/#write-the-list-at-build-time).
+To [add a title search](/cookbook/search-articles/), your theme can read `webette.json` directly. An RSS plugin can read `ctx.publicModel` even when file sharing is off.
 
 ## onBuilt
 
-`onBuilt(site, ctx)` runs once a full local build is installed on disk. **Test**, data exports, **Host** copies and failed renders skip this hook.
+webette calls `onBuilt(site, ctx)` once the completed build is in place. **Test**, model-only exports and **Publish** skip this hook.
 
 If this hook fails, the build reports the error and the new local files stay in place.
 
-Its context provides only `rootDir`, `logger`, `pluginId`, `thisPluginConfig`, `sitemap`, `readState` and `saveState`. Each `sitemap` item has `loc`, `source` and sometimes `lastmod`.
+`ctx.publicModel` is the same object you saw in `onGeneratePages`. `ctx.outputDir` and `ctx.exportDir` now point to the final folders, by default `_public` and `.webette/build/model`. Add files to the site in `onGeneratePages` so they’re included in the build.
+
+The context also provides `rootDir`, `logger`, `pluginId`, `thisPluginConfig`, `sitemap`, `readState` and `saveState`. Each `sitemap` item has `loc`, `source` and sometimes `lastmod`.
 
 `await ctx.readState()` returns JSON data or `undefined` on first use. `await ctx.saveState(value)` replaces the state in `.webette/plugins/credits.json` for our example. Keep secrets elsewhere.
 
@@ -142,14 +150,14 @@ Its context provides only `rootDir`, `logger`, `pluginId`, `thisPluginConfig`, `
 
 | Field on `ctx` | Use |
 | --- | --- |
-| `rootDir`, `exportDir` | Absolute site folder and temporary location of this build’s model |
+| `rootDir`, `outputDir`, `exportDir` | Site folder, working folder for pages and folder for the local model |
 | `env`, `logger` | Tool settings and [log](/reference/logging/#from-a-plugin) |
 | `webetteConfig`, `siteConfig` | Full configuration and its `site` section |
 | `pluginId`, `pluginConfig`, `thisPluginConfig` | ID, all plugin settings and this plugin’s settings |
 | `preview`, `modelOnly`, `readContent` | Live preview, model-only export and whether the engine reads files |
-| `tags` | `collect`, `filter`, `collectAllTags` and `normalizeTags`. Filter out unlisted content before publishing. |
+| `tags` | Functions for [filtering entries by tag](#filter-entries-with-ctx-tags) |
 | `loadSharp()` | Promise for the image library or `null` if unavailable |
-| `addExpectedOutput(path)`, `addExpectedDir(folder)` | Keep a file or directory during cleanup with `replace-files` |
+| `addExpectedOutput(path)`, `addExpectedDir(folder)` | Check that a file or directory written directly by the plugin exists in this build |
 
 Use [writeOutput](#ongeneratepages) to target the right temporary folder. Avoid hard-coded paths to `_public`. Writing pages is forbidden when `modelOnly` is `true`.
 
@@ -158,15 +166,14 @@ Use [writeOutput](#ongeneratepages) to target the right temporary folder. Avoid 
 In `onGeneratePages(site, ctx)`, consider an entry tagged `seedlings` and `kitchen` and another tagged only `kitchen`. We want just the first one for a public list.
 
 ```js
-const collections = (site.collections ?? []).filter(c => !c.isUnlisted)
-const entries = ctx.tags.collect(collections, site.rootEntries)
-  .filter(e => !e.isUnlisted && !e.isDraft)
+const { collections, rootEntries } = ctx.publicModel
+const entries = ctx.tags.collect(collections, rootEntries)
 const tags = ctx.tags.normalizeTags("seedlings, kitchen, seedlings")
 const matches = ctx.tags.filter(entries, { tags, mode: "and" })
 const labels = ctx.tags.collectAllTags(matches)
 ```
 
-- `collect(collections, rootEntries)` gathers entries without checking visibility. A collection’s `unlisted.webt` also sets `isUnlisted` on nested collections and their entries. The first filter removes these branches. The second drops individually unlisted entries, including top-level ones, and drafts still visible in the preview.
+- `collect(collections, rootEntries)` gathers entries from collections and top-level entries. Here both lists come from the public model.
 - `normalizeTags` accepts a comma-separated string or an array. It trims surrounding spaces and removes duplicates, returning `["seedlings", "kitchen"]` here.
 - `filter` returns entries with all the tags in `"and"` mode. The default `"or"` mode would keep both entries. An empty list of tags lets every entry through.
 - `collectAllTags` returns the distinct tags from the matching entries in sorted order. Here `labels` is `["kitchen", "seedlings"]`.

@@ -1,29 +1,33 @@
 # Format des cartouches
 
-Une [cartouche](/fr/reference/glossary/#cartouche) est un ZIP dont le premier niveau est le dossier du site. Quand vous ouvrez l’archive, vous devez voir immédiatement `webette.config.ts`.
+Une [cartouche](/fr/reference/glossary/#cartouche) contient les fichiers d’un site web dans une archive ZIP. Quand vous ouvrez le ZIP, vous devez voir directement `webette.config.ts`, sans avoir à ouvrir un dossier supplémentaire.
 
-La [leçon de création d’une cartouche](/fr/developers/cartridge/) montre comment réunir les fichiers. Les deux ZIP ci-dessous sont des exemples complets que vous pouvez examiner.
+Vous pouvez examiner les deux versions de **Mon site** dans le tableau ci-dessous. La première contient le site et son thème. La seconde ajoute le plugin qui calcule le temps de lecture. La [leçon de création d’une cartouche](/fr/developers/cartridge/) montre comment réunir les fichiers.
 
 > [!WARNING]
-> Les fichiers d’une entrée marquée `draft.webt` ou `unlisted.webt` peuvent se retrouver dans une cartouche valide. [Préparez une copie à partager](/fr/developers/cartridge/#preparer-le-dossier) et retirez ce qui doit rester privé.
+> Les fichiers d’une entrée marquée `draft.webt` ou `unlisted.webt` peuvent se retrouver dans une cartouche valide. [Dupliquez le dossier du site](/fr/developers/cartridge/#preparer-le-dossier) et retirez ce qui doit rester privé.
 
 ## Choisir le format
 
 | Version | Manifeste et contenu |
 | --- | --- |
-| [Format 1 · ZIP](/assets/downloads/mon-site.zip) | `"format": 1`. Omettez la clé `plugins`. Textes, images, polices, templates et CSS. |
+| [Format 1 · ZIP](/assets/downloads/mon-site.zip) | `"format": 1`. Omettez la clé `plugins`. Le site fonctionne sans plugin. |
 | [Format 2 · ZIP](/assets/downloads/mon-site-plugin.zip) | `"format": 2` et un tableau `plugins` non vide, sans doublons. L’application présente la liste et demande une seule validation pour le projet entier à chaque insertion. |
 
-Le format 2 autorise aussi les scripts du navigateur dans le dossier défini par `templates.assets.dir` et les fichiers audio et vidéo. Les deux formats permettent un guide.
+Les deux formats acceptent un guide et des scripts JavaScript pour le navigateur. Le format 2 accepte aussi les fichiers audio et vidéo.
 
 Un ZIP de [plugin seul](/fr/reference/write-a-plugin/#distribuer-un-plugin) s’installe manuellement dans un site.
 
 ### Partager un site sans plugin
 
-Un site avec seulement des textes, des images et un thème HTML et CSS tient dans le format 1. Avec un fichier `.mp3` ou le [script `reading.js`](/fr/features/templates-and-layouts/#reagir-a-un-clic-dans-le-navigateur), **aucun des deux formats ne convient si le site n’a pas de plugin**. Le format 1 refuse ces fichiers et le format 2 exige au moins un plugin.
+La cartouche **Guide** utilise le format 1. Son thème ajoute [un champ de recherche](/fr/cookbook/search-articles/) grâce au fichier `_templates/assets/search.js`. Ce script s’exécute dans le navigateur des visiteurs. Il lit le fichier `webette.json` que webette crée à chaque génération.
+
+Pour distribuer un thème qui utilise le modèle public, réglez [`site.publicModel`](/fr/reference/site-configuration/#site-et-collections) sur `true` dans `webette.config.ts`. Les choix enregistrés dans `webette.settings.json` restent sur votre ordinateur.
+
+Si votre site contient des fichiers audio ou vidéo et n’utilise aucun plugin, vous pouvez le partager de deux façons.
 
 - Pour qu’une autre personne **modifie le site**, partagez ses sources dans [un dépôt Git](/fr/cookbook/open-from-git/) ou une archive ordinaire. Retirez les brouillons, les données privées, `_public` et `.webette` de la copie. Le destinataire extrait le dossier, vérifie sa provenance et sa configuration, puis utilise **Dossier → Choisir un dossier…**.
-- Pour que les visiteurs **consultent le site**, [préparez une copie publique](/fr/cookbook/publish-a-folder/#preparer-une-copie). Le format des cartouches ne limite pas les fichiers que le moteur peut publier.
+- Pour que les visiteurs **consultent le site**, [générez le site et publiez-le](/fr/cookbook/publish-a-folder/). Le format des cartouches ne limite pas les fichiers que le moteur peut publier.
 
 ## Manifeste
 
@@ -66,7 +70,7 @@ La [commande `--config`](/fr/developers/cartridge/#verifier-la-configuration) af
 
 Les chemins des templates partent de `templates.root`. Le moteur charge les [layouts](/fr/reference/glossary/#layout) placés directement dans `layout/`. Vous choisissez leurs noms.
 
-Avec `"root": "_theme"` et `"layout": "layout/project.hbs"`, incluez `_theme/layout/project.hbs`. Le wrapper peut se trouver ailleurs dans le thème.
+Dans **Mon site**, `"root": "_templates"` et `"layout": "layout/entry.hbs"` indiquent que le fichier à inclure est `_templates/layout/entry.hbs`. Si vous appelez votre dossier de thème `_theme`, changez aussi la valeur de `root`. Le wrapper peut se trouver dans un autre sous-dossier du thème.
 
 Conservez vos [options de site](/fr/reference/site-configuration/#templates-et-assets), par exemple les tailles d’images, le tri ou `pluginConfig`. Gardez les scripts destinés au navigateur dans le dossier des assets, séparés des [plugins](/fr/reference/glossary/#plugin).
 
@@ -75,16 +79,19 @@ Conservez vos [options de site](/fr/reference/site-configuration/#templates-et-a
 - Avec une liste de chemins, le nom du fichier sans `.js` donne l’identifiant. Ainsi, `_plugins/reading-time/reading-time.js` correspond à `reading-time`.
 - Avec `"plugins": { "dir": "_plugins" }`, le nom du sous-dossier donne l’identifiant. Placez un seul module `.js` dans chaque sous-dossier et inscrivez les identifiants dans le manifeste par ordre alphabétique.
 
-L’application compare ces noms à ceux du manifeste **sans exécuter les modules**. Elle ne lit donc pas le `pluginId` exporté. Au build, le moteur utilise ce `pluginId` en priorité. S’il vaut `duration`, le plugin cherchera ses options dans `pluginConfig.duration` même si le manifeste affichait `reading-time`.
+L’application compare ces noms à ceux du manifeste **sans exécuter les modules**. Elle ne lit donc pas le `pluginId` exporté. Lors de la génération, le moteur utilise ce `pluginId` en priorité. S’il vaut `duration`, le plugin cherchera ses options dans `pluginConfig.duration` même si le manifeste affichait `reading-time`.
 
 Gardez le même identifiant dans le dossier, le nom du module, son `pluginId` et le manifeste. Si votre [site ordinaire utilise un module `.mjs`](/fr/reference/write-a-plugin/#charger-un-plugin), fournissez une version `.js` dans la cartouche et mettez à jour le chemin déclaré.
 
 ## Fichiers à inclure
 
-Incluez un `README.md` à la racine, la configuration, le manifeste, l’étiquette et les templates déclarés. Ces fichiers doivent être présents et non vides. L’exemple qui suit utilise `_templates` comme dossier de thème. Les noms des templates viennent de `webette.config.ts`.
+Voici les fichiers obligatoires pour la cartouche **Mon site** au format 1. Ils doivent tous contenir quelque chose. Pour votre propre thème, reprenez les chemins définis dans `webette.config.ts`.
 
 ```text
 README.md
+webette.config.ts
+_starter/manifest.json
+_starter/label.png
 _templates/wrapper/wrapper.hbs
 _templates/layout/index.hbs
 _templates/layout/entry.hbs
@@ -92,8 +99,8 @@ _templates/layout/not-found.hbs
 _templates/layout/access-forbidden.hbs
 ```
 
-- Les deux formats acceptent `.md`, `.txt`, `.webt`, `.hbs`, `.css`, `.woff2`, `.jpg`, `.jpeg`, `.png`, `.webp`, `.gif`, `.avif` et `.ico`.
-- En format 2, ajoutez si besoin `.mp4`, `.webm`, `.mp3`, `.wav`, `.ogg`, `.flac`, `.m4a` ou `.aac`. Les SVG admis sont `_logo/icone.svg`, `_logo/logo.svg` et `_logo/symbole.svg`. Les scripts du navigateur se terminent par `.js`.
+- Les deux formats acceptent `.md`, `.txt`, `.webt`, `.hbs`, `.css`, `.woff2`, `.jpg`, `.jpeg`, `.png`, `.webp`, `.gif`, `.avif` et `.ico`. Les scripts `.js` du navigateur doivent se trouver dans le dossier du thème défini par `templates.assets.dir`.
+- En format 2, ajoutez si besoin `.mp4`, `.webm`, `.mp3`, `.wav`, `.ogg`, `.flac`, `.m4a` ou `.aac`. Les SVG admis sont `_logo/icone.svg`, `_logo/logo.svg` et `_logo/symbole.svg`.
 - Dans chaque dossier de `_plugins`, placez le module et son [README](/fr/developers/plugin/#decrire-le-plugin). Vous pouvez aussi y inclure `LICENSE.txt` et `NOTICE.txt`. Regroupez les dépendances dans le module avant distribution.
 
 ## Guide du site
@@ -112,7 +119,7 @@ Donnez à chaque page un titre `#` en première ligne et du texte en dessous. À
 
 La vérification du contenu concerne les fichiers nécessaires à la cartouche. Les marqueurs [`draft.webt` et `unlisted.webt`](/fr/reference/webette-files/#draft-webt) peuvent rester vides.
 
-Le chemin affiché part de la racine du site. Par exemple, pour `_templates/layout/project.hbs`, ouvrez le dossier `_templates` du ZIP, puis `layout`.
+Le chemin affiché part du dossier du site. Par exemple, pour `_templates/layout/entry.hbs`, ouvrez le dossier `_templates` du ZIP, puis `layout`. Vous devez y trouver `entry.hbs`.
 
 | Message | Correction |
 | --- | --- |
@@ -132,7 +139,7 @@ La commande de création de webette vérifie ces quatre lignes. Avec un autre ou
 
 ### Autres causes de refus
 
-1. Vérifiez le premier niveau et les [fichiers imposés](#fichiers-a-inclure). Écartez `_public`, `_model`, les fichiers cachés, les liens symboliques et les dossiers de dépendances.
+1. Vérifiez le premier niveau et les [fichiers imposés](#fichiers-a-inclure). Écartez `_public`, `.webette`, les fichiers cachés, les liens symboliques et les dossiers de dépendances.
 2. Contrôlez les noms. Maximum 96 caractères par composant, 220 par chemin, 12 composants. Deux noms qui diffèrent seulement par la casse ou la représentation d’un accent entrent en conflit. Évitez les [noms réservés](/fr/reference/names-and-addresses/#noms-portables).
 3. Vérifiez les limites de 256 éléments, dossiers du ZIP compris, 16 Mio compressés et 64 Mio décompressés.
 4. Comparez [le manifeste](#manifeste) et [la configuration](#configuration-du-site). Si l’application demande une mise à jour, vérifiez la version minimale du moteur avant de recommencer l’insertion.

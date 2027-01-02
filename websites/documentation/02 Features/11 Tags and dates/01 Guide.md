@@ -23,9 +23,11 @@ If you’re building the site, see [how to display tags and generate the lists](
 
 ## Set a date
 
-By default, webette dates an entry the first time it appears in a local build. **Test** counts too, even for a draft. Editing the text changes the modification date. Changing only the tags leaves the date unchanged.
+You start an entry on Monday and read the draft with **Test**. On Wednesday, you remove `draft.webt` and press **Build**. webette records Wednesday as the creation date because this is the first build to include the entry.
 
-The creation date can therefore be earlier than publication. It can also reset [if you lose the local history](/reference/model-and-history/#move-to-another-computer).
+If you edit the text, webette updates the modification date on the next build. If you only add a tag, both dates stay the same.
+
+The creation date can therefore be earlier than publication. If you move to another computer, [copy the site’s history too](/reference/model-and-history/#move-to-another-computer) to keep these dates.
 
 Importing an archive? Use the [entry dates plugin](/features/plugins/#install-a-plugin) to keep each publication date in the entry folder.
 

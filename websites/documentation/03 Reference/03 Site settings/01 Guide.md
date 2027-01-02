@@ -11,6 +11,18 @@ Open your site. In the [webette console](/reference/glossary/#console) choose **
 - **Language** identifies the language of your content, such as `en` or `en-GB`. Your words stay as written. To change the language of webette’s menus, choose **Settings → Language**.
 - **Website URL** can stay empty while you work locally. When you publish, supply the [full public address](/features/sitemap-and-server-settings/#public-address).
 
+## Search and filters
+
+In the **Portfolio** cartridge, you can find a project by typing the name of a photo. The theme looks up the photo’s name and the project’s address in a file webette creates for it, `webette.json`.
+
+To add this file to your site, check **Share site data for search and filters** under **Site details**. Your theme provides the search box or filters. The **Guide** and **Portfolio** cartridges are already set up to use this file.
+
+**Once the site is online, anyone can read this file.** It includes the titles, descriptions, addresses, tags and dates of listed entries, media names and [passages selected by the theme](/reference/model-and-history/#the-public-model). It leaves out drafts and [unlisted entries](/features/draft-ignore-and-unlisted/#share-a-page-by-address).
+
+To see what you’re sharing, press **Build**, then **Open folder**. Open `webette.json` in a text editor.
+
+To stop sharing, clear the checkbox, save, build and publish again. If you upload by hand, remember to remove the old `webette.json` on your host too.
+
 ## Preview
 
 Under **Preview**, choose a port from 1 to 65,535 or use `0` to find a free one automatically.

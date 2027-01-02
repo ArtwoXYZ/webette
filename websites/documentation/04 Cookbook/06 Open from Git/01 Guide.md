@@ -7,7 +7,7 @@ You can close webette and keep editing your files offline.
 If you already have a folder and just want to see the site, choose **Folder → Choose a folder…**. To follow repository changes in the app, [install Git](https://git-scm.com/install/) and restart webette.
 
 > [!NOTE]
-> **Moving to a new computer?** Git keeps the history of the files it tracks. If the repository excludes `_public`, webette’s automatic dates stay on the old computer. To keep them, stop the old preview. With the same sources on the new computer, [transfer the entire `_public/_model` folder privately](/reference/model-and-history/#move-to-another-computer) before you first press **Test** or **Build**.
+> **Moving to a new computer?** If Git ignores the `.webette` folder, your automatic dates stay on the old computer. [Copy `.webette/build/model` privately](/reference/model-and-history/#move-to-another-computer) before building the site on your new computer.
 
 ## Open a local copy
 
@@ -43,7 +43,7 @@ After pressing **Stop**, choose **Folder → Git repository → Choose another s
 3. Review the branch and expand the file list. The update covers **the entire repository**, including other sites in it. **Cancel** leaves your working files untouched.
 4. Press **Update folder**, then **Test**. Check the sentence or image you edited.
 
-This updates your local copy. To update the site visitors see, [publish it](/cookbook/publish-a-folder/#prepare-a-copy).
+This updates your local copy. To update the live site, press **Stop**, then **Build** and [publish the site](/cookbook/publish-a-folder/).
 
 ## If a site is missing or Git stops
 

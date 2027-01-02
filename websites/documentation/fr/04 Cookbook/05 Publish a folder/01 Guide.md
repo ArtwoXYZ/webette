@@ -1,66 +1,59 @@
 # Mettre le site en ligne
 
-Dans l’exercice, **Ma collection** contient deux entrées. La seconde porte encore le fichier `draft.webt`. Vous allez vérifier que seule la première part chez l’hébergeur.
+En cliquant sur **Générer**, vous avez préparé votre site dans le dossier `_public`, sur votre ordinateur. Pour le mettre en ligne, il vous reste à envoyer le contenu de ce dossier à votre hébergeur.
 
-Vous publiez votre propre site ? Faites la même vérification avec une entrée publique et, si vous en avez, un brouillon.
+Vous pouvez [envoyer les fichiers vous-même](#envoyer-les-fichiers-a-un-hebergeur). Si votre serveur est configuré pour webette, le bouton [**Publier**](#publier-par-sftp) vous permet d’envoyer ces mêmes fichiers depuis la console.
 
-**Générer** crée les pages sur votre ordinateur. **Publier** prépare la version que vous pouvez envoyer à un hébergeur, le service qui rend les pages accessibles sur le Web.
+## Faire une dernière modification
 
-Vous pouvez déjà préparer une copie sans avoir choisi d’hébergeur. Pour la [mise en ligne](/fr/reference/glossary/#publication), choisissez un hébergeur qui accepte les sites en HTML et vous permet de déposer vos fichiers.
+Imaginons que vous souhaitiez changer l’adresse de contact avant de publier.
 
-## Préparer une copie
+1. Dans `mon-site`, ouvrez `Contact/01 Texte.md`. Remplacez `bonjour@example.org` par `contact@example.org` et enregistrez.
+2. Cliquez sur **Test**, puis sur **Site web**. Vous voyez la nouvelle adresse sur la page **Contact**. Dans `_public`, la page contient encore l’ancienne adresse.
+3. Cliquez sur **Stop**, puis sur **Générer**. Cette fois, la nouvelle adresse figure aussi dans `_public/contact/index.html`.
 
-1. Si **Test** est en cours, cliquez sur **Stop**. Si vous avez déjà une adresse publique, saisissez-la dans **Réglages → Réglages du site → Informations du site**. [À quoi sert cette adresse ?](/fr/features/sitemap-and-server-settings/#adresse-publique)
-2. Choisissez **Publier → Préparer une copie…**. L’application régénère le site à partir des originaux, même si vous n’avez pas cliqué sur **Générer**.
-3. Choisissez un dossier en dehors de `mon-site`. L’application y crée un nouveau dossier dont le nom commence par `mon-site-web-` et se termine par la date et l’heure. Les autres fichiers du dossier choisi restent en place.
+Vous pouvez vous arrêter ici si vous n’avez pas encore choisi d’hébergeur. Jusqu’à présent, tout s’est passé sur votre ordinateur.
 
-Ouvrez la copie. Le premier fichier à repérer est `index.html`. Il contient l’accueil que vous avez modifié dans la première leçon.
-
-<figure class="example assembly delivery">
-  <label><input type="checkbox"> Comparer la copie avec l’aperçu de Test</label>
-  <div class="files listed"><b>Vos originaux</b><span class="folder">index</span><span class="folder">_templates</span><span class="folder">Ma page</span><span class="folder">Ma collection</span><span class="folder inside">01 Mon entrée</span><span class="folder inside">02 Mon autre entrée</span></div>
-  <div class="files extra"><b>_public après Test</b><span>index.html</span><span class="folder">assets</span><span class="folder private">_model</span><span class="folder">ma-page</span><span class="folder">ma-collection</span><span class="folder inside">mon-entree</span><span class="folder inside private">mon-autre-entree</span></div>
-  <div class="files"><b class="new">Copie à envoyer</b><span>index.html</span><span class="folder">assets</span><span class="folder">ma-page</span><span class="folder">ma-collection</span><span class="folder inside">mon-entree</span></div>
-  <figcaption aria-live="polite"><span class="listed">Voici une partie des fichiers du site. La feuille de style de votre thème se trouve maintenant dans assets. Envoyez tout le contenu de la copie.</span><span class="extra">Après Test, _public peut contenir vos données de travail dans _model et la page du brouillon dans mon-autre-entree. La copie à envoyer ne contient ni l’un ni l’autre.</span></figcaption>
-</figure>
-
-**Avant d’envoyer quoi que ce soit**, ouvrez `ma-collection` dans cette copie. Vous devez y trouver `index.html` et le dossier `mon-entree`. Si le dossier `mon-autre-entree` est présent, [vérifiez le brouillon](/fr/concept/build-and-test/#verifier-les-fichiers-generes) dans vos originaux, puis préparez une nouvelle copie.
-
-Vous avez deux façons d’envoyer le site. Si votre hébergeur fournit un gestionnaire de fichiers, utilisez cette copie. Si vous avez un serveur préparé pour webette, vous pouvez [publier par SFTP](#publier-par-sftp) directement depuis l’application.
-
-> [!WARNING]
-> Une [page retirée des listes](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse) reste publique. Vérifiez aussi les fichiers ajoutés par vos plugins, comme `feed.xml`. Ce qui figure dans ces fichiers sera lisible en ligne, même si aucune page du site ne le montre.
-
-Si vous publiez des photos, [vérifiez les données de localisation des originaux](/fr/features/images/#choisir-une-taille) avant l’envoi.
+<details>
+  <summary>Que vérifier avant de publier votre propre site ?</summary>
+  <ul>
+    <li>Indiquez <a href="/fr/features/sitemap-and-server-settings/#adresse-publique">l’adresse de votre site</a> dans <strong>Réglages → Réglages du site → Informations du site</strong>, puis générez le site.</li>
+    <li>Une <a href="/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse">entrée retirée des listes</a> reste accessible par son adresse. Pour la garder en brouillon, utilisez <code>draft.webt</code>.</li>
+    <li>Tout le contenu de <code>_public</code> sera en ligne. Vérifiez notamment les <a href="/fr/features/images/#choisir-une-taille">données de localisation des photos</a>, les fichiers ajoutés par vos plugins et, si vous avez activé le partage, <a href="/fr/reference/site-settings/#recherche-et-filtres">le fichier webette.json</a>.</li>
+  </ul>
+</details>
 
 ## Envoyer les fichiers à un hébergeur
 
-Dans le gestionnaire de fichiers de votre hébergeur, ouvrez le dossier qui correspond à votre domaine. Si un site existe déjà, conservez-en une sauvegarde et préparez le nouveau à part.
+Pour la cartouche **Mon site**, choisissez un hébergement pour site statique avec un domaine comme `example.org` ou un sous-domaine comme `blog.example.org`.
 
-Transférez le **contenu** de la copie.
+1. Dans le gestionnaire de fichiers de votre hébergeur, ouvrez le dossier de votre domaine. S’il contient déjà un site, sauvegardez-le avant de le remplacer.
+2. Dans la console webette, cliquez sur **Ouvrir le dossier** après la génération. Ouvrez `_public` dans `mon-site` si vous avez déjà fermé cette fenêtre.
+3. Sélectionnez **tout ce qui se trouve dans `_public`** et envoyez votre sélection dans le dossier du domaine.
 
-Placez `index.html` directement dans le dossier du domaine. Les liens de l’exercice commencent par `/`. Sur `example.org/blog/`, le lien `/ma-collection/` ouvrirait donc `example.org/ma-collection/`. Pour utiliser le thème tel quel, publiez à la racine du domaine ou d’un sous-domaine comme `blog.example.org`.
-
-Pour publier une modification, refaites une copie, remplacez l’ancienne version et vérifiez que les pages supprimées ne sont plus accessibles.
+Chez votre hébergeur, `index.html` doit se trouver directement dans le dossier du domaine, à côté de `assets`, `contact` et `ma-collection`. Vous pouvez maintenant [vérifier le site en ligne](#verifier-la-mise-en-ligne).
 
 ## Publier par SFTP
 
-Avec [SFTP](/fr/reference/glossary/#sftp), l’application envoie directement les fichiers à votre hébergeur.
+Le bouton **Publier** permet à webette d’envoyer votre dernière génération par [SFTP](/fr/reference/glossary/#sftp). La personne qui a [configuré votre serveur pour webette](https://tangled.org/artwo.xyz/webette/blob/main/docs/hosting.md) pourra vous donner les deux informations à saisir.
 
-Cette autre méthode demande un [serveur préparé pour webette](https://tangled.org/artwo.xyz/webette/blob/main/docs/hosting.md). L’administrateur vous fournit le domaine et l’alias SSH qui désigne ce serveur sur votre ordinateur.
+1. Choisissez **Publier → Publier par SFTP…**. Remplissez **Alias SSH** et **Domaine**.
+2. Cliquez sur **Voir les changements**. Vérifiez la destination et les fichiers que webette va ajouter, modifier ou retirer.
+3. Cliquez sur **Publier** pour confirmer l’envoi.
 
-1. Choisissez **Publier → Publier par SFTP…** et remplissez les deux champs.
-2. Cliquez sur **Voir les changements**. Vérifiez le domaine, les ajouts, les modifications et surtout les retraits.
-3. Cliquez sur **Publier** pour envoyer cette version. Si vous venez de corriger un fichier, annulez et relancez la vérification pour l’inclure.
+Vous avez corrigé un texte entre-temps ? Cliquez sur **Annuler**, puis sur **Générer** et reprenez à l’étape 1. Sinon, c’est le texte de la dernière génération qui sera mis en ligne.
 
-Pour annuler le dernier envoi, choisissez **Publier → Version précédente…**, relisez la liste et cliquez sur **Rétablir**.
+Pour revenir à la version précédente, choisissez **Publier → Version précédente…**, vérifiez les changements et cliquez sur **Rétablir**.
 
 ## Vérifier la mise en ligne
 
-Ouvrez l’adresse publique dans une fenêtre privée, suivez le lien d’une entrée et rechargez la page.
+Ouvrez l’adresse de votre site dans une fenêtre de navigation privée. Vous devriez reconnaître la phrase de bienvenue que vous avez écrite dans la première leçon.
 
-Dans l’exercice, `/ma-collection/mon-entree/` doit afficher votre texte. Essayez ensuite `/ma-collection/mon-autre-entree/` et `/_model/site.json` sur le même domaine. Les deux doivent donner une [erreur 404](/fr/features/sitemap-and-server-settings/#tester-une-erreur-404).
+Sur la page **Contact**, vérifiez la nouvelle adresse. Revenez à l’accueil et ouvrez **Ma collection**. La liste ne contient qu’une entrée, **Mon entrée**.
 
-Si l’ancienne entrée s’affiche encore, vérifiez ce qui reste chez l’hébergeur. Ajouter `draft.webt` chez vous ne retire pas une page déjà en ligne.
+<details>
+  <summary>Une ancienne page est encore en ligne ?</summary>
+  <p>Lors d’un transfert manuel, ajouter de nouveaux fichiers peut laisser les anciens sur le serveur. Par exemple, si vous aviez déjà publié <strong>Mon autre entrée</strong>, vérifiez que le dossier <code>ma-collection/mon-autre-entree</code> a bien été retiré chez votre hébergeur. L’<a href="/fr/features/sitemap-and-server-settings/#tester-une-erreur-404">adresse de la page doit renvoyer une erreur 404</a>.</p>
+</details>
 
-Pour les prochaines modifications, reprenez vos originaux dans **mon-site**. La copie envoyée à l’hébergeur restera en ligne jusqu’à votre prochaine publication.
+Quand **Mon autre entrée** sera prête, supprimez `draft.webt` de son dossier, générez à nouveau le site et publiez-le.
