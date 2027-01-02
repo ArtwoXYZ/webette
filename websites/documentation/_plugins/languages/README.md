@@ -12,12 +12,13 @@
    name determines the slug for both languages. Use a unique slug across
    the whole manual.
 2. In each folder, start the entry in `01 Guide.md` with one `#` heading.
-   Add numbered Markdown blocks for longer entries. To share a block,
-   see `05 Developers/01 First site/02 reference.webt`, which includes
-   the same diagram as the first lesson of the beginner course.
+   Add numbered Markdown blocks for longer entries.
    Put a short local title in `name.webt` and what the reader will do or
-   find in `description.webt`. The two courses share example names. Standalone
-   topics introduce any folders they need in the topic itself.
+   find in `description.webt`. Each course starts on its own. In the app,
+   readers open a cartridge. In the developer course, they create every
+   file in an empty folder before they inspect the generated site. The
+   examples use the same names so the references work for either course.
+   Standalone topics introduce the folders they need.
 3. Put the slug in one group in [directory.js](../../_templates/assets/js/directory.js). Both
    languages use this order for navigation. The two courses have numbered
    lessons. The other topics cover content, the app, theme and plugin

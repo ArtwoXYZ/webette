@@ -1,12 +1,12 @@
 # Créer une cartouche
 
-Une **[cartouche](/fr/reference/glossary/#cartouche)** est un fichier ZIP qui contient un site web complet. Les personnes qui l’insèrent dans la console webette obtiennent leur propre copie du site. Elles peuvent en modifier les entrées, les blocs et le [thème](/fr/reference/glossary/#theme).
+Vous allez réunir dans un fichier ZIP les textes de **Mon site**, le thème et le [plugin de temps de lecture](/fr/developers/plugin/#tester-le-plugin) que vous venez d’écrire. Ce ZIP sera votre première **[cartouche](/fr/reference/glossary/#cartouche)**.
 
-Vous allez préparer la cartouche **Mon site avec plugin**. Elle contient aussi le plugin de temps de lecture que vous venez d’écrire. Pour [mettre votre site en ligne](/fr/cookbook/publish-a-folder/), il suffit de le générer et d’envoyer le contenu de `_public` à votre hébergeur.
+Chaque personne qui insérera la cartouche **Mon site avec plugin** dans la console webette obtiendra sa propre copie du site. Elle pourra modifier les entrées, les blocs et le thème.
 
 ## Préparer le dossier
 
-Après avoir [testé le plugin de temps de lecture](/fr/developers/plugin/#tester-le-plugin), ouvrez `atelier`. Dupliquez `mon-site` et nommez cette copie **`mon-site-partage`**.
+Dupliquez le dossier de votre site pour pouvoir préparer la cartouche sans modifier l’original. Dans cet exemple, nous appellerons la copie **`mon-site-partage`**.
 
 <figure class="walk">
   <ol>
@@ -14,7 +14,6 @@ Après avoir [testé le plugin de temps de lecture](/fr/developers/plugin/#teste
     <li><b>mon-site-partage</b>La copie à préparer<small>Source du ZIP</small></li>
     <li><b>mon-site-copie</b>Le site du destinataire<small>Créé à la fin du test</small></li>
   </ol>
-  <figcaption>Les trois dossiers sont voisins dans atelier. Seul mon-site-partage servira à créer la cartouche.</figcaption>
 </figure>
 
 > [!WARNING]
@@ -123,23 +122,23 @@ Si vous avez suivi la [leçon sur les plugins](/fr/developers/plugin/#activer-le
 2. Faites correspondre `site.title` et `site.lang` au manifeste. Listez les plugins dans le même ordre. Ici, le chemin `_plugins/reading-time/reading-time.js` dans la configuration correspond à l’identifiant `reading-time` dans le manifeste.
 3. Vérifiez les fichiers de votre thème. Avec `"root": "_templates"` et `"layout": "layout/entry.hbs"`, la cartouche doit contenir `_templates/layout/entry.hbs`.
 
-Pour partir d’un exemple, cette commande lit votre manifeste et affiche une configuration possible. Elle ne modifie aucun fichier.
+Pour afficher une configuration possible à partir de votre manifeste, indiquez le chemin de la copie à la place de `/chemin/vers/mon-site-partage`. Cette commande laisse vos fichiers intacts.
 
 ```sh
-bun run scripts/pack-cartridge.ts ../mon-site-partage --config
+bun run scripts/pack-cartridge.ts "/chemin/vers/mon-site-partage" --config
 ```
 
 Vous pouvez choisir [vos noms de templates, vos réglages d’images et vos options de plugins](/fr/reference/cartridge-format/#configuration-du-site).
 
 ## Créer le ZIP
 
+Indiquez d’abord le chemin de la copie, puis celui du ZIP à créer. Choisissez un nom de fichier disponible en dehors du dossier à compresser.
+
 ```sh
-bun run scripts/pack-cartridge.ts ../mon-site-partage ../mon-site-partage.zip
+bun run scripts/pack-cartridge.ts "/chemin/vers/mon-site-partage" "/chemin/vers/mon-site-partage.zip"
 ```
 
 Cette commande vérifie la configuration et l’[en-tête du README de chaque plugin](/fr/developers/plugin/#decrire-le-plugin). Elle teste ensuite le ZIP avec le lecteur de l’application, sans lancer les plugins.
-
-La commande crée `mon-site-partage.zip` dans `atelier`. Si le ZIP existe déjà, donnez un autre nom au dernier argument de la commande.
 
 Le script saute les dossiers `_public`, les noms commençant par un point et ceux qui finissent par `.log`. Il refuse `webette.settings.json` à la racine. Si vous avez choisi un autre dossier de sortie, écartez-le vous-même de la copie.
 
@@ -148,6 +147,8 @@ Le script saute les dossiers `_public`, les noms commençant par un point et ceu
 [Diagnostiquer une cartouche refusée](/fr/reference/cartridge-format/#zip-refuse).
 
 ## Tester comme un destinataire
+
+Pour ce dernier test, vous allez utiliser l’application webette. Si vous avez suivi le parcours uniquement dans le terminal, [installez Webette Nightly](/fr/features/console/#installer-webette-nightly) et ouvrez-la.
 
 1. Dans Webette Nightly, choisissez **Dossier → Insérer une cartouche…**. Sélectionnez `mon-site-partage.zip` puis cliquez sur **Insérer**.
 2. Sous **Plugins inclus**, vérifiez que la liste contient `reading-time`. Les plugins s’exécutent sur votre ordinateur. Si vous connaissez et acceptez tout le code de la cartouche, cliquez sur **Faire confiance**. Sinon, choisissez **Éjecter**.

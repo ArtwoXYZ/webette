@@ -440,15 +440,21 @@ async function checkManual(output: string, routes: string[]) {
           `Missing two-way translation for ${current}#${anchors[i]}`);
       }
     }
-    const model = fr ? "comment-webette-lit-vos-dossiers" : "how-webette-reads-your-folders";
+    const starter = "/concept/start/";
+    const firstSite = "/developers/first-site/";
+    assert.equal(courses[0]![0], prefix + starter, "The app course starts with the cartridge");
+    assert.deepEqual(courses[1]!.slice(0, 2), [prefix + firstSite, prefix + "/concept/the-webette-model/"],
+      "Create the site before inspecting its generated files");
     const terms = fr ? ["Ma collection", "01 Mon entrée", "01 Texte.md"] : ["My collection", "01 My entry", "01 Text.md"];
     const glossary = prefix + "/reference/glossary/";
-    for (const route of ["/concept/start/", "/developers/first-site/"]) {
+    for (const route of [starter, firstSite]) {
       const first = await page(prefix + route);
       const folders: string[] = [];
       const links: string[] = [];
+      let examples = "";
       new HTMLRewriter()
         .on(".structure dt", { text(chunk) { if (chunk.text) folders.push(chunk.text); } })
+        .on(".prose > p > strong > code, .prose > pre > code", { text(chunk) { examples += chunk.text; } })
         .on(".prose a", { element(el) { links.push(el.getAttribute("href")!); } })
         .on(".prose code.language-hbs", { element() {
           assert(links.includes(prefix + "/reference/handlebars/"), "Introduce Handlebars before using it");
@@ -457,7 +463,15 @@ async function checkManual(output: string, routes: string[]) {
       for (const term of ["collection", fr ? "entree" : "entry", fr ? "bloc" : "block"]) {
         assert(links.includes(glossary + "#" + term), `Missing ${term} definition in ${route}`);
       }
-      assert(ids.get(prefix + route)?.includes(model), "Index the shared block " + route);
+      if (route === firstSite) {
+        const welcome = fr ? "index/01 Accueil.md" : "index/01 Welcome.md";
+        const generation = "packages/engine/src/cli.ts build";
+        assert(examples.includes(welcome) && examples.indexOf(welcome) < examples.indexOf(generation),
+          "Show the welcome file and build command in order, outside any collapsed file tree");
+      } else {
+        const structure = fr ? "comment-webette-lit-vos-dossiers" : "how-webette-reads-your-folders";
+        assert(ids.get(prefix + route)?.includes(structure), "Index the cartridge folder diagram");
+      }
     }
     const context = await page(prefix + "/reference/template-context/");
     assert(context.includes(`href="${glossary}#partial"`), "Explain the partial behind layoutName");

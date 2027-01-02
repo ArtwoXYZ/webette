@@ -86,7 +86,7 @@ Les données disponibles à un moment donné.
 
 Dans un [template](/fr/reference/template-context/#contexte-commun), la boucle `{{#each entries}}` reçoit une liste. À l’intérieur, `this` désigne une seule entrée.
 
-Dans un [hook de plugin](/fr/concept/the-webette-model/#du-plugin-a-la-page), l’objet `ctx` décrit la génération en cours.
+Dans un [hook de plugin](/fr/developers/plugin/#calculer-la-duree), l’objet `ctx` décrit la génération en cours.
 
 ### Helper
 

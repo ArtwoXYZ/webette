@@ -15,7 +15,7 @@ If the build succeeded, check warnings too. When webette [skips the reading time
 Add `-v` or `--verbose` to a [CLI command](/reference/command-line/#choose-the-folder) for details including the time and the component involved.
 
 ```sh
-bun run packages/engine/src/cli.ts build ../my-site -v
+bun run packages/engine/src/cli.ts build "/path/to/my-site" -v
 ```
 
 To run one command in English in a POSIX shell, put `WEBETTE_LANG=en` before `bun`. The variable takes priority over `logging.locale`, then the system language. Choose the [language of your pages](/reference/site-settings/#title-and-address) separately.

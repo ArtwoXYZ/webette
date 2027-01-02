@@ -15,7 +15,7 @@ Une [génération](/fr/reference/glossary/#build) réussie peut aussi comporter 
 Ajoutez `-v` ou `--verbose` à une [commande de la CLI](/fr/reference/command-line/#choisir-le-dossier) pour afficher les détails, l’heure et le composant concerné.
 
 ```sh
-bun run packages/engine/src/cli.ts build ../mon-site -v
+bun run packages/engine/src/cli.ts build "/chemin/vers/mon-site" -v
 ```
 
 Pour une commande en français dans un terminal POSIX, placez `WEBETTE_LANG=fr` devant `bun`. La variable a priorité sur `logging.locale`, puis vient la langue du système. La langue des pages se règle [dans le site](/fr/reference/site-settings/#titre-et-adresse).

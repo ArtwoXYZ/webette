@@ -6,14 +6,14 @@ The webette app and [CLI](/reference/glossary/#cli) use the same [engine](/refer
 
 [Install Git and Bun and clone the repository](/developers/first-site/#install-the-engine). Keep your terminal in `webette`.
 
-These commands assume your site folder is called `my-site` and sits alongside the `webette` repository, as in the [developer course](/developers/first-site/).
+You can keep your site anywhere. In the examples, replace `/path/to/my-site` with the path to the folder containing `webette.config.ts`. Keep the quotes around paths with spaces.
 
-To work on another site, replace `../my-site` with your site path. Put quotes around paths containing spaces. Without a path, `serve` and `build` use the current folder.
+Use a full path or a path relative to the terminal’s working folder. Without a path, `serve` and `build` use the current folder.
 
 ## Start a preview
 
 ```sh
-bun run packages/engine/src/cli.ts serve ../my-site --port 0
+bun run packages/engine/src/cli.ts serve "/path/to/my-site" --port 0
 ```
 
 Open the address printed by the command. Save an edit to refresh the page. Press **Ctrl+C** to stop the server.
@@ -32,10 +32,10 @@ On a trusted network, combine `--share` and `--no-include-drafts` to show work i
 ## Build the site
 
 ```sh
-bun run packages/engine/src/cli.ts build ../my-site
+bun run packages/engine/src/cli.ts build "/path/to/my-site"
 ```
 
-webette writes the files ready to upload to `../my-site/_public`. The page for **My entry** is in `my-collection/my-entry/index.html`. To publish, [upload the contents of `_public`](/cookbook/publish-a-folder/#upload-to-a-web-host) to your host.
+webette writes the files ready to upload to `my-site/_public`. The page for **My entry** is in `my-collection/my-entry/index.html`. To publish, [upload the contents of `_public`](/cookbook/publish-a-folder/#upload-to-a-web-host) to your host.
 
 `build` excludes drafts. The `--include-drafts` and `--no-include-drafts` options are for `serve` only.
 
@@ -44,7 +44,7 @@ webette saves the [local model](/reference/model-and-history/#find-entries-and-i
 ## Export data
 
 ```sh
-bun run packages/engine/src/cli.ts build ../my-site --export-model-only
+bun run packages/engine/src/cli.ts build "/path/to/my-site" --export-model-only
 ```
 
 To inspect the site data without rendering pages, choose one of the following options. Both write to `.webette/export`. The pages and [dates of your last build](/reference/model-and-history/#trace-a-change) stay intact.
@@ -62,20 +62,19 @@ Run a full build to refresh the site.
 
 ## Build from a script
 
-To run the same build from a Bun script, create `build.ts` alongside the `webette` and `my-site` folders.
+To run the same build from a Bun script, create a file called `build.ts`. Adapt both paths in this example. The import points to the engine and `site` points to your site folder.
 
 ```ts
-import { join } from "node:path"
-import { build, createProjectLogger } from "./webette/packages/engine/src/index.ts"
+import { build, createProjectLogger } from "/path/to/webette/packages/engine/src/index.ts"
 
-const site = join(import.meta.dir, "my-site")
+const site = "/path/to/my-site"
 const logger = await createProjectLogger(site, "build", false)
 const result = await build(site, { verbose: false }, logger)
 console.log(result.pages, result.draftsSkipped)
 console.log(result.outputDir, result.exportDir)
 ```
 
-From your terminal in `webette`, run `bun ../build.ts`. The script prints the page count, the number of drafts left out and the paths to the built site (`outputDir`) and the local model (`exportDir`). For a model-only export, `outputDir` is `null`.
+Open a terminal in the folder containing the script and run `bun build.ts`. The script prints the page count, the number of drafts left out and the paths to the built site (`outputDir`) and the local model (`exportDir`). For a model-only export, `outputDir` is `null`.
 
 ## Help and diagnostics
 

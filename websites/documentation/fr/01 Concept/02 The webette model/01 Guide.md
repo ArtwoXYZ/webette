@@ -1,122 +1,96 @@
 # Du dossier au HTML
 
-Sur le site web, un clic sur **Ma collection** ouvre la liste des entrées. Un clic sur **Mon entrée** affiche son texte. Voyons comment webette crée ces deux pages à partir des mêmes dossiers.
+Dans la [première leçon](/fr/developers/first-site/), vous avez nommé un dossier `01 Mon entrée`. Sur le site, « Mon entrée » apparaît dans la liste des entrées, en haut de la page et dans l’onglet du navigateur. Comment webette retrouve-t-il ce titre aux trois endroits ?
 
-Vous retrouverez ce site dans les cinq leçons du parcours. Pour cette première étape, vous pouvez suivre les explications sans rien installer.
+## Retrouver la page de l’entrée
 
-## Lire le dossier
-
-Le fichier `01 Texte.md` est un **[bloc](/fr/reference/glossary/#bloc)** de texte. Il se trouve dans le dossier `01 Mon entrée`. Cette **[entrée](/fr/reference/glossary/#entree)** fait partie de la **[collection](/fr/reference/glossary/#collection)** appelée **Ma collection**.
+Ouvrez le dossier `mon-site`. Quand vous avez lancé la commande `build`, webette a créé un fichier HTML pour chaque page du site.
 
 <figure class="example">
   <div class="files"><b>Ma collection</b><span class="folder">01 Mon entrée</span><span class="inside">01 Texte.md</span></div>
-  <div class="paper"><b>Mon entrée</b><span>Pour modifier ce texte, ouvrez le fichier 01 Texte.md.</span></div>
-  <figcaption>Sur la page de l’entrée, le titre vient du nom du dossier et le premier paragraphe du fichier qu’il contient.</figcaption>
+  <div class="files"><b>_public/ma-collection</b><span class="folder">mon-entree</span><span class="inside">index.html</span></div>
+  <figcaption>Le fichier <code>01 Texte.md</code> est un bloc de l’entrée. Le fichier <code>index.html</code> est la page que webette a générée pour cette entrée.</figcaption>
 </figure>
 
-C’est le contenu d’un dossier qui indique son rôle à webette. Si vous ajoutez une image à côté de `01 Texte.md`, **Mon entrée** contient deux blocs. Si vous ajoutez un autre dossier d’entrée à côté de `01 Mon entrée`, **Ma collection** contient deux entrées.
+Dans votre éditeur de texte, ouvrez `_public/ma-collection/mon-entree/index.html`. Cherchez `<h1>`.
 
-Un fichier de texte placé directement dans `Ma collection` ferait de ce dossier une entrée. Pour afficher une introduction au-dessus de la liste des entrées, placez plutôt ce texte dans [`Ma collection/index`](/fr/features/navigation-and-indexes/#presenter-une-collection).
+```html
+<h1>Mon entrée</h1>
+```
 
-Vous pouvez aussi créer une [entrée hors collection](/fr/concept/everything-is-a-folder/#creer-une-page-de-contact) en plaçant son dossier directement dans le dossier du site.
+Le fichier `_templates/layout/entry.hbs` qui a servi à créer cette page contient pourtant `<h1>{{displayName entry}}</h1>`. Pour remplacer cette expression par le titre de l’entrée, webette s’est servi de son **[modèle de données](/fr/reference/glossary/#modele-de-donnees)**.
 
-## Comment webette génère le site
+## Ouvrir les données de l’entrée
 
-Quand vous lancez la génération du site (le **[build](/fr/reference/glossary/#build)**), webette lit votre configuration et charge les [plugins](/fr/reference/glossary/#plugin) que vous avez activés.
+Pendant la génération, webette lit vos dossiers et réunit dans le modèle les collections, les entrées, les index et leurs blocs. Vous pouvez consulter [le modèle de la dernière génération](/fr/reference/model-and-history/#retrouver-les-entrees-et-les-index) dans `mon-site/.webette/build/model`.
 
-<figure class="walk">
-  <ol>
-    <li><b>Dossiers</b>webette repère les entrées et leurs blocs.<small>01 Texte.md</small></li>
-    <li><b>Modèle de données</b>webette lit le texte et prépare son HTML.<small>content.html</small></li>
-    <li><b>Pages</b>Les templates indiquent où afficher le texte.<small>index.html</small></li>
-  </ol>
-</figure>
+Ouvrez `entries/ma-collection/mon-entree.json` dans ce dossier. Si vous ne voyez pas `.webette`, affichez les fichiers cachés dans votre gestionnaire de fichiers.
 
-Le **[modèle de données](/fr/reference/glossary/#modele-de-donnees)** regroupe en mémoire les collections, les entrées, les index et leurs blocs. Un [template](/fr/reference/glossary/#template) décrit comment afficher ces données en HTML.
+| Champ | Valeur | D’où vient-elle ? |
+| --- | --- | --- |
+| `rawName` | `01 Mon entrée` | C’est le nom du dossier. |
+| `name` | `Mon entrée` | webette a retiré le numéro. |
+| `slug` | `mon-entree` | C’est la forme du nom utilisée dans l’adresse. |
+| `route` | `/ma-collection/mon-entree/` | L’adresse de l’entrée reprend celle de sa collection. |
 
-Pour chaque page, webette choisit un template appelé [layout](/fr/reference/glossary/#layout). Le layout de l’index de **Ma collection** affiche un lien vers **Mon entrée**. Celui de l’entrée affiche son titre et ses blocs. Un autre template, le [wrapper](/fr/reference/glossary/#wrapper), contient le HTML commun aux deux pages.
+Par défaut, le [helper `displayName`](/fr/reference/template-helpers/#noms-et-valeurs) utilise `name`. C’est ainsi que le titre **Mon entrée** se retrouve dans `<h1>`.
 
-Le site est **statique**. Quand vous cliquez sur le lien, le serveur vous envoie le fichier HTML que webette a déjà préparé.
+## Suivre un bloc
+
+Dans le même fichier JSON, cherchez `blocks`. C’est la liste des blocs de l’entrée. Le premier, `blocks[0]`, correspond à `01 Texte.md`.
+
+Retrouvez les mots « en gras » du dernier paragraphe. Ils apparaissent sous deux formes.
+
+| Dans le bloc | Extrait |
+| --- | --- |
+| `content.raw` contient le texte du fichier Markdown. | `**en gras**` |
+| `content.html` contient le texte converti en HTML. | `<strong class="webt-md">en gras</strong>` |
+
+C’est cette deuxième version que la boucle de `entry.hbs` insère dans la page avec `{{{content.html}}}`. Vous pouvez retrouver la même balise `<strong>` dans le fichier HTML ouvert tout à l’heure.
+
+Pour corriger le texte, modifiez `01 Texte.md`. À chaque génération, webette recrée le fichier JSON et la page HTML à partir de vos fichiers.
 
 ## Le contexte de chaque page
 
-Les données que webette fournit au template pour afficher une page forment son **[contexte](/fr/reference/glossary/#contexte)**. Voici les trois pages de **Mon site** et les données qui nous intéressent pour chacune.
+Pour afficher la page d’une entrée, le template a besoin de ses blocs. Pour afficher l’index d’une collection, il lui faut la liste de ses entrées. Les données que webette fournit au template pour la page en cours forment son **[contexte](/fr/reference/glossary/#contexte)**.
 
-| Page | Données du contexte |
-| --- | --- |
-| Accueil `/` | `collections` contient **Ma collection**. La liste `rootEntries` est vide tant que le site n’a aucune entrée hors collection. |
-| Index de la collection `/ma-collection/` | `collection` désigne **Ma collection**. La liste `entries` contient **Mon entrée**. |
-| Page de l’entrée `/ma-collection/mon-entree/` | `entry` désigne **Mon entrée**. La liste `blocks` contient son bloc de texte. |
-
-L’accueil est l’[index](/fr/reference/glossary/#index) du site. Vous pouvez donner des blocs à cet index comme à celui d’une collection en créant un dossier `index` à l’endroit correspondant.
-
-Même si un index n’a aucun bloc, webette fournit au wrapper un objet `entry` qui contient son nom et son adresse. Vous pouvez donc lire `entry.route` sur les trois pages. [Voir le contexte des index](/fr/reference/template-context/#index-et-tags).
-
-Sur chaque page, `site.title` donne le titre du site et `model` permet de consulter le modèle complet. Pour afficher les liens d’une collection, utilisez la liste `entries` de son index. webette en a déjà retiré les entrées [non listées](/fr/reference/glossary/#non-liste).
+| Page | Layout | Ce qu’il utilise |
+| --- | --- | --- |
+| Accueil | `index.hbs` | `collections` pour le lien vers **Ma collection** et `blocks` pour le message de bienvenue. |
+| Index de **Ma collection** | `index.hbs` | `collection` pour le titre et `entries` pour la liste des liens. |
+| Page de **Mon entrée** | `entry.hbs` | `entry` pour le titre et `blocks` pour le texte. |
 
 ### Quand une boucle change de contexte
 
-Sur l’index d’une collection, vous pouvez écrire le HTML d’un seul lien et le répéter pour chaque entrée. C’est le rôle d’une boucle.
+Ouvrez `_templates/layout/index.hbs` et cherchez la boucle `{{#each entries}}`. Sur l’index de **Ma collection**, elle crée le lien vers **Mon entrée**.
 
 <figure class="scope">
   <div><b>Index de Ma collection</b><code>entries</code>
     <div><b>Première entrée</b><code>name → Mon entrée</code><code>route → /ma-collection/mon-entree/</code></div>
   </div>
-  <figcaption>Avant la boucle, le template lit la liste des entrées. Dans la boucle, il lit le nom et l’adresse d’une entrée à la fois.</figcaption>
+  <figcaption>Dans la boucle, <code>this</code> désigne une entrée à la fois. Après <code>{{/each}}</code>, on retrouve le contexte de l’index.</figcaption>
 </figure>
 
-Sur la page de l’entrée, la boucle parcourt `blocks`. À chaque tour, vous avez accès aux données d’un bloc. Vous pouvez ainsi lire le texte d’un bloc, puis l’adresse d’une image. [Voir comment écrire ces boucles en Handlebars](/fr/reference/template-context/#lire-les-donnees-dans-une-boucle).
+À l’intérieur de la boucle, `{{displayName this}}` donne le titre du lien. Sur la page de l’entrée, `{{displayName entry}}` donne le même titre dans `<h1>`. Vous retrouvez cette expression dans le `<title>` du [wrapper](/fr/developers/first-site/#donner-un-titre-a-l-onglet), pour l’onglet du navigateur.
 
-## Suivre un bloc
+## Changer le titre aux trois endroits
 
-Voici la dernière phrase du fichier `01 Texte.md`.
+Dans le terminal ouvert dans `webette`, relancez l’aperçu.
 
-```md
-Pour écrire **en gras**, ajoutez deux astérisques de chaque côté du texte.
+```sh
+bun run packages/engine/src/cli.ts serve "/chemin/vers/mon-site" --port 0
 ```
 
-Le moteur interprète le [Markdown](/fr/reference/glossary/#markdown) du fichier. Le template insère le HTML obtenu à l’endroit voulu dans la page.
+Ouvrez l’adresse indiquée, puis cliquez sur **Ma collection**. Laissez cette page ouverte.
 
-| Où regarder | Ce que vous y trouvez |
-| --- | --- |
-| Fichier et champ `content.raw` du bloc | `**en gras**` |
-| Champ `content.html` du même bloc | `<strong class="webt-md">en gras</strong>` dans le paragraphe |
-| Page dans le navigateur | **en gras** |
+Dans `mon-site/Ma collection/01 Mon entrée`, créez un fichier [`name.webt`](/fr/features/names-and-descriptions/#changer-le-titre) à côté de `01 Texte.md`. Écrivez-y cette ligne et enregistrez.
 
-## Ouvrir les données de l’entrée
+```text
+Mettre du texte en gras
+```
 
-Après **Générer**, ouvrez le [modèle de données](/fr/reference/model-and-history/#retrouver-les-entrees-et-les-index) dans `.webette/build/model`. Vous y retrouverez le texte de chaque bloc tel que le template le reçoit. Les pages destinées à vos visiteurs se trouvent dans `_public`.
+Le lien s’appelle maintenant **Mettre du texte en gras**. Cliquez dessus. Le titre a aussi changé en haut de la page et dans l’onglet. L’adresse se termine toujours par `/mon-entree/` puisque le nom du dossier est resté le même.
 
-- `site.json` donne une [vue d’ensemble du site](/fr/reference/model-and-history/#retrouver-les-entrees-et-les-index).
-- `entries/ma-collection/mon-entree.json` décrit **Mon entrée**. Son premier bloc se trouve dans `blocks[0]`.
-- Le dossier `indexes` contient les données des index auxquels vous avez donné des blocs.
+Quand `name.webt` existe, `displayName` utilise son contenu en priorité. Vous avez changé les trois titres avec un seul fichier.
 
-Pour corriger le texte, ouvrez `01 Texte.md`. La prochaine génération remplacera les fichiers JSON.
-
-## Changer le nom du dossier
-
-Pour le dossier `01 Mon entrée`, webette conserve le nom complet dans `rawName`, le nom sans numéro dans `name` et la forme courte `mon-entree` dans `slug`. La [route](/fr/reference/glossary/#route) donne l’adresse de la page.
-
-Si vous changez seulement `01` en `02`, vous modifiez l’ordre de l’entrée dans la liste. Si vous renommez le dossier `01 Mon texte`, la page s’ouvre désormais à l’adresse `/ma-collection/mon-texte/`. Pour changer le titre tout en gardant les liens existants, utilisez [`name.webt`](/fr/features/names-and-descriptions/#changer-le-titre).
-
-## Choisir où intervenir
-
-- Pour corriger une phrase, ouvrez le fichier du bloc de texte.
-- Pour afficher un résumé sous chaque lien de la collection, modifiez le layout de son index.
-- Pour afficher les images de la même façon sur plusieurs pages, vous pouvez regrouper le HTML correspondant dans un [partial](/fr/reference/glossary/#partial) et l’insérer dans chaque layout.
-
-### Du plugin à la page
-
-Pour afficher un temps de lecture sous le titre, il faut d’abord le calculer. Le [plugin de la quatrième leçon](/fr/developers/plugin/) compte les mots des blocs de texte de chaque entrée. Il prévoit 200 mots par minute et arrondit à la minute supérieure.
-
-Pendant la génération, webette appelle une fonction du plugin, un [hook](/fr/reference/glossary/#hook). Elle reçoit l’entrée et un objet `ctx`, le **contexte du hook**. Le plugin peut y vérifier si webette a lu les fichiers avant de compter les mots.
-
-<figure class="walk">
-  <ol>
-    <li><b>Plugin</b>Le hook compte les mots et calcule la durée.<small>24 mots comptés</small></li>
-    <li><b>Template</b>Le layout lit la durée ajoutée à l’entrée.<small>readingMinutes → 1</small></li>
-    <li><b>Navigateur</b>Vous voyez la durée sous le titre.<small>1 min de lecture</small></li>
-  </ol>
-</figure>
-
-Le **contexte du template** contient maintenant l’entrée avec son nouveau champ `readingMinutes`. Le layout peut afficher la durée où vous le souhaitez. Vous retrouverez ce champ dans le [fichier JSON de l’entrée](/fr/developers/plugin/#tester-le-plugin).
+Supprimez le fichier `name.webt` que vous venez d’ajouter. Quand **Mon entrée** réapparaît, arrêtez l’aperçu avec **Ctrl+C**. Les fichiers de la dernière génération dans `_public` et `.webette/build/model` sont restés intacts.

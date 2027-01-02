@@ -135,6 +135,24 @@ for (const lang of ["en", "fr"] as const) {
     expect(entry.route).toBe(route);
     expect(entry.blocks[0].content.html).toContain(`<strong class="webt-md">${emphasis}</strong>`);
     expect(entry.blocks[0].content.raw.match(/\S+/g)).toHaveLength(fr ? 24 : 23);
+    {
+      const model = await lesson("01 Concept/02 The webette model");
+      const title = model("text");
+      expect(site.read(page)).toContain(model("html"));
+      await using preview = await site.preview();
+      await preview.render();
+      site.write(join(folder, "name.webt"), title);
+      await preview.render();
+      expect(preview.read(listing)).toContain(`<a href="${route}">${title}</a>`);
+      const html = preview.read(page).replace(/\s+/g, " ");
+      expect(html).toContain(`<h1>${title}</h1>`);
+      expect(html.match(/<title>(.*?)<\/title>/)?.[1]?.trim()).toBe(`${title} · ${fr ? "Mon site" : "My site"}`);
+      expect(site.read(page)).not.toContain(title);
+      expect(site.readModel(entryFile)).not.toContain(title);
+      await rm(join(site.root, folder, "name.webt"));
+      await preview.render();
+      expect(preview.read(page)).toContain(model("html"));
+    }
     await add("02 Templates");
     expect(site.read(page)).toContain('href="/assets/style.css"');
     expect(JSON.parse(site.readModel(entryFile)).fingerprint).toBe(entry.fingerprint);

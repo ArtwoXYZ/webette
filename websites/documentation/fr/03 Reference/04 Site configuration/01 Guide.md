@@ -9,7 +9,7 @@ Le fichier `webette.config.ts` se trouve dans le [dossier du site](/fr/reference
 
 Le fichier commence ici par `export default` suivi d’un objet. Dans **Mon site**, `templates.root` indique le dossier `_templates`. Les chemins de `templates.default` partent de ce dossier. Chaque chemin doit correspondre à un fichier du thème.
 
-Pour créer ces fichiers en partant de zéro, suivez [la deuxième leçon de développement](/fr/developers/first-site/).
+Pour créer ces fichiers en partant de zéro, suivez [la première leçon de développement](/fr/developers/first-site/).
 
 ```ts
 export default {
@@ -153,4 +153,4 @@ Si un changement reste sans effet, vérifiez les [choix enregistrés par l’app
 
 Si `site.title` vaut « Mon site » dans `webette.config.ts` et « Mon premier site » dans `webette.settings.json`, le template affiche **Mon premier site**. Pour retrouver **Mon site**, ouvrez **Informations du site** dans la console et choisissez **Par défaut**. Cette action rétablit tous les réglages de la rubrique.
 
-Pour le port, la première valeur vient de `webette.tool.ts`. S’il indique `4173` et que l’application a enregistré `4200`, **Test** demande `4200`. La commande `serve ../mon-site --port 4300` demande `4300` pour ce lancement. Le prochain **Test** demandera à nouveau `4200`.
+Pour le port, la première valeur vient de `webette.tool.ts`. S’il indique `4173` et que l’application a enregistré `4200`, **Test** demande `4200`. La commande `serve "/chemin/vers/mon-site" --port 4300` demande `4300` pour ce lancement. Le prochain **Test** demandera à nouveau `4200`.

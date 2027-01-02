@@ -1,14 +1,16 @@
-# Create the theme and menu
+# Add a menu and a stylesheet
 
-On [the site you just built](/developers/first-site/#run-a-build), `index.hbs` and `entry.hbs` use the same loop to display text. Supporting images would mean editing that loop twice.
+Open the `my-site` folder you [created in the first lesson](/developers/first-site/). Your three pages already display text and links. Now you’ll add a menu to the home page, change the link color and display an image in the entry.
 
-Let’s move it into a shared file.
+Together the templates, stylesheet and other files that give your pages their appearance make up the site’s **[theme](/reference/glossary/#theme)**.
 
-Paths below start at `my-site`. Each snippet is a complete file.
+All the files in this lesson live in `my-site/_templates`. Each snippet is a complete file.
 
 ## Create a partial
 
-A [partial](/reference/glossary/#partial) is a template you call by name. The [wrapper](/reference/glossary/#wrapper) already uses one to [insert the right layout](/developers/first-site/#insert-the-right-layout). This time both [layouts](/reference/glossary/#layout) will call the same file, `blocks.hbs`.
+Open `layout/index.hbs` and `layout/entry.hbs`. Both use the same `{{#each blocks}}` loop to display text. Move the loop into a shared file called `blocks.hbs` so you can add support for images in one place.
+
+A template that you call by name from another template is a [partial](/reference/glossary/#partial). You’ve already used this technique to [insert the right layout](/developers/first-site/#insert-the-right-layout) in the wrapper.
 
 How do you choose between a paragraph, an image and a media player? The `type` field tells you what the current block contains.
 
@@ -199,7 +201,7 @@ audio { max-width: 100%; }
 From the terminal in `webette`, start the preview again.
 
 ```sh
-bun run packages/engine/src/cli.ts serve ../my-site --port 0
+bun run packages/engine/src/cli.ts serve "/path/to/my-site" --port 0
 ```
 
 1. On the cream home page, follow **My collection**, then **My entry**. The header should stay at the top of all three pages.

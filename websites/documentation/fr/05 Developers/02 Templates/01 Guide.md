@@ -1,14 +1,16 @@
-# Créer le thème et le menu
+# Ajouter un menu et une feuille de style
 
-Le **[thème](/fr/reference/glossary/#theme)** de votre site réunit les templates, la feuille de style et les autres fichiers qui lui donnent sa présentation.
+Reprenez le dossier `mon-site` [créé dans la première leçon](/fr/developers/first-site/). Vos trois pages affichent déjà du texte et des liens. Vous allez ajouter un menu à l’accueil, donner une couleur aux liens et afficher une image dans l’entrée.
 
-Dans [le site que vous venez de créer](/fr/developers/first-site/#generer-le-site), `index.hbs` et `entry.hbs` utilisent la même boucle pour afficher les blocs de texte. Vous allez la placer dans un fichier commun. Vous pourrez alors ajouter les images, le son et les vidéos au même endroit pour toutes les pages.
+Les templates, la feuille de style et les autres fichiers qui donnent aux pages leur présentation forment le **[thème](/fr/reference/glossary/#theme)** du site.
 
-Chaque extrait donne le fichier entier. Les chemins partent du dossier `mon-site`.
+Tous les fichiers de cette leçon se trouvent dans `mon-site/_templates`. Chaque extrait donne le fichier entier.
 
 ## Créer un partial
 
-Un [partial](/fr/reference/glossary/#partial) est un template qu’on appelle par son nom. Le [wrapper](/fr/reference/glossary/#wrapper) s’en sert déjà pour [insérer le bon layout](/fr/developers/first-site/#inserer-le-bon-layout). Cette fois, les deux [layouts](/fr/reference/glossary/#layout) appelleront le même fichier, `blocks.hbs`.
+Ouvrez `layout/index.hbs` et `layout/entry.hbs`. Les deux fichiers utilisent la même boucle `{{#each blocks}}` pour afficher le texte. Pour y ajouter les images une seule fois, placez cette boucle dans un fichier commun, `blocks.hbs`.
+
+Les deux layouts pourront alors insérer `blocks.hbs` par son nom. C’est ce qu’on appelle un [partial](/fr/reference/glossary/#partial). Vous avez déjà utilisé ce principe pour [insérer le bon layout](/fr/developers/first-site/#inserer-le-bon-layout) dans le wrapper.
 
 Pour savoir s’il faut afficher du texte, une image ou un lecteur, le template lit le champ `type` de chaque bloc.
 
@@ -47,7 +49,7 @@ Le même mot, `blocks`, sert ici à deux choses.
 - Dans les layouts, `{{> blocks}}` insère le template `partial/blocks.hbs`. Vous avez choisi ce nom en créant le fichier.
 - Dans le partial, `{{#each blocks}}` parcourt la liste des blocs que webette fournit dans le [contexte du layout](/fr/reference/template-context/#lire-les-donnees-dans-une-boucle).
 
-Remplacez les deux layouts. Sur la page de l’entrée, le lien de retour s’affiche seulement si l’entrée appartient à une collection.
+Remplacez le contenu des deux layouts. Sur la page de l’entrée, le lien de retour s’affiche seulement si l’entrée appartient à une collection.
 
 Quand vous créez une cartouche, pensez à signaler les [brouillons](/fr/features/draft-ignore-and-unlisted/#garder-un-brouillon) dans l’aperçu. Sur la page de l’entrée, `{{#if entry.isDraft}}` affiche la mention **Brouillon** au-dessus du titre si le dossier contient `draft.webt`.
 
@@ -202,7 +204,7 @@ audio { max-width: 100%; }
 Depuis le terminal ouvert dans `webette`, relancez l’aperçu.
 
 ```sh
-bun run packages/engine/src/cli.ts serve ../mon-site --port 0
+bun run packages/engine/src/cli.ts serve "/chemin/vers/mon-site" --port 0
 ```
 
 1. Sur la page d’accueil, cliquez sur **Ma collection**, puis sur **Mon entrée**. Le bandeau doit rester en haut des trois pages.

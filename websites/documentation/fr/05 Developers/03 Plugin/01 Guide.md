@@ -1,8 +1,8 @@
 # Écrire un plugin
 
-Dans **Mon site**, vous allez afficher **1 min de lecture** sous le titre de **Mon entrée**. Quand vous ajouterez du texte, webette recalculera cette durée à chaque génération du site.
+Reprenez `mon-site` avec [le thème de la leçon précédente](/fr/developers/templates/). Vous allez afficher **1 min de lecture** sous le titre de **Mon entrée**.
 
-Pour cela, vous allez écrire un [plugin](/fr/reference/glossary/#plugin) en JavaScript. Il calculera la durée à partir des blocs de texte de chaque entrée. Dans [le thème que vous venez de créer](/fr/developers/templates/), vous indiquerez ensuite où l’afficher.
+Pour cela, vous écrirez un plugin en JavaScript. À chaque génération, il calculera la durée de lecture à partir des blocs de texte de chaque entrée.
 
 ## Choisir un hook
 
@@ -110,6 +110,14 @@ export default {
 
 ## Afficher le résultat
 
+<figure class="walk">
+  <ol>
+    <li><b>Plugin</b>Le plugin compte les mots de 01 Texte.md et estime la durée.<small>24 groupes de caractères</small></li>
+    <li><b>Entrée</b>Il ajoute le résultat aux données de Mon entrée.<small>readingMinutes → 1</small></li>
+    <li><b>Template</b>Le layout affiche la durée sous le titre.<small>1 min de lecture</small></li>
+  </ol>
+</figure>
+
 Dans le layout de l’entrée, ajoutez les trois lignes qui vont de `{{#if entry.readingMinutes}}` à `{{/if}}`, juste après le titre. La condition évite d’afficher une durée si l’entrée ne contient que des images.
 
 **`_templates/layout/entry.hbs`**
@@ -133,7 +141,7 @@ Dans le layout de l’entrée, ajoutez les trois lignes qui vont de `{{#if entry
 Dans le terminal, depuis le dossier `webette`, générez le site.
 
 ```sh
-bun run packages/engine/src/cli.ts build ../mon-site
+bun run packages/engine/src/cli.ts build "/chemin/vers/mon-site"
 ```
 
 1. Dans `.webette/build/model/entries/ma-collection/mon-entree.json`, cherchez `"readingMinutes": 1`. Le résumé dans `site.json` ne contient pas ce champ.

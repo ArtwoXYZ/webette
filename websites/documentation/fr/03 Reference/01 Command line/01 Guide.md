@@ -6,14 +6,14 @@ L’application webette et la [CLI](/fr/reference/glossary/#cli) utilisent le m�
 
 [Installez Git et Bun et récupérez le dépôt](/fr/developers/first-site/#installer-le-moteur). Placez le terminal dans `webette`.
 
-Dans les exemples, les dossiers `webette` et `mon-site` se trouvent [côte à côte](/fr/developers/first-site/#installer-le-moteur). Vous lancez la commande depuis `webette`. Le chemin `../mon-site` indique à webette de remonter d’un dossier, puis d’ouvrir `mon-site`.
+Votre site peut se trouver où vous voulez. Dans les exemples, remplacez `/chemin/vers/mon-site` par le chemin du dossier qui contient `webette.config.ts`. S’il contient des espaces, gardez les guillemets.
 
-Remplacez `../mon-site` par le chemin de votre dossier pour travailler sur un autre site. Si le chemin comporte des espaces, entourez-le de guillemets. Sans chemin, `serve` et `build` utilisent le dossier courant.
+Vous pouvez donner le chemin complet ou un chemin relatif au dossier du terminal. Sans chemin, `serve` et `build` utilisent le dossier courant.
 
 ## Lancer un aperçu
 
 ```sh
-bun run packages/engine/src/cli.ts serve ../mon-site --port 0
+bun run packages/engine/src/cli.ts serve "/chemin/vers/mon-site" --port 0
 ```
 
 Ouvrez l’adresse affichée dans le terminal. Dans `mon-site/index/01 Accueil.md`, modifiez la phrase de bienvenue et enregistrez le fichier. La page d’accueil s’actualise dans votre navigateur. Pour arrêter le serveur, appuyez sur **Ctrl+C** dans le terminal.
@@ -32,10 +32,10 @@ Sur un réseau de confiance, combinez `--share` et `--no-include-drafts` pour mo
 ## Générer le site
 
 ```sh
-bun run packages/engine/src/cli.ts build ../mon-site
+bun run packages/engine/src/cli.ts build "/chemin/vers/mon-site"
 ```
 
-webette crée les fichiers prêts à mettre en ligne dans `../mon-site/_public`. La page de **Mon entrée** se trouve dans `ma-collection/mon-entree/index.html`. Pour publier, [envoyez le contenu de `_public`](/fr/cookbook/publish-a-folder/#envoyer-les-fichiers-a-un-hebergeur) à votre hébergeur.
+webette crée les fichiers prêts à mettre en ligne dans `mon-site/_public`. La page de **Mon entrée** se trouve dans `ma-collection/mon-entree/index.html`. Pour publier, [envoyez le contenu de `_public`](/fr/cookbook/publish-a-folder/#envoyer-les-fichiers-a-un-hebergeur) à votre hébergeur.
 
 `build` exclut les brouillons. Les options `--include-drafts` et `--no-include-drafts` sont réservées à `serve`.
 
@@ -44,7 +44,7 @@ Le [modèle local](/fr/reference/model-and-history/#retrouver-les-entrees-et-les
 ## Exporter les données
 
 ```sh
-bun run packages/engine/src/cli.ts build ../mon-site --export-model-only
+bun run packages/engine/src/cli.ts build "/chemin/vers/mon-site" --export-model-only
 ```
 
 Pour examiner les données du site sans créer les pages, choisissez une des deux options ci-dessous. Toutes deux écrivent dans `.webette/export`. Les pages et [les dates de la dernière génération](/fr/reference/model-and-history/#suivre-une-modification) restent intactes.
@@ -62,20 +62,19 @@ Pour actualiser les pages du site, relancez `build` sans ces options.
 
 ## Générer le site depuis un script
 
-Pour lancer la même génération dans un script Bun, créez `generer.ts` à côté des dossiers `webette` et `mon-site`.
+Pour lancer la même génération dans un script Bun, créez un fichier `generer.ts`. Adaptez les deux chemins de l’exemple. La première ligne indique où trouver le moteur, la deuxième où trouver votre site.
 
 ```ts
-import { join } from "node:path"
-import { build, createProjectLogger } from "./webette/packages/engine/src/index.ts"
+import { build, createProjectLogger } from "/chemin/vers/webette/packages/engine/src/index.ts"
 
-const site = join(import.meta.dir, "mon-site")
+const site = "/chemin/vers/mon-site"
 const logger = await createProjectLogger(site, "build", false)
 const result = await build(site, { verbose: false }, logger)
 console.log(result.pages, result.draftsSkipped)
 console.log(result.outputDir, result.exportDir)
 ```
 
-Dans le terminal ouvert dans `webette`, lancez `bun ../generer.ts`. Le script affiche le nombre de pages, le nombre de brouillons écartés, puis les chemins du site généré (`outputDir`) et du modèle local (`exportDir`). Lors d’un export du modèle seul, `outputDir` vaut `null`.
+Ouvrez un terminal dans le dossier du script et lancez `bun generer.ts`. Le script affiche le nombre de pages, le nombre de brouillons écartés, puis les chemins du site généré (`outputDir`) et du modèle local (`exportDir`). Lors d’un export du modèle seul, `outputDir` vaut `null`.
 
 ## Aide et diagnostic
 

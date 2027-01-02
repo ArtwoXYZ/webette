@@ -9,7 +9,7 @@
 
 Use a default export for the configuration object. This example keeps the theme in `_templates`. Each path under `default` must match a file in your theme.
 
-To create those files from scratch, follow [the second developer lesson](/developers/first-site/).
+To create those files from scratch, follow [the first developer lesson](/developers/first-site/).
 
 ```ts
 export default {
@@ -151,4 +151,4 @@ If a change seems to have no effect, check [settings saved by the app](/referenc
 
 For example, `site.title` says “My site” here and “My seedlings” in `webette.settings.json`. The template shows **My seedlings**. Reset the title in the app to get **My site** back.
 
-For the port, the first value comes from `webette.tool.ts`. If that file says `4173` and the app saved `4200`, **Test** requests `4200`. The command `serve ../my-site --port 4300` requests `4300` for that run. The next **Test** will request `4200` again.
+For the port, the first value comes from `webette.tool.ts`. If that file says `4173` and the app saved `4200`, **Test** requests `4200`. The command `serve "/path/to/my-site" --port 4300` requests `4300` for that run. The next **Test** will request `4200` again.
