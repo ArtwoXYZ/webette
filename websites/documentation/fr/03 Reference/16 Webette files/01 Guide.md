@@ -1,68 +1,53 @@
 # Fichiers .webt
 
-Les fichiers `.webt` donnent des indications à webette. Leur nom est réservé à un usage précis. Placez-les dans le dossier auquel ils s’appliquent. Par exemple, dans le dossier d’une entrée, `name.webt` contient le titre à afficher et `draft.webt`, même vide, signale un brouillon.
-
-<figure class="example">
-  <div class="files"><b>01 Mon entrée</b><span>01 Texte.md</span><span class="new">name.webt</span></div>
-  <div class="paper"><b>Mettre du texte en gras</b><span>Pour modifier ce texte, ouvrez le fichier 01 Texte.md.</span></div>
-  <figcaption>Le titre vient de name.webt. Le paragraphe vient du bloc 01 Texte.md.</figcaption>
-</figure>
+| Fichier | Emplacement | Contenu |
+| --- | --- | --- |
+| [`name.webt`](#name-webt) | Entrée ou collection | Titre |
+| [`description.webt`](#description-webt) | Entrée ou collection | Résumé |
+| [`tag.webt`](#tag-webt) | Entrée | Un tag par ligne |
+| [`draft.webt`](#draft-webt) | Entrée ou index | Vide |
+| [`unlisted.webt`](#unlisted-webt) | Entrée ou collection | Vide |
+| [`ignore.webt`](#ignore-webt) | Entrée ou index | Un nom de bloc par ligne |
+| [`navigation.webt`](/fr/reference/navigation-plans/) | Entrée ou index | Plan de navigation |
+| [`reference.webt`](/fr/features/reuse-a-block/) | Entrée ou index | Cible d’un bloc à réutiliser |
 
 ## name.webt
 
-Dans le dossier d’une entrée ou d’une collection, écrivez le titre seul, par exemple `Mettre du texte en gras`. webette enregistre ce titre dans le champ `displayName`. Le nom du dossier et l’adresse de la page restent inchangés.
-
-[Différence entre le nom et le titre](/fr/features/names-and-descriptions/#changer-le-titre).
+Titre en texte brut. Alimente `displayName` et conserve l’adresse de la page. [Nom et titre affiché](/fr/features/names-and-descriptions/)
 
 ## description.webt
 
-Ce fichier contient le résumé d’une entrée ou d’une collection en texte brut. Le thème peut utiliser le champ `description` dans une liste, sur la page elle-même ou dans ses métadonnées.
+Résumé en texte brut. Le thème peut utiliser `description` dans une liste, sur la page ou dans les métadonnées.
 
 ## tag.webt
 
-Le nom s’écrit **au singulier**. Si vous appelez le fichier `tags.webt`, webette l’ignore. Il n’ajoute ni tag ni bloc à l’entrée.
-
-Dans une entrée, écrivez un tag par ligne. webette enlève les espaces au début et à la fin de chaque ligne, écarte les lignes vides et ne garde qu’une fois chaque valeur.
-
-Pour obtenir le tag **texte**, écrivez `texte` seul. Si vous écrivez `#texte`, le `#` fera partie du tag. [Utiliser les tags](/fr/features/tags-and-dates/#associer-un-tag-a-une-entree).
+Le nom est au singulier. `tags.webt` est ignoré. webette retire les espaces aux extrémités de chaque ligne, les lignes vides et les doublons. `#` fait partie du tag si vous l’ajoutez. [Tags et dates](/fr/features/tags-and-dates/)
 
 ## draft.webt
 
-Pour garder deux entrées en brouillon, placez un fichier `draft.webt` dans **chacune**. Le mettre une seule fois dans le dossier de leur collection n’a aucun effet sur les entrées.
-
-Laissez le fichier vide. L’aperçu peut [inclure les brouillons](/fr/reference/site-settings/#apercu). **Générer** les écarte.
+La présence du fichier signale un brouillon. Placez-le dans chaque entrée concernée. Dans le dossier de la collection, il reste sans effet sur les entrées. [Aperçu des brouillons](/fr/reference/site-settings/#apercu)
 
 ## unlisted.webt
 
-Ce fichier vide agit sur les listes. Son effet dépend du dossier où vous le placez.
+Retire le contenu des listes automatiques, des pages de tags, du sitemap et du modèle public. Les pages des entrées restent accessibles par leur adresse. Les liens écrits en Markdown restent en place.
 
-- **Dans une entrée**, la page reste accessible par son adresse. Elle disparaît de l’index automatique, des listes de tags et du sitemap.
-- **Dans une collection**, le retrait des listes s’étend aux sous-collections et à leurs entrées. Les entrées publiées restent accessibles par leur adresse, mais disparaissent aussi des pages de tags et du sitemap.
-
-À l’adresse d’une collection ainsi masquée, webette génère le layout `accessForbidden` au lieu de la liste. Le serveur peut renvoyer le statut HTTP `200` en affichant « Accès refusé ». Le layout détermine le contenu de la page. Seul le serveur choisit le statut HTTP.
-
-Un lien [écrit dans un texte](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse) reste en place. Une entrée nommée dans `navigation.webt` passe par les [filtres du menu](/fr/reference/navigation-plans/#options-et-filtres).
+Dans une collection, l’effet s’étend aux sous-collections et à leurs entrées. L’index affiche le [layout `accessForbidden`](/fr/reference/template-context/#pages-d-erreur).
 
 ## ignore.webt
 
-Dans le dossier de l’entrée, faites la liste des blocs à écarter de l’affichage. Écrivez un nom de fichier ou de dossier par ligne, numéro et extension compris.
+Nom complet du fichier ou du dossier, numéro et extension compris. Les lignes vides et celles qui commencent par `#` sont ignorées. `*` est un caractère ordinaire.
 
 ```text
 02 Le salon jaune.webp
 03 Autre image.jpg
 ```
 
-Pour vous rappeler pourquoi vous avez écarté ces deux images, vous pouvez ajouter une ligne de commentaire, par exemple `# En attente des légendes`. Dans `ignore.webt`, webette saute les lignes vides et celles qui commencent par `#`. Il traite `*` comme un caractère ordinaire.
-
-Le moteur peut toujours copier un média ou le retrouver dans [une référence](/fr/features/reuse-a-block/). [Écarter un bloc de l’affichage](/fr/features/draft-ignore-and-unlisted/#ecarter-un-bloc) ne protège pas le fichier.
+Un bloc écarté de l’affichage peut encore être copié ou référencé. [Visibilité des fichiers](/fr/features/draft-ignore-and-unlisted/)
 
 ## navigation.webt et reference.webt
 
-Ces deux fichiers ont une position parmi les blocs. Vous pouvez les numéroter.
-
-- `01 navigation.webt` fournit un [plan de navigation](/fr/reference/navigation-plans/) que le thème peut afficher.
-- `03 reference.webt` [réutilise un bloc](/fr/features/reuse-a-block/#comme-bloc-independant) à la troisième place si les deux autres portent les numéros `01` et `02`.
+Ces deux fichiers forment des blocs. Vous pouvez les numéroter, par exemple `01 navigation.webt` et `03 reference.webt`.
 
 ## Fichiers lus par un plugin
 
-Un plugin peut définir ses propres fichiers. Par exemple, `created.webt` et `updated.webt` servent au [plugin de dates](/fr/features/tags-and-dates/#fixer-une-date). Avant de les ajouter, vérifiez que le site charge ce plugin.
+`created.webt` et `updated.webt` fixent les dates si le [plugin de dates](/fr/features/tags-and-dates/#fixer-une-date) est actif. Les autres plugins documentent leurs propres fichiers dans leur `README.md`.

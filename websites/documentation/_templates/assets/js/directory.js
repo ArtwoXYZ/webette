@@ -1,4 +1,4 @@
-// Reading order is independent of the folder addresses shared by both languages.
+// Public addresses stay stable when a topic moves in the manual.
 const contents = [
   {
     path: "concept", en: "No code", fr: "Sans code",
@@ -9,43 +9,60 @@ const contents = [
   {
     path: "developers", en: "Developers", fr: "Développement",
     groups: [
-      { course: true, en: "Build a site", fr: "Construire un site",
-        pages: ["first-site", "the-webette-model", "templates", "plugin", "cartridge"] },
-      { en: "Adapt a theme", fr: "Adapter un thème",
-        pages: ["templates-and-layouts", "change-the-home-page", "media-in-templates", "collection-assets", "tags-in-templates", "search-articles"] },
-      { en: "Use a plugin", fr: "Intégrer un plugin",
-        pages: ["plugins", "offer-an-rss-feed"] },
+      { course: true, pages: ["first-site", "the-webette-model", "templates", "plugin", "cartridge"] },
     ],
   },
   {
     path: "features", en: "Content", fr: "Contenu",
     groups: [
-      { en: "Write an entry", fr: "Composer une entrée",
-        pages: ["names-and-descriptions", "augmented-markdown", "images", "audio-and-video", "reuse-a-block"] },
-      { en: "Organize entries", fr: "Organiser les entrées",
-        pages: ["navigation-and-indexes", "make-a-reading-list", "tags-and-dates", "draft-ignore-and-unlisted"] },
+      { en: "Folders and entries", fr: "Dossiers et entrées",
+        pages: ["site-folders", "names-and-descriptions", "tags-and-dates", "draft-ignore-and-unlisted"] },
+      { en: "Text and media", fr: "Texte et médias",
+        pages: ["augmented-markdown", "images", "audio-and-video", "reuse-a-block"] },
+      { en: "Navigation", fr: "Navigation",
+        pages: ["navigation-and-indexes", "make-a-reading-list"] },
     ],
   },
   {
     path: "cookbook", en: "App", fr: "Application",
     groups: [
-      { en: "Open and configure a site", fr: "Ouvrir et régler un site",
-        pages: ["console", "open-from-git", "site-settings"] },
+      { en: "Console", fr: "Console",
+        pages: ["console", "site-settings", "open-from-git"] },
+      { en: "Build and publish", fr: "Génération et mise en ligne",
+        pages: ["publishing", "sitemap-and-server-settings", "troubleshooting"] },
       { en: "Cartridges", fr: "Cartouches",
         pages: ["learn-more", "customize-a-portfolio", "write-a-visual-novel"] },
-      { en: "Help", fr: "En cas de problème", pages: ["troubleshooting"] },
+    ],
+  },
+  {
+    path: "themes", en: "Themes", fr: "Thèmes",
+    groups: [
+      { en: "Handlebars", fr: "Handlebars",
+        pages: ["handlebars", "template-context", "template-helpers"] },
+      { en: "Theme files", fr: "Fichiers du thème",
+        pages: ["templates-and-layouts", "theme-assets", "change-the-home-page"] },
+      { en: "Rendering content", fr: "Affichage du contenu",
+        pages: ["media-in-templates", "collection-assets", "tags-in-templates", "search-articles"] },
+    ],
+  },
+  {
+    path: "plugins", en: "Plugins", fr: "Plugins",
+    groups: [
+      { en: "Installation and options", fr: "Installation et réglages",
+        pages: ["plugins", "plugin-settings", "offer-an-rss-feed"] },
+      { en: "Plugin API", fr: "API des plugins", pages: ["write-a-plugin"] },
     ],
   },
   {
     path: "reference", en: "Reference", fr: "Référence",
     groups: [
       { pages: ["glossary"] },
-      { en: "Files and addresses", fr: "Fichiers et adresses",
-        pages: ["webette-files", "names-and-addresses", "sitemap-and-server-settings"] },
-      { en: "Engine and CLI", fr: "Moteur et CLI",
-        pages: ["command-line", "logging", "site-configuration", "tool-configuration", "media-settings", "model-and-history"] },
-      { en: "Templates", fr: "Templates", pages: ["handlebars", "template-context", "template-helpers", "navigation-plans"] },
-      { en: "Plugins and cartridges", fr: "Plugins et cartouches", pages: ["write-a-plugin", "cartridge-format"] },
+      { en: "Names and file formats", fr: "Noms et formats de fichiers",
+        pages: ["names-and-addresses", "webette-files", "navigation-plans", "cartridge-format"] },
+      { en: "Configuration", fr: "Configuration",
+        pages: ["site-configuration", "media-settings", "tool-configuration"] },
+      { en: "Engine", fr: "Moteur",
+        pages: ["command-line", "logging", "model-and-history"] },
     ],
   },
 ];
@@ -69,7 +86,7 @@ export function directory(model, lang) {
     const folder = collections.find(c => c.route === route);
     if (!folder) throw new Error("Missing chapter " + route);
     return {
-      path, route, course: groups[0].course, label: label[lang], title: folder.displayName ?? folder.name, description: folder.description,
+      path, route, course: !!groups[0].course, label: label[lang], title: folder.displayName ?? folder.name, description: folder.description,
       groups: groups.map(group => ({
         course: group.course, title: group[lang], id: anchor(group[lang]), other: anchor(group[lang === "en" ? "fr" : "en"]),
         pages: group.pages.map((key, index) => {

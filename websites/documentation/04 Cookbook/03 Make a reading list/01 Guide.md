@@ -1,40 +1,31 @@
-# Make a reading list
+# Menus and link lists
 
-A collection [index](/features/navigation-and-indexes/#introduce-a-collection) grows with each new entry. A reading list lets you pick a few links, add your own comments and suggest a reading order.
+A menu can follow the folder structure or a list of links chosen by the author. The theme determines how it appears.
 
 ## Choose your links
 
-Take a collection called `My collection` with a folder called `01 My entry` inside it. In one of the entry’s text blocks, the line `## My heading` marks the start of a section.
+| Goal | Where to make the change |
+| --- | --- |
+| List collections and entries automatically | The theme uses [`{{#menu}}`](/reference/navigation-plans/#automatic-menu). Folders and visibility determine the available links. |
+| Choose links, groups and order | Write a [navigation plan](/reference/navigation-plans/#manual-list) in `navigation.webt`. The theme needs to display this kind of block. |
+| Add a few links within a page | Use a [Markdown list](/features/augmented-markdown/#link-two-pages) inside a text block. |
 
-That gives you three different places to link to. Create an entry called `Reading list` next to `My collection` and add a block called `01 Links.md`.
+## List inside a Markdown block
 
-```md
-- [Read the first entry](collection: My collection, entry: My entry)
-- [Jump to the second part](collection: My collection, entry: My entry#My heading)
-- [Browse the collection](collection: My collection)
-```
-
-<figure class="example">
-  <div class="files"><b>Reading list</b><span>01 Links.md</span></div>
-  <div class="paper"><b>Reading list</b><span class="sample-link">Read the first entry</span><span class="sample-link">Jump to the second part</span><span class="sample-link">Browse the collection</span></div>
-  <figcaption>Preview of the list. On your site, the links open the entry, a heading in that entry and the collection index.</figcaption>
-</figure>
-
-For the second link, copy the [heading from the block](/features/augmented-markdown/#link-to-a-heading) after `#`. If you edit the heading later, update the link too.
-
-## Invite readers from the home page
-
-Add a link to the list in a text block in the home page’s `index` folder.
+A list can link to several levels of the site. These three links point to the `Info` collection, its `Hours` entry and the heading `## Getting here` in that entry.
 
 ```md
-New here? [Start with this reading list](collection: root, entry: Reading list).
+- [All information](collection: Info)
+- [Opening hours](collection: Info, entry: Hours)
+- [Directions](collection: Info, entry: Hours#Getting here)
 ```
 
-`root` tells webette to look for the `Reading list` entry at the top level of the site, outside any collection.
+For a list on its own page, put the block in an entry folder. This link points to a `Links` entry outside any collection.
 
-## Check the links
+```md
+[Useful links](collection: root, entry: Links)
+```
 
-Open the reading list from your home page. Its address ends in `/reading-list/`. The second link leads to `/my-collection/my-entry/#my-heading`.
+## Missing or unexpected link
 
-> [!NOTE]
-> If the entire block already fits on screen, the browser may have no room to scroll. The end of the address tells you which heading the link points to.
+The automatic menu filters out [unlisted entries](/features/draft-ignore-and-unlisted/). A manual plan can [change these filters](/reference/navigation-plans/#options-and-filters). Links in a text block stay as written.

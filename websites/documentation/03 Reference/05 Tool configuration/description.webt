@@ -1,1 +1,1 @@
-Set the preview server, logging and file replacement policy in webette.tool.ts.
+Tool configuration, preview port, logging, output and file replacement.

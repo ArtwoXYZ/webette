@@ -13,22 +13,37 @@
    the whole manual.
 2. In each folder, start the entry in `01 Guide.md` with one `#` heading.
    Add numbered Markdown blocks for longer entries.
-   Put a short local title in `name.webt` and what the reader will do or
-   find in `description.webt`. Each course starts on its own. In the app,
-   readers open a cartridge. In the developer course, they create every
-   file in an empty folder before they inspect the generated site. The
-   examples use the same names so the references work for either course.
-   Standalone topics introduce the folders they need.
+   Put a short title in `name.webt` and what the reader will do or find
+   in `description.webt`. Both appear in the chapter index and search.
 3. Put the slug in one group in [directory.js](../../_templates/assets/js/directory.js). Both
    languages use this order for navigation. The two courses have numbered
-   lessons. The other topics cover content, the app, theme and plugin
-   tasks or a technical reference. Folder names keep links stable.
+   lessons. All other topics belong to Content, App, Themes, Plugins
+   or Reference. Keep existing folders when regrouping topics so links
+   stay valid.
 4. Keep `##` and `###` headings in the same order and at the same levels
    in both versions. The switch uses their position to find the translated
    section. Link to the actual heading, for example
    `/developers/plugin/#choose-a-hook`. Check the
    permalink next to the heading after a build.
 5. Run `bun run check:sites` and open the new topic on a small screen.
+
+## Choose the format
+
+The two courses build the same example independently. The app course
+starts with a cartridge. The developer course starts with an empty folder.
+Each lesson can rely on earlier steps in its own course.
+
+Every other topic should answer a question from a reader working on
+their own site. Lead with the file, expression or action they need.
+Keep related options and defaults together. For a template expression,
+name the layout or loop where it works. For Markdown, show the syntax
+beside its result. Link to a course for a longer walkthrough.
+
+Test a likely search in both languages. For example, `entry.description`
+should show the expression in the results and open the table with the
+entry page and loop versions. The search reads expressions from the
+examples on the page. Add checks in [check-sites.ts](../../../../scripts/check-sites.ts)
+and run code samples in [documentation.test.ts](../../../../scripts/documentation.test.ts).
 
 ## Introduce a term
 
@@ -42,7 +57,7 @@ For example, link “entry” to `/reference/glossary/#entry` and “entrée”
 to `/fr/reference/glossary/#entree`. The dotted underline marks a
 definition. Keep links to tasks and examples next to the relevant step.
 
-Before showing a complete template, introduce any unfamiliar notation
+In a course, introduce unfamiliar notation before a complete template
 with a small expression and its output. Identify what Handlebars provides
 and which data or helpers webette supplies. Start a new paragraph when
 you move from an instruction to what the reader should see.

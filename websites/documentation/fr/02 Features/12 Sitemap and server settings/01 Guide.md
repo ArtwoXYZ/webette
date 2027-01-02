@@ -1,48 +1,46 @@
-# Vérifier le sitemap et le serveur
+# Sitemap et serveur
 
-Le fichier `sitemap.xml` donne aux moteurs de recherche la liste des pages de votre site et leur adresse. Avant de mettre le site en ligne, ouvrez ce fichier pour vérifier que les liens utilisent bien votre nom de domaine.
+`_public/sitemap.xml` liste les adresses des pages que webette signale aux moteurs de recherche.
 
 ## Adresse publique
 
-1. Dans **Réglages → Réglages du site → Informations du site**, saisissez l’adresse de votre site dans **Adresse du site**. Si vous faites un essai, vous pouvez utiliser `https://example.org`. Pensez à remplacer cette adresse avant de publier.
-2. Cliquez sur **Enregistrer**, puis sur **Générer**. Ouvrez `_public/sitemap.xml` dans un éditeur de texte.
-3. Cherchez `mon-entree`. Pour la page de **Mon entrée**, vous devez retrouver votre adresse suivie de la [route](/fr/reference/glossary/#route) de la page, comme ici.
+**Réglages → Réglages du site → Informations du site → Adresse du site** · `site.url`
+
+Après **Enregistrer** puis **Générer**, chaque `<loc>` doit contenir l’adresse complète de la page. Une valeur qui commence par `/` indique que l’adresse publique manque.
 
 ```xml
-<loc>https://example.org/ma-collection/mon-entree/</loc>
+<loc>https://example.org/infos/horaires/</loc>
 ```
 
-Si la ligne commence directement par `/ma-collection/`, l’adresse publique manque. Elle sert aussi au [flux RSS](/fr/cookbook/offer-an-rss-feed/#preparer-le-site). La remplir dans l’application ne réserve aucun domaine et ne transfère aucun fichier.
+Le [flux RSS](/fr/cookbook/offer-an-rss-feed/) utilise la même adresse. L’enregistrer ne réserve aucun domaine et ne met aucun fichier en ligne.
 
 ## Pages et dates
 
-Si vous avez suivi le parcours sans code, cherchez aussi `mon-autre-entree`. La page de cette deuxième entrée est absente du fichier tant qu’elle reste en [brouillon](/fr/features/draft-ignore-and-unlisted/#garder-un-brouillon).
+| Contenu | `sitemap.xml` |
+| --- | --- |
+| Entrée ou index visible | Adresse et date de modification si connue |
+| `draft.webt`, `unlisted.webt` | Entrée exclue |
+| Collection non listée | Collection et entrées exclues |
+| `ctx.renderPage` | Page créée par un plugin, absente du sitemap |
 
-Une entrée marquée [`unlisted.webt`](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse) disparaît elle aussi du sitemap. Sa page reste accessible par son adresse. Si vous placez ce fichier dans **Ma collection**, la collection et toutes ses entrées disparaissent du sitemap.
-
-À l’adresse de la collection, webette écrit le [layout `accessForbidden`](/fr/reference/template-context/#pages-d-erreur). Le message « Accès refusé » peut donc s’afficher avec le statut HTTP 200 d’une page ordinaire. Seul le serveur peut renvoyer un vrai statut 403 ou exiger une authentification.
-
-`lastmod` indique la dernière modification connue. Une page inchangée conserve la date enregistrée lors de la [génération](/fr/reference/glossary/#build) précédente.
-
-[`updated.webt`](/fr/features/tags-and-dates/#fixer-une-date) a priorité avec le plugin de dates. Si la date est inconnue, seule l’adresse figure dans le sitemap.
+`lastmod` reste inchangé tant que la page ne change pas. Avec le [plugin de dates](/fr/features/tags-and-dates/#fixer-une-date), `updated.webt` a priorité.
 
 ## Fichiers pour le serveur
 
-Dans **Réglages → Réglages du site → Génération**, activez uniquement l’option qui correspond à votre serveur. Les deux sont désactivées par défaut.
+**Réglages → Réglages du site → Génération** · Deux options désactivées par défaut.
 
 | Après **Générer** | Quand s’en servir |
 | --- | --- |
 | `_public/.htaccess` | Pour Apache, si votre hébergeur autorise ces directives. Ce fichier caché fait partie du site à publier. Vérifiez les règles avant l’envoi. |
 | `.webette/build/nginx.conf` | Exemple pour la personne qui administre Nginx. Elle adapte le domaine et le dossier dans la configuration du serveur. L’exemple reste sur votre ordinateur. |
 
-Sur un hébergement statique géré, vérifiez directement les options de l’hébergeur pour la page d’erreur et les adresses de dossiers.
-
 ## Tester une erreur 404
 
-Par défaut, webette génère `404.html` à partir du [template](/fr/reference/site-configuration/#templates-et-assets) déclaré pour les pages introuvables. Configurez votre hébergeur pour servir ce fichier aux adresses inconnues.
+Configurez l’hébergeur pour servir `404.html` à une adresse inconnue. Ouvrez cette adresse, puis rechargez-la dans l’onglet **Réseau** des outils du navigateur. Vérifiez le statut du premier document.
 
-Une fois [le site en ligne](/fr/cookbook/publish-a-folder/#envoyer-les-fichiers-a-un-hebergeur), ouvrez `/cette-page-n-existe-pas/` sur votre domaine. Vous devriez voir la page d’erreur de votre thème.
+| Statut | Interprétation |
+| --- | --- |
+| `404` | Le serveur indique bien une page introuvable |
+| `200` ou redirection | Vérifiez la règle des erreurs 404 chez l’hébergeur |
 
-Dans l’onglet **Réseau** des outils du navigateur, rechargez cette adresse. Le premier document doit répondre avec le statut HTTP **404**.
-
-Si vous obtenez **200** ou une redirection vers l’accueil, vérifiez la règle des pages introuvables chez l’hébergeur.
+Le [layout `accessForbidden`](/fr/reference/template-context/#pages-d-erreur) d’une collection non listée peut s’afficher avec le statut `200`. Seul le serveur peut exiger une authentification ou répondre `403`.

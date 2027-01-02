@@ -408,11 +408,22 @@ async function checkManual(output: string, routes: string[]) {
     }
     assert.deepEqual([...ids.keys()].sort(), topics.map(route => prefix + route).sort(), "Search must cover the manual");
     const courses: string[][] = [];
+    const articles: string[] = [];
     new HTMLRewriter()
       .on(".paths section", { element() { courses.push([]); } })
       .on(".paths li a", { element(el) { courses.at(-1)!.push(el.getAttribute("href")!); } })
+      .on(".chapters li a", { element(el) { articles.push(el.getAttribute("href")!); } })
       .transform(await page(prefix + "/"));
     assert.equal(courses.length, 2, "Expected both courses on the home page");
+    assert.deepEqual([...courses.flat(), ...articles].sort(), [...ids.keys()].sort(),
+      "Each page belongs either to one course or to the documentation");
+    for (const topic of data) {
+      if (topic.course) continue;
+      assert(articles.includes(topic.route), "Missing standalone topic " + topic.route);
+      const sample = fr ? /\b(Mon site|Ma collection|Mon (autre )?entrée)\b/u : /\b(My site|My collection|My (other )?entry)\b/;
+      assert(!topic.passages.some((p: { text: string }) => sample.test(p.text)),
+        "A reference topic should stand on its own without the course project " + topic.route);
+    }
     for (const course of courses) {
       assert(course.length > 1, "Missing lessons on the home page");
       for (const [i, url] of course.entries()) {
@@ -425,11 +436,14 @@ async function checkManual(output: string, routes: string[]) {
         assert.equal(steps.get("next"), course[i + 1], "Next lesson from " + url);
       }
     }
-    for (const route of [...topics, "/features/", "/reference/"]) {
+    for (const route of [...topics, "/features/", "/cookbook/", "/themes/", "/plugins/", "/reference/"]) {
       const current = prefix + route;
       const anchors: string[] = [];
       const targets: string[] = [];
       const other = await page((fr ? "" : "/fr") + route);
+      if (!courses.some(course => course.includes(current))) {
+        assert(!(await page(current)).includes('class="steps"'), "Only lessons have a next step " + current);
+      }
       new HTMLRewriter().on(".outline a", { element(el) {
         anchors.push(el.getAttribute("href")!.slice(1));
         targets.push(el.getAttribute("data-other")!);
@@ -490,6 +504,18 @@ async function checkManual(output: string, routes: string[]) {
 
     const search = makeSearch(data);
     const syntax = "/reference/handlebars/#";
+    const shortcuts: string[] = [];
+    new HTMLRewriter().on(".shortcuts a", { element(el) {
+      shortcuts.push(el.getAttribute("href")!);
+    } }).transform(await page(prefix + "/reference/"));
+    for (const target of [
+      syntax + (fr ? "champs-d-une-entree" : "entry-fields"),
+      syntax + (fr ? "parcourir-une-liste" : "loop-over-a-list"),
+      "/features/augmented-markdown/", "/reference/template-context/", "/reference/template-helpers/",
+      "/reference/write-a-plugin/#" + (fr ? "ordre-des-hooks" : "hook-order"),
+    ]) {
+      assert(shortcuts.includes(prefix + target), "Missing reference shortcut to " + target);
+    }
     for (const [query, expected] of [
       [fr ? "lexique" : "glossary", "/reference/glossary/"],
       ["partial", "/reference/glossary/#partial"],
@@ -502,22 +528,48 @@ async function checkManual(output: string, routes: string[]) {
       ["{{> }}", syntax + (fr ? "inserer-un-partial" : "insert-a-partial")],
       ["{{> ()}}", syntax + (fr ? "choisir-le-partial-selon-la-page" : "select-the-partial-for-the-page")],
       ["{{{ }}}", syntax + (fr ? "inserer-du-html" : "insert-html")],
-      ["{{#each entries}}", "/developers/first-site/#" + (fr ? "creer-un-lien-par-entree" : "create-a-link-for-each-entry")],
-      ["collection", "/concept/start/"],
-      [fr ? "entrée" : "entry", "/concept/start/"],
-      [fr ? "bloc" : "block", "/concept/start/"],
+      ["each", syntax + (fr ? "parcourir-une-liste" : "loop-over-a-list")],
+      ["{{#if}}", syntax + (fr ? "choisir-entre-deux-cas" : "choose-between-two-cases")],
+      ["{{#unless}}", syntax + (fr ? "choisir-entre-deux-cas" : "choose-between-two-cases")],
+      ["@index", syntax + (fr ? "lire-une-valeur" : "read-a-value")],
+      ["../", syntax + (fr ? "lire-une-valeur" : "read-a-value")],
+      ["{{site.title}}", syntax + (fr ? "site-et-collection" : "site-and-collection")],
+      ["{{#each entries}}", syntax + (fr ? "parcourir-une-liste" : "loop-over-a-list")],
+      [fr ? "boucles" : "loops", syntax + (fr ? "parcourir-une-liste" : "loop-over-a-list")],
+      [fr ? "comment faire une boucle" : "how do I loop over entries", syntax + (fr ? "parcourir-une-liste" : "loop-over-a-list")],
+      [fr ? "boucle sur les collections" : "loop over collections", syntax + (fr ? "collections-et-entrees" : "collections-and-entries")],
+      ["{{#each blocks}}", syntax + (fr ? "blocs-de-texte-et-images" : "text-and-image-blocks")],
+      [fr ? "titre d'une entrée" : "entry title", syntax + (fr ? "champs-d-une-entree" : "entry-fields")],
+      ["entry.description", syntax + (fr ? "champs-d-une-entree" : "entry-fields")],
+      ["entry.isDraft", syntax + (fr ? "champs-d-une-entree" : "entry-fields")],
+      ["entry.tags", syntax + "tags"],
+      ["collection", "/reference/glossary/#collection"],
+      [fr ? "entrée" : "entry", "/reference/glossary/#" + (fr ? "entree" : "entry")],
+      [fr ? "bloc" : "block", "/reference/glossary/#" + (fr ? "bloc" : "block")],
       ["index", "/features/navigation-and-indexes/"],
-      [".txt", "/concept/everything-is-a-folder/#"],
+      [".txt", "/features/augmented-markdown/#" + (fr ? "rendu-dans-webette" : "rendering-in-webette")],
       [fr ? "ajouter une entrée" : "add an entry", "/cookbook/write-a-first-post/"],
       [fr ? "ajouter un article" : "add an article", "/cookbook/write-a-first-post/"],
       [fr ? "configurer une cartouche" : "configure a cartridge", "/reference/cartridge-format/"],
       [fr ? "dossier vide" : "empty folder", "/developers/first-site/"],
+      [fr ? "développer avec webette" : "develop with webette", "/developers/first-site/"],
       [fr ? "par où commencer" : "where to start", "/concept/start/"],
       [fr ? "créer une page" : "create a page", "/concept/everything-is-a-folder/#"],
-      [fr ? "comment modifier le menu" : "change the menu", "/features/navigation-and-indexes/"],
+      [fr ? "comment modifier le menu" : "change the menu", "/cookbook/make-a-reading-list/"],
       [fr ? "tester mon site" : "test my site", "/concept/build-and-test/"],
       ["_public", "/concept/build-and-test/"],
-      [fr ? "préparer une copie" : "prepare a copy", "/cookbook/publish-a-folder/"],
+      [fr ? "préparer une copie" : "prepare a copy", "/cookbook/publishing/"],
+      [fr ? "barrer un mot" : "strikethrough", "/features/augmented-markdown/#" + (fr ? "ecrire-du-texte" : "write-text")],
+      ["~~", "/features/augmented-markdown/#" + (fr ? "ecrire-du-texte" : "write-text")],
+      ["##", "/features/augmented-markdown/#" + (fr ? "titres-et-paragraphes" : "headings-and-paragraphs")],
+      ["```", "/features/augmented-markdown/#" + (fr ? "titres-et-paragraphes" : "headings-and-paragraphs")],
+      ["- [x]", "/features/augmented-markdown/#" + (fr ? "listes-et-cases-a-cocher" : "lists-and-checkboxes")],
+      ["[^1]", "/features/augmented-markdown/#" + (fr ? "notes-de-bas-de-page" : "footnotes")],
+      [fr ? "tableau" : "table", "/features/augmented-markdown/#" + (fr ? "tableaux" : "tables")],
+      [fr ? "liste de tâches" : "task list", "/features/augmented-markdown/#" + (fr ? "listes-et-cases-a-cocher" : "lists-and-checkboxes")],
+      [fr ? "lien vers une entrée" : "link to an entry", "/features/augmented-markdown/#" + (fr ? "lier-deux-pages" : "link-two-pages")],
+      ["![]()", "/features/augmented-markdown/#images"],
+      ["pluginConfig", "/plugins/plugin-settings/"],
       [fr ? "recherche et filtres" : "search and filters", "/reference/site-settings/#"],
       ["webette.json", "/reference/model-and-history/#" + (fr ? "le-modele-public" : "the-public-model")],
       ["data-webette-text", "/reference/model-and-history/#" + (fr ? "choisir-les-passages-de-texte" : "choose-text-passages")],
@@ -537,6 +589,25 @@ async function checkManual(output: string, routes: string[]) {
       assert(hit, "No results for " + query);
       const target = hit.page.route + (hit.passage.id ? "#" + hit.passage.id : "");
       assert(target.startsWith(prefix + expected), `${query} led to ${target}`);
+    }
+    for (const [query, snippet] of [
+      [fr ? "titre d’une entrée" : "entry title", "{{displayName entry}}"],
+      [fr ? "boucles" : "loops", "{{#each entries}}"],
+      [fr ? "pour chaque entrée" : "for each", "{{#each entries}}"],
+      ["{{#each collection.entries}}", "{{#each collection.entries as |entry|}}"],
+      ["{{#menu}}", "{{#menu}}"],
+      ["{{entry.displayName}}", "{{entry.displayName}}"],
+      ["{{entry.name}}", "{{entry.name}}"],
+      ["entry.description", "{{entry.description}}"],
+      ["entry.tags", "{{#each entry.tags}}"],
+      ["isdraft", "{{#if entry.isDraft}}"],
+      ["formatDate", "{{formatDate entry.createdAt}}"],
+      ["tagRoute", "{{tagRoute this}}"],
+      ["@index", "{{@index}}"],
+    ] as const) {
+      const hit = search(query)[0];
+      assert.equal(hit?.snippet, snippet, "Show the template expression for " + query);
+      assert(hit?.passage.text.includes(snippet), "Search results must quote the linked section");
     }
     for (const [file, bytes] of Object.entries(await lessonDownloads(locale))) {
       const published = await Bun.file(join(output, "assets/downloads", file)).bytes();

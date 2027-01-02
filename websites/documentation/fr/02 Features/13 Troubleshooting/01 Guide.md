@@ -1,77 +1,58 @@
-# Dépanner un site
+# Dépannage
 
-Si l’application webette signale plusieurs erreurs, ouvrez [Réglages → Journal](/fr/reference/logging/#lire-la-derniere-operation). Repérez le dernier test ou la dernière génération et commencez par la première erreur qui y figure.
+[**Réglages → Journal**](/fr/reference/logging/) · Repérez la première erreur du dernier test ou de la dernière génération.
 
 ## La page ne change pas
 
-1. Si le bouton en bas à gauche indique **Test**, cliquez dessus. Lorsqu’il indique **Stop**, l’aperçu est en marche.
-2. Cliquez sur **Site web** pour ouvrir cet [aperçu](/fr/reference/glossary/#apercu). L’adresse a pu changer depuis votre dernière visite.
-3. Cliquez sur **Dossier** dans la console. Modifiez une phrase dans le fichier d’origine et enregistrez-le. Pour l’accueil de **Mon site**, c’est `index/01 Accueil.md`.
-4. Si l’ancienne phrase reste visible, [vérifiez la première erreur du journal](/fr/reference/logging/#lire-la-derniere-operation). webette garde le dernier aperçu réussi pendant que vous corrigez le fichier.
+- **Aperçu** — Cliquez sur **Test** puis **Site web** pour ouvrir l’adresse actuelle. Pendant le test, **Dossier** indique où modifier les fichiers sources.
+- **Erreur de génération** — webette garde le dernier aperçu réussi. Corrigez la première erreur et enregistrez le fichier.
 
 ## Le port est occupé
 
-Si l’application affiche « Le port 4173 est occupé », cliquez sur **Utiliser un port libre**, puis sur **Site web**. Le prochain test reprendra votre réglage habituel.
+**Utiliser un port libre → Site web** vaut pour ce test. Pour une sélection automatique à chaque démarrage, réglez [le port sur `0`](/fr/reference/site-settings/#apercu).
 
-Pour laisser webette choisir à chaque fois, réglez [le port sur 0](/fr/reference/site-settings/#apercu).
+## Un brouillon est en ligne
 
-## Une page est en ligne alors que je la croyais en brouillon
-
-Ouvrez le dossier de l’entrée. Le fichier doit s’appeler exactement `draft.webt`, à côté des blocs. Si vous avez placé ce fichier dans la collection, ses entrées restent publiques. Le marqueur `unlisted.webt` [retire le lien des listes](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse) et laisse la page accessible.
-
-Cliquez sur **Générer** et vérifiez que le dossier de l’entrée a disparu de `_public`. Si la page était déjà en ligne, [publiez le site à nouveau](/fr/cookbook/publish-a-folder/#verifier-la-mise-en-ligne) et vérifiez son ancienne adresse. Lors d’un transfert manuel, il faut parfois supprimer l’ancien dossier chez l’hébergeur.
+1. Vérifiez que `draft.webt` se trouve dans l’entrée, à côté des blocs. Dans la collection, il reste sans effet.
+2. Cliquez sur **Générer**. La page doit disparaître de `_public`.
+3. Publiez à nouveau. En cas de transfert manuel, supprimez l’ancienne page chez l’hébergeur et vérifiez son adresse.
 
 ## La page manque dans le menu
 
-Dans **Mon site**, le menu de l’accueil propose les collections et les entrées hors collection, comme **Contact**. Pour trouver **Mon entrée**, cliquez d’abord sur **Ma collection**.
+| À vérifier | Effet |
+| --- | --- |
+| Dossier vide ou sans bloc | Aucune entrée |
+| `draft.webt` | Entrée visible uniquement dans l’aperçu si les brouillons sont activés |
+| `unlisted.webt` | Entrée ou collection absente des listes, page accessible par son adresse |
+| [`navigation.webt`](/fr/reference/navigation-plans/) | La liste manuelle et les filtres peuvent exclure le lien |
 
-Si le lien manque aussi dans la liste des entrées, ouvrez le dossier de l’entrée. Il doit contenir au moins un bloc, par exemple un texte ou une image.
+[Visibilité des entrées](/fr/features/draft-ignore-and-unlisted/)
 
-- `draft.webt` dans l’entrée la retire de la version à publier. Un seul fichier dans la collection ne met pas ses entrées en brouillon.
-- `unlisted.webt` dans l’entrée **ou dans une collection qui la contient** retire le lien des listes. La page reste accessible à son adresse.
+## Plusieurs entrées sur une seule page
 
-[Comparer les trois fichiers de visibilité](/fr/features/draft-ignore-and-unlisted/#choisir-un-fichier).
-
-Si l’entrée doit figurer dans le menu et qu’aucun de ces fichiers ne l’écarte, regardez si le thème utilise un [plan de navigation](/fr/reference/navigation-plans/#liste-manuelle). Vérifiez que l’entrée y figure.
-
-## Plusieurs entrées se retrouvent sur la même page
-
-Ouvrez le dossier de la collection. Si vous y avez mis un fichier de texte ou une image à côté des dossiers des entrées, webette considère la collection entière comme une seule entrée.
-
-Pour ajouter un texte au-dessus de la liste, créez un sous-dossier `index` dans la collection. Placez le texte à l’intérieur, comme dans [l’exemple de présentation d’une collection](/fr/features/navigation-and-indexes/#presenter-une-collection).
+Un bloc placé à côté des dossiers d’entrées transforme toute la collection en une seule entrée. Déplacez le bloc de présentation dans [`index/`](/fr/features/navigation-and-indexes/) à l’intérieur de la collection.
 
 ## Un template est introuvable
 
-Ouvrez le dossier qui contient `webette.config.ts`. Comparez les noms des fichiers avec ceux de la configuration, y compris les majuscules et les extensions.
-
-Pour `root: "_templates"` et `layout: "layout/entry.hbs"`, le chemin complet est `_templates/layout/entry.hbs`. [Comparez les cinq chemins](/fr/developers/first-site/#indiquer-ou-trouver-les-templates).
-
-Si le fichier existe, examinez aussi les [réglages de mise en page de l’application webette](/fr/reference/site-settings/#mise-en-page). Ils peuvent remplacer un chemin de la configuration.
+Dans [`webette.config.ts`](/fr/reference/site-configuration/#templates-et-assets), lisez le chemin à partir de `templates.root`. Vérifiez le nom, les majuscules et l’extension `.hbs`. Les [réglages de la console](/fr/reference/site-settings/#mise-en-page) peuvent remplacer ce chemin.
 
 ## Le plugin ne fait rien
 
-Commencez par le journal de **Générer**. Cherchez le nom du plugin et son premier message d’erreur. Si vous utilisez une cartouche, vous pouvez transmettre ce message à son auteur.
+Après **Générer**, recherchez son `pluginId` dans `plugins` dans le fichier local `.webette/build/model/site.json`.
 
-Cliquez sur **Générer**, puis ouvrez le [modèle local](/fr/reference/model-and-history/#retrouver-les-entrees-et-les-index) pour vérifier ce que le plugin a ajouté.
-
-1. Vérifiez le chemin dans `plugins`. Dans `.webette/build/model/site.json`, cherchez l’identifiant du plugin (`pluginId`) dans la liste `plugins`.
-2. S’il manque, [vérifiez le README et le module](/fr/reference/write-a-plugin/#charger-un-plugin). L’application peut accepter le ZIP alors que le moteur ignore un plugin dont le README est incomplet.
-3. S’il est présent, vérifiez [quand son hook est appelé](/fr/reference/write-a-plugin/#ordre-des-hooks). En particulier, `onBuilt` ne se lance pas avec **Test**.
+- Identifiant absent — vérifiez [le chemin du module et son README](/fr/reference/write-a-plugin/#charger-un-plugin).
+- Identifiant présent — vérifiez les [options](/fr/plugins/plugin-settings/) et le [hook](/fr/reference/write-a-plugin/#ordre-des-hooks). **Test** ne déclenche pas `onBuilt`.
 
 ## Une cartouche est refusée
 
-Prenez le ZIP d’origine, sans le décompresser ni le recompresser dans un dossier supplémentaire. Si c’est votre propre ZIP, [contrôlez le format et les limites](/fr/reference/cartridge-format/#zip-refuse).
+Insérez le ZIP d’origine. Un dossier de plus autour des fichiers suffit à invalider la cartouche. [Format et limites du ZIP](/fr/reference/cartridge-format/)
 
 ## Mes changements manquent sur le site en ligne
 
-**Test** montre vos dernières modifications. **Publier** envoie les fichiers de la dernière génération. Si vous avez changé un texte depuis, cliquez sur **Stop** pour quitter l’aperçu, puis sur **Générer** et [publiez le site à nouveau](/fr/cookbook/publish-a-folder/).
-
-Si webette vous demande de générer le site alors que vous l’avez déjà fait, vérifiez que vous avez ouvert le bon site. Un fichier ajouté, modifié ou retiré directement dans `_public` peut aussi bloquer l’envoi. Reportez vos corrections dans les blocs d’origine et relancez la génération.
+**Stop → Générer → Publier** · L’envoi utilise la dernière génération. Si webette la refuse, vérifiez le dossier du site et reportez toute correction faite dans `_public` dans les fichiers sources avant de relancer la génération.
 
 ## Le site publié a perdu ses styles
 
-Dans le HTML de la page, repérez la balise `<link rel="stylesheet">`. Ouvrez l’adresse de son attribut `href` sur le site publié. Par exemple, pour `href="/assets/style.css"`, essayez `https://example.org/assets/style.css` en remplaçant le domaine par le vôtre.
+Ouvrez l’adresse du `href` de `<link rel="stylesheet">` dans votre navigateur. En cas de `404`, vérifiez le [chemin des assets](/fr/themes/theme-assets/) et [l’emplacement des fichiers sur le serveur](/fr/cookbook/publishing/#transfert-manuel).
 
-Si le serveur répond 404, vérifiez que `assets` se trouve à côté de `index.html` et que le site est à la racine du domaine. [Vérifiez le contenu envoyé](/fr/cookbook/publish-a-folder/#envoyer-les-fichiers-a-un-hebergeur).
-
-Toujours bloqué ? [Préparez un exemple minimal pour signaler le problème](/fr/reference/logging/#signaler-un-probleme).
+[Signaler un problème](/fr/reference/logging/#signaler-un-probleme)

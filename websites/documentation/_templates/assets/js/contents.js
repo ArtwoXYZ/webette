@@ -126,7 +126,7 @@ if (finder) {
 
   async function load() {
     const [{ makeSearch, searchTopics }, response] = await Promise.all([
-      import("./search.js?rev=5"),
+      import("./search.js?rev=6"),
       fetch("/webette.json", { cache: "no-cache" }),
     ]);
     if (!response.ok) throw new Error("Missing index");
@@ -146,13 +146,18 @@ if (finder) {
       const matches = search(query);
       status.textContent = !matches.length ? status.dataset.none :
         matches.length === 1 ? status.dataset.one : matches.length + " " + status.dataset.many;
-      for (const { page, passage } of matches) {
+      for (const { page, passage, snippet } of matches) {
         const li = document.createElement("li");
         const a = document.createElement("a");
         a.href = page.route + (passage.id ? "#" + passage.id : "");
         const info = document.createElement("span");
         info.textContent = page.section + (passage.heading && passage.heading !== page.title ? " · " + page.title : "");
         a.append(info, passage.heading || page.title);
+        if (snippet) {
+          const code = document.createElement("code");
+          code.textContent = snippet;
+          a.append(code);
+        }
         li.append(a);
         list.append(li);
       }

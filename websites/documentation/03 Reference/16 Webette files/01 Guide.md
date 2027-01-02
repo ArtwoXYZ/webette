@@ -1,68 +1,53 @@
 # .webt files
 
-The name of a `.webt` file tells webette how to read it. Put it in the folder it applies to. An **empty** file is enough to mark a draft. To give an entry a **title**, write the title in the file.
-
-<figure class="example">
-  <div class="files"><b>01 My entry</b><span>01 Text.md</span><span class="new">name.webt</span></div>
-  <div class="paper"><b>My first seedlings</b><span>I’ve set aside a corner of the kitchen for my seedlings.</span></div>
-  <figcaption>The title comes from name.webt. The paragraph is a text block.</figcaption>
-</figure>
+| File | Location | Contents |
+| --- | --- | --- |
+| [`name.webt`](#name-webt) | Entry or collection | Title |
+| [`description.webt`](#description-webt) | Entry or collection | Summary |
+| [`tag.webt`](#tag-webt) | Entry | One tag per line |
+| [`draft.webt`](#draft-webt) | Entry or index | Empty |
+| [`unlisted.webt`](#unlisted-webt) | Entry or collection | Empty |
+| [`ignore.webt`](#ignore-webt) | Entry or index | One block name per line |
+| [`navigation.webt`](/reference/navigation-plans/) | Entry or index | Navigation plan |
+| [`reference.webt`](/features/reuse-a-block/) | Entry or index | Block to reuse |
 
 ## name.webt
 
-In an entry or collection, this sets a display title. Write just the title, for example `My first seedlings`. It becomes the value of `displayName`. The folder name and address stay the same.
-
-[How the name and title differ](/features/names-and-descriptions/#change-the-title).
+Plain-text title. Sets `displayName` and preserves the page address. [Name and display title](/features/names-and-descriptions/)
 
 ## description.webt
 
-In an entry or collection, this holds a plain text summary. The theme can use the `description` field in a listing, on the page itself or in its metadata.
+Plain-text summary. A theme can use `description` in a list, on the page or in metadata.
 
 ## tag.webt
 
-Use **the singular**. If you name the file `tags.webt`, webette ignores it. The entry gets neither tags nor an extra block from that file.
-
-In an entry, put one tag per line. webette trims spaces at both ends of each line, skips empty lines and keeps each value once.
-
-Write `seedlings` for the tag “seedlings”. Here a `#` would become part of the tag. [Use tags](/features/tags-and-dates/#tag-an-entry).
+Use the singular file name. webette ignores `tags.webt`, trims line ends and removes empty lines and duplicates. A leading `#` becomes part of the tag. [Tags and dates](/features/tags-and-dates/)
 
 ## draft.webt
 
-To keep two entries as drafts, put a `draft.webt` file in **each** entry folder. A single file in their collection has no effect on the entries.
-
-Leave the file empty. The preview can [include drafts](/reference/site-settings/#preview). **Build** leaves them out.
+The presence of the file marks a draft. Place it in each affected entry. A file in the collection folder has no effect on its entries. [Preview drafts](/reference/site-settings/#preview)
 
 ## unlisted.webt
 
-This empty file affects listings. What it does depends on where you put it.
+Removes content from automatic lists, tag pages, the sitemap and the public model. Entry pages remain accessible by address. Markdown links stay in place.
 
-- **In an entry**, the page remains available at its address. It disappears from the automatic index, tag listings and sitemap.
-- **In a collection**, the setting passes down to nested collections and their entries. Published entries still open at their addresses but also disappear from tag pages and the sitemap.
-
-At the address of an unlisted collection, webette renders the `accessForbidden` layout instead of the list. A server can return `200` when serving that page. The layout name does not set an HTTP status.
-
-A [link in your text](/features/draft-ignore-and-unlisted/#share-a-page-by-address) stays in place. A target named in `navigation.webt` goes through the [menu filters](/reference/navigation-plans/#options-and-filters).
+On a collection, this applies to nested collections and their entries. Its index uses the [`accessForbidden` layout](/reference/template-context/#error-pages).
 
 ## ignore.webt
 
-In an entry, list the blocks to leave out of the `blocks` list used by the template. Each line must match a file or folder name exactly, including its number and extension.
+Use the complete file or folder name including its number and extension. Empty lines and lines starting with `#` are ignored. `*` is a literal character.
 
 ```text
 02 Photo.jpg
 03 Another photo.jpg
 ```
 
-To remember why you left out these photos, you can insert a comment such as `# Waiting for captions` on a line of its own. In `ignore.webt`, webette skips blank lines and lines that start with `#`. It treats `*` as an ordinary character.
-
-The engine can still copy a media file or find it through [a reference](/features/reuse-a-block/). [Leaving a block off the page](/features/draft-ignore-and-unlisted/#leave-out-a-block) does not protect the file.
+A block excluded from display can still be copied or referenced. [File visibility](/features/draft-ignore-and-unlisted/)
 
 ## navigation.webt and reference.webt
 
-These two files have a position among the blocks. You can number them.
-
-- `01 navigation.webt` supplies a [navigation plan](/reference/navigation-plans/) that the theme can display.
-- `03 reference.webt` [reuses a block](/features/reuse-a-block/#as-a-separate-block) in third place if the other two have the numbers `01` and `02`.
+These two files form blocks. They can be numbered, for example `01 navigation.webt` and `03 reference.webt`.
 
 ## Files read by plugins
 
-A plugin can define its own files. For example, the [entry dates plugin](/features/tags-and-dates/#set-a-date) reads `created.webt` and `updated.webt`. Check that the site loads the plugin before adding them.
+`created.webt` and `updated.webt` set dates when the [Entry dates plugin](/features/tags-and-dates/#set-a-date) is enabled. Other plugins document their own files in their `README.md`.

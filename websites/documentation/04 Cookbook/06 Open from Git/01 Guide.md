@@ -1,58 +1,64 @@
-# Open a site from Git
+# Sites in Git repositories
 
-A Git repository holds project files and their history. The [webette console](/reference/glossary/#console) can copy a repository to your computer and fetch changes later.
-
-You can close webette and keep editing your files offline.
-
-If you already have a folder and just want to see the site, choose **Folder → Choose a folder…**. To follow repository changes in the app, [install Git](https://git-scm.com/install/) and restart webette.
-
-> [!NOTE]
-> **Moving to a new computer?** If Git ignores the `.webette` folder, your automatic dates stay on the old computer. [Copy `.webette/build/model` privately](/reference/model-and-history/#move-to-another-computer) before building the site on your new computer.
+**Folder → Open from Git…** · [Install Git](https://git-scm.com/install/) and restart webette.
 
 ## Open a local copy
 
-In **Folder → Open from Git…**, choose **Local repository…**. Select your copy of the repository.
-
-If webette finds several sites, select the folder for the one you want. You keep your files and current branch.
+Choose **Local repository…**, then the repository folder. webette keeps your current branch and files. If it finds several sites, select one.
 
 ## Clone a repository
 
-For a private repository, set up access in Git. Check the SSH host identity and load your key into the SSH agent if needed. Keep passwords and tokens out of the address.
+| Field | Value |
+| --- | --- |
+| Address | HTTPS or SSH clone URL without passwords or tokens |
+| Branch | Leave blank for the default branch or enter the exact branch name |
+| New folder | Unused folder name under the parent folder |
+| Choose location… | Parent folder of the new copy |
 
-1. On Tangled, GitHub, GitLab, Codeberg or your Git server, copy the HTTPS or SSH clone address. For an example, [open the webette sites](#open-the-webette-sites).
-2. Paste the address into **Folder → Open from Git…**. Leave **Branch** empty for the default branch, or type the name of the one you follow.
-3. Check **New folder**. Press **Choose location…** and select the parent folder. If the name is taken, [open the local copy](#open-a-local-copy) or choose a new name.
-4. Select the site. Review its configuration and plugins before pressing **Test → Website**. They can run code on your computer.
+Private repositories use Git’s configured credentials. For SSH, check the host identity and load your key into the SSH agent if needed.
 
-## Open the webette sites
+> [!WARNING]
+> Review the repository’s configuration and plugins before **Test** or **Build**. Their code runs on your computer.
 
-To see the source of the manual you’re reading, use this clone address and the `main` branch.
+## Multiple sites in one repository
+
+**Stop → Folder → Git repository → Choose another site**
+
+The webette repository includes the three project sites on the `main` branch.
 
 ```text
 https://tangled.org/artwo.xyz/webette
 ```
 
-Open **websites** in the site list. Choose **documentation** for the manual, **webette.org** for the website or **hub.webette.org** for the catalogue. One copy holds all three.
-
-After pressing **Stop**, choose **Folder → Git repository → Choose another site** to switch. **Folder → Recent folders** also brings you back to sites you’ve already opened.
+| Site | Folder |
+| --- | --- |
+| Manual | `websites/documentation` |
+| webette.org | `websites/webette.org` |
+| Catalogue | `websites/hub.webette.org` |
 
 ## Get changes
 
-1. On the computer where you edited the site, commit and push your work using your usual Git client.
-2. On the other computer, stop the preview. Choose **Folder → Git repository → Check for changes**.
-3. Review the branch and expand the file list. The update covers **the entire repository**, including other sites in it. **Cancel** leaves your working files untouched.
-4. Press **Update folder**, then **Test**. Check the sentence or image you edited.
+1. **Stop → Folder → Git repository → Check for changes**.
+2. Review the branch and files. An update affects the **entire repository**.
+3. Choose **Update folder** to apply the changes or **Cancel** to keep your files.
 
-This updates your local copy. To update the live site, press **Stop**, then **Build** and [publish the site](/cookbook/publish-a-folder/).
+The console accepts updates that follow directly from your revision. Use your Git tool to commit and push changes. [Publishing](/cookbook/publishing/) is a separate operation.
 
-## If a site is missing or Git stops
+## Troubleshooting
 
-- **No site detected**. webette looks for tracked `webette.config.ts` files without running them. Check your branch and whether Git tracks the file. **Use as site** opens the selected folder as it stands. If there’s no configuration, the engine uses the [default paths](/reference/tool-configuration/). For example, it looks in `templates` for the theme. It won’t create the theme or the configuration.
-- **Local changes**. Commit your changes using your Git client. The webette console can update your copy when the incoming revisions follow directly from yours.
-- **Both copies changed**. If each side has its own new commit, keep both copies. In your Git client, fetch the remote commits (`fetch`), combine both histories (`merge`) and review any files Git asks you to resolve. Once the merge is complete, push it and [update the other computer](#get-changes).
-- **Generated files in the list**. If you maintain the repository, add these lines to `.gitignore`. They apply to new files. You can track `webette.settings.json` to share the site settings between computers.
+| Problem | Check |
+| --- | --- |
+| No site detected | Branch and whether Git tracks `webette.config.ts`. **Use as site** opens the folder as it stands |
+| Local changes | Commit the changes in Git before updating |
+| Divergent histories | Fetch and merge in your Git tool, then push the result |
+
+### Ignored files
+
+**`.gitignore`**
 
 ```text
 _public/
 .webette/
 ```
+
+These lines apply to untracked files. You can share `webette.settings.json` across computers. To keep automatic dates, privately copy the [local model](/reference/model-and-history/) before the first build on the new computer.

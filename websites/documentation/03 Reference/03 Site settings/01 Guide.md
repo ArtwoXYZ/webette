@@ -1,64 +1,58 @@
 # Site settings
 
-Open your site. In the [webette console](/reference/glossary/#console) choose **Settings → Site settings**. After each change, press **Save** and start **Test** or **Build** again.
+**Settings → Site settings** · Press **Save** and restart **Test** to update the preview.
 
 ## Title and address
 
-**Site details** covers the whole site.
-
-- **Title** names the site. Your [theme](/reference/glossary/#theme) may display it in the header, browser tab or both. To rename just one entry, use [name.webt](/features/names-and-descriptions/#change-the-title).
-- **Author** names the person behind the site. The theme might include that name in the footer.
-- **Language** identifies the language of your content, such as `en` or `en-GB`. Your words stay as written. To change the language of webette’s menus, choose **Settings → Language**.
-- **Website URL** can stay empty while you work locally. When you publish, supply the [full public address](/features/sitemap-and-server-settings/#public-address).
+| Site details | `webette.settings.json` | Use |
+| --- | --- | --- |
+| Title | `site.title` | Site name. For one entry use [`name.webt`](/features/names-and-descriptions/) |
+| Author | `site.author` | Author name available in the theme |
+| Language | `site.lang` | Content language, such as `en` or `en-GB` |
+| Website URL | `site.url` | [Full public URL](/features/sitemap-and-server-settings/#public-address) · Optional for previews |
 
 ## Search and filters
 
-In the **Portfolio** cartridge, you can find a project by typing the name of a photo. The theme looks up the photo’s name and the project’s address in a file webette creates for it, `webette.json`.
+**Share site data for search and filters** · `site.publicModel`
 
-To add this file to your site, check **Share site data for search and filters** under **Site details**. Your theme provides the search box or filters. The **Guide** and **Portfolio** cartridges are already set up to use this file.
+This option creates [`webette.json`](/reference/model-and-history/#the-public-model). The theme provides the search field and filters. The Guide and Portfolio cartridges already use this file.
 
-**Once the site is online, anyone can read this file.** It includes the titles, descriptions, addresses, tags and dates of listed entries, media names and [passages selected by the theme](/reference/model-and-history/#the-public-model). It leaves out drafts and [unlisted entries](/features/draft-ignore-and-unlisted/#share-a-page-by-address).
+**Anyone can read the published file.** It includes titles, summaries, addresses, tags, dates, media names and passages selected by the theme. Drafts and unlisted content are excluded.
 
-To see what you’re sharing, press **Build**, then **Open folder**. Open `webette.json` in a text editor.
-
-To stop sharing, clear the checkbox, save, build and publish again. If you upload by hand, remember to remove the old `webette.json` on your host too.
+- To check its contents, choose **Build → Open folder** and open `webette.json`.
+- To remove it, turn the option off, save, build and publish again. For manual uploads, delete the old file on the server too.
 
 ## Preview
 
-Under **Preview**, choose a port from 1 to 65,535 or use `0` to find a free one automatically.
-
-**Show drafts in previews** controls whether [unfinished pages](/features/draft-ignore-and-unlisted/#keep-a-draft) appear in **Test**. **Build** still leaves them out.
+| Option | Key | Values |
+| --- | --- | --- |
+| Port | `serve.port` | `0` for a free port, or 1 to 65,535 |
+| Show drafts in previews | `serve.includeDrafts` | Affects **Test** only. **Build** excludes drafts |
 
 ## Page layout
 
-- **Templates** selects layouts for entries and collections. A [more specific template rule](/reference/template-context/#layout-selection) can still apply.
-- **Build** controls automatic indexes, HTML formatting, asset directory listings and [files for Apache and Nginx](/features/sitemap-and-server-settings/#server-files).
-- **Markdown** controls how to read `.txt` and shift heading levels from −5 to 5. With a shift of `1`, `#` produces a level 2 heading.
-- **Images** sets the format, quality from 1 to 100 and conversion of the default version. [See media settings](/reference/media-settings/#images).
+| Group | Options in `webette.settings.json` |
+| --- | --- |
+| Templates | `templates.layout`, `templates.index` · [Layout precedence](/reference/template-context/#layout-selection) |
+| Build | `build.generateIndex`, `build.prettyPrint`, `build.protectAssets`, [`build.writeHtaccess`, `build.writeNginxSample`](/features/sitemap-and-server-settings/#server-files) |
+| Markdown | `markdown.treatTxtAsMarkdown`, `markdown.headingShift` (−5 to 5) |
+| Images | `images.format`, `images.quality` (1 to 100), [`images.reencodeDefault`](/reference/media-settings/#images) |
 
-**Hide asset directory listings** puts a page in the media folders. On a server that serves `index.html`, opening `/assets/images/` shows that page in place of a list of photos. Anyone with a photo’s address can still open it.
+**Hide asset directory listings** adds an `index.html` to media folders. Individual files remain accessible by their direct URLs.
 
 ## Where are my choices saved?
 
-The app saves your choices in `webette.settings.json` next to `webette.config.ts`. A title and port change might produce this file.
+`webette.settings.json` stores only changes made in the console. It lives in the site folder alongside [`webette.config.ts`](/reference/site-configuration/).
 
-```json
-{
-  "site": { "title": "My seedlings" },
-  "serve": { "port": 0 }
-}
-```
+Highest priority first — [command line](/reference/command-line/) → `webette.settings.json` → `webette.config.ts` → defaults.
 
-These values take priority over the same fields in the site and tool configuration files. A [CLI flag](/reference/command-line/#start-a-preview) takes priority for a single command.
-
-**Moving to another computer?** Take `webette.settings.json` with your sources. You’ll keep “My seedlings” and automatic port selection.
-
-**Sharing a cartridge?** Choose which settings to pass on. To keep the title “My seedlings”, set `site.title` in `webette.config.ts` and `title` in the [manifest](/developers/cartridge/#describe-the-cartridge) to that value. Then remove `webette.settings.json` from the copy you share. The recipient can choose their own port.
+Keep `webette.settings.json` when moving computers. For a [cartridge](/reference/cartridge-format/), move shared settings into the configuration and leave this file out of the copy.
 
 ## Undo a change
 
-**Undo last change** restores the whole `webette.settings.json` file as it was just before the latest save. For example, save a new title, then save a new port. Undo once to restore the previous port and keep the new title.
+| Command | Effect |
+| --- | --- |
+| **Undo last change** | Swaps the entire file with its single backup `.webette/settings.previous.json` |
+| **Use defaults** | Clears choices for the open group only |
 
-There’s one backup, `.webette/settings.previous.json`. Undo a second time and the new port comes back.
-
-**Use defaults** clears your choices for the current group only. Both actions leave `webette.config.ts` intact.
+Both commands leave `webette.config.ts` intact.

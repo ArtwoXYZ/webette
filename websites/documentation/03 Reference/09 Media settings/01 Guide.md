@@ -1,16 +1,18 @@
 # Media settings
 
-In `webette.config.ts`, `images`, `audio` and `video` sit [alongside `site`](/reference/site-configuration/#minimal-file). In templates, use `route` for public links. The `path` field refers to a file on the build machine.
+[`webette.config.ts`](/reference/site-configuration/) · `images`, `audio` and `video` sit alongside `site`.
 
-To display media in a theme, see [the image loop](/developers/media-in-templates/#show-a-photo-once) or [the audio and video players](/developers/media-in-templates/#add-controls-to-a-theme).
+| Block | `outputDir` default | Recognized extensions |
+| --- | --- | --- |
+| `image` | `assets/images` | `.jpg`, `.jpeg`, `.png`, `.gif`, `.webp`, `.avif`, `.svg`, `.ico`, `.apng` |
+| `audio` | `assets/audio` | `.mp3`, `.wav`, `.ogg`, `.flac`, `.m4a`, `.aac` |
+| `video` | `assets/video` | `.mp4`, `.mov`, `.webm`, `.m4v`, `.mkv`, `.avi` |
+
+In [templates](/developers/media-in-templates/), `route` gives the published file address. `path` is the source file path.
 
 ## Images
 
-webette recognizes `.jpg`, `.jpeg`, `.png`, `.gif`, `.webp`, `.avif`, `.svg`, `.ico` and `.apng`. By default it copies the source into `assets/images`.
-
-The [block](/reference/glossary/#block) stores the file size, type and available dimensions in `content.meta`.
-
-This example keeps all the defaults except one. Setting `requiresImageEngine: true` generates variants using Sharp.
+By default webette copies the original. This configuration enables variants with Sharp while keeping the other defaults.
 
 ```ts
 "images": {
@@ -33,64 +35,47 @@ This example keeps all the defaults except one. Setting `requiresImageEngine: tr
 | `outputDir` | The image directory inside the build output. |
 | `reencodeDefault` | Set to `true` to convert the `default` copy at its original size too. |
 
+> [!WARNING]
+> The original may remain accessible even when the theme displays a smaller image. Remove private metadata such as GPS coordinates from the source file before building.
+
 ## Choose a variant
 
-For `02 Photo.jpg`, look at the [image block](/reference/model-and-history/#blocks) and its `content.variants` array. Each item lists a `name`, a `route` and any available dimensions.
+| Inside `{{#each blocks}}` | Result |
+| --- | --- |
+| `{{image this variant="medium" alt=name}}` | `<img>` with available widths in `srcset` |
+| `{{imageSrc this variant="small"}}` | Small image URL |
+| `{{imageSrc this variant="default"}}` | Full-size image URL |
 
-Inside the block loop, request a variant explicitly.
-
-```hbs
-{{#if (eq type "image")}}
-  {{image this variant="medium" alt="Three pots by the window"}}
-{{/if}}
-```
-
-The helper lists the available widths in `srcset`. The browser chooses which file to download.
-
-For just the URL, use [`imageSrc`](/reference/template-helpers/#images-and-assets). Without an explicit `variant`, both helpers look at `site.images.defaultVariant`. If there’s no preference they use `default`.
+[Helpers](/reference/template-helpers/#images-and-assets) try the requested variant, the theme preference, then the block address. The browser chooses the download using `srcset` and `sizes`.
 
 ### Choose a size for the theme
 
-Two settings have different jobs. The top-level `images` field in `webette.config.ts` produces the files. The `images` field inside `site` sets the theme’s preference.
+`images` controls the files to generate. `site.images.defaultVariant` sets the theme preference.
 
 ```ts
-"site": {
-  "title": "My site",
-  "lang": "en",
-  "images": { "defaultVariant": "small" }
-},
+"site": { "images": { "defaultVariant": "small" } },
 "images": { "requiresImageEngine": true },
 ```
 
-For an 880-pixel-wide photo, `{{imageSrc this}}` now gives the URL of the 480-pixel `small` variant. `{{imageSrc this variant="default"}}` returns the full-size URL. If a requested variant is missing, the helper tries the theme’s preference, then the block URL.
-
 ### Explain an unexpected result
 
-If two variants share a URL, check `aliasOf` and `reason`.
+`content.meta` contains the file size, type and known dimensions. In `content.variants` each variant lists its `name`, `route` and available dimensions. `aliasOf` identifies a reused variant.
 
-A small source (`source-too-small`), missing dimensions (`dimensions-unknown`), missing Sharp (`sharp-missing`) or a conversion error (`generation-failed`) can all result in an alias of `default`.
+| `reason` | Cause |
+| --- | --- |
+| `source-too-small` | Source smaller than the requested size |
+| `dimensions-unknown` | Unknown dimensions |
+| `generation-failed` | Conversion failed. Check the log |
+| `sharp-missing` | Sharp unavailable on the build machine |
 
-If you see `sharp-missing`, the engine couldn’t load Sharp on the computer building the site.
-
-- The desktop download normally includes Sharp’s native components. Check that you have the full package for your operating system and processor. If the warning persists, [include the warning from the log](/reference/logging/#report-a-problem) in your report.
-- With the repository CLI, run `bun install --frozen-lockfile` again from `webette` on the build computer and restart the preview. Check `content.variants` with a photo wider than 960 pixels.
-
-To place the photo in your text, see [Add a photo](/features/images/#place-the-photo-in-the-text).
-
-> [!WARNING]
-> Even when the theme displays a smaller image, the original in `assets/images` may still be accessible. Check its metadata, especially GPS coordinates. To keep them private, use a copy of the photo with that information removed before you build.
+For `sharp-missing`, check the app installation for your system and processor. In the repository, run `bun install --frozen-lockfile` again and restart the preview.
 
 ## Audio
 
-`audio: { outputDir: "assets/audio" }` copies `.mp3`, `.wav`, `.ogg`, `.flac`, `.m4a` and `.aac` originals to this default location.
-
-`content.meta` includes size and type. Depending on the file, you can also get duration, bitrate, sample rate, channels, codec, title, artist, album, year and genres.
+`audio.outputDir` receives original files. Depending on the file, `content.meta` provides size, type, duration, bitrate, sample rate, channels, codec, title, artist, album, year and genres.
 
 ## Video
 
-`video: { outputDir: "assets/video" }` copies `.mp4`, `.mov`, `.webm`, `.m4v`, `.mkv` and `.avi` originals. To get a poster or an MP4 copy, [add the Video plugin](/features/audio-and-video/#make-a-video-poster).
+`video.outputDir` receives original files. The [Video plugin](https://hub.webette.org/plugins/video/) generates a poster and optionally an MP4 copy. Check codec support in the intended browsers.
 
-**Before publishing**, test playback on your devices. A supported file can use a codec the browser cannot decode.
-
-> [!NOTE]
-> For a [cartridge](/reference/cartridge-format/#choose-a-format), choose files that the ZIP accepts from the start. Format 2 allows `.mp4` and `.webm` videos. A `.mov` or `.mkv` file can work in the site folder and prevent insertion of the ZIP.
+A [format 2 cartridge](/reference/cartridge-format/#choose-a-format) accepts `.mp4` and `.webm` videos.

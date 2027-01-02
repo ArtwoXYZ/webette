@@ -16,9 +16,9 @@
     <link rel="alternate" hreflang="fr" href="{{site.url}}{{address 'fr'}}">
   {{/if}}
   <link rel="stylesheet" href="{{asset 'css/fonts.css'}}">
-  <link rel="stylesheet" href="{{asset 'css/style.css'}}?rev=3">
+  <link rel="stylesheet" href="{{asset 'css/style.css'}}?rev=4">
   {{#unless (home)}}<link rel="stylesheet" href="{{asset 'css/examples.css'}}">{{/unless}}
-  <script src="{{asset 'js/contents.js'}}?rev=5" defer></script>
+  <script src="{{asset 'js/contents.js'}}?rev=6" defer></script>
   {{{iconsHead}}}
 </head>
 <body>
@@ -28,7 +28,8 @@
     <a class="brand" href="{{say '/' '/fr/'}}"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">webette <span>{{say "docs" "manuel"}}</span></span></a>
     <nav class="site-nav" aria-label="{{say 'Sections' 'Rubriques'}}">
       {{#with (manual)}}
-        {{#each sections}}
+        <a href="{{say '/#courses' '/fr/#parcours'}}"{{#if section.course}} aria-current="true"{{/if}}>{{say "Courses" "Parcours"}}</a>
+        {{#each topics}}
           <a href="{{route}}"{{#if (eq route ../section.route)}} aria-current="{{#if (eq route ../current)}}page{{else}}true{{/if}}"{{/if}}>{{label}}</a>
         {{/each}}
       {{/with}}

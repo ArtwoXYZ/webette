@@ -1,22 +1,8 @@
-# Donner une couverture à une collection
-
-Une image de couverture peut présenter toute une collection. Vous allez la ranger dans le dossier de la collection, puis indiquer dans votre [thème](/fr/reference/glossary/#theme) où l’afficher sur l’[index](/fr/reference/glossary/#index).
-
-## Préparer le dossier
-
-Dans `Ma collection`, créez le dossier `_assets` et placez-y une image. Pour cet exemple, vous pouvez <a href="/assets/images/salon.webp" download="01 Le salon jaune.webp">télécharger la carte postale du salon jaune</a> et l’appeler `01 Le salon jaune.webp`.
-
-Le nom `_assets` est réservé. webette y repère les médias de la collection et les regroupe dans `collection.assets`. La liste `entries` contient toujours les entrées de la collection.
-
-<figure class="example">
-  <div class="files"><b>Ma collection</b><span class="folder new">_assets</span><span class="inside">01 Le salon jaune.webp</span><span class="folder">01 Mon entrée</span></div>
-  <div class="paper"><b>Ma collection</b><img src="/assets/images/salon.webp" width="1440" height="1031" alt="Des fauteuils jaunes autour d’une table ronde"><span class="sample-link">Mon entrée</span></div>
-  <figcaption>La couverture appartient à la collection. Le layout de l’index lui donne une place entre le titre et la liste.</figcaption>
-</figure>
+# Couverture d’une collection
 
 ## Afficher la première image
 
-Dans **Mon site**, ouvrez [le layout des index](/fr/developers/templates/#partager-le-rendu-entre-les-layouts), `_templates/layout/index.hbs`. Ajoutez cet extrait juste **avant** `{{#each entries}}`, à l’intérieur de la condition `{{#if collection}}`.
+Dans le layout d’un index de collection ou d’une entrée de cette collection.
 
 ```hbs
 {{#with (firstBlockOfType collection.assets "image")}}
@@ -24,10 +10,16 @@ Dans **Mon site**, ouvrez [le layout des index](/fr/developers/templates/#partag
 {{/with}}
 ```
 
-Le helper `firstBlockOfType` choisit le premier bloc image de `collection.assets`. Si le dossier ne contient aucune image, `{{#with}}` n’affiche rien.
+`firstBlockOfType` sélectionne la première image de `collection.assets`. Sans image, la condition `with` n’affiche rien. `alt=name` reprend le nom du bloc sans numéro ni extension.
 
-`alt=name` reprend le nom du bloc sans le numéro ni l’extension. Le fichier `01 Le salon jaune.webp` fournit donc « Le salon jaune » comme texte de remplacement.
+## Préparer le dossier
 
-Ouvrez **Ma collection**, puis **Mon entrée**. La couverture apparaît uniquement sur l’index de la collection.
+| Dans une collection | Données du thème |
+| --- | --- |
+| `_assets/01 Couverture.webp` | Bloc image de `collection.assets` |
+| `index/01 Introduction.md` | Bloc de `blocks` sur l’index |
+| `01 Horaires/01 Texte.md` | Bloc d’une entrée de `entries` |
 
-`_assets` accepte aussi du son et de la vidéo. Les [réglages des médias](/fr/reference/media-settings/#images) s’appliquent comme dans une entrée. Gardez les styles et polices du thème dans `_templates/assets`.
+Le nom `_assets` est réservé. Ce dossier accepte les images, le son et la vidéo. Sur l’accueil, dans `{{#each collections}}`, remplacez `collection.assets` par `assets`.
+
+[Variantes d’image](/fr/reference/media-settings/#choisir-une-variante) · [Assets du thème](/fr/themes/theme-assets/)

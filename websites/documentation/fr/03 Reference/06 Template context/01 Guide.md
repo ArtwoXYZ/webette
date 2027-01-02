@@ -1,24 +1,17 @@
-# Contexte des templates
+# Données des templates
 
-Le [contexte](/fr/reference/glossary/#contexte) est l’ensemble des données que webette transmet à Handlebars pour afficher une page. Les champs disponibles dépendent de la page, puis de l’endroit où vous vous trouvez dans le template.
+| Page | Variables spécifiques |
+| --- | --- |
+| [Accueil](#index-et-tags) | `collections`, `rootEntries`, `blocks` |
+| [Index d’une collection](#index-et-tags) | `collection`, `entries`, `blocks` |
+| [Entrée](#entree) | `entry`, `blocks`, `collection` si elle existe, `prevEntry`, `nextEntry` |
+| [Index des tags](#index-et-tags) | `tags` |
+| [Page d’un tag](#index-et-tags) | `tag`, `entries` |
+| [Erreur](#pages-d-erreur) | Selon le type d’erreur |
 
-Dans **Mon site**, la collection **Ma collection** contient l’entrée **Mon entrée**. Pour afficher son titre dans une liste, le template parcourt les entrées de la collection. Pour afficher son texte, il parcourt les blocs de l’entrée.
-
-<figure class="scope">
-  <div><b>Index de la collection</b><code>collection.name → Ma collection</code><code>entries → liste des entrées</code>
-    <div><b>Dans la boucle sur entries</b><code>this.name → Mon entrée</code></div>
-  </div>
-  <div><b>Page de l’entrée</b><code>entry.name → Mon entrée</code><code>blocks → liste des blocs</code>
-    <div><b>Dans la boucle sur blocks</b><code>this.type → markdown</code></div>
-  </div>
-  <figcaption>À chaque tour de boucle, this désigne l’élément courant. La page détermine quelles listes vous pouvez parcourir.</figcaption>
-</figure>
-
-Pour lire les signes dans `{{#each entries}}` ou `{{> blocks}}`, consultez [la syntaxe de Handlebars dans webette](/fr/reference/handlebars/).
+[Aide-mémoire Handlebars](/fr/reference/handlebars/) · [Helpers de webette](/fr/reference/template-helpers/)
 
 ## Contexte commun
-
-Ce tableau décrit les pages du site. Les dossiers de médias protégés reçoivent un [contexte réduit](#pages-d-erreur).
 
 | Champ | Ce qu’il contient |
 | --- | --- |
@@ -36,7 +29,7 @@ Ce tableau décrit les pages du site. Les dossiers de médias protégés reçoiv
 
 ### Lire les données dans une boucle
 
-À l’intérieur de `{{#each blocks}}`, le contexte devient le bloc en cours. Si vous ouvrez cette boucle dans le layout d’une entrée, vous avez trois points de départ.
+Dans `{{#each blocks}}`, `this` désigne le bloc courant.
 
 | Expression | Point de départ |
 | --- | --- |
@@ -44,22 +37,11 @@ Ce tableau décrit les pages du site. Les dossiers de médias protégés reçoiv
 | `{{../entry.name}}` | Le contexte qui entoure la boucle, où se trouve l’entrée. |
 | `{{@root.site.title}}` | Le contexte initial de la page, même après plusieurs boucles. |
 
-Pour le premier bloc de **Mon entrée**, ces trois expressions donnent `markdown`, **Mon entrée** et **Mon site**.
-
-Un partial reçoit le contexte de l’endroit où vous l’appelez. Par exemple, dans le layout d’une entrée, `{{> blocks}}` donne au [partial `blocks.hbs`](/fr/developers/templates/#creer-un-partial) accès à la liste `blocks`. Dans ce fichier, une boucle `{{#each blocks}}` peut donc parcourir les blocs de l’entrée.
-
-L’appel `{{> blocks}}` suffit donc pour afficher les blocs. Vous pouvez aussi préciser la liste à transmettre avec `{{> blocks blocks=blocks}}`.
-
-> [!WARNING]
-> `entry.blocks` contient aussi les blocs écartés par [`ignore.webt`](/fr/features/draft-ignore-and-unlisted/#ecarter-un-bloc). Avec le partial du cours, passer cette liste complète réafficherait ces blocs.
-
-Pour retrouver des entrées dans le navigateur, utilisez [le modèle public](/fr/reference/model-and-history/#le-modele-public). Le réglage `site.publicModel` permet au thème de savoir si `webette.json` sera disponible. La leçon [Ajouter une recherche par titre](/fr/cookbook/search-articles/) montre comment afficher le champ de recherche quand ce réglage est actif.
+Un partial hérite du contexte de l’appel. `{{> card entry}}` donne l’entrée au partial comme contexte. `{{> card title=entry.name}}` ajoute un champ `title` au contexte courant.
 
 ## Wrapper
 
-Le [wrapper](/fr/reference/glossary/#wrapper) entoure chaque page. Dans `<main>`, `lookup` lit le nom du layout que webette a choisi. Le signe `>` insère le partial correspondant.
-
-[Lire cette expression de l’intérieur vers l’extérieur](/fr/reference/handlebars/#choisir-le-partial-selon-la-page).
+Le [wrapper](/fr/reference/glossary/#wrapper) reçoit les mêmes données que le layout. `{{> (lookup . "layoutName")}}` insère le [layout choisi](#choix-du-layout). La feuille `style.css` est dans les [assets du thème](/fr/themes/theme-assets/).
 
 ```hbs
 <!doctype html>
@@ -83,21 +65,26 @@ Le [wrapper](/fr/reference/glossary/#wrapper) entoure chaque page. Dans `<main>`
 </html>
 ```
 
-Les [triples accolades](/fr/reference/handlebars/#inserer-du-html) insèrent les balises que webette prépare pour les icônes et l’aperçu. Le [cours sur les thèmes](/fr/developers/templates/#relier-le-css-au-wrapper) montre comment ajouter le bandeau et le CSS.
-
 ## Entrée
 
-Sur la page de **Mon entrée**, `entry.name` donne `Mon entrée` et `collection.name` donne `Ma collection`. Pour une entrée hors collection, comme **Contact**, le champ `collection` est absent.
+| Champ | Valeur |
+| --- | --- |
+| `entry.name`, `entry.rawName` | Nom sans numéro, nom du dossier complet |
+| `entry.displayName`, `entry.description` | Contenu de `name.webt` et `description.webt`, si présents |
+| `entry.route`, `entry.slug` | Adresse de la page, [slug](/fr/reference/glossary/#slug) de l’entrée |
+| `entry.tags` | Tableau de tags de `tag.webt` |
+| `entry.isDraft`, `entry.isUnlisted` | Indicateurs de [visibilité](/fr/features/draft-ignore-and-unlisted/) |
+| `entry.createdAt`, `entry.updatedAt` | Dates de création et de modification |
+| `entry.blocks` | Tous les blocs de l’entrée |
+| `blocks` | Blocs à afficher, sans ceux marqués `skipRender` |
+| `collection` | Collection de l’entrée. Absent hors collection |
+| `prevEntry`, `nextEntry` | Entrées visibles précédente et suivante, avec `id`, `name`, `displayName` et `route` |
 
-Vous retrouvez aussi dans `entry` les champs `description`, `tags`, `route` et ceux que les plugins ont ajoutés.
+Un [plugin](/fr/reference/write-a-plugin/#transformentry) peut ajouter des champs à `entry`.
 
-Pour signaler un [brouillon](/fr/features/draft-ignore-and-unlisted/#garder-un-brouillon) en haut de sa page, écrivez `{{#if entry.isDraft}}Brouillon{{/if}}`. Dans la [boucle qui affiche les entrées](/fr/developers/first-site/#creer-un-lien-par-entree), vous pouvez lire directement le champ de l’entrée en cours. Écrivez alors `{{#if isDraft}}Brouillon{{/if}}` à côté de son titre.
+### Entrée précédente et suivante
 
-La liste `blocks` écarte les blocs marqués `skipRender`. `entry.blocks` conserve les données que la boucle habituelle laisse de côté.
-
-`prevEntry` et `nextEntry` reprennent l’ordre des entrées visibles. Pour la première entrée, `nextEntry` contient les données de la suivante et `prevEntry` est absent. Pour la dernière, c’est l’inverse.
-
-Pour ajouter les liens en bas de chaque entrée, placez cet extrait dans le layout d’entrée, après la liste des blocs. Il faut au moins deux entrées visibles dans la collection pour voir un lien.
+Les liens suivent l’ordre des entrées de la collection, ou celui des entrées hors collection. Aux extrémités, le champ sans voisin est absent.
 
 ```hbs
 <nav aria-label="Autres entrées">
@@ -110,61 +97,66 @@ Pour ajouter les liens en bas de chaque entrée, placez cet extrait dans le layo
 </nav>
 ```
 
+### Blocs
+
+Dans [`{{#each blocks}}`](/fr/reference/handlebars/#blocs-de-texte-et-images), `type` indique comment lire `content`.
+
+| Champ | Valeur |
+| --- | --- |
+| `name`, `rawName`, `ext` | Nom du bloc, nom complet, extension |
+| `content.raw`, `content.html` | Texte source et HTML produit pour le Markdown |
+| `route` | Adresse du [média](/fr/developers/media-in-templates/) |
+| `content.data.items` | Liens d’un [bloc navigation](/fr/reference/navigation-plans/) |
+| `subBlocks` | Blocs d’un sous-dossier |
+
 ## Index et tags
 
-- L’accueil reçoit `rootEntries` et `collections`. Une boucle sur `collections` peut ensuite lire les `entries` de chaque collection.
-- L’index d’une collection reçoit `collection` et `entries`. Ces listes destinées aux lecteurs omettent les entrées marquées `unlisted.webt`.
-- Les deux index reçoivent aussi `blocks` si l’auteur a créé un [dossier `index`](/fr/features/navigation-and-indexes/#presenter-une-collection).
-- L’index des tags reçoit `tags`. La page d’un tag reçoit `tag` et `entries`. [Voir les layouts de tags](/fr/developers/tags-in-templates/#creer-les-pages-de-tags).
+Sur un [index](/fr/features/navigation-and-indexes/), `entry` reprend le contenu du dossier `index/`. Sans ce dossier, l’index automatique fournit seulement `entry.name` et `entry.route`. À l’accueil, ces valeurs sont `Index` et `/`.
 
-Lorsqu’un dossier `index` existe, `entry` reprend ses données, avec l’adresse de la page pour `route`. Sans ce dossier, le moteur fournit seulement `name` et `route`. À l’accueil, ils valent `Index` et `/`. Pour **Ma collection**, ils valent `Ma collection` et `/ma-collection/`.
+Les listes `entries` et `rootEntries` des index omettent les entrées non listées. Dans `{{#each collections}}`, `entries` désigne les entrées de la collection courante, `assets` ses [médias](/fr/features/collection-assets/).
+
+Les [layouts des tags](/fr/developers/tags-in-templates/#creer-les-pages-de-tags) reçoivent aussi `collection` pour les pages propres à une collection.
 
 ## Pages d’erreur
 
-Dans le [wrapper du cours](/fr/developers/first-site/#donner-un-titre-a-l-onglet), l’onglet affiche le nom de `entry` suivi du titre du site, sauf si `entry.route` vaut `/`. Le titre dans le corps de la page vient du layout.
-
-| Page | `entry.name` et `entry.route` | Autres données |
+| Cas | `entry.name` | `entry.route` |
 | --- | --- | --- |
-| `404.html` avec `notFound` | `Not found` et `/404` | Pas de `collection`. L’onglet affiche **Not found · Mon site**. |
-| Index d’une collection non listée avec `accessForbidden` | `Access forbidden` et l’adresse de la collection | `collection` contient encore les données de la collection. Le layout ne reçoit pas de liste `entries` à afficher. |
-| Dossier de médias protégé avec `accessForbidden` | `Access forbidden` et `/` | Contexte réduit, sans `collection` ni `model`. On dispose du titre et de la langue du site. L’onglet affiche **Mon site**. |
+| `404.html`, layout `notFound` | `Not found` | `/404` |
+| Collection non listée, layout `accessForbidden` | `Access forbidden` | Adresse de la collection. `collection` reste accessible, sans liste `entries` à afficher |
+| Dossier de médias protégé | `Access forbidden` | `/` |
 
-Pour un dossier de médias, le wrapper et le layout reçoivent uniquement `site.title`, `site.lang`, `layoutName`, `entry.name`, `entry.route` et un `liveReloadScript` vide. `templates.assetsBase` s’y ajoute si le chemin des assets est défini. Un lien vers l’accueil peut donc utiliser `site.title` même ici.
-
-Le [serveur web](/fr/features/sitemap-and-server-settings/) détermine le statut HTTP.
+Pour un dossier de médias, seuls `site.title`, `site.lang`, `layoutName`, `entry.name`, `entry.route` et un `liveReloadScript` vide sont fournis, plus `templates.assetsBase` si défini. Le [serveur](/fr/features/sitemap-and-server-settings/) détermine le statut HTTP.
 
 ### Traduire le titre de l’onglet
 
-Dans le `<title>` du wrapper du cours, remplacez la ligne `{{displayName entry}} ·` par celle-ci.
+Dans le `<title>` du wrapper, à la place de `{{displayName entry}} ·`.
 
 ```hbs
 {{#if (eq entry.route "/404")}}Page introuvable{{else}}{{displayName entry}}{{/if}} ·
 ```
 
-Le test porte sur `entry.route`. Une fois le site généré, l’onglet de `404.html` affiche **Page introuvable · Mon site**. Les autres entrées gardent leur titre.
-
 ## Choix du layout
 
-Le champ `templates.custom` de [`webette.config.ts`](/fr/reference/site-configuration/#templates-et-assets) permet de choisir un layout pour une page ou un groupe de pages. Dans `templates`, ajoutez les règles dont vous avez besoin et créez les fichiers correspondants dans `_templates/layout`. Les noms de fichiers sont au choix.
+Dans [`webette.config.ts`](/fr/reference/site-configuration/#templates-et-assets), webette lit les règles de `templates` de gauche à droite dans ce tableau.
+
+| Page | Priorité |
+| --- | --- |
+| `/` | `custom.index.root` → `default.index` |
+| `/infos/` | `custom.index.collection["infos"]` → `custom.index.collections` → `default.index` |
+| `/infos/horaires/` | `custom.entry["infos/horaires"]` → `default.layout` |
+| `/contact/` hors collection | `default.layout` |
+
+Les clés utilisent les slugs. Les chemins partent de `templates.root`.
 
 ```ts
 "custom": {
   "index": {
     "root": "layout/home.hbs",
     "collections": "layout/collections.hbs",
-    "collection": { "ma-collection": "layout/ma-collection.hbs" }
+    "collection": { "infos": "layout/infos.hbs" }
   },
-  "entry": { "ma-collection/mon-entree": "layout/mon-entree.hbs" }
+  "entry": { "infos/horaires": "layout/horaires.hbs" }
 },
 ```
 
-| Page | Ordre des règles dans `templates` |
-| --- | --- |
-| `/` | `custom.index.root` puis `default.index` |
-| `/ma-collection/` | `custom.index.collection["ma-collection"]`, `custom.index.collections` puis `default.index` |
-| `/ma-collection/mon-entree/` | `custom.entry["ma-collection/mon-entree"]` puis `default.layout` |
-| `/contact/`, entrée hors collection | `default.layout` |
-
-Les clés de collection et d’entrée utilisent des [slugs](/fr/reference/glossary/#slug). La clé d’entrée combine les deux slugs, sans `/` au début ou à la fin. Pour essayer une seule règle, [changez le layout de l’accueil](/fr/cookbook/change-the-home-page/#affecter-le-layout-a-l-accueil).
-
-`custom.entry` s’applique uniquement aux entrées d’une collection. Pour réserver une partie du layout par défaut à **Contact**, vous pouvez tester son adresse avec `{{#if (eq entry.route "/contact/")}}…{{/if}}`.
+Pour cibler une entrée hors collection dans le layout par défaut, utilisez `{{#if (eq entry.route "/contact/")}}…{{/if}}`.

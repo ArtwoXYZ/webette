@@ -1,101 +1,83 @@
-# Plugins and hooks
-
-A [plugin](/reference/glossary/#plugin) can take part at several points in a build. Each function the engine calls at a particular point is a [hook](/reference/glossary/#hook). Use the [hook order table](#hook-order) to find a signature.
-
-To write a first plugin, follow the [reading time lesson](/developers/plugin/). To use an existing plugin, see [Add a plugin](/features/plugins/).
-
-## Load a plugin
-
-In `webette.config.ts`, alongside `site`, choose **one** of these forms.
-
-- `plugins: ["_plugins/credits/credits.js"]` loads modules in array order. Use this form when one plugin depends on another.
-- `plugins: { dir: "_plugins" }` checks subfolders in alphabetical order. In each, the loader looks for a `.js` or `.mjs` file named after the folder, then `index`, then the first module by name.
-
-Put a [README.md with all four fields](/developers/plugin/#describe-the-plugin) next to the module. If a README or field is missing, webette logs a warning and skips the plugin.
-
-The module may already have been imported when the fields are checked. Review the code before enabling it.
-
-Provide a JavaScript object as the default export. Give it a unique `pluginId`.
-
-If omitted, the engine uses the file name without its extension for an explicit list or the folder name for directory discovery. Duplicate IDs stop the build.
+# Plugin API
 
 ## Hook order
 
-All [hooks](/reference/glossary/#hook) are optional and can be asynchronous. For any one object, webette waits for each plugin before calling the next. Sibling blocks can run in parallel.
-
-| When to act | Hook |
+| Signature | When it runs |
 | --- | --- |
-| Before reading folders | [onInit](#oninit) |
-| On the tree and initial addresses | [onScan](#onscan) |
-| After reading content | [onResolved](#onresolved) |
-| On a block | [transformBlock](#transformblock) |
-| On an entry or index and its blocks | [transformEntry](#transformentry) |
-| Before template compilation | [extendTemplates](#extendtemplates) |
-| To write public files | [onGeneratePages](#ongeneratepages) |
-| After a successful local build | [onBuilt](#onbuilt) |
+| [`onInit(ctx)`](#oninit) | After configuration |
+| [`onScan(site, ctx)`](#onscan) | After the folder scan |
+| [`onResolved(site, ctx)`](#onresolved) | After reading blocks and media |
+| [`transformBlock(block, ctx)`](#transformblock) | For each block, parent before children |
+| [`transformEntry(entry, ctx)`](#transformentry) | For each entry and index, after its blocks |
+| [`extendTemplates(hb, ctx)`](#extendtemplates) | Before compiling templates |
+| [`onGeneratePages(site, ctx)`](#ongeneratepages) | After pages and tags, before the sitemap |
+| [`onBuilt(site, ctx)`](#onbuilt) | Once the built files are in place |
 
-`onScan`, `onResolved`, `transformBlock` and `transformEntry` support two styles. Mutate the first argument in place and return nothing, or return the **complete** replacement object.
+Every [hook](/reference/glossary/#hook) is optional and can be asynchronous. Plugins run in order on a given object. Different blocks may be processed in parallel.
 
-Errors identify the plugin and the hook. A failure before installation leaves the previous build in place.
+`onScan`, `onResolved`, `transformBlock` and `transformEntry` can mutate their first argument or return a complete replacement object.
+
+## Load a plugin
+
+The module’s default export is an object containing `pluginId` and the hooks. In [`webette.config.ts`](/reference/site-configuration/#plugins), `plugins` sets the load order.
+
+| `plugins` | Order | `pluginId` default |
+| --- | --- | --- |
+| `["_plugins/credits/credits.js"]` | List order | Filename without extension |
+| `{ "dir": "_plugins" }` | Subfolders in alphabetical order | Folder name |
+
+In each subfolder, webette looks for a `.js` or `.mjs` module matching the folder name, then `index`, then the first module by name. Duplicate IDs stop the build.
+
+The `README.md` next to the module must include `Name`, `Author`, `Version` and `License`. A missing field produces a warning and skips the plugin. Review the code before installation since the module may already have loaded by this point.
 
 ## onInit
 
-`onInit(ctx)` runs after configuration loads. Call `ctx.addReservedRoute("credits")` to reserve the first segment of `/credits/`.
-
-In a conflict, webette adjusts the content address and logs a warning. Reservations are also possible in `onScan` and `onResolved`.
+`ctx.addReservedRoute("credits")` reserves the first segment of `/credits/`. On a conflict, webette adjusts the content address and logs a warning. Routes can also be reserved in `onScan` and `onResolved`.
 
 ## onScan
 
-`onScan(site, ctx)` receives the folders after draft filtering, before extracting indexes and reading files.
-
-Work with paths and raw names. Addresses can still change if there’s a conflict.
+`site` contains folders after draft filtering, before index extraction and file reading. Raw names and paths are available. Routes may still change.
 
 ## onResolved
 
-`onResolved(site, ctx)` receives the site after resolving blocks and media. Markdown links, history and final sorting come later. Check `ctx.readContent` before accessing block content.
+Blocks and media are resolved. Check `ctx.readContent` before reading `block.content`. Markdown links, automatic dates and sorting are still pending.
 
 ## transformBlock
 
-`transformBlock(block, ctx)` receives the parent block first, then webette descends into its `subBlocks`.
-
-`ctx.entry` identifies the entry or index that contains this block. `ctx.collection` identifies the collection it belongs to.
-
-To change Markdown before the final render, work on `block.content.ast`, the [block’s syntax tree](/reference/model-and-history/#blocks). [Example with a heading](/reference/site-configuration/#change-headings-in-a-cartridge).
+| Field | Value |
+| --- | --- |
+| `ctx.entry`, `ctx.collection` | Block’s entry or index and collection |
+| `block.content.ast` | [Markdown tree to edit before rendering](/reference/model-and-history/#blocks) |
+| `block.subBlocks` | Child blocks processed after this one |
 
 ## transformEntry
 
-`transformEntry(entry, ctx)` receives the entry with all its transformed blocks. For a top-level entry, `ctx.collection.id` is `"__root__"`.
+`entry.isIndex` identifies indexes. Outside a collection, `ctx.collection.id` is `"__root__"`.
 
-At this point the engine still has to resolve Markdown links, compute automatic dates and sort entries. To use those results, read the model in [`onGeneratePages`](#ongeneratepages).
-
-Custom `index` folders pass through this hook too. Identify them with `entry.isIndex`. [Add a field to an entry](/developers/plugin/#calculate-reading-time).
-
-After these hooks, webette finalizes Markdown, computes history, sorts and exports the data. A [model-only build](/reference/command-line/#export-data) ends here.
+After this hook, webette finishes Markdown, updates history, sorts and exports data. A [model-only export](/reference/command-line/#export-data) ends here.
 
 ## extendTemplates
 
-`extendTemplates(hb, ctx)` receives the [Handlebars](/reference/glossary/#handlebars) instance for this build. Use `hb.registerHelper(name, fn)` or `hb.registerPartial(name, source)`.
+| Call | Effect |
+| --- | --- |
+| `hb.registerHelper(name, fn)` | Registers a Handlebars function |
+| `hb.registerPartial(name, source)` | Registers a partial |
+| `await ctx.readState()` | Reads the plugin’s last local state |
 
-The next build gets a fresh instance. `await ctx.readState()` reads the plugin’s latest local state.
+Each build gets a fresh Handlebars instance.
 
 ## onGeneratePages
 
-`onGeneratePages(site, ctx)` runs after ordinary pages and tag pages, before the sitemap. Routes have already been assigned.
+| Access | Data |
+| --- | --- |
+| `ctx.publicModel` | [Public model](/reference/model-and-history/#the-public-model) shared read-only, excluding drafts and unlisted content even when `webette.json` is off |
+| `site` | Full model, including Markdown source and plugin fields |
+| `ctx.outputDir`, `ctx.exportDir` | Temporary page and local model folders |
 
-Use [`ctx.publicModel`](/reference/model-and-history/#the-public-model) for entries visitors can find in listings. webette prepares this model once and shares it read-only with plugins. `ctx.publicModel.collections` holds the collections and `ctx.publicModel.rootEntries` the entries outside collections. It already leaves out drafts and unlisted entries.
+- `await ctx.renderPage({ route, layoutName, context })` creates `index.html` at the requested route. `layoutName` names the partial. Optional `context` adds data without overriding `layoutName`.
+- `await ctx.writeOutput(path, content)` writes a string or `Uint8Array` at a relative path. Both functions reject occupied destinations.
 
-The first argument, `site`, gives you the full model. Use it when your plugin needs the original Markdown or a field another plugin added. Choose which data to publish before writing a file.
-
-During this hook, `ctx.outputDir` holds the pages being built and `ctx.exportDir` their local data model. Both folders are temporary.
-
-- `await ctx.renderPage({ route, layoutName, context })` puts `index.html` at the chosen address. `layoutName` is the [partial](/reference/glossary/#partial) name, such as `entry` for `layout/entry.hbs`. Optional `context` fields extend the [base context](/reference/template-context/#shared-context). `layoutName` takes precedence.
-- `await ctx.writeOutput("credits.txt", text)` writes text or bytes at a relative path. Both functions refuse an occupied destination.
-
-### Generating static pages
-
-This plugin adds a `/credits/` page and a `credits.txt` file to an existing site. It reserves the route in `onInit`, provides the page [partial](/reference/glossary/#partial) in `extendTemplates`, then writes both files in `onGeneratePages`.
-
-Create `_plugins/credits/README.md` with the [four plugin fields](/developers/plugin/#describe-the-plugin). Use `Credits` for its name.
+### Generate a page with a plugin
 
 **`_plugins/credits/credits.js`**
 
@@ -121,30 +103,27 @@ export default {
 }
 ```
 
-Add the following properties to the object exported by `webette.config.ts`. The second property supplies `ctx.thisPluginConfig.title`.
+**`webette.config.ts`** · [Plugin settings](/plugins/plugin-settings/)
 
 ```ts
 "plugins": ["_plugins/credits/credits.js"],
 "pluginConfig": { "credits": { "title": "Site credits" } },
 ```
 
-Start **Test** and open `/credits/` in the preview. You should see **Site credits** followed by the site title. Press **Stop**, then **Build**. The file `_public/credits.txt` contains just the site title (`site.title`).
-
-Link to `/credits/` from your wrapper. `renderPage` writes HTML without creating an entry in the model. The page stays out of the automatic menu and `sitemap.xml`. It has no `lastmod` in `ctx.sitemap` either.
-
-To [add a title search](/cookbook/search-articles/), your theme can read `webette.json` directly. An RSS plugin can read `ctx.publicModel` even when file sharing is off.
+Generated files — `credits/index.html` and `credits.txt`. `renderPage` writes a file without adding an entry to the model, automatic menu or sitemap.
 
 ## onBuilt
 
-webette calls `onBuilt(site, ctx)` once the completed build is in place. **Test**, model-only exports and **Publish** skip this hook.
+Runs after a successful build. **Test**, **Publish** and model-only exports skip this hook. Errors are reported and generated files stay in place.
 
-If this hook fails, the build reports the error and the new local files stay in place.
-
-`ctx.publicModel` is the same object you saw in `onGeneratePages`. `ctx.outputDir` and `ctx.exportDir` now point to the final folders, by default `_public` and `.webette/build/model`. Add files to the site in `onGeneratePages` so they’re included in the build.
-
-The context also provides `rootDir`, `logger`, `pluginId`, `thisPluginConfig`, `sitemap`, `readState` and `saveState`. Each `sitemap` item has `loc`, `source` and sometimes `lastmod`.
-
-`await ctx.readState()` returns JSON data or `undefined` on first use. `await ctx.saveState(value)` replaces the state in `.webette/plugins/credits.json` for our example. Keep secrets elsewhere.
+| `ctx` | Value |
+| --- | --- |
+| `rootDir`, `logger`, `pluginId`, `thisPluginConfig` | Site folder, log, plugin ID and options |
+| `outputDir`, `exportDir` | Final page and local model folders |
+| `publicModel` | Same object as in `onGeneratePages` |
+| `sitemap` | List of `{ loc, source, lastmod? }` |
+| `await ctx.readState()` | JSON state or `undefined` on first use |
+| `await ctx.saveState(value)` | Replaces the contents of `.webette/plugins/<pluginId>.json` |
 
 ## Context for other hooks
 
@@ -159,11 +138,11 @@ The context also provides `rootDir`, `logger`, `pluginId`, `thisPluginConfig`, `
 | `loadSharp()` | Promise for the image library or `null` if unavailable |
 | `addExpectedOutput(path)`, `addExpectedDir(folder)` | Check that a file or directory written directly by the plugin exists in this build |
 
-Use [writeOutput](#ongeneratepages) to target the right temporary folder. Avoid hard-coded paths to `_public`. Writing pages is forbidden when `modelOnly` is `true`.
+Use `ctx.writeOutput` in `onGeneratePages` for public files. Writing pages is disabled when `ctx.modelOnly` is `true`.
 
 ### Filter entries with ctx.tags
 
-In `onGeneratePages(site, ctx)`, consider an entry tagged `seedlings` and `kitchen` and another tagged only `kitchen`. We want just the first one for a public list.
+`onGeneratePages(site, ctx)`
 
 ```js
 const { collections, rootEntries } = ctx.publicModel
@@ -173,15 +152,15 @@ const matches = ctx.tags.filter(entries, { tags, mode: "and" })
 const labels = ctx.tags.collectAllTags(matches)
 ```
 
-- `collect(collections, rootEntries)` gathers entries from collections and top-level entries. Here both lists come from the public model.
-- `normalizeTags` accepts a comma-separated string or an array. It trims surrounding spaces and removes duplicates, returning `["seedlings", "kitchen"]` here.
-- `filter` returns entries with all the tags in `"and"` mode. The default `"or"` mode would keep both entries. An empty list of tags lets every entry through.
-- `collectAllTags` returns the distinct tags from the matching entries in sorted order. Here `labels` is `["kitchen", "seedlings"]`.
+| `ctx.tags` | Result |
+| --- | --- |
+| `collect(collections, rootEntries)` | Collection entries and root entries |
+| `normalizeTags(tags)` | Array or comma-separated text trimmed and deduplicated |
+| `filter(entries, { tags, mode })` | `"and"` requires all tags, `"or"` matches any tag (default). Empty tags match all entries |
+| `collectAllTags(entries)` | Sorted unique tags |
 
 ## Distribute a plugin
 
-Put the module, README and license in a folder named after the plugin ID. Zip **the folder** so the recipient can extract it into `_plugins`.
+Keep the module, `README.md` and license in a folder named after the plugin ID. Zip that folder. For a site with plugins use a [format 2 cartridge](/reference/cartridge-format/#choose-a-format).
 
-To distribute a site that depends on the plugin, [create a format 2 cartridge](/developers/cartridge/#describe-the-cartridge).
-
-See [the engine types](https://tangled.org/artwo.xyz/webette/blob/main/packages/engine/src/plugins/types.ts) for the full TypeScript signatures.
+[Full TypeScript signatures](https://tangled.org/artwo.xyz/webette/blob/main/packages/engine/src/plugins/types.ts)

@@ -1,64 +1,58 @@
 # Réglages du site
 
-Dans la [console webette](/fr/reference/glossary/#console), ouvrez le dossier de votre site et choisissez **Réglages → Réglages du site**. Après une modification, cliquez sur **Enregistrer** et relancez **Test** pour voir le résultat dans votre navigateur.
+**Réglages → Réglages du site** · Cliquez sur **Enregistrer** puis relancez **Test** pour actualiser l’aperçu.
 
 ## Titre et adresse
 
-Dans **Informations du site**, ces réglages s’appliquent à tout le site.
-
-- **Titre** donne un nom au site. Selon le [thème](/fr/reference/glossary/#theme), vous le retrouverez dans le bandeau, dans l’onglet du navigateur ou aux deux endroits. Pour renommer une seule entrée, utilisez [name.webt](/fr/features/names-and-descriptions/#changer-le-titre).
-- **Auteur** indique qui signe le site. Le thème peut reprendre ce nom au bas des pages.
-- **Langue du site** décrit la langue du contenu, par exemple `fr` ou `fr-CA`. Vos textes restent tels quels. Pour changer la langue des menus de webette, choisissez **Réglages → Langue**.
-- **Adresse du site** peut rester vide pendant vos essais. Au moment de publier, indiquez [l’adresse publique complète](/fr/features/sitemap-and-server-settings/#adresse-publique).
+| Informations du site | `webette.settings.json` | Usage |
+| --- | --- | --- |
+| Titre | `site.title` | Nom du site. Pour une entrée, utilisez [`name.webt`](/fr/features/names-and-descriptions/) |
+| Auteur | `site.author` | Signature utilisable dans le thème |
+| Langue du site | `site.lang` | Langue du contenu, par exemple `fr` ou `fr-CA` |
+| Adresse du site | `site.url` | [Adresse publique complète](/fr/features/sitemap-and-server-settings/#adresse-publique) · Facultative pour l’aperçu |
 
 ## Recherche et filtres
 
-Dans la cartouche **Portfolio**, vous pouvez retrouver un projet en tapant le nom d’une de ses photos. Le thème trouve le nom de la photo et l’adresse du projet dans un fichier que webette prépare pour lui, `webette.json`.
+**Partager les données du site pour la recherche et les filtres** · `site.publicModel`
 
-Pour ajouter ce fichier à votre site, cochez **Partager les données du site pour la recherche et les filtres** dans **Informations du site**. Votre thème doit prévoir le champ de recherche ou les filtres. Les cartouches **Guide** et **Portfolio** sont déjà configurées pour s’en servir.
+Cette option crée [`webette.json`](/fr/reference/model-and-history/#le-modele-public). Le thème fournit la recherche et les filtres. Les cartouches Guide et Portfolio les utilisent déjà.
 
-**Une fois le site en ligne, tout le monde peut lire ce fichier.** Il contient les titres, résumés, adresses, tags et dates des entrées répertoriées, les noms des médias et les [passages que le thème a choisis](/fr/reference/model-and-history/#le-modele-public). Les brouillons et les [entrées non listées](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse) en sont exclus.
+**Tout le monde peut lire le fichier publié.** Il reprend les titres, résumés, adresses, tags, dates, noms des médias et passages choisis par le thème. Les brouillons et les contenus non listés en sont exclus.
 
-Pour vérifier ce que vous partagez, cliquez sur **Générer**, puis sur **Ouvrir le dossier**. Ouvrez `webette.json` dans un éditeur de texte.
-
-Pour arrêter le partage, décochez la case, enregistrez, générez le site et publiez-le à nouveau. Si vous transférez vos fichiers à la main, pensez à retirer aussi l’ancien `webette.json` chez votre hébergeur.
+- Pour vérifier son contenu, cliquez sur **Générer → Ouvrir le dossier** puis ouvrez `webette.json`.
+- Pour le retirer, décochez l’option, enregistrez, générez et publiez à nouveau. En cas de transfert manuel, supprimez aussi le fichier chez l’hébergeur.
 
 ## Aperçu
 
-Dans **Aperçu**, le port est le numéro à la fin de l’adresse locale, par exemple `4174` dans `http://localhost:4174`. Laissez webette choisir un port libre en indiquant `0`, ou choisissez un numéro de 1 à 65 535.
-
-Activez **Voir les brouillons dans l’aperçu** pour relire les [entrées en brouillon](/fr/features/draft-ignore-and-unlisted/#garder-un-brouillon) pendant **Test**. **Générer** laisse toujours les brouillons de côté.
+| Option | Clé | Valeurs |
+| --- | --- | --- |
+| Port | `serve.port` | `0` pour un port libre, ou 1 à 65 535 |
+| Voir les brouillons dans l’aperçu | `serve.includeDrafts` | Affecte **Test** uniquement. **Générer** exclut les brouillons |
 
 ## Mise en page
 
-- Dans **Modèles**, choisissez les [layouts](/fr/reference/glossary/#layout) des pages d’entrées et des index de collections. Une [règle de template plus précise](/fr/reference/template-context/#choix-du-layout) peut encore s’appliquer.
-- **Génération** active les index automatiques, l’indentation du HTML, le masquage de la liste des médias et les [fichiers pour Apache et Nginx](/fr/features/sitemap-and-server-settings/#fichiers-pour-le-serveur).
-- **Markdown** choisit comment lire les `.txt` et décaler les niveaux de titre, de −5 à 5. Avec `1`, `#` donne un titre de niveau 2.
-- **Images** règle le format, la qualité de 1 à 100 et la conversion de la version par défaut. [Voir les réglages des médias](/fr/reference/media-settings/#images).
+| Rubrique | Options dans `webette.settings.json` |
+| --- | --- |
+| Modèles | `templates.layout`, `templates.index` · [Priorité des layouts](/fr/reference/template-context/#choix-du-layout) |
+| Génération | `build.generateIndex`, `build.prettyPrint`, `build.protectAssets`, [`build.writeHtaccess`, `build.writeNginxSample`](/fr/features/sitemap-and-server-settings/#fichiers-pour-le-serveur) |
+| Markdown | `markdown.treatTxtAsMarkdown`, `markdown.headingShift` (−5 à 5) |
+| Images | `images.format`, `images.quality` (1 à 100), [`images.reencodeDefault`](/fr/reference/media-settings/#images) |
 
-**Masquer la liste des médias** place une page dans les dossiers de médias. Sur un serveur qui affiche `index.html`, une visite à `/assets/images/` montre cette page à la place de la liste des photos. Toute personne qui connaît l’adresse d’une photo peut toujours l’ouvrir.
+**Masquer la liste des médias** ajoute un `index.html` dans les dossiers des médias. Les fichiers restent accessibles par leur adresse directe.
 
 ## Où sont enregistrés mes choix ?
 
-L’application enregistre uniquement vos modifications dans `webette.settings.json`, à côté de `webette.config.ts`. Si vous donnez au site le titre **Mon premier site** et choisissez un port automatique, vous y trouverez ces deux réglages.
+`webette.settings.json` contient uniquement les valeurs modifiées depuis la console. Il se trouve dans le dossier du site, à côté de [`webette.config.ts`](/fr/reference/site-configuration/).
 
-```json
-{
-  "site": { "title": "Mon premier site" },
-  "serve": { "port": 0 }
-}
-```
+Priorité décroissante — [ligne de commande](/fr/reference/command-line/) → `webette.settings.json` → `webette.config.ts` → valeurs par défaut.
 
-Pour les réglages que vous avez modifiés, webette utilise ces valeurs en priorité. Une [option de la CLI](/fr/reference/command-line/#lancer-un-apercu) reste prioritaire pour la durée de la commande.
-
-**Pour changer d’ordinateur**, copiez tout le dossier du site, y compris `webette.settings.json`. Vous retrouverez « Mon premier site » et le port automatique.
-
-**Pour distribuer une cartouche**, choisissez ce qui doit rester. Si le nouveau site doit s’appeler « Mon premier site », mettez cette valeur dans `site.title` de `webette.config.ts` et dans `title` du [manifeste](/fr/developers/cartridge/#decrire-la-cartouche). Retirez ensuite `webette.settings.json` de la copie à partager. La personne qui l’ouvrira pourra choisir son propre port.
+Pour changer d’ordinateur, gardez `webette.settings.json`. Pour une [cartouche](/fr/reference/cartridge-format/), reportez les valeurs à partager dans la configuration et retirez ce fichier de la copie.
 
 ## Revenir en arrière
 
-**Annuler la modification** rétablit tout le fichier `webette.settings.json` tel qu’il était juste avant le dernier enregistrement. Par exemple, enregistrez un nouveau titre, puis un nouveau port. Une annulation restaure l’ancien port et garde le nouveau titre.
+| Commande | Effet |
+| --- | --- |
+| **Annuler la modification** | Échange le fichier complet avec son unique sauvegarde `.webette/settings.previous.json` |
+| **Par défaut** | Retire les choix de la rubrique ouverte uniquement |
 
-Il existe une seule sauvegarde, `.webette/settings.previous.json`. Une seconde annulation rétablit donc le nouveau port.
-
-**Par défaut** retire seulement vos choix pour la rubrique ouverte. Les deux actions laissent `webette.config.ts` intact.
+Les deux commandes laissent `webette.config.ts` intact.

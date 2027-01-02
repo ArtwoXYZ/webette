@@ -1,14 +1,13 @@
-# Menus and navigation.webt
+# menu and navigation.webt
 
-A [theme](/reference/glossary/#theme) can get links from two places.
-
-With `{{#menu}}` the developer builds the menu from the site folders. With `navigation.webt` the page author can also set the links, order and nesting. Both provide an `items` array that [one partial](#render-links) can display.
-
-To hand-pick links without editing the theme, [write a reading list](/cookbook/make-a-reading-list/#choose-your-links).
+| Menu source | Access to links |
+| --- | --- |
+| Folder structure | `items` inside `{{#menu}}` |
+| `navigation.webt` block in an entry or index | `content.data.items` in the block |
 
 ## Automatic menu
 
-First create the [partial that renders the links](#render-links). Add this call to the [wrapper](/reference/glossary/#wrapper) to show the menu on every page. If a layout already includes a `{{#menu}}…{{/menu}}` block, remove it to avoid a second menu.
+In a wrapper or layout, with the [link partial](#render-links).
 
 ```hbs
 {{#menu}}
@@ -16,40 +15,36 @@ First create the [partial that renders the links](#render-links). Add this call 
 {{/menu}}
 ```
 
-The [helper](/reference/glossary/#helper) provides `items`, navigation data (`entry`, `collection`, `current`) and, when present in the menu, `currentCollectionItem`. On each item, `isCurrent` marks the open page and `isActive` its branch.
+| Field | Value |
+| --- | --- |
+| `items` | Top-level links |
+| `entry`, `collection`, `current` | Navigation context |
+| `currentCollectionItem` | Item for the current collection if present in the menu |
+| `isCurrent`, `isActive` on an item | Current page, active branch |
 
-**Order.** When both entries and collections are [sorted by name](/reference/site-configuration/#sorting) in the same direction, one numbered folder is enough to sort them together at that level.
-
-In ascending order, `01 My collection` comes before `02 My page`. Folders without numbers follow in alphabetical order. Descending order reverses this sequence.
-
-Entries come before collections when none of the folders at that level have numbers, when the sort directions differ or when either group is sorted by date.
+**Order** — At each level, webette mixes entries and collections when both [sorts](/reference/site-configuration/#sorting) use names in the same direction and at least one folder has a number. Ascending order puts numbered folders first. Otherwise, webette groups entries ahead of collections.
 
 ## Manual list
 
-Let’s link from **My other entry** back to **My entry**. Both folders belong to **My collection**. If you only have `01 My entry`, create `02 My other entry` next to it with a text block named `01 Text.md`. Both entries should be visible.
-
-Put `navigation.webt` in **02 My other entry**. Check that the theme can [display a navigation block](#display-a-navigation-block).
-
-This menu has a group heading, a link to the collection and another link to the entry. Each link can have a label of its own.
+**`navigation.webt`**
 
 ```navigation
-name: Reading list
-- title: My seedlings
-  - collection: My collection
-    - title: Prepare the pots, entry: My entry
+name: Menu
+- title: Visitor information
+  - collection: Info
+    - title: Opening hours, entry: Hours
 ```
 
-Start at the left margin. A dash starts an item. Two more spaces add a level.
+| Syntax | Role |
+| --- | --- |
+| `name:` | Menu name in `content.data.name`. First nonempty value |
+| `-` | New item, in line order |
+| Two spaces of indentation | One more level |
+| `title:` | Target label or group title without a link |
+| `collection:` | Collection name or slug |
+| `entry:` | Entry name or slug in the nearest parent collection. At the top level, an entry outside collections |
 
-A standalone `title` is a label without a link. `collection` and `entry` accept a name or slug. An entry inherits its closest parent collection. The links follow the order of the lines.
-
-What if you also have **My entry** at the site root? Append `- entry: My entry` at the left margin, below the last line. Without an explicit or inherited collection, webette looks for that entry at the site root.
-
-## Options and filters
-
-An empty file or a name alone generates the automatic site menu. The first non-empty `name:` sets `content.data.name`. Without a name, that field is absent. The template below uses “Navigation” as the accessible name in that case.
-
-For an automatic list limited to the current collection, replace the example above with the following lines.
+With no list, the file uses the automatic menu. To restrict it to the current collection, use `mode: collection`. A collection name can replace `current`.
 
 ```navigation
 name: In this collection
@@ -58,7 +53,9 @@ collection: current
 hide collections: true
 ```
 
-You can replace `current` with `My collection`. Place options before the first item. The helper takes the same options in camelCase. For example, `{{#menu hideEntries=true}}` lists only collections.
+## Options and filters
+
+Set options above the first item in `navigation.webt` or in a helper call such as `{{#menu hideEntries=true}}`.
 
 | In `navigation.webt` | In `menu` | Effect |
 | --- | --- | --- |
@@ -66,22 +63,18 @@ You can replace `current` with `My collection`. Place options before the first i
 | `hide entries: true` | `hideEntries=true` | Keeps only collections. |
 | `collections link: false` | `collectionsLink=false` | The partial displays collection titles without links. |
 | `entries link: false` | `entriesLink=false` | The partial displays entry titles without links. |
-| `exclude collections: my-collection` | `excludeCollections="my-collection"` | Omits a collection. Separate multiple slugs with commas. |
-| `exclude entries: my-collection/my-entry` | `excludeEntries="my-collection/my-entry"` | Omits this entry. A slug on its own matches across collections. |
+| `exclude collections: info` | `excludeCollections="info"` | Omits a collection. Separate multiple slugs with commas. |
+| `exclude entries: info/hours` | `excludeEntries="info/hours"` | Omits this entry. A slug on its own matches across collections. |
 | `include drafts: false` | `includeDrafts=false` | Omits drafts from the preview menu. |
 | `include unlisted: true` | `includeUnlisted=true` | Includes unlisted entries. Use only in lists meant to show them. |
 
-To try the filters, restore the [manual list](#manual-list) in **My other entry**. Add `unlisted.webt` to **My entry**. The **Prepare the pots** link disappears from the page for **My other entry**, even though you wrote it yourself.
-
-To show the link deliberately, add `include unlisted: true` at the top of `navigation.webt`. This affects the whole plan. Links in Markdown paragraphs are outside these filters.
-
-Remove `unlisted.webt` and the `include unlisted` option after this check.
+Filters also apply to manual lists. Links written in [Markdown](/features/augmented-markdown/#link-two-pages) are independent of the menu.
 
 ## Render links
 
-Each item carries a title or a target and can nest other items in `children`. This partial calls itself at each level and respects `link: false`.
+The partial loops over `items` and nested `children` lists. It respects `link: false` and marks the current page with `aria-current`.
 
-**`_templates/partial/navigation-items.hbs`**
+**`partial/navigation-items.hbs`**
 
 ```hbs
 <ul>
@@ -98,13 +91,9 @@ Each item carries a title or a target and can nest other items in `children`. Th
 </ul>
 ```
 
-## Display a navigation block
+## Render a navigation block
 
-A block’s number sets its position in the data. The theme decides where it appears on the page.
-
-In `_templates/layout/entry.hbs`, add this loop after `{{> blocks}}`. The course partial renders text and media first. The second loop then renders the menus. Even `01 navigation.webt` will appear after `02 Text.md`.
-
-With the manual list above, open **My other entry** and check that **Prepare the pots** links to `/my-collection/my-entry/`.
+In the entry or index layout, using the same partial. To keep the file’s position among blocks, put the condition in the theme’s block loop.
 
 ```hbs
 {{#each blocks}}

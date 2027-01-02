@@ -1,15 +1,14 @@
 <article class="prose">
   <h1>{{displayName collection}}</h1>
-  <p>{{collection.description}}</p>
+  {{#if blocks}}
+    <nav class="shortcuts" aria-label="{{say 'Quick links' 'Accès direct'}}">{{> body}}</nav>
+  {{else}}
+    <p>{{collection.description}}</p>
+  {{/if}}
   {{#with (manual)}}
-    {{#if (eq section.path "cookbook")}}
-      <p><strong>{{say "Build" "Générer"}}</strong>{{say " prepares the files in " " prépare les fichiers dans "}}<code>_public</code>. <a href="{{say '/cookbook/publish-a-folder/' '/fr/cookbook/publish-a-folder/'}}">{{say "Upload them yourself or publish via SFTP" "Envoyez-les vous-même ou publiez le site par SFTP"}}</a>.</p>
-    {{else if (eq section.path "reference")}}
-      <p><a href="{{say '/reference/site-settings/' '/fr/reference/site-settings/'}}">{{say "Site settings in the app" "Réglages du site dans l’application"}}</a> · <code>webette.settings.json</code></p>
-    {{/if}}
     {{#each section.groups}}
       {{#if title}}<h2 id="{{id}}">{{title}}</h2>{{/if}}
-      <ol class="topics">
+      <ol class="topics{{#unless course}} lookup{{/unless}}">
         {{#each pages}}
           <li>{{#if number}}<span class="number" aria-hidden="true">0{{number}}</span>{{/if}}<a href="{{route}}">{{displayName}}</a><p>{{description}}</p></li>
         {{/each}}

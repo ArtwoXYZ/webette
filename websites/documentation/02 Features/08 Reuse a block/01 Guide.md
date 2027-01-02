@@ -1,56 +1,35 @@
-# Reuse a block in another entry
+# Reuse a block
 
-Two [entries](/reference/glossary/#entry) can show the same photo without a second copy of the file. Replace the original and both pages change together.
-
-<figure class="example">
-  <div class="files"><b>01 My entry</b><span>01 Text.md</span><span class="new">02 Photo.jpg</span></div>
-  <div class="files"><b>02 My other entry</b><span>01 Text.md</span></div>
-  <figcaption>Both folders belong to My collection. The photo stays in My entry. In My other entry, you tell webette where to find it.</figcaption>
-</figure>
-
-Choose one of the following methods based on where the photo belongs.
+Keep one source file for a block used in more than one entry. The next build will pick up edits wherever the block appears.
 
 ## In text
 
-To show the photo **between two paragraphs**, insert this line in the `01 Text.md` block in **My other entry**.
+Use `collection:` and `entry:` for the source folders, then `block:` for the full filename. For a photo in `Photos/Interiors/02 Photo.jpg`, the form with `!` displays the image.
 
 ```md
-![Three pots by the window](collection: My collection, entry: My entry, block: 02 Photo.jpg)
+![Three pots by the window](collection: Photos, entry: Interiors, block: 02 Photo.jpg)
 ```
 
-To let readers open the photo themselves, remove `!` and give the link a label.
+The form without `!` links to the file.
 
 ```md
-[View the photo](collection: My collection, entry: My entry, block: 02 Photo.jpg)
+[View photo](collection: Photos, entry: Interiors, block: 02 Photo.jpg)
 ```
 
 ## As a separate block
 
-Want to move the photo without editing the text? In **My other entry**, create `03 reference.webt` next to `01 Text.md`. Give the location of the original [block](/reference/glossary/#block) on one line.
+In the entry where you want the block to appear, add a file named `reference.webt`. Give the location of the source block on one line.
 
 ```reference
-collection: My collection, entry: My entry, block: 02 Photo.jpg
+collection: Photos, entry: Interiors, block: 02 Photo.jpg
 ```
 
-The `03` in `03 reference.webt` places the photo after the text. The `02` in `02 Photo.jpg` is part of the original file name.
-
-> [!NOTE]
-> If the block comes from a top-level entry, write `collection: root` in place of the collection name.
-
-## Check both pages
-
-Preview the original entry, then open the one that reuses the photo. If the second page is missing the photo, check the full file name, including the number and extension.
-
-If the photo appears in the preview but disappears from the build, check that the source entry isn’t [a draft](/features/draft-ignore-and-unlisted/#keep-a-draft).
+You can name the file `03 reference.webt` to set its position among the blocks. For an entry outside a collection, use `collection: root`.
 
 ## Reuse text that contains a link
 
-To reuse the text from **My entry**, replace `02 Photo.jpg` with `01 Text.md` in `03 reference.webt`.
+Short links in reused text resolve within the entry displaying it. To keep the original destination, include the collection and entry in the source text.
 
-An [unlisted entry](/features/draft-ignore-and-unlisted/#share-a-page-by-address) is still available as a source. If you reuse its text in a public entry, anyone visiting that page can read it.
+## Missing block
 
-On the **My other entry** page, a short target such as `block: 02 Photo.jpg` looks for the picture in **My other entry**. To keep the original picture on both pages, give its full location **in the original text**.
-
-```md
-![Three pots by the window](collection: My collection, entry: My entry, block: 02 Photo.jpg)
-```
+Check the file number and extension. Draft entries are absent from the build. An unlisted entry can supply a block to a public page.

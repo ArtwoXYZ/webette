@@ -1,80 +1,71 @@
 # Ligne de commande (CLI)
 
-L’application webette et la [CLI](/fr/reference/glossary/#cli) utilisent le même [moteur](/fr/reference/glossary/#moteur). **Test** correspond à `serve`, **Générer** à `build`. Les exemples ci-dessous utilisent la CLI du dépôt, que vous pouvez lancer sans installer l’application.
+`webette <commande> [dossier] [options]`
+
+| Commande | Résultat | Application |
+| --- | --- | --- |
+| [`serve`](#lancer-un-apercu) | Aperçu temporaire avec les brouillons | **Test** |
+| [`build`](#generer-le-site) | Site sans les brouillons dans `_public` | **Générer** |
+| [`build --export-model-only`](#exporter-les-donnees) | Modèle JSON dans `.webette/export` | — |
 
 ## Choisir le dossier
 
-[Installez Git et Bun et récupérez le dépôt](/fr/developers/first-site/#installer-le-moteur). Placez le terminal dans `webette`.
-
-Votre site peut se trouver où vous voulez. Dans les exemples, remplacez `/chemin/vers/mon-site` par le chemin du dossier qui contient `webette.config.ts`. S’il contient des espaces, gardez les guillemets.
-
-Vous pouvez donner le chemin complet ou un chemin relatif au dossier du terminal. Sans chemin, `serve` et `build` utilisent le dossier courant.
+Les commandes ci-dessous se lancent à la racine du [dépôt de webette](/fr/developers/first-site/#installer-le-moteur), après `bun install --frozen-lockfile`. Remplacez `/chemin/vers/site` par le chemin absolu ou relatif du dossier contenant `webette.config.ts`. Sans chemin, webette utilise le dossier courant.
 
 ## Lancer un aperçu
 
 ```sh
-bun run packages/engine/src/cli.ts serve "/chemin/vers/mon-site" --port 0
+bun run packages/engine/src/cli.ts serve "/chemin/vers/site" --port 0
 ```
 
-Ouvrez l’adresse affichée dans le terminal. Dans `mon-site/index/01 Accueil.md`, modifiez la phrase de bienvenue et enregistrez le fichier. La page d’accueil s’actualise dans votre navigateur. Pour arrêter le serveur, appuyez sur **Ctrl+C** dans le terminal.
+L’adresse s’affiche dans le terminal. L’aperçu se met à jour à chaque enregistrement. **Ctrl+C** arrête le serveur. Le dossier temporaire se trouve dans `.webette`. `_public` reste intact.
 
 | Option de `serve` | Effet |
 | --- | --- |
-| `--port 0` | Cherche un port libre. Un numéro de 1 à 65 535 demande ce port précis. |
-| `--include-drafts` | Inclut les brouillons, comme dans l’aperçu par défaut. |
-| `--no-include-drafts` | Masque les brouillons. Ne combinez pas les deux options. |
-| `--share` | Ouvre l’aperçu aux autres appareils du réseau. Par défaut, seul cet ordinateur y accède. |
+| `--port 0` | Port libre. Pour imposer un port, indiquez un numéro de 1 à 65 535. |
+| `--include-drafts` | Affiche les brouillons (par défaut). |
+| `--no-include-drafts` | Masque les brouillons. |
+| `--share` | Ouvre l’aperçu aux appareils du réseau local. |
 
-Sur un réseau de confiance, combinez `--share` et `--no-include-drafts` pour montrer un travail en cours. Les [entrées marquées `unlisted.webt`](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse) restent accessibles par leur adresse.
-
-`serve` utilise un dossier temporaire dans `.webette`. Vos essais laissent la dernière génération dans `_public` intacte. Si vous avez [activé le partage](/fr/reference/site-settings/#recherche-et-filtres), l’aperçu permet aussi de consulter `/webette.json`.
+Réservez `--share` aux réseaux de confiance. Même avec `--no-include-drafts`, les pages [non listées](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse) restent accessibles par leur adresse.
 
 ## Générer le site
 
 ```sh
-bun run packages/engine/src/cli.ts build "/chemin/vers/mon-site"
+bun run packages/engine/src/cli.ts build "/chemin/vers/site"
 ```
 
-webette crée les fichiers prêts à mettre en ligne dans `mon-site/_public`. La page de **Mon entrée** se trouve dans `ma-collection/mon-entree/index.html`. Pour publier, [envoyez le contenu de `_public`](/fr/cookbook/publish-a-folder/#envoyer-les-fichiers-a-un-hebergeur) à votre hébergeur.
-
-`build` exclut les brouillons. Les options `--include-drafts` et `--no-include-drafts` sont réservées à `serve`.
-
-Le [modèle local](/fr/reference/model-and-history/#retrouver-les-entrees-et-les-index) est enregistré dans `.webette/build/model`. Une fois les fichiers en place, webette appelle [onBuilt](/fr/reference/write-a-plugin/#onbuilt) si un plugin le définit.
+`build` remplace le contenu de `_public`, enregistre le [modèle local](/fr/reference/model-and-history/) dans `.webette/build/model` puis appelle [`onBuilt`](/fr/reference/write-a-plugin/#onbuilt).
 
 ## Exporter les données
 
 ```sh
-bun run packages/engine/src/cli.ts build "/chemin/vers/mon-site" --export-model-only
+bun run packages/engine/src/cli.ts build "/chemin/vers/site" --export-model-only
 ```
 
-Pour examiner les données du site sans créer les pages, choisissez une des deux options ci-dessous. Toutes deux écrivent dans `.webette/export`. Les pages et [les dates de la dernière génération](/fr/reference/model-and-history/#suivre-une-modification) restent intactes.
+| Option de `build` | `.webette/export` | `ctx.modelOnly` | `ctx.readContent` |
+| --- | --- | --- | --- |
+| `--export-model-only` | Structure et contenu des blocs | `true` | `true` par défaut |
+| `--skip-content` | Structure seule | `true` | `false` |
 
-| Option | Ce que le plugin reçoit | Contenu du modèle |
-| --- | --- | --- |
-| `--export-model-only` | `ctx.modelOnly` vaut `true` | Structure et contenu des blocs avec les réglages habituels. |
-| `--skip-content` | `ctx.modelOnly` vaut `true` et `ctx.readContent` vaut `false` | Structure seule. |
-
-webette appelle encore `onInit`, `onScan`, `onResolved`, `transformBlock` et `transformEntry` pour les éléments concernés. Le [plugin](/fr/reference/write-a-plugin/#ordre-des-hooks) doit vérifier `ctx.readContent` avant de lire le texte d’un bloc.
-
-La génération s’arrête après l’export JSON. Ni `extendTemplates`, ni `onGeneratePages`, ni `onBuilt` ne s’exécutent.
-
-Pour actualiser les pages du site, relancez `build` sans ces options.
+Les deux options préservent `_public` et les dates de la dernière génération. Les [hooks](/fr/reference/write-a-plugin/#ordre-des-hooks) s’arrêtent avant `extendTemplates`, `onGeneratePages` et `onBuilt`.
 
 ## Générer le site depuis un script
-
-Pour lancer la même génération dans un script Bun, créez un fichier `generer.ts`. Adaptez les deux chemins de l’exemple. La première ligne indique où trouver le moteur, la deuxième où trouver votre site.
 
 ```ts
 import { build, createProjectLogger } from "/chemin/vers/webette/packages/engine/src/index.ts"
 
-const site = "/chemin/vers/mon-site"
+const site = "/chemin/vers/site"
 const logger = await createProjectLogger(site, "build", false)
 const result = await build(site, { verbose: false }, logger)
 console.log(result.pages, result.draftsSkipped)
 console.log(result.outputDir, result.exportDir)
 ```
 
-Ouvrez un terminal dans le dossier du script et lancez `bun generer.ts`. Le script affiche le nombre de pages, le nombre de brouillons écartés, puis les chemins du site généré (`outputDir`) et du modèle local (`exportDir`). Lors d’un export du modèle seul, `outputDir` vaut `null`.
+`result.pages` · nombre de pages\
+`result.draftsSkipped` · nombre de brouillons écartés\
+`result.outputDir` · dossier du site généré ou `null` pour un export seul\
+`result.exportDir` · dossier du modèle JSON
 
 ## Aide et diagnostic
 
@@ -83,8 +74,9 @@ bun run packages/engine/src/cli.ts help
 bun run packages/engine/src/cli.ts --version
 ```
 
-`-h` et `--help` affichent aussi l’aide. Ajoutez `-v` ou `--verbose` à la commande qui échoue pour obtenir [le détail du journal](/fr/reference/logging/#terminal).
+`-h`, `--help` · aide\
+`-v`, `--verbose` · [journal détaillé](/fr/reference/logging/#terminal)
 
 ## API locale
 
-`api --port 0` démarre le service de contrôle local. Il peut générer un site et modifier des fichiers. Les commandes précédentes fonctionnent seules. Pour écrire un client, consultez [le protocole de l’API locale](https://tangled.org/artwo.xyz/webette/blob/main/docs/local-api.md).
+`api --port 0` lance le service local sur un port libre. Il permet de modifier les fichiers du site et de le générer. [Protocole de l’API](https://tangled.org/artwo.xyz/webette/blob/main/docs/local-api.md)

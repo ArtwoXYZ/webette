@@ -1,44 +1,35 @@
 # Titres et descriptions
 
-Par défaut, le nom du dossier d’une [entrée](/fr/reference/glossary/#entree) donne son titre. Ainsi, sur la page qui correspond à `01 Mon entrée`, vous lisez **Mon entrée**.
-
-Pour changer ce titre tout en gardant l’adresse de la page, vous pouvez ajouter un fichier `name.webt` au dossier.
+Le titre vient du [nom du dossier](/fr/reference/names-and-addresses/), sans son numéro. Pour changer le titre en gardant la même adresse, ajoutez `name.webt` dans ce dossier.
 
 ## Changer le titre
 
-Dans `Ma collection/01 Mon entrée`, créez `name.webt` à côté de `01 Texte.md`. Écrivez uniquement le titre que vous voulez afficher.
+| Titre à modifier | Emplacement |
+| --- | --- |
+| Site entier | [Réglages du site → Informations du site](/fr/reference/site-settings/#titre-et-adresse) |
+| Collection | `name.webt` dans le dossier de la collection |
+| Entrée | `name.webt` dans le dossier de l’entrée |
+| Intertitre dans le texte | La ligne qui commence par `##` dans le [bloc Markdown](/fr/features/augmented-markdown/#ecrire-du-texte) |
+
+Écrivez le titre seul dans `name.webt`. Par exemple, pour le dossier `01 Horaires`, le titre suivant conserve l’adresse `/horaires/` si l’entrée est hors collection.
 
 ```text
-Mettre du texte en gras
+Horaires d’ouverture
 ```
 
-<figure class="example">
-  <div class="files"><b>01 Mon entrée</b><span>01 Texte.md</span><span class="new">name.webt</span></div>
-  <div class="paper"><b>Mettre du texte en gras</b><span>Pour modifier ce texte, ouvrez le fichier 01 Texte.md.</span></div>
-  <figcaption>Le titre a changé. Le dossier s’appelle toujours 01 Mon entrée et l’adresse se termine toujours par /mon-entree/.</figcaption>
-</figure>
-
-Avec le [thème](/fr/reference/glossary/#theme) de **Mon site**, vous retrouvez ce titre à deux endroits. Il apparaît en haut de la page de l’entrée et dans la liste de **Ma collection**. Un lien que vous avez écrit vous-même dans un bloc de texte garde le libellé que vous lui avez donné.
-
-Pour changer le titre d’une collection, placez `name.webt` directement dans le dossier de la collection.
+Un lien écrit à la main garde son libellé. Dans un template, [`displayName`](/fr/reference/template-helpers/#noms-et-valeurs) reprend le nouveau titre.
 
 ## Ajouter une description
 
-Une description résume le contenu d’une entrée ou d’une collection. Dans le dossier `01 Mon entrée`, créez `description.webt` et écrivez cette phrase.
+Dans le dossier de l’entrée ou de la collection, écrivez un résumé en texte simple dans `description.webt`.
 
 ```text
-Deux astérisques de chaque côté du texte à mettre en gras.
+Horaires du parc en semaine, le week-end et les jours fériés.
 ```
 
-Dans **Mon site**, ouvrez **Ma collection**. Le résumé apparaît sous le lien **Mettre du texte en gras**.
-
-Le thème choisit où afficher cette description. Il peut aussi s’en servir pour décrire la page aux moteurs de recherche. Pour ajouter un paragraphe au texte de l’entrée elle-même, écrivez-le dans `01 Texte.md`.
+Le thème peut afficher ce résumé dans une liste, sur la page ou dans sa description HTML. Pour ajouter un paragraphe au corps de la page, utilisez un bloc de texte.
 
 ## Vérifier le titre et le résumé
 
-> [!CHECK]
-> Le résumé s’affiche à la fin de la page de l’entrée ? Si le fichier s’appelle `description.webt.txt`, webette le lit comme un bloc de texte. Renommez-le en `description.webt`.
-
-Si le titre ou le résumé manque, vérifiez que le fichier est dans le dossier de l’entrée concernée. Regardez aussi l’index de la collection. Votre thème peut afficher le résumé uniquement dans la liste.
-
-Si vous développez le thème, voici [comment afficher le titre et la description dans le layout](/fr/features/templates-and-layouts/#titre-et-description).
+- Un résumé apparaît comme un bloc en bas de page ? Vérifiez l’extension. `description.webt.txt` est un fichier texte.
+- Le fichier porte le bon nom mais le texte manque ? Vérifiez son emplacement et [les champs utilisés par le thème](/fr/features/templates-and-layouts/#titre-et-description).
