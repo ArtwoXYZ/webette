@@ -35,7 +35,7 @@ Avec le tri par nom, webette lit le numéro entier. Le dossier `2. Mon entrée` 
 
 Pour obtenir le titre, webette retire le numéro initial ainsi que les espaces, points, tirets et traits de soulignement qui le suivent. Un dossier appelé simplement `2026` garde son numéro comme titre.
 
-Pour un bloc, l’extension disparaît aussi. `02 Image.jpg` donne **Image**.
+Pour un bloc, l’extension disparaît aussi. `02 Le salon jaune.webp` donne **Le salon jaune**.
 
 Un [tri par date](/fr/reference/site-configuration/#tri) peut changer l’ordre sans toucher aux noms.
 

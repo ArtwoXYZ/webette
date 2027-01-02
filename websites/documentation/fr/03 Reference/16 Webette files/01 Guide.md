@@ -48,7 +48,7 @@ Un lien [écrit dans un texte](/fr/features/draft-ignore-and-unlisted/#partager-
 Dans le dossier de l’entrée, faites la liste des blocs à écarter de l’affichage. Écrivez un nom de fichier ou de dossier par ligne, numéro et extension compris.
 
 ```text
-02 Image.jpg
+02 Le salon jaune.webp
 03 Autre image.jpg
 ```
 

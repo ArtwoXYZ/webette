@@ -126,6 +126,8 @@ Cliquez sur **Sauvegarder**, changez de scène, puis faites **Charger**. La part
 
 Changer le nom d’une scène ou le parcours de l’histoire peut rendre une ancienne sauvegarde inutilisable.
 
+Si vous voyez **Brouillon** sur l’écran titre, le fichier `index/draft.webt` concerne le jeu entier. Les scènes sont des blocs de la page d’accueil. Retirez ce fichier quand vous êtes prêt à générer le jeu.
+
 Arrêtez **Test** puis cliquez sur **Générer**. webette signale les scènes inaccessibles depuis le début du jeu et les boucles dont on ne peut pas sortir. Une boucle avec une sortie est possible.
 
 [Publiez le jeu](/fr/cookbook/publish-a-folder/) à la racine du domaine. Les lecteurs gardent la même adresse du début à la fin.

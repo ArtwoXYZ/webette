@@ -121,6 +121,7 @@ The plugin supplies the `readingMinutes` field. The `{{#if}}` block keeps a page
   {{#if collection}}
     <a href="{{collection.route}}">← {{displayName collection}}</a>
   {{/if}}
+  {{#if entry.isDraft}}<p class="draft">Draft</p>{{/if}}
   <h1>{{displayName entry}}</h1>
   {{#if entry.readingMinutes}}
     <small>{{entry.readingMinutes}} min read</small>

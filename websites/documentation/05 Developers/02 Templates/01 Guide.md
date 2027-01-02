@@ -46,6 +46,8 @@ In `{{> blocks}}`, `blocks` is the name of `partial/blocks.hbs` without its exte
 
 Replace both layouts. On the entry page, the back link appears only when the entry belongs to a collection.
 
+When you make a cartridge, label [drafts](/features/draft-ignore-and-unlisted/#keep-a-draft) in the preview. On the entry page, `{{#if entry.isDraft}}` shows **Draft** above the title when the folder contains `draft.webt`.
+
 **`_templates/layout/entry.hbs`**
 
 ```hbs
@@ -53,12 +55,13 @@ Replace both layouts. On the entry page, the back link appears only when the ent
   {{#if collection}}
     <a href="{{collection.route}}">← {{displayName collection}}</a>
   {{/if}}
+  {{#if entry.isDraft}}<p class="draft">Draft</p>{{/if}}
   <h1>{{displayName entry}}</h1>
   {{> blocks}}
 </article>
 ```
 
-On a collection index, `entries` holds the listed entries in that collection.
+On a collection index, `{{#each entries}}` lists the entries with their summaries. Inside the loop, `{{#if isDraft}}` adds the same label next to the link.
 
 On the home page, the [`menu` helper](/reference/navigation-plans/#automatic-menu) combines top-level entries and collections. Here we display only that first level.
 
@@ -75,16 +78,22 @@ On the home page, the [`menu` helper](/reference/navigation-plans/#automatic-men
 {{> blocks}}
 {{#if collection}}
   {{#each entries}}
-    <h2><a href="{{route}}">{{displayName this}}</a></h2>
+    <h2>
+      <a href="{{route}}">{{displayName this}}</a>
+      {{#if isDraft}}<span class="draft">Draft</span>{{/if}}
+    </h2>
     {{#if description}}<p>{{description}}</p>{{/if}}
   {{/each}}
 {{else}}
   {{#menu}}
     <ul>
       {{#each items}}
-        <li><a href="{{route}}">
-          {{#if entry}}{{displayName entry}}{{else}}{{displayName collection}}{{/if}}
-        </a></li>
+        <li>
+          <a href="{{route}}">
+            {{#if entry}}{{displayName entry}}{{else}}{{displayName collection}}{{/if}}
+          </a>
+          {{#if entry.isDraft}}<span class="draft">Draft</span>{{/if}}
+        </li>
       {{/each}}
     </ul>
   {{/menu}}
@@ -156,6 +165,15 @@ header::before {
 }
 h1 { margin: .4em 0; font-size: clamp(2.4rem, 8vw, 4rem); line-height: 1.1; }
 h2 { margin: 1.4em 0 .4em; font-size: 1.65rem; }
+.draft {
+  width: fit-content;
+  padding: .2em .55em;
+  border-radius: .25em;
+  background: var(--ink);
+  color: #fff8e9;
+  font: bold .9rem/1.5 system-ui, sans-serif;
+  vertical-align: middle;
+}
 a { color: var(--accent); text-underline-offset: .2em; }
 ul { padding: 0; list-style: none; }
 li { padding: .8rem 0; border-top: 1px solid; }

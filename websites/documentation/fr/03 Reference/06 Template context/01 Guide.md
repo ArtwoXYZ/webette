@@ -91,6 +91,8 @@ Sur la page de **Mon entrée**, `entry.name` donne `Mon entrée` et `collection.
 
 Vous retrouvez aussi dans `entry` les champs `description`, `tags`, `route` et ceux que les plugins ont ajoutés.
 
+Pour signaler un [brouillon](/fr/features/draft-ignore-and-unlisted/#garder-un-brouillon) en haut de sa page, écrivez `{{#if entry.isDraft}}Brouillon{{/if}}`. Dans la [boucle qui affiche les entrées](/fr/developers/first-site/#creer-un-lien-par-entree), vous pouvez lire directement le champ de l’entrée en cours. Écrivez alors `{{#if isDraft}}Brouillon{{/if}}` à côté de son titre.
+
 La liste `blocks` écarte les blocs marqués `skipRender`. `entry.blocks` conserve les données que la boucle habituelle laisse de côté.
 
 `prevEntry` et `nextEntry` reprennent l’ordre des entrées visibles. Pour la première entrée, `nextEntry` contient les données de la suivante et `prevEntry` est absent. Pour la dernière, c’est l’inverse.

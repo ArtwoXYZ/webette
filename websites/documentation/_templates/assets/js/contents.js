@@ -100,7 +100,7 @@ for (const pre of document.querySelectorAll(".prose pre")) {
   copy.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(code.textContent);
-      copy.textContent = fr ? "Copié !" : "Copied!";
+      copy.textContent = fr ? "Copié\u202f!" : "Copied!";
     } catch {
       const selection = getSelection();
       selection.selectAllChildren(code);
@@ -126,7 +126,7 @@ if (finder) {
 
   async function load() {
     const [{ makeSearch, searchTopics }, response] = await Promise.all([
-      import("./search.js?rev=4"),
+      import("./search.js?rev=5"),
       fetch("/webette.json", { cache: "no-cache" }),
     ]);
     if (!response.ok) throw new Error("Missing index");

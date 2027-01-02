@@ -89,6 +89,8 @@ The [wrapper](/reference/glossary/#wrapper) surrounds each page. Inside `<main>`
 
 `entry` includes fields such as `name`, `description`, `tags`, `route` and any fields added by plugins. `collection` is present if the entry belongs to a collection.
 
+Use `{{#if entry.isDraft}}Draft{{/if}}` to label a [draft](/features/draft-ignore-and-unlisted/#keep-a-draft) at the top of its page. When you [loop over the entries](/developers/first-site/#create-a-link-for-each-entry), you can read the field directly from the current entry. Use `{{#if isDraft}}Draft{{/if}}` next to its title.
+
 The `blocks` list excludes blocks marked `skipRender`. `entry.blocks` retains the data the usual rendering loop skips.
 
 `prevEntry` and `nextEntry` follow the order of listed entries. The first has no previous entry and the last has no next entry.

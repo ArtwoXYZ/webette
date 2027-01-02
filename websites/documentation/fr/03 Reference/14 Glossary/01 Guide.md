@@ -22,7 +22,7 @@ Des blocs réunis dans un même dossier. Une entrée peut faire partie d’une c
 
 ### Bloc
 
-Un élément qui compose une entrée ou un index. Le fichier `01 Texte.md` est un bloc de texte, même s’il contient plusieurs paragraphes. Ajoutez une image `02 Image.jpg` à côté et vous aurez deux blocs. [Suivre un bloc jusqu’au HTML](/fr/concept/the-webette-model/#suivre-un-bloc).
+Un élément qui compose une entrée ou un index. Le fichier `01 Texte.md` est un bloc de texte, même s’il contient plusieurs paragraphes. Ajoutez [l’image `02 Le salon jaune.webp`](/fr/cookbook/write-a-first-post/#ajouter-une-image) à côté et vous aurez deux blocs. [Suivre un bloc jusqu’au HTML](/fr/concept/the-webette-model/#suivre-un-bloc).
 
 ### Index
 

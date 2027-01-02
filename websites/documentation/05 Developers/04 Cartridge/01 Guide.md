@@ -147,6 +147,7 @@ The script skips `_public` folders, names starting with a dot and names ending i
 2. Check that the list includes `reading-time`. Plugins run on your computer. If you know and trust all the code in the cartridge, choose **Trust cartridge**. Otherwise choose **Eject**.
 3. Name the folder `my-site-copy` and press **Choose location…**. Open **Settings → Site guide** and follow the instructions for the first edit.
 4. Under **Test → Website → My collection → My entry**, check that the reading time appears. Also check that the welcome message in `my-site` stayed the same.
+5. In the copy, create an empty `draft.webt` in `My collection/01 My entry`. Check that **Draft** appears in the list and at the top of the entry page. Remove the file and check that both labels disappear.
 
 ![The confirmation screen lists the reading-time plugin and offers Eject and Trust cartridge.](block: 02 Trust.jpg)
 

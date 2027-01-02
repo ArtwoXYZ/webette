@@ -4,12 +4,16 @@ Vous aimeriez mettre votre site en ligne, mais vous n’avez pas fini d’écrir
 
 ## Tester un brouillon
 
-Dans `Ma collection`, ouvrez le dossier `02 Mon autre entrée`. À côté de `01 Texte.md` et de `description.webt`, créez un fichier nommé `draft.webt`. Vous pouvez le laisser vide. Sa présence suffit pour indiquer à webette que l’entrée est en brouillon.
+Dans `Ma collection`, ouvrez le dossier `02 Mon autre entrée`. Créez-y un fichier vide nommé `draft.webt`. Sa présence suffit pour indiquer à webette que l’entrée est un brouillon.
 
 > [!WARNING]
 > Si votre éditeur a appelé le fichier `draft.webt.txt`, retirez le `.txt` à la fin. Sinon, webette publiera l’entrée avec les autres.
 
-Dans l’aperçu, ouvrez **Ma collection**. Vous voyez toujours les deux entrées ! Par défaut, **Test** [affiche aussi les brouillons](/fr/reference/site-settings/#apercu). Vous pouvez donc continuer à écrire et voir vos changements en direct.
+Dans l’aperçu, ouvrez **Ma collection**. La mention **Brouillon** apparaît à côté de **Mon autre entrée**. Cliquez sur ce lien. Vous retrouvez la mention au-dessus du titre, puis votre texte et la carte postale.
+
+![Dans la cartouche Mon site, le thème affiche « Brouillon » juste au-dessus du titre Mon autre entrée.](block: 03 Brouillon.png)
+
+Par défaut, **Test** [affiche aussi les brouillons](/fr/reference/site-settings/#apercu). Vous pouvez continuer à écrire et voir vos changements en direct.
 
 ## Vérifier les fichiers générés
 

@@ -4,13 +4,13 @@ Une image de couverture peut présenter toute une collection. Vous allez la rang
 
 ## Préparer le dossier
 
-Dans `Ma collection`, créez le dossier `_assets` et placez-y une image. Pour cet exemple, vous pouvez <a href="/assets/images/fr/features/console/console.jpg" download="01 La console webette.jpg">télécharger la capture de la console</a> et l’appeler `01 La console webette.jpg`.
+Dans `Ma collection`, créez le dossier `_assets` et placez-y une image. Pour cet exemple, vous pouvez <a href="/assets/images/salon.webp" download="01 Le salon jaune.webp">télécharger la carte postale du salon jaune</a> et l’appeler `01 Le salon jaune.webp`.
 
 Le nom `_assets` est réservé. webette y repère les médias de la collection et les regroupe dans `collection.assets`. La liste `entries` contient toujours les entrées de la collection.
 
 <figure class="example">
-  <div class="files"><b>Ma collection</b><span class="folder new">_assets</span><span class="inside">01 La console webette.jpg</span><span class="folder">01 Mon entrée</span></div>
-  <div class="paper"><b>Ma collection</b><img src="/assets/images/fr/features/console/console.jpg" width="1060" height="708" alt="La console webette"><span class="sample-link">Mon entrée</span></div>
+  <div class="files"><b>Ma collection</b><span class="folder new">_assets</span><span class="inside">01 Le salon jaune.webp</span><span class="folder">01 Mon entrée</span></div>
+  <div class="paper"><b>Ma collection</b><img src="/assets/images/salon.webp" width="1440" height="1031" alt="Des fauteuils jaunes autour d’une table ronde"><span class="sample-link">Mon entrée</span></div>
   <figcaption>La couverture appartient à la collection. Le layout de l’index lui donne une place entre le titre et la liste.</figcaption>
 </figure>
 
@@ -26,7 +26,7 @@ Dans **Mon site**, ouvrez [le layout des index](/fr/developers/templates/#partag
 
 Le helper `firstBlockOfType` choisit le premier bloc image de `collection.assets`. Si le dossier ne contient aucune image, `{{#with}}` n’affiche rien.
 
-`alt=name` reprend le nom du bloc sans le numéro ni l’extension. Le fichier `01 La console webette.jpg` fournit donc « La console webette » comme texte de remplacement.
+`alt=name` reprend le nom du bloc sans le numéro ni l’extension. Le fichier `01 Le salon jaune.webp` fournit donc « Le salon jaune » comme texte de remplacement.
 
 Ouvrez **Ma collection**, puis **Mon entrée**. La couverture apparaît uniquement sur l’index de la collection.
 

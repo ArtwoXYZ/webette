@@ -19,6 +19,8 @@ You’ve written an [entry](/reference/glossary/#entry). Is the page ready to pu
 
 With `draft.webt`, you can still open the entry in the preview when [drafts are included](/reference/site-settings/#preview). When you press **Build**, webette leaves out the entry. Even with the address, a visitor won’t be able to open its page in the new version of the site.
 
+The **My site** cartridge shows **Draft** in the list and at the top of the page. [The theme chooses how to label drafts](/developers/templates/#share-the-partial-between-layouts). `draft.webt` works even if your theme has no label.
+
 When the entry is ready, remove `draft.webt`. Press **Build**, then [publish the site again](/cookbook/publish-a-folder/).
 
 > [!WARNING]

@@ -49,6 +49,8 @@ Le même mot, `blocks`, sert ici à deux choses.
 
 Remplacez les deux layouts. Sur la page de l’entrée, le lien de retour s’affiche seulement si l’entrée appartient à une collection.
 
+Quand vous créez une cartouche, pensez à signaler les [brouillons](/fr/features/draft-ignore-and-unlisted/#garder-un-brouillon) dans l’aperçu. Sur la page de l’entrée, `{{#if entry.isDraft}}` affiche la mention **Brouillon** au-dessus du titre si le dossier contient `draft.webt`.
+
 **`_templates/layout/entry.hbs`**
 
 ```hbs
@@ -56,12 +58,13 @@ Remplacez les deux layouts. Sur la page de l’entrée, le lien de retour s’af
   {{#if collection}}
     <a href="{{collection.route}}">← {{displayName collection}}</a>
   {{/if}}
+  {{#if entry.isDraft}}<p class="draft">Brouillon</p>{{/if}}
   <h1>{{displayName entry}}</h1>
   {{> blocks}}
 </article>
 ```
 
-Sur l’index de la collection, la boucle sur `entries` affiche un lien par entrée visible, suivi de sa description si elle en a une.
+Sur l’index de la collection, la boucle `{{#each entries}}` affiche un lien par entrée et son résumé si elle en a un. Dans la boucle, `{{#if isDraft}}` permet d’ajouter la même mention à côté du lien.
 
 À l’accueil, le [helper `menu`](/fr/reference/navigation-plans/#menu-automatique) rassemble les entrées hors collection et les collections. Ici, on n’affiche que le premier niveau.
 
@@ -78,16 +81,22 @@ Sur l’index de la collection, la boucle sur `entries` affiche un lien par entr
 {{> blocks}}
 {{#if collection}}
   {{#each entries}}
-    <h2><a href="{{route}}">{{displayName this}}</a></h2>
+    <h2>
+      <a href="{{route}}">{{displayName this}}</a>
+      {{#if isDraft}}<span class="draft">Brouillon</span>{{/if}}
+    </h2>
     {{#if description}}<p>{{description}}</p>{{/if}}
   {{/each}}
 {{else}}
   {{#menu}}
     <ul>
       {{#each items}}
-        <li><a href="{{route}}">
-          {{#if entry}}{{displayName entry}}{{else}}{{displayName collection}}{{/if}}
-        </a></li>
+        <li>
+          <a href="{{route}}">
+            {{#if entry}}{{displayName entry}}{{else}}{{displayName collection}}{{/if}}
+          </a>
+          {{#if entry.isDraft}}<span class="draft">Brouillon</span>{{/if}}
+        </li>
       {{/each}}
     </ul>
   {{/menu}}
@@ -159,6 +168,15 @@ header::before {
 }
 h1 { margin: .4em 0; font-size: clamp(2.4rem, 8vw, 4rem); line-height: 1.1; }
 h2 { margin: 1.4em 0 .4em; font-size: 1.65rem; }
+.draft {
+  width: fit-content;
+  padding: .2em .55em;
+  border-radius: .25em;
+  background: var(--ink);
+  color: #fff8e9;
+  font: bold .9rem/1.5 system-ui, sans-serif;
+  vertical-align: middle;
+}
 a { color: var(--accent); text-underline-offset: .2em; }
 ul { padding: 0; list-style: none; }
 li { padding: .8rem 0; border-top: 1px solid; }
@@ -188,7 +206,7 @@ bun run packages/engine/src/cli.ts serve ../mon-site --port 0
 ```
 
 1. Sur la page d’accueil, cliquez sur **Ma collection**, puis sur **Mon entrée**. Le bandeau doit rester en haut des trois pages.
-2. Ajoutez une image JPEG dans `Ma collection/01 Mon entrée` et nommez-la `02 Image.jpg`. Vérifiez qu’elle apparaît sous le texte. Pour la placer entre deux paragraphes, [insérez-la dans le Markdown](/fr/features/images/#placer-l-image-dans-le-texte).
-3. Si vous avez inséré l’image dans le Markdown, retirez la ligne ajoutée. Retirez ensuite `02 Image.jpg` et arrêtez le serveur avec **Ctrl+C**.
+2. <a href="/assets/images/salon.webp" download="02 Le salon jaune.webp">Téléchargez la carte postale du salon jaune</a> et glissez `02 Le salon jaune.webp` dans `Ma collection/01 Mon entrée`. Vérifiez qu’elle apparaît sous le texte. Pour la placer entre deux paragraphes, [insérez-la dans le Markdown](/fr/features/images/#placer-l-image-dans-le-texte).
+3. Si vous avez inséré l’image dans le Markdown, retirez la ligne ajoutée. Retirez ensuite `02 Le salon jaune.webp` et arrêtez le serveur avec **Ctrl+C**.
 
 ![L’entrée après le retrait de l’image, avec le bandeau Mon site, le lien Ma collection, le titre et les deux paragraphes.](/assets/downloads/label-fr.png)

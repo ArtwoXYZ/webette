@@ -19,6 +19,8 @@ Les fichiers `draft.webt` et `unlisted.webt` agissent sur l’entrée entière. 
 
 Avec `draft.webt`, vous pouvez encore ouvrir l’entrée dans l’aperçu si [les brouillons sont inclus](/fr/reference/site-settings/#apercu). Quand vous cliquez sur **Générer**, webette laisse cette entrée de côté. Même avec son adresse, un visiteur ne pourra pas ouvrir sa page dans la nouvelle version du site.
 
+Dans la cartouche **Mon site**, la mention **Brouillon** apparaît dans la liste et en haut de la page. [Le thème choisit comment signaler les brouillons](/fr/developers/templates/#partager-le-rendu-entre-les-layouts). Même si le vôtre ne les signale pas, `draft.webt` a le même effet.
+
 Quand l’entrée est prête, retirez `draft.webt`. Cliquez sur **Générer**, puis [mettez le site à jour chez votre hébergeur](/fr/cookbook/publish-a-folder/).
 
 > [!WARNING]
@@ -48,10 +50,10 @@ Générez le site et publiez-le. Vous pouvez maintenant communiquer l’adresse 
 
 ## Écarter un bloc
 
-Pour masquer le bloc image de votre entrée, créez `ignore.webt` à côté de `01 Texte.md` et de `02 Image.jpg`. Écrivez-y le nom complet du fichier de l’image.
+Pour masquer le bloc image de votre entrée, créez `ignore.webt` à côté de `01 Texte.md` et de `02 Le salon jaune.webp`. Écrivez-y le nom complet du fichier de l’image.
 
 ```text
-02 Image.jpg
+02 Le salon jaune.webp
 ```
 
 Pour écarter plusieurs blocs, inscrivez un nom par ligne. Pour faire réapparaître l’image, effacez sa ligne.

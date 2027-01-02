@@ -54,6 +54,11 @@ function anchor(label) {
   return label?.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
 }
 
+// Keep punctuation with its word, both on the page and in search results.
+export function frenchSpacing(text) {
+  return text.replace(/« /g, "«\u00a0").replace(/ (?=[»:%])/g, "\u00a0").replace(/ (?=[;!?])/g, "\u202f");
+}
+
 export function directory(model, lang) {
   const prefix = lang === "fr" ? "/fr/" : "/";
   const collections = model.collections.filter(c =>

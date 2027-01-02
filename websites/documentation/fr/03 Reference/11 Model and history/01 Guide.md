@@ -68,13 +68,13 @@ Dans [le thème du manuel](/fr/developers/templates/#partager-le-rendu-entre-les
 <div data-webette-text>{{> blocks}}</div>
 ```
 
-Le thème indique ainsi à webette quelle partie de la page lire. Dans `webette.json`, retrouvez **Mon autre entrée** après l’avoir sortie des brouillons. Son intertitre **Ajouter une image** donne un passage avec trois champs.
+Le thème indique ainsi à webette quelle partie de la page lire. Dans `webette.json`, retrouvez [**Mon autre entrée**](/fr/cookbook/write-a-first-post/) après l’avoir sortie des brouillons. Son intertitre **Le salon jaune** donne un passage avec trois champs.
 
 ```json
 {
-  "id": "ajouter-une-image",
-  "heading": "Ajouter une image",
-  "text": "Placez votre image dans le même dossier que 01 Texte.md."
+  "id": "le-salon-jaune",
+  "heading": "Le salon jaune",
+  "text": "Les fauteuils entourent une table ronde."
 }
 ```
 

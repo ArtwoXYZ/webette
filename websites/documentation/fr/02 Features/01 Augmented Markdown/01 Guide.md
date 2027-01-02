@@ -37,7 +37,7 @@ Dans un tableau, les barres verticales séparent les colonnes. La ligne de tiret
 | Fichier | Type de bloc |
 | --- | --- |
 | 01 Texte.md | Texte |
-| 02 Image.jpg | Image |
+| 02 Le salon jaune.webp | Image |
 ```
 
 Pour une liste de tâches, écrivez `[ ]` ou `[x]` après le tiret. Vous cochez les cases en modifiant le fichier. Entourez un mot de `~~` pour le barrer.
@@ -97,10 +97,10 @@ Depuis une autre entrée, reprenez cette ancre complète pour viser le second in
 
 ## Insérer une image
 
-Une image est un bloc de votre entrée. Pour l’afficher dans le texte, ajoutez `!` devant le lien et indiquez le fichier après `block:`. Ici, [l’image de la console](/fr/features/images/) s’appelle `02 Image.jpg`. Elle se trouve à côté de `01 Texte.md`.
+Une image est un bloc de votre entrée. Pour l’afficher dans le texte, ajoutez `!` devant le lien et indiquez le fichier après `block:`. Ici, [la carte postale](/fr/features/images/) s’appelle `02 Le salon jaune.webp`. Elle se trouve à côté de `01 Texte.md`.
 
 ```md
-![La console webette](block: 02 Image.jpg)
+![Des fauteuils jaunes autour d’une table ronde](block: 02 Le salon jaune.webp)
 ```
 
 Les mots entre crochets décrivent l’image. Si vous retirez le `!`, ils deviennent un lien vers le fichier.

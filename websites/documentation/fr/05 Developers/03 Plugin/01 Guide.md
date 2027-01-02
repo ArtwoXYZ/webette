@@ -119,6 +119,7 @@ Dans le layout de l’entrée, ajoutez les trois lignes qui vont de `{{#if entry
   {{#if collection}}
     <a href="{{collection.route}}">← {{displayName collection}}</a>
   {{/if}}
+  {{#if entry.isDraft}}<p class="draft">Brouillon</p>{{/if}}
   <h1>{{displayName entry}}</h1>
   {{#if entry.readingMinutes}}
     <small>{{entry.readingMinutes}} min de lecture</small>

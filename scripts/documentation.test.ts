@@ -108,6 +108,10 @@ for (const lang of ["en", "fr"] as const) {
   const secondFolder = join(collection, "02 " + second);
   const secondRoute = fr ? "/ma-collection/mon-autre-entree/" : "/my-collection/my-other-entry/";
   const secondPage = secondRoute.slice(1) + "index.html";
+  const imageName = fr ? "02 Le salon jaune.webp" : "02 Three pots by the window.svg";
+  const imageURL = fr ? "/assets/images/salon.webp" : "/assets/images/semis.svg";
+  const sample = join(root, "websites/documentation/_templates", imageURL);
+  const draftLabel = fr ? "Brouillon" : "Draft";
   const heading = fr ? "mon-intertitre" : "my-heading";
   const theme = async () => ({
     ...await lessonFiles(lang, "01 First site"),
@@ -136,6 +140,12 @@ for (const lang of ["en", "fr"] as const) {
     expect(JSON.parse(site.readModel(entryFile)).fingerprint).toBe(entry.fingerprint);
     await add("03 Plugin");
     expect(site.read(page)).toContain(fr ? "1 min de lecture" : "1 min read");
+    site.write(join(folder, "draft.webt"));
+    await using preview = await site.preview();
+    await preview.render();
+    expect(preview.read(page)).toContain(draftLabel);
+    expect(preview.read(page)).toContain(fr ? "1 min de lecture" : "1 min read");
+    await rm(join(site.root, folder, "draft.webt"));
     expect(site.readModel("site.json")).not.toContain("readingMinutes");
     expect(site.readModel("indexes/root.json")).not.toContain("readingMinutes");
     for (const count of [200, 201]) {
@@ -255,11 +265,13 @@ for (const lang of ["en", "fr"] as const) {
     expect(site.read(page)).toContain(`**${emphasis}**`);
   }, 20000);
 
-  test(`${lang} no-code lessons create a top-level entry, reorder a collection, keep a draft out of the finished site`, async () => {
+  test(`${lang} no-code lessons add an image, reorder a collection and preview a draft without publishing it`, async () => {
     using site = testSite(await theme());
     const edit = await lesson("01 Concept/00 Start");
     const contact = await lesson("01 Concept/01 Everything is a folder");
     const addEntry = await lesson("04 Cookbook/01 Write a first post");
+    const guide = await lessonSource(join(root, "websites/documentation", fr ? "fr" : "", "04 Cookbook/01 Write a first post"));
+    expect(guide).toContain(`href="${imageURL}" download="${imageName}"`);
     const moved = join(collection, "00 " + second);
     site.write(welcome, edit("md"));
     const top = fr ? "Contact" : "My page";
@@ -268,6 +280,7 @@ for (const lang of ["en", "fr"] as const) {
     site.write(join(top, text), contact("md"));
     site.write(join(top, fr ? "02 Suite.md" : "02 More.md"), fr ? contact("md", 1) : extra);
     site.write(join(secondFolder, text), addEntry("md"));
+    site.write(join(secondFolder, imageName), await readFile(sample));
     site.write(join(secondFolder, "description.webt"), addEntry("text"));
     await buildClean(site.root);
     expect(site.read("index.html")).toContain(edit("md"));
@@ -281,7 +294,14 @@ for (const lang of ["en", "fr"] as const) {
     expect(withoutTags(site.read(page))).not.toContain(extra);
     expect(site.read("index.html")).toContain(`href="/${contactSlug}/"`);
     expect(site.read(listing)).toContain(addEntry("text"));
-    expect(site.read(secondPage)).toContain(fr ? 'id="ajouter-une-image"' : 'id="the-first-leaves"');
+    const article = site.read(secondPage);
+    expect(article).toContain(fr ? 'id="le-salon-jaune"' : 'id="the-first-leaves"');
+    expect(article).toContain(fr ? 'alt="Le salon jaune"' : 'alt="Three pots by the window"');
+    expect(article.indexOf("<img ")).toBeGreaterThan(article.indexOf("</h2>"));
+    const image = article.match(/<img [^>]*src="([^"]+)"/)![1]!;
+    expect(site.exists(image)).toBeTrue();
+    expect(article).not.toContain(draftLabel);
+    expect(site.read(listing)).not.toContain(draftLabel);
     const order = () => {
       const html = site.read(listing);
       return html.indexOf(second) - html.indexOf(`href="${route}"`);
@@ -295,10 +315,16 @@ for (const lang of ["en", "fr"] as const) {
     site.write(join(secondFolder, "draft.webt"));
     await using preview = await site.preview();
     expect(await preview.render()).toEqual({ pages: 5, draftsSkipped: 0 });
-    expect(preview.exists(secondPage)).toBe(true);
+    expect(preview.read(secondPage)).toContain(draftLabel);
+    expect(preview.read(listing)).toContain(draftLabel);
+    expect(preview.read(listing)).toContain(addEntry("text"));
+    expect(preview.read(page)).not.toContain(draftLabel);
+    expect(preview.exists(image)).toBeTrue();
     expect(await site.build()).toMatchObject({ pages: 4, draftsSkipped: 1 });
     expect(site.exists(secondPage)).toBe(false);
+    expect(site.exists(image)).toBeFalse();
     expect(site.read(listing)).not.toContain(second);
+    expect(site.read(listing)).not.toContain(draftLabel);
 
     // Test shows the new address. The files for the host keep the last build until we build again.
     const updated = contact("md").replace(fr ? "bonjour@" : "hello@", "contact@");
@@ -467,7 +493,7 @@ for (const lang of ["en", "fr"] as const) {
     const helper = await lesson("03 Reference/07 Template helpers");
     const sharp = (await loadSharp())!;
     const photo = fr
-      ? await readFile(join(root, "websites/documentation/fr/02 Features/14 Console/02 Console.jpg"))
+      ? await readFile(sample)
       : await sharp({ create: { width: 1100, height: 800, channels: 3, background: "#286438" } }).jpeg().toBuffer();
     const index = "_templates/layout/index.hbs";
     const config = "webette.config.ts";
@@ -476,23 +502,24 @@ for (const lang of ["en", "fr"] as const) {
     const layout = await readFile(join(site.root, index), "utf8");
     site.write(config, settings.replace("export default {", "export default {\n" + picture("ts")));
     site.write(index, layout.replace("{{#each entries}}", cover("hbs") + "\n{{#each entries}}"));
-    const alt = fr ? "La console webette" : "Three pots by the window";
-    site.write(join(collection, "_assets", `01 ${alt}.jpg`), photo);
+    const alt = fr ? "Des fauteuils jaunes autour d’une table ronde" : "Three pots by the window";
+    site.write(join(collection, "_assets", fr ? "01 Le salon jaune.webp" : `01 ${alt}.jpg`), photo);
     site.write(join(folder, text), images("md"));
-    site.write(join(folder, fr ? "02 Image.jpg" : "02 Photo.jpg"), photo);
+    site.write(join(folder, fr ? imageName : "02 Photo.jpg"), photo);
     site.write(join(secondFolder, text), reuse("md") + "\n\n" + reuse("md", 1));
     await buildClean(site.root);
     expect(site.read(page).match(/<img /g)).toHaveLength(1);
     expect(site.read(page)).toContain(`alt="${alt}"`);
     expect(site.read(listing)).toContain("@medium.webp");
-    expect(site.read(listing)).toContain(`alt="${alt}"`);
+    expect(site.read(listing)).toContain(`alt="${fr ? "Le salon jaune" : alt}"`);
     expect(site.read("index.html")).not.toContain("<img");
     const variants = JSON.parse(site.readModel(entryFile)).blocks[1].content.variants;
     const variant = (name: string) => variants.find((v: { name: string }) => v.name === name);
     const original = variant("default").route;
     expect(site.read(secondPage)).toContain(`src="${original}"`);
     expect(site.read(secondPage)).toContain(`href="${original}"`);
-    expect(variant("large").aliasOf).toBe("default");
+    if (fr) expect(variant("large").width).toBe(1440);
+    else expect(variant("large").aliasOf).toBe("default");
     expect(variant("medium").width).toBe(960);
     await checkPages(site.output);
 
@@ -507,7 +534,7 @@ for (const lang of ["en", "fr"] as const) {
     site.write("_templates/layout/entry.hbs", helper("hbs", 3));
     await buildClean(site.root);
     expect(site.read(page)).toContain(`src="${variant("medium").route}"`);
-    expect(site.read(page)).toContain(fr ? "Le bouton Test se trouve en bas à gauche." : "Planting day");
+    expect(site.read(page)).toContain(fr ? "Carte postale de 1964." : "Planting day");
   }, 20000);
 
   test(`${lang} the wrapper loads a browser script and links to the previous and next entries`, async () => {

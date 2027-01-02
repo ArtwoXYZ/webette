@@ -93,7 +93,7 @@ Si `tags.pages.collectionTag` vaut `false`, `{{tagRoute this}}` donne une adress
 
 ```hbs
 {{#with (firstBlockOfType blocks "image")}}
-  {{image this variant="medium" alt="La console webette" figure=true caption="Le bouton Test se trouve en bas à gauche."}}
+  {{image this variant="medium" alt="Des fauteuils jaunes autour d’une table ronde" figure=true caption="Carte postale de 1964."}}
 {{/with}}
 ```
 

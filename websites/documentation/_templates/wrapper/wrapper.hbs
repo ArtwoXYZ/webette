@@ -18,10 +18,11 @@
   <link rel="stylesheet" href="{{asset 'css/fonts.css'}}">
   <link rel="stylesheet" href="{{asset 'css/style.css'}}?rev=3">
   {{#unless (home)}}<link rel="stylesheet" href="{{asset 'css/examples.css'}}">{{/unless}}
-  <script src="{{asset 'js/contents.js'}}?rev=4" defer></script>
+  <script src="{{asset 'js/contents.js'}}?rev=5" defer></script>
   {{{iconsHead}}}
 </head>
 <body>
+  {{#typography}}
   <a class="skip-link" href="#main">{{say "Skip to content" "Aller au contenu"}}</a>
   <header class="site-header">
     <a class="brand" href="{{say '/' '/fr/'}}"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">webette <span>{{say "docs" "manuel"}}</span></span></a>
@@ -57,6 +58,7 @@
     <a href="{{say '/cookbook/' '/fr/cookbook/'}}">{{say "The webette app" "L’application webette"}}</a>
     <a href="https://tangled.org/artwo.xyz/webette/tree/main/websites/documentation{{say '' '/fr'}}">{{say "Source on Tangled" "Source sur Tangled"}} <span aria-hidden="true">↗</span></a>
   </footer>
+  {{/typography}}
   {{{liveReloadScript}}}
 </body>
 </html>

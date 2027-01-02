@@ -153,6 +153,7 @@ Le script saute les dossiers `_public`, les noms commençant par un point et ceu
 2. Sous **Plugins inclus**, vérifiez que la liste contient `reading-time`. Les plugins s’exécutent sur votre ordinateur. Si vous connaissez et acceptez tout le code de la cartouche, cliquez sur **Faire confiance**. Sinon, choisissez **Éjecter**.
 3. Nommez le dossier `mon-site-copie` et cliquez sur **Choisir l’emplacement…**. Ouvrez **Réglages → Guide du site** et essayez la première modification.
 4. Dans l’aperçu, cliquez sur **Ma collection**, puis **Mon entrée**. Vérifiez que le temps de lecture s’affiche sous le titre et que la phrase d’accueil de votre site d’origine, `mon-site`, n’a pas changé.
+5. Dans la copie, créez un fichier vide `draft.webt` dans `Ma collection/01 Mon entrée`. Vérifiez que **Brouillon** apparaît dans la liste et en haut de la page de l’entrée. Retirez le fichier pour voir la mention disparaître.
 
 ![L’écran de confirmation indique le plugin reading-time et propose Éjecter ou Faire confiance.](block: 02 Trust.jpg)
 

@@ -1,4 +1,4 @@
-import { directory } from "./directory.js";
+import { directory, frenchSpacing } from "./directory.js?rev=2";
 
 // Readers also search with different words for the same task.
 const aliases = {
@@ -36,11 +36,12 @@ const aliases = {
 };
 
 export function searchTopics(model, lang) {
+  const label = text => lang === "fr" && text ? frenchSpacing(text) : text;
   return directory(model, lang).flatMap(section => section.groups.flatMap(group =>
     group.pages.map(page => ({
-      title: page.displayName, route: page.route, section: section.label, description: page.description,
+      title: label(page.displayName), route: page.route, section: section.label, description: page.description,
       aliases: aliases[page.slug]?.[lang],
-      passages: page.passages ?? [],
+      passages: (page.passages ?? []).map(p => ({ ...p, heading: label(p.heading) })),
     }))));
 }
 

@@ -34,7 +34,7 @@ Ce marquage vaut pour l’entrée en cours. Si **Mon autre entrée** [réutilise
 },
 ```
 
-Relancez la génération et ouvrez [les données du bloc](/fr/reference/model-and-history/#blocs). Avec la capture de la console de 1 060 pixels, vous trouverez dans `content.variants` une variante `medium` de 960 pixels. La variante `large` reprend l’original, car sa largeur est déjà inférieure à 1 440 pixels. [Largeurs et formats disponibles](/fr/reference/media-settings/#images).
+Relancez la génération et ouvrez [les données du bloc](/fr/reference/model-and-history/#blocs). Avec la [carte postale du salon jaune](/fr/features/images/) de 1 440 pixels de large, vous trouverez dans `content.variants` les tailles `small` (480 pixels), `medium` (960 pixels) et `large` (1 440 pixels). Si vous utilisez une image plus petite, webette garde l’original pour les tailles qui dépassent sa largeur. [Largeurs et formats disponibles](/fr/reference/media-settings/#images).
 
 ## Ajouter les contrôles au thème
 

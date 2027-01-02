@@ -4,12 +4,16 @@ You’d like to publish your site, but you haven’t finished writing **My other
 
 ## Preview a draft
 
-Open `My collection`, then `02 My other entry`. Create a file called `draft.webt` alongside `01 Text.md` and `description.webt`. Leave it empty. Its presence tells webette the entry is a draft.
+Open `My collection`, then `02 My other entry`. Create an empty file called `draft.webt` in that folder. Its presence tells webette the entry is a draft.
 
 > [!WARNING]
 > If your editor named the file `draft.webt.txt`, remove the extra `.txt`. Otherwise, webette will publish the entry along with the others.
 
-Open **My collection** in the preview. Both entries are still there! By default, **Test** [includes drafts](/reference/site-settings/#preview) so you can keep writing and see each change as you save.
+Open **My collection** in the preview. The word **Draft** now appears beside **My other entry**. Follow the link. You’ll see the same label above the title, followed by your text and the illustration.
+
+![The My site theme displays “Draft” just above the title My other entry.](block: 03 Draft.png)
+
+By default, **Test** [includes drafts](/reference/site-settings/#preview). You can keep writing and see each change as you save.
 
 ## Check the generated files
 

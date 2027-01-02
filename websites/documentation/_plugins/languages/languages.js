@@ -1,5 +1,5 @@
 // Pages share an address under fr/. Match headings in the order they appear.
-import { directory } from "../../_templates/assets/js/directory.js";
+import { directory, frenchSpacing } from "../../_templates/assets/js/directory.js";
 import Prism from "./vendor/prism.js";
 
 const route = ({ data }) => data.root.entry?.route ?? "/";
@@ -95,6 +95,29 @@ function formatExamples(block, { entry }) {
   }
 }
 
+// Wait until Markdown and templates have produced the page. A file name or
+// a code sample must still copy exactly as the author wrote it.
+function typography(options) {
+  const html = options.fn(this);
+  if (!french(options)) return html;
+  let literal = 0;
+  return new HTMLRewriter()
+    .on("pre, code, kbd, samp, script, style, textarea, [lang=en]", {
+      element(el) {
+        literal++;
+        el.onEndTag(() => { literal--; });
+      },
+    })
+    .onDocument({
+      text(chunk) {
+        if (literal) return;
+        const spaced = frenchSpacing(chunk.text);
+        if (spaced !== chunk.text) chunk.replace(spaced, { html: true });
+      },
+    })
+    .transform(html);
+}
+
 function pageHeadings(page) {
   const sections = [];
   const html = page.blocks.filter(block => !block.skipRender && block.type === "markdown").map(block => block.content.html).join("\n");
@@ -113,6 +136,7 @@ export default {
   pluginId: "languages",
   transformBlock: formatExamples,
   extendTemplates(hb) {
+    hb.registerHelper("typography", typography);
     hb.registerHelper("say", (en, fr, options) => french(options) ? fr : en);
     hb.registerHelper("address", (language, options) => address(route(options), language));
     hb.registerHelper("home", options => ["/", "/fr/"].includes(route(options)));

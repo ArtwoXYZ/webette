@@ -390,6 +390,10 @@ async function checkHub(output: string) {
 async function checkManual(output: string, routes: string[]) {
   const page = (route: string) => Bun.file(join(output, route, "index.html")).text();
   const manual = await Bun.file(join(output, "webette.json")).json();
+  const start = await page("/fr/concept/start/");
+  assert(start.includes("«\u00a0Bienvenue sur mon site.\u00a0»"), "Keep both French quotes with their words");
+  assert(start.includes("Mon entrée</strong>\u202f?"), "Keep punctuation with inline text");
+  assert(start.includes("Bienvenue sur mon premier site avec webette !\n</code>"), "Preserve spaces in the copyable example");
   const topics = routes.filter(route => /^\/(?!fr\/)[^/]+\/[^/]+\/$/.test(route));
   for (const locale of ["en", "fr"] as const) {
     const fr = locale === "fr";

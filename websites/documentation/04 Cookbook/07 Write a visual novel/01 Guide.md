@@ -126,6 +126,8 @@ Select **Save**, move to another scene and choose **Load**. The game resumes at 
 
 Renaming scenes or changing story paths can make an old save unusable.
 
+If you see **Draft** on the title screen, `index/draft.webt` applies to the whole game. Scenes are blocks on the home page. Remove the file when you’re ready to build the game.
+
 Stop **Test** and press **Build**. The build flags unreachable scenes and loops with no path to an ending. A loop with an exit is fine.
 
 [Publish the game](/cookbook/publish-a-folder/) at the root of your domain. The URL stays the same throughout the story.

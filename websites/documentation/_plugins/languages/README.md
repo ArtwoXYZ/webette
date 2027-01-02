@@ -99,6 +99,10 @@ links and layouts. `manual` derives the directory, current topic, lesson
 links and outline from the model. The sidebar, in-page links and courses
 are HTML. The language switch links to the matching page without JavaScript.
 
+Write ordinary spaces inside French quotation marks and before French
+punctuation. The `typography` helper keeps them with the adjacent word in
+the rendered page. It leaves code samples alone so readers can copy them.
+
 The theme marks each article with `data-webette-text`. When someone searches,
 the browser loads `webette.json` once and searches the current language.
 Add common terms that do not appear in the article to the aliases in

@@ -35,13 +35,13 @@ Voici les valeurs par défaut, avec un seul changement. `requiresImageEngine: tr
 
 ## Choisir une variante
 
-Pour l’image `02 Image.jpg`, vérifiez le tableau `content.variants` du [bloc image](/fr/reference/model-and-history/#blocs). Chaque élément indique `name`, `route` et les dimensions disponibles.
+Pour l’image `02 Le salon jaune.webp`, vérifiez le tableau `content.variants` du [bloc image](/fr/reference/model-and-history/#blocs). Chaque élément indique `name`, `route` et les dimensions disponibles.
 
 Dans la boucle sur les blocs, demandez la variante explicitement.
 
 ```hbs
 {{#if (eq type "image")}}
-  {{image this variant="medium" alt="La console webette"}}
+  {{image this variant="medium" alt="Des fauteuils jaunes autour d’une table ronde"}}
 {{/if}}
 ```
 
@@ -62,7 +62,7 @@ Ces deux réglages ont des rôles différents. Le champ `images` à la racine de
 "images": { "requiresImageEngine": true },
 ```
 
-Pour la capture de la console de 1 060 pixels de large, `{{imageSrc this}}` donne alors l’adresse de la variante `small` de 480 pixels. `{{imageSrc this variant="default"}}` redonne l’adresse de la version pleine taille. Si une variante demandée manque, le helper essaie la préférence du thème, puis l’adresse du bloc.
+Pour la [carte postale du salon jaune](/fr/features/images/) de 1 440 pixels de large, `{{imageSrc this}}` donne alors l’adresse de la variante `small` de 480 pixels. `{{imageSrc this variant="default"}}` redonne l’adresse de la version pleine taille. Si une variante demandée manque, le helper essaie la préférence du thème, puis l’adresse du bloc.
 
 ### Comprendre un résultat inattendu
 
