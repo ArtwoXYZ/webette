@@ -44,7 +44,7 @@ Entry marked with [`draft.webt`](/reference/webette-files/#draft-webt), visible 
 
 ### Unlisted
 
-An entry or collection marked with [`unlisted.webt`](/reference/webette-files/#unlisted-webt) is omitted from automatic lists. Its page remains accessible by URL.
+An entry or collection marked with [`unlisted.webt`](/reference/webette-files/#unlisted-webt) is omitted from automatic lists. Each [entry is still accessible by URL](/features/draft-ignore-and-unlisted/#share-a-page-by-address). An unlisted collection shows the access denied page at its index URL.
 
 ### Tag
 

@@ -27,7 +27,8 @@ For [Entry dates](https://hub.webette.org/assets/downloads/plugin-entry-dates.zi
 
 ## Check and remove the plugin
 
-- **Check** — After **Build**, check the [log](/reference/logging/). With Entry dates, `entry.createdAt` uses the [date in `created.webt`](/features/tags-and-dates/#set-a-date).
+- **Loading** — After **Build**, open `.webette/build/model/site.json`. Look for `"id": "entry-dates"` in the `plugins` list. [Missing ID or no effect](/features/troubleshooting/#the-plugin-does-nothing)
+- **Result** — In the [entry’s JSON file](/reference/model-and-history/#find-entries-and-indexes), `createdAt` should match the [date in `created.webt`](/features/tags-and-dates/#set-a-date).
 - **Removal** — Remove the path from the list or move the plugin out of the automatically loaded folder. Build again.
 
 ## Catalogue plugins

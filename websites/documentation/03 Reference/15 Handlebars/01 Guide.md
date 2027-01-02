@@ -9,10 +9,10 @@
 | Folder name | `{{entry.rawName}}` | `{{rawName}}` |
 | Summary | `{{entry.description}}` | `{{description}}` |
 | Title from `name.webt` only | `{{entry.displayName}}` | `{{this.displayName}}` |
-| Address | `{{entry.route}}` | `{{route}}` |
+| Address (URL) | `{{entry.route}}` | `{{route}}` |
 | Slug | `{{entry.slug}}` | `{{slug}}` |
 | Creation date | `{{formatDate entry.createdAt}}` | `{{formatDate createdAt}}` |
-| Last change | `{{formatDate entry.updatedAt}}` | `{{formatDate updatedAt}}` |
+| Modification date | `{{formatDate entry.updatedAt}}` | `{{formatDate updatedAt}}` |
 | Draft | `{{#if entry.isDraft}}Draft{{/if}}` | `{{#if isDraft}}Draft{{/if}}` |
 | Unlisted | `{{#if entry.isUnlisted}}Unlisted{{/if}}` | Omitted from the index list |
 | Block count | `{{entry.blocks.length}}` | `{{blocks.length}}` |
@@ -84,16 +84,17 @@ Entry or index · `blocks` excludes blocks marked `skipRender`. On an entry page
 
 ## Site and collection
 
-| Data | Expression |
-| --- | --- |
-| Site title | `{{site.title}}` |
-| Site language | `{{site.lang}}` |
-| Public site URL, if configured | `{{site.url}}` |
-| Current collection title | `{{displayName collection}}` |
-| Collection URL | `{{collection.route}}` |
-| Collection description | `{{collection.description}}` |
+| Data | On the page | Inside `{{#each collections}}` |
+| --- | --- | --- |
+| Site title | `{{site.title}}` | `{{@root.site.title}}` |
+| Site language | `{{site.lang}}` | `{{@root.site.lang}}` |
+| Site URL, if configured | `{{site.url}}` | `{{@root.site.url}}` |
+| Collection title | `{{displayName collection}}` | `{{displayName this}}` |
+| Collection name without a number | `{{collection.name}}` | `{{name}}` |
+| Collection URL | `{{collection.route}}` | `{{route}}` |
+| Collection description | `{{collection.description}}` | `{{description}}` |
 
-On the home page, use `{{displayName this}}`, `{{route}}` and `{{description}}` inside `{{#each collections}}`.
+On an entry page, `collection` is the collection that contains the entry. On the home page, [loop over the collections](#collections-and-entries).
 
 ## Read a value `{{ }}`
 
@@ -103,7 +104,7 @@ In `{{#each entries}}`, `this` is the current entry. Each nested loop changes th
 | --- | --- |
 | Entry address | `{{this.route}}` |
 | Parent collection title | `{{displayName ../collection}}` |
-| Collection name without a number | `{{../collection.name}}` |
+| Parent collection name without a number | `{{../collection.name}}` |
 | Site title at any depth | `{{@root.site.title}}` |
 | Zero-based position | `{{@index}}` |
 | One-based position | `{{add @index 1}}` |
@@ -128,13 +129,14 @@ In `{{#each entries}}`, `this` is the current entry. Each nested loop changes th
 
 ### Pass a result to another helper `( )`
 
-`(eq entry.route "/")` tests for the home page. In the wrapper’s `<title>`, `unless` adds the page title everywhere else.
+`(eq entry.route "/")` tests for the home page. In the site header, the title links back to the home page from every other page.
 
 ```hbs
-{{#unless (eq entry.route "/")}}
-  {{displayName entry}} ·
-{{/unless}}
-{{site.title}}
+{{#if (eq entry.route "/")}}
+  {{site.title}}
+{{else}}
+  <a href="/">{{site.title}}</a>
+{{/if}}
 ```
 
 ## Insert a partial `{{> }}`

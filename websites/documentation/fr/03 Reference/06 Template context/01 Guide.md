@@ -43,6 +43,8 @@ Un partial hérite du contexte de l’appel. `{{> card entry}}` donne l’entré
 
 Le [wrapper](/fr/reference/glossary/#wrapper) reçoit les mêmes données que le layout. `{{> (lookup . "layoutName")}}` insère le [layout choisi](#choix-du-layout). La feuille `style.css` est dans les [assets du thème](/fr/themes/theme-assets/).
 
+Sur l’index d’une collection, `entry.route` et `collection.route` sont identiques. Pour le titre de l’onglet, `{{displayName collection}}` utilise le nom de la collection, même si le dossier `index/` a ses propres blocs.
+
 ```hbs
 <!doctype html>
 <html lang="{{site.lang}}">
@@ -51,11 +53,17 @@ Le [wrapper](/fr/reference/glossary/#wrapper) reçoit les mêmes données que le
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>
     {{#unless (eq entry.route "/")}}
-      {{displayName entry}} ·
+      {{#if (eq entry.route collection.route)}}
+        {{#if collection.isUnlisted}}Accès refusé{{else}}{{displayName collection}}{{/if}}
+      {{else}}
+        {{displayName entry}}
+      {{/if}}
+      ·
     {{/unless}}
     {{site.title}}
   </title>
   {{{iconsHead}}}
+  {{renderSocialHead}}
   <link rel="stylesheet" href="{{asset 'style.css'}}">
 </head>
 <body>
@@ -129,10 +137,10 @@ Pour un dossier de médias, seuls `site.title`, `site.lang`, `layoutName`, `entr
 
 ### Traduire le titre de l’onglet
 
-Dans le `<title>` du wrapper, à la place de `{{displayName entry}} ·`.
+Dans le `<title>` du wrapper, à la place de `{{displayName entry}}`.
 
 ```hbs
-{{#if (eq entry.route "/404")}}Page introuvable{{else}}{{displayName entry}}{{/if}} ·
+{{#if (eq entry.route "/404")}}Page introuvable{{else}}{{displayName entry}}{{/if}}
 ```
 
 ## Choix du layout

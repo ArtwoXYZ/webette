@@ -35,6 +35,8 @@ Les extraits suivants sont des propriétés de l’objet exporté. Les [cartouch
 | --- | --- |
 | `site.title`, `site.lang` | Valeurs par défaut `"My Webette site"` et `"en"`. Accessibles dans les templates avec `{{site.title}}` et `{{site.lang}}`. |
 | `site.url` | [Adresse publique du site](/fr/features/sitemap-and-server-settings/#adresse-publique), par exemple `"https://example.org"`. |
+| `site.icons.source` | Image source du favicon, par exemple `"_templates/assets/icone.png"`. Le chemin part du dossier du site. Insérez `{{{iconsHead}}}` dans le [wrapper](/fr/reference/template-context/#wrapper). |
+| `site.social.image` | Adresse publique de l’image de partage, par exemple `"/assets/partage.jpg"`. Dans `<head>`, [`{{renderSocialHead}}`](/fr/reference/template-helpers/#document-html) utilise `site.url` pour compléter l’adresse. |
 | `site.publicModel` | `false` par défaut. Avec `true`, le thème peut lire le [modèle public](/fr/reference/model-and-history/#le-modele-public) dans `/webette.json`. La [case à cocher de la console](/fr/reference/site-settings/#recherche-et-filtres) règle cette même option. |
 | `site.author` et champs personnels | Disponibles dans les templates. Gardez les mots de passe et jetons hors du modèle. |
 | `collections` | Règles par dossier. La clé ou son champ `path` correspond au chemin relatif avec son préfixe numérique éventuel. |

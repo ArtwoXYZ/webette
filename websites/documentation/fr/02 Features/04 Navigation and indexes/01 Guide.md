@@ -1,6 +1,6 @@
 # Accueil et index de collection
 
-L’**[index](/fr/reference/glossary/#index)** du site est sa page d’accueil. Celui d’une collection présente ses entrées. webette crée ces pages même si vous n’avez écrit aucun texte pour les présenter.
+L’**[index](/fr/reference/glossary/#index)** du site est sa page d’accueil. Celui d’une collection présente ses entrées. Par défaut, webette crée ces pages même sans dossier `index/`. Le réglage [Générer les pages d’index](/fr/reference/site-settings/#generation) s’applique aux deux.
 
 ## Présenter une collection
 

@@ -1,6 +1,6 @@
 # Markdown
 
-`.md` · `.markdown` · `.mdown` · [`.txt` par défaut](/fr/reference/site-settings/#mise-en-page)
+`.md` · `.markdown` · `.mdown` · [`.txt` par défaut](/fr/reference/site-settings/#markdown)
 
 ## Lier deux pages
 
@@ -10,12 +10,14 @@
 | Entrée d’une collection | `[Horaires](collection: Infos, entry: Horaires)` |
 | Entrée de la collection courante | `[Horaires](entry: Horaires)` |
 | Entrée hors collection | `[Contact](collection: root, entry: Contact)` |
-| Bloc de l’entrée courante | `[Plan](block: 02 Plan.png)` |
-| Bloc d’une autre entrée | `[Plan](entry: Horaires, block: 02 Plan.png)` |
+| Média de l’entrée courante | `[Plan](block: 02 Plan.png)` |
+| Média d’une autre entrée | `[Plan](entry: Horaires, block: 02 Plan.png)` |
 
 - `collection:` ou `coll:` · [nom du dossier](/fr/reference/names-and-addresses/#quel-nom-ecrire-dans-un-lien), `/` entre les sous-collections.
 - `entry:` · nom du dossier, même si `name.webt` change le titre. Le numéro est facultatif.
-- `block:` · nom du fichier. Le nom complet avec numéro et extension a priorité.
+- `block:` · nom d’un fichier qui a une adresse publique, comme une image. Le nom complet avec numéro et extension a priorité.
+
+Pour faire un lien vers un texte, indiquez l’entrée ou [un intertitre](#viser-un-intertitre). Pour afficher le même texte sur deux pages, utilisez [`reference.webt`](/fr/features/reuse-a-block/#comme-bloc-independant).
 
 ### Viser un intertitre
 
@@ -50,6 +52,10 @@
 | `download:` | `true` ou nom du fichier téléchargé |
 | `target:` | `_self` pour l’onglet courant, `_blank` pour un nouvel onglet |
 | Attributs HTML | `title`, `class`, `id`, `rel`, `hreflang`, `referrerpolicy`, `aria-*`, `role`, `tabindex`, `data-*` |
+
+### Lien introuvable
+
+Si le [journal](/fr/reference/logging/) signale un lien introuvable, vérifiez les noms des dossiers et du fichier. La destination doit exister dans le site généré. Un lien vers un brouillon peut donc fonctionner pendant **Test** et échouer après **Générer**.
 
 ## Images
 
@@ -123,4 +129,4 @@ Appel et définition dans le même bloc. Renvoi en fin de bloc.
 
 Le HTML saisi dans le texte est conservé. Les éléments générés par webette portent la classe [`webt-md`](/fr/themes/theme-assets/#cibler-le-markdown).
 
-[Options Markdown](/fr/reference/site-configuration/#markdown-et-medias) · [Liens introuvables](/fr/reference/logging/)
+[Options Markdown](/fr/reference/site-configuration/#markdown-et-medias)

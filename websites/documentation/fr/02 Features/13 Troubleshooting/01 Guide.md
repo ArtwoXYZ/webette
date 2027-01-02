@@ -23,7 +23,8 @@
 | --- | --- |
 | Dossier vide ou sans bloc | Aucune entrée |
 | `draft.webt` | Entrée visible uniquement dans l’aperçu si les brouillons sont activés |
-| `unlisted.webt` | Entrée ou collection absente des listes, page accessible par son adresse |
+| `unlisted.webt` dans l’entrée | Page accessible par son adresse, absente des listes automatiques |
+| `unlisted.webt` dans la collection | Index avec accès refusé. Les entrées restent accessibles par leur adresse |
 | [`navigation.webt`](/fr/reference/navigation-plans/) | La liste manuelle et les filtres peuvent exclure le lien |
 
 [Visibilité des entrées](/fr/features/draft-ignore-and-unlisted/)
@@ -38,7 +39,7 @@ Dans [`webette.config.ts`](/fr/reference/site-configuration/#templates-et-assets
 
 ## Le plugin ne fait rien
 
-Après **Générer**, recherchez son `pluginId` dans `plugins` dans le fichier local `.webette/build/model/site.json`.
+Après **Générer**, ouvrez `.webette/build/model/site.json`. Dans la liste `plugins`, cherchez un champ `id` qui correspond au `pluginId` du module.
 
 - Identifiant absent — vérifiez [le chemin du module et son README](/fr/reference/write-a-plugin/#charger-un-plugin).
 - Identifiant présent — vérifiez les [options](/fr/plugins/plugin-settings/) et le [hook](/fr/reference/write-a-plugin/#ordre-des-hooks). **Test** ne déclenche pas `onBuilt`.
@@ -46,6 +47,10 @@ Après **Générer**, recherchez son `pluginId` dans `plugins` dans le fichier l
 ## Une cartouche est refusée
 
 Insérez le ZIP d’origine. Un dossier de plus autour des fichiers suffit à invalider la cartouche. [Format et limites du ZIP](/fr/reference/cartridge-format/)
+
+## Publication refusée sans page d’accueil
+
+**Publier** vérifie que `_public/index.html` existe. Dans **Réglages du site → Génération**, cochez [Générer les pages d’index](/fr/reference/site-settings/#generation), enregistrez puis cliquez sur **Générer**.
 
 ## Mes changements manquent sur le site en ligne
 

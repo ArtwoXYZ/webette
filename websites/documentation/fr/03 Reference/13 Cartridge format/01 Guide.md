@@ -89,6 +89,17 @@ Version du moteur · [`--version`](/fr/reference/command-line/#aide-et-diagnosti
 
 À la génération, le moteur utilise d’abord le `pluginId` exporté pour lire [`pluginConfig`](/fr/plugins/plugin-settings/). Gardez le même identifiant dans le module et le manifeste.
 
+### Reprendre les réglages de la console
+
+Une cartouche ne peut pas contenir [`webette.settings.json`](/fr/reference/site-settings/). Dans une copie du site, reportez les valeurs à partager dans `webette.config.ts`, puis retirez `webette.settings.json` de la copie.
+
+| Dans `webette.settings.json` | Dans `webette.config.ts` |
+| --- | --- |
+| `site`, `images`, `markdown` | Même clé dans la même rubrique. Gardez `site.title` et `site.lang` identiques au manifeste |
+| `templates.layout` | `templates.default.layout` |
+| `templates.index` | `templates.default.index` |
+| `build`, `serve` | Réglages locaux de génération et d’aperçu, à laisser hors de la cartouche |
+
 ## Créer le ZIP
 
 Depuis la racine du [dépôt de webette](/fr/developers/first-site/#installer-le-moteur), indiquez le dossier du site et le chemin d’un nouveau ZIP à l’extérieur du site.
@@ -97,7 +108,7 @@ Depuis la racine du [dépôt de webette](/fr/developers/first-site/#installer-le
 bun run scripts/pack-cartridge.ts "/chemin/vers/site" "/chemin/vers/site.zip"
 ```
 
-Le script vérifie les fichiers avant d’écrire le ZIP. Il ignore `_public`, les noms commençant par un point et les fichiers `.log`. Il refuse `webette.settings.json`. Transférez les [réglages à partager](/fr/reference/site-settings/) dans `webette.config.ts`.
+Le script vérifie les fichiers avant d’écrire le ZIP. Il ignore `_public`, les noms commençant par un point et les fichiers `.log`.
 
 ### Afficher un exemple de configuration
 
@@ -128,5 +139,5 @@ bun run scripts/pack-cartridge.ts "/chemin/vers/site" --config
 | Doublons | La casse et les différentes représentations Unicode d’un même accent ne distinguent pas deux chemins. |
 | **Fichier absent de la cartouche** | Vérifier la racine du ZIP, le chemin configuré et les majuscules. |
 | **Fichier vide dans la cartouche** | Rétablir le contenu du fichier requis. Les marqueurs `.webt` peuvent rester vides. |
-| En-tête de plugin incomplet | [`README.md`](/fr/developers/plugin/#decrire-le-plugin) · `Name`, `Version`, `Author`, `License` sur quatre lignes consécutives |
+| En-tête de plugin incomplet | [En-tête de `README.md`](/fr/reference/write-a-plugin/#creer-une-page) · Quatre libellés en gras, sans ligne vide entre eux |
 | Fichier interdit | Retirer les liens symboliques, données locales, dépendances et types de fichiers non admis. |

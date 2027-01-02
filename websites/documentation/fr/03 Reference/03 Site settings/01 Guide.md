@@ -13,9 +13,9 @@
 
 ## Recherche et filtres
 
-**Partager les données du site pour la recherche et les filtres** · `site.publicModel`
+**Informations du site → Partager les données du site pour la recherche et les filtres** · `site.publicModel`
 
-Cette option crée [`webette.json`](/fr/reference/model-and-history/#le-modele-public). Le thème fournit la recherche et les filtres. Les cartouches Guide et Portfolio les utilisent déjà.
+Cette option crée [`webette.json`](/fr/reference/model-and-history/#le-modele-public). Le thème utilise ce fichier pour [proposer une recherche](/fr/cookbook/search-articles/) ou des filtres, comme dans les cartouches Manuel et Portfolio.
 
 **Tout le monde peut lire le fichier publié.** Il reprend les titres, résumés, adresses, tags, dates, noms des médias et passages choisis par le thème. Les brouillons et les contenus non listés en sont exclus.
 
@@ -26,19 +26,46 @@ Cette option crée [`webette.json`](/fr/reference/model-and-history/#le-modele-p
 
 | Option | Clé | Valeurs |
 | --- | --- | --- |
-| Port | `serve.port` | `0` pour un port libre, ou 1 à 65 535 |
+| Port (0 = automatique) | `serve.port` | Laissez `0` pour un port libre ou indiquez un numéro de 1 à 65 535 |
 | Voir les brouillons dans l’aperçu | `serve.includeDrafts` | Affecte **Test** uniquement. **Générer** exclut les brouillons |
 
 ## Mise en page
 
-| Rubrique | Options dans `webette.settings.json` |
-| --- | --- |
-| Modèles | `templates.layout`, `templates.index` · [Priorité des layouts](/fr/reference/template-context/#choix-du-layout) |
-| Génération | `build.generateIndex`, `build.prettyPrint`, `build.protectAssets`, [`build.writeHtaccess`, `build.writeNginxSample`](/fr/features/sitemap-and-server-settings/#fichiers-pour-le-serveur) |
-| Markdown | `markdown.treatTxtAsMarkdown`, `markdown.headingShift` (−5 à 5) |
-| Images | `images.format`, `images.quality` (1 à 100), [`images.reencodeDefault`](/fr/reference/media-settings/#images) |
+| Modèles | Clé | Layout par défaut |
+| --- | --- | --- |
+| Entrées | `templates.layout` | Page d’une entrée |
+| Collections | `templates.index` | Accueil et index de collection |
 
-**Masquer la liste des médias** ajoute un `index.html` dans les dossiers des médias. Les fichiers restent accessibles par leur adresse directe.
+Les [layouts personnalisés](/fr/reference/template-context/#choix-du-layout) restent prioritaires.
+
+## Génération
+
+| Option | Clé | Effet |
+| --- | --- | --- |
+| Générer les pages d’index | `build.generateIndex` | Crée l’accueil et les index de collection |
+| Indenter le HTML | `build.prettyPrint` | Ajoute des retraits dans le code des pages |
+| Masquer la liste des médias | `build.protectAssets` | Ajoute un `index.html` dans les dossiers des médias. Les fichiers restent accessibles par leur adresse |
+| Créer le fichier .htaccess | `build.writeHtaccess` | Ajoute `_public/.htaccess` pour Apache |
+| Créer un exemple pour Nginx | `build.writeNginxSample` | Écrit `.webette/build/nginx.conf` sur votre ordinateur |
+
+Sans **Générer les pages d’index**, webette ne crée ni l’accueil ni les index de collection, même avec des blocs dans `index/`. [Pour publier](/fr/features/troubleshooting/#publication-refusee-sans-page-d-accueil), il faut un fichier `index.html` à la racine de `_public`.
+
+[Fichiers pour Apache et Nginx](/fr/features/sitemap-and-server-settings/#fichiers-pour-le-serveur)
+
+## Markdown
+
+| Option | Clé | Effet |
+| --- | --- | --- |
+| Lire les .txt en Markdown | `markdown.treatTxtAsMarkdown` | Applique la [mise en forme Markdown](/fr/features/augmented-markdown/#ecrire-du-texte) aux fichiers `.txt` |
+| Décaler les titres (−5 à 5) | `markdown.headingShift` | Avec `1`, `#` donne `<h2>` et `##` donne `<h3>` |
+
+## Images
+
+| Option | Clé | Effet |
+| --- | --- | --- |
+| Format des images | `images.format` | Format de conversion · `webp`, `png`, `jpeg` ou `avif` |
+| Qualité (1–100) | `images.quality` | Une valeur élevée peut préserver plus de détails et alourdir les fichiers |
+| Convertir les images par défaut | `images.reencodeDefault` | Convertit aussi la [version pleine taille](/fr/reference/media-settings/#images) |
 
 ## Où sont enregistrés mes choix ?
 
@@ -46,7 +73,7 @@ Cette option crée [`webette.json`](/fr/reference/model-and-history/#le-modele-p
 
 Priorité décroissante — [ligne de commande](/fr/reference/command-line/) → `webette.settings.json` → `webette.config.ts` → valeurs par défaut.
 
-Pour changer d’ordinateur, gardez `webette.settings.json`. Pour une [cartouche](/fr/reference/cartridge-format/), reportez les valeurs à partager dans la configuration et retirez ce fichier de la copie.
+Pour changer d’ordinateur, gardez `webette.settings.json`. Pour une cartouche, [transférez les réglages à partager](/fr/reference/cartridge-format/#reprendre-les-reglages-de-la-console) avant de créer le ZIP.
 
 ## Revenir en arrière
 

@@ -123,12 +123,16 @@ for (const lang of ["en", "fr"] as const) {
   test(`${lang} Handlebars quick reference reads the same entry on a page and in a list`, async () => {
     const path = "03 Reference/15 Handlebars";
     const doc = await lessonSource(join(root, "websites/documentation", fr ? "fr" : "", path));
-    const fields = [...doc.matchAll(/^\| [^|]+ \| `(.+?)` \| `(.+?)` \|$/gm)];
+    const [fields = [], meta = []] = doc.split(/^## /m)
+      .map(section => [...section.matchAll(/^\| [^|]+ \| `(.+?)` \| `(.+?)` \|$/gm)])
+      .filter(rows => rows.length);
     expect(fields.length).toBeGreaterThanOrEqual(10);
-    const row = (column: number) => fields.map(field => field[column]).join("|");
+    const row = (column: number, rows = fields) => rows.map(field => field[column]).join("|");
     const example = await lesson(path);
     const siteTitle = "Archives";
     using site = testSite({
+      "News/name.webt": "Updates",
+      "News/description.webt": "Monthly",
       "News/01 May/01 Text.md": "A **sunny** day",
       "News/01 May/name.webt": "In May",
       "News/01 May/description.webt": "Spring",
@@ -137,14 +141,16 @@ for (const lang of ["en", "fr"] as const) {
       "Contact/01 Text.md": "Hello",
       "_templates/layout/index.hbs": [
         "{{#if collection}}", example("hbs"), "{{#each entries}}<output>" + row(2) + "</output>{{/each}}",
-        "{{else}}", example("hbs", 1), example("hbs", 2), "{{/if}}",
+        "{{else}}", example("hbs", 1), example("hbs", 2),
+        "{{#each collections}}<aside>" + row(2, meta) + "</aside>{{/each}}", "{{/if}}",
       ].join("\n"),
       "_templates/layout/post.hbs": [
-        "<output>" + row(1) + "</output>", example("hbs", 3), example("hbs", 4), example("hbs", 5),
+        "<output>" + row(1) + "</output>", "<aside>" + row(1, meta) + "</aside>",
+        example("hbs", 3), example("hbs", 4), example("hbs", 5),
       ].join("\n"),
-      "_templates/wrapper/wrapper.hbs": "<title>" + example("hbs", 6) + "</title>" + example("hbs", 7),
+      "_templates/wrapper/wrapper.hbs": "<header>" + example("hbs", 6) + "</header>" + example("hbs", 7),
     });
-    site.configure({ site: { title: siteTitle }, tags: { generatePages: false } });
+    site.configure({ site: { title: siteTitle, lang, url: "https://example.org" }, tags: { generatePages: false } });
     await using preview = await site.preview({ includeDrafts: true });
     await preview.render();
     const entry = preview.read("news/may/index.html");
@@ -156,9 +162,13 @@ for (const lang of ["en", "fr"] as const) {
     expect(entry.replace(/\s+/g, " ")).toContain("one, two");
     expect(entry).toContain("<strong class=\"webt-md\">sunny</strong>");
     expect(entry).toContain("<p>Spring</p>");
-    expect(entry).toContain(siteTitle);
+    expect(entry).toContain(`<a href="/">${siteTitle}</a>`);
     expect(index).toContain('href="/news/may/"');
     const front = preview.read("index.html");
+    const collectionData = `<aside>Archives|${lang}|https://example.org|Updates|News|/news/|Monthly</aside>`;
+    expect(entry).toContain(collectionData);
+    expect(front).toContain(collectionData);
+    expect(front).not.toContain('href="/"');
     for (const link of ["/news/", "/news/may/", "/contact/"]) expect(front).toContain('href="' + link + '"');
   });
 
@@ -222,13 +232,13 @@ for (const lang of ["en", "fr"] as const) {
 
   test(`${lang} Handlebars examples render the same data in a wrapper, a layout and a partial`, async () => {
     const syntax = await lesson("03 Reference/15 Handlebars");
+    const templates = await lesson("03 Reference/06 Template context");
     using site = testSite(await theme());
     const title = fr ? "Mon site" : "My site";
     const name = fr ? "Mon entrée" : "My entry";
     const bold = `<strong class="webt-md">${emphasis}</strong>`;
     site.write("_templates/wrapper/wrapper.hbs",
-      `<!doctype html><html><head><title>${syntax("hbs", 6)}</title></head>
-      <body><a href="/">{{site.title}}</a>${syntax("hbs", 7)}</body></html>`);
+      templates("hbs").replace("<body>", `<body><header>${syntax("hbs", 6)}</header>`));
     site.write("_templates/layout/index.hbs",
       `<h1>{{#if collection}}{{displayName collection}}{{else}}{{site.title}}{{/if}}</h1>${syntax("hbs")}`);
     site.write("_templates/layout/entry.hbs", "{{> blocks}}");
@@ -487,7 +497,6 @@ for (const lang of ["en", "fr"] as const) {
   test(`${lang} the plugin renders a page and filters entries without publishing the model`, async () => {
     const plugin = await lesson("03 Reference/10 Write a plugin");
     const config = await lesson("03 Reference/04 Site configuration");
-    const readme = await lesson("05 Developers/03 Plugin");
     const tags = (await lesson("02 Features/11 Tags and dates"))("text");
     const filter = plugin("js", 1) + '\nawait ctx.writeOutput("tags.json", JSON.stringify({ matches: matches.map(e => e.route), labels }))';
     using site = testSite({
@@ -499,7 +508,7 @@ for (const lang of ["en", "fr"] as const) {
       [join(collection, "03 Unlisted/tag.webt")]: tags,
       [join(collection, "03 Unlisted/unlisted.webt")]: "",
       "webette.config.ts": config("ts").replace("export default {", "export default {\n" + plugin("ts")),
-      "_plugins/credits/README.md": readme("md").replace(/\*\*Name\*\*:.+/, "**Name**: Credits"),
+      "_plugins/credits/README.md": plugin("md"),
       "_plugins/credits/credits.js": plugin("js").replace("async onGeneratePages(site, ctx) {", "$&\n" + filter),
     });
     await buildClean(site.root);
@@ -652,6 +661,29 @@ for (const lang of ["en", "fr"] as const) {
     expect(site.read(page)).toContain(`src="${variant("medium").route}"`);
     expect(site.read(page)).toContain(fr ? "Carte postale de 1964." : "Planting day");
   }, 20000);
+
+  test(`${lang} the wrapper names collection indexes with and without their own blocks`, async () => {
+    const templates = await lesson("03 Reference/06 Template context");
+    using site = testSite({
+      "_templates/wrapper/wrapper.hbs": templates("hbs"),
+      "News/name.webt": "Updates",
+      "News/index/01 Intro.md": "News",
+      "News/May/01 Text.md": "May",
+      "Info/name.webt": "About us",
+      "Info/Contact/01 Text.md": "Contact",
+      "Archive/unlisted.webt": "",
+      "Archive/April/01 Text.md": "April",
+    });
+    await site.build();
+    const title = (path: string) => site.read(path + "index.html")
+      .match(/<title>([\s\S]*?)<\/title>/)?.[1]?.trim().replace(/\s+/g, " ");
+    expect(title("")).toBe("Test");
+    expect(title("news/")).toBe("Updates · Test");
+    expect(title("news/may/")).toBe("May · Test");
+    expect(title("info/")).toBe("About us · Test");
+    expect(title("archive/")).toBe(fr ? "Accès refusé · Test" : "Access denied · Test");
+    expect(title("archive/april/")).toBe("April · Test");
+  });
 
   test(`${lang} the wrapper loads a browser script and links to the previous and next entries`, async () => {
     const templates = await lesson("03 Reference/06 Template context");

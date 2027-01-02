@@ -9,10 +9,10 @@
 | Nom du dossier | `{{entry.rawName}}` | `{{rawName}}` |
 | Résumé | `{{entry.description}}` | `{{description}}` |
 | Titre de `name.webt` seul | `{{entry.displayName}}` | `{{this.displayName}}` |
-| Adresse | `{{entry.route}}` | `{{route}}` |
+| Adresse (URL) | `{{entry.route}}` | `{{route}}` |
 | Slug | `{{entry.slug}}` | `{{slug}}` |
 | Date de création | `{{formatDate entry.createdAt}}` | `{{formatDate createdAt}}` |
-| Dernière modification | `{{formatDate entry.updatedAt}}` | `{{formatDate updatedAt}}` |
+| Date de modification | `{{formatDate entry.updatedAt}}` | `{{formatDate updatedAt}}` |
 | Brouillon | `{{#if entry.isDraft}}Brouillon{{/if}}` | `{{#if isDraft}}Brouillon{{/if}}` |
 | Non listée | `{{#if entry.isUnlisted}}Non listée{{/if}}` | Absente de la liste de l’index |
 | Nombre de blocs | `{{entry.blocks.length}}` | `{{blocks.length}}` |
@@ -84,16 +84,17 @@ Entrée ou index · `blocks` exclut les blocs marqués `skipRender`. Sur la page
 
 ## Site et collection
 
-| Donnée | Expression |
-| --- | --- |
-| Titre du site | `{{site.title}}` |
-| Langue du site | `{{site.lang}}` |
-| Adresse publique du site, si configurée | `{{site.url}}` |
-| Titre de la collection courante | `{{displayName collection}}` |
-| Adresse de la collection | `{{collection.route}}` |
-| Résumé de la collection | `{{collection.description}}` |
+| Donnée | Sur la page | Dans `{{#each collections}}` |
+| --- | --- | --- |
+| Titre du site | `{{site.title}}` | `{{@root.site.title}}` |
+| Langue du site | `{{site.lang}}` | `{{@root.site.lang}}` |
+| Adresse du site, si configurée | `{{site.url}}` | `{{@root.site.url}}` |
+| Titre de la collection | `{{displayName collection}}` | `{{displayName this}}` |
+| Nom de la collection sans numéro | `{{collection.name}}` | `{{name}}` |
+| Adresse de la collection | `{{collection.route}}` | `{{route}}` |
+| Résumé de la collection | `{{collection.description}}` | `{{description}}` |
 
-Sur l’accueil, `{{#each collections}}` donne accès à `{{displayName this}}`, `{{route}}` et `{{description}}`.
+Sur la page d’une entrée, `collection` désigne la collection qui la contient. À l’accueil, [parcourez les collections](#collections-et-entrees).
 
 ## Lire une valeur `{{ }}`
 
@@ -103,7 +104,7 @@ Dans `{{#each entries}}`, `this` désigne l’entrée en cours. Chaque boucle im
 | --- | --- |
 | Adresse de l’entrée | `{{this.route}}` |
 | Titre de la collection parente | `{{displayName ../collection}}` |
-| Nom de la collection sans numéro | `{{../collection.name}}` |
+| Nom de la collection parente sans numéro | `{{../collection.name}}` |
 | Titre du site, à toute profondeur | `{{@root.site.title}}` |
 | Position à partir de 0 | `{{@index}}` |
 | Position à partir de 1 | `{{add @index 1}}` |
@@ -128,13 +129,14 @@ Dans `{{#each entries}}`, `this` désigne l’entrée en cours. Chaque boucle im
 
 ### Passer le résultat à un autre helper `( )`
 
-`(eq entry.route "/")` teste si la page est l’accueil. Dans le `<title>` du wrapper, `unless` ajoute le titre de la page partout ailleurs.
+`(eq entry.route "/")` teste si la page est l’accueil. Dans l’en-tête du site, le titre sert de lien vers l’accueil depuis les autres pages.
 
 ```hbs
-{{#unless (eq entry.route "/")}}
-  {{displayName entry}} ·
-{{/unless}}
-{{site.title}}
+{{#if (eq entry.route "/")}}
+  {{site.title}}
+{{else}}
+  <a href="/">{{site.title}}</a>
+{{/if}}
 ```
 
 ## Insérer un partial `{{> }}`

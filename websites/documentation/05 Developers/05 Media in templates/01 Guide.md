@@ -49,6 +49,8 @@ The [text block](/features/images/) already displays images inserted in Markdown
 {{/each}}
 ```
 
+[Duration, bitrate and other audio block fields](/reference/media-settings/#audio)
+
 ## Show the video poster
 
 Inside the `video` branch with the [Video plugin](https://hub.webette.org/plugins/video/).

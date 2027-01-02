@@ -27,7 +27,8 @@ Pour [Dates des pages](https://hub.webette.org/assets/downloads/plugin-entry-dat
 
 ## Vérifier et retirer le plugin
 
-- **Vérification** — Après **Générer**, consultez le [journal](/fr/reference/logging/). Pour le plugin de dates, le champ `entry.createdAt` reprend la [date de `created.webt`](/fr/features/tags-and-dates/#fixer-une-date).
+- **Chargement** — Après **Générer**, ouvrez `.webette/build/model/site.json`. Dans la liste `plugins`, cherchez `"id": "entry-dates"`. [Identifiant absent ou plugin sans effet](/fr/features/troubleshooting/#le-plugin-ne-fait-rien)
+- **Résultat** — Dans le [fichier JSON de l’entrée](/fr/reference/model-and-history/#retrouver-les-entrees-et-les-index), `createdAt` doit reprendre la [date indiquée dans `created.webt`](/fr/features/tags-and-dates/#fixer-une-date).
 - **Désactivation** — Retirez le chemin de la liste ou déplacez le dossier du plugin hors du répertoire chargé automatiquement. Relancez la génération.
 
 ## Plugins du catalogue

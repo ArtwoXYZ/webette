@@ -27,7 +27,7 @@ Le [bloc de texte](/fr/features/images/) affiche déjà les images insérées en
 
 ### Générer les tailles d’image
 
-`variant="medium"` demande la version de 960 px par défaut. Pour produire les [variantes](/fr/reference/media-settings/#images), propriété de `webette.config.ts`.
+`variant="medium"` demande la version de 960 px par défaut. Pour produire les [variantes](/fr/reference/media-settings/#images), ajoutez cette propriété à `webette.config.ts`.
 
 ```ts
 "images": {
@@ -48,6 +48,8 @@ Le [bloc de texte](/fr/features/images/) affiche déjà les images insérées en
   {{/if}}
 {{/each}}
 ```
+
+[Durée, débit et autres données du bloc audio](/fr/reference/media-settings/#audio)
 
 ## Ajouter une affiche au lecteur
 
