@@ -2,9 +2,12 @@
 import { expect, test } from "bun:test";
 import { readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
+import type { PluginContext } from "../../plugins/types";
 import { buildForArchive } from "../build";
+import { collectAllEntries, collectAllTags, findEntriesByTags, normalizeTags } from "../tag-filter";
 import { testLogger, testSite } from "../test-site";
 import { publicPassages } from "./passages";
+import type { PublicModel } from "./public-model";
 
 const now = new Date("2026-02-14T11:00:00Z");
 const config = { site: { title: "Mica", lang: "fr", publicModel: true }, tags: { generatePages: false } };
@@ -98,6 +101,29 @@ test("Test, Build and plugin hooks agree on the same listed entries, tags and ma
   expect(next.collections[0].route).toBeUndefined();
   expect(next.collections[0].entries).toEqual([]);
   expect(site.read("titles.txt")).toBe("");
+});
+
+test("plugin tag helpers accept public entries and preserve their routes", async () => {
+  using site = testSite({
+    "Guide/Photos/Text.md": "Photos",
+    "Guide/Photos/tag.webt": "Images\nTravel",
+    "Intro/Text.md": "Introduction",
+    "Intro/tag.webt": "Images",
+  });
+  site.configure(config);
+  await site.build({ now });
+  const { collections, rootEntries }: PublicModel = JSON.parse(site.read("webette.json"));
+  const tags: PluginContext["tags"] = {
+    collect: collectAllEntries, filter: findEntriesByTags, collectAllTags, normalizeTags,
+  };
+  const entries = tags.collect(collections, rootEntries);
+  const matches = tags.filter(entries, { tags: "Images, Travel", mode: "and" });
+  const routes: string[] = matches.map(entry => entry.route);
+  expect(routes).toEqual(["/guide/photos/"]);
+  expect(tags.collectAllTags(rootEntries)).toEqual(["Images"]);
+  expect(tags.normalizeTags(matches[0]!.tags)).toEqual(["Images", "Travel"]);
+  expect(tags.filter(rootEntries, { tags: matches[0]!.tags })).toEqual(rootEntries);
+  expect(tags.collectAllTags(entries)).toEqual(["Images", "Travel"]);
 });
 
 test("a marked index or entry cannot put a draft or an unlisted neighbour back in search", async () => {

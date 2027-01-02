@@ -8,7 +8,7 @@ import type { Logger } from "../logging/logger";
 import type { Site, Collection, Entry, Block } from "../core/model";
 import Handlebars from "handlebars";
 import type { WebetteEnv } from "../config/env";
-import type { TagFilterOptions } from "../core/tag-filter";
+import type * as tagFilter from "../core/tag-filter";
 import type { SharpModule } from "../core/block-types/image/sharp-loader";
 
 /**
@@ -56,10 +56,10 @@ export type PluginContext = {
   pluginConfig?: Record<string, unknown>; // The "pluginConfig" section (map pluginId → config)
   thisPluginConfig?: Record<string, unknown>; // Config of this specific plugin
   tags: {
-    filter: (entries: Entry[], options: TagFilterOptions) => Entry[];
-    collect: (collections: Collection[], rootEntries?: Entry[]) => Entry[];
-    collectAllTags: (entries: Entry[]) => string[];
-    normalizeTags: (input: string | string[]) => string[];
+    filter: typeof tagFilter.findEntriesByTags;
+    collect: typeof tagFilter.collectAllEntries;
+    collectAllTags: typeof tagFilter.collectAllTags;
+    normalizeTags: typeof tagFilter.normalizeTags;
   };
 };
 
