@@ -1,6 +1,7 @@
 <div class="book">
   <main id="main" data-webette-text>
     {{#if collection}}<a data-webette-ignore class="parent" href="{{collection.route}}">{{displayName collection}}</a>{{/if}}
+    {{> draft entry}}
     <h1 data-webette-ignore>{{displayName entry}}</h1>
     {{> blocks}}
     <nav class="step" aria-label="Other lessons">

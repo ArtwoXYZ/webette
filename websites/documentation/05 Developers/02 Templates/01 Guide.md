@@ -1,14 +1,16 @@
-# Create the theme and menu
+# Add a menu and a stylesheet
 
-On [the site you just built](/developers/first-site/#run-a-build), `index.hbs` and `entry.hbs` use the same loop to display text. Supporting images would mean editing that loop twice.
+Open the `my-site` folder you [created in the first lesson](/developers/first-site/). Your three pages already display text and links. Now you’ll add a menu to the home page, change the link color and display an image in the entry.
 
-Let’s move it into a shared file.
+Together the templates, stylesheet and other files that give your pages their appearance make up the site’s **[theme](/reference/glossary/#theme)**.
 
-Paths below start at `my-site`. Each snippet is a complete file.
+All the files in this lesson live in `my-site/_templates`. Each snippet is a complete file.
 
 ## Create a partial
 
-A [partial](/reference/glossary/#partial) is a template you call by name. The [wrapper](/reference/glossary/#wrapper) already uses one to [insert the right layout](/developers/first-site/#insert-the-right-layout). This time both [layouts](/reference/glossary/#layout) will call the same file, `blocks.hbs`.
+Open `layout/index.hbs` and `layout/entry.hbs`. Both use the same `{{#each blocks}}` loop to display text. Move the loop into a shared file called `blocks.hbs` so you can add support for images in one place.
+
+A template that you call by name from another template is a [partial](/reference/glossary/#partial). You’ve already used this technique to [insert the right layout](/developers/first-site/#insert-the-right-layout) in the wrapper.
 
 How do you choose between a paragraph, an image and a media player? The `type` field tells you what the current block contains.
 
@@ -46,6 +48,8 @@ In `{{> blocks}}`, `blocks` is the name of `partial/blocks.hbs` without its exte
 
 Replace both layouts. On the entry page, the back link appears only when the entry belongs to a collection.
 
+When you make a cartridge, label [drafts](/features/draft-ignore-and-unlisted/#keep-a-draft) in the preview. On the entry page, `{{#if entry.isDraft}}` shows **Draft** above the title when the folder contains `draft.webt`.
+
 **`_templates/layout/entry.hbs`**
 
 ```hbs
@@ -53,12 +57,13 @@ Replace both layouts. On the entry page, the back link appears only when the ent
   {{#if collection}}
     <a href="{{collection.route}}">← {{displayName collection}}</a>
   {{/if}}
+  {{#if entry.isDraft}}<p class="draft">Draft</p>{{/if}}
   <h1>{{displayName entry}}</h1>
   {{> blocks}}
 </article>
 ```
 
-On a collection index, `entries` holds the listed entries in that collection.
+On a collection index, `{{#each entries}}` lists the entries with their summaries. Inside the loop, `{{#if isDraft}}` adds the same label next to the link.
 
 On the home page, the [`menu` helper](/reference/navigation-plans/#automatic-menu) combines top-level entries and collections. Here we display only that first level.
 
@@ -75,16 +80,22 @@ On the home page, the [`menu` helper](/reference/navigation-plans/#automatic-men
 {{> blocks}}
 {{#if collection}}
   {{#each entries}}
-    <h2><a href="{{route}}">{{displayName this}}</a></h2>
+    <h2>
+      <a href="{{route}}">{{displayName this}}</a>
+      {{#if isDraft}}<span class="draft">Draft</span>{{/if}}
+    </h2>
     {{#if description}}<p>{{description}}</p>{{/if}}
   {{/each}}
 {{else}}
   {{#menu}}
     <ul>
       {{#each items}}
-        <li><a href="{{route}}">
-          {{#if entry}}{{displayName entry}}{{else}}{{displayName collection}}{{/if}}
-        </a></li>
+        <li>
+          <a href="{{route}}">
+            {{#if entry}}{{displayName entry}}{{else}}{{displayName collection}}{{/if}}
+          </a>
+          {{#if entry.isDraft}}<span class="draft">Draft</span>{{/if}}
+        </li>
       {{/each}}
     </ul>
   {{/menu}}
@@ -156,6 +167,15 @@ header::before {
 }
 h1 { margin: .4em 0; font-size: clamp(2.4rem, 8vw, 4rem); line-height: 1.1; }
 h2 { margin: 1.4em 0 .4em; font-size: 1.65rem; }
+.draft {
+  width: fit-content;
+  padding: .2em .55em;
+  border-radius: .25em;
+  background: var(--ink);
+  color: #fff8e9;
+  font: bold .9rem/1.5 system-ui, sans-serif;
+  vertical-align: middle;
+}
 a { color: var(--accent); text-underline-offset: .2em; }
 ul { padding: 0; list-style: none; }
 li { padding: .8rem 0; border-top: 1px solid; }
@@ -181,7 +201,7 @@ audio { max-width: 100%; }
 From the terminal in `webette`, start the preview again.
 
 ```sh
-bun run packages/engine/src/cli.ts serve ../my-site --port 0
+bun run packages/engine/src/cli.ts serve "/path/to/my-site" --port 0
 ```
 
 1. On the cream home page, follow **My collection**, then **My entry**. The header should stay at the top of all three pages.

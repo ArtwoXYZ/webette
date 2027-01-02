@@ -13,7 +13,7 @@ an empty folder to see how the engine builds it.
 | --- | --- |
 | [Collections, entries and blocks](https://doc.webette.org/concept/start/) | [Build a site from scratch](https://doc.webette.org/developers/first-site/) |
 | [Create a top-level entry](https://doc.webette.org/concept/everything-is-a-folder/) | [Follow a file into the HTML](https://doc.webette.org/concept/the-webette-model/) |
-| [Add an entry to a collection](https://doc.webette.org/cookbook/write-a-first-post/) | [Create a theme and menu](https://doc.webette.org/developers/templates/) |
+| [Add an entry to a collection](https://doc.webette.org/cookbook/write-a-first-post/) | [Add a menu and a stylesheet](https://doc.webette.org/developers/templates/) |
 | [Preview a draft and build the site](https://doc.webette.org/concept/build-and-test/) | [Write a reading time plugin](https://doc.webette.org/developers/plugin/) |
 | [Publish the site](https://doc.webette.org/cookbook/publish-a-folder/) | [Package the site as a cartridge](https://doc.webette.org/developers/cartridge/) |
 

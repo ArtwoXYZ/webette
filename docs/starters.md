@@ -51,6 +51,21 @@ cartridge and the public copy to `dist/game`. Use `la-ligne-de-nuit-site.zip`
 for hosting. Every path is inside the published page, even though the
 scene map and the guide stay in the project.
 
+## Show drafts in the preview
+
+When designing a cartridge, put a visible **Draft** label above the entry
+title and next to its links in lists and menus. Use the language of the
+theme. Keep the title and description visible.
+
+Use `{{#if entry.isDraft}}Draft{{/if}}` on the entry page and
+`{{#if isDraft}}Draft{{/if}}` inside `{{#each entries}}`. In a menu,
+`entry.isDraft` belongs to the linked entry.
+
+Try adding an empty `draft.webt` to one entry and check both places in
+**Test**. Remove the file and both labels should disappear. webette
+excludes draft entries from **Build** independently of the theme. A
+cartridge ZIP still includes their source files.
+
 ## Package a site from a folder
 
 The [cartridge lesson](https://doc.webette.org/developers/cartridge/) walks

@@ -1,47 +1,33 @@
 # Créer une cartouche
 
-Une [cartouche](/fr/reference/glossary/#cartouche) donne à quelqu’un **le site à modifier**. On y met les textes, le [thème](/fr/reference/glossary/#theme) et les plugins dont le thème a besoin. Pour donner à lire le résultat en ligne, utilisez plutôt [la copie pour un hébergeur](/fr/cookbook/publish-a-folder/#preparer-une-copie).
+Une **[cartouche](/fr/reference/glossary/#cartouche)** est un fichier ZIP qui contient un site web prêt à modifier. Chaque personne qui l’insère dans la console webette obtient sa propre copie du site.
+
+Vous allez en créer une avec les textes et le thème de **Mon site**, ainsi que le [plugin de temps de lecture](/fr/developers/plugin/#tester-le-plugin) de la leçon précédente. Vous y ajouterez un petit guide pour expliquer comment changer la phrase d’accueil.
 
 ## Préparer le dossier
 
-Vous venez de [tester le plugin de temps de lecture](/fr/developers/plugin/#tester-le-plugin) dans `mon-site`. Conservez cet original. Dans `atelier`, dupliquez le dossier et nommez la copie **`mon-site-partage`**.
+Créez un dossier en dehors de `mon-site` pour y réunir les fichiers à partager. Dans l’exemple, on l’appellera `mon-site-partage`.
 
-<figure class="walk">
-  <ol>
-    <li><b>mon-site</b>Votre travail<small>À conserver</small></li>
-    <li><b>mon-site-partage</b>La copie à préparer<small>Source du ZIP</small></li>
-    <li><b>mon-site-copie</b>Le site du destinataire<small>Créé à la fin du test</small></li>
-  </ol>
-  <figcaption>Les trois dossiers sont voisins dans atelier. Seul mon-site-partage servira à créer la cartouche.</figcaption>
+Dans `mon-site`, sélectionnez les dossiers `index`, `Ma collection`, `_templates` et `_plugins` ainsi que le fichier `webette.config.ts`. Copiez-les dans `mon-site-partage`.
+
+<figure class="example">
+  <div class="files"><b>mon-site</b><span class="folder">index</span><span class="folder">Ma collection</span><span class="folder">_templates</span><span class="folder">_plugins</span><span>webette.config.ts</span><span class="folder">_public</span><span class="folder">.webette</span></div>
+  <div class="files"><b>mon-site-partage</b><span class="folder new">index</span><span class="folder new">Ma collection</span><span class="folder new">_templates</span><span class="folder new">_plugins</span><span class="new">webette.config.ts</span></div>
+  <figcaption>webette pourra recréer les pages de <code>_public</code> et les fichiers de travail de <code>.webette</code> sur l’autre ordinateur.</figcaption>
 </figure>
 
 > [!WARNING]
-> Le destinataire recevra **même les brouillons**. Dans `mon-site-partage`, retirez les entrées privées avec tous leurs blocs, les notes et les photos que vous voulez garder pour vous. Marquer une entrée comme brouillon ne retire aucun fichier du ZIP.
+> Une cartouche contient aussi les fichiers que vos visiteurs ne voient jamais. Si vous avez ajouté des brouillons ou des photos personnelles, retirez-les de `mon-site-partage` avant de continuer.
 
-Si vous avez personnalisé le site dans l’application, vérifiez [les réglages à transmettre](/fr/reference/site-settings/#ou-sont-enregistres-mes-choix). Retirez `webette.settings.json` de la copie. Gardez le thème et le plugin à leur place.
-
-Voici les fichiers à ajouter dans `mon-site-partage`. Créez tous les fichiers de la leçon dans cette copie. Lancez les deux commandes depuis le [dépôt `webette`](/fr/developers/first-site/#installer-le-moteur), dans `atelier`.
-
-```text
-mon-site-partage/
-├── _starter/
-│   ├── manifest.json
-│   └── label.png
-├── _guide/
-│   └── fr/
-│       └── 01 Accueil.md
-├── README.md
-├── LICENSE.txt
-└── NOTICE.txt
-```
+Pour la suite, travaillez dans `mon-site-partage`. Gardez `webette.config.ts` tel quel. Il indique déjà à webette où trouver le thème et le plugin.
 
 ## Décrire la cartouche
 
-Créez `_starter`. Enregistrez [l’étiquette de l’exemple](/assets/downloads/label-plugin-fr.png) dans ce dossier sous le nom `label.png`. Pour la vôtre, prenez une capture de votre site, idéalement de 880 × 580 pixels.
+Pour présenter votre cartouche dans la console, webette utilise deux fichiers du dossier `_starter`. L’un fournit l’image de l’étiquette, l’autre décrit la cartouche.
 
-Le **[manifeste](/fr/reference/glossary/#manifeste)** décrit la cartouche. L’application affiche `name` sur l’étiquette. Le site conserve son propre titre, `title`.
-
-Ici, le site utilise le plugin `reading-time`. On choisit donc le format 2 et on inscrit cet identifiant dans `plugins`.
+1. Dans `mon-site-partage`, créez un dossier nommé `_starter`.
+2. <a href="/assets/downloads/label-plugin-fr.png" download="label.png">Téléchargez l’image de l’étiquette</a> et placez le fichier `label.png` dans `_starter`.
+3. À côté de `label.png`, créez le **[manifeste](/fr/reference/glossary/#manifeste)** de la cartouche. Nommez-le `manifest.json` et copiez-y le texte ci-dessous.
 
 **`_starter/manifest.json`**
 
@@ -64,90 +50,140 @@ Ici, le site utilise le plugin `reading-time`. On choisit donc le format 2 et on
 }
 ```
 
-`webette` indique la **version minimale du moteur** avec laquelle vous avez vérifié la cartouche. La commande `bun run packages/engine/src/cli.ts --version` donne celle du dépôt. Recopiez les trois nombres, sans `v`. Le numéro à quatre parties de **Webette Nightly** désigne l’application. Les deux peuvent être différents.
+| Dans le manifeste | Dans webette |
+| --- | --- |
+| `name` | **Mon site avec plugin** apparaît sur l’étiquette. |
+| `id` | La console propose `mon-site` comme nom de dossier. Vous pourrez le changer. |
+| `title` | La page d’accueil garde le titre **Mon site**. |
 
-Pour les textes, les images et le thème de la leçon sur les templates, utilisez le [format 1](/fr/reference/cartridge-format/#choisir-le-format). Si vous avez aussi ajouté un script de navigateur ou un MP3, [vérifiez les limites des deux formats](/fr/reference/cartridge-format/#partager-un-site-sans-plugin). Adaptez l’identifiant, l’auteur, les titres et les licences aux fichiers distribués.
+Comme **Mon site** utilise un plugin, on a choisi le [format 2](/fr/reference/cartridge-format/#choisir-le-format). Dans `webette.config.ts`, vous aviez indiqué le chemin du fichier `reading-time.js`. Dans le manifeste, on indique seulement l’identifiant du plugin, `reading-time`.
 
 ## Guider la première modification
 
-Le README est visible dans le dossier décompressé. Pour l’exercice, copiez aussi `LICENSE` et `NOTICE` du dépôt webette dans `mon-site-partage` en les renommant `LICENSE.txt` et `NOTICE.txt`.
+Chaque cartouche doit contenir un fichier `README.md` qui explique comment utiliser le site. Vous avez déjà écrit [celui du plugin](/fr/developers/plugin/#decrire-le-plugin). Laissez-le dans `_plugins/reading-time`.
 
-Dans `NOTICE.txt`, ajoutez l’adresse du fichier `LICENSING.md` cité à la fin. Les destinataires pourront ainsi consulter les licences sans avoir le dépôt.
-
-```text
-https://tangled.org/artwo.xyz/webette/blob/main/LICENSING.md
-```
+Dans `mon-site-partage`, créez un **nouveau** fichier `README.md` à côté de `webette.config.ts`.
 
 **`README.md`**
 
 ```md
 # Mon site
 
-Ouvrez le dossier dans webette. Cliquez sur **Test** puis **Site web**.
-Le bloc de texte de l’entrée s’appelle `01 Texte.md`.
-Ouvrez `Ma collection/01 Mon entrée/01 Texte.md` et modifiez le texte.
-Les noms `Ma collection` et `Mon entrée` sont des exemples.
-Vous pouvez les changer en renommant les dossiers.
+Ouvrez ce dossier dans webette. Cliquez sur **Test**, puis sur **Site web**.
+Dans votre navigateur, ouvrez **Ma collection**, puis **Mon entrée**.
+
+Pour modifier le bloc de texte de cette entrée, ouvrez
+`Ma collection/01 Mon entrée/01 Texte.md` et changez une phrase.
+Enregistrez le fichier pour voir le résultat dans le navigateur.
+
+Vous choisissez les noms de vos collections et de vos entrées.
+Ici, le dossier `index` est réservé aux blocs de la page d’accueil.
 
 Code sous Apache-2.0. Exemple et étiquette par webette
 sous [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 [Manuel](https://doc.webette.org/fr/)
 ```
 
-L’application lit chaque page de `_guide` dans **Réglages → Guide du site**. Le premier titre nomme la page. Écrivez le reste en texte simple. Le guide reste dans le projet lorsque vous publiez le site.
+Pour joindre les licences de cet exemple, téléchargez <a href="/assets/downloads/LICENSE.txt" download="LICENSE.txt">LICENSE.txt</a> et <a href="/assets/downloads/NOTICE.txt" download="NOTICE.txt">NOTICE.txt</a>. Placez ces deux fichiers à côté de `README.md`.
+
+Vous pouvez aussi proposer un [guide du site](/fr/reference/cartridge-format/#guide-du-site) dans la console. Sa première page expliquera comment changer la phrase d’accueil.
+
+Dans `mon-site-partage`, créez un dossier `_guide` et un sous-dossier `fr` pour les pages en français. Créez le fichier `01 Accueil.md` dans `fr`.
 
 **`_guide/fr/01 Accueil.md`**
 
 ```md
 # Changer la phrase d’accueil
 
-Lancez Test et ouvrez Site web.
-Cliquez sur Dossier. Ouvrez index, puis 01 Accueil.md.
-Remplacez la première phrase et enregistrez.
-Retrouvez votre phrase dans le navigateur.
+Cliquez sur Test, puis sur Site web pour afficher la page d’accueil.
+Dans la console, cliquez sur Dossier. Ouvrez index, puis 01 Accueil.md.
+Modifiez la phrase de bienvenue et enregistrez le fichier.
+Votre nouvelle phrase apparaît dans le navigateur.
 ```
 
-Vous pouvez ajouter [une autre page ou une traduction](/fr/reference/cartridge-format/#guide-du-site).
-
-## Vérifier la configuration
-
-Si vous avez suivi la [leçon sur les plugins](/fr/developers/plugin/#activer-le-plugin), votre fichier `webette.config.ts` est déjà prêt. Vérifiez les trois points suivants avant de partager un autre site.
-
-1. Après `export default`, écrivez un objet JSON avec les clés et les chaînes entre guillemets doubles. L’application peut ainsi lire la configuration sans l’exécuter.
-2. Faites correspondre `site.title` et `site.lang` au manifeste. Listez les plugins dans le même ordre. Ici, le chemin `_plugins/reading-time/reading-time.js` dans la configuration correspond à l’identifiant `reading-time` dans le manifeste.
-3. Vérifiez les fichiers de votre thème. Avec `"root": "_templates"` et `"layout": "layout/entry.hbs"`, la cartouche doit contenir `_templates/layout/entry.hbs`.
-
-Pour partir d’un exemple, cette commande lit votre manifeste et affiche une configuration possible. Elle ne modifie aucun fichier.
-
-```sh
-bun run scripts/pack-cartridge.ts ../mon-site-partage --config
-```
-
-Vous pouvez choisir [vos noms de templates, vos réglages d’images et vos options de plugins](/fr/reference/cartridge-format/#configuration-du-site).
+<figure class="locations">
+  <div><span class="folder">index</span><span>01 Accueil.md</span><em>La phrase de bienvenue que vos visiteurs lisent sur le site</em></div>
+  <div><span class="folder">_guide</span><span class="folder">fr</span><span>01 Accueil.md</span><em>Les instructions pour la modifier, dans Réglages → Guide du site</em></div>
+</figure>
 
 ## Créer le ZIP
 
-```sh
-bun run scripts/pack-cartridge.ts ../mon-site-partage ../mon-site-partage.zip
+<details>
+  <summary>Vérifier l’emplacement des 18 fichiers de l’exemple</summary>
+
+```text
+mon-site-partage/
+├── index/
+│   └── 01 Accueil.md
+├── Ma collection/
+│   └── 01 Mon entrée/
+│       └── 01 Texte.md
+├── _templates/
+│   ├── assets/
+│   │   └── style.css
+│   ├── layout/
+│   │   ├── entry.hbs
+│   │   ├── index.hbs
+│   │   ├── not-found.hbs
+│   │   └── access-forbidden.hbs
+│   ├── partial/
+│   │   └── blocks.hbs
+│   └── wrapper/
+│       └── wrapper.hbs
+├── _plugins/
+│   └── reading-time/
+│       ├── README.md
+│       └── reading-time.js
+├── webette.config.ts
+├── _starter/
+│   ├── label.png
+│   └── manifest.json
+├── README.md
+├── LICENSE.txt
+├── NOTICE.txt
+└── _guide/
+    └── fr/
+        └── 01 Accueil.md
 ```
 
-Cette commande vérifie la configuration et l’[en-tête du README de chaque plugin](/fr/developers/plugin/#decrire-le-plugin). Elle teste ensuite le ZIP avec le lecteur de l’application, sans lancer les plugins.
+</details>
 
-La commande crée `mon-site-partage.zip` dans `atelier`. Si le ZIP existe déjà, donnez un autre nom au dernier argument de la commande.
+Revenez au terminal ouvert dans le dossier [`webette`](/fr/developers/first-site/#installer-le-moteur). Dans la commande ci-dessous, remplacez les deux chemins entre guillemets.
 
-Le script saute les dossiers `_public`, les noms commençant par un point et ceux qui finissent par `.log`. Il refuse `webette.settings.json` à la racine. Si vous avez choisi un autre dossier de sortie, écartez-le vous-même de la copie.
+- Le premier mène au dossier `mon-site-partage` que vous venez de préparer.
+- Le second indique où créer `mon-site-partage.zip`. Choisissez un nom de fichier disponible en dehors de ce dossier.
 
-**Avant de transmettre le ZIP**, ouvrez-le et inspectez son contenu. Vous devez retrouver `_templates`, `_plugins/reading-time` et les blocs à modifier. Vérifiez aussi les fichiers que le thème n’affiche jamais.
+```sh
+bun run scripts/pack-cartridge.ts "/chemin/vers/mon-site-partage" "/chemin/vers/mon-site-partage.zip"
+```
 
-[Diagnostiquer une cartouche refusée](/fr/reference/cartridge-format/#zip-refuse).
+webette vérifie la configuration du site, les fichiers du thème et ceux du plugin. En cas d’erreur, le terminal indique [ce qui empêche la création du ZIP](/fr/reference/cartridge-format/#zip-refuse).
 
-## Tester comme un destinataire
+Si tout va bien, vous y lirez **Mon site avec plugin**, puis `18 files` et le chemin du ZIP. Ouvrez-le pour vérifier ce que vous allez envoyer. Vous devez voir `webette.config.ts` dès l’ouverture.
 
-1. Dans Webette Nightly, choisissez **Dossier → Insérer une cartouche…**. Sélectionnez `mon-site-partage.zip` puis cliquez sur **Insérer**.
-2. Sous **Plugins inclus**, vérifiez que la liste contient `reading-time`. Les plugins s’exécutent sur votre ordinateur. Si vous connaissez et acceptez tout le code de la cartouche, cliquez sur **Faire confiance**. Sinon, choisissez **Éjecter**.
-3. Nommez le dossier `mon-site-copie` et cliquez sur **Choisir l’emplacement…**. Ouvrez **Réglages → Guide du site** et essayez la première modification.
-4. Dans **Test → Site web → Ma collection → Mon entrée**, vérifiez que le temps de lecture est présent. Vérifiez aussi que la phrase d’accueil de `mon-site` n’a pas changé.
+## Essayer la cartouche
 
-![L’écran de confirmation indique le plugin reading-time et propose Éjecter ou Faire confiance.](block: 02 Trust.jpg)
+Pour essayer votre cartouche, il vous faut l’application [Webette Nightly](/fr/features/console/#installer-webette-nightly). Dans la console, choisissez **Dossier → Insérer une cartouche…** et sélectionnez le ZIP que vous venez de créer.
 
-Pour diffuser votre cartouche, partagez le ZIP que vous venez de vérifier. Pour partager seulement le plugin, [séparez son dossier](/fr/reference/write-a-plugin/#distribuer-un-plugin).
+Vous retrouvez **Mon entrée** sur l’étiquette, avec le nom **Mon site avec plugin**. Cliquez sur **Insérer**. La console vous indique quel plugin s’exécutera sur votre ordinateur.
+
+![La cartouche porte le nom Mon site avec plugin. La console affiche reading-time sous Plugins inclus.](block: 02 Trust.jpg)
+
+Vous avez écrit `reading-time` dans la leçon précédente. Pour cette cartouche, cliquez sur **Faire confiance**. Si vous recevez une cartouche dont vous ne connaissez pas la provenance, choisissez **Éjecter**.
+
+Remplacez le nom de dossier proposé par `mon-site-copie`. Cliquez sur **Choisir l’emplacement…** et indiquez où créer ce nouveau site.
+
+1. Ouvrez **Réglages → Guide du site**. Cliquez sur **Changer la phrase d’accueil** pour lire les instructions que vous venez d’écrire.
+2. Suivez-les pour remplacer « Bienvenue sur mon site. » par « Bienvenue sur ma copie. » Vérifiez que la nouvelle phrase apparaît dans votre navigateur.
+3. Cliquez sur **Ma collection**, puis **Mon entrée**. La mention **1 min de lecture** sous le titre confirme que le plugin fonctionne.
+
+Ouvrez maintenant `index/01 Accueil.md` dans votre dossier d’origine, `mon-site`. Vous y lirez toujours « Bienvenue sur mon site. »
+
+<details>
+  <summary>Vérifier aussi l’affichage des brouillons</summary>
+
+Dans `mon-site-copie`, créez un fichier vide `draft.webt` dans `Ma collection/01 Mon entrée`. Pendant **Test**, la mention **Brouillon** doit apparaître dans la liste des entrées et en haut de la page de **Mon entrée**. Retirez le fichier pour voir la mention disparaître.
+
+</details>
+
+Votre cartouche est prête ! Vous pouvez envoyer `mon-site-partage.zip` à la personne de votre choix ou [télécharger la cartouche du manuel (ZIP)](/assets/downloads/mon-site-plugin.zip) pour la comparer à la vôtre.

@@ -53,6 +53,10 @@ The dotted links lead to scenes that already appear elsewhere in the tree.
 
 ## Publish
 
+The story lives on the home page. With `index/draft.webt`, **Test**
+marks the whole story as a draft on the title screen. Remove the file
+when the game is ready to build. Individual scenes are blocks.
+
 Stop **Test** and press **Build**. The map can show unfinished paths
 while you write. A public build checks that every scene can be reached
 and has a way to an ending. A loop with an exit is fine.

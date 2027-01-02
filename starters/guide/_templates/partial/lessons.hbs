@@ -1,5 +1,5 @@
 <ol class="lessons">
   {{#each entries}}
-    <li><a href="{{route}}">{{displayName}}</a>{{#if description}}<p>{{description}}</p>{{/if}}</li>
+    <li><a href="{{route}}">{{displayName}}{{> draft}}</a>{{#if description}}<p>{{description}}</p>{{/if}}</li>
   {{/each}}
 </ol>

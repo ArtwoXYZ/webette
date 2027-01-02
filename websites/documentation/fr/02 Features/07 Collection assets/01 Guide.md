@@ -1,20 +1,8 @@
-# Donner une couverture à une collection
-
-Pour afficher une photo sur `/ma-collection/` au-dessus de la liste des entrées, rangez-la dans la collection. Le [thème](/fr/reference/glossary/#theme) doit aussi prévoir une place pour cette photo.
-
-## Préparer le dossier
-
-À l’intérieur de la collection, créez un dossier `_assets` et placez-y une photo. Ce nom réservé indique à webette de ranger l’image dans `collection.assets`. La liste `entries` garde uniquement les entrées de la collection.
-
-<figure class="example">
-  <div class="files"><b>Ma collection</b><span class="folder new">_assets</span><span class="inside">01 Trois pots près de la fenêtre.jpg</span><span class="folder">01 Mon entrée</span></div>
-  <div class="paper"><b>Ma collection</b><span class="photo" role="img" aria-label="Trois pots près de la fenêtre"></span><span class="sample-link">Mon entrée</span></div>
-  <figcaption>La couverture appartient à la collection. Le layout de l’index lui donne une place entre le titre et la liste.</figcaption>
-</figure>
+# Couverture d’une collection
 
 ## Afficher la première image
 
-Dans [le layout d’index](/fr/developers/templates/#partager-le-rendu-entre-les-layouts), ouvrez `_templates/layout/index.hbs`. Ajoutez cet extrait juste **avant** `{{#each entries}}`, à l’intérieur de la condition `{{#if collection}}`.
+Dans le layout d’un index de collection ou d’une entrée de cette collection.
 
 ```hbs
 {{#with (firstBlockOfType collection.assets "image")}}
@@ -22,10 +10,16 @@ Dans [le layout d’index](/fr/developers/templates/#partager-le-rendu-entre-les
 {{/with}}
 ```
 
-Le helper `firstBlockOfType` choisit le premier bloc image de `collection.assets`. Si le dossier ne contient aucune photo, `{{#with}}` n’affiche rien.
+`firstBlockOfType` sélectionne la première image de `collection.assets`. Sans image, la condition `with` n’affiche rien. `alt=name` reprend le nom du bloc sans numéro ni extension.
 
-`alt=name` reprend le nom du bloc sans le numéro ni l’extension. Le fichier `01 Trois pots près de la fenêtre.jpg` fournit donc « Trois pots près de la fenêtre » comme texte de remplacement.
+## Préparer le dossier
 
-Ouvrez **Ma collection**, puis **Mon entrée**. La couverture apparaît uniquement sur l’index de la collection.
+| Dans une collection | Données du thème |
+| --- | --- |
+| `_assets/01 Couverture.webp` | Bloc image de `collection.assets` |
+| `index/01 Introduction.md` | Bloc de `blocks` sur l’index |
+| `01 Horaires/01 Texte.md` | Bloc d’une entrée de `entries` |
 
-`_assets` accepte aussi du son et de la vidéo. Les [réglages des médias](/fr/reference/media-settings/#images) s’appliquent comme dans une entrée. Gardez les styles et polices du thème dans `_templates/assets`.
+Le nom `_assets` est réservé. Ce dossier accepte les images, le son et la vidéo. Sur l’accueil, dans `{{#each collections}}`, remplacez `collection.assets` par `assets`.
+
+[Variantes d’image](/fr/reference/media-settings/#choisir-une-variante) · [Assets du thème](/fr/themes/theme-assets/)

@@ -1,31 +1,24 @@
-# Template context
+# Template data
 
-The [context](/reference/glossary/#context) is the data webette passes to Handlebars to render a page. Which fields you can read depends on the page and where you are in the template.
+| Page | Specific variables |
+| --- | --- |
+| [Home page](#indexes-and-tags) | `collections`, `rootEntries`, `blocks` |
+| [Collection index](#indexes-and-tags) | `collection`, `entries`, `blocks` |
+| [Entry](#entry) | `entry`, `blocks`, `collection` if present, `prevEntry`, `nextEntry` |
+| [Tag index](#indexes-and-tags) | `tags` |
+| [Tag page](#indexes-and-tags) | `tag`, `entries` |
+| [Error](#error-pages) | Depends on the error |
 
-Take a site titled **My site**. It contains **My collection** and an entry called **My entry** with a Markdown block first.
-
-<figure class="scope">
-  <div><b>Collection index</b><code>collection.name → My collection</code><code>entries → list of entries</code>
-    <div><b>Inside the entries loop</b><code>this.name → My entry</code></div>
-  </div>
-  <div><b>Entry page</b><code>entry.name → My entry</code><code>blocks → list of blocks</code>
-    <div><b>Inside the blocks loop</b><code>this.type → markdown</code></div>
-  </div>
-  <figcaption>On each pass, this refers to the current item. The page determines which lists you can loop over.</figcaption>
-</figure>
-
-For the notation in `{{#each entries}}` or `{{> blocks}}`, see [Handlebars in webette](/reference/handlebars/).
+[Handlebars quick reference](/reference/handlebars/) · [webette helpers](/reference/template-helpers/)
 
 ## Shared context
-
-This table describes site pages. Protected media folders get a [smaller context](#error-pages).
 
 | Field | What it holds |
 | --- | --- |
 | `site` | The configured `site` fields plus `createdAt`, `updatedAt` and `fingerprint`. |
 | `entry` | The entry or index being rendered. An automatic index may only have a `name` and a `route`. |
-| `collections` | The site’s collections. The home page gets a filtered list. |
-| `model` | The [full model](/reference/model-and-history/#find-entries-and-indexes), including unlisted entries. Prefer [`menu`](/reference/navigation-plans/#automatic-menu) for public links. |
+| `collections` | The site’s collections. On the home page and collection indexes, this list leaves out unlisted collections and entries. |
+| `model` | The [full model](/reference/model-and-history/#find-entries-and-indexes) used to create the page. It includes unlisted entries. Use [`menu`](/reference/navigation-plans/#automatic-menu) for public links. |
 | `layoutName` | The name of the [partial](/reference/glossary/#partial) selected as the layout. For `layout/entry.hbs` this is `entry`. |
 | `buildTime` | The date and time of the [build](/reference/glossary/#build). Use [`{{formatDate buildTime}}`](/reference/template-helpers/#dates-and-calculations) to display the date. |
 | `templates.assetsBase` | The public path to theme assets, for example `/assets`. |
@@ -36,7 +29,7 @@ This table describes site pages. Protected media folders get a [smaller context]
 
 ### Read data inside a loop
 
-Inside `{{#each blocks}}`, the context changes to the current block. When you start this loop in an entry layout, you have three starting points.
+Inside `{{#each blocks}}`, `this` is the current block.
 
 | Expression | Starting point |
 | --- | --- |
@@ -44,20 +37,11 @@ Inside `{{#each blocks}}`, the context changes to the current block. When you st
 | `{{../entry.name}}` | The context around the loop, where you can find the entry. |
 | `{{@root.site.title}}` | The original page context, even inside several nested loops. |
 
-For the first block of **My entry**, these expressions give you `markdown`, **My entry** and **My site**, in that order.
-
-A partial receives the context where you call it. For example, calling `{{> blocks}}` in an entry layout gives the [`blocks.hbs` partial](/developers/templates/#create-a-partial) access to the `blocks` list. A `{{#each blocks}}` loop in that file can then read the blocks in the entry.
-
-To name the list explicitly in the layout, write `{{> blocks blocks=blocks}}`. Here, `{{> blocks}}` is enough. Both calls pass the blocks intended for display.
-
-> [!WARNING]
-> `entry.blocks` also includes blocks left out by [`ignore.webt`](/features/draft-ignore-and-unlisted/#leave-out-a-block). Passing this full list to the course partial would show those blocks again.
+A partial inherits the context of its caller. `{{> card entry}}` sets the entry as the partial’s context. `{{> card title=entry.name}}` adds a `title` field to the current context.
 
 ## Wrapper
 
-The [wrapper](/reference/glossary/#wrapper) surrounds each page. Inside `<main>`, `lookup` reads the name of the layout webette chose. The `>` sign inserts the corresponding partial.
-
-[Read this expression from the inside out](/reference/handlebars/#select-the-partial-for-the-page).
+The [wrapper](/reference/glossary/#wrapper) receives the same data as the layout. `{{> (lookup . "layoutName")}}` inserts the [selected layout](#layout-selection). The stylesheet `style.css` is in [theme assets](/themes/theme-assets/).
 
 ```hbs
 <!doctype html>
@@ -81,17 +65,26 @@ The [wrapper](/reference/glossary/#wrapper) surrounds each page. Inside `<main>`
 </html>
 ```
 
-[Triple braces](/reference/handlebars/#insert-html) insert the markup webette prepares for icons and the preview. The [theme lesson](/developers/templates/#link-the-css-in-the-wrapper) shows how to add the header and CSS.
-
 ## Entry
 
-`entry` includes fields such as `name`, `description`, `tags`, `route` and any fields added by plugins. `collection` is present if the entry belongs to a collection.
+| Field | Value |
+| --- | --- |
+| `entry.name`, `entry.rawName` | Name without the number, full folder name |
+| `entry.displayName`, `entry.description` | Contents of `name.webt` and `description.webt` when present |
+| `entry.route`, `entry.slug` | Page address, entry [slug](/reference/glossary/#slug) |
+| `entry.tags` | Array of tags from `tag.webt` |
+| `entry.isDraft`, `entry.isUnlisted` | [Visibility flags](/features/draft-ignore-and-unlisted/) |
+| `entry.createdAt`, `entry.updatedAt` | Creation and modification dates |
+| `entry.blocks` | All blocks in the entry |
+| `blocks` | Blocks to render, excluding those marked `skipRender` |
+| `collection` | Entry’s collection. Absent outside a collection |
+| `prevEntry`, `nextEntry` | Previous and next visible entries, with `id`, `name`, `displayName` and `route` |
 
-The `blocks` list excludes blocks marked `skipRender`. `entry.blocks` retains the data the usual rendering loop skips.
+A [plugin](/reference/write-a-plugin/#transformentry) can add fields to `entry`.
 
-`prevEntry` and `nextEntry` follow the order of listed entries. The first has no previous entry and the last has no next entry.
+### Previous and next entries
 
-To add links at the foot of each entry, put this snippet after the list of blocks in the entry layout. You’ll need at least two listed entries in the collection to see a link.
+Links follow the order within a collection or among entries outside collections. The first and last entries lack a neighbor on one side.
 
 ```hbs
 <nav aria-label="More entries">
@@ -104,61 +97,66 @@ To add links at the foot of each entry, put this snippet after the list of block
 </nav>
 ```
 
+### Blocks
+
+Inside [`{{#each blocks}}`](/reference/handlebars/#text-and-image-blocks), `type` determines how to read `content`.
+
+| Field | Value |
+| --- | --- |
+| `name`, `rawName`, `ext` | Block name, full name, extension |
+| `content.raw`, `content.html` | Source text and rendered Markdown HTML |
+| `route` | [Media](/developers/media-in-templates/) address |
+| `content.data.items` | [Navigation block](/reference/navigation-plans/) links |
+| `subBlocks` | Blocks in a subfolder |
+
 ## Indexes and tags
 
-- The home page receives `rootEntries` and `collections`. Within a loop over `collections`, each collection provides its own `entries`.
-- A collection index receives `collection` and `entries`. These public lists omit unlisted entries.
-- Both indexes also receive `blocks` when the author creates an [`index` folder](/features/navigation-and-indexes/#introduce-a-collection).
-- A tag index receives `tags`. A single tag page receives `tag` and `entries`. [See the tag layouts](/developers/tags-in-templates/#generate-tag-pages).
+On an [index](/features/navigation-and-indexes/), `entry` holds the data from the `index/` folder. Without this folder, an automatic index provides only `entry.name` and `entry.route`. On the home page these are `Index` and `/`.
 
-When there is an `index` folder, `entry` takes its data and uses the page address as `route`. Without that folder, the engine supplies only `name` and `route`. On the home page they are `Index` and `/`. For **My collection** they are `My collection` and `/my-collection/`.
+The `entries` and `rootEntries` lists on indexes omit unlisted entries. Inside `{{#each collections}}`, `entries` refers to the current collection’s entries and `assets` to its [media](/features/collection-assets/).
+
+[Tag layouts](/developers/tags-in-templates/#generate-tag-pages) also receive `collection` for collection-specific pages.
 
 ## Error pages
 
-In the [course wrapper](/developers/first-site/#give-the-browser-tab-a-title), the tab shows the name from `entry` followed by the site title, unless `entry.route` is `/`. The heading in the body comes from the layout.
-
-| Page | `entry.name` and `entry.route` | Other data |
+| Case | `entry.name` | `entry.route` |
 | --- | --- | --- |
-| `404.html` with `notFound` | `Not found` and `/404` | No `collection`. The tab reads **Not found · My site**. |
-| Unlisted collection index with `accessForbidden` | `Access forbidden` and the collection address | `collection` still contains the collection data. The layout gets no `entries` list to display. |
-| Protected media folder with `accessForbidden` | `Access forbidden` and `/` | Reduced context without `collection` or `model`. The site title and language are available. The tab reads **My site**. |
+| `404.html`, `notFound` layout | `Not found` | `/404` |
+| Unlisted collection, `accessForbidden` layout | `Access forbidden` | Collection address. `collection` is available, without an `entries` list to render |
+| Protected media folder | `Access forbidden` | `/` |
 
-For a media folder, the wrapper and layout receive only `site.title`, `site.lang`, `layoutName`, `entry.name`, `entry.route` and an empty `liveReloadScript`. They also get `templates.assetsBase` if the asset path is set. A link back to the home page can still use `site.title` here.
-
-The [web server](/features/sitemap-and-server-settings/) determines the HTTP status.
+Media folders receive only `site.title`, `site.lang`, `layoutName`, `entry.name`, `entry.route` and an empty `liveReloadScript`, plus `templates.assetsBase` when set. The [server](/features/sitemap-and-server-settings/) determines the HTTP status.
 
 ### Customize the tab title
 
-In the course wrapper’s `<title>`, replace the line `{{displayName entry}} ·` with this one.
+In the wrapper’s `<title>` in place of `{{displayName entry}} ·`.
 
 ```hbs
 {{#if (eq entry.route "/404")}}Page not found{{else}}{{displayName entry}}{{/if}} ·
 ```
 
-The condition checks `entry.route`. After the build, the tab for `404.html` reads **Page not found · My site**. Other entries keep their titles.
-
 ## Layout selection
 
-Add this field to `templates` in [`webette.config.ts`](/reference/site-configuration/#templates-and-assets). Create the files under `_templates/layout` or keep just the rules you need.
+In [`webette.config.ts`](/reference/site-configuration/#templates-and-assets), webette checks the `templates` rules in the order shown from left to right.
+
+| Page | Priority |
+| --- | --- |
+| `/` | `custom.index.root` → `default.index` |
+| `/info/` | `custom.index.collection["info"]` → `custom.index.collections` → `default.index` |
+| `/info/hours/` | `custom.entry["info/hours"]` → `default.layout` |
+| `/contact/` outside collections | `default.layout` |
+
+Keys use slugs. Paths start in `templates.root`.
 
 ```ts
 "custom": {
   "index": {
     "root": "layout/home.hbs",
     "collections": "layout/section.hbs",
-    "collection": { "my-collection": "layout/archive.hbs" }
+    "collection": { "info": "layout/archive.hbs" }
   },
-  "entry": { "my-collection/my-entry": "layout/project.hbs" }
+  "entry": { "info/hours": "layout/project.hbs" }
 },
 ```
 
-| Page | Lookup order under `templates` |
-| --- | --- |
-| `/` | `custom.index.root` then `default.index` |
-| `/my-collection/` | `custom.index.collection["my-collection"]`, `custom.index.collections` then `default.index` |
-| `/my-collection/my-entry/` | `custom.entry["my-collection/my-entry"]` then `default.layout` |
-| Top-level `/my-page/` | `default.layout` |
-
-Collection and entry keys use [slugs](/reference/glossary/#slug). Entry keys combine both slugs with no leading or trailing `/`. To try one rule, [change the home page layout](/cookbook/change-the-home-page/#assign-the-layout-to-the-home-page).
-
-`custom.entry` applies only to entries in a collection. To single out a top-level entry, check its address in the default layout with `{{#if (eq entry.route "/my-page/")}}…{{/if}}`.
+To target a root entry in the default layout, use `{{#if (eq entry.route "/contact/")}}…{{/if}}`.

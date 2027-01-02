@@ -1,63 +1,55 @@
 # Helpers de webette
 
-Un [helper](/fr/reference/glossary/#helper) est une fonction que vous appelez dans un [template](/fr/reference/glossary/#template). webette en fournit pour afficher un titre, choisir une image ou formater une date.
-
-Dans `{{displayName entry}}`, `displayName` est le nom du helper et `entry` son argument. La valeur renvoyée prend la place de l’expression dans le HTML.
-
-## Helpers Handlebars
-
-Dans `{{#if (eq type "image")}}`, deux helpers travaillent ensemble.
-
-- `eq` vient de webette. Il compare le champ `type` du bloc à `"image"` et renvoie `true` ou `false`.
-- `if` vient de Handlebars. Il reçoit cette réponse grâce aux [parenthèses](/fr/reference/handlebars/#passer-le-resultat-a-un-autre-helper) et affiche la suite si la réponse est `true`.
-
-Le [guide de Handlebars](https://handlebarsjs.com/guide/builtin-helpers.html) décrit les helpers intégrés, dont `each`, `if`, `unless` et `lookup`. Les tableaux qui suivent présentent ceux de webette.
+[Champs et boucles](/fr/reference/handlebars/) · [Données par page](/fr/reference/template-context/) · [Helpers intégrés à Handlebars](https://handlebarsjs.com/guide/builtin-helpers.html)
 
 ## Noms et valeurs
 
-Les arguments disponibles dépendent du [contexte de la page](/fr/reference/template-context/#contexte-commun).
-
 | Appel | Résultat |
 | --- | --- |
-| `displayName entry` | Titre de [`name.webt`](/fr/features/names-and-descriptions/#changer-le-titre) ou à défaut `name`. Sans argument, utilise l’objet courant. |
-| `eq a b`, `neq a b` | Égalité stricte ou inégalité stricte. |
-| `in "semis" entry.tags` | Vrai si le tableau contient `"semis"`. |
-| `first entries` | Premier élément du tableau. |
-| `firstBlockOfType blocks "image"` | Premier bloc de ce type au niveau donné. |
+| `{{displayName entry}}` | Titre de `name.webt` ou nom sans numéro |
+| `{{displayName}}` | Même règle pour l’objet courant |
+| `{{eq a b}}`, `{{neq a b}}` | Égalité et inégalité strictes |
+| `{{in "photo" entry.tags}}` | Vrai si le tableau contient `"photo"` |
+| `{{#with (first entries)}}{{name}}{{/with}}` | Nom de la première entrée |
+| `{{#with (firstBlockOfType blocks "image")}}{{name}}{{/with}}` | Nom de la première image à ce niveau |
 
 ## Entrées et collections
 
-`withEntry` et `withCollection` recherchent une cible par slug, identifiant ou adresse. À l’intérieur du bloc, `this` désigne le résultat.
+| Appel | `this` |
+| --- | --- |
+| `{{#withEntry "/infos/horaires/"}}…{{/withEntry}}` | Entrée trouvée. `@collection` désigne sa collection |
+| `{{#withCollection "infos"}}…{{/withCollection}}` | Collection trouvée |
 
-Ces helpers cherchent dans le modèle complet. Ils retrouvent donc aussi une entrée ou une collection [non listée](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse). Deux collections peuvent contenir une entrée de même slug. Dans ce cas, `withEntry` retient la première correspondance. Donnez l’adresse complète pour lever l’ambiguïté.
-
-Si deux entrées ont le même slug, donnez l’adresse complète. Si la recherche échoue, le bloc reste vide.
-
-Si le dossier `Ma collection` contient `01 Mon entrée`, ce code affiche un lien « Mon entrée » suivi de « · Ma collection ». Dans `withEntry`, `@collection` désigne la collection de l’entrée trouvée.
+Les deux helpers acceptent un slug, un identifiant ou une adresse. En cas de doublon, la première correspondance l’emporte. L’adresse complète lève l’ambiguïté. Sans résultat, le bloc reste vide.
 
 ```hbs
-{{#withEntry "/ma-collection/mon-entree/"}}
+{{#withEntry "/infos/horaires/"}}
   <a href="{{route}}">{{displayName this}}</a>
   {{#if @collection}} · {{displayName @collection}}{{/if}}
 {{/withEntry}}
 ```
 
-Supposons que `Archives` contienne la collection `Photos` et son entrée `Mon entrée`. Si vous placez `unlisted.webt` dans **Archives**, le menu automatique écarte toute cette branche. `{{#withEntry "/archives/photos/mon-entree/"}}` retrouve encore l’entrée. Pour la retirer aussi de vos propres listes, [vérifiez sa visibilité](/fr/reference/write-a-plugin/#filtrer-des-entrees-avec-ctx-tags).
+`withEntry` et `withCollection` accèdent aussi aux entrées non listées.
 
-Pour construire plusieurs niveaux de liens, consultez [`menu` et ses options](/fr/reference/navigation-plans/#menu-automatique).
+### Liens du menu
+
+`{{#menu}}…{{/menu}}` expose les liens dans `items` et applique les [filtres de visibilité du menu](/fr/reference/navigation-plans/#menu-automatique).
 
 ## Texte et HTML
 
-- `upper` et `lower` changent la casse de toute la chaîne. `capitalize` met la première lettre en majuscule, `titleCase` applique la transformation mot par mot.
-- `{{truncate entry.description 90}}` garde les 90 premiers caractères d’une description plus longue, puis ajoute un point. Le point vient **en plus**. Par exemple, `{{truncate "Semis" 3}}` donne `Sem.`. Un texte qui tient dans la limite reste intact.
-- `{{match "Entrée 24" "([0-9]+)"}}` renvoie `24`. Le troisième argument reçoit les flags de la regex. Le helper renvoie le premier groupe capturé, sinon la correspondance entière, ou une chaîne vide en cas d’échec.
-- `safe` insère du HTML brut. `nl2br` remplace les retours à la ligne par `<br>` et laisse passer le reste du HTML. Réservez ces deux helpers aux contenus de confiance. Pour préserver les retours à la ligne d’un texte ordinaire, combinez `{{content.raw}}` et `white-space: pre-line` en CSS.
+| Appel | Résultat |
+| --- | --- |
+| `{{upper entry.name}}`, `{{lower entry.name}}` | Majuscules, minuscules |
+| `{{capitalize entry.name}}` | Majuscule initiale |
+| `{{titleCase entry.name}}` | Majuscule à chaque mot |
+| `{{truncate "Introduction" 5}}` | `Intro.` · Point ajouté si le texte dépasse la limite |
+| `{{match "N° 24" "([0-9]+)"}}` | `24` · Premier groupe capturé, sinon correspondance entière. Troisième argument facultatif pour les options de l’expression régulière. Aucun résultat donne une chaîne vide |
+| `{{safe content.html}}` | HTML brut |
+| `{{nl2br content.raw}}` | HTML brut avec `<br>` à chaque saut de ligne |
+
+Réservez `safe` et `nl2br` au HTML de confiance. Pour conserver les retours à la ligne du texte brut, utilisez `{{content.raw}}` avec `white-space: pre-line` en CSS.
 
 ## Dates et calculs
-
-`formatDate` utilise la langue du site, sauf si vous passez `locale`. `dateStyle` et `timeStyle` acceptent `short`, `medium`, `long` ou `full`.
-
-`fromNow` calcule une durée relative au moment du build. Un « hier » restera donc « hier » jusqu’au prochain build.
 
 ```hbs
 {{formatDate entry.createdAt dateStyle="long"}}
@@ -65,74 +57,80 @@ Pour construire plusieurs niveaux de liens, consultez [`menu` et ses options](/f
 {{fromNow entry.updatedAt}}
 ```
 
-`add`, `subtract`, `multiply` et `divide` prennent deux nombres. `{{percent 1 3 2}}` donne `33.33`. Le troisième argument fixe le nombre de décimales. Une division par zéro donne une chaîne vide.
+| Argument | Valeurs |
+| --- | --- |
+| `locale` | Langue du site par défaut |
+| `dateStyle` | `short`, `medium` (par défaut), `long`, `full` |
+| `timeStyle` | Mêmes valeurs. Heure masquée par défaut |
+
+`fromNow` calcule le temps écoulé à la génération. La mention reste inchangée jusqu’à la génération suivante.
+
+| Calcul | Résultat |
+| --- | --- |
+| `{{add 5 2}}`, `{{subtract 5 2}}` | `7`, `3` |
+| `{{multiply 5 2}}`, `{{divide 5 2}}` | `10`, `2.5` |
+| `{{percent 1 3 2}}` | `33.33` · Le dernier nombre fixe les décimales |
+
+Une division par zéro donne une chaîne vide.
 
 ## Tags
 
-Dans `layout/index.hbs`, à l’intérieur de `{{#if collection}}`, cette boucle sélectionne les entrées qui portent **les deux** tags.
+| Appel | Résultat |
+| --- | --- |
+| `(getSiteTags)` | Tags du site |
+| `(getCollectionTags collection)` | Tags de la collection |
+| `{{slugifyTag this}}` | Slug du tag courant |
+| `{{tagRoute this}}` | [Adresse de la page du tag](/fr/developers/tags-in-templates/#choisir-la-destination-des-liens) |
+| `(collectAllEntries collections)` | Entrées listées des collections et entrées hors collection de `model.rootEntries` |
+| `(filterByTag entries tags="photo")` | Entrées qui portent ce tag |
+
+`filterByTag` accepte un tableau ou des tags séparés par des virgules. `mode="or"` demande au moins un tag, `mode="and"` les exige tous. La valeur par défaut est `"or"`.
 
 ```hbs
-{{#each (filterByTag entries tags="semis,cuisine" mode="and")}}
+{{#each (filterByTag entries tags="texte,markdown" mode="and")}}
   <a href="{{route}}">{{displayName this}}</a>
 {{/each}}
 ```
 
-`filterByTag` accepte un tableau ou une liste de tags séparés par des virgules. Avec `mode="or"`, valeur par défaut, un seul tag suffit.
-
-Pour filtrer à l’échelle du site, appelez `(collectAllEntries collections)` **dans le contexte de la page**, à la place de `entries`. Le helper rassemble les entrées des collections données et ajoute celles qui sont à la racine via `model.rootEntries`. Il écarte les entrées et les collections non listées.
-
-À l’intérieur d’une boucle, `this` change. Préparez cette liste avant d’entrer dans la boucle pour garder l’accès au modèle. Pendant **Test**, la liste peut inclure des brouillons.
-
-`getSiteTags` et `getCollectionTags collection` donnent les listes de tags. `slugifyTag` renvoie le slug, `tagRoute` l’adresse. [Activez les pages de tags](/fr/developers/tags-in-templates/#creer-les-pages-de-tags) avant de les lier.
-
-Si `tags.pages.collectionTag` vaut `false`, `{{tagRoute this}}` donne une adresse globale comme `/tag/semis/`. Donner explicitement une collection à `tagRoute` demande une adresse locale même si la page manque. [Choisir la destination des liens](/fr/developers/tags-in-templates/#choisir-la-destination-des-liens).
+Appelez `collectAllEntries` et `getSiteTags` dans le contexte de la page, avant toute boucle. Pendant **Test**, les listes peuvent inclure des brouillons.
 
 ## Images et assets
 
-`imageSrc` renvoie une URL et `image` produit la balise HTML. Donnez `variant="medium"` aux deux pour demander cette [variante](/fr/reference/media-settings/#choisir-une-variante). Ici, `with` n’affiche rien si la page ne contient aucune photo.
+| Appel | Résultat |
+| --- | --- |
+| `{{image this alt=name}}` | Balise `<img>` |
+| `{{imageSrc this variant="medium"}}` | Adresse de la variante `medium` |
+| `{{asset 'style.css'}}` | `/assets/style.css` si `templates.assets.publicBase` vaut `"/assets"`, sinon le chemin avec le préfixe configuré |
+
+`image` et `imageSrc` acceptent [`variant`](/fr/reference/media-settings/#choisir-une-variante). Pour un bloc absent ou d’un autre type, ils renvoient une chaîne vide.
 
 ```hbs
 {{#with (firstBlockOfType blocks "image")}}
-  {{image this variant="medium" alt="Trois pots près de la fenêtre" figure=true caption="Le jour des semis"}}
+  {{image this variant="medium" alt="Des fauteuils jaunes autour d’une table ronde" figure=true caption="Carte postale de 1964."}}
 {{/with}}
 ```
 
-`image` accepte `alt`, `class`, `id`, `title`, `loading`, `decoding`, `sizes` et les attributs `data-*`. Avec `figure=true`, `caption` fournit la légende et `figureClass` la classe du conteneur.
-
-Pour une image visible dès l’ouverture, `{{image this alt=name loading="eager"}}` demande un chargement immédiat. Sans cette option, le helper utilise `lazy`. Si le bloc est absent ou de type `audio`, `image` et `imageSrc` renvoient tous deux une chaîne vide.
-
-`{{asset 'style.css'}}` donne `/assets/style.css` quand [`templates.assets.publicBase`](/fr/reference/site-configuration/#templates-et-assets) vaut `"/assets"`. Sans base publique, le helper renvoie `style.css`.
+| Options de `image` | Attributs |
+| --- | --- |
+| `<img>` | `alt`, `class`, `id`, `title`, `decoding`, `sizes`, `data-*` |
+| Chargement | `loading="lazy"` (par défaut) ou `loading="eager"` |
+| `<figure>` | `figure=true`, `caption`, `figureClass` |
 
 ## Document HTML
 
-`{{renderLayout layoutName}}` rend un [partial](/fr/reference/glossary/#partial) avec le contexte racine. Dans un [wrapper](/fr/reference/template-context/#wrapper), on peut aussi choisir le partial de façon dynamique avec `{{> (lookup . "layoutName")}}`.
+| Dans le wrapper | Résultat |
+| --- | --- |
+| `{{renderLayout layoutName}}` | Layout avec le contexte racine |
+| `{{> (lookup . "layoutName")}}` | [Partial dynamique](/fr/reference/handlebars/#choisir-le-partial-selon-la-page) |
+| `{{renderSocialHead}}` | Balises de partage dans `<head>` si `site.social` est configuré. `injectHead: false` les désactive |
 
-Dans `<head>`, `{{renderSocialHead}}` fournit les balises de partage Open Graph et Twitter si `site.social` est configuré.
+### Description de partage
 
-Dans `webette.config.ts`, complétez le champ `site`. Le helper reprend cette description par défaut lorsqu’il n’en trouve pas de plus précise.
+`og:description` utilise la première valeur disponible.
 
-```ts
-"site": {
-  "title": "Mon site",
-  "lang": "fr",
-  "social": {
-    "defaultDescription": "Mes semis au fil des saisons",
-    "injectHead": true
-  }
-},
-```
+1. `entry.social.description` puis `collection.social.description`
+2. `entry.description` puis `collection.description`
+3. Premier bloc de texte si `site.social.excerptFromFirstTextBlock` vaut `true`
+4. `site.social.defaultDescription` puis `site.description`
 
-### Quelle description sera partagée ?
-
-Avec cet exemple, webette retient la première valeur disponible dans cet ordre.
-
-1. Le contenu de `description.webt` dans l’entrée.
-2. La description de sa collection.
-3. `site.social.defaultDescription`, ici « Mes semis au fil des saisons ».
-4. `site.description`.
-
-Pour proposer un extrait du premier bloc de texte avant la valeur par défaut, ajoutez `"excerptFromFirstTextBlock": true` à `site.social`. Si le modèle fournit une description dédiée au partage (`entry.social.description` ou, à défaut, `collection.social.description`), elle passe avant la description de l’entrée. Un `site.social.descriptionTemplate` qui produit du texte remplace le résultat final.
-
-Pour vérifier votre choix, cherchez `og:description` dans le HTML généré.
-
-Pour couper ces balises sans supprimer vos réglages, mettez `site.social.injectHead` à `false`. L’appel à `{{renderSocialHead}}` ne produira plus de HTML.
+Si `site.social.descriptionTemplate` produit du texte, il remplace la description retenue.

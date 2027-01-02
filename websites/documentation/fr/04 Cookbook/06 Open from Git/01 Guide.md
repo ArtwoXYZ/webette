@@ -1,58 +1,64 @@
-# Ouvrir un site depuis Git
+# Sites et dépôts Git
 
-Un dépôt Git rassemble les fichiers d’un projet et leur historique. La [console webette](/fr/reference/glossary/#console) peut en faire une copie sur votre ordinateur, puis récupérer les changements.
-
-Vous pouvez fermer webette et continuer à modifier vos fichiers hors ligne.
-
-Si vous avez déjà un dossier et voulez seulement voir son contenu, choisissez **Dossier → Choisir un dossier…**. Pour suivre les changements d’un dépôt dans l’application, [installez Git](https://git-scm.com/install/) et relancez webette.
-
-> [!NOTE]
-> **Vous changez d’ordinateur ?** Git conserve l’historique des fichiers suivis. Si `_public` est exclu du dépôt, les dates automatiques de webette restent sur l’ancien ordinateur. Pour les garder, arrêtez l’ancien aperçu. Sur le nouvel ordinateur, avec les mêmes sources, [transférez en privé tout le dossier `_public/_model`](/fr/reference/model-and-history/#changer-d-ordinateur) avant de cliquer sur **Test** ou **Générer** pour la première fois.
+**Dossier → Ouvrir depuis Git…** · [Installer Git](https://git-scm.com/install/) puis relancer webette.
 
 ## Ouvrir une copie locale
 
-Dans **Dossier → Ouvrir depuis Git…**, choisissez **Dépôt local…**. Sélectionnez votre copie du dépôt.
-
-Si plusieurs sites sont proposés, choisissez le dossier de celui que vous voulez modifier. Vous gardez vos fichiers et votre branche actuels.
+Choisissez **Dépôt local…**, puis le dossier du dépôt. webette conserve la branche et les fichiers actuels. S’il trouve plusieurs sites, choisissez celui à ouvrir.
 
 ## Cloner un dépôt
 
-Pour un dépôt privé, configurez l’accès dans Git. Vérifiez l’identité de l’hôte SSH et chargez votre clé dans l’agent SSH si nécessaire. Gardez les mots de passe et jetons hors de l’adresse.
+| Champ | Valeur |
+| --- | --- |
+| Adresse | Adresse de clonage HTTPS ou SSH, sans mot de passe ni jeton |
+| Branche | Vide pour la branche par défaut, sinon nom exact de la branche |
+| Nouveau dossier | Nom disponible dans le dossier parent |
+| Choisir l’emplacement… | Dossier parent de la copie |
 
-1. Sur Tangled, GitHub, GitLab, Codeberg ou votre serveur Git, copiez l’adresse de clonage HTTPS ou SSH du projet. Pour un exemple, [ouvrez les sites de webette](#ouvrir-les-sites-de-webette).
-2. Dans **Dossier → Ouvrir depuis Git…**, collez l’adresse. Laissez **Branche** vide pour la branche par défaut, ou saisissez le nom de celle que vous suivez.
-3. Vérifiez **Nouveau dossier**. Cliquez sur **Choisir l’emplacement…** et sélectionnez le dossier parent. Si le nom est déjà pris, [ouvrez la copie locale](#ouvrir-une-copie-locale) ou choisissez un autre nom.
-4. Choisissez le site. Vérifiez sa configuration et ses plugins avant de cliquer sur **Test → Site web**. Ils peuvent exécuter du code sur votre ordinateur.
+Les dépôts privés utilisent les accès configurés dans Git. Pour SSH, vérifiez l’identité de l’hôte et chargez votre clé dans l’agent SSH si nécessaire.
 
-## Ouvrir les sites de webette
+> [!WARNING]
+> Avant de lancer **Test** ou **Générer**, vérifiez la configuration et les plugins du dépôt. Leur code s’exécute sur votre ordinateur.
 
-Pour voir le code du manuel que vous lisez, utilisez cette adresse de clonage et la branche `main`.
+## Plusieurs sites dans un dépôt
+
+**Stop → Dossier → Dépôt Git → Changer de site**
+
+Le dépôt de webette contient les trois sites du projet sur la branche `main`.
 
 ```text
 https://tangled.org/artwo.xyz/webette
 ```
 
-Ouvrez **websites** dans la liste des sites. Choisissez **documentation** pour le manuel, **webette.org** pour la vitrine ou **hub.webette.org** pour le catalogue. Une seule copie suffit.
-
-Après **Stop**, choisissez **Dossier → Dépôt Git → Changer de site** pour en ouvrir un autre. **Dossier → Dossiers récents** vous ramène aussi aux sites déjà ouverts.
+| Site | Dossier |
+| --- | --- |
+| Manuel | `websites/documentation` |
+| webette.org | `websites/webette.org` |
+| Catalogue | `websites/hub.webette.org` |
 
 ## Récupérer les changements
 
-1. Sur l’ordinateur où vous venez d’écrire, enregistrez une révision et envoyez-la avec votre outil Git (`commit` puis `push`).
-2. Sur l’autre ordinateur, arrêtez l’aperçu. Choisissez **Dossier → Dépôt Git → Voir les changements**.
-3. Relisez la branche et dépliez la liste des fichiers. La mise à jour concerne **tout le dépôt**, y compris les autres sites. **Annuler** laisse les fichiers de travail intacts.
-4. Cliquez sur **Mettre à jour le dossier**, puis **Test**. Vérifiez la phrase ou l’image que vous aviez modifiée.
+1. **Stop → Dossier → Dépôt Git → Voir les changements**.
+2. Vérifiez la branche et les fichiers. La mise à jour concerne **tout le dépôt**.
+3. Cliquez sur **Mettre à jour le dossier** pour appliquer les changements ou sur **Annuler** pour conserver vos fichiers.
 
-Cette opération met à jour la copie locale. Pour modifier ce que voient les visiteurs, [publiez le site](/fr/cookbook/publish-a-folder/#preparer-une-copie).
+La console récupère les révisions qui suivent directement la vôtre. Utilisez votre outil Git pour enregistrer et envoyer vos changements (`commit`, `push`). La [mise en ligne](/fr/cookbook/publishing/) est une opération distincte.
 
-## Si le site manque ou si Git s’arrête
+## Dépannage
 
-- **Aucun site détecté**. webette cherche les fichiers `webette.config.ts` suivis par Git sans les exécuter. Vérifiez la branche et la présence du fichier dans le dépôt. **Utiliser ce dossier** ouvre le dossier sélectionné tel quel. Si le site n’a pas de configuration, le moteur utilise les [chemins par défaut](/fr/reference/tool-configuration/). Il cherche par exemple ses templates dans `templates`. Il ne crée ni configuration ni thème.
-- **Modifications locales**. Enregistrez une révision avec votre outil Git. La console peut mettre la copie à jour si les révisions reçues font directement suite à la vôtre.
-- **Les deux copies ont changé**. Si vous avez enregistré une révision différente de chaque côté, gardez les deux copies. Dans votre outil Git, récupérez les révisions distantes (`fetch`), réunissez les deux historiques (`merge`), puis vérifiez les fichiers sur lesquels Git vous demande de choisir. Une fois la fusion terminée, envoyez-la avec `push` et reprenez [la mise à jour sur l’autre ordinateur](#recuperer-les-changements).
-- **Fichiers générés dans la liste**. Si vous gérez le dépôt, ajoutez ces lignes dans `.gitignore`. Elles concernent les nouveaux fichiers. Pour retrouver les réglages du site sur plusieurs ordinateurs, vous pouvez suivre `webette.settings.json`.
+| Problème | Vérification |
+| --- | --- |
+| Aucun site détecté | Branche et présence de `webette.config.ts` dans les fichiers suivis par Git. **Utiliser ce dossier** ouvre le dossier tel quel |
+| Modifications locales | Enregistrez-les dans une révision avec Git avant la mise à jour |
+| Historiques divergents | Récupérez et fusionnez les révisions avec votre outil Git, puis envoyez le résultat |
+
+### Fichiers ignorés
+
+**`.gitignore`**
 
 ```text
 _public/
 .webette/
 ```
+
+Ces lignes concernent les fichiers non suivis. Vous pouvez partager `webette.settings.json` entre vos ordinateurs. Pour conserver les dates automatiques, copiez aussi [le modèle local](/fr/reference/model-and-history/) en privé avant la première génération sur le nouvel ordinateur.

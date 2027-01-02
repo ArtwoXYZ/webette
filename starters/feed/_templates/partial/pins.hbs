@@ -4,7 +4,7 @@
       <a href="{{route}}" class="{{#if (firstBlockOfType blocks "image")}}picture{{else}}note{{/if}}">
         {{#with (firstBlockOfType blocks "image")}}{{image this alt=name}}{{/with}}
         <div>
-          <h2>{{displayName}}</h2>
+          <h2>{{displayName}}{{> draft}}</h2>
           {{#if description}}<p>{{description}}</p>{{/if}}
         </div>
       </a>

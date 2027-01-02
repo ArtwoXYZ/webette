@@ -1,16 +1,18 @@
 # Réglages des médias
 
-Dans `webette.config.ts`, `images`, `audio` et `video` sont au [même niveau que `site`](/fr/reference/site-configuration/#fichier-minimal). Dans un template, utilisez `route` pour un lien public. Le champ `path` désigne le fichier sur l’ordinateur du build.
+[`webette.config.ts`](/fr/reference/site-configuration/) · `images`, `audio` et `video` sont au même niveau que `site`.
 
-Pour afficher un média dans un thème, consultez [la boucle qui rend les images](/fr/developers/media-in-templates/#afficher-une-photo-une-seule-fois) ou [les lecteurs audio et vidéo](/fr/developers/media-in-templates/#ajouter-les-controles-au-theme).
+| Bloc | `outputDir` par défaut | Extensions reconnues |
+| --- | --- | --- |
+| `image` | `assets/images` | `.jpg`, `.jpeg`, `.png`, `.gif`, `.webp`, `.avif`, `.svg`, `.ico`, `.apng` |
+| `audio` | `assets/audio` | `.mp3`, `.wav`, `.ogg`, `.flac`, `.m4a`, `.aac` |
+| `video` | `assets/video` | `.mp4`, `.mov`, `.webm`, `.m4v`, `.mkv`, `.avi` |
+
+Dans les [templates](/fr/developers/media-in-templates/), `route` donne l’adresse du fichier publié. `path` indique le chemin du fichier source.
 
 ## Images
 
-Les extensions reconnues sont `.jpg`, `.jpeg`, `.png`, `.gif`, `.webp`, `.avif`, `.svg`, `.ico` et `.apng`. Par défaut webette copie la source dans `assets/images`.
-
-Le [bloc](/fr/reference/glossary/#bloc) contient sa taille, son type et, si disponibles, ses dimensions dans `content.meta`.
-
-Voici les valeurs par défaut, avec un seul changement. `requiresImageEngine: true` active la création de variantes avec Sharp.
+Par défaut, webette copie l’original. Cette configuration active les variantes avec Sharp et conserve les autres valeurs par défaut.
 
 ```ts
 "images": {
@@ -30,67 +32,50 @@ Voici les valeurs par défaut, avec un seul changement. `requiresImageEngine: tr
 | `format` | `webp`, `jpeg`, `png` ou `avif` pour les images converties. |
 | `quality` | De 1 à 100. Le résultat dépend de l’encodeur. |
 | `fit` | `cover` recadre, `contain` complète le cadre, `fill` étire. `inside` et `outside` conservent les proportions et adaptent les dimensions. |
-| `outputDir` | Dossier des images dans le résultat du build. |
+| `outputDir` | Dossier des images dans le site généré. |
 | `reencodeDefault` | Avec `true`, la version `default` est aussi convertie, à sa taille d’origine. |
+
+> [!WARNING]
+> L’original peut rester accessible même si le thème affiche une image réduite. Retirez les métadonnées privées, notamment les coordonnées GPS, du fichier source avant de générer le site.
 
 ## Choisir une variante
 
-Pour la photo `02 Photo.jpg`, vérifiez le tableau `content.variants` du [bloc image](/fr/reference/model-and-history/#blocs). Chaque élément indique `name`, `route` et les dimensions disponibles.
+| Dans `{{#each blocks}}` | Résultat |
+| --- | --- |
+| `{{image this variant="medium" alt=name}}` | Balise `<img>` avec les tailles disponibles dans `srcset` |
+| `{{imageSrc this variant="small"}}` | Adresse de la petite image |
+| `{{imageSrc this variant="default"}}` | Adresse de l’image pleine taille |
 
-Dans la boucle sur les blocs, demandez la variante explicitement.
-
-```hbs
-{{#if (eq type "image")}}
-  {{image this variant="medium" alt="Trois pots près de la fenêtre"}}
-{{/if}}
-```
-
-Le helper propose les autres largeurs dans `srcset`. Le navigateur choisit le fichier à télécharger.
-
-Pour obtenir seulement l’adresse, utilisez [`imageSrc`](/fr/reference/template-helpers/#images-et-assets). Sans `variant` explicite, les deux helpers consultent `site.images.defaultVariant`, puis utilisent `default` si aucune préférence n’est définie.
+Ordre de sélection des [helpers](/fr/reference/template-helpers/#images-et-assets) — variante demandée, préférence du thème, adresse du bloc. Le navigateur choisit le fichier à télécharger selon `srcset` et `sizes`.
 
 ### Choisir une taille pour le thème
 
-Ces deux réglages ont des rôles différents. Le champ `images` à la racine de `webette.config.ts` produit les fichiers. Le champ `images` à l’intérieur de `site` donne la préférence du thème.
+`images` détermine les fichiers à produire. `site.images.defaultVariant` fixe la préférence du thème.
 
 ```ts
-"site": {
-  "title": "Mon site",
-  "lang": "fr",
-  "images": { "defaultVariant": "small" }
-},
+"site": { "images": { "defaultVariant": "small" } },
 "images": { "requiresImageEngine": true },
 ```
 
-Pour une photo de 880 pixels de large, `{{imageSrc this}}` donne alors l’adresse de la variante `small` de 480 pixels. `{{imageSrc this variant="default"}}` redonne l’adresse de la version pleine taille. Si une variante demandée manque, le helper essaie la préférence du thème, puis l’adresse du bloc.
-
 ### Comprendre un résultat inattendu
 
-Si plusieurs variantes ont la même adresse, regardez `aliasOf` et `reason`.
+`content.meta` donne la taille, le type et les dimensions connues. Dans `content.variants`, chaque variante indique `name`, `route` et les dimensions disponibles. `aliasOf` indique la variante réutilisée.
 
-Une petite source (`source-too-small`), des dimensions inconnues (`dimensions-unknown`), l’absence de Sharp (`sharp-missing`) ou une conversion impossible (`generation-failed`) peuvent renvoyer à `default`.
+| `reason` | Cause |
+| --- | --- |
+| `source-too-small` | Image plus petite que la taille demandée |
+| `dimensions-unknown` | Dimensions inconnues |
+| `generation-failed` | Conversion impossible. Consultez le journal |
+| `sharp-missing` | Sharp indisponible sur l’ordinateur qui génère le site |
 
-Si vous lisez `sharp-missing`, le moteur n’a pas pu charger Sharp sur l’ordinateur qui génère le site.
-
-- Dans l’application, les composants natifs de Sharp accompagnent normalement le téléchargement. Vérifiez que vous avez la version complète pour votre système et votre processeur. Si le message persiste, [joignez l’avertissement du journal](/fr/reference/logging/#signaler-un-probleme) à votre signalement.
-- Avec la CLI du dépôt, relancez `bun install --frozen-lockfile` depuis `webette` sur la machine du build, puis redémarrez l’aperçu. Vérifiez `content.variants` avec une photo plus large que 960 pixels.
-
-Pour placer la photo dans le texte, suivez [Ajouter une photo](/fr/features/images/#placer-la-photo-dans-le-texte).
-
-> [!WARNING]
-> Même si le thème affiche une image réduite, l’original copié dans `assets/images` peut rester accessible. Vérifiez ses métadonnées, en particulier les coordonnées GPS. Si vous voulez les garder privées, utilisez une copie de la photo sans ces données avant la génération.
+Pour `sharp-missing`, vérifiez l’installation de l’application pour votre système et votre processeur. Dans le dépôt, relancez `bun install --frozen-lockfile` puis redémarrez l’aperçu.
 
 ## Audio
 
-`audio: { outputDir: "assets/audio" }` copie les originaux `.mp3`, `.wav`, `.ogg`, `.flac`, `.m4a` et `.aac` à cet emplacement par défaut.
-
-`content.meta` donne la taille et le type. Selon le fichier, on obtient aussi la durée, le débit, la fréquence d’échantillonnage, les canaux, le codec, le titre, l’artiste, l’album, l’année et les genres.
+`audio.outputDir` reçoit les fichiers d’origine. Selon le fichier, `content.meta` fournit la taille, le type, la durée, le débit, la fréquence d’échantillonnage, les canaux, le codec, le titre, l’artiste, l’album, l’année et les genres.
 
 ## Vidéo
 
-`video: { outputDir: "assets/video" }` copie les originaux `.mp4`, `.mov`, `.webm`, `.m4v`, `.mkv` et `.avi`. Pour obtenir une affiche ou une version MP4, [ajoutez le plugin Vidéo](/fr/features/audio-and-video/#creer-une-affiche-de-video).
+`video.outputDir` reçoit les originaux. Le [plugin Vidéo](https://hub.webette.org/fr/plugins/video/) produit une affiche et, en option, une version MP4. Vérifiez la lecture du codec dans les navigateurs visés.
 
-**Avant publication**, essayez le lecteur sur vos appareils. Un format reconnu peut contenir un codec que le navigateur ne lit pas.
-
-> [!NOTE]
-> Pour une [cartouche](/fr/reference/cartridge-format/#choisir-le-format), choisissez dès le départ des fichiers que le ZIP accepte. Le format 2 accepte les vidéos `.mp4` et `.webm`. Une vidéo `.mov` ou `.mkv` peut fonctionner dans le dossier du site et empêcher l’insertion du ZIP.
+Dans une [cartouche de format 2](/fr/reference/cartridge-format/#choisir-le-format), les vidéos acceptées sont `.mp4` et `.webm`.

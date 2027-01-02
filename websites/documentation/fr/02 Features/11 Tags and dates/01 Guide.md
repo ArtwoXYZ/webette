@@ -1,36 +1,29 @@
-# Ajouter des tags et une date
+# Tags et dates
 
-Une entrée sur vos semis peut avoir sa place dans une collection de photos et parler à la fois de jardinage et de cuisine. Les [tags](/fr/reference/glossary/#tag) permettent de retrouver les autres entrées qui parlent de ces sujets, même dans une autre collection.
+Les tags sont des mots-clés associés à une entrée. Les dates sont calculées à la génération. Le [thème](/fr/developers/tags-in-templates/) décide où les afficher.
 
 ## Associer un tag à une entrée
 
-Créez `tag.webt` dans le dossier de l’entrée. Écrivez un mot ou une expression par ligne.
+Créez `tag.webt` dans le dossier de l’entrée. Écrivez un tag par ligne, sans `#`.
 
 ```text
-semis
-cuisine
+texte
+markdown
 ```
 
-Le dossier de l’entrée reste en place. Vous pouvez donner les mêmes tags à d’autres entrées, par exemple à un texte sur la germination.
+Le nom du fichier est au singulier. webette ignore les lignes vides et les doublons. Un `#` écrit dans le fichier ferait partie du mot-clé.
 
 ## Retrouver les entrées par tag
 
-Un thème peut afficher les tags sous chaque entrée. Si **semis** est un lien, ouvrez-le pour voir les autres entrées qui portent ce tag. Selon le site, la liste couvre la collection en cours ou toutes les collections.
-
-Certains thèmes affichent les tags en texte simple. D’autres les utilisent uniquement pour filtrer les entrées.
-
-Si vous développez le site, voyez [comment afficher les tags et générer les listes](/fr/developers/tags-in-templates/#creer-les-pages-de-tags).
+Selon les [réglages des tags](/fr/reference/site-configuration/#tags), webette peut créer une page par tag pour tout le site, pour chaque collection ou pour les deux. Les entrées non listées en sont exclues.
 
 ## Fixer une date
 
-Par défaut, webette date l’entrée la première fois qu’elle apparaît dans une génération locale. **Test** compte aussi, même si l’entrée est en brouillon. Une correction dans le texte met à jour la date de modification. Changer seulement les tags la laisse intacte.
+| Date | Par défaut | Avec le plugin [Dates des pages](https://hub.webette.org/fr/plugins/entry-dates/) |
+| --- | --- | --- |
+| Création | Première génération qui inclut l’entrée | `created.webt` |
+| Modification | Dernière modification détectée dans le contenu | `updated.webt` |
 
-La date de création peut donc précéder la mise en ligne. Elle peut aussi repartir de zéro [si le site perd son historique local](/fr/reference/model-and-history/#changer-d-ordinateur).
+**Test** et **Publier** ne fixent pas la date de création. Un changement de tags seul laisse les dates intactes. Pour les conserver en changeant d’ordinateur, copiez aussi [l’historique](/fr/reference/model-and-history/#changer-d-ordinateur).
 
-Vous importez des archives ? Pour garder la date de publication de chaque entrée dans ses fichiers, utilisez le [plugin de dates](/fr/features/plugins/#installer-un-plugin).
-
-Dans ce cas, créez `created.webt` dans le dossier de l’entrée. Pour le 8 mars 2025, écrivez `2025-03-08`. Si vous connaissez la date de révision, indiquez-la dans `updated.webt`.
-
-Une date sans heure correspond à minuit UTC. Si la page affiche la veille, [indiquez aussi l’heure et le fuseau](/fr/developers/tags-in-templates/#fixer-une-date).
-
-La [référence des fichiers .webt](/fr/reference/webette-files/#fichiers-lus-par-un-plugin) distingue ces fichiers de ceux que webette lit directement.
+Avec le plugin installé, écrivez la date dans le fichier correspondant, à côté des blocs. `2025-03-08` donne minuit UTC. Pour indiquer une heure locale avec son décalage, utilisez par exemple `2025-03-08T14:00:00+01:00`.

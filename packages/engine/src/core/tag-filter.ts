@@ -2,28 +2,28 @@
  * Tag filtering API — pure functions, no side effects.
  * Used by Handlebars helpers, PluginContext, and any internal consumer.
  *
- * Entry tags are read from `tag.webt` (one tag per line) during scan.
- * This module only operates on already-enriched Entry/Collection objects.
+ * Read only the fields common to working entries and read-only public entries.
  */
 
 import type { Collection, Entry } from "./model";
 import { normalizeSlug } from "../utils/naming";
 
 export type TagFilterMode = "and" | "or";
+type TaggedEntry = { readonly tags?: readonly string[] };
 
 export interface TagFilterOptions {
-  tags: string | string[];
+  tags: string | readonly string[];
   mode?: TagFilterMode;
 }
 
-export function normalizeTags(input: string | string[]): string[] {
-  const raw = Array.isArray(input) ? input : input.split(",");
+export function normalizeTags(input: TagFilterOptions["tags"]): string[] {
+  const raw = typeof input === "string" ? input.split(",") : input;
   return [...new Set(raw.map((t) => t.trim()).filter((t) => t.length > 0))];
 }
 
 export function matchEntryTags(
-  entry: Entry,
-  tags: string[],
+  entry: TaggedEntry,
+  tags: readonly string[],
   mode: TagFilterMode
 ): boolean {
   if (!tags.length) return true;
@@ -32,25 +32,25 @@ export function matchEntryTags(
   return tags.some((t) => entryTags.includes(t));
 }
 
-export function findEntriesByTags(
-  entries: Entry[],
+export function findEntriesByTags<T extends TaggedEntry>(
+  entries: readonly T[],
   options: TagFilterOptions
-): Entry[] {
+): readonly T[] {
   const tags = normalizeTags(options.tags);
   const mode = options.mode ?? "or";
   if (!tags.length) return entries;
   return entries.filter((e) => matchEntryTags(e, tags, mode));
 }
 
-export function collectAllEntries(
-  collections: Collection[],
-  rootEntries?: Entry[]
-): Entry[] {
+export function collectAllEntries<T>(
+  collections: readonly { entries: readonly T[] }[],
+  rootEntries?: readonly T[]
+): T[] {
   const fromCollections = collections.flatMap((c) => c.entries ?? []);
   return rootEntries ? [...rootEntries, ...fromCollections] : fromCollections;
 }
 
-export function collectAllTags(entries: Entry[]): string[] {
+export function collectAllTags(entries: readonly TaggedEntry[]): string[] {
   const tagSet = new Set<string>();
   for (const entry of entries) {
     for (const tag of entry.tags ?? []) tagSet.add(tag);

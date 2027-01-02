@@ -13,9 +13,8 @@
       <a class="lexicon" href="{{say '/reference/glossary/' '/fr/reference/glossary/'}}">{{say "Glossary" "Lexique"}}</a>
     {{/if}}
   </div>
-{{/with}}
-<article class="prose" data-webette-text>{{> body}}</article>
-{{#with (manual)}}
+  <article class="prose{{#unless course}} reference{{/unless}}" data-webette-text>{{> body @root}}</article>
+  {{#if course}}
   <nav class="steps" aria-label="{{say 'More in this section' 'Dans cette rubrique'}}">
     {{#if prev}}
       <a href="{{prev.route}}" rel="prev"><span>← {{say "Previous" "Précédent"}}</span>{{prev.displayName}}</a>
@@ -28,4 +27,10 @@
       <a href="{{section.route}}"><span>{{say "Contents" "Sommaire"}} ↑</span>{{section.title}}</a>
     {{/if}}
   </nav>
+  {{else if related}}
+    <nav class="related" aria-label="{{say 'Related topics' 'Dans la même rubrique'}}">
+      <a href="{{section.route}}">{{section.title}} →</a>
+      <ul>{{#each related}}<li><a href="{{route}}">{{displayName}}</a></li>{{/each}}</ul>
+    </nav>
+  {{/if}}
 {{/with}}

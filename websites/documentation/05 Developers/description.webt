@@ -1,1 +1,1 @@
-Start with basic HTML and a terminal. You’ll install Git and Bun to build a site. The course introduces Handlebars for the theme and assumes basic JavaScript for the plugin.
+Build “My site” from an empty folder. Write the templates, add a plugin and package your site as a cartridge. To get started, you’ll need basic HTML and a terminal.

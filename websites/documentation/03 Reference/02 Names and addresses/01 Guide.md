@@ -1,91 +1,72 @@
 # Names, slugs and addresses
 
-The [entry](/reference/glossary/#entry) in `My collection/01 My entry` has the address `/my-collection/my-entry/`.
-
-Changing the number reorders the entry. Changing the words can affect its address. To change only the displayed title, use [name.webt](/features/names-and-descriptions/#change-the-title).
+`Info/01 Hours/` → `/info/hours/` → `_public/info/hours/index.html`
 
 ## Which field to use
 
-| Task | Field and example |
-| --- | --- |
-| Find the folder on disk | `path` → `My collection/01 My entry` |
-| Keep the sorting prefix | `rawName` → `01 My entry` |
-| Read the name without its number | `name` → `My entry` |
-| Read a custom title | `displayName` if `name.webt` exists |
-| Identify an entry in its collection | `slug` → `my-entry` |
-| Write an HTML link | `route` → `/my-collection/my-entry/` |
-
-In a template, the [displayName helper](/reference/template-helpers/#names-and-values) chooses the custom title or ordinary name. Use `route` for links even when you know the [slug](/reference/glossary/#slug).
+| Field on `entry` | Value | Use |
+| --- | --- | --- |
+| `path` | `Info/01 Hours` | Path from the site folder |
+| `rawName` | `01 Hours` | Full folder name |
+| `name` | `Hours` | Name without number |
+| `displayName` | `Opening hours` | Optional title from [`name.webt`](/features/names-and-descriptions/) |
+| `slug` | `hours` | Unique key in the collection |
+| `route` | `/info/hours/` | Address to use in HTML links |
 
 ### Which name goes in a link?
 
-Suppose `name.webt` reads “My first seedlings”. The folder is still called `01 My entry`.
-
-| Where you write the link | Example |
+| Where | Link |
 | --- | --- |
-| In a Markdown block | `[My first seedlings](collection: My collection, entry: My entry)` |
-| In the index template, inside `{{#each entries}}` | `<a href="{{route}}">{{displayName this}}</a>` |
-| Link shown in both cases | **My first seedlings** → `/my-collection/my-entry/` |
+| [Markdown](/features/augmented-markdown/#link-two-pages) | `[Opening hours](collection: Info, entry: Hours)` |
+| [Handlebars](/reference/handlebars/) · `{{#each entries}}` | `<a href="{{route}}">{{displayName this}}</a>` |
 
-In a Markdown destination, webette looks for the full folder name, then the name without its number, then the slug or ID. You choose the words in square brackets. If you change the title later, the template helper picks up the new one. The Markdown link keeps the text you wrote.
+Markdown destinations resolve by full name, then name without the number, then slug or ID. The label in brackets stays as written. `displayName` follows title changes.
 
 ## Reading order
 
-With name sorting, `2. My page` comes before `10. My entry`.
-
-To produce the title, webette removes an initial number and the spaces, dots, dashes and underscores that immediately follow it. A folder named just `2026` keeps its number as a title.
-
-Blocks also lose the extension. `03 My photo.jpg` gives **My photo**.
-
-[Sorting by date](/reference/site-configuration/#sorting) can change the order while keeping the names.
+- Name sorting compares whole numbers. `2. Photos` precedes `10. Videos`. [Date sorting](/reference/site-configuration/#sorting) can change this order.
+- For `name`, webette strips the leading number and following spaces, periods, hyphens or underscores. An all-numeric name such as `2026` stays intact.
+- Block names also drop the extension. `02 Portrait.webp` → `Portrait`.
 
 ## How slugs work
 
-webette removes combining accents, converts `ß`, `æ` and `œ` to `ss`, `ae` and `oe`, then lowercases the name. Runs of characters outside `a–z` and `0–9` turn into a dash. Dashes at the edges disappear.
+1. Remove decomposable accents and convert `ß`, `æ` and `œ` to `ss`, `ae` and `oe`.
+2. Convert to lowercase. Replace each run of characters outside `a–z` and `0–9` with one hyphen.
+3. Trim hyphens from both ends. An empty result becomes `untitled`.
 
-If nothing remains, the slug is `untitled`.
+`01 Cœur d’été` → `coeur-d-ete`
 
-`01 My café page` becomes `my-cafe-page`. For a title in another script, you can keep a short Latin name on disk and put the full title in `name.webt`.
+## Conflicts and subfolders
 
-## Conflicts and nested folders
+webette reserves requested slugs first, then numbers duplicates in reading order. Moving or renaming one folder can change another folder’s address.
 
-webette works from the folders present at each build. A link you’ve already shared can end up pointing to another entry.
-
-Take two entries in **My collection**. Both names yield `cafe` once the accent is stripped. Now add a third entry whose name already includes `-2`.
-
-| Folder | At first | After adding `03 Cafe-2` |
+| Folder | Without third folder | With all three folders |
 | --- | --- | --- |
 | `01 Café` | `cafe` | `cafe` |
 | `02 Cafe` | `cafe-2` | `cafe-3` |
-| `03 Cafe-2` | absent | `cafe-2` |
-
-The link `/my-collection/cafe-2/` now opens **the third entry**. webette reserves the requested names first and assigns suffixes in the order it encounters the folders. Swapping the first two folder numbers could also change which entry gets `cafe`.
-
-Before sharing a link, choose folder names with distinct slugs, such as `Harbour Café` and `Park Café`. Both can still display **Café** with [`name.webt`](/features/names-and-descriptions/#change-the-title).
+| `03 Cafe-2` | — | `cafe-2` |
 
 ### Sibling collections
 
-A collection takes priority over an entry beside it. If you assign the same [route](/reference/glossary/#route) to two collections, the build stops. Give them [distinct addresses in the configuration](/reference/site-configuration/#site-and-collections) or remove one of the rules.
+A collection takes precedence over a sibling entry. Two collections with the same [configured route](/reference/site-configuration/#site-and-collections) stop the build.
 
-Take two collections called **Photos** in different folders. On a site with just these two branches, here’s what you’ll find in `_public/_model/site.json`.
+Collection slugs are unique across the site. `routeSlug` stores the local URL segment when it differs from the slug.
 
 | Folder | `slug` | `routeSlug` | `route` |
 | --- | --- | --- | --- |
 | `Archive/Photos` | `photos` | absent | `/archive/photos/` |
 | `Projects/Photos` | `photos-2` | `photos` | `/projects/photos/` |
 
-Here webette encounters **Archive** first. The `-2` suffix distinguishes the collections in the model. Both addresses can end in `photos` because they have different parents.
+## Reserved folders
 
-`routeSlug` holds the local segment when different. To [link to a page in Markdown](/features/augmented-markdown/#link-two-pages), supply the collection path, for example `[My photo](collection: Archive/Photos, entry: My photo)`.
+- `index/` — [Home or collection index blocks](/features/navigation-and-indexes/).
+- `_assets/` — [Collection media](/features/collection-assets/).
+- `.` or `_` at the start of a name — folder excluded from entries and collections by default.
 
-## Special folders
-
-`index` provides an [introduction](/features/navigation-and-indexes/#introduce-a-collection). Names starting with `.` or `_` stay out of the regular page list.
-
-Cartridges use `_templates` for the theme, `_plugins` for plugins and `_assets` for [collection media](/features/collection-assets/#prepare-the-folder). `_public` holds build output.
+Template, plugin and output folders depend on the [configuration](/reference/site-configuration/).
 
 ## Portable names
 
-For a folder created by the app or a [cartridge file](/reference/cartridge-format/#rejected-zip), avoid leading and trailing spaces, leading and trailing dots, control characters and `< > : " / \ | ? *`.
+For folders created in the app and [cartridge files](/reference/cartridge-format/#rejected-zip), avoid leading and trailing spaces or periods, control characters and `< > : " / \ | ? *`.
 
-The Windows names `CON`, `PRN`, `AUX`, `NUL`, `COM1` to `COM9` and `LPT1` to `LPT9` are reserved even with an extension.
+Reserved Windows names, even with an extension — `CON`, `PRN`, `AUX`, `NUL`, `COM1`–`COM9`, `LPT1`–`LPT9`.

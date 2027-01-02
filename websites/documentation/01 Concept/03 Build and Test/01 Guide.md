@@ -1,48 +1,36 @@
 # Preview a draft and build the site
 
-You want to publish the first [entry](/reference/glossary/#entry) and keep working on the second. webette can show both in the preview and keep only one in the site you publish.
+You’d like to publish your site, but you haven’t finished writing **My other entry**. You can keep that [entry](/reference/glossary/#entry) as a **[draft](/reference/glossary/#draft)** and publish the rest of the site.
 
 ## Preview a draft
 
-Open `02 My other entry` in the collection. Create an empty file called `draft.webt`. Its presence marks the entire entry as a draft.
-
-<figure class="example">
-  <div class="files"><b>02 My other entry</b><span>01 Text.md</span><span>description.webt</span><span class="new">draft.webt</span></div>
-  <div class="paper"><b>Test</b><span class="sample-link">My entry</span><span class="sample-link">My other entry</span><small>News from my seedlings.</small></div>
-  <figcaption>By default the preview includes drafts so you can read them as you work.</figcaption>
-</figure>
-
-With **Test** running, open **My collection** on the site. Both links are still there. If the second one is missing, check the [preview settings](/reference/site-settings/#preview).
+Open `My collection`, then `02 My other entry`. Create an empty file called `draft.webt` in that folder. Its presence tells webette the entry is a draft.
 
 > [!WARNING]
-> With the name `draft.webt.txt`, the entry will be published. Make sure the file is called exactly `draft.webt`.
+> If your editor named the file `draft.webt.txt`, remove the extra `.txt`. Otherwise, webette will publish the entry along with the others.
+
+Open **My collection** in the preview. The word **Draft** now appears beside **My other entry**. Follow the link. You’ll see the same label above the title, followed by your text and the illustration.
+
+![The My site theme displays “Draft” just above the title My other entry.](block: 03 Draft.png)
+
+By default, **Test** [includes drafts](/reference/site-settings/#preview). You can keep writing and see each change as you save.
 
 ## Check the generated files
 
-In the webette app, press **Stop**, then **Build**. Choose **Open folder**. You’re now looking at the files webette has just made.
+In the console, press **Stop**, then **Build**. webette creates the files you can send to your web host.
 
-You’ve opened `_public`. Use it to check the result. You’ll prepare a separate copy for the host.
+![The webette console shows “4 pages” and “1 draft left out”.](block: 02 Generation.jpg)
 
-Open `my-collection`. There’s only one entry folder, `my-entry`. The draft has been left out.
+The **4 pages** are the home page, **My page**, the index of **My collection** and **My entry**. The **1 draft left out** is **My other entry**.
 
-<figure class="example">
-  <div class="files"><b>Your entries</b><span class="folder">01 My entry</span><span class="folder">02 My other entry</span></div>
-  <div class="files"><b>After Build</b><span>index.html</span><span class="folder">my-entry</span></div>
-  <figcaption>In the build, index.html holds the list and my-entry holds the first page. The second entry stays with your originals.</figcaption>
-</figure>
+Press **Open folder**. You’re in `_public`. Open `my-page`. The file `index.html` contains **My page** with the two text blocks you wrote.
 
-**Keep `draft.webt` in place for the next lesson.** When the second entry is ready, remove that file and publish a new copy of the site.
-
-> [!CHECK]
-> Both folders still there after **Build**? In your originals, look for `draft.webt` next to `01 Text.md` inside `02 My other entry`. Check its full name and location, then press **Build** again.
+When someone visits this page, your web server sends them the finished file. That’s how a **static website** works.
 
 ## Which folder should I keep?
 
-Keep and back up **my-site**. This is your work, including the text, pictures and theme.
+Keep and back up the entire `my-site` folder. This is where you’ll edit your text, images and theme.
 
-`_public` holds the output of the last preview or build. It also contains `_model`, the engine’s working data. This can include your file paths, text and, after **Test**, drafts.
+You can use **Test** as often as you like. Even when you see your draft in the preview, the files in `_public` stay as they were. To update them, press **Build** again.
 
-Keep `_public` on your computer. To put the site online, use [**Host → Prepare a copy**](/cookbook/publish-a-folder/). Make edits in the original blocks. The next build will overwrite any changes made in `_public`.
-
-> [!NOTE]
-> If your entries use webette’s automatic dates, include the `_public/_model` folder in your private backup. It preserves [the dates of entries present in the last build](/reference/model-and-history/#move-to-another-computer).
+Leave `draft.webt` in place. In the [last lesson](/cookbook/publish-a-folder/), you’ll publish the site without the draft.

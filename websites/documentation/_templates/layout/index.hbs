@@ -1,15 +1,14 @@
 <article class="prose">
   <h1>{{displayName collection}}</h1>
-  <p>{{collection.description}}</p>
+  {{#if blocks}}
+    <nav class="shortcuts" aria-label="{{say 'Quick links' 'Accès direct'}}">{{> body}}</nav>
+  {{else}}
+    <p>{{collection.description}}</p>
+  {{/if}}
   {{#with (manual)}}
-    {{#if (eq section.path "cookbook")}}
-      <p>{{say "Use" "Avec"}} <strong>{{say "Host" "Publier"}}</strong>{{say " to " ", "}}<a href="{{say '/cookbook/publish-a-folder/' '/fr/cookbook/publish-a-folder/'}}">{{say "prepare a copy of the site" "préparez une copie du site"}}</a>{{say ". Upload it yourself, or send it from the app if your host has set up SFTP for webette." ". Envoyez-la vous-même ou utilisez l’envoi direct si votre hébergeur a configuré SFTP pour webette."}}</p>
-    {{else if (eq section.path "reference")}}
-      <p><a href="{{say '/reference/site-settings/' '/fr/reference/site-settings/'}}">{{say "Site settings in the app" "Réglages du site dans l’application"}}</a> · <code>webette.settings.json</code></p>
-    {{/if}}
     {{#each section.groups}}
       {{#if title}}<h2 id="{{id}}">{{title}}</h2>{{/if}}
-      <ol class="topics">
+      <ol class="topics{{#unless course}} lookup{{/unless}}">
         {{#each pages}}
           <li>{{#if number}}<span class="number" aria-hidden="true">0{{number}}</span>{{/if}}<a href="{{route}}">{{displayName}}</a><p>{{description}}</p></li>
         {{/each}}

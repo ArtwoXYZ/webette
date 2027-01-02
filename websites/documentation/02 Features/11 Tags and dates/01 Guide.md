@@ -1,36 +1,29 @@
-# Add tags and a date
+# Tags and dates
 
-An entry in your photo collection can be about both gardening and cooking. [Tags](/reference/glossary/#tag) let readers find other entries on those subjects, even in a different collection.
+Tags are keywords attached to an entry. Dates are set during a build. The [theme](/developers/tags-in-templates/) controls where they appear.
 
 ## Tag an entry
 
-Create `tag.webt` inside the entry folder. Put one word or phrase on each line.
+Create `tag.webt` in the entry folder. Write one tag per line without a `#`.
 
 ```text
 seedlings
 kitchen
 ```
 
-The entry folder stays where it is. You can give the same tags to other entries, such as a text about sprouting seeds.
+Use the singular filename. webette ignores blank lines and duplicates. A `#` in the file becomes part of the keyword.
 
 ## Find entries by tag
 
-If **seedlings** is a link, follow it to see other entries with the same tag. The list may cover just the current collection or all collections.
-
-Some themes display plain text tags. Others use them to filter entries.
-
-If you’re building the site, see [how to display tags and generate the lists](/developers/tags-in-templates/#generate-tag-pages).
+Depending on the [tag settings](/reference/site-configuration/#tags), webette can generate a page per tag across the site, within each collection, or both. Unlisted entries stay out of these lists.
 
 ## Set a date
 
-By default, webette dates an entry the first time it appears in a local build. **Test** counts too, even for a draft. Editing the text changes the modification date. Changing only the tags leaves the date unchanged.
+| Date | Default | With the [Entry dates plugin](https://hub.webette.org/plugins/entry-dates/) |
+| --- | --- | --- |
+| Created | First build that includes the entry | `created.webt` |
+| Updated | Last detected content change | `updated.webt` |
 
-The creation date can therefore be earlier than publication. It can also reset [if you lose the local history](/reference/model-and-history/#move-to-another-computer).
+**Test** and **Publish** leave the creation date alone. Changing tags alone keeps both dates. To preserve dates when moving to another computer, include [the history](/reference/model-and-history/) in your copy.
 
-Importing an archive? Use the [entry dates plugin](/features/plugins/#install-a-plugin) to keep each publication date in the entry folder.
-
-With that plugin installed, create `created.webt` in the entry folder. For March 8, 2025, write `2025-03-08`. If you also know the revision date, put it in `updated.webt`.
-
-A date without a time means midnight UTC. If the page shows the day before, [include a time and offset](/developers/tags-in-templates/#set-a-date).
-
-The [.webt file reference](/reference/webette-files/#files-read-by-plugins) distinguishes these files from the ones webette reads directly.
+With the plugin installed, write the date in the corresponding file alongside the blocks. `2025-03-08` means midnight UTC. For local time with an offset use a timestamp such as `2025-03-08T14:00:00+01:00`.

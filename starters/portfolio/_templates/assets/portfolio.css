@@ -95,6 +95,20 @@ html.ready body:has(> .project) {
 .close::before, .close::after { content: ""; grid-area: 1 / 1; transform: rotate(45deg); }
 .close::after { transform: rotate(-45deg); }
 
+.draft {
+  display: inline-block;
+  padding: .28em .65em;
+  border-radius: .25rem;
+  background: var(--ink);
+  color: var(--paper);
+  font: 700 .84rem/1.35 "DM Sans", sans-serif;
+  letter-spacing: 0;
+  vertical-align: middle;
+}
+.page article > .draft { margin-bottom: .8rem; }
+.project:has(> .draft) { grid-template-rows: auto minmax(0, 1fr) auto; }
+.project > .draft { justify-self: center; margin-top: .6rem; }
+
 /* The side rails and tags never cover an image. */
 .project {
   flex: 1 1 0;

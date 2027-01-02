@@ -1,114 +1,126 @@
-# Texte et liens en Markdown
+# Markdown
 
-Un fichier `.md` fournit un [bloc](/fr/reference/glossary/#bloc) de texte. Dans ce bloc, vous pouvez écrire plusieurs paragraphes, des intertitres, des listes et des liens. Le [Markdown](/fr/reference/glossary/#markdown) indique à webette comment les afficher.
-
-## Écrire du texte
-
-Prenons un fichier `01 Texte.md`. On laisse une ligne vide entre deux paragraphes. Pour commencer un intertitre, tapez `##` suivi d’un espace.
-
-```md
-J’ai réservé un coin de la cuisine pour mes semis.
-
-## Mon intertitre
-
-- Un sachet de graines
-- Un peu de terre
-- **Trois pots**
-
-Je garde le tout *près de la fenêtre*.
-```
-
-<figure class="example">
-  <div class="files"><b>01 Mon entrée</b><span>01 Texte.md</span></div>
-  <div class="paper"><b>Mon entrée</b><span>J’ai réservé un coin de la cuisine pour mes semis.</span><strong>Mon intertitre</strong><ul><li>Un sachet de graines</li><li>Un peu de terre</li><li><strong>Trois pots</strong></li></ul><span>Je garde le tout <em>près de la fenêtre</em>.</span></div>
-  <figcaption>Le thème affiche le titre de l’entrée. L’intertitre, la liste et les deux paragraphes viennent tous du même bloc.</figcaption>
-</figure>
-
-Le tiret commence une ligne de liste. Une paire d’astérisques marque l’italique et deux paires, le gras. Pour un niveau de titre supplémentaire, utilisez `###`.
-
-> [!NOTE]
-> Par défaut, les fichiers `.txt` acceptent les mêmes signes. Vous pouvez [désactiver leur lecture en Markdown](/fr/reference/site-settings/#mise-en-page) si votre thème prend en charge les blocs de texte brut.
-
-## Ajouter un tableau ou une liste de tâches
-
-Dans un tableau, les barres verticales séparent les colonnes. La ligne de tirets sépare les titres des données.
-
-```md
-| Semis | Nombre de pots |
-| --- | --- |
-| Basilic | 2 |
-| Menthe | 1 |
-```
-
-Pour une liste de tâches, écrivez `[ ]` ou `[x]` après le tiret. Vous cochez les cases en modifiant le fichier. Entourez un mot de `~~` pour le barrer.
-
-```md
-- [x] Remplir les pots
-- [ ] Semer le ~~persil~~ basilic
-```
-
-## Ajouter une note de bas de page
-
-Placez `[^1]` à côté du passage à annoter. Écrivez la note sur une ligne à part dans le **même bloc**. Le lecteur pourra passer de l’un à l’autre.
-
-```md
-La menthe a levé en premier.[^1]
-
-[^1]: Les deux pots de basilic étaient à l’ombre.
-```
+`.md` · `.markdown` · `.mdown` · [`.txt` par défaut](/fr/reference/site-settings/#mise-en-page)
 
 ## Lier deux pages
 
-Pour ouvrir une page à partir d’un bloc de texte, indiquez **le texte du lien** entre crochets et **où le lien mène** entre parenthèses.
+| Destination | Markdown |
+| --- | --- |
+| Collection | `[Infos](collection: Infos)` |
+| Entrée d’une collection | `[Horaires](collection: Infos, entry: Horaires)` |
+| Entrée de la collection courante | `[Horaires](entry: Horaires)` |
+| Entrée hors collection | `[Contact](collection: root, entry: Contact)` |
+| Bloc de l’entrée courante | `[Plan](block: 02 Plan.png)` |
+| Bloc d’une autre entrée | `[Plan](entry: Horaires, block: 02 Plan.png)` |
+
+- `collection:` ou `coll:` · [nom du dossier](/fr/reference/names-and-addresses/#quel-nom-ecrire-dans-un-lien), `/` entre les sous-collections.
+- `entry:` · nom du dossier, même si `name.webt` change le titre. Le numéro est facultatif.
+- `block:` · nom du fichier. Le nom complet avec numéro et extension a priorité.
+
+### Viser un intertitre
+
+`## Accès en bus` → `#acces-en-bus`. Doublons sur la même page, tous blocs confondus → `-2`, `-3`…
+
+| Ancre | Markdown |
+| --- | --- |
+| Même page | `[Bus](#acces-en-bus)` |
+| Autre entrée | `[Bus](collection: Infos, entry: Horaires#Accès en bus)` |
+| Deuxième occurrence | `[Bus](entry: Horaires#acces-en-bus-2)` |
+
+### Adresses et e-mails
+
+| Destination | Markdown |
+| --- | --- |
+| Adresse web | `[webette](https://webette.org/fr/)` |
+| Lien automatique | `https://webette.org` |
+| Chemin depuis l’accueil | `[Contact](/contact/)` |
+| E-mail | `[Écrire](mailto:bonjour@example.org)` |
+| Lien avec infobulle | `[Plan](/plan/ "Plan du parc")` |
+
+### Options des liens
 
 ```md
-[Voir la collection](collection: Ma collection)
-
-[Lire l’entrée](collection: Ma collection, entry: Mon entrée)
+[Télécharger](block: 02 Plan.png, download: true)
+[webette](url: https://webette.org/fr/, target: _self)
 ```
 
-Dans cet exemple, le dossier `Ma collection` contient `01 Mon entrée`. webette retrouve cette entrée avec `entry: 01 Mon entrée` ou `entry: Mon entrée`. La seconde forme permet de changer le numéro sans retoucher le lien.
+| Option | Valeur |
+| --- | --- |
+| `url:` ou `href:` | Adresse classique suivie d’options |
+| `download:` | `true` ou nom du fichier téléchargé |
+| `target:` | `_self` pour l’onglet courant, `_blank` pour un nouvel onglet |
+| Attributs HTML | `title`, `class`, `id`, `rel`, `hreflang`, `referrerpolicy`, `aria-*`, `role`, `tabindex`, `data-*` |
 
-Si vous changez le [titre affiché](/fr/features/names-and-descriptions/#changer-le-titre) avec `name.webt`, gardez [le nom du dossier dans la destination](/fr/reference/names-and-addresses/#quel-nom-ecrire-dans-un-lien). Le texte entre crochets reste celui que vous écrivez.
+## Images
 
-- Pour une autre entrée de la même collection, `[Lire la suite](entry: Mon autre entrée)` suffit.
-- Pour une entrée qui se trouve directement dans le dossier du site, écrivez `[Me joindre](collection: root, entry: Ma page)`.
-- Pour un site extérieur, utilisez son adresse, par exemple `[webette](https://webette.org/)`.
+| Source | Markdown |
+| --- | --- |
+| Bloc de l’entrée | `![Plan du parc](block: 02 Plan.png)` |
+| Autre entrée | `![Plan du parc](entry: Horaires, block: 02 Plan.png)` |
+| Image externe | `![Plan du parc](https://example.org/plan.png)` |
 
-## Viser un intertitre
+[Texte de remplacement, légende et dimensions](/fr/features/images/) · [Réutiliser un bloc](/fr/features/reuse-a-block/)
 
-Vous voulez ouvrir **Mon entrée** à la ligne `## Mon intertitre` du bloc montré plus haut. Dans le texte qui contient le lien, ajoutez `#Mon intertitre` à la suite du nom de l’entrée.
+## Écrire du texte
+
+| Rendu | Markdown |
+| --- | --- |
+| **Gras** | `**Gras**` |
+| *Italique* | `*Italique*` |
+| ***Gras et italique*** | `***Gras et italique***` |
+| ~~Texte barré~~ | `~~Texte barré~~` |
+| `code` | `` `code` `` |
+| Astérisque * | `\*` |
+
+### Titres et paragraphes
+
+| Élément | Markdown |
+| --- | --- |
+| Titre, intertitre | `# Titre`, `## Intertitre`… jusqu’à `######` |
+| Paragraphe | Une ligne vide entre deux paragraphes |
+| Saut de ligne | Deux espaces ou `\` en fin de ligne |
+| Citation | `> Texte cité` |
+| Séparateur | `---` après une ligne vide |
+| Bloc de code | ```` ``` ```` ou `~~~` sur une ligne avant et après le code |
+
+## Listes et cases à cocher
+
+| Type | Markdown |
+| --- | --- |
+| Puce | `- Élément` |
+| Numéro | `1. Élément` |
+| Sous-liste | Puce alignée sous le texte du parent |
+| Tâche à faire | `- [ ] Relire` |
+| Tâche terminée | `- [x] Relire` |
+
+## Tableaux
 
 ```md
-[Aller à ce passage](collection: Ma collection, entry: Mon entrée#Mon intertitre)
+| Jour   | Ouverture | Fermeture |
+| :----- | :-------: | --------: |
+| Samedi | 9 h       | 18 h      |
 ```
 
-Le navigateur ouvre la page de l’entrée, puis se place sur l’intertitre. La fin de l’adresse, `#mon-intertitre`, repère ce passage dans la page. C’est une **ancre**.
+`:---` à gauche · `:---:` au centre · `---:` à droite · `\|` pour afficher `|`
 
-Dans la même page, le lien court `[Aller à ce passage](#mon-intertitre)` suffit.
-
-Si **Mon intertitre** revient dans un deuxième bloc de texte de l’entrée, webette lui donne l’ancre `#mon-intertitre-2`. La numérotation suit l’ordre des titres, même d’un fichier à l’autre. En déplaçant les blocs, vous risquez donc de changer le passage visé. Pour un lien à partager, donnez à chaque passage un titre distinct.
-
-Depuis une autre entrée, reprenez cette ancre complète pour viser le second intertitre.
+## Notes de bas de page
 
 ```md
-[Voir le second passage](collection: Ma collection, entry: Mon entrée#mon-intertitre-2)
+Entrée libre le dimanche.[^1]
+
+[^1]: Sauf les jours fériés.
 ```
 
-## Insérer une image
+Appel et définition dans le même bloc. Renvoi en fin de bloc.
 
-Pour afficher un autre bloc dans le texte, utilisez `block:`. Ici, `02 Photo.jpg` se trouve à côté de `01 Texte.md`.
+## Rendu dans webette
 
-```md
-![Trois pots près de la fenêtre](block: 02 Photo.jpg)
-```
+| Réglage | Par défaut |
+| --- | --- |
+| `markdown.treatTxtAsMarkdown` | `true` · `.txt` lu en Markdown |
+| `markdown.headingShift` | `0` · niveaux de titre conservés |
+| `markdown.externalLinks` | Liens externes dans un nouvel onglet |
 
-Le `!` demande d’afficher la photo. Les mots entre crochets la décrivent. Si vous retirez le `!`, ils deviennent un lien vers la photo.
+Le HTML saisi dans le texte est conservé. Les éléments générés par webette portent la classe [`webt-md`](/fr/themes/theme-assets/#cibler-le-markdown).
 
-La photo reste un bloc de l’entrée. Le thème de **Mon site** reconnaît qu’elle figure déjà dans le texte et ne la répète pas [en fin de page](/fr/features/images/#si-la-photo-apparait-deux-fois).
-
-## Si le lien ne fonctionne pas
-
-- **La page ne s’ouvre pas.** Vérifiez le nom du dossier dans la destination. Si le lien fonctionne seulement dans l’aperçu, vérifiez si l’entrée est [en brouillon](/fr/features/draft-ignore-and-unlisted/#garder-un-brouillon).
-- **La page s’ouvre au début.** Vérifiez que le texte après `#` correspond à l’intertitre. Sur une page courte, tout le passage peut déjà être visible.
-- **Vous voyez les crochets et les parenthèses.** Un exemple entouré d’accents graves s’affiche tel quel. Écrivez le lien dans le texte courant. Le [journal](/fr/reference/logging/#lire-la-derniere-operation) peut aussi signaler une destination introuvable.
+[Options Markdown](/fr/reference/site-configuration/#markdown-et-medias) · [Liens introuvables](/fr/reference/logging/)

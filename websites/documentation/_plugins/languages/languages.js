@@ -1,5 +1,5 @@
 // Pages share an address under fr/. Match headings in the order they appear.
-import { directory } from "../../_templates/assets/js/directory.js";
+import { directory, frenchSpacing } from "../../_templates/assets/js/directory.js";
 import Prism from "./vendor/prism.js";
 
 const route = ({ data }) => data.root.entry?.route ?? "/";
@@ -57,7 +57,8 @@ function formatExamples(block, { entry }) {
     if (node.type === "table") {
       // A narrow table reads down each row. Keep its header next to each value.
       const [head, ...rows] = node.children;
-      const labels = head.children.map(cell => cell.children.map(part => part.value).join("").trim());
+      const text = part => part.value ?? part.children?.map(text).join("") ?? "";
+      const labels = head.children.map(cell => text(cell).trim());
       node.data = { hProperties: { role: "table" } };
       for (const row of rows) {
         row.data = { hProperties: { role: "row" } };
@@ -95,6 +96,29 @@ function formatExamples(block, { entry }) {
   }
 }
 
+// Wait until Markdown and templates have produced the page. A file name or
+// a code sample must still copy exactly as the author wrote it.
+function typography(options) {
+  const html = options.fn(this);
+  if (!french(options)) return html;
+  let literal = 0;
+  return new HTMLRewriter()
+    .on("pre, code, kbd, samp, script, style, textarea, [lang=en]", {
+      element(el) {
+        literal++;
+        el.onEndTag(() => { literal--; });
+      },
+    })
+    .onDocument({
+      text(chunk) {
+        if (literal) return;
+        const spaced = frenchSpacing(chunk.text);
+        if (spaced !== chunk.text) chunk.replace(spaced, { html: true });
+      },
+    })
+    .transform(html);
+}
+
 function pageHeadings(page) {
   const sections = [];
   const html = page.blocks.filter(block => !block.skipRender && block.type === "markdown").map(block => block.content.html).join("\n");
@@ -113,6 +137,7 @@ export default {
   pluginId: "languages",
   transformBlock: formatExamples,
   extendTemplates(hb) {
+    hb.registerHelper("typography", typography);
     hb.registerHelper("say", (en, fr, options) => french(options) ? fr : en);
     hb.registerHelper("address", (language, options) => address(route(options), language));
     hb.registerHelper("home", options => ["/", "/fr/"].includes(route(options)));
@@ -131,8 +156,8 @@ export default {
       const section = sections.find(s => s.route === current ||
         s.groups.some(group => group.pages.some(p => p.route === current)));
       const group = section?.groups.find(g => g.pages.some(p => p.route === current));
-      // Keep lessons together. Standalone articles follow their section’s reading order.
-      const pages = section?.groups.filter(g => !!g.course === !!group?.course).flatMap(g => g.pages) ?? [];
+      // Only a course has a reading order. Other topics stand on their own.
+      const pages = group?.pages ?? [];
       const index = pages.findIndex(page => page.route === current);
       const entry = options.data.root.entry;
       let headings = [];
@@ -149,11 +174,14 @@ export default {
       }
       const result = {
         sections, section, current, headings,
+        courses: sections.filter(s => s.course),
+        topics: sections.filter(s => !s.course),
         terms: entry?.slug === "glossary"
           ? headings.filter(h => h.sub).sort((a, b) => a.heading.localeCompare(b.heading, lang))
           : undefined,
         course: group?.course, number: index + 1, total: pages.length,
-        prev: pages[index - 1], next: index >= 0 ? pages[index + 1] : undefined,
+        prev: group?.course && pages[index - 1], next: group?.course && pages[index + 1],
+        related: !group?.course && pages.filter(p => p.route !== current),
       };
       pagesByRoute.set(current, result);
       return result;

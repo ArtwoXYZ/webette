@@ -1,42 +1,29 @@
-# Organiser le menu et les index
+# Accueil et index de collection
 
-Le **menu** donne accès aux différentes parties du site. L’**[index d’une collection](/fr/reference/glossary/#index)** est la page où l’on retrouve ses entrées.
-
-Par exemple, dans un portfolio, le menu peut contenir un lien « Projets ». La page qui s’ouvre quand on suit ce lien présente la collection et liste les projets.
+L’**[index](/fr/reference/glossary/#index)** du site est sa page d’accueil. Celui d’une collection présente ses entrées. webette crée ces pages même si vous n’avez écrit aucun texte pour les présenter.
 
 ## Présenter une collection
 
-Pour ajouter une introduction au-dessus de la liste, créez un dossier nommé `index` **dans** la collection. Placez-y un bloc de texte.
+| Où placer les blocs | Page concernée |
+| --- | --- |
+| `index/` dans le dossier du site | Accueil |
+| `index/` dans une collection | Index de cette collection |
+| `index/` dans une sous-collection | Index de cette sous-collection |
 
-<figure class="example">
-  <div class="files"><b>Ma collection</b><span class="folder new">index</span><span class="inside">01 Introduction.md</span><span class="folder">01 Mon entrée</span></div>
-  <div class="paper"><b>Ma collection</b><span>Je raconte ici ce que je fais pousser dans ma cuisine.</span><span class="sample-link">Mon entrée</span></div>
-  <figcaption>Le dossier index apporte du contenu à la page de la collection. Il n’ajoute aucune entrée à la liste.</figcaption>
-</figure>
-
-Le texte de `01 Introduction.md` dans cet exemple est le suivant.
+Pour un texte de présentation au-dessus d’une liste, placez le texte dans `index/01 Introduction.md` **dans la collection**. Le [layout d’index](/fr/reference/template-context/#index-et-tags) choisit où afficher ces blocs par rapport aux entrées.
 
 ```md
-Je raconte ici ce que je fais pousser dans ma cuisine.
+Les horaires sont indiqués en heure locale.
 ```
 
-Le nom `index` est réservé. Au premier niveau du site, ce dossier fournit les blocs de l’accueil. Dans une collection, il fournit les blocs de son index. C’est le [thème](/fr/reference/glossary/#theme) qui décide où les afficher.
+Un texte placé directement parmi les dossiers d’entrées transforme la collection en [une seule entrée](/fr/features/site-folders/#une-seule-page-au-lieu-de-plusieurs).
 
-> [!CHECK]
-> La liste a disparu ? Un bloc de texte posé directement dans le dossier de la collection peut en faire une entrée. Déplacez le bloc dans son sous-dossier `index`.
+## Ordre et visibilité des entrées
 
-## Choisir les liens du menu
+- Les [numéros des dossiers](/fr/reference/names-and-addresses/#ordre-de-lecture) déterminent l’ordre avec le tri par nom.
+- `name.webt` change le [titre affiché](/fr/features/names-and-descriptions/) sans modifier l’adresse.
+- [`unlisted.webt`](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse) retire une entrée de la liste automatique. Sa page reste accessible.
 
-Avec un menu automatique, webette part de l’organisation du site. Le thème choisit combien de niveaux montrer.
+## Modifier le menu ou la mise en page
 
-- Pour ajouter une page au premier niveau, placez le dossier de l’entrée à côté de vos collections.
-- Pour afficher un autre titre, donnez à l’entrée ou à la collection un [fichier name.webt](/fr/features/names-and-descriptions/#changer-le-titre).
-- Pour garder une entrée accessible par son adresse tout en la retirant des listes, utilisez [unlisted.webt](/fr/features/draft-ignore-and-unlisted/#partager-une-page-par-son-adresse).
-
-## Choisir soi-même l’ordre des liens
-
-Par défaut, le numéro au début du nom d’un dossier fixe sa position dans la liste. Par exemple, `01 Mon entrée` précède `02 Mon autre entrée`.
-
-Si le thème propose un menu écrit à la main, c’est son [plan de navigation](/fr/reference/navigation-plans/) qui définit les liens et leur ordre. Une autre possibilité consiste à réunir quelques liens choisis dans un bloc de texte.
-
-Une entrée marquée `unlisted.webt` disparaît aussi d’un plan manuel, sauf si le plan [autorise les entrées non listées](/fr/reference/navigation-plans/#options-et-filtres). Les liens que vous écrivez dans un bloc de texte restent en place.
+Le [menu](/fr/cookbook/make-a-reading-list/) peut être commun à plusieurs pages. Le [layout d’accueil](/fr/cookbook/change-the-home-page/) permet de modifier uniquement la présentation de l’index du site.

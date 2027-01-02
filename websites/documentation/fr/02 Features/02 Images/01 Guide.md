@@ -1,62 +1,38 @@
-# Ajouter une photo
+# Images et légendes
 
-Pour ajouter une photo à une [entrée](/fr/reference/glossary/#entree), placez le fichier image dans son dossier. Vous pouvez lui donner sa propre place parmi les blocs ou l’insérer au milieu d’un texte.
+Placez le fichier dans le dossier de l’entrée ou de l’index. Il forme un **bloc image**. Son numéro détermine sa position parmi les autres blocs avec le [tri par nom](/fr/reference/names-and-addresses/#ordre-de-lecture).
 
-<figure class="example">
-  <div class="files"><b>01 Mon entrée</b><span>01 Texte.md</span><span class="new">02 Photo.jpg</span></div>
-  <div class="paper"><b>Mon entrée</b><span>J’ai réservé un coin de la cuisine pour mes semis.</span><span class="photo" role="img" aria-label="Illustration de trois pots près de la fenêtre"></span></div>
-  <figcaption>Le thème de cet exemple affiche les blocs dans l’ordre des fichiers. La photo arrive après le texte.</figcaption>
-</figure>
+## Placer l’image dans le texte
 
-Pour une photo qui s’affiche seule, le [thème](/fr/reference/glossary/#theme) choisit le texte de remplacement. Celui de **Mon site** reprend le nom du bloc. Avec `02 Trois pots près de la fenêtre.jpg`, il fournit « Trois pots près de la fenêtre » aux lecteurs d’écran.
-
-Pour choisir ce texte sans renommer `02 Photo.jpg`, placez l’image dans un bloc de texte.
-
-## Placer la photo dans le texte
-
-Supposons que vous préfériez voir la photo entre deux paragraphes. Gardez les deux fichiers à leur place. Dans `01 Texte.md`, insérez une ligne qui commence par `!` à l’endroit voulu.
+Dans un bloc Markdown, écrivez `![description](block: nom du fichier)` à l’endroit choisi. Reprenez le nom du fichier, numéro et extension compris. Les crochets contiennent le texte alternatif, destiné aux personnes qui ne voient pas l’image.
 
 ```md
-J’ai réservé un coin de la cuisine pour mes semis.
-
-![Trois pots près de la fenêtre](block: 02 Photo.jpg)
-
-La lumière y entre dès le matin.
+![Des fauteuils jaunes autour d’une table ronde](block: 02 Le salon jaune.webp)
 ```
 
-Entre crochets, décrivez ce que montre la photo pour les personnes qui ne la voient pas. Après `block:`, reprenez le nom du fichier de l’image, avec son numéro et son extension.
+Sans `!`, vous obtenez un lien vers l’image. Pour [réutiliser une image d’une autre entrée](/fr/features/reuse-a-block/#dans-un-texte), ajoutez sa provenance avant `block:`.
 
 ## Ajouter une légende
 
-Le texte entre crochets sert de remplacement à l’image. Une légende, elle, est visible à côté de la photo. Remplacez la ligne de l’image par celle-ci.
+`figure: true` regroupe l’image et sa légende. `caption:` fournit le texte visible.
 
 ```md
-![Trois pots près de la fenêtre](block: 02 Photo.jpg, figure: true, caption: Jour 1)
+![Des fauteuils jaunes autour d’une table ronde](block: 02 Le salon jaune.webp, figure: true, caption: Carte postale de 1964.)
 ```
 
-`figure: true` réunit la photo et la légende. Le texte après `caption:` s’affiche sous la photo dans un thème classique.
-
-<figure class="example">
-  <div class="files"><b>01 Mon entrée</b><span class="new">01 Texte.md</span><span>02 Photo.jpg</span></div>
-  <div class="paper"><b>Mon entrée</b><span>J’ai réservé un coin de la cuisine pour mes semis.</span><span class="photo" role="img" aria-label="Trois pots près de la fenêtre"></span><small>Jour 1</small><span>La lumière y entre dès le matin.</span></div>
-  <figcaption>Le fichier image n’a pas bougé. C’est le bloc de texte qui indique où placer la photo et quelle légende afficher.</figcaption>
-</figure>
+Une virgule suivie d’un nom d’option et de `:` commence une autre option. Utilisez `%2C` pour conserver cette virgule dans la légende.
 
 ## Choisir une taille
 
-Si votre site produit plusieurs tailles d’image, vous pouvez demander une version plus petite dans le texte.
+| Option | Résultat |
+| --- | --- |
+| `variant: default` | Image d’origine |
+| `variant: small`, `medium` ou `large` | Variante demandée si elle a été [générée](/fr/reference/media-settings/#images) |
+| `sizes:` | Place prévue pour l’image, transmise au navigateur |
+| `loading: lazy` | Permet au navigateur de différer le chargement |
 
-```md
-![Trois pots près de la fenêtre](block: 02 Photo.jpg, variant: small, figure: true, caption: Jour 1, le matin)
-```
+Une taille absente peut donner l’original. Même si vous affichez une petite variante, l’original peut être copié sur le site. Retirez les coordonnées GPS des photos avant publication si vous souhaitez les garder privées.
 
-Ici, `variant: small` choisit la taille et la légende reste « Jour 1, le matin ». Une virgule sépare deux options seulement si elle est suivie d’un mot puis de `:`. Pour écrire « Jour 1, vue : face », utilisez `caption: Jour 1%2C vue : face`.
+## Si l’image apparaît deux fois
 
-Les tailles disponibles dépendent des [réglages des images](/fr/reference/media-settings/#images). Les noms prévus sont `small`, `medium`, `large` et `default`. Une taille manquante peut donner l’image d’origine.
-
-> [!NOTE]
-> Choisir une petite image change l’affichage. webette peut aussi envoyer l’original avec le site. Si l’appareil a enregistré la position GPS et que vous souhaitez la garder privée, [retirez-la de la photo utilisée dans le site](/fr/reference/media-settings/#comprendre-un-resultat-inattendu) avant de publier.
-
-## Si la photo apparaît deux fois
-
-Si vous voyez la photo entre les paragraphes **et** après le texte, le thème affiche tous les blocs, y compris ceux que vous avez déjà intégrés au texte. La correction se fait dans le [template qui affiche les images](/fr/developers/media-in-templates/#afficher-une-photo-une-seule-fois).
+Quand le thème affiche à la fois le texte et tous les blocs image, il peut répéter une image déjà insérée. Le [template des médias](/fr/developers/media-in-templates/#afficher-une-image-une-seule-fois) peut l’écarter avec `content.meta.renderedInline`.

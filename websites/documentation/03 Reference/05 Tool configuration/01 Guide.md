@@ -1,20 +1,64 @@
-# Tool configuration
+# webette.tool.ts
 
-`webette.tool.ts` supplies shared values for sites built with one installation. For templates, plugins and sorting on a single site, open [webette.config.ts](/reference/site-configuration/#minimal-file).
-
-To change the preview port for one site, use [site settings](/reference/site-settings/#preview). For one run, use the [CLI’s `--port` option](/reference/command-line/#start-a-preview). Change `webette.tool.ts` to set the default port across sites.
+`webette.tool.ts` sets shared options for sites built with this installation. For a single site, use [console settings](/reference/site-settings/) or [`webette.config.ts`](/reference/site-configuration/).
 
 ## Which file loads?
 
-If set, `WEBETTE_TOOL_CONFIG` selects the file. Give an absolute path or a path relative to the terminal’s working directory. Otherwise, the engine looks for `webette.tool.ts` in this order.
+`WEBETTE_TOOL_CONFIG` selects a specific file by absolute path or a path relative to the launch directory. Otherwise, the engine looks for `webette.tool.ts` in this order.
 
-1. The tool folder, if the caller specified one.
-2. The current working directory of the process.
-3. The engine package.
+1. Tool folder, if provided by the caller
+2. Directory where webette was started
+3. Engine package
 
-If no file is found, the engine uses its defaults. Selecting a site in the webette console leaves the app’s working directory unchanged. The console doesn’t show the path to `webette.tool.ts`. To specify a particular file, set `WEBETTE_TOOL_CONFIG` to its absolute path before launching webette.
+The first matching file must export a default object. Missing keys retain internal defaults. Switching sites in the app leaves the launch directory unchanged.
 
-The first file found must provide an object as its default export. Missing keys inherit the engine’s built-in defaults. This example selects a free port and English logs.
+## Logging
+
+| `logging` | Values | Internal default |
+| --- | --- | --- |
+| `level` | `debug`, `info`, `warn`, `error` | `info` |
+| `locale` | `en`, `fr` · `WEBETTE_LANG` takes priority | System language |
+| `dirName` | Folder for the [log](/reference/logging/) and local model in the site | `.webette` |
+
+## Serve
+
+| Key in `serve` | Built-in value and effect |
+| --- | --- |
+| `port` | `4174`. Use `0` to pick a free port. |
+| `liveReloadIntervalMs` | `1000`. Maximum wait before the next check. A successful build refreshes the page immediately. |
+| `watcherDebounceMs` | `150`. Delay in milliseconds to group several quick saves. |
+
+### Why is the port 4173?
+
+The file supplied in the repository overrides internal defaults with `port: 4173`, `watcherDebounceMs: 300` and `overwrite: "replace-files"`. Site settings and `--port` take precedence.
+
+## Build and existing files
+
+`build.outputDirName` defaults to `"_public"`. Use a folder separate from `logging.dirName` and keep source files out of it.
+
+| `build.overwrite` | If the output folder exists |
+| --- | --- |
+| `"none"` | Refuse to replace it. |
+| `"replace-all"` | Built-in default. Prepare the new version alongside it, then switch folders on success. |
+| `"replace-files"` | Update files in place after rendering and remove obsolete output. |
+
+**Test** uses a temporary folder even with `"none"`. **Publish** uses the last build.
+
+## Other build options
+
+| `build` | Default | Effect |
+| --- | --- | --- |
+| `includeDrafts` | `true` | Drafts in previews only |
+| `generateIndex` | `true` | Automatic indexes |
+| `prettyPrint` | `true` | Indented HTML |
+| `protectAssets` | `true` | Index page in media folders. Individual files remain accessible |
+| `writeHtaccess`, `writeNginxSample` | `false` | [Apache and Nginx files](/features/sitemap-and-server-settings/#server-files) |
+| `exportModel.only` | `false` | Export only the model |
+| `readContent` | `true` | When `false`, export the structure only, without reading block contents |
+
+A [model-only export](/reference/command-line/#export-data) preserves existing pages. Before changing `logging.dirName`, keep the [history](/reference/model-and-history/) and the last build’s file record.
+
+## Configuration example
 
 ```ts
 export default {
@@ -29,46 +73,3 @@ export default {
   },
 };
 ```
-
-## Logging
-
-`logging.dirName` names the folder for [logs](/reference/logging/#log-file) inside each site. `level` sets the minimum severity, in ascending order `debug`, `info`, `warn`, `error`. The built-in level is `info`.
-
-`locale` accepts `en` or `fr` and otherwise follows the system language. `WEBETTE_LANG` takes priority.
-
-## Serve
-
-| Key in `serve` | Built-in value and effect |
-| --- | --- |
-| `port` | `4174`. Use `0` to pick a free port. |
-| `liveReloadIntervalMs` | `1000`. Maximum wait before the next check. A successful build refreshes the page immediately. |
-| `watcherDebounceMs` | `150`. Delay in milliseconds to group several quick saves. |
-
-`build.includeDrafts` defaults to `true` and only affects the preview. [Flags for serve](/reference/command-line/#start-a-preview) can override this for one session.
-
-## Build and existing files
-
-`build.outputDirName` defaults to `"_public"`. Dedicate two separate folders to the build output and the log. Keep originals elsewhere.
-
-| `build.overwrite` | If the output folder exists |
-| --- | --- |
-| `"none"` | Refuse to replace it. |
-| `"replace-all"` | Built-in default. Prepare the new version alongside it, then switch folders on success. |
-| `"replace-files"` | Update files in place after rendering and remove obsolete output. Previews also use this mode. |
-
-[Plugins that create output](/reference/write-a-plugin/#ongeneratepages) must register their files to keep them through cleanup.
-
-These choices apply to local build output. In the app, [Prepare a copy](/cookbook/publish-a-folder/#prepare-a-copy) creates a new subfolder. The [`buildPublic` function](/reference/command-line/#prepare-a-public-copy-with-bun) requires a destination that doesn’t exist yet.
-
-## Other build options
-
-- `generateIndex`, `prettyPrint` and `protectAssets` are on by default. They create indexes, format HTML and hide asset directory listings. A file remains accessible by its URL.
-- `writeHtaccess` and `writeNginxSample` are off in the built-in defaults. They produce [server configuration files](/features/sitemap-and-server-settings/#server-files).
-- `includeDrafts` controls the preview. Even with `true`, a build outside preview mode leaves out drafts.
-- By default `exportModel.only` is `false` and `readContent` is `true`. With `exportModel.only: true` the build stops after exporting the model. Setting `readContent: false` also forces a model-only export, this time without block content. Both leave existing HTML in place. [Compare the CLI options](/reference/command-line/#export-data).
-
-## Why is the port 4173?
-
-In a clone, [the repository’s tool file](https://tangled.org/artwo.xyz/webette/blob/main/packages/engine/webette.tool.ts) selects `4173`, a `300` ms delay for grouping edits and `replace-files`. It enables both server files.
-
-[App settings](/reference/site-settings/#where-are-my-choices-saved) can override the corresponding values for one site. [CLI](/reference/glossary/#cli) flags take precedence for one command.

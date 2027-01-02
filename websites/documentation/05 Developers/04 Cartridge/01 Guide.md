@@ -1,47 +1,33 @@
 # Create a cartridge
 
-A [cartridge](/reference/glossary/#cartridge) gives someone **an editable site**. It contains the text, the [theme](/reference/glossary/#theme) and the plugins that the theme needs. To let people read the site online, use a [copy prepared for hosting](/cookbook/publish-a-folder/#prepare-a-copy).
+A **[cartridge](/reference/glossary/#cartridge)** is a ZIP file containing a website that’s ready to edit. Everyone who inserts it in the webette console gets their own copy of the site.
+
+You’ll make one with the text and theme from **My site** and the [reading time plugin](/developers/plugin/#test-the-plugin) from the previous lesson. You’ll also write a short guide to changing the welcome message.
 
 ## Prepare the folder
 
-You’ve just [tested the reading time plugin](/developers/plugin/#test-the-plugin) in `my-site`. Keep this original. In `work`, duplicate the folder and name the copy **`my-site-share`**.
+Create a folder outside `my-site` for the files you want to share. We’ll call it `my-site-share` in this example.
 
-<figure class="walk">
-  <ol>
-    <li><b>my-site</b>Your work<small>Keep this original</small></li>
-    <li><b>my-site-share</b>The copy you prepare<small>Source for the ZIP</small></li>
-    <li><b>my-site-copy</b>The recipient’s site<small>Created in the final test</small></li>
-  </ol>
-  <figcaption>The three folders sit side by side in work. Only my-site-share goes into the cartridge.</figcaption>
+In `my-site`, select the folders `index`, `My collection`, `_templates` and `_plugins` along with the file `webette.config.ts`. Copy them into `my-site-share`.
+
+<figure class="example">
+  <div class="files"><b>my-site</b><span class="folder">index</span><span class="folder">My collection</span><span class="folder">_templates</span><span class="folder">_plugins</span><span>webette.config.ts</span><span class="folder">_public</span><span class="folder">.webette</span></div>
+  <div class="files"><b>my-site-share</b><span class="folder new">index</span><span class="folder new">My collection</span><span class="folder new">_templates</span><span class="folder new">_plugins</span><span class="new">webette.config.ts</span></div>
+  <figcaption>webette can recreate the pages in <code>_public</code> and the working files in <code>.webette</code> on the other computer.</figcaption>
 </figure>
 
 > [!WARNING]
-> The recipient will get **even your drafts**. In `my-site-share`, remove private entries with all their blocks, along with notes and photos you want to keep to yourself. Marking an entry as a draft leaves all its files in the ZIP.
+> A cartridge includes files that visitors to your website never see. If you added any drafts or personal photos, remove them from `my-site-share` before you continue.
 
-If you customized the site in the app, check [which settings to share](/reference/site-settings/#where-are-my-choices-saved). Remove `webette.settings.json` from the copy. Keep the theme and plugin in place.
-
-Add the following files to `my-site-share`. Make all further edits in this copy. Run both commands from the [`webette` repository](/developers/first-site/#install-the-engine) in `work`.
-
-```text
-my-site-share/
-├── _starter/
-│   ├── manifest.json
-│   └── label.png
-├── _guide/
-│   └── en/
-│       └── 01 Welcome.md
-├── README.md
-├── LICENSE.txt
-└── NOTICE.txt
-```
+Make the following changes in `my-site-share`. Keep `webette.config.ts` as it is. It already tells webette where to find the theme and plugin.
 
 ## Describe the cartridge
 
-Create `_starter`. Save [the sample label](/assets/downloads/label-plugin-en.png) in this folder as `label.png`. For your own label, take a screenshot of your site, ideally 880 × 580 pixels.
+The console uses two files in `_starter` to introduce your cartridge. One provides the picture for the label. The other describes the cartridge.
 
-The **[manifest](/reference/glossary/#manifest)** describes the cartridge. The app displays `name` on the label. The site keeps its own `title`.
-
-This site uses the `reading-time` plugin, so choose format 2 and list its ID under `plugins`.
+1. In `my-site-share`, create a folder called `_starter`.
+2. <a href="/assets/downloads/label-plugin-en.png" download="label.png">Download the label image</a> and put `label.png` in `_starter`.
+3. Next to `label.png`, create the cartridge **[manifest](/reference/glossary/#manifest)**. Name it `manifest.json` and copy the following text into it.
 
 **`_starter/manifest.json`**
 
@@ -64,19 +50,19 @@ This site uses the `reading-time` plugin, so choose format 2 and list its ID und
 }
 ```
 
-`webette` is the **minimum engine version** you’ve verified the cartridge with. Run `bun run packages/engine/src/cli.ts --version` to see the version in the repository. Copy the three numbers without the `v`. **Webette Nightly** has a separate four-part version for the app.
+| In the manifest | In webette |
+| --- | --- |
+| `name` | **My site with a plugin** appears on the label. |
+| `id` | The console suggests `my-site` for the new folder. You can change this name. |
+| `title` | The home page keeps its title, **My site**. |
 
-For a site with just the text, pictures and theme from the templates lesson, use [format 1](/reference/cartridge-format/#choose-a-format). If you’ve also added a browser script or an MP3, [check the limits of both formats](/reference/cartridge-format/#share-a-site-without-plugins). Adjust the ID, author, titles and licenses to match the files you share.
+We’ve used [format 2](/reference/cartridge-format/#choose-a-format) because **My site** has a plugin. In `webette.config.ts`, you gave the path to `reading-time.js`. In the manifest, give just the plugin ID, `reading-time`.
 
 ## Guide the first edit
 
-The README is visible in the extracted folder. For this exercise, also copy `LICENSE` and `NOTICE` from the webette repository into `my-site-share`, renaming them `LICENSE.txt` and `NOTICE.txt`.
+Every cartridge needs a `README.md` that explains how to use the site. Leave the [plugin README](/developers/plugin/#describe-the-plugin) you already wrote in `_plugins/reading-time`.
 
-Append the address of the referenced `LICENSING.md` file to `NOTICE.txt` so recipients can look up the licenses without a copy of the repository.
-
-```text
-https://tangled.org/artwo.xyz/webette/blob/main/LICENSING.md
-```
+In `my-site-share`, create a **new** `README.md` next to `webette.config.ts`.
 
 **`README.md`**
 
@@ -94,7 +80,11 @@ under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 [Manual](https://doc.webette.org/)
 ```
 
-The app displays each page in `_guide` under **Settings → Site guide**. The first heading names the page. Write the rest in plain text. The guide stays in the project when you publish your site.
+To include the licenses for this example, download <a href="/assets/downloads/LICENSE.txt" download="LICENSE.txt">LICENSE.txt</a> and <a href="/assets/downloads/NOTICE.txt" download="NOTICE.txt">NOTICE.txt</a>. Put both files next to `README.md`.
+
+You can also offer a [site guide](/reference/cartridge-format/#site-guide) in the console. The first page will explain how to change the welcome message.
+
+In `my-site-share`, create a folder called `_guide` with a subfolder called `en` for pages in English. Create `01 Welcome.md` in `en`.
 
 **`_guide/en/01 Welcome.md`**
 
@@ -107,47 +97,89 @@ Replace the first sentence and save.
 Check your new sentence in the browser.
 ```
 
-You can add [another page or a translation](/reference/cartridge-format/#site-guide).
-
-## Check the configuration
-
-If you followed the [plugin lesson](/developers/plugin/#enable-the-plugin), your `webette.config.ts` is ready. Check these three things before sharing another site.
-
-1. After `export default`, write a JSON object with double quotes around keys and strings. The app can then read the settings without executing the file.
-2. Match `site.title` and `site.lang` to the manifest. List the plugins in the same order. Here the configuration path `_plugins/reading-time/reading-time.js` corresponds to the ID `reading-time` in the manifest.
-3. Check your theme files. With `"root": "_templates"` and `"layout": "layout/entry.hbs"`, the ZIP must include `_templates/layout/entry.hbs`.
-
-If you need a starting point, this command reads the manifest and prints a sample configuration. It leaves your files untouched.
-
-```sh
-bun run scripts/pack-cartridge.ts ../my-site-share --config
-```
-
-You can choose [your own template names, image sizes and plugin settings](/reference/cartridge-format/#site-configuration).
+<figure class="locations">
+  <div><span class="folder">index</span><span>01 Welcome.md</span><em>The welcome message visitors read on your site</em></div>
+  <div><span class="folder">_guide</span><span class="folder">en</span><span>01 Welcome.md</span><em>Instructions for editing it, under Settings → Site guide</em></div>
+</figure>
 
 ## Create the ZIP
 
-```sh
-bun run scripts/pack-cartridge.ts ../my-site-share ../my-site-share.zip
+<details>
+  <summary>Check the locations of all 18 files in this example</summary>
+
+```text
+my-site-share/
+├── index/
+│   └── 01 Welcome.md
+├── My collection/
+│   └── 01 My entry/
+│       └── 01 Text.md
+├── _templates/
+│   ├── assets/
+│   │   └── style.css
+│   ├── layout/
+│   │   ├── entry.hbs
+│   │   ├── index.hbs
+│   │   ├── not-found.hbs
+│   │   └── access-forbidden.hbs
+│   ├── partial/
+│   │   └── blocks.hbs
+│   └── wrapper/
+│       └── wrapper.hbs
+├── _plugins/
+│   └── reading-time/
+│       ├── README.md
+│       └── reading-time.js
+├── webette.config.ts
+├── _starter/
+│   ├── label.png
+│   └── manifest.json
+├── README.md
+├── LICENSE.txt
+├── NOTICE.txt
+└── _guide/
+    └── en/
+        └── 01 Welcome.md
 ```
 
-The script checks your configuration and each [plugin README header](/developers/plugin/#describe-the-plugin). It then tests the ZIP with the app’s cartridge reader without running any plugins.
+</details>
 
-The command creates `my-site-share.zip` in `work`. If that ZIP already exists, change the name in the last argument.
+Go back to the terminal in the [`webette` folder](/developers/first-site/#install-the-engine). Replace the two paths in quotes in the command below.
 
-The script skips `_public` folders, names starting with a dot and names ending in `.log`. It rejects `webette.settings.json` at the top level. If you chose a different output folder, remove it from the copy yourself.
+- The first path points to the `my-site-share` folder you just prepared.
+- The second tells webette where to create `my-site-share.zip`. Choose a new filename outside that folder.
 
-**Before sharing the ZIP**, open it and inspect its contents. Look for `_templates`, `_plugins/reading-time` and the blocks to edit. Check the files the theme never displays too.
+```sh
+bun run scripts/pack-cartridge.ts "/path/to/my-site-share" "/path/to/my-site-share.zip"
+```
 
-[Diagnose a rejected cartridge](/reference/cartridge-format/#rejected-zip).
+webette checks the site configuration, theme and plugin files. If something goes wrong, the terminal shows [why webette couldn’t create the ZIP](/reference/cartridge-format/#rejected-zip).
 
-## Test it as a recipient
+If everything works, you’ll see **My site with a plugin**, then `18 files` and the path to the ZIP. Open it to check what you’ll send. You should see `webette.config.ts` right away.
 
-1. In Webette Nightly choose **Folder → Insert a cartridge…**. Select `my-site-share.zip` and press **Insert**.
-2. Check that the list includes `reading-time`. Plugins run on your computer. If you know and trust all the code in the cartridge, choose **Trust cartridge**. Otherwise choose **Eject**.
-3. Name the folder `my-site-copy` and press **Choose location…**. Open **Settings → Site guide** and follow the instructions for the first edit.
-4. Under **Test → Website → My collection → My entry**, check that the reading time appears. Also check that the welcome message in `my-site` stayed the same.
+## Try the cartridge
 
-![The confirmation screen lists the reading-time plugin and offers Eject and Trust cartridge.](block: 02 Trust.jpg)
+To try your cartridge, you’ll need [Webette Nightly](/features/console/#install-webette-nightly). In the console, choose **Folder → Insert a cartridge…** and select the ZIP you just created.
 
-Share the ZIP you checked to distribute the cartridge. To share the plugin alone, [package its folder separately](/reference/write-a-plugin/#distribute-a-plugin).
+The label shows **My entry** and the name **My site with a plugin**. Press **Insert**. The console shows which plugin will run on your computer.
+
+![The cartridge is called My site with a plugin. The console lists reading-time under Included plugins.](block: 02 Trust.jpg)
+
+You wrote `reading-time` in the previous lesson, so choose **Trust cartridge** for this ZIP. If you receive a cartridge from an unknown source, choose **Eject**.
+
+Change the suggested folder name to `my-site-copy`. Press **Choose location…** and choose where to create the new site.
+
+1. Open **Settings → Site guide**. Choose **Change the welcome message** to read the instructions you just wrote.
+2. Follow them to replace “Welcome to my site.” with “Welcome to my copy.” Check that the new sentence appears in your browser.
+3. Open **My collection**, then **My entry**. Look for **1 min read** under the title to check that the plugin works.
+
+Now open `index/01 Welcome.md` in your original `my-site` folder. It still says “Welcome to my site.”
+
+<details>
+  <summary>Check the draft labels too</summary>
+
+In `my-site-copy`, add an empty `draft.webt` file to `My collection/01 My entry`. With **Test** running, look for **Draft** in the list of entries and at the top of **My entry**. Remove the file and check that both labels disappear.
+
+</details>
+
+Your cartridge is ready! You can send `my-site-share.zip` to someone or [download the manual’s cartridge (ZIP)](/assets/downloads/my-site-plugin.zip) to compare it with yours.

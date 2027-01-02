@@ -1,1 +1,1 @@
-Read the braces in a template and see which data and helpers webette adds to Handlebars.
+Entry fields, loops over collections and blocks, conditions and partials.

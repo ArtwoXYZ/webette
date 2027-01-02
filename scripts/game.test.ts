@@ -98,6 +98,21 @@ test("Test shows the source and disconnected scenes, then follows a file edit an
   expect(home()).toContain("showSceneMap");
 });
 
+test("the title marks a draft story and Build keeps the last playable version", async () => {
+  using site = game({ "index/01 Station/01 Arrival.txt": "Here\n@end Home" });
+  await site.build();
+  const published = site.read("index.html");
+  site.write("index/draft.webt");
+  await using preview = await site.preview();
+  await preview.render();
+  expect(preview.read("index.html")).toContain('data-copy="draft">Brouillon');
+  await expect(site.build()).rejects.toThrow("index/draft.webt");
+  expect(site.read("index.html")).toBe(published);
+  rmSync(join(site.root, "index/draft.webt"));
+  await preview.render();
+  expect(preview.read("index.html")).not.toContain('data-copy="draft"');
+});
+
 test("the author gets the source of a mistake and the last working build stays playable", async () => {
   const file = "index/01 Pier/01 Night.txt";
   using site = game({ [file]: "Here\n@end Home" });

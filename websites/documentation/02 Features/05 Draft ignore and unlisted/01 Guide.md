@@ -1,61 +1,31 @@
 # Drafts and visibility
 
-You’ve written an [entry](/reference/glossary/#entry). Is the page ready to publish? Should it appear in the collection listing? Should readers see all the photos?
+To leave a page out of the next build, add `draft.webt` to the entry folder. To keep it available by address, use `unlisted.webt`.
 
 ## Choose a file
 
-`draft.webt` and `unlisted.webt` affect the whole entry. With `ignore.webt`, you can leave out a single block.
+| File in the entry | Page built | Effect |
+| --- | --- | --- |
+| Empty `draft.webt` | No | Entry appears in the preview when drafts are enabled |
+| Empty `unlisted.webt` | Yes | Entry stays out of automatic lists, the sitemap and the public model |
+| `ignore.webt` with a list of names | Yes | Named blocks are skipped in the usual display |
 
-| What you want | In the entry folder |
-| --- | --- |
-| Save the page for later | Create an empty `draft.webt` file. |
-| Publish the page without listing it | Create an empty `unlisted.webt` file. |
-| Hide the photo block but keep using the image elsewhere | List the file in [`ignore.webt`](#leave-out-a-block). An image embedded in text can still appear. |
-
-> [!WARNING]
-> To keep every entry in a collection in draft, put `draft.webt` **in each entry**. A single file at the top of the collection leaves its entries public. The collection index can also have content of its own.
+Remove the file to reverse its effect. For a live site, [build and publish again](/cookbook/publishing/). Check deletions on the server.
 
 ## Keep a draft
 
-With `draft.webt`, you can still open the entry in the preview when [drafts are included](/reference/site-settings/#preview). When you press **Build**, webette leaves out the entry. Even with the address, a visitor won’t be able to open its page in the new version of the site.
+[Show drafts in the preview](/reference/site-settings/#preview) applies to **Test**. The theme can mark drafts with `entry.isDraft`. **Build** always leaves them out.
 
-Remove `draft.webt` when the entry is ready. Publish the site again to make the page available.
-
-> [!WARNING]
-> If an earlier version of this entry is already online, marking your local copy as a draft leaves the old page on the server. Check which files will be removed when you next publish.
+To keep a whole collection in draft, add `draft.webt` **to every entry**. One marker in the collection folder has no effect on its entries. Its `index` content can have its own marker.
 
 ## Share a page by address
 
-In this example, both entries are published. You want to keep the second page online and remove its link from the list.
+An unlisted entry is still **public**. Anyone with the address can open the page. Links you wrote in text blocks still work.
 
-<figure class="example assembly">
-  <label><input type="checkbox"> Add unlisted.webt to “My other entry”</label>
-  <div class="paper"><b>My collection</b><span class="sample-link">My entry</span><span class="sample-link listed">My other entry</span></div>
-  <div class="paper"><b>My other entry</b><span>My seedlings have their first leaves.</span></div>
-  <figcaption aria-live="polite"><span class="listed">The list shows both entries.</span><span class="extra">The second link has disappeared.</span> You can still open “My other entry” either way.</figcaption>
-</figure>
-
-Try this with an entry that’s already public. Open it in the preview and copy its address. Add an empty `unlisted.webt` file to the entry folder. The link disappears from the list.
-
-Paste the address into your browser. The page still opens. To put the link back in the listing, remove `unlisted.webt`.
-
-After publishing, share the page’s address on your live site. The preview address only works on your computer.
-
-> [!WARNING]
-> This page is public. Anyone with the address can pass it on. Links you wrote in the text still work too.
-
-[What happens if I put this file in a whole collection?](/reference/webette-files/#unlisted-webt)
+In a collection, [`unlisted.webt`](/reference/webette-files/#unlisted-webt) also applies to nested collections and their entries. The index displays the access denied page.
 
 ## Leave out a block
 
-Your entry contains `01 Text.md` and `02 Photo.jpg`. To show just the text on the page, create `ignore.webt` next to those two files. Write the full name of the photo in it.
+Write one name per line in `ignore.webt`, including the number and extension. For instance, `02 Photo.jpg` skips this file. Remove the line to bring it back.
 
-```text
-02 Photo.jpg
-```
-
-To leave out several blocks, put one file name on each line. To show the photo again, remove its line.
-
-If the photo is [embedded in the text](/features/images/#place-the-photo-in-the-text), it can still appear there. webette may also copy the photo to the site. Keep private files outside your site folder.
-
-[How webette reads the list in ignore.webt](/reference/webette-files/#ignore-webt).
+The engine can still copy a skipped media file. It can appear in the text or be [reused elsewhere](/features/reuse-a-block/). Keep private files outside your site folder.

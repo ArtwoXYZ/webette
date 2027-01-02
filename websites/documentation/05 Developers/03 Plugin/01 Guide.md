@@ -1,8 +1,8 @@
 # Write a plugin
 
-Let’s add “1 min read” to **My entry**. The build will do the calculation. The browser will receive the result in the HTML.
+Continue in `my-site` with [the theme from the previous lesson](/developers/templates/). You’ll display **1 min read** below the title of **My entry**.
 
-Continue in `my-site` with [the theme you wrote](/developers/templates/). The plugin will calculate a value for each entry. The entry layout will decide where to show it.
+You’ll write a [plugin](/reference/glossary/#plugin) to estimate the reading time from the text blocks of each entry. Each build will repeat the calculation with the latest text.
 
 The module is written in JavaScript. To adapt it, you’ll need to be able to read a function and loop over an array. You can follow the calculation below using the text of **My entry**.
 
@@ -112,6 +112,14 @@ export default {
 
 ## Show the result
 
+<figure class="walk">
+  <ol>
+    <li><b>Plugin</b>The plugin counts words in 01 Text.md and estimates reading time.<small>23 groups of characters</small></li>
+    <li><b>Entry</b>It adds the result to the data for My entry.<small>readingMinutes → 1</small></li>
+    <li><b>Template</b>The layout displays the time below the heading.<small>1 min read</small></li>
+  </ol>
+</figure>
+
 The plugin supplies the `readingMinutes` field. The `{{#if}}` block keeps a page of pictures from displaying an empty reading time.
 
 **`_templates/layout/entry.hbs`**
@@ -121,6 +129,7 @@ The plugin supplies the `readingMinutes` field. The `{{#if}}` block keeps a page
   {{#if collection}}
     <a href="{{collection.route}}">← {{displayName collection}}</a>
   {{/if}}
+  {{#if entry.isDraft}}<p class="draft">Draft</p>{{/if}}
   <h1>{{displayName entry}}</h1>
   {{#if entry.readingMinutes}}
     <small>{{entry.readingMinutes}} min read</small>
@@ -134,10 +143,10 @@ The plugin supplies the `readingMinutes` field. The `{{#if}}` block keeps a page
 From `webette`, run a build.
 
 ```sh
-bun run packages/engine/src/cli.ts build ../my-site
+bun run packages/engine/src/cli.ts build "/path/to/my-site"
 ```
 
-1. In `_public/_model/entries/my-collection/my-entry.json`, look for `"readingMinutes": 1`. The summary in `site.json` leaves out this field.
+1. In `.webette/build/model/entries/my-collection/my-entry.json`, look for `"readingMinutes": 1`. The summary in `site.json` leaves out this field.
 2. In `_public/my-collection/my-entry/index.html`, look for `1 min read` below the title.
 3. In the plugin, replace `200` with `10`. Build again. With the 23 groups in this example, the title is now followed by **3 min read**. Restore `200` and build again to get **1 min read**.
 

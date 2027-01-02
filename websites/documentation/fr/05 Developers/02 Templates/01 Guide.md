@@ -1,16 +1,18 @@
-# Créer le thème et le menu
+# Ajouter un menu et une feuille de style
 
-Dans [le site que vous venez de créer](/fr/developers/first-site/#lancer-le-build), `index.hbs` et `entry.hbs` utilisent la même boucle pour afficher les textes. Pour y ajouter les images, il faudrait la modifier deux fois.
+Reprenez le dossier `mon-site` [créé dans la première leçon](/fr/developers/first-site/). Vos trois pages affichent déjà du texte et des liens. Vous allez ajouter un menu à l’accueil, donner une couleur aux liens et afficher une image dans l’entrée.
 
-Nous allons la déplacer dans un fichier partagé.
+Les templates, la feuille de style et les autres fichiers qui donnent aux pages leur présentation forment le **[thème](/fr/reference/glossary/#theme)** du site.
 
-Les chemins ci-dessous partent de `mon-site`. Chaque extrait donne le fichier entier.
+Tous les fichiers de cette leçon se trouvent dans `mon-site/_templates`. Chaque extrait donne le fichier entier.
 
 ## Créer un partial
 
-Un [partial](/fr/reference/glossary/#partial) est un template qu’on appelle par son nom. Le [wrapper](/fr/reference/glossary/#wrapper) s’en sert déjà pour [insérer le bon layout](/fr/developers/first-site/#inserer-le-bon-layout). Cette fois, les deux [layouts](/fr/reference/glossary/#layout) appelleront le même fichier, `blocks.hbs`.
+Ouvrez `layout/index.hbs` et `layout/entry.hbs`. Les deux fichiers utilisent la même boucle `{{#each blocks}}` pour afficher le texte. Pour y ajouter les images une seule fois, placez cette boucle dans un fichier commun, `blocks.hbs`.
 
-Comment choisir entre un paragraphe, une image et un lecteur ? Le champ `type` indique ce que contient le bloc en cours.
+Les deux layouts pourront alors insérer `blocks.hbs` par son nom. C’est ce qu’on appelle un [partial](/fr/reference/glossary/#partial). Vous avez déjà utilisé ce principe pour [insérer le bon layout](/fr/developers/first-site/#inserer-le-bon-layout) dans le wrapper.
+
+Pour savoir s’il faut afficher du texte, une image ou un lecteur, le template lit le champ `type` de chaque bloc.
 
 Dans `{{#if (eq type "image")}}`, le helper `eq` compare ce champ à `"image"` et `if` utilise le résultat du test.
 
@@ -36,15 +38,20 @@ Créez le dossier `partial` au singulier dans `_templates`. Ajoutez-y ce fichier
 {{/each}}
 ```
 
-Pour une image, `unless` vérifie que le texte n’affiche pas déjà la photo. Si `content.meta.renderedInline` vaut `true`, la boucle passe à la suite.
+Pour une image, `unless` vérifie que le texte ne l’affiche pas déjà. Si `content.meta.renderedInline` vaut `true`, la boucle passe à la suite.
 
 Sinon, le [helper `image` de webette](/fr/reference/template-helpers/#images-et-assets) crée la balise HTML. `this` lui donne le bloc et `alt=name` lui passe le nom de l’image comme texte alternatif.
 
 ## Partager le rendu entre les layouts
 
-Dans `{{> blocks}}`, `blocks` est le nom du fichier `partial/blocks.hbs` sans son extension. Le partial reçoit le [contexte du layout](/fr/reference/template-context/#lire-les-donnees-dans-une-boucle). Sa boucle `{{#each blocks}}` parcourt la liste des blocs de ce contexte.
+Le même mot, `blocks`, sert ici à deux choses.
 
-Remplacez les deux layouts. Sur la page de l’entrée, le lien de retour s’affiche seulement si l’entrée appartient à une collection.
+- Dans les layouts, `{{> blocks}}` insère le template `partial/blocks.hbs`. Vous avez choisi ce nom en créant le fichier.
+- Dans le partial, `{{#each blocks}}` parcourt la liste des blocs que webette fournit dans le [contexte du layout](/fr/reference/template-context/#lire-les-donnees-dans-une-boucle).
+
+Remplacez le contenu des deux layouts. Sur la page de l’entrée, le lien de retour s’affiche seulement si l’entrée appartient à une collection.
+
+Quand vous créez une cartouche, pensez à signaler les [brouillons](/fr/features/draft-ignore-and-unlisted/#garder-un-brouillon) dans l’aperçu. Sur la page de l’entrée, `{{#if entry.isDraft}}` affiche la mention **Brouillon** au-dessus du titre si le dossier contient `draft.webt`.
 
 **`_templates/layout/entry.hbs`**
 
@@ -53,12 +60,13 @@ Remplacez les deux layouts. Sur la page de l’entrée, le lien de retour s’af
   {{#if collection}}
     <a href="{{collection.route}}">← {{displayName collection}}</a>
   {{/if}}
+  {{#if entry.isDraft}}<p class="draft">Brouillon</p>{{/if}}
   <h1>{{displayName entry}}</h1>
   {{> blocks}}
 </article>
 ```
 
-Sur l’index d’une collection, `entries` contient ses entrées visibles.
+Sur l’index de la collection, la boucle `{{#each entries}}` affiche un lien par entrée et son résumé si elle en a un. Dans la boucle, `{{#if isDraft}}` permet d’ajouter la même mention à côté du lien.
 
 À l’accueil, le [helper `menu`](/fr/reference/navigation-plans/#menu-automatique) rassemble les entrées hors collection et les collections. Ici, on n’affiche que le premier niveau.
 
@@ -75,16 +83,22 @@ Sur l’index d’une collection, `entries` contient ses entrées visibles.
 {{> blocks}}
 {{#if collection}}
   {{#each entries}}
-    <h2><a href="{{route}}">{{displayName this}}</a></h2>
+    <h2>
+      <a href="{{route}}">{{displayName this}}</a>
+      {{#if isDraft}}<span class="draft">Brouillon</span>{{/if}}
+    </h2>
     {{#if description}}<p>{{description}}</p>{{/if}}
   {{/each}}
 {{else}}
   {{#menu}}
     <ul>
       {{#each items}}
-        <li><a href="{{route}}">
-          {{#if entry}}{{displayName entry}}{{else}}{{displayName collection}}{{/if}}
-        </a></li>
+        <li>
+          <a href="{{route}}">
+            {{#if entry}}{{displayName entry}}{{else}}{{displayName collection}}{{/if}}
+          </a>
+          {{#if entry.isDraft}}<span class="draft">Brouillon</span>{{/if}}
+        </li>
       {{/each}}
     </ul>
   {{/menu}}
@@ -95,7 +109,7 @@ Sur l’index d’une collection, `entries` contient ses entrées visibles.
 
 Gardez la structure du [wrapper du site](/fr/developers/first-site/#assembler-le-wrapper). Ajoutez un bandeau et un lien vers la feuille de style.
 
-La feuille de style fait partie des [assets](/fr/reference/glossary/#asset) du thème. Le helper `{{asset 'style.css'}}` produit `/assets/style.css` grâce aux [chemins définis dans la config](/fr/reference/site-configuration/#templates-et-assets).
+La feuille de style fait partie des [assets](/fr/reference/glossary/#asset) du thème. Le helper `{{asset 'style.css'}}` produit `/assets/style.css` grâce aux [chemins définis dans la configuration](/fr/reference/site-configuration/#templates-et-assets).
 
 **`_templates/wrapper/wrapper.hbs`**
 
@@ -156,6 +170,15 @@ header::before {
 }
 h1 { margin: .4em 0; font-size: clamp(2.4rem, 8vw, 4rem); line-height: 1.1; }
 h2 { margin: 1.4em 0 .4em; font-size: 1.65rem; }
+.draft {
+  width: fit-content;
+  padding: .2em .55em;
+  border-radius: .25em;
+  background: var(--ink);
+  color: #fff8e9;
+  font: bold .9rem/1.5 system-ui, sans-serif;
+  vertical-align: middle;
+}
 a { color: var(--accent); text-underline-offset: .2em; }
 ul { padding: 0; list-style: none; }
 li { padding: .8rem 0; border-top: 1px solid; }
@@ -181,11 +204,11 @@ audio { max-width: 100%; }
 Depuis le terminal ouvert dans `webette`, relancez l’aperçu.
 
 ```sh
-bun run packages/engine/src/cli.ts serve ../mon-site --port 0
+bun run packages/engine/src/cli.ts serve "/chemin/vers/mon-site" --port 0
 ```
 
-1. Sur l’accueil crème, cliquez sur **Ma collection**, puis sur **Mon entrée**. Le bandeau doit rester en haut des trois pages.
-2. Ajoutez une photo, par exemple `Ma collection/01 Mon entrée/02 Photo.jpg`. Vérifiez qu’elle apparaît sous le texte. Pour la déplacer, [insérez-la dans le Markdown](/fr/features/images/#placer-la-photo-dans-le-texte).
-3. Si vous avez inséré l’image dans le Markdown, retirez la ligne ajoutée. Retirez ensuite le fichier de la photo et arrêtez le serveur avec **Ctrl+C**.
+1. Sur la page d’accueil, cliquez sur **Ma collection**, puis sur **Mon entrée**. Le bandeau doit rester en haut des trois pages.
+2. <a href="/assets/images/salon.webp" download="02 Le salon jaune.webp">Téléchargez la carte postale du salon jaune</a> et glissez `02 Le salon jaune.webp` dans `Ma collection/01 Mon entrée`. Vérifiez qu’elle apparaît sous le texte. Pour la placer entre deux paragraphes, [insérez-la dans le Markdown](/fr/features/images/#placer-l-image-dans-le-texte).
+3. Si vous avez inséré l’image dans le Markdown, retirez la ligne ajoutée. Retirez ensuite `02 Le salon jaune.webp` et arrêtez le serveur avec **Ctrl+C**.
 
-![L’entrée après le retrait de la photo, avec le bandeau Mon site, le lien Ma collection, le titre et les deux paragraphes.](/assets/downloads/label-fr.png)
+![L’entrée après le retrait de l’image, avec le bandeau Mon site, le lien Ma collection, le titre et les deux paragraphes.](/assets/downloads/label-fr.png)

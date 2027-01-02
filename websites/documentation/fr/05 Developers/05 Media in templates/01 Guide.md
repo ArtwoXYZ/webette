@@ -1,12 +1,17 @@
-# Afficher les médias dans un thème
+# Images, audio et vidéo
 
-Un [bloc](/fr/reference/glossary/#bloc) image, audio ou vidéo a une adresse publique. Le thème décide s’il faut l’afficher, à quelle taille et à quelle place. Les exemples ci-dessous utilisent la liste `blocks` d’une entrée.
+Dans `{{#each blocks}}`, `this` désigne le bloc courant.
 
-## Afficher une photo une seule fois
+| Champ | Valeur |
+| --- | --- |
+| `type` | `"image"`, `"audio"` ou `"video"` pour un média |
+| `name` | Nom sans numéro ni extension |
+| `route` | Adresse publique du fichier |
+| `content.meta.renderedInline` | Image déjà insérée dans le Markdown |
+| `content.variants` | Variantes de l’image |
+| `content.meta.poster` | Adresse de l’affiche fournie par le plugin Vidéo |
 
-Une photo présente dans le dossier peut déjà apparaître entre deux paragraphes grâce au [lien Markdown](/fr/features/images/#placer-la-photo-dans-le-texte). webette marque alors le bloc image avec `content.meta.renderedInline`.
-
-Dans la boucle, testez ce champ avant d’appeler le [helper image](/fr/reference/template-helpers/#images-et-assets).
+## Afficher une image une seule fois
 
 ```hbs
 {{#each blocks}}
@@ -18,13 +23,11 @@ Dans la boucle, testez ce champ avant d’appeler le [helper image](/fr/referenc
 {{/each}}
 ```
 
-Cette boucle ne traite que les photos. Pour garder également les textes et les lecteurs, reprenez la condition sur `renderedInline` dans la branche `image` de votre [partial](/fr/developers/templates/#creer-un-partial).
+Le [bloc de texte](/fr/features/images/) affiche déjà les images insérées en Markdown. Le test sur `renderedInline` évite de les répéter sur la même page. [Réutiliser l’image ailleurs](/fr/features/reuse-a-block/) conserve son affichage d’origine.
 
-Ce marquage vaut pour l’entrée en cours. Si **Mon autre entrée** [reprend la photo de **Mon entrée**](/fr/features/reuse-a-block/#dans-un-texte), la photo peut toujours s’afficher seule sur sa page d’origine.
+### Générer les tailles d’image
 
-## Générer les tailles d’image
-
-`variant="medium"` demande la version moyenne. Pour la générer, ajoutez ce champ à côté de `site` dans `webette.config.ts` ou adaptez votre champ `images`.
+`variant="medium"` demande la version de 960 px par défaut. Pour produire les [variantes](/fr/reference/media-settings/#images), propriété de `webette.config.ts`.
 
 ```ts
 "images": {
@@ -34,11 +37,7 @@ Ce marquage vaut pour l’entrée en cours. Si **Mon autre entrée** [reprend la
 },
 ```
 
-Relancez le build. Inspectez `content.variants` sur le bloc pour retrouver les tailles produites. Une variante peut reprendre l’original si l’image est déjà assez petite. [Largeurs et formats disponibles](/fr/reference/media-settings/#images).
-
 ## Ajouter les contrôles au thème
-
-Dans le contexte d’un bloc audio ou vidéo, `route` contient l’adresse du fichier copié pour le navigateur. Les balises HTML fournissent les contrôles de lecture.
 
 ```hbs
 {{#each blocks}}
@@ -50,13 +49,9 @@ Dans le contexte d’un bloc audio ou vidéo, `route` contient l’adresse du fi
 {{/each}}
 ```
 
-Pour combiner les deux exemples, gardez une seule boucle sur `blocks`, avec une branche par type de bloc. Vous pouvez réutiliser cette boucle dans plusieurs layouts grâce à [un partial pour les blocs](/fr/developers/templates/#creer-un-partial).
-
-Si le lecteur reste vide, ouvrez son adresse directement dans le navigateur. Vérifiez le format du fichier et les chemins dans les réglages [audio](/fr/reference/media-settings/#audio) et [vidéo](/fr/reference/media-settings/#video).
-
 ## Ajouter une affiche au lecteur
 
-Le [plugin Vidéo](/fr/features/audio-and-video/#creer-une-affiche-de-video) ajoute l’adresse de l’affiche au bloc dans `content.meta.poster`. Dans la branche `video`, utilisez-la pour l’attribut `poster`. La condition laisse le lecteur fonctionner si le bloc n’a pas d’affiche.
+Dans la branche `video`, avec le [plugin Vidéo](https://hub.webette.org/fr/plugins/video/).
 
 ```hbs
 <video controls preload="metadata" src="{{route}}" aria-label="{{name}}"
@@ -64,44 +59,32 @@ Le [plugin Vidéo](/fr/features/audio-and-video/#creer-une-affiche-de-video) ajo
 </video>
 ```
 
-Le navigateur montre l’image avant la lecture. `route` reste l’adresse du film original. [Régler la taille de l’affiche ou produire un MP4 supplémentaire](https://tangled.org/artwo.xyz/webette/blob/main/plugins/video/README.md).
+Le lecteur conserve le fichier vidéo d’origine. [Options de l’affiche et du MP4](https://tangled.org/artwo.xyz/webette/blob/main/plugins/video/README.md)
 
 ## Sous-titrer une vidéo
 
-Prenons [l’entretien filmé](/fr/features/audio-and-video/#placer-le-lecteur). On veut afficher deux répliques pendant la lecture de `02 Entretien.mp4`. Le fichier [WebVTT](https://developer.mozilla.org/fr/docs/Web/API/WebVTT_API/Web_Video_Text_Tracks_Format) associe chaque réplique à son début et à sa fin.
+Dans `<video>`, pour un fichier [WebVTT](https://developer.mozilla.org/fr/docs/Web/API/WebVTT_API/Web_Video_Text_Tracks_Format) du dossier [des assets du thème](/fr/themes/theme-assets/).
 
-Dans le thème du cours, créez `_templates/assets/entretien.fr.vtt` en UTF-8. Gardez la ligne vide après `WEBVTT` et entre les répliques.
+```hbs
+<track kind="captions" src="{{asset 'entretien.fr.vtt'}}"
+       srclang="fr" label="Français" default>
+```
+
+**`entretien.fr.vtt`**
 
 ```text
 WEBVTT
 
 00:00:00.500 --> 00:00:02.500
-Où avez-vous semé le basilic ?
+Où faut-il placer la vidéo ?
 
 00:00:03.000 --> 00:00:05.000
-Dans la cuisine, près de la fenêtre.
+Dans le dossier de l’entrée.
 ```
 
-Dans la branche `video` de la boucle, remplacez la balise `<video>…</video>` par ce lecteur. La condition réserve la piste à la vidéo dont `route` correspond à l’entretien.
+### Une piste par vidéo
 
-```hbs
-<video controls preload="metadata" src="{{route}}" aria-label="{{name}}">
-  {{#if (eq route "/assets/video/ma-collection/mon-entree/entretien.mp4")}}
-    <track kind="captions" src="{{asset 'entretien.fr.vtt'}}"
-           srclang="fr" label="Français" default>
-  {{/if}}
-</video>
-```
-
-Dans l’aperçu, lancez le film et sélectionnez **Français** dans le menu des sous-titres. La première phrase apparaît au bout d’une demi-seconde. Adaptez les temps et l’adresse du film à votre entrée.
-
-### Une piste par film
-
-Si **chaque vidéo de la collection** a des sous-titres, vous pouvez vous passer du test sur `route`. Choisissez une convention de nommage pour les pistes. Ici, on reprend les slugs de la collection, de l’entrée et du bloc.
-
-Pour le film de l’exercice, déplacez le fichier dans `_templates/assets/sous-titres/ma-collection/mon-entree/entretien.fr.vtt`. Pour un second film `03 Visite.mp4` dans la même entrée, ajoutez `visite.fr.vtt` à côté.
-
-Dans `<video>`, remplacez la condition et la piste de l’exemple précédent par ces lignes.
+Cette convention utilise les slugs de la collection, de l’entrée et du bloc. Elle suppose une piste par vidéo de la collection.
 
 ```hbs
 {{#if @root.collection}}
@@ -110,7 +93,4 @@ Dans `<video>`, remplacez la condition et la piste de l’exemple précédent pa
 {{/if}}
 ```
 
-Dans la boucle, `slug` désigne le film. [`@root`](/fr/reference/template-context/#lire-les-donnees-dans-une-boucle) permet de retrouver la collection et l’entrée. Le navigateur demande le fichier à cette adresse, même s’il manque. Si seuls quelques films ont des sous-titres, gardez la condition sur `route`.
-
-> [!NOTE]
-> Le thème peut servir ce fichier sur un site ordinaire. Les [formats de cartouche](/fr/reference/cartridge-format/) actuels n’acceptent pas les fichiers `.vtt` dans leur ZIP.
+Le navigateur demande chaque fichier indiqué. Si seules certaines vidéos ont des sous-titres, conditionnez la balise `<track>` à leur `route`. Les [cartouches](/fr/reference/cartridge-format/) n’acceptent pas les fichiers `.vtt` dans le ZIP.

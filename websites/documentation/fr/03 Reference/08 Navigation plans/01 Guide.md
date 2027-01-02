@@ -1,14 +1,13 @@
-# Menus et navigation.webt
+# menu et navigation.webt
 
-Il y a deux sources possibles pour les liens d’un [thème](/fr/reference/glossary/#theme).
-
-Avec `{{#menu}}`, le développeur construit le menu à partir des dossiers du site. Avec `navigation.webt`, l’auteur de la page choisit aussi les liens, l’ordre et les niveaux. Les deux fournissent un tableau `items` que le [même partial](#rendu-des-liens) peut afficher.
-
-Pour une simple sélection de liens sans toucher au thème, [écrivez une liste de lecture](/fr/cookbook/make-a-reading-list/#choisir-les-liens).
+| Source du menu | Accès aux liens |
+| --- | --- |
+| Organisation des dossiers | `items` dans `{{#menu}}` |
+| Bloc `navigation.webt` dans une entrée ou un index | `content.data.items` dans le bloc |
 
 ## Menu automatique
 
-Créez d’abord le [partial qui affiche les liens](#rendu-des-liens). Ajoutez cet appel au [wrapper](/fr/reference/glossary/#wrapper) pour afficher le menu sur toutes les pages. Si un layout contient déjà une boucle `{{#menu}}…{{/menu}}`, retirez-la pour éviter d’afficher le menu deux fois.
+Dans le wrapper ou un layout, avec le [partial des liens](#rendu-des-liens).
 
 ```hbs
 {{#menu}}
@@ -16,40 +15,36 @@ Créez d’abord le [partial qui affiche les liens](#rendu-des-liens). Ajoutez c
 {{/menu}}
 ```
 
-Le [helper](/fr/reference/glossary/#helper) fournit `items`, les données de navigation (`entry`, `collection`, `current`) et, si elle existe dans le menu, `currentCollectionItem`. Sur chaque élément, `isCurrent` marque la page ouverte et `isActive` sa branche.
+| Champ | Valeur |
+| --- | --- |
+| `items` | Liste des liens de premier niveau |
+| `entry`, `collection`, `current` | Contexte de navigation |
+| `currentCollectionItem` | Élément de la collection courante si elle figure au menu |
+| `isCurrent`, `isActive` sur un élément | Page courante, branche active |
 
-**Ordre.** Si les entrées et les collections sont [triées par nom](/fr/reference/site-configuration/#tri) dans le même sens, un seul dossier numéroté suffit pour les classer ensemble à ce niveau.
-
-Avec le tri croissant, `01 Ma collection` précède `02 Ma page`. Les dossiers sans numéro viennent ensuite, par ordre alphabétique. Le tri décroissant inverse cet ordre.
-
-Si aucun dossier n’a de numéro à ce niveau, si les deux tris vont en sens opposé ou si l’un des deux se fait par date, les entrées précèdent les collections.
+**Ordre** — À un même niveau, webette mélange entrées et collections si les deux [tris](/fr/reference/site-configuration/#tri) se font par nom dans le même sens et qu’au moins un dossier est numéroté. En ordre croissant, les numéros passent avant les autres noms. Sinon, webette regroupe les entrées avant les collections.
 
 ## Liste manuelle
 
-Depuis **Mon autre entrée**, on veut pouvoir revenir à **Mon entrée**. Les deux dossiers se trouvent dans **Ma collection**. Si vous n’avez que `01 Mon entrée`, créez `02 Mon autre entrée` à côté, avec un bloc de texte `01 Texte.md`. Les deux entrées doivent être visibles.
-
-Placez `navigation.webt` dans **02 Mon autre entrée**. Vérifiez que le thème sait [afficher un bloc de navigation](#afficher-un-bloc-navigation).
-
-Ce menu contient un titre de groupe, un lien vers la collection et un autre vers l’entrée. Le texte de chaque lien peut différer du nom du dossier.
+**`navigation.webt`**
 
 ```navigation
-name: À lire
-- title: Mes semis
-  - collection: Ma collection
-    - title: Préparer les pots, entry: Mon entrée
+name: Menu
+- title: Informations pratiques
+  - collection: Infos
+    - title: Heures d’ouverture, entry: Horaires
 ```
 
-Commencez à la marge. Un tiret ouvre un élément. Deux espaces de plus créent un niveau.
+| Syntaxe | Rôle |
+| --- | --- |
+| `name:` | Nom du menu, dans `content.data.name`. Première valeur non vide |
+| `-` | Nouvel élément, dans l’ordre des lignes |
+| Deux espaces de retrait | Niveau supplémentaire |
+| `title:` | Libellé de la cible ou titre de groupe sans lien |
+| `collection:` | Nom ou slug de la collection |
+| `entry:` | Nom ou slug de l’entrée dans la collection parente la plus proche. À la racine, entrée hors collection |
 
-`title` seul est un intitulé sans lien. `collection` et `entry` acceptent le nom ou le slug. Une entrée hérite de la collection la plus proche. L’ordre est celui des lignes.
-
-Et si vous avez aussi **Mon entrée** à la racine du site ? Ajoutez `- entry: Mon entrée` à la marge gauche, sous la dernière ligne. Sans collection indiquée ni héritée, webette cherche cette entrée à la racine.
-
-## Options et filtres
-
-Un fichier vide ou un simple `name:` produit le menu automatique du site. La première valeur non vide de `name:` fournit `content.data.name`. Sans nom, ce champ est absent. Le template ci-dessous donne alors au menu le nom accessible « Navigation ».
-
-Pour limiter la liste automatique à la collection courante, placez ce contenu dans le même fichier à la place du précédent.
+Sans liste, le fichier reprend le menu automatique. Pour le limiter à la collection courante, utilisez `mode: collection`. `current` peut être remplacé par le nom d’une collection.
 
 ```navigation
 name: Dans cette collection
@@ -58,7 +53,9 @@ collection: current
 hide collections: true
 ```
 
-Vous pouvez remplacer `current` par `Ma collection`. Placez les options avant le premier élément. Le helper accepte les mêmes options en camelCase. Par exemple, `{{#menu hideEntries=true}}` affiche uniquement les collections.
+## Options et filtres
+
+Placez les options avant le premier élément de `navigation.webt` ou dans l’appel du helper, par exemple `{{#menu hideEntries=true}}`.
 
 | Dans `navigation.webt` | Dans `menu` | Effet |
 | --- | --- | --- |
@@ -66,22 +63,18 @@ Vous pouvez remplacer `current` par `Ma collection`. Placez les options avant le
 | `hide entries: true` | `hideEntries=true` | Conserve les collections seules. |
 | `collections link: false` | `collectionsLink=false` | Le partial affiche le titre des collections sans lien. |
 | `entries link: false` | `entriesLink=false` | Le partial affiche le titre des entrées sans lien. |
-| `exclude collections: ma-collection` | `excludeCollections="ma-collection"` | Retire une collection. Séparez plusieurs slugs par des virgules. |
-| `exclude entries: ma-collection/mon-entree` | `excludeEntries="ma-collection/mon-entree"` | Retire cette entrée. Un slug sans collection vise toutes ses occurrences. |
+| `exclude collections: infos` | `excludeCollections="infos"` | Retire une collection. Séparez plusieurs slugs par des virgules. |
+| `exclude entries: infos/horaires` | `excludeEntries="infos/horaires"` | Retire cette entrée. Un slug sans collection vise toutes ses occurrences. |
 | `include drafts: false` | `includeDrafts=false` | Retire les brouillons du menu en aperçu. |
 | `include unlisted: true` | `includeUnlisted=true` | Inclut les entrées marquées `unlisted.webt`. À réserver aux listes qui doivent les montrer. |
 
-Pour essayer les filtres, rétablissez la [liste manuelle](#liste-manuelle) dans **Mon autre entrée**. Placez `unlisted.webt` dans **Mon entrée**. Le lien **Préparer les pots** disparaît de la page de **Mon autre entrée**, même si vous l’avez écrit vous-même.
-
-Pour afficher ce lien volontairement, ajoutez `include unlisted: true` au début de `navigation.webt`. Cette option vaut pour le plan entier. Un lien saisi dans un paragraphe Markdown échappe à ces filtres.
-
-Retirez `unlisted.webt` et l’option `include unlisted` après cet essai.
+Les filtres s’appliquent aussi aux listes manuelles. Les liens écrits en [Markdown](/fr/features/augmented-markdown/#lier-deux-pages) restent indépendants du menu.
 
 ## Rendu des liens
 
-Chaque élément a un titre ou une cible, parfois des enfants dans `children`. Ce partial s’appelle lui-même pour chaque niveau et respecte `link: false`.
+Le partial parcourt `items` puis les sous-listes `children`. Il respecte `link: false` et signale la page courante avec `aria-current`.
 
-**`_templates/partial/navigation-items.hbs`**
+**`partial/navigation-items.hbs`**
 
 ```hbs
 <ul>
@@ -100,11 +93,7 @@ Chaque élément a un titre ou une cible, parfois des enfants dans `children`. C
 
 ## Afficher un bloc navigation
 
-Le numéro d’un bloc fixe sa position dans les données. Le thème choisit où le placer sur la page.
-
-Dans `_templates/layout/entry.hbs`, placez la boucle suivante après `{{> blocks}}`. Ici, le partial du cours affiche d’abord les textes et les médias. La seconde boucle affiche ensuite les menus. Même `01 navigation.webt` apparaît donc après `02 Texte.md`.
-
-Avec la liste manuelle ci-dessus, ouvrez **Mon autre entrée** et vérifiez que **Préparer les pots** mène à `/ma-collection/mon-entree/`.
+Dans le layout d’entrée ou d’index, avec le même partial. Pour respecter la position du fichier parmi les blocs, intégrez la condition à la boucle du thème.
 
 ```hbs
 {{#each blocks}}

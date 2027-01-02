@@ -1,77 +1,134 @@
-# Lire un template Handlebars
+# Handlebars
 
-Comment le dossier `01 Mon entrée` devient-il un lien dans la page de **Ma collection** ? Le site de ces exemples s’appelle **Mon site**. `01 Mon entrée` est le premier dossier de `Ma collection`.
+## Champs d’une entrée
 
-**Handlebars** fournit le langage des templates. Il sait lire une valeur, répéter du HTML et insérer un autre template.
+| Donnée | Page de l’entrée | Dans `{{#each entries}}` |
+| --- | --- | --- |
+| Titre affiché | `{{displayName entry}}` | `{{displayName this}}` |
+| Nom sans numéro | `{{entry.name}}` | `{{name}}` |
+| Nom du dossier | `{{entry.rawName}}` | `{{rawName}}` |
+| Résumé | `{{entry.description}}` | `{{description}}` |
+| Titre de `name.webt` seul | `{{entry.displayName}}` | `{{this.displayName}}` |
+| Adresse | `{{entry.route}}` | `{{route}}` |
+| Slug | `{{entry.slug}}` | `{{slug}}` |
+| Date de création | `{{formatDate entry.createdAt}}` | `{{formatDate createdAt}}` |
+| Dernière modification | `{{formatDate entry.updatedAt}}` | `{{formatDate updatedAt}}` |
+| Brouillon | `{{#if entry.isDraft}}Brouillon{{/if}}` | `{{#if isDraft}}Brouillon{{/if}}` |
+| Non listée | `{{#if entry.isUnlisted}}Non listée{{/if}}` | Absente de la liste de l’index |
+| Nombre de blocs | `{{entry.blocks.length}}` | `{{blocks.length}}` |
 
-**webette** lit les dossiers. Pour chaque page, il prépare les [données du template](/fr/reference/template-context/#contexte-commun), choisit le [layout](/fr/reference/glossary/#layout) et ajoute des [helpers](/fr/reference/template-helpers/#noms-et-valeurs) comme `displayName` et `eq`.
+[`displayName`](/fr/reference/template-helpers/#noms-et-valeurs) utilise `name.webt` ou, à défaut, le nom sans numéro. Un champ absent, comme `description` sans `description.webt`, n’affiche rien.
 
-## `{{ }}` Lire une valeur
+## Parcourir une liste `{{# }}` `{{/ }}`
 
-Dans `webette.config.ts`, `site.title` vaut `"Mon site"`. Dans le [wrapper](/fr/reference/glossary/#wrapper), cette ligne sert de lien vers l’accueil.
-
-```hbs
-<a href="/">{{site.title}}</a>
-```
-
-Le résultat est `<a href="/">Mon site</a>`. Le nom `site` vient de webette. Le point et les doubles accolades font partie de la [syntaxe de Handlebars](https://handlebarsjs.com/guide/expressions.html#path-expressions).
-
-## Appeler un helper
-
-Comparez les deux expressions sur la page de **Mon entrée**.
-
-| Expression | Résultat |
-| --- | --- |
-| `{{entry.name}}` | Le nom tiré du dossier, **Mon entrée** |
-| `{{displayName entry}}` | Le titre choisi dans `name.webt` ou, à défaut, **Mon entrée** |
-
-Dans la seconde ligne, `displayName` est un [helper](/fr/reference/glossary/#helper), une fonction que webette ajoute à Handlebars. Il reçoit l’objet `entry` en argument.
-
-Pour voir la différence, [donnez un autre titre à l’entrée](/fr/features/names-and-descriptions/#changer-le-titre) avec `name.webt`. Seule la deuxième expression suit ce changement. Retirez le `name.webt` que vous venez de créer pour retrouver **Mon entrée** dans les exemples suivants.
-
-## `{{# }}` `{{/ }}` Parcourir une liste
-
-Sur l’index de **Ma collection**, webette fournit les entrées dans `entries`. Handlebars fournit la boucle [`each`](https://handlebarsjs.com/guide/builtin-helpers.html#each).
-
-`{{#each entries}}` ouvre la boucle et `{{/each}}` la ferme. On retrouve `each` après les deux signes `#` et `/`. Seule l’ouverture indique la liste à parcourir.
+`each` · Entrées de l’index d’une collection
 
 ```hbs
 {{#each entries}}
   <a href="{{route}}">{{displayName this}}</a>
+{{else}}
+  <p>Aucune entrée.</p>
 {{/each}}
 ```
 
-À chaque tour, Handlebars change de [contexte](/fr/reference/glossary/#contexte). Dans la boucle, `this` désigne une entrée et `route` se lit comme `this.route`.
+### Collections et entrées
 
-Avec ces dossiers, le premier tour donne `<a href="/ma-collection/mon-entree/">Mon entrée</a>`.
+Accueil · `as |collection|` et `as |entry|` nomment les éléments des deux boucles.
 
-[Ajoutez une deuxième entrée](/fr/cookbook/write-a-first-post/#creer-une-deuxieme-entree) et la même boucle produira deux liens.
+```hbs
+{{#each collections as |collection|}}
+  <h2><a href="{{collection.route}}">{{displayName collection}}</a></h2>
+  {{#each collection.entries as |entry|}}
+    <a href="{{entry.route}}">{{displayName entry}}</a>
+  {{/each}}
+{{/each}}
+```
 
-Pour afficher le titre du site dans la boucle, utilisez `{{@root.site.title}}`. `@root` retrouve le contexte initial de la page.
+### Entrées hors collection
+
+Accueil
+
+```hbs
+{{#each rootEntries}}
+  <a href="{{route}}">{{displayName this}}</a>
+{{/each}}
+```
+
+### Tags
+
+Page d’une entrée
+
+```hbs
+{{#each entry.tags}}
+  {{this}}{{#unless @last}}, {{/unless}}
+{{/each}}
+```
+
+### Blocs de texte et images
+
+Entrée ou index · `blocks` exclut les blocs marqués `skipRender`. Sur la page d’une entrée, `entry.blocks` les contient tous.
+
+```hbs
+{{#each blocks}}
+  {{#if (eq type "markdown")}}
+    {{{content.html}}}
+  {{else if (eq type "image")}}
+    {{#unless content.meta.renderedInline}}
+      {{image this alt=name}}
+    {{/unless}}
+  {{/if}}
+{{/each}}
+```
+
+[Audio et vidéo](/fr/developers/media-in-templates/) · [Liens vers les tags](/fr/developers/tags-in-templates/) · [Filtrer les entrées](/fr/reference/template-helpers/#tags)
+
+## Site et collection
+
+| Donnée | Expression |
+| --- | --- |
+| Titre du site | `{{site.title}}` |
+| Langue du site | `{{site.lang}}` |
+| Adresse publique du site, si configurée | `{{site.url}}` |
+| Titre de la collection courante | `{{displayName collection}}` |
+| Adresse de la collection | `{{collection.route}}` |
+| Résumé de la collection | `{{collection.description}}` |
+
+Sur l’accueil, `{{#each collections}}` donne accès à `{{displayName this}}`, `{{route}}` et `{{description}}`.
+
+## Lire une valeur `{{ }}`
+
+Dans `{{#each entries}}`, `this` désigne l’entrée en cours. Chaque boucle imbriquée change le [contexte](/fr/reference/template-context/#lire-les-donnees-dans-une-boucle).
+
+| Dans la boucle sur les entrées d’un index de collection | Expression |
+| --- | --- |
+| Adresse de l’entrée | `{{this.route}}` |
+| Titre de la collection parente | `{{displayName ../collection}}` |
+| Nom de la collection sans numéro | `{{../collection.name}}` |
+| Titre du site, à toute profondeur | `{{@root.site.title}}` |
+| Position à partir de 0 | `{{@index}}` |
+| Position à partir de 1 | `{{add @index 1}}` |
+| Premier élément | `{{#if @first}}Premier{{/if}}` |
+| Dernier élément | `{{#if @last}}Dernier{{/if}}` |
 
 ## Choisir entre deux cas
 
-Les signes `#` et `/` encadrent aussi les conditions. Le layout des index doit afficher deux titres différents selon la page.
-
-`{{#if collection}}` vérifie si webette lui a transmis une collection. La ligne `{{else}}` sépare les deux cas. `{{/if}}` ferme la condition.
-
 ```hbs
-{{#if collection}}
-  {{displayName collection}}
+{{#if entry.description}}
+  <p>{{entry.description}}</p>
 {{else}}
-  {{site.title}}
+  <p>Sans résumé</p>
 {{/if}}
 ```
 
-Sur `/ma-collection/`, la première branche affiche **Ma collection**. À l’accueil, Handlebars passe à `{{else}}` et affiche **Mon site**.
+| Condition | Rendu |
+| --- | --- |
+| `{{#if entry.isDraft}}Brouillon{{/if}}` | Mention sur un brouillon |
+| `{{#unless entry.description}}Sans résumé{{/unless}}` | Texte de remplacement si le résumé est vide |
+| `{{#with entry}}{{name}}{{/with}}` | Nom de l’entrée. À l’intérieur de `with`, `this` désigne l’entrée. |
 
-[`if`](https://handlebarsjs.com/guide/builtin-helpers.html#if) affiche la première branche si le test réussit. [`unless`](https://handlebarsjs.com/guide/builtin-helpers.html#unless) inverse le test.
+### Passer le résultat à un autre helper `( )`
 
-## `( )` Passer le résultat à un autre helper
-
-Dans l’onglet du navigateur, on veut afficher le titre de l’entrée avant le nom du site, sauf à l’accueil.
-
-La première ligne combine deux signes. Le `#` ouvre la condition `unless`. Les parenthèses indiquent quel calcul effectuer avant de tester cette condition.
+`(eq entry.route "/")` teste si la page est l’accueil. Dans le `<title>` du wrapper, `unless` ajoute le titre de la page partout ailleurs.
 
 ```hbs
 {{#unless (eq entry.route "/")}}
@@ -80,53 +137,30 @@ La première ligne combine deux signes. Le `#` ouvre la condition `unless`. Les 
 {{site.title}}
 ```
 
-Lisez d’abord `(eq entry.route "/")`. Le helper `eq` de webette compare l’adresse de la page à `/`. Les parenthèses font de cet appel une [sous-expression Handlebars](https://handlebarsjs.com/guide/expressions.html#subexpressions).
+## Insérer un partial `{{> }}`
 
-Le résultat de la comparaison sert d’argument à `unless`.
+| Fichier du thème | Appel |
+| --- | --- |
+| `partial/blocks.hbs` avec le contexte courant | `{{> blocks}}` |
+| `partial/card.hbs` avec une entrée | `{{> card entry}}` |
+| `partial/card.hbs` dans `{{#each entries}}` | `{{> card this}}` |
 
-- Sur la page de **Mon entrée**, `eq` renvoie `false`. L’onglet affiche **Mon entrée · Mon site**.
-- À l’accueil, `eq` renvoie `true`. Handlebars saute le bloc `unless`. Il reste **Mon site**.
+### Choisir le partial selon la page `{{> ( )}}`
 
-Le wrapper peut lire `entry.route` même sur un index sans bloc ou une page d’erreur. Le moteur lui donne alors [un nom et une adresse](/fr/reference/template-context/#pages-d-erreur).
-
-## `{{> }}` Insérer un partial
-
-Un [partial](/fr/reference/glossary/#partial) est un template qu’on insère dans un autre.
-
-Si vous [créez le fichier `partial/blocks.hbs`](/fr/developers/templates/#creer-un-partial) dans le dossier des templates, webette l’enregistre sous le nom `blocks`. Écrivez `{{> blocks}}` pour l’insérer.
-
-Le signe `>` change la lecture du nom. `{{> blocks}}` appelle le template. `{{#each blocks}}` parcourt la liste des blocs.
-
-### `{{> ( )}}` Choisir le partial selon la page
-
-webette enregistre aussi les layouts comme des partials. Dans le wrapper, `layoutName` donne le nom de celui qu’il a choisi pour la page.
+Dans le [wrapper](/fr/reference/template-context/#wrapper), `lookup` lit le nom du layout choisi par webette.
 
 ```hbs
 <main>{{> (lookup . "layoutName")}}</main>
 ```
 
-1. `.` désigne le contexte actuel. Le helper [`lookup`](https://handlebarsjs.com/guide/builtin-helpers.html#lookup) y lit le champ `layoutName`.
-2. Sur la page de l’entrée, les parenthèses renvoient le résultat de cet appel, `"entry"`.
-3. Handlebars insère alors `{{> entry}}`, soit le contenu de `layout/entry.hbs` une fois rendu.
+## Insérer du HTML `{{{ }}}`
 
-Si vous [choisissez un autre layout](/fr/reference/template-context/#choix-du-layout), le même wrapper l’insère grâce au nom fourni par webette. Handlebars appelle cette technique un [partial dynamique](https://handlebarsjs.com/guide/partials.html#dynamic-partials).
-
-## `{{{ }}}` Insérer du HTML
-
-Le texte `**trois pots**` du bloc Markdown devient `<strong class="webt-md">trois pots</strong>` dans `content.html`. Que voit le lecteur pour ce passage ?
-
-| Dans la boucle sur les blocs | Dans le navigateur |
+| Dans `{{#each blocks}}` | Rendu |
 | --- | --- |
-| `{{content.html}}` | `<strong class="webt-md">trois pots</strong>`, balises comprises |
-| `{{{content.html}}}` | **trois pots** |
+| `{{content.raw}}` | Texte source |
+| `{{content.html}}` | HTML affiché comme texte, balises visibles |
+| `{{{content.html}}}` | HTML interprété par le navigateur |
 
-Avec deux accolades, Handlebars [échappe le HTML](https://handlebarsjs.com/guide/expressions.html#html-escaping) pour l’afficher comme du texte. Avec trois, il l’insère tel quel. C’est aussi le rôle de `{{{liveReloadScript}}}` dans l’aperçu.
+Réservez les triples accolades au HTML de confiance. Pour les noms et les descriptions, gardez les doubles accolades.
 
-> [!WARNING]
-> Des balises peuvent exécuter du code dans le navigateur. Gardez les doubles accolades pour les noms et les descriptions. Utilisez les triples seulement pour du HTML dont vous maîtrisez la provenance.
-
-## Pour aller plus loin
-
-- [Le contexte des templates](/fr/reference/template-context/#contexte-commun) indique où trouver `entry`, `entries` et `blocks`.
-- [Les helpers de webette](/fr/reference/template-helpers/#noms-et-valeurs) permettent notamment de choisir un titre, de créer une balise d’image et de formater une date.
-- Le [guide officiel de Handlebars](https://handlebarsjs.com/guide/) présente le langage et ses [helpers intégrés](https://handlebarsjs.com/guide/builtin-helpers.html) en anglais.
+[Données par type de page](/fr/reference/template-context/) · [Helpers de webette](/fr/reference/template-helpers/) · [Syntaxe Handlebars](https://handlebarsjs.com/guide/)

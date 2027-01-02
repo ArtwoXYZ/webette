@@ -1,48 +1,36 @@
 # Tester un brouillon et générer le site
 
-Vous voulez publier la première [entrée](/fr/reference/glossary/#entree) et continuer à travailler sur la seconde. webette peut vous montrer les deux dans l’aperçu et n’en garder qu’une dans le site à publier.
+Vous aimeriez mettre votre site en ligne, mais vous n’avez pas fini d’écrire **Mon autre entrée**. Vous pouvez garder cette [entrée](/fr/reference/glossary/#entree) en **[brouillon](/fr/reference/glossary/#brouillon)** et publier le reste du site.
 
 ## Tester un brouillon
 
-Dans la collection, ouvrez le dossier `02 Mon autre entrée`. Créez-y un fichier vide nommé `draft.webt`. Sa présence suffit à marquer toute l’entrée comme brouillon.
-
-<figure class="example">
-  <div class="files"><b>02 Mon autre entrée</b><span>01 Texte.md</span><span>description.webt</span><span class="new">draft.webt</span></div>
-  <div class="paper"><b>Test</b><span class="sample-link">Mon entrée</span><span class="sample-link">Mon autre entrée</span><small>Des nouvelles de mes semis.</small></div>
-  <figcaption>Par défaut, l’aperçu inclut les brouillons pour que vous puissiez les relire.</figcaption>
-</figure>
-
-Avec **Test**, ouvrez **Ma collection** sur le site. Les deux liens sont toujours là. Si le second manque, vérifiez [les réglages de l’aperçu](/fr/reference/site-settings/#apercu).
+Dans `Ma collection`, ouvrez le dossier `02 Mon autre entrée`. Créez-y un fichier vide nommé `draft.webt`. Sa présence suffit pour indiquer à webette que l’entrée est un brouillon.
 
 > [!WARNING]
-> Avec le nom `draft.webt.txt`, votre entrée sera publiée. Vérifiez que le fichier s’appelle exactement `draft.webt`.
+> Si votre éditeur a appelé le fichier `draft.webt.txt`, retirez le `.txt` à la fin. Sinon, webette publiera l’entrée avec les autres.
+
+Dans l’aperçu, ouvrez **Ma collection**. La mention **Brouillon** apparaît à côté de **Mon autre entrée**. Cliquez sur ce lien. Vous retrouvez la mention au-dessus du titre, puis votre texte et la carte postale.
+
+![Dans la cartouche Mon site, le thème affiche « Brouillon » juste au-dessus du titre Mon autre entrée.](block: 03 Brouillon.png)
+
+Par défaut, **Test** [affiche aussi les brouillons](/fr/reference/site-settings/#apercu). Vous pouvez continuer à écrire et voir vos changements en direct.
 
 ## Vérifier les fichiers générés
 
-Dans l’application webette, cliquez sur **Stop**, puis sur **Générer**. Choisissez **Ouvrir le dossier**. Vous voyez maintenant les fichiers que webette vient de fabriquer.
+Dans la console, cliquez sur **Stop**, puis sur **Générer**. webette crée sur votre ordinateur les fichiers que vous pourrez envoyer à votre hébergeur.
 
-Vous venez d’ouvrir `_public`. Utilisez ce dossier pour vérifier le résultat. La copie à transmettre à l’hébergeur se prépare séparément.
+![La console webette indique « 4 pages » et « 1 brouillon non inclus ».](block: 02 Generation.jpg)
 
-Ouvrez `ma-collection`. Il reste un seul dossier d’entrée, `mon-entree`. C’est l’effet du brouillon.
+Les **4 pages** sont la page d’accueil, **Contact**, l’index de **Ma collection** et **Mon entrée**. Le **brouillon non inclus**, c’est **Mon autre entrée**.
 
-<figure class="example">
-  <div class="files"><b>Vos entrées</b><span class="folder">01 Mon entrée</span><span class="folder">02 Mon autre entrée</span></div>
-  <div class="files"><b>Après Générer</b><span>index.html</span><span class="folder">mon-entree</span></div>
-  <figcaption>Dans la version générée, index.html contient la liste et mon-entree contient la première page. La seconde entrée reste dans vos originaux.</figcaption>
-</figure>
+Cliquez sur **Ouvrir le dossier**. Vous êtes dans `_public`. Ouvrez `contact`. Le fichier `index.html` contient la page **Contact** avec les deux blocs de texte que vous avez écrits.
 
-**Laissez `draft.webt` en place pour la prochaine leçon.** Vous publierez la seconde entrée le jour où vous retirerez ce fichier et enverrez une nouvelle version du site.
-
-> [!CHECK]
-> Les deux dossiers sont encore là après **Générer** ? Dans vos originaux, vérifiez que `draft.webt` est à côté de `01 Texte.md` dans `02 Mon autre entrée`. Corrigez son nom ou sa place, puis relancez **Générer**.
+Quand quelqu’un visitera cette page, votre serveur web lui enverra ce fichier déjà prêt. C’est le principe d’un **site web statique**.
 
 ## Quel dossier garder ?
 
-Conservez et sauvegardez **mon-site**. C’est votre travail, avec les textes, les images et le thème.
+Gardez et sauvegardez tout le dossier `mon-site`. C’est là que vous modifierez vos textes, vos images et votre thème.
 
-`_public` contient le résultat du dernier aperçu ou de la dernière génération. C’est ici que le moteur range aussi `_model`, ses données de travail. On peut y retrouver vos chemins de fichiers, vos textes et, après **Test**, des brouillons.
+Vous pouvez relancer **Test** autant de fois que vous voulez. Même si vous voyez votre brouillon dans l’aperçu, les fichiers de `_public` restent tels quels. Pour les mettre à jour, cliquez de nouveau sur **Générer**.
 
-Gardez `_public` sur votre ordinateur. Pour mettre le site en ligne, utilisez [**Publier → Préparer une copie**](/fr/cookbook/publish-a-folder/). Pour corriger un texte, modifiez le bloc d’origine. La prochaine génération remplacera toute correction faite dans `_public`.
-
-> [!NOTE]
-> Si vos entrées utilisent les dates automatiques de webette, incluez le dossier `_public/_model` dans votre sauvegarde privée. Il conserve [les dates des entrées présentes à la dernière génération](/fr/reference/model-and-history/#changer-d-ordinateur).
+Laissez `draft.webt` en place. Dans la [dernière leçon](/fr/cookbook/publish-a-folder/), vous allez mettre le site en ligne sans le brouillon.

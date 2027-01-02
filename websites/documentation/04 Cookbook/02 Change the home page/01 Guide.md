@@ -1,48 +1,47 @@
-# Change the home page
+# Home page layout
 
-The home page and collection indexes can share a [layout](/reference/glossary/#layout). Editing that file affects several pages at once.
-
-Imagine a home page with a welcome message and a link to **My collection**. The collection has one entry, **My entry**.
-
-The welcome message comes from a block in the `index` folder. Both indexes use the [layout](/developers/templates/#share-the-partial-between-layouts) `_templates/layout/index.hbs`. If your theme uses a different name, look it up in `templates.default.index`.
-
-## Change just the text
-
-In the `index` folder at the root of your site, edit the block containing your welcome message, here `01 Welcome.md`. Open the preview with **Test → Website**.
-
-The home page shows your new text. The index of **My collection** stays the same. If all you want to change is the text, you’re done.
-
-## Create a layout
-
-To give the home page its own layout, create `_templates/layout/home.hbs`. The lines inside `{{#each collections}}` repeat for each collection on the site.
-
-In this example, `{{> blocks}}` displays the welcome message. If your theme has no [`blocks` partial](/developers/templates/#create-a-partial), replace that line with the code that renders blocks in your current layout.
-
-```hbs
-<h1>{{site.title}}</h1>
-{{> blocks}}
-{{#each collections}}
-  <p><a href="{{route}}">Explore · {{displayName this}} →</a></p>
-{{/each}}
-{{#each rootEntries}}
-  <p><a href="{{route}}">{{displayName this}}</a></p>
-{{/each}}
-```
-
-The second loop keeps links to top-level entries such as a contact page. If there are none, it displays nothing. This layout lists the collections first, followed by the standalone entries.
-
-Save the file. The home page looks the same for now because it still uses `index.hbs`.
+| Change | Location |
+| --- | --- |
+| Home page text or images | [`index/` folder](/features/navigation-and-indexes/) at the site root |
+| All index layouts | `templates.default.index` |
+| Home page layout only | `templates.custom.index.root` |
 
 ## Assign the layout to the home page
 
-In `webette.config.ts`, the `templates.custom.index.root` rule targets only the home page. If `templates` has no `custom` key yet, insert this line at the start of the `templates` object, before its other fields.
+Property of `templates` in [`webette.config.ts`](/reference/site-configuration/#templates-and-assets).
 
 ```ts
 "custom": { "index": { "root": "layout/home.hbs" } },
 ```
 
-If `custom` or `index` already exists, add only the missing part of the rule. If `root` is already set, save its current value so you can switch back. Replace it with `"layout/home.hbs"`. Keep a single `root` key inside `index`.
+The path starts in `templates.root`. For `"_templates"` the file is `_templates/layout/home.hbs`. When `custom.index.root` is absent, webette uses `default.index`.
 
-Restart **Test** and follow **Explore · My collection →**. The address ends in `/my-collection/` and the list still includes **My entry**. Go back to the home page to check the new link text.
+## Home page data
 
-To undo the change, remove the rule you just added. To target one collection or entry, see [layout selection](/reference/template-context/#layout-selection).
+| Field | Contents |
+| --- | --- |
+| `site.title` | Site title |
+| `blocks` | Blocks in `index/` |
+| `collections` | Listed collections |
+| `rootEntries` | Listed entries outside collections |
+
+### Text and links
+
+This layout renders Markdown blocks and links to collections and entries outside collections.
+
+```hbs
+<h1>{{site.title}}</h1>
+{{#each blocks}}
+  {{#if (eq type "markdown")}}{{{content.html}}}{{/if}}
+{{/each}}
+<ul>
+  {{#each collections}}
+    <li><a href="{{route}}">{{displayName this}}</a></li>
+  {{/each}}
+  {{#each rootEntries}}
+    <li><a href="{{route}}">{{displayName this}}</a></li>
+  {{/each}}
+</ul>
+```
+
+[Other block types](/developers/media-in-templates/) · [Layout precedence](/reference/template-context/#layout-selection)

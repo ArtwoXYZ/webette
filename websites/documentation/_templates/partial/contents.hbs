@@ -3,6 +3,8 @@
     <summary>{{say "Contents" "Sommaire"}}</summary>
     <div class="shelf">
       {{#each sections}}
+        {{#if @first}}<p class="shelf-label">{{say "Courses" "Parcours"}}</p>{{/if}}
+        {{#if (eq path "features")}}<p class="shelf-label">Documentation</p>{{/if}}
         <details{{#if (eq route ../section.route)}} open{{/if}}>
           <summary>{{label}}</summary>
           <div class="group">

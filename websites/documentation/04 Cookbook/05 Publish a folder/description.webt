@@ -1,1 +1,1 @@
-Use Host to prepare a copy, even before you choose a host. To go live, you’ll need hosting for an HTML site or an SFTP server set up for webette.
+Upload the contents of _public with your host’s file manager or use SFTP from the webette console.

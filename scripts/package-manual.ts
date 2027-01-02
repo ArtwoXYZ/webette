@@ -1,4 +1,4 @@
-/** The four lesson downloads come from the files readers copy out of the manual. */
+/** Build the sample cartridges from the files readers copy or download. */
 import assert from "node:assert/strict";
 import { mkdir, readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
@@ -44,11 +44,11 @@ export async function lessonDownloads(locale: "en" | "fr") {
     description: locale === "fr" ? "Le site du manuel, avec une collection et une entrée." : "The sample site with one collection and one entry.",
   };
   const notice = await readFile(join(repo, "NOTICE"), "utf8");
-  const shared = {
-    ...site, ...theme, ...packaging,
+  const licenses = {
     "LICENSE.txt": await readFile(join(repo, "LICENSE")),
     "NOTICE.txt": bytes(notice.trimEnd() + "\nhttps://tangled.org/artwo.xyz/webette/blob/main/LICENSING.md\n"),
   };
+  const shared = { ...site, ...theme, ...packaging, ...licenses };
   const basic = {
     ...shared,
     [manifest]: bytes(JSON.stringify(simple, null, 2) + "\n"),
@@ -61,6 +61,7 @@ export async function lessonDownloads(locale: "en" | "fr") {
   checkCartridgeConfig(basic, simple);
   checkCartridgeConfig(withPlugin, label);
   return {
+    ...licenses,
     [label.id + ".zip"]: packFiles(basic),
     [label.id + "-plugin.zip"]: packFiles(withPlugin),
   };
@@ -68,10 +69,9 @@ export async function lessonDownloads(locale: "en" | "fr") {
 
 if (import.meta.main) {
   await mkdir(downloads, { recursive: true });
-  for (const locale of ["en", "fr"] as const) {
-    for (const [file, contents] of Object.entries(await lessonDownloads(locale))) {
-      await Bun.write(join(downloads, file), contents);
-      console.log("Packaged " + file);
-    }
+  const files = { ...await lessonDownloads("en"), ...await lessonDownloads("fr") };
+  for (const [file, contents] of Object.entries(files)) {
+    await Bun.write(join(downloads, file), contents);
+    console.log("Packaged " + file);
   }
 }

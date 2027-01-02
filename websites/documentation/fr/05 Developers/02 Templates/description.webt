@@ -1,1 +1,1 @@
-Ajoutez le menu et la feuille de style. Utilisez le même partial pour afficher les textes et les médias sur toutes les pages.
+Créez un menu, ajoutez une feuille de style et utilisez le même template pour afficher les blocs des entrées et des index.

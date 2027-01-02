@@ -1,128 +1,96 @@
 # From a folder to HTML
 
-An [entry](/reference/glossary/#entry) often appears in two places. In a collection listing, you see its title as a link. On the entry page, you can read the whole text.
+In the [first lesson](/developers/first-site/), you named a folder `01 My entry`. The words “My entry” appear in the collection list, at the top of the entry page and in the browser tab. How does one folder name supply the title in all three places?
 
-Both pages draw on the same entry. To see why they show different things, follow one build from the folder to the browser. You don’t need to create any files yet.
+## Find the entry page
 
-## Read the folder structure
-
-Imagine a site with one collection. Its only entry contains a single text block.
+Open `my-site`. When you ran `build`, webette created an HTML file for each page on the site.
 
 <figure class="example">
   <div class="files"><b>My collection</b><span class="folder">01 My entry</span><span class="inside">01 Text.md</span></div>
-  <div class="paper"><b>My entry</b><span>I’ve set aside a corner of the kitchen for my seedlings.</span></div>
-  <figcaption>The title comes from the entry folder. The paragraph comes from the Markdown file inside it.</figcaption>
+  <div class="files"><b>_public/my-collection</b><span class="folder">my-entry</span><span class="inside">index.html</span></div>
+  <figcaption>The text block you wrote and the page webette built for the entry.</figcaption>
 </figure>
 
-A **[collection](/reference/glossary/#collection)** groups entries. Each **entry** is made of **[blocks](/reference/glossary/#block)**. Here `01 Text.md` supplies one block. Adding a photo next to the text would give the same entry two blocks.
+Open `_public/my-collection/my-entry/index.html` in a text editor. Look for `<h1>`.
 
-webette looks inside each folder to work out its role. Here the block `01 Text.md` makes `01 My entry` an entry. The `My collection` folder groups the entry folders together.
+```html
+<h1>My entry</h1>
+```
 
-What would happen if you moved `01 Text.md` directly into `My collection`? webette would read `My collection` as an entry and the listing would disappear. To give the collection an introduction, put the block in its [`index` folder](/features/navigation-and-indexes/#introduce-a-collection).
+In `_templates/layout/entry.hbs`, the line that produced this heading reads `<h1>{{displayName entry}}</h1>`. To fill in the title, webette used its **[data model](/reference/glossary/#data-model)**.
 
-An entry can also live directly in the site folder. A contact entry, for example, can stand on its own.
+## Open the entry data
 
-## How webette builds the site
+During a build, webette reads your folders and gathers the collections, entries, indexes and blocks into the model. You can inspect [the model from the last build](/reference/model-and-history/#find-entries-and-indexes) in `my-site/.webette/build/model`.
 
-Each time you run a [build](/reference/glossary/#build), the engine reads the site configuration and loads the plugins you enabled.
+Open `entries/my-collection/my-entry.json` in this folder. If you can’t see `.webette`, set your file manager to show hidden files.
 
-<figure class="walk">
-  <ol>
-    <li><b>Folders</b>webette finds the entries and their blocks.<small>01 Text.md</small></li>
-    <li><b>Model</b>It reads the text and prepares its HTML.<small>content.html</small></li>
-    <li><b>Pages</b>Templates assemble the HTML for each address.<small>index.html</small></li>
-  </ol>
-</figure>
+| Field | Value | Where does it come from? |
+| --- | --- | --- |
+| `rawName` | `01 My entry` | The full folder name. |
+| `name` | `My entry` | webette removed the number. |
+| `slug` | `my-entry` | The form of the name used in the address. |
+| `route` | `/my-collection/my-entry/` | The entry address includes the collection address. |
 
-The **[data model](/reference/glossary/#data-model)** is the site in memory. It holds collections, entries, their blocks and the relationships between them. A [plugin](/reference/glossary/#plugin) can add data, such as a reading time for each entry.
+By default, the [`displayName` helper](/reference/template-helpers/#names-and-values) reads `name`. That’s how **My entry** ends up in the `<h1>`.
 
-For each address, webette selects a [layout](/reference/glossary/#layout) and passes it the data for that page. The [wrapper](/reference/glossary/#wrapper) places the result inside the HTML document that the pages share.
+## Follow a block
 
-The browser receives finished files. Following a link opens another page. The server has no templates to run when a reader clicks.
+In the same JSON file, look for `blocks`. This is the list of blocks in the entry. The first one, `blocks[0]`, corresponds to `01 Text.md`.
+
+Look for “three pots” from the last paragraph. You’ll find the phrase in two forms.
+
+| Inside the block | Excerpt |
+| --- | --- |
+| `content.raw` contains the text from the Markdown file. | `**three pots**` |
+| `content.html` contains the text converted to HTML. | `<strong class="webt-md">three pots</strong>` |
+
+The loop in `entry.hbs` inserts the second version into the page with `{{{content.html}}}`. You can find the same `<strong>` tag in the HTML file you opened earlier.
+
+To correct the text, edit `01 Text.md`. Each build recreates the JSON file and the HTML page from your files.
 
 ## The context of each page
 
-A template’s **[context](/reference/glossary/#context)** is the data it can read while rendering. Consider the three addresses on this site.
+The entry page needs the blocks in that entry. A collection index needs the list of its entries. The data webette passes to the template for the current page is its **[context](/reference/glossary/#context)**.
 
-| Page to render | Data to use |
-| --- | --- |
-| Home page `/` | `collections` includes **My collection**. Top-level entries are in `rootEntries`. |
-| Collection index `/my-collection/` | `collection` is **My collection**. The `entries` list contains **My entry**. |
-| Entry page `/my-collection/my-entry/` | `entry` is **My entry**. The `blocks` list contains its text block. |
-
-The home page and the collection index can have blocks too. Use the special `index` folder to supply them.
-
-Even an index without blocks gives the wrapper an `entry` object. The wrapper can therefore read `entry.route` on all three pages. See [index contexts](/reference/template-context/) for the fields available with each folder structure.
-
-On all three pages, `site.title` gives the site title and `model` gives access to the full data model. For a public listing, start with the list prepared for that page. It takes account of entries the author has chosen to leave out.
+| Page | Layout | What it uses |
+| --- | --- | --- |
+| Home | `index.hbs` | `collections` for the link to **My collection** and `blocks` for the welcome message. |
+| **My collection** index | `index.hbs` | `collection` for the heading and `entries` for the list of links. |
+| **My entry** page | `entry.hbs` | `entry` for the heading and `blocks` for the text. |
 
 ### How a loop changes context
 
-On the collection index, you want one link per entry. The template starts with the page, where it finds the `entries` list. On each pass through the loop it reads **one entry in that list**.
+Open `_templates/layout/index.hbs` and look for the `{{#each entries}}` loop. On the index of **My collection**, it creates the link to **My entry**.
 
 <figure class="scope">
   <div><b>My collection index</b><code>entries</code>
     <div><b>First entry</b><code>name → My entry</code><code>route → /my-collection/my-entry/</code></div>
   </div>
-  <figcaption>Inside the loop, the name and address belong to the entry. When the loop ends, the template returns to the index context.</figcaption>
+  <figcaption>Inside the loop, <code>this</code> refers to one entry at a time. After <code>{{/each}}</code> you’re back in the index context.</figcaption>
 </figure>
 
-On the entry page you loop over `blocks`. The context on each pass is now **one block**. This is where you can read the HTML for the text. [See the corresponding Handlebars expressions](/reference/template-context/#read-data-inside-a-loop).
+Inside the loop, `{{displayName this}}` supplies the link text. On the entry page, `{{displayName entry}}` supplies the same title in `<h1>`. The [wrapper](/developers/first-site/#give-the-browser-tab-a-title) uses this expression in `<title>` for the browser tab.
 
-## Follow a block
+## Change the title in all three places
 
-Imagine adding this sentence to `01 Text.md`.
+From the terminal in `webette`, restart the preview.
 
-```md
-A packet of seeds, some soil and **three pots**.
+```sh
+bun run packages/engine/src/cli.ts serve "/path/to/my-site" --port 0
 ```
 
-Here’s how the bold phrase changes during the build.
+Open the address in the terminal and follow **My collection**. Leave this page open.
 
-| Where to look | What you find |
-| --- | --- |
-| File and block’s `content.raw` field | `**three pots**` |
-| Same block’s `content.html` field | `<strong class="webt-md">three pots</strong>` inside the paragraph |
-| Page in the browser | **three pots** |
+In `my-site/My collection/01 My entry`, create a file called [`name.webt`](/features/names-and-descriptions/#change-the-title) next to `01 Text.md`. Copy this line into it and save.
 
-The engine interprets Markdown. The template decides where the result goes on the page.
+```text
+My first seedlings
+```
 
-## Open the entry data
+The link now reads **My first seedlings**. Follow it. The heading and the browser tab have changed too. The address still ends in `/my-entry/` because the folder name stayed the same.
 
-After a local build, inspect a copy of the model in `_public/_model`. This helps when a value in your template differs from what you expected.
+When `name.webt` exists, `displayName` uses its contents first. You changed all three titles with one file.
 
-- `site.json` gives you [an overview of the site](/reference/model-and-history/#find-entries-and-indexes).
-- `entries/my-collection/my-entry.json` describes this entry. Its first block is in `blocks[0]`.
-- `indexes` contains data for the indexes you gave blocks to.
-
-Edit the original files. The next build replaces generated files, including these JSON exports.
-
-To check a field added by a plugin, open the individual entry JSON. The summary in `site.json` includes only some fields. For example, [reading time](/developers/plugin/#test-the-plugin) appears only in the detailed file.
-
-## Rename the folder
-
-For `01 My entry`, webette keeps the full name in `rawName`, the name without the number in `name` and the short form `my-entry` in `slug`. The [route](/reference/glossary/#route) gives the page address.
-
-Changing the number changes the default order. Renaming the folder to `01 My renamed entry` changes the route in this example too. To change the title and keep existing links, use [name.webt](/features/names-and-descriptions/#change-the-title).
-
-## Choose where to make a change
-
-- **The entry text** lives in its Markdown block.
-- **The collection links** come from the index layout, using `entries`.
-- **The markup for a photo** can live in a [partial](/reference/glossary/#partial) shared by several layouts.
-
-### From a plugin to the page
-
-To show reading time below a title, the [plugin in lesson four](/developers/plugin/) counts the words in the entry. It assumes 200 words per minute and rounds up to the nearest whole minute.
-
-During the build, webette calls a plugin function called a [hook](/reference/glossary/#hook). The function receives the entry to update and a `ctx` object, the **hook context**. The plugin can check this object to see whether the engine has read the file contents before counting the words.
-
-<figure class="walk">
-  <ol>
-    <li><b>Plugin</b>The hook counts words and calculates reading time.<small>120 words</small></li>
-    <li><b>Template</b>The layout reads the duration added to the entry.<small>readingMinutes → 1</small></li>
-    <li><b>Browser</b>The reader sees the duration under the title.<small>1 min read</small></li>
-  </ol>
-</figure>
-
-The **template context** contains the entry with its new `readingMinutes` field. The plugin has already done the calculation. The template can show the same reading time on the entry page and in the collection listing.
+Remove the `name.webt` file you just added. When **My entry** reappears, press **Ctrl+C** to stop the preview. The last build in `_public` and `.webette/build/model` is still intact.

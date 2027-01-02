@@ -3,42 +3,33 @@
   {{> body}}
 </article>
 {{> search}}
-<nav class="paths" aria-label="{{say 'Learning paths' 'Parcours'}}">
-  {{#each (lookup (manual) "sections")}}
-    {{#if course}}
+{{#with (manual)}}
+  <nav class="paths" id="{{say 'courses' 'parcours'}}" aria-label="{{say 'Courses' 'Parcours'}}">
+    {{#each courses}}
       <section>
         <h2><a href="{{route}}">{{title}}</a></h2>
         <p>{{description}}</p>
         <ol>
           {{#each groups}}
-            {{#if course}}
-              {{#each pages}}
-                <li><a href="{{route}}"><span aria-hidden="true">0{{number}}</span>{{displayName}}<span aria-hidden="true">→</span></a></li>
-              {{/each}}
-            {{/if}}
+            {{#each pages}}
+              <li><a href="{{route}}"><span aria-hidden="true">0{{number}}</span>{{displayName}}<span aria-hidden="true">→</span></a></li>
+            {{/each}}
           {{/each}}
         </ol>
       </section>
-    {{/if}}
-  {{/each}}
-</nav>
-<nav class="chapters" aria-label="{{say 'Find an answer' 'Trouver une réponse'}}">
-  {{#each (lookup (manual) "sections")}}
-    {{#unless (eq path "concept")}}
+    {{/each}}
+  </nav>
+  <nav class="chapters" aria-labelledby="documentation">
+    <h2 id="documentation">Documentation</h2>
+    {{#each topics}}
       <div>
-        <a href="{{route}}">{{#if course}}{{label}}{{else}}{{title}}{{/if}} →</a>
+        <a href="{{route}}">{{label}} →</a>
         <ul>
           {{#each groups}}
-            {{#unless course}}
-              {{#if title}}
-                <li><a href="{{../route}}#{{id}}">{{title}}</a></li>
-              {{else}}
-                {{#each pages}}<li><a href="{{route}}">{{displayName}}</a></li>{{/each}}
-              {{/if}}
-            {{/unless}}
+            {{#each pages}}<li><a href="{{route}}">{{displayName}}</a></li>{{/each}}
           {{/each}}
         </ul>
       </div>
-    {{/unless}}
-  {{/each}}
-</nav>
+    {{/each}}
+  </nav>
+{{/with}}

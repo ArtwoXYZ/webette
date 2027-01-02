@@ -1,44 +1,35 @@
 # Titles and descriptions
 
-The folder is called `01 My entry`. You’ve already shared a link to this [entry](/reference/glossary/#entry). Now you want the title at the top of the page to read “My first seedlings”.
+The title comes from the [folder name](/reference/names-and-addresses/) without its number. To change the title and keep the same address, add `name.webt` in that folder.
 
 ## Change the title
 
-Keep the folder name. Create a file called `name.webt` inside it and write only the title you want to display.
+| Title | Where to change it |
+| --- | --- |
+| Entire site | [Site settings → Site information](/reference/site-settings/#title-and-address) |
+| Collection | `name.webt` in the collection folder |
+| Entry | `name.webt` in the entry folder |
+| Heading inside the text | The line starting with `##` in the [Markdown block](/features/augmented-markdown/#write-text) |
+
+Write just the title in `name.webt`. For an entry called `01 Hours` outside any collection, this title keeps the address `/hours/`.
 
 ```text
-My first seedlings
+Opening hours
 ```
 
-<figure class="example">
-  <div class="files"><b>01 My entry</b><span>01 Text.md</span><span class="new">name.webt</span></div>
-  <div class="paper"><b>My first seedlings</b><span>I’ve set aside a corner of the kitchen for my seedlings.</span></div>
-  <figcaption>A theme that uses the display title shows “My first seedlings”. The address still ends in /my-entry/.</figcaption>
-</figure>
-
-In **My site**, check two places. The page heading now reads “My first seedlings”. The link on the **My collection** index uses that title too. Both pick up the value from `name.webt`.
-
-Links you wrote in a text block keep the wording you chose.
-
-The same principle applies to a collection. Put `name.webt` in the collection folder to give it a title.
+Handwritten links keep their labels. In a template, [`displayName`](/reference/template-helpers/#names-and-values) uses the new title.
 
 ## Add a description
 
-A description summarizes the entry. Add `description.webt` to the entry folder and write a sentence.
+In the entry or collection folder, write a plain text summary in `description.webt`.
 
 ```text
-Three pots on the windowsill, from sowing the seeds to the first leaves.
+Park opening hours on weekdays, weekends and public holidays.
 ```
 
-The [theme](/reference/glossary/#theme) decides where that sentence appears. It might place it below a title in a list, use it to describe the page to search engines or leave the field unused.
-
-For a sentence that belongs in the body of the entry, write it in a text block.
+The theme can use this summary in a list, on the page or in the HTML description. For a paragraph in the body of the page, use a text block.
 
 ## Check the title and summary
 
-> [!CHECK]
-> Does the summary appear as a paragraph at the end of the page? The file may be called `description.webt.txt`. The `.txt` extension makes it a text block. Its full name should be `description.webt`.
-
-If a title or summary is missing, make sure the file is in the right entry folder. Check the collection index too. Some themes display the summary there and leave it off the entry page.
-
-If you develop the theme, see [how to use the title and description in the layout](/features/templates-and-layouts/#title-and-description).
+- If the summary appears at the bottom of the page as a block, check the extension. `description.webt.txt` is a text file.
+- If the name is right but the text is missing, check the file location and [the fields the theme uses](/features/templates-and-layouts/#title-and-description).

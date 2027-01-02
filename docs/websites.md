@@ -26,6 +26,8 @@ music module loads only when a visitor enters the Konami code.
 After changing the manual’s [course files](../websites/documentation/_plugins/languages/README.md#update-an-example),
 run `bun run package:manual`. The four exercise ZIPs contain the files
 copied from the English and French lessons, with and without the plugin.
+The same command prepares `LICENSE.txt` and `NOTICE.txt` for readers who
+follow the cartridge lesson and build their own ZIP.
 Commit the refreshed downloads. Test them with
 `bun test scripts/documentation.test.ts`.
 
